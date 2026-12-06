@@ -1,113 +1,81 @@
-"""Checks every rule file in rules/ before a change is merged.
+"""Checks every rule file before a change is merged.
 
 Run from the repository root:
+    python3 -m pip install -r requirements.txt   (once)
     python3 scripts/check-rules.py
 
-It exits with 1 and lists every problem when a check fails, and prints the counts when all pass. It uses only the
-Python standard library, so it runs anywhere Python 3.10 or newer is installed.
+It exits with 1 and lists every problem when a check fails, and prints the counts when all pass.
 
-The checks follow qc_platform's rule record format (server/rules/types.ts) and its lint (server/rules/lint.ts):
-1. Every file is JSON with a "rules" list.
-2. Every record has an id, jurisdiction, program, kind, unit, status, title, a start date and a citation.
-3. Dates are real dates, and an end date is not before its start date.
-4. Evidence tier 0 and 1 records quote their source, and every quote matches its SHA-256 hash.
-5. A parameter has a value; a test or computation has its logic.
-6. Two active versions of one rule in one jurisdiction never cover the same day.
+Checks, from docs/rule-format.md:
+1. Every file under rules/ and examples/ matches schema/rule-record.schema.json (JSON Schema 2020-12).
+2. A rule's file sits at rules/<jurisdiction>/<program>/, matching its own jurisdiction and program.
+3. Every id is used by one rule only in a jurisdiction, and no former id points to two rules.
+4. Every quote matches its SHA-256 hash.
+5. Two active versions of one rule never cover the same day.
+
+The solver checks of section 4 run in a separate step once the SMT-LIB compiler is built.
 """
 from __future__ import annotations
 
-import datetime
 import hashlib
 import json
 import sys
 from collections import defaultdict
 from pathlib import Path
 
-KINDS = {'parameter', 'computation', 'test', 'validation', 'deadline', 'gate', 'transition', 'permission'}
-UNITS = {'cents', 'percent', 'count', 'days', 'months', 'bool', 'code', 'text', 'date', 'json'}
-STATUSES = {'active', 'draft', 'retired'}
-REQUIRED = ('id', 'jurisdiction', 'program', 'kind', 'unit', 'status', 'title')
+from jsonschema import Draft202012Validator
 
-
-def real_date(text: object) -> bool:
-    try:
-        datetime.date.fromisoformat(str(text))
-        return len(str(text)) == 10
-    except ValueError:
-        return False
-
-
-def check(root: Path) -> tuple[list[str], dict]:
-    problems: list[str] = []
-    versions = defaultdict(list)
-    counts = defaultdict(int)
-    files = sorted(root.glob('rules/**/*.json'))
-    if not files:
-        return ['no rule files found under rules/'], counts
-    for path in files:
-        where = path.relative_to(root).as_posix()
-        try:
-            body = json.loads(path.read_text(encoding='utf-8'))
-        except json.JSONDecodeError as error:
-            problems.append(f'{where}: not valid JSON ({error})')
-            continue
-        rules = body.get('rules') if isinstance(body, dict) else None
-        if not isinstance(rules, list):
-            problems.append(f'{where}: expected an object with a "rules" list')
-            continue
-        counts['files'] += 1
-        for n, r in enumerate(rules):
-            at = f'{where} rule {n} ({r.get("id", "no id")})'
-            counts['records'] += 1
-            counts[f'status {r.get("status")}'] += 1
-            for field in REQUIRED:
-                if not r.get(field):
-                    problems.append(f'{at}: missing {field}')
-            if r.get('kind') not in KINDS:
-                problems.append(f'{at}: kind "{r.get("kind")}" is not one of {sorted(KINDS)}')
-            if r.get('unit') not in UNITS:
-                problems.append(f'{at}: unit "{r.get("unit")}" is not one of {sorted(UNITS)}')
-            if r.get('status') not in STATUSES:
-                problems.append(f'{at}: status "{r.get("status")}" is not one of {sorted(STATUSES)}')
-            eff = r.get('effective') or {}
-            if not real_date(eff.get('from')):
-                problems.append(f'{at}: start date "{eff.get("from")}" is not a real YYYY-MM-DD date')
-            if 'to' in eff and not real_date(eff['to']):
-                problems.append(f'{at}: end date "{eff.get("to")}" is not a real YYYY-MM-DD date')
-            if real_date(eff.get('from')) and real_date(eff.get('to')) and eff['to'] < eff['from']:
-                problems.append(f'{at}: end date {eff["to"]} is before start date {eff["from"]}')
-            src = r.get('source') or {}
-            if not src.get('citation'):
-                problems.append(f'{at}: missing source citation')
-            if src.get('tier') not in (0, 1, 2, 3):
-                problems.append(f'{at}: source tier "{src.get("tier")}" is not 0, 1, 2 or 3')
-            if src.get('tier') in (0, 1) and not src.get('snippet'):
-                problems.append(f'{at}: tier {src["tier"]} rules must quote the source passage')
-            if src.get('snippet'):
-                counts['records with a quote'] += 1
-                if src.get('snippetHash') and hashlib.sha256(src['snippet'].encode('utf-8')).hexdigest() != src['snippetHash']:
-                    problems.append(f'{at}: the quote does not match its snippetHash')
-            if src.get('url'):
-                counts['records with a source link'] += 1
-            if r.get('kind') == 'parameter' and 'value' not in r:
-                problems.append(f'{at}: a parameter needs a value')
-            if r.get('kind') in ('test', 'computation') and 'expr' not in r and 'value' not in r:
-                problems.append(f'{at}: a {r["kind"]} needs its logic (expr)')
-            if r.get('status') == 'active' and real_date(eff.get('from')):
-                versions[(r.get('id'), r.get('jurisdiction'))].append((eff['from'], eff.get('to'), where))
-    for (rid, juris), group in versions.items():
-        group.sort()
-        for (a_from, a_to, a_where), (b_from, _, b_where) in zip(group, group[1:]):
-            if a_to is None or a_to >= b_from:
-                problems.append(f'{rid} in {juris}: versions starting {a_from} ({a_where}) and {b_from} ({b_where}) '
-                                'overlap; end the earlier one the day before the later one starts')
-    counts['rules (id and jurisdiction)'] = len(versions)
-    return problems, counts
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> int:
-    root = Path(__file__).resolve().parent.parent
-    problems, counts = check(root)
+    validator = Draft202012Validator(json.loads((ROOT / 'schema' / 'rule-record.schema.json').read_text(encoding='utf-8')))
+    problems: list[str] = []
+    counts = defaultdict(int)
+    ids: dict[str, str] = {}
+    former: dict[str, str] = {}
+    files = sorted(ROOT.glob('rules/*/*/*.json')) + sorted(ROOT.glob('examples/*.json'))
+    if not files:
+        print('No rule files found.', file=sys.stderr)
+        return 1
+    for path in files:
+        where = path.relative_to(ROOT).as_posix()
+        try:
+            rule = json.loads(path.read_text(encoding='utf-8'))
+        except json.JSONDecodeError as error:
+            problems.append(f'{where}: not valid JSON ({error})')
+            continue
+        counts['rules'] += 1
+        for error in validator.iter_errors(rule):
+            problems.append(f'{where}: {"/".join(map(str, error.path)) or "(top)"}: {error.message}')
+        if where.startswith('rules/'):
+            _, juris, program, _ = where.split('/')
+            if rule.get('jurisdiction') != juris or rule.get('program') != program:
+                problems.append(f'{where}: file sits under {juris}/{program} but the rule says '
+                                f'{rule.get("jurisdiction")}/{rule.get("program")}')
+            key = f'{rule.get("id")} in {rule.get("jurisdiction")}'
+            if key in ids:
+                problems.append(f'{where}: id {key} is also used by {ids[key]}')
+            ids[key] = where
+            for old in rule.get('former_ids', []):
+                fkey = f'{old} in {rule.get("jurisdiction")}'
+                if fkey in former:
+                    problems.append(f'{where}: former id {fkey} also belongs to {former[fkey]}')
+                former[fkey] = where
+        active = []
+        for v in rule.get('versions', []):
+            counts['versions'] += 1
+            for b in v.get('legal_basis', []):
+                if b.get('quote'):
+                    counts['quotes'] += 1
+                    if hashlib.sha256(b['quote'].encode('utf-8')).hexdigest() != b.get('quote_sha256'):
+                        problems.append(f'{where}: a quote does not match its quote_sha256')
+            if v.get('status') == 'active':
+                active.append((v['effective']['from'], v['effective'].get('to')))
+        active.sort()
+        for (a_from, a_to), (b_from, _) in zip(active, active[1:]):
+            if a_to is None or a_to >= b_from:
+                problems.append(f'{where}: active versions starting {a_from} and {b_from} overlap')
     for key in sorted(counts):
         print(f'{key}: {counts[key]:,}')
     if problems:
