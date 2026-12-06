@@ -88,7 +88,22 @@ Every merged change is checked by `scripts/check-rules.py`. Releases are tagged 
 
 Duplicates merge into one rule. Where two sources disagree on a value, both stay as versions until the primary source settles it.
 
-## 9. The published patterns this follows
+## 9. Editing in an app
+
+The rules are white label: every agency that deploys an app starts from the same shared release, with the federal rules and every jurisdiction's rules.
+
+1. **Who can change what.** The owner keeps full configuration of everything in every deployment. Each agency also has full configuration of everything in its own deployment, federal rules included. Agency administrators decide which of their staff can edit which rules.
+2. **An agency's change stays its own.** When an agency changes any rule, the change is saved as a new version in that agency's deployment, with who, when and why. It never changes the shared release or another agency's rules.
+3. **Changes to rules from above are shown, never blocked.** If an agency changes a federal rule, or a rule set above its jurisdiction, the checks mark that version as different from the shared release and show the law the shared version cites. The agency decides; the record shows the difference.
+4. **Every edit is a form.** Staff fill in the figure, the dates, the quote, the citation and the link. Logic is edited as a table of conditions and results, which the app turns into the logic tree. No one writes code.
+5. **The same checks run before approval.** The schema check, the solver checks, the quote hash and the worked examples run on every draft. A failed check is explained in plain words. A second person approves before the version takes effect.
+6. **Approved changes can come back to the shared release.** The owner can send any agency's approved change to this repository as a pull request, so every other agency can take it in its next release.
+7. **New releases are the agency's choice.** When a new shared release comes out, the app shows which of the agency's own versions differ from it, and the agency decides when to take it.
+8. **Branding stays out of the rules.** Each agency's name, colors and logo live in the app's settings, never in a rule file.
+
+In the database each part is a table: rules, rule versions, legal sources, worked examples, and the change log with who approved each change.
+
+## 10. The published patterns this follows
 
 | Part of the format | Pattern | Where it is published |
 |---|---|---|
