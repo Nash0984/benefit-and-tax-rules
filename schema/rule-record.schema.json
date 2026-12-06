@@ -8,6 +8,7 @@
     "format",
     "id",
     "title",
+    "statement",
     "program",
     "jurisdiction",
     "kind",
@@ -96,8 +97,7 @@
     "authority": {
       "type": "object",
       "required": [
-        "type",
-        "replaces"
+        "type"
       ],
       "additionalProperties": false,
       "properties": {
@@ -156,6 +156,29 @@
     "agency": {
       "type": "string",
       "description": "The agency that administers the program or issues the rule."
+    },
+    "former_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ids this rule had in the systems it came from. Never reused for another rule."
+    },
+    "bounded_by": {
+      "type": "string",
+      "description": "The id of a rule this one must stay within, such as a federal ceiling a jurisdiction's figure may not exceed."
+    },
+    "limit": {
+      "enum": [
+        "min",
+        "max"
+      ],
+      "description": "Set on a rule that is a floor (min) or ceiling (max) for the jurisdiction rules bounded by it."
+    },
+    "statement": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The rule in plain words: the plain-language form AI reads and explanations cite."
     }
   },
   "$defs": {
@@ -263,6 +286,13 @@
               }
             }
           }
+        },
+        "title": {
+          "type": "string",
+          "description": "The version's own label, when it differs from the rule's title."
+        },
+        "notes": {
+          "type": "string"
         }
       },
       "oneOf": [
@@ -335,6 +365,34 @@
             "explains",
             "excepts"
           ]
+        },
+        "role_detail": {
+          "type": "string",
+          "description": "The source system's own word for the document's role."
+        },
+        "document_id": {
+          "type": "string",
+          "description": "A stable name for the document."
+        },
+        "document_type": {
+          "type": "string",
+          "description": "Regulation, statute, notice, manual, form and so on."
+        },
+        "retrieved_at": {
+          "type": "string",
+          "description": "When the document was read."
+        },
+        "reviewed_by": {
+          "type": "string",
+          "description": "Who reviewed the document's role."
+        },
+        "role_note": {
+          "type": "string",
+          "description": "Why the document matters to this rule."
+        },
+        "document_sha256": {
+          "type": "string",
+          "description": "Hash of the document as read."
         }
       }
     },
