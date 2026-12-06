@@ -1,0 +1,153 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.gross-income-limit.household-of-1",
+  "title": "SNAP gross monthly income limit, household of 1 (48 States and DC)",
+  "description": "The most a household of 1 can have in gross monthly income and still pass the SNAP gross income test, 130 percent of the poverty guideline.",
+  "statement": "A household of one person passes the SNAP gross income test when its gross monthly income is at or below the limit for the fiscal year.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "parameter",
+  "unit": "cents",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "status": "active",
+      "value": 158000,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP FY2024 Cost-of-Living Adjustments memo (48 States and DC)",
+          "role": "sets",
+          "locator": "7 CFR 273.9(a)(1); FNS COLA memo, gross monthly income limits table, household size 1",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.FY24-SNAP-COLA-Memo_0.pdf",
+          "quote": "1 $1,580 $1,973 $1,817",
+          "quote_sha256": "d19be0ff940b4dcd61413fc8618733f35fea7924443eca00b2327ff86d2cb030"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      }
+    },
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": 163200,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP FY2025 Cost-of-Living Adjustments memo (48 States and DC)",
+          "role": "sets",
+          "locator": "7 CFR 273.9(a)(1); FNS COLA memo, gross monthly income limits table, household size 1",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/FNS.snap-colafy25.pdf",
+          "quote": "1 $1,632",
+          "quote_sha256": "542ae2dc098758aaed071a86d9f552b494591dc3ca71dc9f0de2e7a5b6159103"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      }
+    },
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 169600,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP FY2026 Cost-of-Living Adjustments memo (48 States and DC)",
+          "role": "sets",
+          "locator": "7 CFR 273.9(a)(1); FNS COLA memo, gross monthly income limits table, household size 1",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "quote": "1 $1,696 $2,118 $1,949",
+          "quote_sha256": "9c8ee35cd405d5a83d3059a27485b417e0aa1e794ef901597277c93e3efb8cf5"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 172900,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, SNAP FY2027 Cost-of-Living Adjustments memo (48 States and DC)",
+          "role": "sets",
+          "locator": "7 CFR 273.9(a)(1); FNS COLA memo, gross monthly income limits table, household size 1",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-cola2027.pdf",
+          "quote": "1 $1,729 $2,162 $1,989",
+          "quote_sha256": "332939c285542fcba51c9e9900bad85d9006a60a35bfbdfe3d08f42078809e40"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Graham O'Neill, approved 2026-12-06 (federal batch of the proof task's differing values)",
+        "verified_at": "2026-12-06"
+      },
+      "change": {
+        "by": "Graham O'Neill",
+        "at": "2026-12-06",
+        "reason": "Official yearly figure from the primary source, on Graham's yes of 2026-12-06 to the federal batch."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "FY2027: $1,729 is at the limit",
+      "on": "2026-10-01",
+      "facts": {},
+      "expect": 172900
+    },
+    {
+      "name": "FY2024 keeps its own figure",
+      "on": "2024-06-01",
+      "facts": {},
+      "expect": 158000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/snap.json",
+      "locator": "id workbook.zen_decision_table.gross_hh1.us"
+    },
+    {
+      "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx",
+      "path": "tab PRE M Zen Decision Table",
+      "locator": "row 2"
+    }
+  ]
+}
