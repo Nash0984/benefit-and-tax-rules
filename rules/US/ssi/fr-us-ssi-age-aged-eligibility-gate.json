@@ -55,7 +55,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "SSI Age Aged Eligibility Gate (42 U.S.C. Sec. 1382c(a)(1))",
-      "notes": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate. The integer predicate ageYears >= 65 is enforced in the Z3 assertion. Closes Direction A coverage gap for policyengine-us variable ssi_aged. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Federal SSI age-based categorical eligibility: an individual aged 65 or older is categorically eligible for SSI on the aged basis without requiring a disability or blindness determination (42 U.S.C. Sec. 1382c(a)(1); 20 CFR Sec. 416.202(a)). The individual must still satisfy the resource and income tests. Age is verified via SSA records or birth certificate. The integer predicate ageYears >= 65 is enforced in the Z3 assertion. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
   "origin": [

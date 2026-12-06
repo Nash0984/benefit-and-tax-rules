@@ -84,6 +84,11 @@ def basis(src: dict) -> list[dict]:
     return out
 
 
+# Sentences in source notes that tie a rule to another project's variable names. The rules name no other
+# project (Graham, 2026-12-06).
+OTHER_PROJECT_SENTENCE = re.compile(r'\s*Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', re.I)
+
+
 def version(r: dict, source_label: str) -> dict:
     src = r['source']
     v = {'effective': {k: r['effective'][k] for k in ('from', 'to') if r['effective'].get(k)}, 'status': r['status']}
@@ -103,7 +108,7 @@ def version(r: dict, source_label: str) -> dict:
                    'reason': r.get('reason') or f'Imported from {source_label}.'}
     v['title'] = r['title']
     if r.get('notes'):
-        v['notes'] = r['notes']
+        v['notes'] = OTHER_PROJECT_SENTENCE.sub('', r['notes'])
     return v
 
 
