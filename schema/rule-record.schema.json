@@ -152,6 +152,10 @@
           }
         }
       }
+    },
+    "agency": {
+      "type": "string",
+      "description": "The agency that administers the program or issues the rule."
     }
   },
   "$defs": {

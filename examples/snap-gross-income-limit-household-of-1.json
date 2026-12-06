@@ -4,6 +4,7 @@
   "title": "SNAP gross monthly income limit, household of 1 (48 States and DC)",
   "description": "The most a household of 1 can have in gross monthly income and still pass the SNAP gross income test, 130 percent of the poverty guideline.",
   "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
   "kind": "parameter",
   "unit": "cents",

@@ -4,6 +4,7 @@
   "title": "Federal EITC income ceiling, 3 or more qualifying children, filers not filing jointly",
   "description": "A filer with 3 or more qualifying children who does not file jointly can claim the EITC only when adjusted gross income is at or below the completed phaseout amount.",
   "program": "eitc",
+  "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
   "unit": "bool",

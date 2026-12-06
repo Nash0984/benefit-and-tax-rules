@@ -6,7 +6,7 @@ Each part of the format follows a published pattern, named in the last section, 
 
 ## 1. One file per rule, with its whole history
 
-A rule lives at `rules/<program>/<jurisdiction>/<rule-name>.json`, for example `rules/snap/US/gross-income-limit-household-of-1.json`. One file per rule keeps every change small and easy to review, the way OpenFisca keeps one file per parameter.
+A rule lives under the jurisdiction that issues it, then its program: `rules/<jurisdiction>/<program>/<rule-name>.json`. Federal rules sit under `rules/US/`, such as `rules/US/snap/gross-income-limit-household-of-1.json`, and each jurisdiction's own rules sit under its code, such as `rules/KY/tanf/`. One file per rule keeps every change small and easy to review, the way OpenFisca keeps one file per parameter. Section 10 compares this layout with PolicyEngine's and Code for America's.
 
 | Field | What it holds |
 |---|---|
@@ -14,6 +14,7 @@ A rule lives at `rules/<program>/<jurisdiction>/<rule-name>.json`, for example `
 | `id` | The rule's permanent name, such as `snap.gross-income-limit.household-of-1`. An id is never reused for another purpose |
 | `title`, `description` | Plain-language name and one or two sentences on what the rule does |
 | `program` | A code from `programs.json`, named with the words the regulations use |
+| `agency` | The agency that administers the program or issues the rule, such as USDA Food and Nutrition Service or the IRS |
 | `jurisdiction` | A code from `jurisdictions.json`: `US`, a State or territory, a tribal nation, a county or a city. Each jurisdiction names its parents, so a city rule can sit under a county and a State |
 | `kind` | `parameter` (a figure), `test` (a yes or no check), `computation` (a calculated amount), `deadline`, `gate`, `transition`, `permission` or `validation` |
 | `unit` | `cents`, `percent`, `count`, `days`, `months`, `bool`, `code`, `text`, `date` or `json` |
@@ -103,7 +104,26 @@ The rules are white label: every agency that deploys an app starts from the same
 
 In the database each part is a table: rules, rule versions, legal sources, worked examples, and the change log with who approved each change.
 
-## 10. The published patterns this follows
+## 10. How this compares with PolicyEngine and Code for America
+
+Both national civic tech organizations put a shared federal layer first and each jurisdiction's own rules on top. This format follows that pattern closely enough to point to, while keeping its own design where Graham's systems need more.
+
+| | PolicyEngine (`policyengine-us`) | Code for America (`vita-min`) | This format |
+|---|---|---|---|
+| Layout | Federal rules under the agency that sets them, such as `gov.usda.snap`; State rules under `gov.states.<code>`, such as `gov.states.ky.tax.income.rate` | One codebase runs GetYourRefund for federal returns and State File for State returns, with each State's own pieces kept apart (Arizona and New York today) | Federal rules under `rules/US/<program>/`, each jurisdiction's rules under `rules/<code>/<program>/`, with the administering agency named in every rule |
+| Dated values | A value history by date, with metadata and a source link | Each tax year's State forms and schemas kept by State | Every rule is a dated history; each version carries its own law |
+| Sources | Reference links on parameters | Official State schemas and forms | Citation, link, exact quote and its hash on every version |
+| Tests | Test cases run on every change | Automated tests in the codebase | Worked examples inside each rule, run on every change |
+
+Where this format goes further, on purpose:
+1. **Quotes and hashes:** each version quotes the law and stores a hash, so a changed source is caught.
+2. **Solver checks:** the logic is checked by Z3 for contradictions and overlaps, which neither project does.
+3. **White label editing:** each agency edits its own deployment, and every change is recorded and shown when it differs from the shared rules.
+4. **JSON in place of YAML:** the files are JSON, so the same file loads into a database table and checks against a JSON Schema.
+
+Following the same pattern as these partners is something we can point to. It is not a certification, and the format does not copy either project's files or code.
+
+## 11. The published patterns this follows
 
 | Part of the format | Pattern | Where it is published |
 |---|---|---|
@@ -116,6 +136,8 @@ In the database each part is a table: rules, rule versions, legal sources, worke
 | AI drafts, solver checks, applied to SNAP | University of Maryland study of CalFresh hearings, 2025: the solver matched the judges in 42 of 43 cases | https://arxiv.org/html/2512.12109v2 |
 | Machine check of every file | JSON Schema 2020-12 | https://json-schema.org/specification |
 | Release numbers | Semantic Versioning 2.0.0 | https://semver.org/ |
+| Federal layer with each State's rules on top | PolicyEngine US parameters | https://policyengine.github.io/policyengine.py/reference/parameters_us.html |
+| One codebase serving federal and each State's filing | Code for America vita-min | https://github.com/codeforamerica/vita-min |
 | Open, shared rules for benefit eligibility | Beeck Center, Georgetown, 2022 | https://beeckcenter.georgetown.edu/?p=7443 |
 
 No body certifies rules as code. These are the public patterns each part follows.
