@@ -24,7 +24,7 @@
         "expr": {
           "op": "lookupAddl",
           "table": "snap.param.tfp",
-          "addl": "snap.param.tfp_addl",
+          "addl": "snap.param.tfp-addl",
           "key": {
             "ref": "snap.hh"
           },
@@ -75,14 +75,14 @@
             {
               "op": "lookupAddl",
               "table": "snap.param.tfp",
-              "addl": "snap.param.tfp_addl",
+              "addl": "snap.param.tfp-addl",
               "key": {
                 "ref": "snap.hh"
               },
               "from": 8
             },
             {
-              "ref": "snap.param.tfp_18_plus"
+              "ref": "snap.param.tfp-18-plus"
             }
           ]
         }

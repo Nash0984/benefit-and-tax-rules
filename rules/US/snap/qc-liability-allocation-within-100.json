@@ -39,7 +39,7 @@
                   "fact": "v.new_investment_pct"
                 },
                 {
-                  "ref": "snap.qc.liability.max_investment_pct"
+                  "ref": "snap.qc.liability.max-investment-pct"
                 }
               ]
             },
@@ -50,7 +50,7 @@
                   "fact": "v.at_risk_pct"
                 },
                 {
-                  "ref": "qc.liability.at_risk_max_pct"
+                  "ref": "qc.liability.at-risk-max-pct"
                 }
               ]
             }

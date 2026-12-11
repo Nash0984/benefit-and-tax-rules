@@ -22,8 +22,8 @@
       "logic": {
         "expr": {
           "op": "lookupAddl",
-          "table": "snap.param.gross_limit",
-          "addl": "snap.param.gross_addl",
+          "table": "snap.param.gross-limit",
+          "addl": "snap.param.gross-addl",
           "key": {
             "ref": "snap.hh"
           },

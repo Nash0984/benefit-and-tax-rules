@@ -1,0 +1,1323 @@
+{
+  "format": "catalog/1",
+  "count": 102,
+  "programs": [
+    {
+      "id": "aca-marketplace",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "aca-premium-tax-credit",
+      "ruleCount": 12,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "aca-ptc",
+      "ruleCount": 9,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "accessibility",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "all-federal-benefit-programs",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "all-federal-programs",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "all-programs-receiving-fti",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "all-public-entity-programs",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "american-opportunity-tax-credit",
+      "ruleCount": 13,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "aotc",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "basic-health-program",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "case-lifecycle",
+      "ruleCount": 35,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "chicago-citykey",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "CHI"
+      ]
+    },
+    {
+      "id": "chicago-emergency-aid",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "CHI"
+      ]
+    },
+    {
+      "id": "chicago-utility-billing-relief",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "CHI"
+      ]
+    },
+    {
+      "id": "child-and-adult-care-food-program",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "child-and-dependent-care-credit",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "child-care-assistance-ccdf",
+      "ruleCount": 207,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AS",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "GU",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MP",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "NYC",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PHL",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VI",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "child-support-iv-d",
+      "ruleCount": 7,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "child-tax-credit",
+      "ruleCount": 31,
+      "jurisdictions": [
+        "CA",
+        "US"
+      ]
+    },
+    {
+      "id": "child-tax-credit-and-credit-for-other-dependents",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "chip",
+      "ruleCount": 107,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PHL",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "colorado-public-benefits",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "community-eligibility-provision",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "cook-county-disability-exemption",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "CHI",
+        "COOK"
+      ]
+    },
+    {
+      "id": "cook-county-homeowner-exemption",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "CHI",
+        "COOK"
+      ]
+    },
+    {
+      "id": "cook-county-senior-exemption",
+      "ruleCount": 8,
+      "jurisdictions": [
+        "CHI",
+        "COOK"
+      ]
+    },
+    {
+      "id": "cook-county-senior-freeze",
+      "ruleCount": 9,
+      "jurisdictions": [
+        "CHI",
+        "COOK"
+      ]
+    },
+    {
+      "id": "cross-program-enrollment",
+      "ruleCount": 51,
+      "jurisdictions": [
+        "AK",
+        "CA",
+        "DC",
+        "HI",
+        "MI",
+        "PA",
+        "US",
+        "UT",
+        "VA"
+      ]
+    },
+    {
+      "id": "csfp",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "dependent-care-flexible-spending-arrangement",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "earned-income-tax-credit",
+      "ruleCount": 446,
+      "jurisdictions": [
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "HI",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MT",
+        "NE",
+        "NJ",
+        "NM",
+        "NY",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "US",
+        "UT",
+        "VA",
+        "VT",
+        "WA",
+        "WI"
+      ]
+    },
+    {
+      "id": "education-credit",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "eitc",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "eitc-ctc-aotc-adoption-credit",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "emergency-medicaid-for-non-qualified-immigrants",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "emergency-rental-and-utility-shutoff-protections",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "fair-hearings",
+      "ruleCount": 17,
+      "jurisdictions": [
+        "CA",
+        "DC",
+        "FL",
+        "IL",
+        "IN",
+        "MD",
+        "ME",
+        "MI",
+        "NM",
+        "NY",
+        "OH",
+        "PA",
+        "PHL",
+        "TX",
+        "US",
+        "UT",
+        "VA"
+      ]
+    },
+    {
+      "id": "fdpir",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "AK",
+        "US"
+      ]
+    },
+    {
+      "id": "federal-agency-ai-use",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "federal-poverty-guidelines",
+      "ruleCount": 25,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "federal-poverty-guidelines-used-by-medicaid-chip-msp-lis-marketplace",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "fema-individuals-and-households-program",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "foster-care-and-adoption-assistance-iv-e",
+      "ruleCount": 60,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AS",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "GU",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MP",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VI",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "general-assistance",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "head-start-and-early-head-start",
+      "ruleCount": 8,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "hhs-funded-programs",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "hud-homeless-assistance-and-home-mckinney-vento-esg-coc-home",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "hud-housing-choice-voucher",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "hud-project-based-section-8-section-202-and-section-811",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "hud-public-housing",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
+      "ruleCount": 13,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "idea-part-c-early-intervention",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "lifeline",
+      "ruleCount": 22,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "lifetime-learning-credit",
+      "ruleCount": 9,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "liheap",
+      "ruleCount": 326,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "NYC",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PHL",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "llc",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "medicaid",
+      "ruleCount": 726,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AS",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "GU",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MP",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "NYC",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VI",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "medicaid-tanf-snap",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "medicare",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "medicare-eligibility-and-enrollment",
+      "ruleCount": 13,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "medicare-savings-programs",
+      "ruleCount": 8,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "national-school-lunch-program",
+      "ruleCount": 15,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "notices",
+      "ruleCount": 30,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "part-d-low-income-subsidy",
+      "ruleCount": 7,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "philadelphia-basic-systems-repair-program",
+      "ruleCount": 14,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-city-id",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-city-program",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "philadelphia-homestead-exemption",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-longtime-owner-occupants-program",
+      "ruleCount": 7,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-property-tax-freeze",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-splash-utility-assistance",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-utility-emergency-services-fund",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "philadelphia-wage-tax-refund",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "PHL"
+      ]
+    },
+    {
+      "id": "policy-parameters",
+      "ruleCount": 140,
+      "jurisdictions": [
+        "CA",
+        "DC",
+        "NM",
+        "NY",
+        "NYC",
+        "PA",
+        "PHL",
+        "PR",
+        "TX",
+        "US",
+        "VA"
+      ]
+    },
+    {
+      "id": "policy-snapshot",
+      "ruleCount": 37,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "refugee-cash-and-medical-assistance",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "regulatory-constants",
+      "ruleCount": 19,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "saver-s-credit",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "saver-s-credit-and-saver-s-match",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "school-breakfast-program",
+      "ruleCount": 4,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "section-8-housing-choice-voucher",
+      "ruleCount": 20,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "sfmnp",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "ship",
+      "ruleCount": 1,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "snap",
+      "ruleCount": 2568,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AS",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "GU",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MP",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "NYC",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PHL",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VI",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "snap-qc",
+      "ruleCount": 10,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "social-security-oasdi-and-ssdi",
+      "ruleCount": 11,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "special-milk-program",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "ssi",
+      "ruleCount": 109,
+      "jurisdictions": [
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "CO",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "IL",
+        "IN",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "MI",
+        "MN",
+        "MO",
+        "NC",
+        "NJ",
+        "NM",
+        "NY",
+        "OH",
+        "OR",
+        "PA",
+        "SC",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "WA",
+        "WI",
+        "WV"
+      ]
+    },
+    {
+      "id": "state-and-local-refundable-tax-credits",
+      "ruleCount": 42,
+      "jurisdictions": [
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "HI",
+        "IA",
+        "IL",
+        "IN",
+        "KS",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MT",
+        "NE",
+        "NJ",
+        "NM",
+        "NY",
+        "NYC",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PR",
+        "RI",
+        "SC",
+        "UT",
+        "VA",
+        "VT",
+        "WA",
+        "WI"
+      ]
+    },
+    {
+      "id": "state-median-income",
+      "ruleCount": 64,
+      "jurisdictions": [
+        "CA",
+        "DC",
+        "IL",
+        "NM",
+        "NY",
+        "PA",
+        "US",
+        "VA"
+      ]
+    },
+    {
+      "id": "summer-ebt",
+      "ruleCount": 30,
+      "jurisdictions": [
+        "AK",
+        "AS",
+        "GU",
+        "HI",
+        "MP",
+        "PR",
+        "US",
+        "VI"
+      ]
+    },
+    {
+      "id": "summer-food-service-program",
+      "ruleCount": 3,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "tanf",
+      "ruleCount": 852,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "tax-credits",
+      "ruleCount": 8,
+      "jurisdictions": [
+        "PA",
+        "US"
+      ]
+    },
+    {
+      "id": "tax-credits-vita",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "tax-pa40",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "PA",
+        "PHL"
+      ]
+    },
+    {
+      "id": "tefap",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "unemployment-insurance",
+      "ruleCount": 165,
+      "jurisdictions": [
+        "AK",
+        "AL",
+        "AR",
+        "AZ",
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "FL",
+        "GA",
+        "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
+        "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
+        "NM",
+        "NV",
+        "NY",
+        "OH",
+        "OK",
+        "OR",
+        "PA",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
+        "US",
+        "UT",
+        "VA",
+        "VI",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
+      ]
+    },
+    {
+      "id": "volunteer-income-tax-assistance",
+      "ruleCount": 8,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "weatherization-assistance-program",
+      "ruleCount": 6,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
+      "id": "wic",
+      "ruleCount": 46,
+      "jurisdictions": [
+        "AK",
+        "DC",
+        "HI",
+        "MD",
+        "NM",
+        "PA",
+        "US",
+        "VA"
+      ]
+    }
+  ]
+}

@@ -39,7 +39,7 @@
                   "fact": "v.caseload_growth_pct"
                 },
                 {
-                  "ref": "qc.goodcause.caseload_growth_min_pct"
+                  "ref": "qc.goodcause.caseload-growth-min-pct"
                 }
               ]
             },

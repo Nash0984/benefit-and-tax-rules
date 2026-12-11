@@ -49,7 +49,7 @@
                   "fact": "countableIncomePercentOfFPL"
                 },
                 {
-                  "ref": "medicaid.mn.income_limit_percent.parent_caretaker"
+                  "ref": "medicaid.mn.income-limit-percent.parent-caretaker"
                 }
               ]
             }

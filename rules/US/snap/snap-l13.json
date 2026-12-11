@@ -22,7 +22,7 @@
       "logic": {
         "expr": {
           "op": "lookup",
-          "table": "snap.param.std_ded",
+          "table": "snap.param.std-ded",
           "key": {
             "ref": "snap.hh"
           },

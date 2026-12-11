@@ -32,7 +32,7 @@
               "fact": "hh.single_game_cash_prize_share_cents"
             },
             {
-              "ref": "snap.param.resource_limit_ed"
+              "ref": "snap.param.resource-limit-ed"
             }
           ]
         }

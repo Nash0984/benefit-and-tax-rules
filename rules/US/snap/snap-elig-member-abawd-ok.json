@@ -33,7 +33,7 @@
           "op": "or",
           "args": [
             {
-              "ref": "snap.elig.member.abawd_exempt"
+              "ref": "snap.elig.member.abawd-exempt"
             },
             {
               "fact": "m.meets_abawd_work_or_program"
@@ -45,7 +45,7 @@
                   "fact": "m.countable_months_in_window"
                 },
                 {
-                  "ref": "snap.abawd.countable_months"
+                  "ref": "snap.abawd.countable-months"
                 }
               ]
             }

@@ -49,7 +49,7 @@
                   "fact": "countableIncomePercentOfFPL"
                 },
                 {
-                  "ref": "chip.mn.income_limit_percent.fcep"
+                  "ref": "chip.mn.income-limit-percent.fcep"
                 }
               ]
             }

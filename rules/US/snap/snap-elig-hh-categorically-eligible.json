@@ -61,7 +61,7 @@
                   "op": "and",
                   "args": [
                     {
-                      "ref": "snap.opt.broad_based_categorical_eligibility"
+                      "ref": "snap.opt.broad-based-categorical-eligibility"
                     },
                     {
                       "fact": "hh.all_members_receive_qualifying_tanf_services"

@@ -32,7 +32,7 @@
               "fact": "rental_mgmt_hours_per_week"
             },
             {
-              "ref": "snap.income.rental_active_mgmt_hours"
+              "ref": "snap.income.rental-active-mgmt-hours"
             }
           ]
         }

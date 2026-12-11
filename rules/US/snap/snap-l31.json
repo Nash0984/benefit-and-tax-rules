@@ -22,8 +22,8 @@
       "logic": {
         "expr": {
           "op": "lookupAddl",
-          "table": "snap.param.net_limit",
-          "addl": "snap.param.net_addl",
+          "table": "snap.param.net-limit",
+          "addl": "snap.param.net-addl",
           "key": {
             "ref": "snap.hh"
           },

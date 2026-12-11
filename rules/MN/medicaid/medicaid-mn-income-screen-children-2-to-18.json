@@ -49,7 +49,7 @@
                   "fact": "countableIncomePercentOfFPL"
                 },
                 {
-                  "ref": "medicaid.mn.income_limit_percent.children_2_to_18"
+                  "ref": "medicaid.mn.income-limit-percent.children-2-to-18"
                 }
               ]
             }

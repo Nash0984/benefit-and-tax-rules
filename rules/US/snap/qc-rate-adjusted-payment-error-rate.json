@@ -23,10 +23,10 @@
           "op": "add",
           "args": [
             {
-              "ref": "qc.rate.adjusted_overpayment_rate"
+              "ref": "qc.rate.adjusted-overpayment-rate"
             },
             {
-              "ref": "qc.rate.adjusted_underpayment_rate"
+              "ref": "qc.rate.adjusted-underpayment-rate"
             }
           ]
         }

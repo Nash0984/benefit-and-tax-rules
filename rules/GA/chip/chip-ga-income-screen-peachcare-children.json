@@ -49,7 +49,7 @@
                   "fact": "countableIncomePercentOfFPL"
                 },
                 {
-                  "ref": "chip.ga.income_limit_percent.peachcare_children"
+                  "ref": "chip.ga.income-limit-percent.peachcare-children"
                 }
               ]
             }

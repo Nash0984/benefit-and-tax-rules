@@ -52,7 +52,8 @@
           "url": "https://wic.health.pa.gov/pawic/documents/PoliciesAndProcedures/3.06%20Program%20Eligibility.pdf",
           "locator": "Section C.5.h",
           "quote": "Children’s Health Insurance Program (CHIP) does not make a participant or family adjunctively eligible.",
-          "role": "sets"
+          "role": "sets",
+          "quote_sha256": "bf8217b4fa3289079d39181868fe3f31779b06905b73929bcdb8a62151a25d8e"
         }
       ],
       "evidence": {

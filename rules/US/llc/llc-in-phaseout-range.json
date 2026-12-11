@@ -94,10 +94,10 @@
                       ]
                     },
                     {
-                      "ref": "education_credit.income_phaseout.joint_start"
+                      "ref": "education-credit.income-phaseout.joint-start"
                     },
                     {
-                      "ref": "education_credit.income_phaseout.single_start"
+                      "ref": "education-credit.income-phaseout.single-start"
                     }
                   ]
                 }
@@ -122,10 +122,10 @@
                       ]
                     },
                     {
-                      "ref": "education_credit.income_phaseout.joint_end"
+                      "ref": "education-credit.income-phaseout.joint-end"
                     },
                     {
-                      "ref": "education_credit.income_phaseout.single_end"
+                      "ref": "education-credit.income-phaseout.single-end"
                     }
                   ]
                 }
@@ -237,10 +237,10 @@
                       ]
                     },
                     {
-                      "ref": "education_credit.income_phaseout.joint_start"
+                      "ref": "education-credit.income-phaseout.joint-start"
                     },
                     {
-                      "ref": "education_credit.income_phaseout.single_start"
+                      "ref": "education-credit.income-phaseout.single-start"
                     }
                   ]
                 }
@@ -265,10 +265,10 @@
                       ]
                     },
                     {
-                      "ref": "education_credit.income_phaseout.joint_end"
+                      "ref": "education-credit.income-phaseout.joint-end"
                     },
                     {
-                      "ref": "education_credit.income_phaseout.single_end"
+                      "ref": "education-credit.income-phaseout.single-end"
                     }
                   ]
                 }

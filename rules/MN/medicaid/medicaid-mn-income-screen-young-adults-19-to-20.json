@@ -49,7 +49,7 @@
                   "fact": "countableIncomePercentOfFPL"
                 },
                 {
-                  "ref": "medicaid.mn.income_limit_percent.young_adults_19_to_20"
+                  "ref": "medicaid.mn.income-limit-percent.young-adults-19-to-20"
                 }
               ]
             }

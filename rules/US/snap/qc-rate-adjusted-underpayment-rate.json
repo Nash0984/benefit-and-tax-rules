@@ -47,7 +47,7 @@
                   "fact": "v.sample_completion_pct"
                 },
                 {
-                  "ref": "qc.rate.completion_adjust_threshold"
+                  "ref": "qc.rate.completion-adjust-threshold"
                 }
               ]
             },

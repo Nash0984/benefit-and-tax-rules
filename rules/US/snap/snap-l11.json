@@ -24,7 +24,7 @@
           "op": "if",
           "args": [
             {
-              "ref": "snap.opt.round_income_to_dollar"
+              "ref": "snap.opt.round-income-to-dollar"
             },
             {
               "op": "pct",
@@ -32,7 +32,7 @@
                 "ref": "snap.l1"
               },
               "rate": {
-                "ref": "snap.param.earned_ded_pct"
+                "ref": "snap.param.earned-ded-pct"
               },
               "mode": "half-up",
               "step": 100
@@ -43,7 +43,7 @@
                 "ref": "snap.l1"
               },
               "rate": {
-                "ref": "snap.param.earned_ded_pct"
+                "ref": "snap.param.earned-ded-pct"
               },
               "mode": "half-up",
               "step": 1

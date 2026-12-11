@@ -50,7 +50,7 @@
                       "fact": "hh.monthly_gross_income"
                     },
                     {
-                      "ref": "snap.exp.gross_income_max"
+                      "ref": "snap.exp.gross-income-max"
                     }
                   ]
                 },
@@ -61,7 +61,7 @@
                       "fact": "hh.liquid_resources"
                     },
                     {
-                      "ref": "snap.exp.liquid_resources_max"
+                      "ref": "snap.exp.liquid-resources-max"
                     }
                   ]
                 }
@@ -80,7 +80,7 @@
                       "fact": "hh.liquid_resources"
                     },
                     {
-                      "ref": "snap.exp.liquid_resources_max"
+                      "ref": "snap.exp.liquid-resources-max"
                     }
                   ]
                 }

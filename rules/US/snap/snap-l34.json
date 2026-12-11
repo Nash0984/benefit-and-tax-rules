@@ -42,10 +42,10 @@
                   "op": "lt",
                   "args": [
                     {
-                      "ref": "snap.l34_calc"
+                      "ref": "snap.l34-calc"
                     },
                     {
-                      "ref": "snap.param.initial_month_min"
+                      "ref": "snap.param.initial-month-min"
                     }
                   ]
                 }
@@ -82,20 +82,20 @@
                       "op": "lt",
                       "args": [
                         {
-                          "ref": "snap.l34_calc"
+                          "ref": "snap.l34-calc"
                         },
                         {
-                          "ref": "snap.param.min_benefit"
+                          "ref": "snap.param.min-benefit"
                         }
                       ]
                     }
                   ]
                 },
                 {
-                  "ref": "snap.param.min_benefit"
+                  "ref": "snap.param.min-benefit"
                 },
                 {
-                  "ref": "snap.l34_calc"
+                  "ref": "snap.l34-calc"
                 }
               ]
             }

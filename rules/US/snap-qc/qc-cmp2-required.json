@@ -47,7 +47,7 @@
               "op": "gt",
               "args": [
                 {
-                  "ref": "qc.cmp1_diff"
+                  "ref": "qc.cmp1-diff"
                 },
                 {
                   "fact": "tol"

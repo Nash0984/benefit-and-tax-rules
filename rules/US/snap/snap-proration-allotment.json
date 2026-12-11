@@ -30,7 +30,7 @@
                   "ref": "snap.proration.rounded"
                 },
                 {
-                  "ref": "snap.param.initial_month_min"
+                  "ref": "snap.param.initial-month-min"
                 }
               ]
             },

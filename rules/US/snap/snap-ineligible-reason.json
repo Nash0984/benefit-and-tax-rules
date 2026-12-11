@@ -24,14 +24,14 @@
           "op": "if",
           "args": [
             {
-              "ref": "snap.gross_fail"
+              "ref": "snap.gross-fail"
             },
             "Gross income (line 9) exceeds limit (line 10)",
             {
               "op": "if",
               "args": [
                 {
-                  "ref": "snap.net_fail"
+                  "ref": "snap.net-fail"
                 },
                 "Net income (line 30) exceeds limit (line 31)",
                 {

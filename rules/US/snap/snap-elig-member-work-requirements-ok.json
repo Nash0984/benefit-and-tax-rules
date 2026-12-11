@@ -92,7 +92,7 @@
               ]
             },
             {
-              "ref": "snap.elig.member.work_exempt"
+              "ref": "snap.elig.member.work-exempt"
             },
             {
               "op": "not",

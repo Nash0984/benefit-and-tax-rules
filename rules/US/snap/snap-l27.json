@@ -21,7 +21,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "ref": "snap.param.shelter_cap"
+          "ref": "snap.param.shelter-cap"
         }
       },
       "legal_basis": [

@@ -24,16 +24,16 @@
           "op": "and",
           "args": [
             {
-              "ref": "snap.elig.hh.state_resident"
+              "ref": "snap.elig.hh.state-resident"
             },
             {
               "ref": "snap.elig.hh.cooperates"
             },
             {
-              "ref": "snap.elig.hh.no_asset_transfer"
+              "ref": "snap.elig.hh.no-asset-transfer"
             },
             {
-              "ref": "snap.elig.hh.resources_ok"
+              "ref": "snap.elig.hh.resources-ok"
             }
           ]
         }

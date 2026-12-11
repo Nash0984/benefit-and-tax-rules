@@ -1,0 +1,91 @@
+#!/usr/bin/env python3
+"""Generate programs.json, jurisdictions.json, and facts.json from rules/."""
+from __future__ import annotations
+
+import json
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def collect_facts(node, out: set[str]) -> None:
+    if isinstance(node, list):
+        for item in node:
+            collect_facts(item, out)
+    elif isinstance(node, dict):
+        if isinstance(node.get("fact"), str):
+            out.add(node["fact"])
+        for v in node.values():
+            collect_facts(v, out)
+
+
+def main() -> None:
+    programs: dict[str, dict] = {}
+    jurisdictions: dict[str, dict] = {}
+    facts: dict[str, dict] = {}
+
+    for path in sorted(ROOT.glob("rules/*/*/*.json")):
+        rec = json.loads(path.read_text(encoding="utf-8"))
+        prog = rec.get("program")
+        juris = rec.get("jurisdiction")
+        rid = rec.get("id")
+        if prog:
+            entry = programs.setdefault(prog, {"id": prog, "ruleCount": 0, "jurisdictions": set()})
+            entry["ruleCount"] += 1
+            if juris:
+                entry["jurisdictions"].add(juris)
+        if juris:
+            entry = jurisdictions.setdefault(juris, {"id": juris, "ruleCount": 0, "programs": set()})
+            entry["ruleCount"] += 1
+            if prog:
+                entry["programs"].add(prog)
+
+        fact_units: dict[str, set[str]] = defaultdict(set)
+        for inp in rec.get("inputs") or []:
+            f = inp.get("fact")
+            u = inp.get("unit")
+            if isinstance(f, str):
+                if isinstance(u, str) and u != "see facts.json":
+                    fact_units[f].add(u)
+                else:
+                    fact_units.setdefault(f, set())
+        for v in rec.get("versions") or []:
+            used: set[str] = set()
+            collect_facts(v.get("logic"), used)
+            for f in used:
+                fact_units.setdefault(f, set())
+
+        for f, units in fact_units.items():
+            entry = facts.setdefault(f, {"id": f, "units": set(), "programs": set(), "ruleCount": 0})
+            entry["units"].update(units)
+            if prog:
+                entry["programs"].add(prog)
+            entry["ruleCount"] += 1
+
+    prog_list = [
+        {"id": v["id"], "ruleCount": v["ruleCount"], "jurisdictions": sorted(v["jurisdictions"])}
+        for _, v in sorted(programs.items())
+    ]
+    juris_list = [
+        {"id": v["id"], "ruleCount": v["ruleCount"], "programs": sorted(v["programs"])}
+        for _, v in sorted(jurisdictions.items())
+    ]
+    fact_list = [
+        {
+            "id": v["id"],
+            "unit": sorted(v["units"])[0] if len(v["units"]) == 1 else (sorted(v["units"]) if v["units"] else "unspecified"),
+            "programs": sorted(v["programs"]),
+            "ruleCount": v["ruleCount"],
+        }
+        for _, v in sorted(facts.items())
+    ]
+
+    (ROOT / "programs.json").write_text(json.dumps({"format": "catalog/1", "count": len(prog_list), "programs": prog_list}, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "jurisdictions.json").write_text(json.dumps({"format": "catalog/1", "count": len(juris_list), "jurisdictions": juris_list}, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "facts.json").write_text(json.dumps({"format": "catalog/1", "count": len(fact_list), "facts": fact_list}, indent=2) + "\n", encoding="utf-8")
+    print(f"Generated catalogs: {len(prog_list)} programs, {len(juris_list)} jurisdictions, {len(fact_list)} facts.")
+
+
+if __name__ == "__main__":
+    main()

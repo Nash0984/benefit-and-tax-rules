@@ -38,7 +38,7 @@
                 "ref": "snap.l22"
               },
               "rate": {
-                "ref": "snap.param.shelter_threshold_pct"
+                "ref": "snap.param.shelter-threshold-pct"
               },
               "mode": "half-up"
             },

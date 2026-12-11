@@ -39,7 +39,7 @@
                   "fact": "v.consecutive_years_over"
                 },
                 {
-                  "ref": "snap.qc.liability.consecutive_years"
+                  "ref": "snap.qc.liability.consecutive-years"
                 }
               ]
             },
@@ -50,7 +50,7 @@
                   "fact": "v.probability_over_trigger_pct"
                 },
                 {
-                  "ref": "qc.liability.confidence_pct"
+                  "ref": "qc.liability.confidence-pct"
                 }
               ]
             }

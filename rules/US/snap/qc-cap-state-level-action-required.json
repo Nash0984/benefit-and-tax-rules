@@ -55,7 +55,7 @@
                   "fact": "v.payment_error_rate_pct"
                 },
                 {
-                  "ref": "qc.cap.payment_error_trigger_pct"
+                  "ref": "qc.cap.payment-error-trigger-pct"
                 }
               ]
             },
@@ -66,7 +66,7 @@
                   "fact": "v.negative_error_rate_pct"
                 },
                 {
-                  "ref": "qc.cap.negative_error_trigger_pct"
+                  "ref": "qc.cap.negative-error-trigger-pct"
                 }
               ]
             },
@@ -77,7 +77,7 @@
                   "fact": "v.active_not_complete_pct"
                 },
                 {
-                  "ref": "qc.cap.not_complete_trigger_pct"
+                  "ref": "qc.cap.not-complete-trigger-pct"
                 }
               ]
             },
@@ -88,7 +88,7 @@
                   "fact": "v.negative_not_complete_pct"
                 },
                 {
-                  "ref": "qc.cap.not_complete_trigger_pct"
+                  "ref": "qc.cap.not-complete-trigger-pct"
                 }
               ]
             },

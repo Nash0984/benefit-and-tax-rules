@@ -24,7 +24,7 @@
           "op": "if",
           "args": [
             {
-              "ref": "snap.opt.round_income_to_dollar"
+              "ref": "snap.opt.round-income-to-dollar"
             },
             {
               "op": "pct",

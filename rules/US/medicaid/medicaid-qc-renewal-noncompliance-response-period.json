@@ -49,7 +49,7 @@
                           "fact": "days_from_notice_to_deadline"
                         },
                         {
-                          "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                          "ref": "medicaid.qc.renewal.noncompliance.receipt-days"
                         }
                       ]
                     },
@@ -57,7 +57,7 @@
                   ]
                 },
                 {
-                  "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                  "ref": "medicaid.qc.renewal.noncompliance.response-days"
                 }
               ]
             },
@@ -82,12 +82,12 @@
                           "fact": "days_from_notice_to_action"
                         },
                         {
-                          "ref": "medicaid.qc.renewal.noncompliance.receipt_days"
+                          "ref": "medicaid.qc.renewal.noncompliance.receipt-days"
                         }
                       ]
                     },
                     {
-                      "ref": "medicaid.qc.renewal.noncompliance.response_days"
+                      "ref": "medicaid.qc.renewal.noncompliance.response-days"
                     }
                   ]
                 }

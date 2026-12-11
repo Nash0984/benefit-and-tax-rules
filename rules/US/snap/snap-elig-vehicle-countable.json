@@ -61,7 +61,7 @@
                           "fact": "v.fair_market_value"
                         },
                         {
-                          "ref": "snap.param.vehicle_fmv_threshold"
+                          "ref": "snap.param.vehicle-fmv-threshold"
                         }
                       ]
                     }
@@ -81,7 +81,7 @@
                               "fact": "v.fair_market_value"
                             },
                             {
-                              "ref": "snap.param.vehicle_fmv_threshold"
+                              "ref": "snap.param.vehicle-fmv-threshold"
                             }
                           ]
                         }

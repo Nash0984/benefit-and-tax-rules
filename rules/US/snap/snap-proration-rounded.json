@@ -43,7 +43,7 @@
                       "fact": "full_allotment_cents"
                     },
                     {
-                      "ref": "snap.proration.days_remaining"
+                      "ref": "snap.proration.days-remaining"
                     }
                   ]
                 },

@@ -65,7 +65,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.joint",
+                      "table": "federal.eitc.agi-limit.joint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -73,7 +73,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "table": "federal.eitc.agi-limit.nonjoint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -90,7 +90,7 @@
                   "fact": "investmentIncomeCents"
                 },
                 {
-                  "ref": "federal.eitc.investment_income_limit"
+                  "ref": "federal.eitc.investment-income-limit"
                 }
               ]
             }
@@ -163,7 +163,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.joint",
+                      "table": "federal.eitc.agi-limit.joint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -171,7 +171,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "table": "federal.eitc.agi-limit.nonjoint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -188,7 +188,7 @@
                   "fact": "investmentIncomeCents"
                 },
                 {
-                  "ref": "federal.eitc.investment_income_limit"
+                  "ref": "federal.eitc.investment-income-limit"
                 }
               ]
             }
@@ -261,7 +261,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.joint",
+                      "table": "federal.eitc.agi-limit.joint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -269,7 +269,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "table": "federal.eitc.agi-limit.nonjoint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -286,7 +286,7 @@
                   "fact": "investmentIncomeCents"
                 },
                 {
-                  "ref": "federal.eitc.investment_income_limit"
+                  "ref": "federal.eitc.investment-income-limit"
                 }
               ]
             }
@@ -359,7 +359,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.joint",
+                      "table": "federal.eitc.agi-limit.joint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -367,7 +367,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "table": "federal.eitc.agi-limit.nonjoint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -384,7 +384,7 @@
                   "fact": "investmentIncomeCents"
                 },
                 {
-                  "ref": "federal.eitc.investment_income_limit"
+                  "ref": "federal.eitc.investment-income-limit"
                 }
               ]
             }
@@ -457,7 +457,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.joint",
+                      "table": "federal.eitc.agi-limit.joint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -465,7 +465,7 @@
                     },
                     {
                       "op": "lookup",
-                      "table": "federal.eitc.agi_limit.nonjoint",
+                      "table": "federal.eitc.agi-limit.nonjoint",
                       "key": {
                         "fact": "qualifyingChildrenCount"
                       },
@@ -482,7 +482,7 @@
                   "fact": "investmentIncomeCents"
                 },
                 {
-                  "ref": "federal.eitc.investment_income_limit"
+                  "ref": "federal.eitc.investment-income-limit"
                 }
               ]
             }

@@ -43,7 +43,7 @@
                       "ref": "snap.l14"
                     },
                     {
-                      "ref": "snap.param.medical_threshold"
+                      "ref": "snap.param.medical-threshold"
                     }
                   ]
                 }

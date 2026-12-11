@@ -26,7 +26,7 @@
             "ref": "snap.l30"
           },
           "rate": {
-            "ref": "snap.param.net_income_pct"
+            "ref": "snap.param.net-income-pct"
           },
           "mode": "ceil",
           "step": 100

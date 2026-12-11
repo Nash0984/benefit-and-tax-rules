@@ -63,7 +63,7 @@
                   "fact": "m.age"
                 },
                 {
-                  "ref": "snap.abawd.age_under_exempt"
+                  "ref": "snap.abawd.age-under-exempt"
                 }
               ]
             },
@@ -74,7 +74,7 @@
                   "fact": "m.age"
                 },
                 {
-                  "ref": "snap.abawd.age_over_exempt"
+                  "ref": "snap.abawd.age-over-exempt"
                 }
               ]
             },
@@ -94,7 +94,7 @@
                       "fact": "m.youngest_dependent_child_age"
                     },
                     {
-                      "ref": "snap.abawd.dependent_child_age"
+                      "ref": "snap.abawd.dependent-child-age"
                     }
                   ]
                 }

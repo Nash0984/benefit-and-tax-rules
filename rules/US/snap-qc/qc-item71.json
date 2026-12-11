@@ -69,7 +69,7 @@
                       "op": "not",
                       "args": [
                         {
-                          "ref": "qc.cmp2_required"
+                          "ref": "qc.cmp2-required"
                         }
                       ]
                     },
@@ -105,10 +105,10 @@
                                   "op": "eq",
                                   "args": [
                                     {
-                                      "ref": "qc.cmp1_diff"
+                                      "ref": "qc.cmp1-diff"
                                     },
                                     {
-                                      "ref": "qc.cmp2_diff"
+                                      "ref": "qc.cmp2-diff"
                                     }
                                   ]
                                 },
@@ -120,10 +120,10 @@
                                       "op": "lt",
                                       "args": [
                                         {
-                                          "ref": "qc.cmp2_diff"
+                                          "ref": "qc.cmp2-diff"
                                         },
                                         {
-                                          "ref": "qc.cmp1_diff"
+                                          "ref": "qc.cmp1-diff"
                                         }
                                       ]
                                     },

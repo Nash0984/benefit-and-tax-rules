@@ -27,7 +27,7 @@
               "op": "not",
               "args": [
                 {
-                  "ref": "snap.gross_fail"
+                  "ref": "snap.gross-fail"
                 }
               ]
             },
@@ -35,7 +35,7 @@
               "op": "not",
               "args": [
                 {
-                  "ref": "snap.net_fail"
+                  "ref": "snap.net-fail"
                 }
               ]
             },
@@ -58,7 +58,7 @@
                       "op": "le",
                       "args": [
                         {
-                          "ref": "snap.l34_calc"
+                          "ref": "snap.l34-calc"
                         },
                         0
                       ]
