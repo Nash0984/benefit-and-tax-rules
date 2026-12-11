@@ -27,7 +27,7 @@
   "versions": [
     {
       "effective": {
-        "from": "1998-08-04"
+        "from": "2024-03-09"
       },
       "status": "draft",
       "logic": {
@@ -80,7 +80,7 @@
           "document_type": "notice",
           "retrieved_at": "2026-12-11",
           "document_sha256": "c81abfa3d605279162af4d57c56522f490a71cb66c7917640af7d450e35748ad",
-          "role_note": "Sets the start of this version."
+          "role_note": "Date from which HHS treats LIHEAP as a Federal public benefit. Not the start of this version."
         },
         {
           "citation": "8 U.S.C. 1641(b)",
@@ -182,6 +182,18 @@
           "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8"
         },
         {
+          "citation": "8 U.S.C. 1641, source credit",
+          "locator": "Source credit, last amendment",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+          "role": "changes",
+          "quote": "Pub. L. 118-42, div. G, title II, § 209(f)(3) , Mar. 9, 2024",
+          "quote_sha256": "ce06b0cd192368cf3a151876fd57d2f0b19b2fa1bb0430f6e9ca386286366adb",
+          "document_type": "statute",
+          "retrieved_at": "2026-12-11",
+          "document_sha256": "e07194c629841e1f9548677f5a0a8fb53163d3e20eeec7484c8828293be5b1e8",
+          "role_note": "The last amendment named in the source credit. It sets the start of this version; earlier wording is not recorded."
+        },
+        {
           "citation": "8 U.S.C. 1641(c)(1)(B)",
           "locator": "8 U.S.C. 1641(c)(1)(B)",
           "url": "https://uscode.house.gov/us/usc/t8/s1641/",
@@ -208,7 +220,7 @@
           "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
         }
       },
-      "notes": "HHS identified LIHEAP as a Federal public benefit in a notice effective 1998-08-04, which applies 8 U.S.C. 1611(a) to it. The notice says that benefits not provided to an individual, household or family unit, such as weatherization of multi-unit buildings, are not Federal public benefits; this rule covers the household benefits only. 8 U.S.C. 1611(b) lists exceptions that this rule does not model. The qualified_alien fact is the 8 U.S.C. 1641(b) list; battered aliens under 1641(c) are a separate input. Texts read from uscode.house.gov (current through Public Law 119-154, 2026-12-02) and govinfo.gov."
+      "notes": "HHS identified LIHEAP as a Federal public benefit in a notice effective 1998-08-04, which applies 8 U.S.C. 1611(a) to it. This version starts 2024-03-09, the last amendment named in the source credit of 8 U.S.C. 1641, because the quoted text of section 1641 reached its current form then; earlier wording is not recorded. The notice says that benefits not provided to an individual, household or family unit, such as weatherization of multi-unit buildings, are not Federal public benefits; this rule covers the household benefits only. 8 U.S.C. 1611(b) lists exceptions that this rule does not model. The qualified_alien fact is the 8 U.S.C. 1641(b) list; battered aliens under 1641(c) are a separate input. Texts read from uscode.house.gov (current through Public Law 119-154, 2026-12-02) and govinfo.gov."
     }
   ],
   "tests": [
@@ -217,8 +229,8 @@
       "on": "2026-12-11",
       "facts": {
         "battered_alien_with_approved_or_prima_facie_petition": false,
-        "us_citizen_or_national": true,
-        "qualified_alien": false
+        "qualified_alien": false,
+        "us_citizen_or_national": true
       },
       "expect": true
     },
@@ -227,8 +239,8 @@
       "on": "2026-12-11",
       "facts": {
         "battered_alien_with_approved_or_prima_facie_petition": false,
-        "us_citizen_or_national": false,
-        "qualified_alien": true
+        "qualified_alien": true,
+        "us_citizen_or_national": false
       },
       "expect": true
     },
@@ -237,8 +249,8 @@
       "on": "2026-12-11",
       "facts": {
         "battered_alien_with_approved_or_prima_facie_petition": false,
-        "us_citizen_or_national": false,
-        "qualified_alien": false
+        "qualified_alien": false,
+        "us_citizen_or_national": false
       },
       "expect": false
     }

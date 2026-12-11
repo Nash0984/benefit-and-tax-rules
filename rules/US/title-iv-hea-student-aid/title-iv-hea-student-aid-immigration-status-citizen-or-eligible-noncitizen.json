@@ -137,9 +137,9 @@
       "name": "citizen",
       "on": "2026-12-11",
       "facts": {
+        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false,
         "ins_evidence_permanent_resident": false,
-        "us_citizen_or_national": true,
-        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false
+        "us_citizen_or_national": true
       },
       "expect": true
     },
@@ -147,9 +147,9 @@
       "name": "permanent resident with evidence",
       "on": "2026-12-11",
       "facts": {
+        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false,
         "ins_evidence_permanent_resident": true,
-        "us_citizen_or_national": false,
-        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false
+        "us_citizen_or_national": false
       },
       "expect": true
     },
@@ -157,9 +157,9 @@
       "name": "no citizenship or evidence",
       "on": "2026-12-11",
       "facts": {
+        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false,
         "ins_evidence_permanent_resident": false,
-        "us_citizen_or_national": false,
-        "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence": false
+        "us_citizen_or_national": false
       },
       "expect": false
     }

@@ -222,15 +222,15 @@
       "name": "citizen",
       "on": "2026-12-11",
       "facts": {
-        "registry_entrant_before_1948_deemed_permanent_resident": false,
-        "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons": false,
-        "cofa_resident": false,
         "admitted_refugee_or_granted_asylum_not_terminated": false,
-        "deportation_withheld_under_1231_b_3": false,
-        "us_citizen_or_national": true,
-        "lawful_permanent_resident_immigrant": false,
         "alien_resident_of_united_states": false,
-        "temporary_or_permanent_resident_under_1255a": false
+        "cofa_resident": false,
+        "deportation_withheld_under_1231_b_3": false,
+        "lawful_permanent_resident_immigrant": false,
+        "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons": false,
+        "registry_entrant_before_1948_deemed_permanent_resident": false,
+        "temporary_or_permanent_resident_under_1255a": false,
+        "us_citizen_or_national": true
       },
       "expect": true
     },
@@ -238,15 +238,15 @@
       "name": "resident lawful permanent resident",
       "on": "2026-12-11",
       "facts": {
-        "registry_entrant_before_1948_deemed_permanent_resident": false,
-        "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons": false,
-        "cofa_resident": false,
         "admitted_refugee_or_granted_asylum_not_terminated": false,
-        "deportation_withheld_under_1231_b_3": false,
-        "us_citizen_or_national": false,
-        "lawful_permanent_resident_immigrant": true,
         "alien_resident_of_united_states": true,
-        "temporary_or_permanent_resident_under_1255a": false
+        "cofa_resident": false,
+        "deportation_withheld_under_1231_b_3": false,
+        "lawful_permanent_resident_immigrant": true,
+        "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons": false,
+        "registry_entrant_before_1948_deemed_permanent_resident": false,
+        "temporary_or_permanent_resident_under_1255a": false,
+        "us_citizen_or_national": false
       },
       "expect": true
     },
@@ -254,15 +254,15 @@
       "name": "alien resident with no listed status",
       "on": "2026-12-11",
       "facts": {
-        "registry_entrant_before_1948_deemed_permanent_resident": false,
-        "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons": false,
-        "cofa_resident": false,
         "admitted_refugee_or_granted_asylum_not_terminated": false,
-        "deportation_withheld_under_1231_b_3": false,
-        "us_citizen_or_national": false,
-        "lawful_permanent_resident_immigrant": false,
         "alien_resident_of_united_states": true,
-        "temporary_or_permanent_resident_under_1255a": false
+        "cofa_resident": false,
+        "deportation_withheld_under_1231_b_3": false,
+        "lawful_permanent_resident_immigrant": false,
+        "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons": false,
+        "registry_entrant_before_1948_deemed_permanent_resident": false,
+        "temporary_or_permanent_resident_under_1255a": false,
+        "us_citizen_or_national": false
       },
       "expect": false
     }

@@ -105,10 +105,10 @@
       "name": "wages earned as a citizen",
       "on": "2026-12-11",
       "facts": {
-        "permanently_residing_in_united_states_under_color_of_law_when_services_performed": false,
-        "services_performed_by_an_alien": false,
+        "lawful_permanent_resident_when_services_performed": false,
         "lawfully_present_for_purposes_of_performing_services": false,
-        "lawful_permanent_resident_when_services_performed": false
+        "permanently_residing_in_united_states_under_color_of_law_when_services_performed": false,
+        "services_performed_by_an_alien": false
       },
       "expect": true
     },
@@ -116,10 +116,10 @@
       "name": "alien with permission to work when wages were earned",
       "on": "2026-12-11",
       "facts": {
-        "permanently_residing_in_united_states_under_color_of_law_when_services_performed": false,
-        "services_performed_by_an_alien": true,
+        "lawful_permanent_resident_when_services_performed": false,
         "lawfully_present_for_purposes_of_performing_services": true,
-        "lawful_permanent_resident_when_services_performed": false
+        "permanently_residing_in_united_states_under_color_of_law_when_services_performed": false,
+        "services_performed_by_an_alien": true
       },
       "expect": true
     },
@@ -127,10 +127,10 @@
       "name": "alien without a listed status",
       "on": "2026-12-11",
       "facts": {
-        "permanently_residing_in_united_states_under_color_of_law_when_services_performed": false,
-        "services_performed_by_an_alien": true,
+        "lawful_permanent_resident_when_services_performed": false,
         "lawfully_present_for_purposes_of_performing_services": false,
-        "lawful_permanent_resident_when_services_performed": false
+        "permanently_residing_in_united_states_under_color_of_law_when_services_performed": false,
+        "services_performed_by_an_alien": true
       },
       "expect": false
     }

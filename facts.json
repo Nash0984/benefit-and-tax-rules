@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1339,
+  "count": 1342,
   "facts": [
     {
       "id": "a_allot",
@@ -939,11 +939,18 @@
       "id": "cofa_resident",
       "unit": "bool",
       "programs": [
-        "aca-ptc",
         "hud-public-housing",
         "medicare"
       ],
-      "ruleCount": 3
+      "ruleCount": 2
+    },
+    {
+      "id": "cofa_resident_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "combined_hours",
@@ -1216,10 +1223,17 @@
       "id": "cuban_haitian_entrant",
       "unit": "bool",
       "programs": [
-        "aca-ptc",
         "medicare"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
+    },
+    {
+      "id": "cuban_haitian_entrant_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "daa_center_fns_authorized_retailer",
@@ -3442,10 +3456,17 @@
       "id": "lawful_permanent_resident",
       "unit": "bool",
       "programs": [
-        "aca-ptc",
         "medicare"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
+    },
+    {
+      "id": "lawful_permanent_resident_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "lawful_permanent_resident_immigrant",

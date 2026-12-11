@@ -156,10 +156,10 @@
       "name": "citizen",
       "on": "2026-12-11",
       "facts": {
-        "us_citizen_or_national": true,
         "cofa_resident": false,
+        "cuban_haitian_entrant": false,
         "lawful_permanent_resident": false,
-        "cuban_haitian_entrant": false
+        "us_citizen_or_national": true
       },
       "expect": true
     },
@@ -167,10 +167,10 @@
       "name": "Compact of Free Association resident",
       "on": "2026-12-11",
       "facts": {
-        "us_citizen_or_national": false,
         "cofa_resident": true,
+        "cuban_haitian_entrant": false,
         "lawful_permanent_resident": false,
-        "cuban_haitian_entrant": false
+        "us_citizen_or_national": false
       },
       "expect": true
     },
@@ -178,10 +178,10 @@
       "name": "none of the listed statuses",
       "on": "2026-12-11",
       "facts": {
-        "us_citizen_or_national": false,
         "cofa_resident": false,
+        "cuban_haitian_entrant": false,
         "lawful_permanent_resident": false,
-        "cuban_haitian_entrant": false
+        "us_citizen_or_national": false
       },
       "expect": false
     }

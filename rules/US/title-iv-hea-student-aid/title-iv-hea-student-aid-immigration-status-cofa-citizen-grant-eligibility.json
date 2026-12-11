@@ -99,8 +99,8 @@
       "on": "2026-12-11",
       "facts": {
         "attends_eligible_institution_in_a_state": true,
-        "cofa_citizen": true,
-        "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions": false
+        "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions": false,
+        "cofa_citizen": true
       },
       "expect": true
     },
@@ -109,8 +109,8 @@
       "on": "2026-12-11",
       "facts": {
         "attends_eligible_institution_in_a_state": false,
-        "cofa_citizen": true,
-        "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions": false
+        "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions": false,
+        "cofa_citizen": true
       },
       "expect": false
     },
@@ -119,8 +119,8 @@
       "on": "2026-12-11",
       "facts": {
         "attends_eligible_institution_in_a_state": true,
-        "cofa_citizen": false,
-        "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions": false
+        "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions": false,
+        "cofa_citizen": false
       },
       "expect": false
     }

@@ -171,11 +171,11 @@
       "name": "resident filer with SSN",
       "on": "2026-12-11",
       "facts": {
-        "treated_as_resident_by_section_6013_g_or_h_election": false,
-        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
-        "spouse_has_ssn_meeting_section_32_m_on_return": false,
         "married": false,
-        "nonresident_alien_for_any_portion_of_taxable_year": false
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
       },
       "expect": true
     },
@@ -183,11 +183,11 @@
       "name": "nonresident alien filer with SSN and no election",
       "on": "2026-12-11",
       "facts": {
-        "treated_as_resident_by_section_6013_g_or_h_election": false,
-        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
-        "spouse_has_ssn_meeting_section_32_m_on_return": false,
         "married": false,
-        "nonresident_alien_for_any_portion_of_taxable_year": true
+        "nonresident_alien_for_any_portion_of_taxable_year": true,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
       },
       "expect": false
     },
@@ -195,11 +195,11 @@
       "name": "married filer whose spouse has no qualifying SSN",
       "on": "2026-12-11",
       "facts": {
-        "treated_as_resident_by_section_6013_g_or_h_election": false,
-        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
-        "spouse_has_ssn_meeting_section_32_m_on_return": false,
         "married": true,
-        "nonresident_alien_for_any_portion_of_taxable_year": false
+        "nonresident_alien_for_any_portion_of_taxable_year": false,
+        "spouse_has_ssn_meeting_section_32_m_on_return": false,
+        "taxpayer_has_ssn_meeting_section_32_m_on_return": true,
+        "treated_as_resident_by_section_6013_g_or_h_election": false
       },
       "expect": false
     }

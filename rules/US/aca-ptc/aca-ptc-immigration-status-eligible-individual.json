@@ -16,15 +16,15 @@
       "unit": "bool"
     },
     {
-      "fact": "cofa_resident",
+      "fact": "cofa_resident_for_entire_enrollment_period",
       "unit": "bool"
     },
     {
-      "fact": "cuban_haitian_entrant",
+      "fact": "cuban_haitian_entrant_for_entire_enrollment_period",
       "unit": "bool"
     },
     {
-      "fact": "lawful_permanent_resident",
+      "fact": "lawful_permanent_resident_for_entire_enrollment_period",
       "unit": "bool"
     },
     {
@@ -119,13 +119,26 @@
               "fact": "us_citizen_or_national"
             },
             {
-              "fact": "lawful_permanent_resident"
-            },
-            {
-              "fact": "cuban_haitian_entrant"
-            },
-            {
-              "fact": "cofa_resident"
+              "op": "and",
+              "args": [
+                {
+                  "fact": "alien_lawfully_present_for_entire_enrollment_period"
+                },
+                {
+                  "op": "or",
+                  "args": [
+                    {
+                      "fact": "lawful_permanent_resident_for_entire_enrollment_period"
+                    },
+                    {
+                      "fact": "cuban_haitian_entrant_for_entire_enrollment_period"
+                    },
+                    {
+                      "fact": "cofa_resident_for_entire_enrollment_period"
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -202,7 +215,7 @@
           "instructions_sha256": "00802240a47fec294b6d21f2ab205549d469a245c9e709817ccfdfbded1945de"
         }
       },
-      "notes": "From taxable year 2027 an alien who is lawfully present qualifies only as a lawful permanent resident, a Cuban and Haitian entrant, or a Compact of Free Association resident, each for the entire enrollment period. The source is the amendment text set out in the notes to section 36B; the section text itself shows the earlier wording until the amendment applies. Citizens and nationals are not aliens, so they remain covered by the lawful presence test. Other limits of section 36B are separate rules.",
+      "notes": "From taxable year 2027 an alien who is lawfully present is treated as an eligible alien only if the alien is, and is reasonably expected to be for the entire enrollment period, a lawful permanent resident, a Cuban and Haitian entrant, or a Compact of Free Association resident. The facts ending in _for_entire_enrollment_period are true only when the status is held, and expected to be held, for the whole period; an alien who gains the status mid-period fails. The source is the amendment text set out in the notes to section 36B; the section text itself shows the earlier wording until the amendment applies. Citizens and nationals are not aliens, so they remain covered by the lawful presence test. Other limits of section 36B are separate rules.",
       "title": "Premium tax credit status test from taxable year 2027"
     }
   ],
@@ -211,10 +224,10 @@
       "name": "2026 lawfully present alien",
       "on": "2026-06-01",
       "facts": {
-        "lawful_permanent_resident": false,
-        "cuban_haitian_entrant": false,
-        "cofa_resident": false,
         "alien_lawfully_present_for_entire_enrollment_period": true,
+        "cofa_resident_for_entire_enrollment_period": false,
+        "cuban_haitian_entrant_for_entire_enrollment_period": false,
+        "lawful_permanent_resident_for_entire_enrollment_period": false,
         "us_citizen_or_national": false
       },
       "expect": true
@@ -223,25 +236,37 @@
       "name": "2027 lawfully present alien without a listed status",
       "on": "2027-06-01",
       "facts": {
-        "lawful_permanent_resident": false,
-        "cuban_haitian_entrant": false,
-        "cofa_resident": false,
-        "alien_lawfully_present_for_entire_enrollment_period": false,
+        "alien_lawfully_present_for_entire_enrollment_period": true,
+        "cofa_resident_for_entire_enrollment_period": false,
+        "cuban_haitian_entrant_for_entire_enrollment_period": false,
+        "lawful_permanent_resident_for_entire_enrollment_period": false,
         "us_citizen_or_national": false
       },
       "expect": false
     },
     {
-      "name": "2027 lawful permanent resident",
+      "name": "2027 lawful permanent resident for the whole enrollment period",
       "on": "2027-06-01",
       "facts": {
-        "lawful_permanent_resident": true,
-        "cuban_haitian_entrant": false,
-        "cofa_resident": false,
-        "alien_lawfully_present_for_entire_enrollment_period": false,
+        "alien_lawfully_present_for_entire_enrollment_period": true,
+        "cofa_resident_for_entire_enrollment_period": false,
+        "cuban_haitian_entrant_for_entire_enrollment_period": false,
+        "lawful_permanent_resident_for_entire_enrollment_period": true,
         "us_citizen_or_national": false
       },
       "expect": true
+    },
+    {
+      "name": "2027 alien who becomes a lawful permanent resident mid-period",
+      "on": "2027-06-01",
+      "facts": {
+        "alien_lawfully_present_for_entire_enrollment_period": true,
+        "cofa_resident_for_entire_enrollment_period": false,
+        "cuban_haitian_entrant_for_entire_enrollment_period": false,
+        "lawful_permanent_resident_for_entire_enrollment_period": false,
+        "us_citizen_or_national": false
+      },
+      "expect": false
     }
   ],
   "origin": [

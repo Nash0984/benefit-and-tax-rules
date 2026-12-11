@@ -126,8 +126,8 @@
       "name": "all members eligible",
       "on": "2026-12-14",
       "facts": {
-        "family_eligible_for_prorated_assistance_5_520": false,
         "every_family_member_residing_in_unit_has_eligible_status": true,
+        "family_eligible_for_prorated_assistance_5_520": false,
         "family_meets_continued_assistance_conditions_5_516_and_5_518": false
       },
       "expect": true
@@ -136,8 +136,8 @@
       "name": "mixed family with prorated assistance",
       "on": "2026-12-14",
       "facts": {
-        "family_eligible_for_prorated_assistance_5_520": true,
         "every_family_member_residing_in_unit_has_eligible_status": false,
+        "family_eligible_for_prorated_assistance_5_520": true,
         "family_meets_continued_assistance_conditions_5_516_and_5_518": false
       },
       "expect": true
@@ -146,8 +146,8 @@
       "name": "no member eligible",
       "on": "2026-12-14",
       "facts": {
-        "family_eligible_for_prorated_assistance_5_520": false,
         "every_family_member_residing_in_unit_has_eligible_status": false,
+        "family_eligible_for_prorated_assistance_5_520": false,
         "family_meets_continued_assistance_conditions_5_516_and_5_518": false
       },
       "expect": false
