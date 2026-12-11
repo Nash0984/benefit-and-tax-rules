@@ -855,7 +855,7 @@
     },
     {
       "id": "US",
-      "ruleCount": 2397,
+      "ruleCount": 2409,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -938,6 +938,7 @@
         "tax-credits",
         "tax-credits-vita",
         "tefap",
+        "title-iv-hea-student-aid",
         "unemployment-insurance",
         "volunteer-income-tax-assistance",
         "weatherization-assistance-program",

@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1331,
+  "count": 1367,
   "facts": [
     {
       "id": "a_allot",
@@ -223,6 +223,14 @@
       "ruleCount": 6
     },
     {
+      "id": "admitted_refugee_or_granted_asylum_not_terminated",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "adult_members",
       "unit": "unspecified",
       "programs": [
@@ -268,6 +276,22 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "alien_lawfully_present_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "alien_resident_of_united_states",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "all_members_ssi",
@@ -469,6 +493,22 @@
       "ruleCount": 1
     },
     {
+      "id": "attends_eligible_institution_in_a_state",
+      "unit": "bool",
+      "programs": [
+        "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "attends_public_or_nonprofit_private_eligible_institution_in_cofa_jurisdictions",
+      "unit": "bool",
+      "programs": [
+        "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "azEmpowerCountableMonths",
       "unit": "unspecified",
       "programs": [
@@ -491,6 +531,14 @@
         "snap-qc"
       ],
       "ruleCount": 5
+    },
+    {
+      "id": "battered_alien_with_approved_or_prima_facie_petition",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "bbce_eligible",
@@ -880,6 +928,31 @@
       "ruleCount": 2
     },
     {
+      "id": "cofa_citizen",
+      "unit": "bool",
+      "programs": [
+        "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "cofa_resident",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing",
+        "medicare"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "cofa_resident_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "combined_hours",
       "unit": "unspecified",
       "programs": [
@@ -1171,6 +1244,22 @@
       "ruleCount": 1
     },
     {
+      "id": "cuban_haitian_entrant",
+      "unit": "bool",
+      "programs": [
+        "medicare"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "cuban_haitian_entrant_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "daa_center_fns_authorized_retailer",
       "unit": "unspecified",
       "programs": [
@@ -1295,6 +1384,14 @@
       "unit": "unspecified",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "deportation_withheld_under_1231_b_3",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
       ],
       "ruleCount": 1
     },
@@ -1522,6 +1619,15 @@
       "ruleCount": 1
     },
     {
+      "id": "eligible_for_free_public_education_under_state_or_local_law",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "school-breakfast-program"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "emergency_medical_condition",
       "unit": "unspecified",
       "programs": [
@@ -1582,6 +1688,14 @@
       "unit": "unspecified",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "every_family_member_residing_in_unit_has_eligible_status",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
       ],
       "ruleCount": 1
     },
@@ -1688,6 +1802,22 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "family_eligible_for_prorated_assistance_5_520",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "family_meets_continued_assistance_conditions_5_516_and_5_518",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "fdpirEnrolled",
@@ -3159,6 +3289,22 @@
       "ruleCount": 1
     },
     {
+      "id": "ins_evidence_in_us_for_other_than_temporary_purpose_intending_citizenship_or_permanent_residence",
+      "unit": "bool",
+      "programs": [
+        "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "ins_evidence_permanent_resident",
+      "unit": "bool",
+      "programs": [
+        "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "insured",
       "unit": "unspecified",
       "programs": [
@@ -3451,10 +3597,50 @@
       "ruleCount": 1
     },
     {
+      "id": "lawful_permanent_resident",
+      "unit": "bool",
+      "programs": [
+        "medicare"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "lawful_permanent_resident_for_entire_enrollment_period",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "lawful_permanent_resident_immigrant",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "lawful_permanent_resident_when_services_performed",
+      "unit": "bool",
+      "programs": [
+        "unemployment-insurance"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "lawfully_present",
       "unit": "unspecified",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "lawfully_present_for_purposes_of_performing_services",
+      "unit": "bool",
+      "programs": [
+        "unemployment-insurance"
       ],
       "ruleCount": 1
     },
@@ -4393,6 +4579,14 @@
         "cross-program-enrollment"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "married",
+      "unit": "bool",
+      "programs": [
+        "eitc"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "marriedFilingJointly",
@@ -5678,6 +5872,14 @@
       "ruleCount": 1
     },
     {
+      "id": "nonresident_alien_for_any_portion_of_taxable_year",
+      "unit": "bool",
+      "programs": [
+        "eitc"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "notice_authority",
       "unit": "unspecified",
       "programs": [
@@ -5945,6 +6147,14 @@
       "ruleCount": 6
     },
     {
+      "id": "paroled_under_1182_d_5_for_emergent_or_public_interest_reasons",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "participating_families",
       "unit": "unspecified",
       "programs": [
@@ -6013,6 +6223,14 @@
       "unit": "unspecified",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "permanently_residing_in_united_states_under_color_of_law_when_services_performed",
+      "unit": "bool",
+      "programs": [
+        "unemployment-insurance"
       ],
       "ruleCount": 1
     },
@@ -6180,13 +6398,14 @@
     },
     {
       "id": "qualified_alien",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
+        "liheap",
         "medicaid",
         "snap",
         "ssi"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "qualified_alien_years",
@@ -6209,6 +6428,22 @@
       "unit": "unspecified",
       "programs": [
         "child-and-dependent-care-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_child_has_ssn_meeting_section_32_m_on_return",
+      "unit": "bool",
+      "programs": [
+        "eitc"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_child_name_and_age_on_return",
+      "unit": "bool",
+      "programs": [
+        "eitc"
       ],
       "ruleCount": 1
     },
@@ -6321,6 +6556,14 @@
       "unit": "unspecified",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "registry_entrant_before_1948_deemed_permanent_resident",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
       ],
       "ruleCount": 1
     },
@@ -6560,6 +6803,14 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "services_performed_by_an_alien",
+      "unit": "bool",
+      "programs": [
+        "unemployment-insurance"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "sga_earnings",
@@ -7473,6 +7724,14 @@
       "unit": "unspecified",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "spouse_has_ssn_meeting_section_32_m_on_return",
+      "unit": "bool",
+      "programs": [
+        "eitc"
       ],
       "ruleCount": 1
     },
@@ -8847,6 +9106,14 @@
       "ruleCount": 1
     },
     {
+      "id": "taxpayer_has_ssn_meeting_section_32_m_on_return",
+      "unit": "bool",
+      "programs": [
+        "eitc"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "tcaCountableMonths",
       "unit": "unspecified",
       "programs": [
@@ -8867,6 +9134,14 @@
       "unit": "unspecified",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "temporary_or_permanent_resident_under_1255a",
+      "unit": "bool",
+      "programs": [
+        "hud-public-housing"
       ],
       "ruleCount": 1
     },
@@ -8975,6 +9250,14 @@
       "ruleCount": 2
     },
     {
+      "id": "treated_as_resident_by_section_6013_g_or_h_election",
+      "unit": "bool",
+      "programs": [
+        "eitc"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "trust_is_excluded_resource",
       "unit": "unspecified",
       "programs": [
@@ -9048,6 +9331,18 @@
         "tanf"
       ],
       "ruleCount": 4
+    },
+    {
+      "id": "us_citizen_or_national",
+      "unit": "bool",
+      "programs": [
+        "aca-ptc",
+        "hud-public-housing",
+        "liheap",
+        "medicare",
+        "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 5
     },
     {
       "id": "ut_fep_income_limit",

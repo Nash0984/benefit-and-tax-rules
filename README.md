@@ -23,7 +23,7 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 ## What is in it
 
-On 2026-12-11 (`v1.1.0` plus the primary-source rules below, to be tagged `v1.2.0` after review): **6,585 rules** under `rules/` (6,587 including `examples/`) with **7,222 dated versions**, across **103 programs**, **61 jurisdictions**, and **1,331 facts**; **5,083 primary-source quotes** verified by SHA-256 and **1,209 rules** checked by native Python Z3 with zero errors.
+On 2026-12-11 (`v1.1.0` plus the primary-source rules below, to be tagged `v1.2.0` after review): **6,597 rules** under `rules/` (6,599 including `examples/`) with **7,235 dated versions**, across **104 programs**, **61 jurisdictions**, and **1,367 facts**; **5,149 primary-source quotes** verified by SHA-256 and **1,209 rules** checked by native Python Z3 with zero errors.
 
 | Came from | Scope |
 |---|---|

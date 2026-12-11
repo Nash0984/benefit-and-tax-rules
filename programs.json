@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 103,
+  "count": 104,
   "programs": [
     {
       "id": "aca-marketplace",
@@ -18,7 +18,7 @@
     },
     {
       "id": "aca-ptc",
-      "ruleCount": 9,
+      "ruleCount": 10,
       "jurisdictions": [
         "US"
       ]
@@ -392,7 +392,7 @@
     },
     {
       "id": "eitc",
-      "ruleCount": 5,
+      "ruleCount": 7,
       "jurisdictions": [
         "US"
       ]
@@ -586,7 +586,7 @@
     },
     {
       "id": "hud-public-housing",
-      "ruleCount": 3,
+      "ruleCount": 5,
       "jurisdictions": [
         "US"
       ]
@@ -621,7 +621,7 @@
     },
     {
       "id": "liheap",
-      "ruleCount": 326,
+      "ruleCount": 327,
       "jurisdictions": [
         "AK",
         "AL",
@@ -767,7 +767,7 @@
     },
     {
       "id": "medicare",
-      "ruleCount": 1,
+      "ruleCount": 2,
       "jurisdictions": [
         "US"
       ]
@@ -788,7 +788,7 @@
     },
     {
       "id": "national-school-lunch-program",
-      "ruleCount": 15,
+      "ruleCount": 16,
       "jurisdictions": [
         "US"
       ]
@@ -924,7 +924,7 @@
     },
     {
       "id": "school-breakfast-program",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "US"
       ]
@@ -1241,8 +1241,15 @@
       ]
     },
     {
+      "id": "title-iv-hea-student-aid",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
       "id": "unemployment-insurance",
-      "ruleCount": 165,
+      "ruleCount": 166,
       "jurisdictions": [
         "AK",
         "AL",
