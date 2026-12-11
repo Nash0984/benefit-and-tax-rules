@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1306,
+  "count": 1331,
   "facts": [
     {
       "id": "a_allot",
@@ -904,10 +904,34 @@
       "ruleCount": 1
     },
     {
+      "id": "compliantWithSection407Requirements",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "computedEitcCents",
       "unit": "unspecified",
       "programs": [
         "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "conditionSignificantlyImpairsCommunityEngagement",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "conditionsListIsAuditableAndConsistent",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -1570,6 +1594,14 @@
       "ruleCount": 1
     },
     {
+      "id": "exceptionStatusQuestionable",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "exempt_from_work",
       "unit": "unspecified",
       "programs": [
@@ -1810,6 +1842,14 @@
       "unit": "unspecified",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "formerFosterCareGroup",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -2252,12 +2292,36 @@
       "ruleCount": 4
     },
     {
+      "id": "hasAdlImpairingDisability",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "hasCertifiedDisability",
       "unit": "unspecified",
       "programs": [
         "tanf"
       ],
       "ruleCount": 9
+    },
+    {
+      "id": "hasDisablingMentalDisorder",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "hasMedicalPersonnelStatementOfUnfitness",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "hasQualifyingDisability",
@@ -2268,12 +2332,28 @@
       "ruleCount": 1
     },
     {
+      "id": "hasSeriousOrComplexMedicalCondition",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "hasShutoffNotice",
       "unit": "unspecified",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "hasSubstanceUseDisorder",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "hasWaterSewerAccount",
@@ -2766,12 +2846,36 @@
       "ruleCount": 1
     },
     {
+      "id": "inDrugOrAlcoholTreatmentProgram",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "inEtProgram",
       "unit": "unspecified",
       "programs": [
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "inSnapHouseholdNotExemptFromWorkRequirement",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "inStableRecoveryFiveYearsOrMore",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "in_approved_training",
@@ -3095,6 +3199,14 @@
       "ruleCount": 1
     },
     {
+      "id": "isBlindOrDisabled",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "isChicagoResident",
       "unit": "unspecified",
       "programs": [
@@ -3121,6 +3233,14 @@
       "ruleCount": 1
     },
     {
+      "id": "isInmateOfPublicInstitution",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "isOwnerOccupied",
       "unit": "unspecified",
       "programs": [
@@ -3133,6 +3253,14 @@
     {
       "id": "isParent",
       "unit": "unspecified",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "isParentGuardianCaretakerOrFamilyCaregiverExcluded",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -3158,6 +3286,14 @@
       "ruleCount": 42
     },
     {
+      "id": "isPregnantOrPostpartum",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "isPrimaryResidence",
       "unit": "unspecified",
       "programs": [
@@ -3176,6 +3312,14 @@
       "unit": "unspecified",
       "programs": [
         "philadelphia-splash-utility-assistance"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "isVeteranRated100PercentTotal",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -5365,6 +5509,14 @@
       "ruleCount": 1
     },
     {
+      "id": "meetsIndianDefinition",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "meets_relationship_test",
       "unit": "unspecified",
       "programs": [
@@ -5629,6 +5781,14 @@
       "unit": "unspecified",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "obviouslyUnfitPerStateAgency",
+      "unit": "bool",
+      "programs": [
+        "snap"
       ],
       "ruleCount": 1
     },
@@ -6053,6 +6213,14 @@
       "ruleCount": 1
     },
     {
+      "id": "receivesDisabilityBenefits",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "receivesSnapTanfSsi",
       "unit": "unspecified",
       "programs": [
@@ -6119,6 +6287,14 @@
     {
       "id": "recertification",
       "unit": "unspecified",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "recordsVerificationAttempted",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7461,6 +7637,22 @@
       "ruleCount": 1
     },
     {
+      "id": "stateHasConditionsList",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "stateHasRequestForConsiderationProcess",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "stateMedianIncome",
       "unit": "unspecified",
       "programs": [
@@ -7473,6 +7665,14 @@
       "unit": "unspecified",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "stateRevisesListRegularly",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },

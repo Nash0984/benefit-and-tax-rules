@@ -23,7 +23,7 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 ## What is in it
 
-On 2026-12-11 (`v1.1.0`): **6,577 rules** under `rules/` (6,579 including `examples/`) with **7,212 dated versions**, across **103 programs**, **61 jurisdictions**, and **1,306 facts**; **5,056 primary-source quotes** verified by SHA-256 and **1,203 rules** checked by native Python Z3 with zero errors.
+On 2026-12-11 (`v1.1.0` plus the primary-source rules below, to be tagged `v1.2.0` after review): **6,585 rules** under `rules/` (6,587 including `examples/`) with **7,222 dated versions**, across **103 programs**, **61 jurisdictions**, and **1,331 facts**; **5,083 primary-source quotes** verified by SHA-256 and **1,209 rules** checked by native Python Z3 with zero errors.
 
 | Came from | Scope |
 |---|---|
@@ -32,6 +32,7 @@ On 2026-12-11 (`v1.1.0`): **6,577 rules** under `rules/` (6,579 including `examp
 | `Nash0984/jawn_the_younger` (`7ffd6088`, 2026-12-11) | Medicaid ex parte renewal sufficiency rule & dual-condition retirement (42 CFR § 435.916), NE/MT Medicaid community engagement CMS SPA start dates, MD/NC/TX/KS SNAP ABAWD P.L. 119-21 state implementation dates |
 | `Nash0984/qc_platform` `research/rules-mining/tax-rule-corrections.json` (`e8d22207`, 2026-12-11) | Verified IRS Form 8863 AOTC filing-status and exclusive MAGI limit correction |
 | `Nash0984/jawnarch` `lib/policy-parameters/source/data/` (`bf5be022`, 2026-12-11) | Primary-quoted 2026 AK/HI HHS Poverty Guidelines (91 FR 1797), TY2025 federal EITC schedule (Rev. Proc. 2024-40), TY2025 DC childless EITC ceiling, and TY2024–2025 Maryland resident income tax worksheets & state tax tables |
+| Official texts read on 2026-12-11: 7 CFR 273.24, 42 CFR 435.554, 435.557 and 435.560 (eCFR as of 2026-12-02), P.L. 119-21 secs. 10102 and 71119, and *Massachusetts v. Oz* (D. Mass. Oct. 29, 2026) | 8 federal rules (10 versions) for the SNAP and Medicaid medical exemption form checker: medical certification as unfit for employment, who may sign the statement, records first, the medically frail groups with the court's change, the ten specified excluded groups, the State list and way to ask, how medical frailty is verified, and the good faith exemption length |
 
 ## Un-ingested sibling-repo candidates (excluded until primary-source verified)
 
