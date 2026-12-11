@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 102,
+  "count": 103,
   "programs": [
     {
       "id": "aca-marketplace",
@@ -344,7 +344,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 446,
+      "ruleCount": 448,
       "jurisdictions": [
         "CA",
         "CO",
@@ -458,8 +458,10 @@
     },
     {
       "id": "federal-poverty-guidelines",
-      "ruleCount": 25,
+      "ruleCount": 27,
       "jurisdictions": [
+        "AK",
+        "HI",
         "US"
       ]
     },
@@ -686,8 +688,15 @@
       ]
     },
     {
+      "id": "maryland-income-tax",
+      "ruleCount": 2,
+      "jurisdictions": [
+        "MD"
+      ]
+    },
+    {
       "id": "medicaid",
-      "ruleCount": 726,
+      "ruleCount": 729,
       "jurisdictions": [
         "AK",
         "AL",
@@ -943,7 +952,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2568,
+      "ruleCount": 2572,
       "jurisdictions": [
         "AK",
         "AL",

@@ -4,12 +4,13 @@
   "jurisdictions": [
     {
       "id": "AK",
-      "ruleCount": 58,
+      "ruleCount": 59,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "cross-program-enrollment",
         "fdpir",
+        "federal-poverty-guidelines",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
@@ -156,7 +157,7 @@
     },
     {
       "id": "DC",
-      "ruleCount": 104,
+      "ruleCount": 105,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -237,12 +238,13 @@
     },
     {
       "id": "HI",
-      "ruleCount": 58,
+      "ruleCount": 59,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "cross-program-enrollment",
         "earned-income-tax-credit",
+        "federal-poverty-guidelines",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
@@ -323,7 +325,7 @@
     },
     {
       "id": "KS",
-      "ruleCount": 49,
+      "ruleCount": 50,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -389,7 +391,7 @@
     },
     {
       "id": "MD",
-      "ruleCount": 167,
+      "ruleCount": 170,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -397,6 +399,7 @@
         "fair-hearings",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
+        "maryland-income-tax",
         "medicaid",
         "snap",
         "ssi",
@@ -503,7 +506,7 @@
     },
     {
       "id": "MT",
-      "ruleCount": 49,
+      "ruleCount": 50,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -519,7 +522,7 @@
     },
     {
       "id": "NC",
-      "ruleCount": 74,
+      "ruleCount": 75,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -548,7 +551,7 @@
     },
     {
       "id": "NE",
-      "ruleCount": 36,
+      "ruleCount": 37,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -835,7 +838,7 @@
     },
     {
       "id": "TX",
-      "ruleCount": 117,
+      "ruleCount": 118,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -852,7 +855,7 @@
     },
     {
       "id": "US",
-      "ruleCount": 2387,
+      "ruleCount": 2389,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",

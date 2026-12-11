@@ -18,24 +18,23 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`. It must print "All checks pass."
+3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py` and `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json`. Both must pass with zero errors.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
 
-`python3 scripts/check-rules.py` on 2026-12-06: 6,564 rules with 7,188 dated versions, across 102 programs and 61 jurisdictions; 5,023 versions quote their source.
+On 2026-12-11 (`v1.1.0`): **6,577 rules** under `rules/` (6,579 including `examples/`) with **7,212 dated versions**, across **103 programs**, **61 jurisdictions**, and **1,306 facts**; **5,056 primary-source quotes** verified by SHA-256 and **1,203 rules** checked by native Python Z3 with zero errors.
 
-| Came from | Rules | Versions |
-|---|---|---|
-| `Nash0984/qc_platform` `settings/rules/`, commit `e2b2e7e7` (2026-12-06) | 1,006 | 1,105 |
-| `Nash0984/graham-oneill-website` loaded rules, commit `896bff6` (2026-12-06): Graham's rules workbook, quote-attested parameter register and rule sheets | 5,558 | 6,083 |
+| Came from | Scope |
+|---|---|
+| `Nash0984/qc_platform` `settings/rules/` (`e2b2e7e7`, 2026-12-06) | 1,006 rules (1,105 versions) |
+| `Nash0984/graham-oneill-website` loaded rules (`896bff6`, 2026-12-06) | 5,558 rules (6,083 versions) |
+| `Nash0984/jawn_the_younger` (`7ffd6088`, 2026-12-11) | Medicaid ex parte renewal sufficiency rule & dual-condition retirement (42 CFR § 435.916), NE/MT Medicaid community engagement CMS SPA start dates, MD/NC/TX/KS SNAP ABAWD P.L. 119-21 state implementation dates |
+| `Nash0984/qc_platform` `research/rules-mining/tax-rule-corrections.json` (`e8d22207`, 2026-12-11) | Verified IRS Form 8863 AOTC filing-status and exclusive MAGI limit correction |
+| `Nash0984/jawnarch` `lib/policy-parameters/source/data/` (`bf5be022`, 2026-12-11) | Primary-quoted 2026 AK/HI HHS Poverty Guidelines (91 FR 1797), TY2025 federal EITC schedule (Rev. Proc. 2024-40), TY2025 DC childless EITC ceiling, and TY2024–2025 Maryland resident income tax worksheets & state tax tables |
 
-`scripts/convert-rule-records.py` converted them. Each rule keeps its former id in `former_ids` and every place it came from in `origin`. Each rule's `statement` starts as its source's description or title, until a person writes it in plain words.
+## Un-ingested sibling-repo candidates (excluded until primary-source verified)
 
-## Still to come
-
-1. The other original sources listed in the inventory: jawnarch, JAWNmono1, jawn_the_younger's own files, the policy app's quoted parameters, the State access options data, the retired Helium capture, partner change reporting and the remaining qc_platform research files.
-2. Merging rules that two sources both hold.
-3. The SMT-LIB compiler and the Z3 checks.
-4. `programs.json`, `jurisdictions.json` and `facts.json`.
-5. A tagged first release.
+- Unquoted parameter rows in `jawnarch` (`lib/policy-parameters/source/data/` and `seedProgramParameters.ts`) and `JAWNmono1` (`seedProgramParameters.ts`) that do not carry verbatim primary-source quotes or are already represented in v1.0.0.
+- `tax-benefits-policy-system` (`axiom_corpus_v1.json`): 580 of 581 registered axioms were already present in v1.0.0; the 1 unmatched Alabama Medicaid rule lacks a primary quote and conflicts with Alabama's published net-income schedule, and the 61 unmatched legacy adapter rules lack effective dates and authority records.
+- `partner-change-reporting` runtime partner-reporting constants remain in application code outside live Z3 per owner decision.

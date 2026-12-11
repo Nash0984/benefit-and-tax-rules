@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1302,
+  "count": 1306,
   "facts": [
     {
       "id": "a_allot",
@@ -362,7 +362,7 @@
     },
     {
       "id": "annualMAGI",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "american-opportunity-tax-credit",
         "aotc",
@@ -918,6 +918,14 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "conflicting_or_stale_facts_present",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "continuation_offered",
@@ -1740,12 +1748,13 @@
     },
     {
       "id": "filingStatus",
-      "unit": "unspecified",
+      "unit": "code",
       "programs": [
+        "american-opportunity-tax-credit",
         "aotc",
         "llc"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "filing_jointly",
@@ -6148,6 +6157,14 @@
       "ruleCount": 1
     },
     {
+      "id": "reliable_agency_information_available",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "reliable_data_checked",
       "unit": "unspecified",
       "programs": [
@@ -6188,6 +6205,14 @@
         "ssi"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "required_factors_verified_sufficient",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "required_tier_level",
@@ -8804,6 +8829,14 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "unsupported_pathway_criteria_present",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "us_citizen",
