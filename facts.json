@@ -3015,7 +3015,7 @@
         "medicaid",
         "snap"
       ],
-      "ruleCount": 7
+      "ruleCount": 8
     },
     {
       "id": "idTanfCountableMonths",
@@ -3965,7 +3965,7 @@
         "federal-poverty-guidelines",
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "lives_in_another_household",
@@ -3982,7 +3982,7 @@
         "federal-poverty-guidelines",
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "lives_in_others_household",
@@ -11276,7 +11276,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "x_claimed_by_one_parent_living_with_both_parents",
@@ -11340,7 +11340,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "x_is_spouse_or_child_of_claimer",

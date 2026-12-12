@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.magi-income-at-or-under-standard",
   "title": "Household income is at or under a Medicaid or CHIP MAGI income standard (42 CFR 435.603(d), (h))",
-  "statement": "A person passes a MAGI group's income test when their household's current monthly MAGI income is at or under the group's income standard, a percent of the yearly poverty guideline for their family size divided by 12. For the group with the highest income standard the person could be in, 5 percentage points are added to the standard, which is the same as subtracting 5 percent of the poverty guideline from income.",
+  "statement": "A person passes a MAGI group's income test when their household's current monthly MAGI income is at or under the group's income standard, a percent of the yearly poverty guideline for their MAGI family size divided by 12; household_size is the number of people in their MAGI household, and a pregnant woman also counts the children she is expected to deliver. For the group with the highest income standard the person could be in, 5 percentage points are added to the standard, which is the same as subtracting 5 percent of the poverty guideline from income.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "US",
@@ -27,6 +27,14 @@
       "unit": "count"
     },
     {
+      "fact": "x_is_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_children_expected_to_deliver",
+      "unit": "count"
+    },
+    {
       "fact": "lives_in_alaska",
       "unit": "bool"
     },
@@ -44,6 +52,8 @@
         "income_standard_percent_fpl": 157,
         "group_has_highest_income_standard": true,
         "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
       },
@@ -57,6 +67,8 @@
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": true,
         "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
       },
@@ -70,6 +82,8 @@
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": true,
         "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
       },
@@ -83,6 +97,8 @@
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": false,
         "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
       },
@@ -96,6 +112,8 @@
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": false,
         "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
       },
@@ -109,10 +127,42 @@
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": true,
         "household_size": 1,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
         "lives_in_alaska": true,
         "lives_in_hawaii": false
       },
       "expect": true
+    },
+    {
+      "name": "A pregnant woman alone on $3,500 a month passes 220% of the guideline for 2 ($3,967.33)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_monthly_magi_cents": 350000,
+        "income_standard_percent_fpl": 215,
+        "group_has_highest_income_standard": true,
+        "household_size": 1,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 1,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "The same woman not counted as pregnant fails 220% of the guideline for 1 ($2,926.00)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_monthly_magi_cents": 350000,
+        "income_standard_percent_fpl": 215,
+        "group_has_highest_income_standard": true,
+        "household_size": 1,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": false
     }
   ],
   "versions": [
@@ -156,7 +206,7 @@
                   ]
                 },
                 {
-                  "ref": "fpl.annual.guideline-for-household"
+                  "ref": "medicaid.magi.poverty-guideline-for-family-size"
                 }
               ]
             }
@@ -206,7 +256,7 @@
           "instructions_sha256": "49b6302ca844b01681b2bfad1f8d8c7e441f766d712f8a29e13120f09f36b615"
         }
       },
-      "notes": "The test itself dates from 2014; this version starts on 2026-01-13, the first day the poverty guideline figures it reads exist in this repo. Monthly income times 1,200 is compared with the standard times the yearly guideline, so no rounding enters. CHIP applies the same MAGI methods through 42 CFR 457.315. Which group has the highest standard is decided by whoever applies the rule; an agency may also use projected annual income for current enrollees (435.603(h)(2))."
+      "notes": "Reads the guideline for the person's MAGI family size (medicaid.magi.poverty-guideline-for-family-size), so a pregnant woman's limit counts the children she is expected to deliver (fixed 2026-12-12 after the first version read the household size alone). The test itself dates from 2014; this version starts on 2026-01-13, the first day the poverty guideline figures it reads exist in this repo. Monthly income times 1,200 is compared with the standard times the yearly guideline, so no rounding enters. CHIP applies the same MAGI methods through 42 CFR 457.315. Which group has the highest standard is decided by whoever applies the rule; an agency may also use projected annual income for current enrollees (435.603(h)(2))."
     }
   ],
   "origin": [
