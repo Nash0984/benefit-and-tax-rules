@@ -11,7 +11,8 @@ import { RuleBook, RuleError } from '../engine/run-rule.js';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const records = new Map();
 // The same id in more than one jurisdiction folder (for example a State's copy of a SNAP option) is listed and
-// counted. Each copy's examples still run, against a rule book where that id means that copy, so none is skipped.
+// counted. Each copy that has examples runs them against a rule book where that id means that copy. A copy with
+// no examples is not loaded into a rule book.
 const sameIdCopies = [];
 const rulesDir = join(root, 'rules');
 for (const jurisdiction of readdirSync(rulesDir).sort()) {
