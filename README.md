@@ -15,6 +15,29 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 3. Load the app's database tables from that same tag.
 4. An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `docs/rule-format.md`).
 
+## Reading the rules from other things: the API and the MCP server
+
+`service/` is a read-only HTTP API and an MCP server over the same rules and the same engine. Both call one core (`service/core.js`), so they give the same answers. They need Node 22 and nothing else (`npm test` runs their tests; there is nothing to install). They read the rule files in this checkout once at start, so a tagged release and its service always agree.
+
+| Run | Command |
+|---|---|
+| HTTP API on `http://127.0.0.1:8787` (`PORT` and `HOST` change it) | `npm run api` |
+| MCP server on stdio | `npm run mcp` |
+
+MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", "args": ["service/start-mcp.js"], "cwd": "/path/to/this/repo"}}}`.
+
+| HTTP | MCP tool | What it gives |
+|---|---|---|
+| `GET /v1` | | Version, counts and the list of routes |
+| `GET /v1/programs`, `/v1/jurisdictions`, `/v1/facts` | `list_programs`, `list_jurisdictions`, `list_facts` | The three catalogs |
+| `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |
+| `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, and the version in force that day |
+| `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, evidence tier and linked sources that day |
+| `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `engine/run-rule.js`; only active versions decide |
+| `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
+
+Household facts stay on the person's device when the browser reads rules with `GET` and runs `engine/run-rule.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+
 ## How to change a rule
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
