@@ -93,5 +93,34 @@
       "path": "settings/rules/snap.json",
       "locator": "record 37, id snap.l15"
     }
+  ],
+  "tests": [
+    {
+      "name": "Older member with $120 of medical costs: $85 deducted",
+      "on": "2026-12-12",
+      "facts": {
+        "ed": true,
+        "medical": 12000
+      },
+      "expect": 8500
+    },
+    {
+      "name": "Older member with $35 of medical costs: nothing deducted",
+      "on": "2026-12-12",
+      "facts": {
+        "ed": true,
+        "medical": 3500
+      },
+      "expect": 0
+    },
+    {
+      "name": "No older or disabled member: nothing deducted",
+      "on": "2026-12-12",
+      "facts": {
+        "ed": false,
+        "medical": 12000
+      },
+      "expect": 0
+    }
   ]
 }

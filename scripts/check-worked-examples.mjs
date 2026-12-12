@@ -10,17 +10,18 @@ import { RuleBook, RuleError } from '../engine/run-rule.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const records = new Map();
-// The same id in more than one jurisdiction folder (for example a State's copy of a SNAP option) is listed and
-// counted. Each copy that has examples runs them against a rule book where that id means that copy. A copy with
-// no examples is not loaded into a rule book.
-const sameIdCopies = [];
+const where = new Map();
+const problems = [];
+// The engine finds a rule by its id alone, so an id used by two files (for example a State's copy of a SNAP option
+// under the same id as another State's) would give an app one copy for every jurisdiction. That fails the check.
 const rulesDir = join(root, 'rules');
 for (const jurisdiction of readdirSync(rulesDir).sort()) {
   for (const program of readdirSync(join(rulesDir, jurisdiction)).sort()) {
     for (const file of readdirSync(join(rulesDir, jurisdiction, program)).filter((name) => name.endsWith('.json')).sort()) {
       const rule = JSON.parse(readFileSync(join(rulesDir, jurisdiction, program, file), 'utf8'));
-      if (records.has(rule.id)) sameIdCopies.push({ rule, where: `${jurisdiction}/${program}/${file}` });
-      else records.set(rule.id, rule);
+      const here = `rules/${jurisdiction}/${program}/${file}`;
+      if (records.has(rule.id)) problems.push(`${here}: id ${rule.id} is also used by ${where.get(rule.id)}`);
+      else { records.set(rule.id, rule); where.set(rule.id, here); }
     }
   }
 }
@@ -28,27 +29,21 @@ for (const jurisdiction of readdirSync(rulesDir).sort()) {
 const book = new RuleBook([...records.values()], { includeDrafts: true });
 const same = (a, b) => (typeof a === 'object' && a !== null ? JSON.stringify(a) === JSON.stringify(b) : a === b);
 let passed = 0;
-const problems = [];
-function runExamples(runBook, id, rule, where) {
+function runExamples(runBook, id, rule) {
   for (const test of rule.tests ?? []) {
     let got;
     try {
       got = runBook.value(id, test.facts, test.on);
     } catch (error) {
       if (!(error instanceof RuleError) && !(error instanceof TypeError)) throw error;
-      problems.push(`${id}${where}: "${test.name}" could not run: ${error.message}`);
+      problems.push(`${id}: "${test.name}" could not run: ${error.message}`);
       continue;
     }
     if (same(got, test.expect)) passed += 1;
-    else problems.push(`${id}${where}: "${test.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(test.expect)}`);
+    else problems.push(`${id}: "${test.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(test.expect)}`);
   }
 }
-for (const [id, rule] of records) runExamples(book, id, rule, '');
-for (const { rule, where } of sameIdCopies) {
-  if (!rule.tests?.length) continue;
-  const copyBook = new RuleBook([...records.values()].map((other) => (other.id === rule.id ? rule : other)), { includeDrafts: true });
-  runExamples(copyBook, rule.id, rule, ` (${where})`);
-}
+for (const [id, rule] of records) runExamples(book, id, rule);
 // The engine apps use reads only active versions: a draft must not decide an outcome there.
 const draftOnly = [{ id: 'engine-check.draft', versions: [{ effective: { from: '2026-01-01' }, status: 'draft', value: 1 }] }];
 const activeAndDraft = [{ id: 'engine-check.both', versions: [
@@ -75,7 +70,6 @@ for (const [n, d, q] of [[7, 2, 3], [-7, 2, -4], [7, -2, -3], [-7, -2, 4], [6, -
   if (got !== q) problems.push(`div(${n}, ${d}) gave ${got}, expected ${q}`);
 }
 console.log(`worked examples passed: ${passed.toLocaleString('en-US')}`);
-if (sameIdCopies.length) console.log(`rule files that reuse an id from another jurisdiction folder: ${sameIdCopies.length} (their examples ran too)`);
 if (problems.length) {
   console.error(`\n${problems.length} problems:`);
   for (const problem of problems) console.error(`- ${problem}`);
