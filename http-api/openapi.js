@@ -1,0 +1,111 @@
+// The OpenAPI 3.1 description of the HTTP API, built from the release version. It is served at GET /v1/openapi.json.
+// http-api/http-api.test.js checks that it lists exactly the routes the server answers, so the two cannot drift apart.
+
+const RULE_ID = { name: 'id', in: 'path', required: true, description: 'A rule id from /v1/rules.', schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,200}$' } };
+const ON = { name: 'on', in: 'query', required: false, description: 'The day the question is about, YYYY-MM-DD. Defaults to today (UTC).', schema: { type: 'string', format: 'date' } };
+const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
+const json = (schema, description) => ({ description, headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'application/json': { schema } } });
+const errors = (...codes) => Object.fromEntries(codes.map((code) => [String(code), { $ref: `#/components/responses/Error${code}` }]));
+
+export function buildOpenApiDocument({ version }) {
+  return {
+    openapi: '3.1.0',
+    info: {
+      title: 'Benefit and tax rules API',
+      version,
+      description: 'Read-only access to dated benefit and tax rules, with the exact legal quotes behind each version, and a way to run a rule on facts for a day. '
+        + 'Every answer carries the release version in the Rules-Release-Version header. A rule has one version in force on a given day, and only active versions decide outcomes. '
+        + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to the evaluate route reach this service.',
+    },
+    servers: [{ url: '/' }],
+    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, { name: 'Service' }],
+    paths: {
+      '/healthz': { get: { tags: ['Service'], summary: 'Liveness check', operationId: 'getHealth', responses: { 200: json({ type: 'object', required: ['ok'], properties: { ok: { type: 'boolean' } } }, 'The service is running.') } } },
+      '/v1': { get: { tags: ['Service'], summary: 'Release version, counts and the routes', operationId: 'getRelease', responses: { 200: json(ref('Release'), 'The release this service reads.') } } },
+      '/v1/openapi.json': { get: { tags: ['Service'], summary: 'This description of the API', operationId: 'getOpenApi', responses: { 200: json({ type: 'object' }, 'The OpenAPI 3.1 document.') } } },
+      '/v1/programs': { get: { tags: ['Catalogs'], summary: 'Every program with its rule count and jurisdictions', operationId: 'listPrograms', responses: { 200: json({ type: 'array', items: ref('Program') }, 'The programs.') } } },
+      '/v1/jurisdictions': { get: { tags: ['Catalogs'], summary: 'Every jurisdiction with its rule count and programs', operationId: 'listJurisdictions', responses: { 200: json({ type: 'array', items: ref('Jurisdiction') }, 'The jurisdictions.') } } },
+      '/v1/facts': { get: { tags: ['Catalogs'], summary: 'Every fact a rule can read, with its unit', operationId: 'listFacts', responses: { 200: json({ type: 'array', items: ref('Fact') }, 'The facts.') } } },
+      '/v1/rules': {
+        get: {
+          tags: ['Rules'], summary: 'Search rules', operationId: 'searchRules',
+          description: 'Filters rule summaries by program, jurisdiction, kind and words in the id, title or statement, one page at a time.',
+          parameters: [
+            { name: 'program', in: 'query', description: 'A program code from /v1/programs.', schema: { type: 'string' } },
+            { name: 'jurisdiction', in: 'query', description: 'A jurisdiction code from /v1/jurisdictions.', schema: { type: 'string' } },
+            { name: 'kind', in: 'query', description: 'The kind of rule.', schema: { type: 'string', enum: ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'] } },
+            { name: 'q', in: 'query', description: 'Words that must all appear.', schema: { type: 'string' } },
+            { name: 'limit', in: 'query', description: 'Page size.', schema: { type: 'integer', minimum: 1, maximum: 200, default: 25 } },
+            { name: 'offset', in: 'query', description: 'Rows to skip.', schema: { type: 'integer', minimum: 0, default: 0 } },
+          ],
+          responses: { 200: json(ref('RuleSearchResult'), 'One page of rule summaries.'), ...errors(400) },
+        },
+      },
+      '/v1/rules/{id}': {
+        get: {
+          tags: ['Rules'], summary: 'One rule with its whole history', operationId: 'getRule',
+          description: 'The whole rule record with every dated version and its legal quotes, and the index of the version in force on the day.',
+          parameters: [RULE_ID, ON],
+          responses: { 200: json(ref('RuleLookup'), 'The rule record.'), ...errors(400, 404) },
+        },
+      },
+      '/v1/rules/{id}/explain': {
+        get: {
+          tags: ['Rules'], summary: 'What a rule says on a day, with its sources', operationId: 'explainRule',
+          parameters: [RULE_ID, ON],
+          responses: { 200: json(ref('RuleExplanation'), 'The explanation.'), ...errors(400, 404) },
+        },
+      },
+      '/v1/rules/{id}/evaluate': {
+        post: {
+          tags: ['Rules'], summary: 'Run a rule on facts for a day', operationId: 'evaluateRule',
+          description: 'Runs the rule with the shared engine. Money is whole cents. The body must be sent as application/json. The facts sent here reach this service.',
+          parameters: [RULE_ID],
+          requestBody: { required: false, content: { 'application/json': { schema: ref('EvaluateRequest') } } },
+          responses: { 200: json(ref('EvaluationResult'), 'The rule\'s value.'), ...errors(400, 404, 413, 415, 422) },
+        },
+      },
+      '/v1/engine.js': {
+        get: {
+          tags: ['Engine'], summary: 'The engine, for a browser that runs rules itself', operationId: 'getEngine',
+          responses: { 200: { description: 'The ES module rule-engine/rule-book.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
+        },
+      },
+    },
+    components: {
+      headers: { RulesReleaseVersion: { description: 'The release of the rules this service reads, as in package.json.', schema: { type: 'string' } } },
+      responses: {
+        Error400: { description: 'A parameter or the body is not valid. The code says which.', content: { 'application/json': { schema: ref('Error') } } },
+        Error404: { description: 'No such rule, or no version of it in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
+        Error413: { description: 'The body is over 65,536 bytes.', content: { 'application/json': { schema: ref('Error') } } },
+        Error415: { description: 'The body was not sent as application/json.', content: { 'application/json': { schema: ref('Error') } } },
+        Error422: { description: 'The rule could not run on those facts: a fact is missing or of the wrong type, or no version is in force.', content: { 'application/json': { schema: ref('Error') } } },
+      },
+      schemas: {
+        Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' } } } } },
+        Release: { type: 'object', required: ['name', 'version', 'rules', 'versions', 'programs', 'jurisdictions', 'facts', 'today', 'endpoints'], properties: {
+          name: { type: 'string' }, version: { type: 'string' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
+          today: { type: 'string', format: 'date' }, endpoints: { type: 'array', items: { type: 'string' } } } },
+        Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
+        Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } } } },
+        Fact: { type: 'object', required: ['id', 'unit', 'programs', 'ruleCount'], properties: { id: { type: 'string' }, unit: { type: 'string' }, programs: { type: 'array', items: { type: 'string' } }, ruleCount: { type: 'integer' } } },
+        RuleSummary: { type: 'object', required: ['id', 'title', 'program', 'jurisdiction', 'kind', 'unit', 'period', 'versions', 'firstEffective', 'ongoing', 'statuses'], properties: {
+          id: { type: 'string' }, title: { type: 'string' }, program: { type: 'string' }, jurisdiction: { type: 'string' }, kind: { type: 'string' }, unit: { type: 'string' }, period: { type: 'string' },
+          versions: { type: 'integer' }, firstEffective: { type: ['string', 'null'], format: 'date' }, ongoing: { type: 'boolean', description: 'True when a version has no end day.' },
+          statuses: { type: 'array', items: { type: 'string', enum: ['draft', 'active', 'retired'] } } } },
+        RuleSearchResult: { type: 'object', required: ['total', 'limit', 'offset', 'rules'], properties: { total: { type: 'integer' }, limit: { type: 'integer' }, offset: { type: 'integer' }, rules: { type: 'array', items: ref('RuleSummary') } } },
+        RuleLookup: { type: 'object', required: ['day', 'inForceVersion', 'rule'], properties: {
+          day: { type: 'string', format: 'date' }, inForceVersion: { type: ['integer', 'null'], description: 'The index in rule.versions of the version in force on the day, or null when none is.' },
+          rule: { type: 'object', description: 'The rule record, as in rule-format/rule-record.schema.json.' } } },
+        RuleSource: { type: 'object', required: ['label', 'url'], properties: { label: { type: 'string' }, url: { type: 'string', format: 'uri' }, detail: { type: ['string', 'null'] } } },
+        RuleExplanation: { type: 'object', required: ['id', 'title', 'versionFrom', 'inForceFrom', 'sources'], properties: {
+          id: { type: 'string' }, title: { type: 'string' }, statement: { type: ['string', 'null'] }, versionFrom: { type: 'string', format: 'date' }, inForceFrom: { type: 'string', format: 'date', description: 'The latest start day among this rule and every rule it reads.' },
+          evidenceTier: { type: ['integer', 'null'], minimum: 0, maximum: 3, description: '0 is read on the primary source; 3 is citation only.' }, sources: { type: 'array', items: ref('RuleSource') } } },
+        EvaluateRequest: { type: 'object', properties: { facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } }, on: { type: 'string', format: 'date' } } },
+        EvaluationResult: { type: 'object', required: ['id', 'day', 'value', 'unit', 'period', 'explanation', 'notice'], properties: {
+          id: { type: 'string' }, day: { type: 'string', format: 'date' }, value: { description: 'The rule\'s value. Its type follows the rule\'s unit.', oneOf: [{ type: 'number' }, { type: 'boolean' }, { type: 'string' }, { type: 'object', additionalProperties: { type: 'number' } }] },
+          unit: { type: 'string' }, period: { type: 'string' }, explanation: ref('RuleExplanation'), notice: { type: 'string', description: 'A reminder that the facts sent reach this service.' } } },
+      },
+    },
+  };
+}
