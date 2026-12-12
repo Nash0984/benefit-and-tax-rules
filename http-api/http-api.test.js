@@ -115,5 +115,9 @@ test('http api: every answer carries the release version, errors and preflights 
     ];
     assert.deepEqual(answers.map((r) => r.status), [200, 404, 404, 200, 405, 415, 204]);
     for (const answer of answers) assert.equal(answer.headers.get('rules-release-version'), version);
+    // A page on another site may read the header from a GET answer, and a POST answer carries no CORS header at all.
+    const crossSite = await fetch(`${base}/v1/programs`, { headers: { origin: 'https://example.org' } });
+    assert.equal(crossSite.headers.get('access-control-expose-headers'), 'Rules-Release-Version');
+    assert.equal(answers[5].headers.get('access-control-expose-headers'), null);
   });
 });

@@ -13,7 +13,7 @@ function send(res, status, body, headers = {}, version = '') {
   const text = typeof body === 'string' ? body : `${JSON.stringify(body)}\n`;
   // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
   const cors = res.req?.method === 'GET'
-    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' } : {};
+    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version' } : {};
   res.writeHead(status, {
     'content-type': typeof body === 'string' ? 'text/javascript; charset=utf-8' : 'application/json; charset=utf-8',
     ...cors, 'rules-release-version': version, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
