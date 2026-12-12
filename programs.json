@@ -788,7 +788,7 @@
     },
     {
       "id": "national-school-lunch-program",
-      "ruleCount": 16,
+      "ruleCount": 49,
       "jurisdictions": [
         "US"
       ]
@@ -1133,7 +1133,7 @@
     },
     {
       "id": "summer-ebt",
-      "ruleCount": 30,
+      "ruleCount": 36,
       "jurisdictions": [
         "AK",
         "AS",
