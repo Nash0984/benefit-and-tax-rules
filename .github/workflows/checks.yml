@@ -1,0 +1,49 @@
+# Runs the four checks from README.md "How to change a rule" on every pull request and every push to main.
+# A failing check blocks the merge once this workflow is a required status check on main.
+name: checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  rules:
+    name: Schema, hashes, ids, dates and worked examples
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m pip install -r requirements.txt
+      - run: python3 scripts/check-rules.py
+      - run: python3 scripts/check-worked-examples.py
+      - run: node scripts/check-worked-examples.mjs
+
+  solver:
+    name: Z3 solver and quote checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python3 -m pip install -r requirements.txt
+      - run: python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json
