@@ -1,0 +1,117 @@
+// MCP server core: newline-delimited JSON-RPC 2.0 for stdio, with no dependencies and no I/O of its own.
+// Every tool is read-only and calls service/core.js, the same core the HTTP API uses.
+import { FACTS_NOTICE, ServiceError } from './core.js';
+
+export const PROTOCOL_VERSION = '2025-06-18';
+export const MAX_LINE_BYTES = 64 * 1024;
+const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+const reply = (id, result) => ({ jsonrpc: '2.0', id, result });
+const failure = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
+const str = (description) => ({ type: 'string', description });
+const ON = str('The day the question is about, YYYY-MM-DD. Defaults to today.');
+
+export function toolDefinitions(service) {
+  const tools = [
+    ['list_programs', 'Every program code with its rule count and the jurisdictions that have rules for it.', {}, () => service.listPrograms()],
+    ['list_jurisdictions', 'Every jurisdiction (US, States, counties, cities) with its rule count and programs.', {}, () => service.listJurisdictions()],
+    ['list_facts', 'Every fact a rule can read, with its unit and the programs that use it. Use it to know what facts evaluate_rule needs.', {}, () => service.listFacts()],
+    ['search_rules', 'Finds rules by program, jurisdiction, kind and words in the id, title or statement. Returns summaries, one page at a time.',
+      { program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'), kind: str('parameter, test, computation, deadline, gate, transition, permission or validation.'), q: str('Words that must all appear.'),
+        limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Page size, default 25.' }, offset: { type: 'integer', minimum: 0, description: 'Rows to skip.' } }, (a) => service.searchRules(a)],
+    ['get_rule', 'The whole rule record: its dated versions, the exact legal quotes and their sources, worked examples, and which version is in force on a day.', { id: str('A rule id from search_rules.'), on: ON }, (a) => service.getRule(a), ['id']],
+    ['explain_rule', 'A rule\'s title, plain statement, the day its answer took its current form, its evidence tier and its sources with links, on a day.', { id: str('A rule id.'), on: ON }, (a) => service.explainRule(a), ['id']],
+    ['evaluate_rule', `Runs a rule on facts for a day with the shared engine. Only active versions decide. Money is whole cents. ${FACTS_NOTICE}`,
+      { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names from list_facts and their values.' }, on: ON }, (a) => service.evaluateRule(a), ['id']],
+  ];
+  return tools.map(([name, description, properties, run, required = []]) => ({ name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false }, run }));
+}
+
+export function createHandler(service) {
+  const tools = toolDefinitions(service);
+  const byName = new Map(tools.map((t) => [t.name, t]));
+  const listing = tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }));
+
+  function callTool(name, args) {
+    const tool = byName.get(name);
+    if (!tool) return undefined;
+    if (args !== undefined && !isObject(args)) return { isError: true, text: 'Arguments must be an object.' };
+    try {
+      const structured = tool.run(args ?? {});
+      return { text: JSON.stringify(structured), structured: Array.isArray(structured) ? { items: structured } : structured };
+    } catch (error) {
+      if (error instanceof ServiceError) return { isError: true, text: `${error.code}: ${error.message}` };
+      throw error;
+    }
+  }
+
+  function handleRequest(id, method, params) {
+    switch (method) {
+      case 'initialize':
+        if (!isObject(params) || typeof params.protocolVersion !== 'string') return failure(id, -32602, 'initialize needs params.protocolVersion.');
+        return reply(id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: {} }, serverInfo: { name: 'benefit-and-tax-rules', title: 'Benefit and tax rules', version: service.release().version },
+          instructions: 'Read-only access to dated benefit and tax rules with the exact legal quotes behind each version. Find a rule with search_rules, read its history and sources with get_rule or explain_rule, and run it with evaluate_rule. Only active versions decide outcomes. Say so when a rule has no version in force on the day.' });
+      case 'ping': return reply(id, {});
+      case 'tools/list': return reply(id, { tools: listing });
+      case 'tools/call': {
+        if (!isObject(params) || typeof params.name !== 'string') return failure(id, -32602, 'tools/call needs params.name.');
+        const outcome = callTool(params.name, params.arguments);
+        if (outcome === undefined) return failure(id, -32602, `Unknown tool: ${params.name.slice(0, 80)}`);
+        return reply(id, { content: [{ type: 'text', text: outcome.text }], ...(outcome.structured ? { structuredContent: outcome.structured } : {}), isError: outcome.isError === true });
+      }
+      default: return failure(id, -32601, `Method not found: ${method.slice(0, 80)}`);
+    }
+  }
+
+  function handleMessage(message) {
+    if (!isObject(message)) return failure(null, -32600, 'Invalid request: expected a JSON object (batches are not supported).');
+    const hasId = Object.hasOwn(message, 'id');
+    if (hasId && typeof message.id !== 'string' && typeof message.id !== 'number') return failure(null, -32600, 'Invalid request: id must be a string or number.');
+    if (typeof message.method !== 'string') {
+      if (hasId && (Object.hasOwn(message, 'result') || Object.hasOwn(message, 'error'))) return null;
+      return failure(hasId ? message.id : null, -32600, 'Invalid request: method is missing.');
+    }
+    if (message.jsonrpc !== '2.0') return failure(hasId ? message.id : null, -32600, 'Invalid request: jsonrpc must be "2.0".');
+    if (!hasId) return null;
+    try { return handleRequest(message.id, message.method, message.params); } catch (error) {
+      process.stderr.write(`internal error: ${error.stack ?? error}\n`);
+      return failure(message.id, -32603, 'Internal error.');
+    }
+  }
+
+  function handleLine(line) {
+    if (Buffer.byteLength(line) > MAX_LINE_BYTES) return JSON.stringify(failure(null, -32600, `Message is over the ${MAX_LINE_BYTES} byte limit.`));
+    if (line.trim() === '') return null;
+    let message;
+    try { message = JSON.parse(line); } catch { return JSON.stringify(failure(null, -32700, 'Parse error: the line is not valid JSON.')); }
+    const response = handleMessage(message);
+    return response === null ? null : JSON.stringify(response);
+  }
+  return { handleMessage, handleLine, tools: listing };
+}
+
+// Splits a byte stream into lines. A line over the limit is dropped and reported once through onTooLong.
+export function createLineSplitter({ onLine, onTooLong, maxBytes = MAX_LINE_BYTES }) {
+  let pending = Buffer.alloc(0);
+  let discarding = false;
+  return {
+    push(chunk) {
+      let data = Buffer.concat([pending, chunk]);
+      pending = Buffer.alloc(0);
+      for (let newline = data.indexOf(0x0a); newline !== -1; newline = data.indexOf(0x0a)) {
+        const line = data.subarray(0, newline);
+        data = data.subarray(newline + 1);
+        if (discarding) discarding = false;
+        else if (line.length > maxBytes) onTooLong();
+        else onLine(line.toString('utf8').replace(/\r$/, ''));
+      }
+      if (discarding) return;
+      if (data.length > maxBytes) { discarding = true; onTooLong(); } else pending = data;
+    },
+    end() {
+      if (!discarding && pending.length > 0) onLine(pending.toString('utf8').replace(/\r$/, ''));
+      pending = Buffer.alloc(0);
+    },
+  };
+}
+
+export const tooLongResponse = () => JSON.stringify(failure(null, -32600, `Message is over the ${MAX_LINE_BYTES} byte limit.`));
