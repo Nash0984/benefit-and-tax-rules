@@ -1,4 +1,5 @@
-# Runs the four checks from README.md "How to change a rule" on every pull request and every push to main.
+# Runs the four checks from README.md "How to change a rule" and the service tests on every pull request and every push to main.
+# .github/workflows/publish-rules.yml publishes a commit of main into Neon only after this workflow passes on it.
 # A failing check blocks the merge once this workflow is a required status check on main.
 name: checks
 
@@ -49,12 +50,28 @@ jobs:
       - run: python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json
 
   service:
-    name: API and MCP server tests
+    name: API, MCP server, publishing and API worker tests
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    # A throwaway Postgres for rule-publishing/publish-release-to-neon.test.js. It never touches Neon.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: throwaway
+          POSTGRES_DB: neondb
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PUBLISHING_TEST_DATABASE_URL: postgresql://postgres:throwaway@localhost:5432/neondb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+          cache: npm
+      - run: npm ci
       - run: npm test
+      - name: Bundle the HTTP API worker without deploying it
+        run: npx --yes wrangler@4.173.1 deploy --dry-run --outdir "$RUNNER_TEMP/http-api-worker" --config http-api-worker/wrangler.jsonc

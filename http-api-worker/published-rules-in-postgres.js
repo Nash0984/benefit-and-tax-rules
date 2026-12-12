@@ -1,0 +1,50 @@
+// Reads published releases from the published schema (rule-publishing/neon-schema.sql). `query(text, params)` runs
+// one parameterized statement and resolves to its rows: neon(url).query in the worker, pg's client.query (wrapped)
+// in the tests. Every statement is read-only and takes its values as parameters, never as SQL text.
+const RELEASE_COLUMNS = `commit, version, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count`;
+const release = (row) => row && ({
+  commit: row.commit, version: row.version, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256,
+  rules: row.rule_count, versions: row.version_count, programs: row.program_count, jurisdictions: row.jurisdiction_count, facts: row.fact_count,
+});
+
+export function publishedRulesInPostgres(query) {
+  const one = async (text, params) => (await query(text, params))[0];
+  return {
+    async latestRelease() { return release(await one(`SELECT ${RELEASE_COLUMNS} FROM published.releases ORDER BY published_at DESC, commit LIMIT 1`, [])); },
+    async release(commit) { return release(await one(`SELECT ${RELEASE_COLUMNS} FROM published.releases WHERE commit = $1`, [commit])); },
+    async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
+    async catalogs(commit) { return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs); },
+    async engine(commit) { return (await one('SELECT engine FROM published.releases WHERE commit = $1', [commit])).engine; },
+    async manifest(commit) { return (await one('SELECT manifest FROM published.releases WHERE commit = $1', [commit])).manifest; },
+    async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {
+      const row = await one(
+        `WITH hits AS (
+           SELECT rr.position, rec.summary FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+           WHERE rr.release_commit = $1 AND ($2::text IS NULL OR rec.program = $2) AND ($3::text IS NULL OR rec.jurisdiction = $3) AND ($4::text IS NULL OR rec.kind = $4)
+             AND (SELECT bool_and(strpos(rec.search_text, w) > 0) FROM unnest($5::text[]) AS w) IS NOT FALSE)
+         SELECT (SELECT count(*) FROM hits)::int AS total,
+                '[' || coalesce((SELECT string_agg(summary, ',' ORDER BY position) FROM (SELECT position, summary FROM hits ORDER BY position LIMIT $6 OFFSET $7) p), '') || ']' AS page`,
+        [commit, program ?? null, jurisdiction ?? null, kind ?? null, words, limit, offset],
+      );
+      return { total: row.total, rules: JSON.parse(row.page) };
+    },
+    /** Every rule the roots and the ids starting with a prefix read, those included, as { id, sha256, text } in id order. */
+    async closure(commit, { roots, prefixes = [], view = 'full' }) {
+      const rows = await query(
+        `WITH RECURSIVE wanted(rule_id) AS (
+           SELECT rr.rule_id FROM published.release_rules rr
+           WHERE rr.release_commit = $1 AND (rr.rule_id = ANY($2::text[]) OR EXISTS (SELECT 1 FROM unnest($3::text[]) AS p WHERE starts_with(rr.rule_id, p)))
+           UNION
+           SELECT x.id FROM wanted w
+           JOIN published.release_rules rr ON rr.release_commit = $1 AND rr.rule_id = w.rule_id
+           JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+           CROSS JOIN LATERAL unnest(rec.reads) AS x(id))
+         SELECT rr.rule_id AS id, CASE WHEN $4 THEN rec.running_sha256 ELSE rec.sha256 END AS sha256, CASE WHEN $4 THEN rec.running_record ELSE rec.record END AS text
+         FROM wanted w JOIN published.release_rules rr ON rr.release_commit = $1 AND rr.rule_id = w.rule_id JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+         ORDER BY rr.rule_id COLLATE "C"`,
+        [commit, roots, prefixes, view === 'running'],
+      );
+      return rows.map((r) => ({ id: r.id, sha256: r.sha256, text: r.text }));
+    },
+  };
+}

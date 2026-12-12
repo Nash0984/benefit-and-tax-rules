@@ -1,0 +1,175 @@
+// The HTTP API over published releases, as a fetch handler: the same routes and answers as http-api/server.js, read
+// from the published schema in Neon instead of the files of a checkout, plus routes for each published release and
+// for a pack (the rules a tool needs, by root ids, with each rule's SHA-256).
+//
+// Unversioned routes (/v1/rules and the rest) answer from the newest published release and may be cached for 5
+// minutes. Routes under /v1/releases/{commit}/ never change, so they may be cached for a year.
+// Browsers on the allowed origins may read every GET. POST /v1/rules/{id}/evaluate stays for callers that are not
+// browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
+import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { FACTS_NOTICE, ServiceError, day, page } from '../rule-lookup/rule-answers.js';
+import { buildOpenApiDocument } from '../http-api/openapi.js';
+
+export const DEFAULT_ALLOWED_ORIGINS = ['https://grahamoneill.com', 'https://www.grahamoneill.com', 'https://appliedpolicysystems.com', 'https://www.appliedpolicysystems.com'];
+const MAX_BODY = 64 * 1024;
+const ID = '([A-Za-z0-9._-]{1,200})';
+const COMMIT = '([0-9a-f]{40})';
+const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/u;
+const PREFIX = /^[A-Za-z0-9._-]{3,200}$/u;
+const MAX_ROOTS = 300;
+const MAX_PREFIXES = 20;
+const LATEST = 'public, max-age=300';
+const FOREVER = 'public, max-age=31536000, immutable';
+
+const json = (body, { status = 200, cache = LATEST, release } = {}) => ({ status, body: `${JSON.stringify(body)}\n`, type: 'application/json; charset=utf-8', cache, release });
+const text = (body, type, { cache, release }) => ({ status: 200, body, type, cache, release });
+const noRelease = () => new ServiceError(503, 'no_release_published', 'No release of the rules has been published yet.');
+
+async function readJsonBody(request) {
+  const type = (request.headers.get('content-type') ?? '').split(';')[0].trim().toLowerCase();
+  if (type !== 'application/json') throw new ServiceError(415, 'unsupported_media_type', 'Send the body as application/json.');
+  const declared = Number(request.headers.get('content-length') ?? 0);
+  if (declared > MAX_BODY) throw new ServiceError(413, 'body_too_large', `The body is over ${MAX_BODY} bytes.`);
+  const raw = await request.text();
+  if (new TextEncoder().encode(raw).length > MAX_BODY) throw new ServiceError(413, 'body_too_large', `The body is over ${MAX_BODY} bytes.`);
+  let body;
+  try { body = JSON.parse(raw || '{}'); } catch { throw new ServiceError(400, 'bad_json', 'The body is not valid JSON.'); }
+  if (body === null || typeof body !== 'object' || Array.isArray(body)) throw new ServiceError(400, 'bad_body', 'The body must be a JSON object.');
+  return body;
+}
+
+/** A comma-separated list from the query string, each item checked against `pattern`. */
+function listParam(params, name, pattern, max) {
+  const raw = params.get(name);
+  if (raw === null || raw === '') return [];
+  const items = [...new Set(raw.split(','))];
+  if (items.length > max) throw new ServiceError(400, `too_many_${name}`, `Send at most ${max} ${name}.`);
+  const bad = items.find((item) => !pattern.test(item));
+  if (bad !== undefined) throw new ServiceError(400, `bad_${name}`, `${name} must be rule ids (or the start of rule ids) separated by commas.`);
+  return items;
+}
+
+/** Builds the API over `store` (published-rules-in-postgres.js or published-rules-in-memory.js). */
+export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGINS } = {}) {
+  const latest = async () => (await store.latestRelease()) ?? (() => { throw noRelease(); })();
+  const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
+  const book = async (commit, id) => {
+    const rules = (await store.closure(commit, { roots: [id] })).map((r) => JSON.parse(r.text));
+    if (!rules.some((r) => r.id === id)) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${id}.`);
+    return new RuleBook(rules);
+  };
+  const versionOrNull = (rules, id, d) => { try { return rules.versionOn(id, d); } catch (error) { if (error instanceof RuleError) return null; throw error; } };
+
+  const pack = async (release, params, cache) => {
+    const roots = listParam(params, 'roots', RULE_ID, MAX_ROOTS);
+    const prefixes = listParam(params, 'prefixes', PREFIX, MAX_PREFIXES);
+    if (!roots.length && !prefixes.length) throw new ServiceError(400, 'no_roots', 'Send roots, prefixes or both.');
+    const view = params.get('view') ?? 'running';
+    if (view !== 'running' && view !== 'full') throw new ServiceError(400, 'bad_view', 'view must be running or full.');
+    const rules = await store.closure(release.commit, { roots, prefixes, view });
+    const found = new Set(rules.map((r) => r.id));
+    const missing = roots.filter((id) => !found.has(id));
+    if (missing.length) throw new ServiceError(404, 'unknown_rule', `This release has no rule ${missing.slice(0, 5).join(', ')}.`);
+    const head = JSON.stringify({ commit: release.commit, version: release.version, manifestSha256: release.manifestSha256, engineSha256: release.engineSha256 });
+    // The rule texts are sent as stored, so each one's SHA-256 can be checked against the manifest.
+    const body = `{"release":${head},"view":"${view}","roots":${JSON.stringify(roots)},"prefixes":${JSON.stringify(prefixes)},"rules":[${rules.map((r) => `{"id":${JSON.stringify(r.id)},"sha256":"${r.sha256}","record":${r.text}}`).join(',')}]}\n`;
+    return { status: 200, body, type: 'application/json; charset=utf-8', cache, release };
+  };
+  const releaseIndex = (release) => ({ name: 'benefit-and-tax-rules', version: release.version, commit: release.commit, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
+
+  const routes = [
+    { method: 'GET', path: '/healthz', run: async () => json({ ok: true }, { cache: 'no-store' }) },
+    { method: 'GET', path: '/v1', run: async () => { const r = await latest(); return json({ ...releaseIndex(r), endpoints: publicRoutes }, { release: r, cache: 'no-store' }); } },
+    { method: 'GET', path: '/v1/openapi.json', run: async () => { const r = await latest(); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true }), { release: r }); } },
+    { method: 'GET', path: '/v1/programs', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
+    { method: 'GET', path: '/v1/jurisdictions', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
+    { method: 'GET', path: '/v1/facts', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).facts.facts, { release: r }); } },
+    { method: 'GET', path: '/v1/rules', run: async (m, q) => {
+      const r = await latest();
+      const { limit, offset } = page(q.get('limit') ?? 25, q.get('offset') ?? 0);
+      const words = (q.get('q') ?? '').toLowerCase().split(/\s+/u).filter(Boolean);
+      const found = await store.searchRules(r.commit, { program: q.get('program') || null, jurisdiction: q.get('jurisdiction') || null, kind: q.get('kind') || null, words, limit, offset });
+      return json({ total: found.total, limit, offset, rules: found.rules }, { release: r });
+    } },
+    { method: 'GET', path: '/v1/rules/{id}', run: async (m, q) => {
+      const r = await latest();
+      const d = day(q.get('on') ?? undefined);
+      const rules = await book(r.commit, m[1]);
+      const rule = rules.rule(m[1]);
+      const inForce = versionOrNull(rules, m[1], d);
+      return json({ day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, rule }, { release: r });
+    } },
+    { method: 'GET', path: '/v1/rules/{id}/explain', run: async (m, q) => {
+      const r = await latest();
+      const d = day(q.get('on') ?? undefined);
+      const rules = await book(r.commit, m[1]);
+      try { return json(rules.explain(m[1], d), { release: r }); } catch (error) {
+        if (error instanceof RuleError) throw new ServiceError(404, 'no_version_in_force', error.message);
+        throw error;
+      }
+    } },
+    { method: 'POST', path: '/v1/rules/{id}/evaluate', run: async (m, q, request) => {
+      const body = await readJsonBody(request);
+      const r = await latest();
+      const d = day(body.on);
+      const facts = body.facts ?? {};
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      const rules = await book(r.commit, m[1]);
+      const rule = rules.rule(m[1]);
+      let value;
+      try { value = rules.value(m[1], facts, d); } catch (error) {
+        if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
+        throw error;
+      }
+      return json({ id: m[1], day: d, value, unit: rule.unit, period: rule.period, explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+    } },
+    { method: 'GET', path: '/v1/engine.js', run: async () => { const r = await latest(); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: LATEST, release: r }); } },
+    { method: 'GET', path: '/v1/releases', run: async () => { const list = await store.listReleases(100); return json(list, { release: list[0], cache: 'no-store' }); } },
+    { method: 'GET', path: '/v1/releases/latest', run: async () => { const r = await latest(); return json(r, { release: r, cache: 'no-store' }); } },
+    { method: 'GET', path: '/v1/releases/{commit}', run: async (m) => { const r = await named(m[1]); return json(r, { release: r, cache: FOREVER }); } },
+    { method: 'GET', path: '/v1/releases/{commit}/manifest', run: async (m) => { const r = await named(m[1]); return text(await store.manifest(r.commit), 'text/plain; charset=utf-8', { cache: FOREVER, release: r }); } },
+    { method: 'GET', path: '/v1/releases/{commit}/engine.js', run: async (m) => { const r = await named(m[1]); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: FOREVER, release: r }); } },
+    { method: 'GET', path: '/v1/releases/{commit}/pack', run: async (m, q) => pack(await named(m[1]), q, FOREVER) },
+  ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replace('{id}', ID).replace('{commit}', COMMIT)}$`, 'u') }));
+  const publicRoutes = routes.map((r) => `${r.method} ${r.path}`);
+
+  const corsFor = (request) => {
+    const origin = request.headers.get('origin');
+    return origin && allowedOrigins.includes(origin)
+      ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version, Rules-Release-Commit', vary: 'Origin' }
+      : { vary: 'Origin' };
+  };
+  const respond = (request, result) => {
+    const headers = new Headers({
+      'content-type': result.type, 'cache-control': result.cache, 'x-content-type-options': 'nosniff',
+      ...(result.release ? { 'rules-release-version': result.release.version, 'rules-release-commit': result.release.commit } : {}),
+      ...(request.method === 'GET' ? corsFor(request) : {}),
+    });
+    return new Response(result.body, { status: result.status, headers });
+  };
+  const fail = (request, status, code, message, extra = {}) => respond(request, { ...json({ error: { code, message } }, { status, cache: 'no-store' }), ...extra });
+
+  async function answer(request) {
+    const url = new URL(request.url);
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsFor(request) });
+    let end = url.pathname.length;
+    while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
+    const path = url.pathname.slice(0, end);
+    const matching = routes.filter((r) => r.pattern.test(path));
+    if (!matching.length) return fail(request, 404, 'not_found', 'No such route. GET /v1 lists them.');
+    const route = matching.find((r) => r.method === request.method) ?? (request.method === 'HEAD' ? matching.find((r) => r.method === 'GET') : undefined);
+    if (!route) {
+      const response = fail(request, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`);
+      response.headers.set('allow', matching.map((r) => r.method).join(', '));
+      return response;
+    }
+    try {
+      return respond(request, await route.run(route.pattern.exec(path), url.searchParams, request));
+    } catch (error) {
+      if (error instanceof ServiceError) return fail(request, error.status, error.code, error.message);
+      console.error(`internal error: ${error?.stack ?? error}`);
+      return fail(request, 500, 'internal', 'Internal error.');
+    }
+  }
+  return { answer, routes: publicRoutes };
+}
