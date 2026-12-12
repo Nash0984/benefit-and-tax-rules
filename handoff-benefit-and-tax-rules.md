@@ -1,11 +1,12 @@
 # active-memory handoff: benefit-and-tax-rules (shared rules repo, API and MCP server)
 
-**Handoff #1** · 2026-12-12 · Lineage: #1 (2026-12-12): scoped the repo, added CI, the read-only HTTP API and MCP server, the folder rename and the OpenAPI spec; four PRs merged.
+**Handoff #2** · 2026-12-12 · Lineage: #1 (2026-12-12): scoped the repo, added CI, the read-only HTTP API and MCP server, the folder rename and the OpenAPI spec; four PRs merged. #2 (2026-12-12): rule browser with propose-a-change, Neon publishing and a Cloudflare Worker API, SNAP utility allowance rules for the screening tool (PA, NY, MD); PRs 29 to 34 merged. The #1 chat ended on "Prompt is too long" while fixing PR #34.
 
 ## 0. Instructions for Claude (read first)
 
 You are continuing work from a previous chat. That chat is gone; this file is the complete context and the source of truth.
 
+0. If this file and the repo disagree, the repo wins. A chat that reads only this file can start from stale state; the previous session's transcript (Claude Code Remote `list_events` on the session named in section 4 item 7) is the record of what happened last.
 1. Read this whole file before replying.
 2. Follow sections 3 (Style), 4 (Hard rules) and 5 (Corrections) in every reply, for the rest of this chat. They override your defaults.
 3. Use the values in section 8 exactly. Never round, re-estimate, or "correct" them.
@@ -54,6 +55,8 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | 8 | Pushed PR #26 from `claude/api-and-mcp-server`, not the assigned branch `claude/eloquent-hypatia-r90ent` | Use the assigned branch unless told otherwise (self-reported; the user did not object, but do not repeat without asking) |
 | 9 | Claimed CORS stops cross-site posts of facts | Wrong: a `text/plain` POST needs no preflight. Fixed with 415 and no CORS header on POST |
 | 10 | Said a PR was ready to merge without listing evidence | State changed files, check run names with results, review state and next step (a stop hook enforces this) |
+| 11 | Removed `import sys` from the SNAP script while `sys.exit` guards still used it (Gitar caught it) | Run the script and a pyflakes check before pushing a script edit |
+| 12 | Resumed from this file alone and proposed ETag, when the real last work was fixing PR #34 | Read the previous session's transcript first; this file can lag the repo |
 
 ## 6. Decisions
 | Decision | Why |
@@ -75,7 +78,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 - Deleting merged branches myself → blocked by the proxy (HTTP 403); the user deletes them.
 
 ## 8. Data & facts (exact)
-**Repository:** `Nash0984/benefit-and-tax-rules`, working copy `/home/user/benefit-and-tax-rules`. Package version `1.2.0-pre`. Node 22. Main is up to date through PR #28 (merge of `dad2a4c`).
+**Repository:** `Nash0984/benefit-and-tax-rules`, working copy `/home/user/benefit-and-tax-rules`. Package version `1.2.0-pre`. Node 22. Main is up to date through PR #34 (merge `13720fe`).
 
 **Merged PRs:**
 | # | What |
@@ -84,6 +87,12 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | 26 | `service/` read-only HTTP API and MCP server (13 tests) |
 | 27 | Folder rename (below) |
 | 28 | OpenAPI 3.1 at `GET /v1/openapi.json`, `Rules-Release-Version` header, route table |
+| 29 | This handoff file |
+| 30 | Rule browser (`rule-browser/`), served by the HTTP API |
+| 31 | Editing roles named after what the products already call them |
+| 32 | Propose a change to a rule from the rule browser (opens a draft pull request with the user's own GitHub token) |
+| 33 | `rule-publishing/` publishes each passing commit of main into Neon; `http-api-worker/` serves the HTTP API from a Cloudflare Worker, with packs of rules for browsers |
+| 34 | `screening-tool/`: SNAP expedited service, medical deduction and standard utility allowance rules (FY2026 and FY2027 for PA, NY, NYC, MD, AZ, CA, IL), written by `screening-tool/build-snap-screening-rules-2026-12-12.py` (takes no path arguments) |
 
 **Current layout:**
 | Folder | Holds |
@@ -98,9 +107,12 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | `rule-lookup/` | `rule-library.js` (+ test): loads rules and answers list, search, get, explain, evaluate |
 | `http-api/` | `server.js`, `openapi.js`, `start.js`, `http-api.test.js` |
 | `mcp-server/` | `server.js`, `start.js`, `mcp-server.test.js` |
+| `rule-browser/` | page to search rules, read history and legal quotes, try a rule, propose a change; USWDS vendored |
+| `rule-publishing/` | `build-release.js`, `publish-release-to-neon.js`, `neon-schema.sql`, `neon-roles.sql` |
+| `http-api-worker/` | Cloudflare Worker (`worker.js`, `wrangler.jsonc`) reading published releases from Neon |
+| `screening-tool/` | the SNAP rules builder script and its copy of the FNS FY2026 utility allowance table |
 
-**Counts measured on 2026-12-12 (README text is stale):** 6,830 rules; 7,485 versions in the service release (7,492 in the file check); 104 programs; 61 jurisdictions; 1,503 facts; 6,116 quotes verified; 1,262 rules solver-checked; 801 worked examples passing in both Python and Node engines; 15 `node --test` tests. README still says 6,597 rules, 1,209 solver-checked, 1,367 facts.
-
+**Counts measured on 2026-12-12 after PR #34 (validate-rule-files):** 6,833 rules; 7,501 versions; 6,146 quotes. Programs, jurisdictions, facts, solver-checked rules and worked examples were not re-measured after #34: run the checks in this section before quoting them.
 **HTTP routes:** `GET /healthz`, `/v1`, `/v1/openapi.json`, `/v1/programs`, `/v1/jurisdictions`, `/v1/facts`, `/v1/rules` (params program, jurisdiction, kind, q, limit 1 to 200, offset), `/v1/rules/{id}?on=YYYY-MM-DD`, `/v1/rules/{id}/explain?on=`, `POST /v1/rules/{id}/evaluate` (JSON only; body max 64 KiB), `GET /v1/engine.js`. CORS allows GET and OPTIONS only; POST answers carry no CORS header; GET answers expose `Rules-Release-Version`. Errors are `{"error":{"code","message"}}`. Ports: `PORT` default 8787, `HOST` default 127.0.0.1.
 
 **MCP tools (7, all read-only):** `list_programs`, `list_jurisdictions`, `list_facts`, `search_rules`, `get_rule`, `explain_rule`, `evaluate_rule`. Protocol version `2025-06-18`; line limit 65,536 bytes.
@@ -140,24 +152,26 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | README counts | stale | `README.md` | Should be generated |
 | Static bundle per release | not started | none | Needed for the screener's browser use |
 | Tag `v1.2.0` | not started | none | Package is `1.2.0-pre` |
-| Merged branches | to delete by the user | `claude/eloquent-hypatia-r90ent`, `claude/api-and-mcp-server`, `claude/screaming-architecture`, `claude/openapi-spec` | Proxy blocks deletion |
-| This file | committed (PR #29) | `handoff-benefit-and-tax-rules.md` in the repo root | Keep it current, or remove it when no longer needed |
-| Rule browser | in PR | `rule-browser/`, served by `http-api/` | Search, history with legal quotes, try a rule in the browser; USWDS vendored |
+| Merged branches | to delete by the user | `claude/eloquent-hypatia-r90ent`, `claude/api-and-mcp-server`, `claude/screaming-architecture`, `claude/openapi-spec`, `claude/rule-browser`, `claude/rule-format-role-names`, `claude/rule-browser-propose-change`, `claude/rules-api-on-neon`, `claude/pennsylvania-utility-allowances` | Proxy blocks deletion |
+| This file | committed (PR #29), refreshed in handoff #2 | `handoff-benefit-and-tax-rules.md` in the repo root | Keep it current, or remove it when no longer needed |
+| Rule browser | final, merged | `rule-browser/`, PR #30 and #32 | Propose-a-change opens a real draft PR only with a user token; that step is untested end to end |
+| Neon publishing and Worker API | final, merged | PR #33 | Not yet hosted for browsers outside the sandbox |
+| SNAP screening rules | final, merged | PR #34 | Only some jurisdictions have FY2027 figures |
 
 ## 11. Next steps
 1. **Next action:** On the user's go, branch from fresh `main` and add ETag with `If-None-Match` and `304`, and a `docs_url` in every error, to `http-api/`, with tests and the OpenAPI document updated.
-2. A `trace` of the rules a result read (HTTP route and MCP tool).
+2. A `trace` of the rules a result read (HTTP route and MCP tool). Also add ETag and `docs_url` to `http-api-worker/`, which now serves the same routes.
 3. Coverage, versions and changes tools (HTTP and MCP).
 4. Immutable version ids built from the existing quote hashes.
 5. Static bundle per release (rules plus engine, for the screener).
 6. Generated README counts.
 7. Tag `v1.2.0` after review.
 8. Sonar pip fix in `checks.yml` if the user wants it (pin `z3-solver`, install with `--only-binary :all:`).
-9. Trust work: raise the solver-checked share above 1,262 of 6,830 and lift tier 2 and 3 evidence.
+9. Trust work: raise the solver-checked share above 1,262 solver-checked rules (measured before #29; re-measure first) and lift tier 2 and 3 evidence.
 10. Rewire the other repos to read rules from this service or its static bundle (user said it belongs in the plan, not now): jawn_the_younger (its `rules/shared` copy pinned at `6a3c5216879a3ef01fe4bd63d64441a5882d20c7` and its own SNAP rule files behind `src/mcp` and `/rules.html`), tax-benefits-policy-system (seed SQL and rules corpus), JAWNmono1 and jawnarch (`/api/rules` tables and rule admin pages), and the screener in graham-oneill-website. Each needs its own design; they also need the new paths from the folder rename.
 
 ## 12. Open questions ⚠️
-- Start ETag with `304` plus `docs_url` in errors now? (Asked, not yet answered.)
+- Start ETag with `304` plus `docs_url` in errors now, covering `http-api/` and `http-api-worker/`? (Asked, not yet answered.)
 - Open a follow-up PR for the Sonar pip findings? (Asked earlier, not answered.)
 - Re-push this work from the assigned session branch instead of a new branch per topic? (Not raised with the user; default is a new `claude/<topic>` branch per PR.)
 
