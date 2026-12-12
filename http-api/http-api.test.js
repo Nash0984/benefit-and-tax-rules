@@ -128,7 +128,7 @@ test('http api: every answer carries the release version, errors and preflights 
   });
 });
 
-test('http api: the rule browser is served from a fixed list of files with a strict content security policy', async () => {
+test('http api: the rules jawn page is served from a fixed list of files with a strict content security policy', async () => {
   await withApi(async (base) => {
     const root = await fetch(`${base}/`, { redirect: 'manual' });
     assert.equal(root.status, 302);
@@ -144,6 +144,11 @@ test('http api: the rule browser is served from a fixed list of files with a str
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     const html = await page.text();
     assert.doesNotMatch(html, /\sstyle=|<style|\sonclick=/, 'the page sets no inline styles or handlers');
+    // The product name: RULES with a smaller JAWN that explains itself on hover and focus, and never "rules browser".
+    assert.match(html, /<title>rules jawn<\/title>/);
+    assert.match(html, /RULES <span class="jawn"><button type="button" class="jawn__word" aria-describedby="jawn-note">JAWN<\/button><span id="jawn-note" class="jawn__note" role="tooltip">jawn: Philly for &quot;thing&quot;\./);
+    assert.match(html, /\(Joint Access Welfare Network\)/);
+    assert.doesNotMatch(html, /rules? browser/i);
     // Everything the page and its stylesheet load from this service is there.
     const assets = [...html.matchAll(/(?:href|src)="(\/rule-browser\/[^"]+)"/g)].map((m) => m[1]);
     assert.ok(assets.length >= 3);
@@ -164,7 +169,7 @@ test('http api: the rule browser is served from a fixed list of files with a str
   });
 });
 
-test('http api: the rule browser reads only the API and the engine it is served with', async () => {
+test('http api: the rules jawn page reads only the API and the engine it is served with', async () => {
   const script = await (await (async () => {
     const server = createApi(service);
     server.listen(0, '127.0.0.1');

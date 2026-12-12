@@ -11,7 +11,7 @@ import { errorDocsUrl } from './error-links.js';
 
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
-// The rule browser's files: every .html, .js, .css, .woff2 and .svg file under rule-browser/, listed once when the server starts.
+// The rules jawn page's files: every .html, .js, .css, .woff2 and .svg file under rule-browser/, listed once when the server starts.
 // A request is matched against this list and never turned into a file path.
 const PAGE_TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
 function listPages(root) {
@@ -97,7 +97,7 @@ function routeTable(service, engine, openApi, pages) {
       return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on });
     } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
-    // Not part of the API description: the rule browser and the address that sends people to it.
+    // Not part of the API description: the rules jawn page and the address that sends people to it.
     { method: 'GET', path: '/', hidden: true, run: () => ({ redirect: '/rule-browser/' }) },
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
   ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replace('{id}', ID)}$`) }));

@@ -1,4 +1,4 @@
-// The rule browser: search rules, read a rule's dated history with the exact legal quotes, and try a rule on facts.
+// The rules jawn page: search rules, read a rule's dated history with the exact legal quotes, and try a rule on facts.
 // It reads this service's API with GET and runs rules in the browser with the same engine apps use (/v1/engine.js),
 // so facts typed into "Try this rule" never leave the page. All text from the service is added with textContent,
 // never as HTML, and only http and https links are made clickable.
@@ -248,7 +248,7 @@ function proposeChange(rule, file, repository) {
         token, repository, path: file, title: heading, message: heading,
         branch: `rule-edit/${rule.id.slice(0, 60)}-${typed.from}-${randomSuffix()}`,
         makeText: (text) => proposeToFileText(text, typed, context, { id: rule.id, versionCount: rule.versions.length, lastFrom: last.effective.from }),
-        body: `New draft version of \`${rule.id}\` from ${typed.from}, proposed in the rule browser by \`${login}\`.\n\n**Why:** ${typed.reason.trim()}\n\n**Source:** ${typed.citation.trim()}${typed.locator.trim() ? `, ${typed.locator.trim()}` : ''}\n${typed.url.trim()}\n\n**For the reviewer:** the version is a draft with evidence tier 2 (entered, not yet checked). Read the source, check the figure and the quote, then set \`evidence\` to tier 0 with \`verified_by\` and \`verified_at\`, and set the status to \`active\`. The checks on this pull request run the schema, quote hash, solver and worked examples.`,
+        body: `New draft version of \`${rule.id}\` from ${typed.from}, proposed in rules jawn by \`${login}\`.\n\n**Why:** ${typed.reason.trim()}\n\n**Source:** ${typed.citation.trim()}${typed.locator.trim() ? `, ${typed.locator.trim()}` : ''}\n${typed.url.trim()}\n\n**For the reviewer:** the version is a draft with evidence tier 2 (entered, not yet checked). Read the source, check the figure and the quote, then set \`evidence\` to tier 0 with \`verified_by\` and \`verified_at\`, and set the status to \`active\`. The checks on this pull request run the schema, quote hash, solver and worked examples.`,
       });
       form.elements.token.value = '';
       out.replaceChildren(el('div', { class: 'usa-alert usa-alert--success usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, 'Opened a draft pull request: ', safeLink(url, url)))));
@@ -329,3 +329,6 @@ async function route() {
 }
 addEventListener('hashchange', () => { void route(); });
 void route();
+
+// The note on "JAWN" can be dismissed with Escape without moving the pointer.
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') document.querySelector('.jawn__word')?.blur(); });
