@@ -81,9 +81,9 @@ def main() -> None:
         for _, v in sorted(facts.items())
     ]
 
-    (ROOT / "programs.json").write_text(json.dumps({"format": "catalog/1", "count": len(prog_list), "programs": prog_list}, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "jurisdictions.json").write_text(json.dumps({"format": "catalog/1", "count": len(juris_list), "jurisdictions": juris_list}, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "facts.json").write_text(json.dumps({"format": "catalog/1", "count": len(fact_list), "facts": fact_list}, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "catalogs" / "programs.json").write_text(json.dumps({"format": "catalog/1", "count": len(prog_list), "programs": prog_list}, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "catalogs" / "jurisdictions.json").write_text(json.dumps({"format": "catalog/1", "count": len(juris_list), "jurisdictions": juris_list}, indent=2) + "\n", encoding="utf-8")
+    (ROOT / "catalogs" / "facts.json").write_text(json.dumps({"format": "catalog/1", "count": len(fact_list), "facts": fact_list}, indent=2) + "\n", encoding="utf-8")
     print(f"Generated catalogs: {len(prog_list)} programs, {len(juris_list)} jurisdictions, {len(fact_list)} facts.")
 
 

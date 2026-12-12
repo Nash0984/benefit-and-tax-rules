@@ -30,9 +30,9 @@ jobs:
         with:
           node-version: '22'
       - run: python3 -m pip install -r requirements.txt
-      - run: python3 scripts/check-rules.py
-      - run: python3 scripts/check-worked-examples.py
-      - run: node scripts/check-worked-examples.mjs
+      - run: python3 rule-checks/validate-rule-files.py
+      - run: python3 rule-checks/check-worked-examples.py
+      - run: node rule-checks/check-worked-examples.mjs
 
   solver:
     name: Z3 solver and quote checks
@@ -46,7 +46,7 @@ jobs:
           cache: pip
           cache-dependency-path: requirements.txt
       - run: python3 -m pip install -r requirements.txt
-      - run: python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json
+      - run: python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json
 
   service:
     name: API and MCP server tests

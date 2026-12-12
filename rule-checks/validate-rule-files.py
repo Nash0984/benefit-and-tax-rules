@@ -2,12 +2,12 @@
 
 Run from the repository root:
     python3 -m pip install -r requirements.txt   (once)
-    python3 scripts/check-rules.py
+    python3 rule-checks/validate-rule-files.py
 
 It exits with 1 and lists every problem when a check fails, and prints the counts when all pass.
 
-Checks, from docs/rule-format.md:
-1. Every file under rules/ and examples/ matches schema/rule-record.schema.json (JSON Schema 2020-12).
+Checks, from rule-format/rule-format.md:
+1. Every file under rules/ and example-rules/ matches rule-format/rule-record.schema.json (JSON Schema 2020-12).
 2. A rule's file sits at rules/<jurisdiction>/<program>/, matching its own jurisdiction and program.
 3. Every id is used by one rule file only, across every jurisdiction folder, because the engine finds a rule by its id
    alone; no former id points to two rules in one jurisdiction; and no former id is another rule's id.
@@ -30,12 +30,12 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def main() -> int:
-    validator = Draft202012Validator(json.loads((ROOT / 'schema' / 'rule-record.schema.json').read_text(encoding='utf-8')))
+    validator = Draft202012Validator(json.loads((ROOT / 'rule-format' / 'rule-record.schema.json').read_text(encoding='utf-8')))
     problems: list[str] = []
     counts = defaultdict(int)
     ids: dict[str, str] = {}
     former: dict[str, str] = {}
-    files = sorted(ROOT.glob('rules/*/*/*.json')) + sorted(ROOT.glob('examples/*.json'))
+    files = sorted(ROOT.glob('rules/*/*/*.json')) + sorted(ROOT.glob('example-rules/*.json'))
     if not files:
         print('No rule files found.', file=sys.stderr)
         return 1

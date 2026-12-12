@@ -1,7 +1,7 @@
-"""Converts records in qc_platform's rule record format into this repository's format (docs/rule-format.md).
+"""Converts records in qc_platform's rule record format into this repository's format (rule-format/rule-format.md).
 
 Run from the repository root:
-    python3 scripts/convert-rule-records.py <source folder> <repository> <commit> <path in that repository>
+    python3 rule-import/convert-qc-platform-records.py <source folder> <repository> <commit> <path in that repository>
 
 Every record in every JSON file in the source folder is read. Records that share an id and a jurisdiction become one
 rule file with one version per record, written to rules/<jurisdiction>/<program>/<rule>.json. A rule file that already

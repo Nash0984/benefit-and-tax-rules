@@ -1,7 +1,7 @@
 """Runs every rule's worked examples (`tests`) and checks each result against `expect`.
 
 Run from the repository root:
-    python3 scripts/check-worked-examples.py
+    python3 rule-checks/check-worked-examples.py
 
 It exits with 1 and lists every failed example, and prints the counts when all pass.
 
@@ -9,7 +9,7 @@ The logic is evaluated the way qc_platform's server/rules/expr.ts evaluates it: 
 `div` is SMT-LIB integer division (Euclidean: the remainder is never negative, as Z3 checks it), and `pct` takes a rate with up to 4 decimals and rounds with its stated
 mode ("floor", "ceil", anything else half up) to its `step`. A `ref` reads the referenced rule's version in
 force on the example's date: an active version first, a draft version only when no active one covers that
-day (so drafts can be checked before they are approved). docs/rule-format.md section 5 describes the examples.
+day (so drafts can be checked before they are approved). rule-format/rule-format.md section 5 describes the examples.
 """
 from __future__ import annotations
 

@@ -1,13 +1,13 @@
-// The one read-only core behind the HTTP API (service/api.js) and the MCP server (service/mcp.js). Both call the
+// The one read-only core behind the HTTP API (http-api/server.js) and the MCP server (mcp-server/server.js). Both call the
 // operations below, so they cannot disagree. It reads the rule files in this checkout once at start and answers
 // from memory. It never writes, and no request supplies a file path: a rule is found by id in a Map.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RuleBook, RuleError } from '../engine/run-rule.js';
+import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
-export const FACTS_NOTICE = 'The facts you send reach this service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run engine/run-rule.js itself.';
+export const FACTS_NOTICE = 'The facts you send reach this service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_LIMIT = 200;
 
@@ -49,7 +49,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
     }
   }
-  const catalogs = { programs: readJson(join(root, 'programs.json')), jurisdictions: readJson(join(root, 'jurisdictions.json')), facts: readJson(join(root, 'facts.json')) };
+  const catalogs = { programs: readJson(join(root, 'catalogs', 'programs.json')), jurisdictions: readJson(join(root, 'catalogs', 'jurisdictions.json')), facts: readJson(join(root, 'catalogs', 'facts.json')) };
   const book = new RuleBook([...rules.values()]);
   const index = [...rules.values()].map((rule) => ({
     rule, summary: summary(rule),

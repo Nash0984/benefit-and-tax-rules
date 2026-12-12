@@ -1,0 +1,74 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawn } from 'node:child_process';
+import { once } from 'node:events';
+import { fileURLToPath } from 'node:url';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { createHandler, createLineSplitter, MAX_LINE_BYTES } from './server.js';
+
+const service = loadRuleService();
+const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
+const TEST = 'snap-abawd-medically-unfit-exception'; // a test on three facts
+const FACTS = { receivesDisabilityBenefits: true, obviouslyUnfitPerStateAgency: false, hasMedicalPersonnelStatementOfUnfitness: false };
+
+const handler = createHandler(service);
+let nextId = 1;
+const request = (method, params) => handler.handleMessage({ jsonrpc: '2.0', id: nextId++, method, params });
+const call = (name, args) => request('tools/call', { name, arguments: args }).result;
+
+test('mcp server: initialize, ping and the tool list', () => {
+  const init = request('initialize', { protocolVersion: '2025-06-18', capabilities: {} }).result;
+  assert.equal(init.serverInfo.name, 'benefit-and-tax-rules');
+  assert.deepEqual(init.capabilities, { tools: {} });
+  assert.deepEqual(request('ping').result, {});
+  const tools = request('tools/list').result.tools;
+  assert.deepEqual(tools.map((t) => t.name), ['list_programs', 'list_jurisdictions', 'list_facts', 'search_rules', 'get_rule', 'explain_rule', 'evaluate_rule']);
+  assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
+  assert.equal(handler.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
+});
+
+test('mcp server: tools return text and structured content, and refuse with a reason', () => {
+  const found = call('search_rules', { program: 'snap', jurisdiction: 'US', q: 'medically unfit' });
+  assert.equal(found.isError, false);
+  assert.ok(found.structuredContent.total >= 1);
+  assert.ok(Array.isArray(call('list_programs', {}).structuredContent.items));
+  assert.equal(call('evaluate_rule', { id: CONST, on: '2026-12-12' }).structuredContent.value, 7);
+  assert.equal(call('evaluate_rule', { id: TEST, facts: FACTS, on: '2026-12-11' }).structuredContent.value, true);
+  const refused = call('get_rule', { id: 'no.such.rule' });
+  assert.equal(refused.isError, true);
+  assert.match(refused.content[0].text, /unknown_rule/);
+  assert.equal(call('evaluate_rule', 'not an object').isError, true);
+});
+
+test('mcp server: protocol errors', () => {
+  assert.equal(request('tools/call', { name: 'delete_everything', arguments: {} }).error.code, -32602);
+  assert.equal(request('nope').error.code, -32601);
+  assert.equal(handler.handleMessage([]).error.code, -32600);
+  assert.equal(JSON.parse(handler.handleLine('{bad')).error.code, -32700);
+  assert.equal(JSON.parse(handler.handleLine(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'x'.repeat(MAX_LINE_BYTES) }))).error.code, -32600);
+  assert.equal(handler.handleLine('   '), null);
+});
+
+test('mcp server: the line splitter drops an over-long line once and keeps going', () => {
+  const lines = [];
+  let tooLong = 0;
+  const splitter = createLineSplitter({ onLine: (l) => lines.push(l), onTooLong: () => { tooLong += 1; }, maxBytes: 10 });
+  splitter.push(Buffer.from('ok\n' + 'x'.repeat(30)));
+  splitter.push(Buffer.from('yy\nfine\n'));
+  assert.deepEqual(lines, ['ok', 'fine']);
+  assert.equal(tooLong, 1);
+});
+
+test('mcp server: the stdio server answers over a real process', async () => {
+  const start = fileURLToPath(new URL('./start.js', import.meta.url));
+  const child = spawn(process.execPath, [start], { stdio: ['pipe', 'pipe', 'pipe'] });
+  let out = '';
+  child.stdout.on('data', (c) => { out += c; });
+  child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18' } })}\n`);
+  child.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/call', params: { name: 'evaluate_rule', arguments: { id: CONST, on: '2026-12-12' } } })}\n`);
+  child.stdin.end();
+  await once(child, 'close');
+  const replies = out.trim().split('\n').map((l) => JSON.parse(l));
+  assert.equal(replies.length, 2);
+  assert.equal(replies[1].result.structuredContent.value, 7);
+});
