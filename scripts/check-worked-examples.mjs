@@ -5,16 +5,21 @@
 // It exits with 1 and lists every failed example, and prints the count when all pass.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../engine/run-rule.js';
 
-const root = new URL('..', import.meta.url).pathname;
+const root = fileURLToPath(new URL('..', import.meta.url));
 const records = new Map();
+// The same id in more than one jurisdiction folder (for example a State's copy of a SNAP option) is listed and
+// counted. Each copy's examples still run, against a rule book where that id means that copy, so none is skipped.
+const sameIdCopies = [];
 const rulesDir = join(root, 'rules');
 for (const jurisdiction of readdirSync(rulesDir).sort()) {
   for (const program of readdirSync(join(rulesDir, jurisdiction)).sort()) {
     for (const file of readdirSync(join(rulesDir, jurisdiction, program)).filter((name) => name.endsWith('.json')).sort()) {
       const rule = JSON.parse(readFileSync(join(rulesDir, jurisdiction, program, file), 'utf8'));
-      if (!records.has(rule.id)) records.set(rule.id, rule);
+      if (records.has(rule.id)) sameIdCopies.push({ rule, where: `${jurisdiction}/${program}/${file}` });
+      else records.set(rule.id, rule);
     }
   }
 }
@@ -23,19 +28,24 @@ const book = new RuleBook([...records.values()], { includeDrafts: true });
 const same = (a, b) => (typeof a === 'object' && a !== null ? JSON.stringify(a) === JSON.stringify(b) : a === b);
 let passed = 0;
 const problems = [];
-for (const [id, rule] of records) {
+function runExamples(runBook, id, rule, where) {
   for (const test of rule.tests ?? []) {
     let got;
     try {
-      got = book.value(id, test.facts, test.on);
+      got = runBook.value(id, test.facts, test.on);
     } catch (error) {
       if (!(error instanceof RuleError) && !(error instanceof TypeError)) throw error;
-      problems.push(`${id}: "${test.name}" could not run: ${error.message}`);
+      problems.push(`${id}${where}: "${test.name}" could not run: ${error.message}`);
       continue;
     }
     if (same(got, test.expect)) passed += 1;
-    else problems.push(`${id}: "${test.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(test.expect)}`);
+    else problems.push(`${id}${where}: "${test.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(test.expect)}`);
   }
+}
+for (const [id, rule] of records) runExamples(book, id, rule, '');
+for (const { rule, where } of sameIdCopies) {
+  const copyBook = new RuleBook([...records.values()].map((other) => (other.id === rule.id ? rule : other)), { includeDrafts: true });
+  runExamples(copyBook, rule.id, rule, ` (${where})`);
 }
 // The engine apps use reads only active versions: a draft must not decide an outcome there.
 const draftOnly = [{ id: 'engine-check.draft', versions: [{ effective: { from: '2026-01-01' }, status: 'draft', value: 1 }] }];
@@ -47,7 +57,14 @@ if (!expectError(new RuleBook(draftOnly), 'engine-check.draft', '2026-03-01')) p
 if (new RuleBook(draftOnly, { includeDrafts: true }).value('engine-check.draft', {}, '2026-03-01') !== 1) problems.push('engine did not read a draft with includeDrafts');
 if (new RuleBook(activeAndDraft).value('engine-check.both', {}, '2026-03-01') !== 1) problems.push('engine did not read the active version');
 if (!expectError(new RuleBook(activeAndDraft), 'engine-check.both', '2026-08-01')) problems.push('engine read a later draft version without includeDrafts');
+// div is SMT-LIB (Euclidean) integer division, the same as Z3 and the Python check: the remainder is never negative.
+const divBook = new RuleBook([]);
+for (const [n, d, q] of [[7, 2, 3], [-7, 2, -4], [7, -2, -3], [-7, -2, 4], [6, -3, -2]]) {
+  const got = divBook.evaluate({ op: 'div', args: [n, d] }, { facts: {}, day: '2026-01-01', stack: [] });
+  if (got !== q) problems.push(`div(${n}, ${d}) gave ${got}, expected ${q}`);
+}
 console.log(`worked examples passed: ${passed.toLocaleString('en-US')}`);
+if (sameIdCopies.length) console.log(`rule files that reuse an id from another jurisdiction folder: ${sameIdCopies.length} (their examples ran too)`);
 if (problems.length) {
   console.error(`\n${problems.length} problems:`);
   for (const problem of problems) console.error(`- ${problem}`);

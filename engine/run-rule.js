@@ -1,6 +1,8 @@
 // The rule engine every app uses to run the rules in this repository. Copy this folder with the rules from a
 // tagged release; never edit the copy. It evaluates each rule's formal form the way qc_platform's
-// server/rules/expr.ts does: whole numbers of cents, `div` rounds toward minus infinity, and `pct` takes a rate
+// server/rules/expr.ts does: whole numbers of cents, `div` is SMT-LIB integer division (the Euclidean division
+// Z3 checks: the remainder is never negative, so it rounds toward minus infinity for a positive divisor and
+// toward plus infinity for a negative one), and `pct` takes a rate
 // with up to 4 decimals and rounds with its stated mode ("floor", "ceil", anything else half up) to its `step`.
 // A `ref` reads the referenced rule's version in force on the same day. Only active versions decide outcomes
 // (docs/rule-format.md): a draft is read only when `includeDrafts` is set, as the worked-example checks do.
@@ -112,6 +114,7 @@ export class RuleBook {
         const n = whole(ev(args[0]), 'div dividend');
         const d = whole(ev(args[1]), 'div divisor');
         if (d === 0) throw new RuleError('div divisor must not be zero');
+        // Euclidean division, as SMT-LIB's div and Z3 define it: n = d * q + r with 0 <= r < |d|.
         const q = Math.floor(n / Math.abs(d));
         return d < 0 ? -q : q;
       }
