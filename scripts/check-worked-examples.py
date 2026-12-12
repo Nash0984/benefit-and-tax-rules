@@ -162,11 +162,18 @@ class Rules:
 
 def main() -> int:
     rules: dict[str, dict] = {}
+    where: dict[str, str] = {}
+    passed, problems = 0, []
     for path in sorted(ROOT.glob('rules/*/*/*.json')):
         rule = json.loads(path.read_text(encoding='utf-8'))
-        rules.setdefault(rule['id'], rule)
+        here = path.relative_to(ROOT).as_posix()
+        # The engine finds a rule by its id alone, so two files with one id would give an app the wrong copy.
+        if rule['id'] in rules:
+            problems.append(f'{here}: id {rule["id"]} is also used by {where[rule["id"]]}')
+            continue
+        rules[rule['id']] = rule
+        where[rule['id']] = here
     engine = Rules(rules)
-    passed, problems = 0, []
     for rule_id, rule in rules.items():
         for test in rule.get('tests', []):
             try:

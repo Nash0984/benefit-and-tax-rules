@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1493,
+  "count": 1496,
   "facts": [
     {
       "id": "a_allot",
@@ -293,6 +293,14 @@
       "unit": "unspecified",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "alaska_utility_area",
+      "unit": "code",
+      "programs": [
+        "snap"
       ],
       "ruleCount": 2
     },
@@ -1684,7 +1692,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 4
+      "ruleCount": 6
     },
     {
       "id": "eitc_childless_eligible",
@@ -2833,11 +2841,11 @@
     },
     {
       "id": "hh",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "hh.all_adults_elderly_or_disabled",
@@ -2953,7 +2961,7 @@
     },
     {
       "id": "hh.liquid_resources",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "snap"
       ],
@@ -2985,7 +2993,7 @@
     },
     {
       "id": "hh.monthly_gross_income",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "snap"
       ],
@@ -2993,7 +3001,7 @@
     },
     {
       "id": "hh.monthly_rent_or_mortgage_and_utilities",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "snap"
       ],
@@ -3924,9 +3932,10 @@
       "id": "jurisdiction_code",
       "unit": "code",
       "programs": [
-        "liheap"
+        "liheap",
+        "snap"
       ],
-      "ruleCount": 4
+      "ruleCount": 8
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -4337,6 +4346,14 @@
         "wic"
       ],
       "ruleCount": 17
+    },
+    {
+      "id": "lives_in_nassau_or_suffolk",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "lives_in_others_household",
@@ -6109,11 +6126,11 @@
     },
     {
       "id": "medical",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "medical_deduction",
@@ -8204,6 +8221,14 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "snap_utility_allowance_kind",
+      "unit": "code",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "snap_va_abawd_eligible",

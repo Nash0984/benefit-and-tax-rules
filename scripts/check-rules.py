@@ -9,7 +9,8 @@ It exits with 1 and lists every problem when a check fails, and prints the count
 Checks, from docs/rule-format.md:
 1. Every file under rules/ and examples/ matches schema/rule-record.schema.json (JSON Schema 2020-12).
 2. A rule's file sits at rules/<jurisdiction>/<program>/, matching its own jurisdiction and program.
-3. Every id is used by one rule only in a jurisdiction, and no former id points to two rules.
+3. Every id is used by one rule file only, across every jurisdiction folder, because the engine finds a rule by its id
+   alone; no former id points to two rules in one jurisdiction; and no former id is another rule's id.
 4. Every quote matches its SHA-256 hash.
 5. Two active versions of one rule never cover the same day.
 
@@ -53,10 +54,11 @@ def main() -> int:
             if rule.get('jurisdiction') != juris or rule.get('program') != program:
                 problems.append(f'{where}: file sits under {juris}/{program} but the rule says '
                                 f'{rule.get("jurisdiction")}/{rule.get("program")}')
-            key = f'{rule.get("id")} in {rule.get("jurisdiction")}'
-            if key in ids:
-                problems.append(f'{where}: id {key} is also used by {ids[key]}')
-            ids[key] = where
+            rid = rule.get('id')
+            if rid in ids:
+                problems.append(f'{where}: id {rid} is also used by {ids[rid]}; a jurisdiction\'s copy ends in its own code, '
+                                f'such as .{str(rule.get("jurisdiction", "")).lower()}')
+            ids[rid] = where
             for old in rule.get('former_ids', []):
                 fkey = f'{old} in {rule.get("jurisdiction")}'
                 if fkey in former:
@@ -76,6 +78,10 @@ def main() -> int:
         for (a_from, a_to), (b_from, _) in zip(active, active[1:]):
             if a_to is None or a_to >= b_from:
                 problems.append(f'{where}: active versions starting {a_from} and {b_from} overlap')
+    for fkey, where in former.items():
+        old = fkey.split(' in ')[0]
+        if old in ids and ids[old] != where:
+            problems.append(f'{where}: former id {old} is the id of {ids[old]}')
     for key in sorted(counts):
         print(f'{key}: {counts[key]:,}')
     if problems:
