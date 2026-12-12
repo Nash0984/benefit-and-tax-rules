@@ -23,7 +23,7 @@ const fail = (res, status, code, message, headers) => send(res, status, { error:
 
 // The body must be sent as application/json. A page on another site cannot send that type without a preflight,
 // and the OPTIONS answer allows GET only, so the browser refuses it. A text/plain post is refused here as well.
-function readBody(req) {
+function readBody(req, res) {
   return new Promise((resolve, reject) => {
     const type = (req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
     if (type !== 'application/json') { req.resume(); reject(new ServiceError(415, 'unsupported_media_type', 'Send the body as application/json.')); return; }
@@ -33,7 +33,13 @@ function readBody(req) {
     req.on('data', (chunk) => {
       size += chunk.length;
       if (refused) return;
-      if (size > MAX_BODY) { refused = true; chunks.length = 0; reject(new ServiceError(413, 'body_too_large', `The body is over ${MAX_BODY} bytes.`)); } else chunks.push(chunk);
+      if (size > MAX_BODY) {
+        refused = true;
+        chunks.length = 0;
+        reject(new ServiceError(413, 'body_too_large', `The body is over ${MAX_BODY} bytes.`));
+        // Stop reading once the client has its 413, so a long upload cannot keep the connection busy.
+        res.once('finish', () => req.destroy());
+      } else chunks.push(chunk);
     });
     req.on('end', () => {
       if (refused) return;
@@ -59,8 +65,8 @@ export function createApi(service, { root = ROOT } = {}) {
     ['GET', /^\/v1\/rules$/, (m, q) => service.searchRules(Object.fromEntries(q))],
     ['GET', new RegExp(`^/v1/rules/${ID}$`), (m, q) => service.getRule({ id: m[1], on: q.get('on') ?? undefined })],
     ['GET', new RegExp(`^/v1/rules/${ID}/explain$`), (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined })],
-    ['POST', new RegExp(`^/v1/rules/${ID}/evaluate$`), async (m, q, req) => {
-      const body = await readBody(req);
+    ['POST', new RegExp(`^/v1/rules/${ID}/evaluate$`), async (m, q, req, res) => {
+      const body = await readBody(req, res);
       return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on });
     }],
     ['GET', /^\/v1\/engine\.js$/, () => engine],
@@ -76,7 +82,7 @@ export function createApi(service, { root = ROOT } = {}) {
       if (matching.length === 0) return fail(res, 404, 'not_found', 'No such route. GET /v1 lists them.');
       const route = matching.find(([method]) => method === req.method);
       if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map(([m]) => m).join(' or ')} here.`, { allow: matching.map(([m]) => m).join(', ') });
-      const result = await route[2](route[1].exec(path), url.searchParams, req);
+      const result = await route[2](route[1].exec(path), url.searchParams, req, res);
       return send(res, 200, result);
     } catch (error) {
       if (error instanceof ServiceError) return fail(res, error.status, error.code, error.message);
