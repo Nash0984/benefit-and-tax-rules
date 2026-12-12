@@ -6,3 +6,9 @@
 .rule-facts { max-width: 30rem; }
 .rule-result { font-size: 1.5rem; font-weight: bold; }
 .rule-json { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* The product name: "RULES" at title size, "JAWN" smaller on the same baseline. The note opens on hover, keyboard focus and tap, with no inline styles. */
+.jawn { position: relative; display: inline-block; }
+.jawn__word { font: inherit; font-size: 0.7em; font-weight: bold; letter-spacing: 0.05em; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted; text-underline-offset: 0.2em; }
+.jawn__note { display: none; position: absolute; left: 0; top: 100%; z-index: 10; width: 18rem; max-width: 80vw; margin-top: 0.25rem; padding: 0.5rem 0.75rem; font-size: 1rem; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 1.4; color: #1b1b1b; background: #fff; border: 1px solid #1b1b1b; }
+.jawn:hover .jawn__note, .jawn:focus-within .jawn__note { display: block; }
