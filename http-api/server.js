@@ -24,11 +24,12 @@ function listPages(root) {
   return found;
 }
 // The page runs only its own scripts and styles, talks only to this service, and cannot be framed.
-const PAGE_POLICY = "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+// The one outside address is GitHub's API, which the "propose a change" form uses to open a pull request with the person's own token.
+const PAGE_POLICY = "default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 function send(res, status, body, headers = {}, version = '') {
-  const isFile = body !== null && typeof body === 'object' && 'file' in body;
-  const text = isFile ? body.file : `${JSON.stringify(body)}\n`;
+  const isFile = body !== null && typeof body === 'object' && 'asset' in body;
+  const text = isFile ? body.asset : `${JSON.stringify(body)}\n`;
   // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
   const cors = res.req?.method === 'GET'
     ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version' } : {};
@@ -87,10 +88,10 @@ function routeTable(service, engine, openApi, pages) {
       const body = await readBody(req, res);
       return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on });
     } },
-    { method: 'GET', path: '/v1/engine.js', run: () => ({ file: engine, type: 'text/javascript; charset=utf-8' }) },
+    { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
     // Not part of the API description: the rule browser and the address that sends people to it.
     { method: 'GET', path: '/', hidden: true, run: () => ({ redirect: '/rule-browser/' }) },
-    ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ file, type }) })),
+    ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
   ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replace('{id}', ID)}$`) }));
 }
 

@@ -7,8 +7,34 @@ const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema, description) => ({ description, headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'application/json': { schema } } });
 const errors = (...codes) => Object.fromEntries(codes.map((code) => [String(code), { $ref: `#/components/responses/Error${code}` }]));
 
-export function buildOpenApiDocument({ version }) {
-  return {
+const COMMIT = { name: 'commit', in: 'path', required: true, description: 'The 40-character commit of main the release was published from, from /v1/releases.', schema: { type: 'string', pattern: '^[0-9a-f]{40}$' } };
+const release = { headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' }, 'Rules-Release-Commit': { $ref: '#/components/headers/RulesReleaseCommit' } } };
+const releaseJson = (schema, description) => ({ description, ...release, content: { 'application/json': { schema } } });
+
+// The routes only the HTTP API worker (http-api-worker/) answers: published releases in Neon and packs of rules.
+const PUBLISHED_RELEASE_PATHS = {
+  '/v1/releases': { get: { tags: ['Releases'], summary: 'The published releases, newest first (at most 100)', operationId: 'listReleases', responses: { 200: releaseJson({ type: 'array', items: ref('PublishedRelease') }, 'The releases.') } } },
+  '/v1/releases/latest': { get: { tags: ['Releases'], summary: 'The newest published release', operationId: 'getLatestRelease', responses: { 200: releaseJson(ref('PublishedRelease'), 'The newest release.'), ...errors(503) } } },
+  '/v1/releases/{commit}': { get: { tags: ['Releases'], summary: 'One published release', operationId: 'getPublishedRelease', parameters: [COMMIT], responses: { 200: releaseJson(ref('PublishedRelease'), 'The release. It never changes.'), ...errors(404) } } },
+  '/v1/releases/{commit}/manifest': { get: {
+    tags: ['Releases'], summary: 'The release manifest', operationId: 'getReleaseManifest', parameters: [COMMIT],
+    description: 'One line per rule, in id order: the SHA-256 of the whole record, the SHA-256 of its running view, and its id, separated by spaces. Its own SHA-256 is the release\'s manifestSha256.',
+    responses: { 200: { description: 'The manifest. It never changes.', ...release, content: { 'text/plain': { schema: { type: 'string' } } } }, ...errors(404) },
+  } },
+  '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The ES module rule-engine/rule-book.js at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
+  '/v1/releases/{commit}/pack': { get: {
+    tags: ['Releases'], summary: 'The rules a tool needs, by root ids', operationId: 'getPack', parameters: [COMMIT,
+      { name: 'roots', in: 'query', description: 'Rule ids separated by commas (at most 300).', schema: { type: 'string' } },
+      { name: 'prefixes', in: 'query', description: 'Starts of rule ids separated by commas (at most 20, 3 characters or more each). Every rule whose id starts with one is a root.', schema: { type: 'string' } },
+      { name: 'view', in: 'query', description: 'running (the default) sends each rule without its legal quotes, worked examples and change notes; full sends the whole record.', schema: { type: 'string', enum: ['running', 'full'], default: 'running' } }],
+    description: 'Every rule the roots read, directly or through other rules, the roots included, in id order, with the SHA-256 of each record as sent. A browser checks each SHA-256 against the manifest and runs the rules with the engine itself, so nothing about a household is sent. The answer never changes.',
+    responses: { 200: releaseJson(ref('Pack'), 'The pack.'), ...errors(400, 404) },
+  } },
+};
+
+/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers. */
+export function buildOpenApiDocument({ version, publishedReleases = false }) {
+  const document = {
     openapi: '3.1.0',
     info: {
       title: 'Benefit and tax rules API',
@@ -18,7 +44,7 @@ export function buildOpenApiDocument({ version }) {
         + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to the evaluate route reach this service.',
     },
     servers: [{ url: '/' }],
-    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, { name: 'Service' }],
+    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
     paths: {
       '/healthz': { get: { tags: ['Service'], summary: 'Liveness check', operationId: 'getHealth', responses: { 200: json({ type: 'object', required: ['ok'], properties: { ok: { type: 'boolean' } } }, 'The service is running.') } } },
       '/v1': { get: { tags: ['Service'], summary: 'Release version, counts and the routes', operationId: 'getRelease', responses: { 200: json(ref('Release'), 'The release this service reads.') } } },
@@ -73,18 +99,22 @@ export function buildOpenApiDocument({ version }) {
       },
     },
     components: {
-      headers: { RulesReleaseVersion: { description: 'The release of the rules this service reads, as in package.json.', schema: { type: 'string' } } },
+      headers: {
+        RulesReleaseVersion: { description: 'The release of the rules this service reads, as in package.json.', schema: { type: 'string' } },
+        RulesReleaseCommit: { description: 'The commit of main the release was published from (the HTTP API worker only).', schema: { type: 'string' } },
+      },
       responses: {
         Error400: { description: 'A parameter or the body is not valid. The code says which.', content: { 'application/json': { schema: ref('Error') } } },
         Error404: { description: 'No such rule, or no version of it in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
         Error413: { description: 'The body is over 65,536 bytes.', content: { 'application/json': { schema: ref('Error') } } },
         Error415: { description: 'The body was not sent as application/json.', content: { 'application/json': { schema: ref('Error') } } },
+        Error503: { description: 'No release has been published yet.', content: { 'application/json': { schema: ref('Error') } } },
         Error422: { description: 'The rule could not run on those facts: a fact is missing or of the wrong type, or no version is in force.', content: { 'application/json': { schema: ref('Error') } } },
       },
       schemas: {
         Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' } } } } },
         Release: { type: 'object', required: ['name', 'version', 'rules', 'versions', 'programs', 'jurisdictions', 'facts', 'today', 'endpoints'], properties: {
-          name: { type: 'string' }, version: { type: 'string' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
+          name: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'], description: 'The GitHub repository the rules live in, as owner/name.' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
           today: { type: 'string', format: 'date' }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
         Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } } } },
@@ -94,7 +124,8 @@ export function buildOpenApiDocument({ version }) {
           versions: { type: 'integer' }, firstEffective: { type: ['string', 'null'], format: 'date' }, ongoing: { type: 'boolean', description: 'True when a version has no end day.' },
           statuses: { type: 'array', items: { type: 'string', enum: ['draft', 'active', 'retired'] } } } },
         RuleSearchResult: { type: 'object', required: ['total', 'limit', 'offset', 'rules'], properties: { total: { type: 'integer' }, limit: { type: 'integer' }, offset: { type: 'integer' }, rules: { type: 'array', items: ref('RuleSummary') } } },
-        RuleLookup: { type: 'object', required: ['day', 'inForceVersion', 'rule'], properties: {
+        RuleLookup: { type: 'object', required: ['day', 'inForceVersion', 'file', 'rule'], properties: {
+          file: { type: 'string', description: 'The rule file in the repository, such as rules/US/snap/example.json.' },
           day: { type: 'string', format: 'date' }, inForceVersion: { type: ['integer', 'null'], description: 'The index in rule.versions of the version in force on the day, or null when none is.' },
           rule: { type: 'object', description: 'The rule record, as in rule-format/rule-record.schema.json.' } } },
         RuleSource: { type: 'object', required: ['label', 'url'], properties: { label: { type: 'string' }, url: { type: 'string', format: 'uri' }, detail: { type: ['string', 'null'] } } },
@@ -105,7 +136,19 @@ export function buildOpenApiDocument({ version }) {
         EvaluationResult: { type: 'object', required: ['id', 'day', 'value', 'unit', 'period', 'explanation', 'notice'], properties: {
           id: { type: 'string' }, day: { type: 'string', format: 'date' }, value: { description: 'The rule\'s value. Its type follows the rule\'s unit.', oneOf: [{ type: 'number' }, { type: 'boolean' }, { type: 'string' }, { type: 'object', additionalProperties: { type: 'number' } }] },
           unit: { type: 'string' }, period: { type: 'string' }, explanation: ref('RuleExplanation'), notice: { type: 'string', description: 'A reminder that the facts sent reach this service.' } } },
+        PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
+          commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },
+          rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
+        Pack: { type: 'object', required: ['release', 'view', 'roots', 'prefixes', 'rules'], properties: {
+          release: { type: 'object', required: ['commit', 'version', 'manifestSha256', 'engineSha256'], properties: { commit: { type: 'string' }, version: { type: 'string' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' } } },
+          view: { type: 'string', enum: ['running', 'full'] }, roots: { type: 'array', items: { type: 'string' } }, prefixes: { type: 'array', items: { type: 'string' } },
+          rules: { type: 'array', items: { type: 'object', required: ['id', 'sha256', 'record'], properties: { id: { type: 'string' }, sha256: { type: 'string', description: 'SHA-256 of JSON.stringify(record).' }, record: { type: 'object' } } } } } },
       },
     },
   };
+  if (publishedReleases) {
+    Object.assign(document.paths, PUBLISHED_RELEASE_PATHS);
+    document.info.description += ' This deployment reads published releases from a database: unversioned routes answer from the newest release, and /v1/releases/{commit}/ routes from one release that never changes.';
+  }
+  return document;
 }

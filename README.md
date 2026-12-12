@@ -21,6 +21,8 @@ Each folder is named for what it does.
 | `http-api/` | The read-only HTTP API |
 | `mcp-server/` | The read-only MCP server |
 | `rule-browser/` | The rule browser: a page to search rules, read their history and legal quotes, and try a rule on facts. The HTTP API serves it |
+| `rule-publishing/` | Builds a release (records, hashes, manifest) and publishes it into Neon; the Neon schema and roles |
+| `http-api-worker/` | The HTTP API as a Cloudflare Worker that reads published releases from Neon, with packs of rules for browsers |
 | `screening-tool/` | The script that writes the screening tool's SNAP expedited service, medical and utility allowance rules from their primary texts, with its copy of FNS's FY 2026 utility allowance table. Run it again after a change; it gives the same files on a second run |
 
 ## Where rules live
@@ -47,10 +49,10 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 
 | HTTP | MCP tool | What it gives |
 |---|---|---|
-| `GET /v1` | | Version, counts and the list of routes |
+| `GET /v1` | | Version, repository, counts and the list of routes |
 | `GET /v1/programs`, `/v1/jurisdictions`, `/v1/facts` | `list_programs`, `list_jurisdictions`, `list_facts` | The three catalogs |
 | `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |
-| `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, and the version in force that day |
+| `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, the version in force that day, and the rule's file path |
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, evidence tier and linked sources that day |
 | `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
@@ -58,11 +60,44 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 
 ### The rule browser
 
-Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The page searches rules by words, program, jurisdiction and kind, shows a rule's dated versions with the exact legal quotes and their links, and lets you pick the day. "Try this rule" reads the rule and the rules it uses with `GET`, then runs them in the browser with `/v1/engine.js`, so what you type is not sent anywhere. The page uses the USWDS 3.13.0 stylesheet, with its fonts and the four icons it needs, kept in `rule-browser/vendor/` (see `rule-browser/vendor/uswds/README.txt`). It sets no inline styles, adds all service text to the page as text, and is served with a content security policy that allows only its own files.
+Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The page searches rules by words, program, jurisdiction and kind, shows a rule's dated versions with the exact legal quotes and their links, and lets you pick the day. "Try this rule" reads the rule and the rules it uses with `GET`, then runs them in the browser with `/v1/engine.js`, so what you type is not sent anywhere. The page uses the USWDS 3.13.0 stylesheet, with its fonts and the four icons it needs, kept in `rule-browser/vendor/` (see `rule-browser/vendor/uswds/README.txt`). It sets no inline styles, adds all service text to the page as text, and is served with a content security policy that allows only its own files and `https://api.github.com`.
+
+"Propose a change" on a rule page adds a new dated version to a rule whose current version is a plain value (5,470 of the 6,830 rules; formulas come later). The person fills in the start day, the new value, the citation, the official link and, optionally, the exact words of the source (the page works out their SHA-256), and why. "Preview the change" shows the version that will be added, with `change.by` left to be filled in with the person's GitHub login, and which earlier version ends the day before. "Open a draft pull request" then uses a GitHub fine-grained token the person pastes (Contents and Pull requests, read and write, for this repository only): it makes a branch, rewrites the rule file with the new version, and opens a draft pull request. The token is held in the tab, goes only to `api.github.com`, and is cleared when the pull request is open. The new version is a draft with evidence tier 2 (entered, not yet checked). The reviewer reads the source, sets it to tier 0 and `active`, and merges. CI runs the schema, quote hash, solver and worked examples on the pull request, and nothing changes on `main` until it is merged.
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header.
 
 Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+
+## Published releases in Neon and the HTTP API worker
+
+Every commit of `main` that passes the checks is published as a release into the Neon project `benefit-and-tax-rules` (Free plan, AWS US East 1, project id `broad-bar-70648853`), and the HTTP API runs as a Cloudflare Worker (Workers Free plan) that reads those releases. Both cost $0 a month. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
+
+How a release is published (the `publish` job of `.github/workflows/checks.yml`, after every other check passes on a push to `main`):
+
+1. `rule-publishing/build-release.js` reads the checkout: each rule record, the SHA-256 of `JSON.stringify(record)`, its running view (the record without legal quotes, worked examples and change notes) and that view's SHA-256, the rules it reads, the catalogs and the engine. The manifest lists every rule as `<sha256> <running sha256> <id>`, one line each in id order; the release's manifest SHA-256 is the SHA-256 of that text.
+2. `rule-publishing/publish-release-to-neon.js` inserts the release in one transaction with the `rules_publishing_workflow` login (insert only), stores each distinct record once, then reads the release back and has Postgres recompute every hash. Publishing the same commit again changes nothing.
+3. The workflow records the manifest in a GitHub release named `published-<first 12 characters of the commit>`, deploys the worker, and calls the grahamoneill.com Cloudflare Pages deploy hook so the site rebuilds and tests the new release before it goes live.
+
+Tables (`rule-publishing/neon-schema.sql`, schema `published`): `releases` (commit, version, manifest and its SHA-256, counts, catalogs, engine), `rule_records` (one row per distinct record, keyed by SHA-256, with its running view, the rules it reads and its search summary) and `release_rules` (which record each rule id has in each release). Roles (`rule-publishing/neon-roles.sql`): `rules_publisher` may select and insert, `rules_reader` may only select; their logins `rules_publishing_workflow` and `rules_api_worker` stay NOLOGIN until a password is set.
+
+The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the newest published release, plus:
+
+| HTTP | What it gives |
+|---|---|
+| `GET /v1/releases`, `/v1/releases/latest`, `/v1/releases/{commit}` | Published releases with their manifest SHA-256 |
+| `GET /v1/releases/{commit}/manifest` | The manifest text |
+| `GET /v1/releases/{commit}/engine.js` | The engine at that commit |
+| `GET /v1/releases/{commit}/pack?roots=&prefixes=&view=running` | Every rule the roots (and ids starting with a prefix) read, the roots included, each with the SHA-256 of the record as sent |
+
+Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `/v1/releases/{commit}/` never change and are cached for a year; the others are cached for 5 minutes. Browsers on grahamoneill.com and appliedpolicysystems.com may read every `GET`. A browser fetches a pack, checks each rule's SHA-256 against the manifest, and runs the rules with the engine itself, so no household fact is sent: a pack request names only a release and rule ids. `POST /v1/rules/{id}/evaluate` stays for callers that are not browsers, as in `http-api/`.
+
+Setup that needs the owner (once):
+
+1. Set passwords on the two logins in the Neon Console (project `benefit-and-tax-rules`, Roles), or with `ALTER ROLE rules_publishing_workflow WITH LOGIN PASSWORD '...'` and the same for `rules_api_worker`.
+2. Add the GitHub Actions secrets `RULES_PUBLISHING_DATABASE_URL` (the `rules_publishing_workflow` connection string), `CLOUDFLARE_API_TOKEN` (a token with Workers Scripts: Edit) and `SITE_DEPLOY_HOOK_URL` (a Pages deploy hook on `graham-oneill-website`, branch `main`).
+3. After the first deploy, add the Worker secret `RULES_READING_DATABASE_URL` (the `rules_api_worker` pooled connection string) under Workers & Pages, `benefit-and-tax-rules-api`, Settings, Variables and Secrets.
+
+`npm test` runs the worker on releases built in memory. With `PUBLISHING_TEST_DATABASE_URL` set to a throwaway Postgres database named `neondb`, it also publishes into it and checks that the worker gives the same answers from Postgres; CI does this on every pull request.
 
 ## How to change a rule
 

@@ -18,13 +18,15 @@ benefit-and-tax-rules (rule-record/1), each piece quoted from its primary text r
    telephone allowances from its SNAP Handbook, Chapter 560 Appendix A; the October 1, 2001 versions printed in
    55 Pa. Code 501.7 are retired. The lookup reads them for Pennsylvania.
 
-Run: python3 build-snap-screening-rules-2026-12-12.py <rules repo> <copy of the FNS FY2026 SUA table .md>
+Run: python3 screening-tool/build-snap-screening-rules-2026-12-12.py (from anywhere; it writes into the repository that holds it and
+reads the FNS table copy that sits next to it, so it takes no path arguments)
 """
-import hashlib, json, re, sys
+import hashlib, json, re
 from pathlib import Path
 
-REPO = Path(sys.argv[1]).resolve()
-FNS_COPY = Path(sys.argv[2]).read_text(encoding='utf-8')
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+FNS_COPY = (HERE / 'fns-snap-standard-utility-allowances-fy2026-2026-12-12.md').read_text(encoding='utf-8')
 TODAY = '2026-12-12'
 INSTRUCTIONS = ('Expedited SNAP: one rule covering all three tests of 7 CFR 273.2(i)(1), quoted from current eCFR text, with worked '
                 'examples, and the 7-day standard. Medical costs: let an app pass actual medical costs or a jurisdiction\'s standard '

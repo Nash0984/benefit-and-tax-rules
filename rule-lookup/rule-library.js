@@ -5,56 +5,46 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today } from './rule-answers.js';
+
+export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 
 export const ROOT = fileURLToPath(new URL('..', import.meta.url));
-export const FACTS_NOTICE = 'The facts you send reach this service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
-const MAX_LIMIT = 200;
-
-/** A user error: a bad id, day or fact. `status` is the HTTP status the API uses for it. */
-export class ServiceError extends Error {
-  constructor(status, code, message) { super(message); this.status = status; this.code = code; }
-}
-
-const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-export const today = () => new Date().toISOString().slice(0, 10);
-
-function day(value) {
-  const d = value ?? today();
-  if (typeof d !== 'string' || !DAY.test(d) || Number.isNaN(Date.parse(`${d}T00:00:00Z`))) throw new ServiceError(400, 'bad_day', 'day must be a date written YYYY-MM-DD.');
-  return d;
-}
-
-function summary(rule) {
-  const froms = rule.versions.map((v) => v.effective.from).sort(byText);
-  const open = rule.versions.some((v) => !v.effective.to);
-  return {
-    id: rule.id, title: rule.title, program: rule.program, jurisdiction: rule.jurisdiction, kind: rule.kind, unit: rule.unit, period: rule.period,
-    versions: rule.versions.length, firstEffective: froms[0] ?? null, ongoing: open,
-    statuses: [...new Set(rule.versions.map((v) => v.status))].sort(byText),
-  };
-}
-
-/** Loads rules/, the three catalogs and the engine. `root` is the folder holding rules/ and the catalogs. */
-export function loadRuleService({ root = ROOT, version = readJson(join(root, 'package.json')).version } = {}) {
-  const rules = new Map();
+/** Every rule file under rules/, in jurisdiction, program and file name order: the order search answers use. */
+export function readRuleFiles(root = ROOT) {
+  const files = [];
+  const ids = new Set();
   const rulesDir = join(root, 'rules');
   for (const jurisdiction of readdirSync(rulesDir).sort()) {
     for (const program of readdirSync(join(rulesDir, jurisdiction)).sort()) {
       for (const file of readdirSync(join(rulesDir, jurisdiction, program)).filter((n) => n.endsWith('.json')).sort()) {
-        const rule = readJson(join(rulesDir, jurisdiction, program, file));
-        if (rules.has(rule.id)) throw new Error(`id ${rule.id} is used by two rule files`);
-        rules.set(rule.id, rule);
+        const path = `rules/${jurisdiction}/${program}/${file}`;
+        const rule = readJson(join(root, path));
+        if (ids.has(rule.id)) throw new Error(`id ${rule.id} is used by two rule files`);
+        ids.add(rule.id);
+        files.push({ path, rule });
       }
     }
   }
-  const catalogs = { programs: readJson(join(root, 'catalogs', 'programs.json')), jurisdictions: readJson(join(root, 'catalogs', 'jurisdictions.json')), facts: readJson(join(root, 'catalogs', 'facts.json')) };
+  return files;
+}
+
+/** The GitHub repository the rules live in, as owner/name, from package.json; null when it names none. */
+export const readRepository = (root = ROOT) => readJson(join(root, 'package.json')).repository?.replace(/^github:/, '') ?? null;
+
+/** The three catalogs: programs, jurisdictions and facts. */
+export const readCatalogs = (root = ROOT) => ({ programs: readJson(join(root, 'catalogs', 'programs.json')), jurisdictions: readJson(join(root, 'catalogs', 'jurisdictions.json')), facts: readJson(join(root, 'catalogs', 'facts.json')) });
+
+/** Loads rules/, the three catalogs and the engine. `root` is the folder holding rules/ and the catalogs. */
+export function loadRuleService({ root = ROOT, version = readJson(join(root, 'package.json')).version } = {}) {
+  const ruleFiles = readRuleFiles(root);
+  const rules = new Map(ruleFiles.map(({ rule }) => [rule.id, rule]));
+  const files = new Map(ruleFiles.map(({ path, rule }) => [rule.id, path]));
+  const catalogs = readCatalogs(root);
+  const repository = readRepository(root);
   const book = new RuleBook([...rules.values()]);
-  const index = [...rules.values()].map((rule) => ({
-    rule, summary: summary(rule),
-    text: [rule.id, ...(rule.former_ids ?? []), rule.title, rule.statement ?? '', rule.description ?? ''].join(' ').toLowerCase(),
-  }));
+  const index = [...rules.values()].map((rule) => ({ rule, summary: summary(rule), text: searchText(rule) }));
   const find = (id) => {
     const rule = typeof id === 'string' ? rules.get(id) : undefined;
     if (!rule) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${String(id).slice(0, 120)}.`);
@@ -67,17 +57,14 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     release() {
       const programs = new Set(index.map((e) => e.summary.program));
       const jurisdictions = new Set(index.map((e) => e.summary.jurisdiction));
-      return { name: 'benefit-and-tax-rules', version, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
+      return { name: 'benefit-and-tax-rules', version, repository, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
     },
     listPrograms: () => catalogs.programs.programs,
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,
     listFacts: () => catalogs.facts.facts,
     /** Rule summaries, filtered by program, jurisdiction, kind and words, one page at a time. */
     searchRules({ program, jurisdiction, kind, q, limit = 25, offset = 0 } = {}) {
-      const lim = Number(limit);
-      const off = Number(offset);
-      if (!Number.isInteger(lim) || lim < 1 || lim > MAX_LIMIT) throw new ServiceError(400, 'bad_limit', `limit must be a whole number from 1 to ${MAX_LIMIT}.`);
-      if (!Number.isInteger(off) || off < 0) throw new ServiceError(400, 'bad_offset', 'offset must be a whole number of 0 or more.');
+      const { limit: lim, offset: off } = page(limit, offset);
       const words = typeof q === 'string' ? q.toLowerCase().split(/\s+/).filter(Boolean) : [];
       const hits = index.filter((e) => (!program || e.summary.program === program) && (!jurisdiction || e.summary.jurisdiction === jurisdiction)
         && (!kind || e.summary.kind === kind) && words.every((w) => e.text.includes(w)));
@@ -88,7 +75,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       const rule = find(id);
       const d = day(on);
       const inForce = versionOrNull(id, d);
-      return { day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, rule };
+      return { day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, file: files.get(id), rule };
     },
     explainRule({ id, on } = {}) {
       find(id);
