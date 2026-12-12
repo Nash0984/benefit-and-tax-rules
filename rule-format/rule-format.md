@@ -104,12 +104,24 @@ Duplicates merge into one rule. Where two sources disagree on a value, both stay
 
 The rules are white label: every agency that deploys an app starts from the same shared release, with the federal rules and every jurisdiction's rules.
 
-1. **Who can change what.** The owner keeps full configuration of everything in every deployment. Each agency also has full configuration of everything in its own deployment, federal rules included. Agency administrators decide which of their staff can edit which rules.
+### Role names
+
+Each name below is the one the products already use in code, and means the same real-world job in each:
+
+| Role | Real-world job | Where it is in code today |
+|---|---|---|
+| `platform_owner` | The operator of the platform and of this shared rule source. Publishes shared rules and decides who else may publish. | `platform_owner` in jawn_the_younger. tax-benefits-policy-system calls it `owner` (only the owner can publish policy). JAWNmono1 and jawnarch have no such role: their `platform_admin` is a cross-jurisdiction IT administrator, which is a different job. |
+| `program_admin` | The agency's program director, who oversees policy implementation, rules as code and compliance. Edits and approves the agency's own rule versions, and decides which of the agency's staff may help. | `program_admin` in JAWNmono1, jawnarch and tax-benefits-policy-system |
+| Reader | Anyone who reads rules. Needs no sign-in. | Not a role |
+
+Editing a rule is something a `program_admin` allows, not a separate role: `policy_editor` in tax-benefits-policy-system is a way the app presents itself to a person, not an account role, and no other product has it. An author never approves their own change. When a product's name for one of these jobs differs from the table, that product changes its name to match; this file is the reference.
+
+1. **Who can change what.** The `platform_owner` keeps full configuration of everything in every deployment. Each agency also has full configuration of everything in its own deployment, federal rules included. Each agency's `program_admin` decides which of the agency's staff can edit which rules.
 2. **An agency's change stays its own.** When an agency changes any rule, the change is saved as a new version in that agency's deployment, with who, when and why. It never changes the shared release or another agency's rules.
 3. **Changes to rules from above are shown, never blocked.** If an agency changes a federal rule, or a rule set above its jurisdiction, the checks mark that version as different from the shared release and show the law the shared version cites. The agency decides; the record shows the difference.
 4. **Every edit is a form.** Staff fill in the figure, the dates, the quote, the citation and the link. Logic is edited as a table of conditions and results, which the app turns into the logic tree. No one writes code.
-5. **The same checks run before approval.** The schema check, the solver checks, the quote hash and the worked examples run on every draft. A failed check is explained in plain words. A second person approves before the version takes effect.
-6. **Approved changes can come back to the shared release.** The owner can send any agency's approved change to this repository as a pull request, so every other agency can take it in its next release.
+5. **The same checks run before approval.** The schema check, the solver checks, the quote hash and the worked examples run on every draft. A failed check is explained in plain words. A second person, another `program_admin` of the agency, approves before the version takes effect.
+6. **Approved changes can come back to the shared release.** The `platform_owner` can send any agency's approved change to this repository as a pull request, so every other agency can take it in its next release.
 7. **New releases are the agency's choice.** When a new shared release comes out, the app shows which of the agency's own versions differ from it, and the agency decides when to take it.
 8. **Branding stays out of the rules.** Each agency's name, colors and logo live in the app's settings, never in a rule file.
 
