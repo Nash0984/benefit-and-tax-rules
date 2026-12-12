@@ -330,5 +330,11 @@ async function route() {
 addEventListener('hashchange', () => { void route(); });
 void route();
 
-// The note on "JAWN" can be dismissed with Escape without moving the pointer.
-document.addEventListener('keydown', (event) => { if (event.key === 'Escape') document.querySelector('.jawn__word')?.blur(); });
+// The note on "JAWN" can be dismissed with Escape without moving the pointer; it comes back on the next hover or focus.
+const jawn = document.querySelector('.jawn');
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !jawn) return;
+  jawn.classList.add('jawn--dismissed');
+  jawn.querySelector('.jawn__word').blur();
+});
+for (const name of ['mouseleave', 'focusin']) jawn?.addEventListener(name, () => jawn.classList.remove('jawn--dismissed'));

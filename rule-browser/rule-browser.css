@@ -12,3 +12,4 @@
 .jawn__word { font: inherit; font-size: 0.7em; font-weight: bold; letter-spacing: 0.05em; color: inherit; background: none; border: 0; padding: 0; cursor: help; text-decoration: underline dotted; text-underline-offset: 0.2em; }
 .jawn__note { display: none; position: absolute; left: 0; top: 100%; z-index: 10; width: 18rem; max-width: 80vw; margin-top: 0.25rem; padding: 0.5rem 0.75rem; font-size: 1rem; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 1.4; color: #1b1b1b; background: #fff; border: 1px solid #1b1b1b; }
 .jawn:hover .jawn__note, .jawn:focus-within .jawn__note { display: block; }
+.jawn.jawn--dismissed .jawn__note { display: none; }
