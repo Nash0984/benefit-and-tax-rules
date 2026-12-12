@@ -120,8 +120,10 @@ export class RuleBook {
       }
       case 'min': return Math.min(...args.map((a) => number(ev(a), 'min operand')));
       case 'max': return Math.max(...args.map((a) => number(ev(a), 'max operand')));
-      case 'and': return args.map((a) => boolean(ev(a), 'and operand')).every(Boolean);
-      case 'or': return args.map((a) => boolean(ev(a), 'or operand')).some(Boolean);
+      // and/or stop at the first operand that settles the answer, as the Python check does, so an operand
+      // after it (which may read a fact the caller did not give) is never evaluated.
+      case 'and': return args.every((a) => boolean(ev(a), 'and operand'));
+      case 'or': return args.some((a) => boolean(ev(a), 'or operand'));
       case 'not': return !boolean(ev(args[0]), 'not operand');
       case 'eq': return same(ev(args[0]), ev(args[1]));
       case 'ne': return !same(ev(args[0]), ev(args[1]));

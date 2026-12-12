@@ -57,6 +57,15 @@ if (!expectError(new RuleBook(draftOnly), 'engine-check.draft', '2026-03-01')) p
 if (new RuleBook(draftOnly, { includeDrafts: true }).value('engine-check.draft', {}, '2026-03-01') !== 1) problems.push('engine did not read a draft with includeDrafts');
 if (new RuleBook(activeAndDraft).value('engine-check.both', {}, '2026-03-01') !== 1) problems.push('engine did not read the active version');
 if (!expectError(new RuleBook(activeAndDraft), 'engine-check.both', '2026-08-01')) problems.push('engine read a later draft version without includeDrafts');
+// and/or stop at the first operand that settles the answer: a later operand may read a fact that was not given.
+const shortBook = new RuleBook([]);
+const env = { facts: { known: true }, day: '2026-01-01', stack: [] };
+try {
+  if (shortBook.evaluate({ op: 'or', args: [{ fact: 'known' }, { fact: 'missing' }] }, env) !== true) problems.push('or did not return true');
+  if (shortBook.evaluate({ op: 'and', args: [{ op: 'not', args: [{ fact: 'known' }] }, { fact: 'missing' }] }, env) !== false) problems.push('and did not return false');
+} catch (error) {
+  problems.push(`and/or read an operand after the answer was settled: ${error.message}`);
+}
 // div is SMT-LIB (Euclidean) integer division, the same as Z3 and the Python check: the remainder is never negative.
 const divBook = new RuleBook([]);
 for (const [n, d, q] of [[7, 2, 3], [-7, 2, -4], [7, -2, -3], [-7, -2, 4], [6, -3, -2]]) {
