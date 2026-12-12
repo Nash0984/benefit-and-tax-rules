@@ -2,7 +2,11 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { readFileSync } from 'node:fs';
 import { createApi } from './server.js';
+import { buildOpenApiDocument } from './openapi.js';
+import { sameEntity } from './entity-tags.js';
+import { errorDocsUrl } from './error-links.js';
 
 const service = loadRuleService();
 const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
@@ -119,7 +123,7 @@ test('http api: every answer carries the release version, errors and preflights 
     for (const answer of answers) assert.equal(answer.headers.get('rules-release-version'), version);
     // A page on another site may read the header from a GET answer, and a POST answer carries no CORS header at all.
     const crossSite = await fetch(`${base}/v1/programs`, { headers: { origin: 'https://example.org' } });
-    assert.equal(crossSite.headers.get('access-control-expose-headers'), 'Rules-Release-Version');
+    assert.equal(crossSite.headers.get('access-control-expose-headers'), 'Rules-Release-Version, ETag');
     assert.equal(answers[5].headers.get('access-control-expose-headers'), null);
   });
 });
@@ -170,4 +174,94 @@ test('http api: the rule browser reads only the API and the engine it is served 
   assert.match(script, /from '\/v1\/engine\.js'/);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|https?:\/\/[a-z]/i, 'no HTML injection, eval or outside address');
   assert.doesNotMatch(script, /method:\s*'POST'/, 'it never posts facts to the service');
+});
+
+test('http api: a GET answer carries an ETag and an unchanged answer comes back as 304 with no body', async () => {
+  await withApi(async (base) => {
+    for (const path of ['/v1/programs', `/v1/rules/${CONST}?on=2026-12-12`, '/v1/engine.js', '/rule-browser/']) {
+      const first = await fetch(`${base}${path}`);
+      const tag = first.headers.get('etag');
+      assert.match(tag, /^"[0-9a-f]{32}"$/u, path);
+      assert.equal(first.headers.get('cache-control'), 'no-cache', path);
+      await first.arrayBuffer();
+      const same = await fetch(`${base}${path}`, { headers: { 'if-none-match': tag } });
+      assert.equal(same.status, 304, path);
+      assert.equal(same.headers.get('etag'), tag);
+      assert.equal(same.headers.get('rules-release-version'), service.release().version);
+      assert.equal((await same.arrayBuffer()).byteLength, 0, `${path} has no body`);
+      assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': '"0"' } })).status, 200, path);
+      assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': `W/${tag}` } })).status, 304, `${path} weak tag`);
+      assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': `"1", ${tag}` } })).status, 304, `${path} tag in a list`);
+      assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': '*' } })).status, 304, `${path} star`);
+    }
+    // A different answer has a different tag.
+    const a = (await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`)).headers.get('etag');
+    const b = (await fetch(`${base}/v1/facts`)).headers.get('etag');
+    assert.notEqual(a, b);
+    // Errors and POST answers carry no tag and are never kept.
+    const missing = await fetch(`${base}/v1/rules/nope`, { headers: { 'if-none-match': '*' } });
+    assert.equal(missing.status, 404);
+    assert.equal(missing.headers.get('etag'), null);
+    assert.equal(missing.headers.get('cache-control'), 'no-store');
+    const posted = await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json', 'if-none-match': '*' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) });
+    assert.equal(posted.status, 200);
+    assert.equal(posted.headers.get('etag'), null);
+    assert.equal(posted.headers.get('cache-control'), 'no-store');
+    // A page on another site may send the tag and read it back.
+    const options = await fetch(`${base}/v1/rules`, { method: 'OPTIONS' });
+    assert.match(options.headers.get('access-control-allow-headers'), /if-none-match/u);
+  });
+});
+
+test('http api: sameEntity follows the If-None-Match rules for GET', () => {
+  assert.equal(sameEntity(undefined, '"a"'), false);
+  assert.equal(sameEntity('', '"a"'), false);
+  assert.equal(sameEntity('"a"', '"a"'), true);
+  assert.equal(sameEntity('W/"a"', '"a"'), true);
+  assert.equal(sameEntity('"b" , "a"', '"a"'), true);
+  assert.equal(sameEntity('"b"', '"a"'), false);
+  assert.equal(sameEntity('*', '"a"'), true);
+});
+
+test('http api: every error carries a docs_url that leads to a paragraph for its code', async () => {
+  await withApi(async (base) => {
+    const sent = [
+      await json(await fetch(`${base}/v1/rules/nope`)), await json(await fetch(`${base}/nowhere`)), await json(await fetch(`${base}/v1/rules?limit=9999`)),
+      await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`)), await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' })),
+    ];
+    for (const answer of sent) {
+      const { code, docs_url: url } = answer.body.error;
+      assert.equal(url, errorDocsUrl(code));
+      assert.match(url, /^https:\/\/github\.com\/Nash0984\/benefit-and-tax-rules\/blob\/main\/http-api\/error-codes\.md#[a-z_]+$/u);
+    }
+  });
+});
+
+test('http api: error-codes.md has a heading for every error code the services can send', () => {
+  const page = readFileSync(new URL('./error-codes.md', import.meta.url), 'utf8');
+  const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
+  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
+    .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
+  const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+), '([a-z_]+)'/gu)].map((m) => m[1]));
+  for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'not_configured']) sent.add(code); // built from a template in the worker, or sent outside fail()
+  assert.ok(sent.size >= 20, `found ${sent.size} codes`);
+  for (const code of sent) assert.ok(documented.has(code), `${code} has a heading in error-codes.md`);
+  for (const code of documented) assert.ok(sent.has(code), `${code} is sent by something`);
+});
+
+test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs_url on every GET route', () => {
+  for (const publishedReleases of [false, true]) {
+    const spec = buildOpenApiDocument({ version: 'x', publishedReleases });
+    let reads = 0;
+    for (const [path, item] of Object.entries(spec.paths)) {
+      if (!item.get) continue;
+      reads += 1;
+      assert.ok(item.get.parameters.some((p) => p.$ref === '#/components/parameters/IfNoneMatch'), `${path} takes If-None-Match`);
+      assert.ok(item.get.responses[200].headers.ETag, `${path} sends ETag`);
+      assert.deepEqual(item.get.responses[304], { $ref: '#/components/responses/NotModified' }, `${path} can answer 304`);
+    }
+    assert.equal(reads, publishedReleases ? 16 : 10);
+    assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
+    assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
+  }
 });

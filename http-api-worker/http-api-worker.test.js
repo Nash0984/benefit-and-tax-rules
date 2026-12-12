@@ -4,7 +4,8 @@ import { createHash } from 'node:crypto';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { buildRelease } from '../rule-publishing/build-release.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
-import { createWorkerApi } from './answer-requests.js';
+import { createWorkerApi, notModifiedFor } from './answer-requests.js';
+import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
 
 const OLDER = '1'.repeat(40);
@@ -107,4 +108,64 @@ test('http api worker: before any release is published every rule route answers 
   assert.equal((await res.json()).error.code, 'no_release_published');
   assert.equal((await empty.answer(new Request('https://rules.example/healthz'))).status, 200);
   assert.equal((await empty.answer(new Request('https://rules.example/v1/rules', { method: 'DELETE' }))).status, 405);
+});
+
+test('http api worker: a GET answer carries an ETag and an unchanged answer comes back as 304 with no body', async () => {
+  for (const path of ['/v1/programs', `/v1/rules/${CONST}?on=2026-12-12`, `/v1/releases/${NEWER}`, `/v1/releases/${NEWER}/pack?roots=${CONST}`, `/v1/releases/${NEWER}/manifest`, '/v1/engine.js', '/healthz']) {
+    const first = await get(path);
+    const tag = first.headers.get('etag');
+    assert.match(tag, /^"[0-9a-f]{32}"$/u, path);
+    const body = await first.text();
+    const again = await get(path);
+    assert.equal(again.headers.get('etag'), tag, `${path} gives the same tag twice`);
+    const same = await get(path, { 'if-none-match': tag });
+    assert.equal(same.status, 304, path);
+    assert.equal(same.headers.get('etag'), tag);
+    assert.equal(same.headers.get('cache-control'), first.headers.get('cache-control'), `${path} keeps its cache rule`);
+    assert.equal(same.headers.get('rules-release-commit'), first.headers.get('rules-release-commit'));
+    assert.equal(await same.text(), '', `${path} has no body`);
+    assert.ok(body.length > 0);
+    assert.equal((await get(path, { 'if-none-match': '"0"' })).status, 200, path);
+    assert.equal((await get(path, { 'if-none-match': `W/${tag}, "0"` })).status, 304, `${path} weak tag in a list`);
+  }
+  // The tag follows the body: the older release has its own manifest and so its own tag.
+  assert.notEqual((await get(`/v1/releases/${OLDER}`)).headers.get('etag'), (await get(`/v1/releases/${NEWER}`)).headers.get('etag'));
+  // A 304 for an allowed origin still carries its CORS headers.
+  const tag = (await get('/v1/facts')).headers.get('etag');
+  const cors = await get('/v1/facts', { origin: SITE, 'if-none-match': tag });
+  assert.equal(cors.status, 304);
+  assert.equal(cors.headers.get('access-control-allow-origin'), SITE);
+  assert.match(cors.headers.get('access-control-expose-headers'), /ETag/u);
+  // Errors and POST answers carry no tag.
+  const missing = await get('/v1/rules/no.such.rule', { 'if-none-match': '*' });
+  assert.equal(missing.status, 404);
+  assert.equal(missing.headers.get('etag'), null);
+  const posted = await api.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json', 'if-none-match': '*' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
+  assert.equal(posted.status, 200);
+  assert.equal(posted.headers.get('etag'), null);
+});
+
+test('http api worker: notModifiedFor turns a cached answer into 304 for the worker entry point', async () => {
+  const cached = await get('/v1/programs');
+  const tag = cached.headers.get('etag');
+  const ask = (header) => notModifiedFor(new Request('https://rules.example/v1/programs', { headers: header ? { 'if-none-match': header } : {} }), cached.clone());
+  assert.equal((await ask(tag)).status, 304);
+  assert.equal((await ask(null)).status, 200);
+  assert.equal((await ask('"0"')).status, 200);
+  // An answer cached before tags existed has none, so it is sent in full.
+  const old = new Response('{}', { status: 200, headers: { 'content-type': 'application/json' } });
+  assert.equal(notModifiedFor(new Request('https://rules.example/x', { headers: { 'if-none-match': '*' } }), old).status, 200);
+});
+
+test('http api worker: every error carries a docs_url for its code', async () => {
+  const sent = [
+    await read('/v1/rules/no.such.rule'), await read('/nowhere'), await read('/v1/rules?limit=0'), await read(`/v1/releases/${NEWER}/pack`),
+    await read(`/v1/releases/${NEWER}/pack?prefixes=me`), await read(`/v1/releases/${NEWER}/pack?roots=${CONST}&view=all`), await read(`/v1/releases/${'3'.repeat(40)}`),
+  ];
+  for (const { body } of sent) assert.equal(body.error.docs_url, errorDocsUrl(body.error.code));
+  const wrong = await read(`/v1/rules/${TEST}/evaluate`);
+  assert.equal(wrong.status, 405);
+  assert.equal(wrong.body.error.docs_url, errorDocsUrl('method_not_allowed'));
+  const empty = createWorkerApi(publishedRulesInMemory([]));
+  assert.equal((await (await empty.answer(new Request('https://rules.example/v1/rules'))).json()).error.docs_url, errorDocsUrl('no_release_published'));
 });

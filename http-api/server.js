@@ -1,10 +1,13 @@
 // Read-only HTTP API over rule-lookup/rule-library.js. JSON in and out. Browsers may read any GET from any site, but the CORS
 // answer allows GET and OPTIONS only, so a page cannot send household facts to this service across origins.
 import { createServer } from 'node:http';
+import { createHash } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 import { buildOpenApiDocument } from './openapi.js';
+import { entityTag, sameEntity } from './entity-tags.js';
+import { errorDocsUrl } from './error-links.js';
 
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
@@ -32,11 +35,16 @@ function send(res, status, body, headers = {}, version = '') {
   const text = isFile ? body.asset : `${JSON.stringify(body)}\n`;
   // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
   const cors = res.req?.method === 'GET'
-    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version' } : {};
+    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, ETag' } : {};
+  // A successful GET answer carries an ETag. A caller that sends it back in If-None-Match gets 304 and no body while the answer is unchanged.
+  // no-cache lets a cache keep the answer but makes it ask first; errors and POST answers are never kept.
+  const etag = status === 200 && res.req?.method === 'GET' ? entityTag(createHash('sha256').update(text).digest('hex')) : null;
+  const common = { ...cors, 'rules-release-version': version, 'x-content-type-options': 'nosniff', ...(etag ? { etag, 'cache-control': 'no-cache' } : { 'cache-control': 'no-store' }), ...headers };
+  if (etag && sameEntity(res.req.headers['if-none-match'], etag)) { res.writeHead(304, common); res.end(); return; }
   res.writeHead(status, {
     'content-type': isFile ? body.type : 'application/json; charset=utf-8',
     ...(isFile && body.type.startsWith('text/html') ? { 'content-security-policy': PAGE_POLICY } : {}),
-    ...cors, 'rules-release-version': version, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
+    ...common,
   });
   res.end(text);
 }
@@ -100,11 +108,11 @@ export function createApi(service, { root = ROOT } = {}) {
   const version = service.release().version;
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
   const routes = routeTable(service, engine, buildOpenApiDocument({ version }), pages);
-  const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message } }, headers, version);
+  const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code) } }, headers, version);
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
-      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'rules-release-version': version }); return res.end(); }
+      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'rules-release-version': version }); return res.end(); }
       let end = url.pathname.length;
       while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
       const path = url.pathname.slice(0, end);

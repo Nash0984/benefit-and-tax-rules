@@ -2,7 +2,7 @@
 // the RULES_READING_DATABASE_URL secret, and keeps GET answers in Cloudflare's cache for as long as their
 // Cache-Control allows, so most requests never reach Neon.
 import { neon } from '@neondatabase/serverless';
-import { createWorkerApi, DEFAULT_ALLOWED_ORIGINS } from './answer-requests.js';
+import { createWorkerApi, DEFAULT_ALLOWED_ORIGINS, notModifiedFor } from './answer-requests.js';
 import { publishedRulesInPostgres } from './published-rules-in-postgres.js';
 
 let api;
@@ -30,10 +30,10 @@ export default {
     const plain = new Request(request.url, { method: 'GET' });
     const fresh = cached ?? await answer(plain);
     if (!cached && fresh.status === 200 && /max-age=[1-9]/u.test(fresh.headers.get('cache-control') ?? '')) ctx.waitUntil(cache.put(key, fresh.clone()));
-    if (!origin) return fresh;
+    if (!origin) return notModifiedFor(request, fresh);
     const withCors = await answer(new Request(request.url, { method: 'OPTIONS', headers: { origin } }));
     const response = new Response(fresh.body, fresh);
     for (const [name, value] of withCors.headers) response.headers.set(name, value);
-    return response;
+    return notModifiedFor(request, response);
   },
 };
