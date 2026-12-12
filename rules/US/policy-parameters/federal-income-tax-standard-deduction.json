@@ -24,10 +24,10 @@
       },
       "status": "active",
       "logic": {
-        "cases": [
-          {
-            "priority": 1,
-            "when": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
               "op": "or",
               "args": [
                 {
@@ -50,28 +50,30 @@
                 }
               ]
             },
-            "then": {
+            {
               "ref": "register.fed-standard-deduction-cents.mfj.us"
-            }
-          },
-          {
-            "priority": 1,
-            "when": {
-              "op": "eq",
+            },
+            {
+              "op": "if",
               "args": [
                 {
-                  "fact": "filing_status"
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "filing_status"
+                    },
+                    "head_of_household"
+                  ]
                 },
-                "head_of_household"
+                {
+                  "ref": "register.fed-standard-deduction-cents.hoh.us"
+                },
+                {
+                  "ref": "register.fed-standard-deduction-cents.single.us"
+                }
               ]
-            },
-            "then": {
-              "ref": "register.fed-standard-deduction-cents.hoh.us"
             }
-          }
-        ],
-        "default": {
-          "ref": "register.fed-standard-deduction-cents.single.us"
+          ]
         }
       },
       "legal_basis": [
@@ -99,7 +101,7 @@
           "instructions_sha256": "2f19295f595b3bcf6fb23ea0830b01e33cc31cf1ce241e8cecb125a2af9d73b3"
         }
       },
-      "notes": "filing_status is one of single, married_filing_jointly, married_filing_separately, head_of_household or qualifying_surviving_spouse. Single and married filing separately share the $16,100 figure; the default case covers both. Leaves out the additional amounts for age 65 or blindness (63(f)) and the dependent limit (63(c)(5))."
+      "notes": "filing_status is one of single, married_filing_jointly, married_filing_separately, head_of_household or qualifying_surviving_spouse. Single and married filing separately share the $16,100 figure, so the last branch covers both. Written as one expression so rules that read it can be checked by Z3. Leaves out the additional amounts for age 65 or blindness (63(f)) and the dependent limit (63(c)(5))."
     }
   ],
   "tests": [
