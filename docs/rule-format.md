@@ -11,7 +11,8 @@ A rule lives under the jurisdiction that issues it, then its program: `rules/<ju
 | Field | What it holds |
 |---|---|
 | `format` | Always `"rule-record/1"`, so a reader knows which version of this spec the file follows |
-| `id` | The rule's permanent name, such as `snap.gross-income-limit.household-of-1`. An id is never reused for another purpose |
+| `id` | The rule's permanent name, such as `snap.gross-income-limit.household-of-1`. An id is never reused for another purpose, and one file holds it across every jurisdiction folder, because the engine finds a rule by its id alone. A jurisdiction's copy of a rule ends in its code in lower case, such as `snap.state.sua.ca` |
+| `former_ids` | Ids the rule had before, kept so old references can be traced. A former id is never another rule's id |
 | `title`, `description` | Plain-language name and one or two sentences on what the rule does |
 | `statement` | The rule in plain words, as a person would say it: the plain-language form of section 3 |
 | `program` | A code from `programs.json`, named with the words the regulations use |
