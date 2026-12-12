@@ -114,7 +114,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
       schemas: {
         Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' } } } } },
         Release: { type: 'object', required: ['name', 'version', 'rules', 'versions', 'programs', 'jurisdictions', 'facts', 'today', 'endpoints'], properties: {
-          name: { type: 'string' }, version: { type: 'string' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
+          name: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'], description: 'The GitHub repository the rules live in, as owner/name.' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
           today: { type: 'string', format: 'date' }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
         Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } } } },
@@ -124,7 +124,8 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
           versions: { type: 'integer' }, firstEffective: { type: ['string', 'null'], format: 'date' }, ongoing: { type: 'boolean', description: 'True when a version has no end day.' },
           statuses: { type: 'array', items: { type: 'string', enum: ['draft', 'active', 'retired'] } } } },
         RuleSearchResult: { type: 'object', required: ['total', 'limit', 'offset', 'rules'], properties: { total: { type: 'integer' }, limit: { type: 'integer' }, offset: { type: 'integer' }, rules: { type: 'array', items: ref('RuleSummary') } } },
-        RuleLookup: { type: 'object', required: ['day', 'inForceVersion', 'rule'], properties: {
+        RuleLookup: { type: 'object', required: ['day', 'inForceVersion', 'file', 'rule'], properties: {
+          file: { type: 'string', description: 'The rule file in the repository, such as rules/US/snap/example.json.' },
           day: { type: 'string', format: 'date' }, inForceVersion: { type: ['integer', 'null'], description: 'The index in rule.versions of the version in force on the day, or null when none is.' },
           rule: { type: 'object', description: 'The rule record, as in rule-format/rule-record.schema.json.' } } },
         RuleSource: { type: 'object', required: ['label', 'url'], properties: { label: { type: 'string' }, url: { type: 'string', format: 'uri' }, detail: { type: ['string', 'null'] } } },
@@ -135,8 +136,8 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
         EvaluationResult: { type: 'object', required: ['id', 'day', 'value', 'unit', 'period', 'explanation', 'notice'], properties: {
           id: { type: 'string' }, day: { type: 'string', format: 'date' }, value: { description: 'The rule\'s value. Its type follows the rule\'s unit.', oneOf: [{ type: 'number' }, { type: 'boolean' }, { type: 'string' }, { type: 'object', additionalProperties: { type: 'number' } }] },
           unit: { type: 'string' }, period: { type: 'string' }, explanation: ref('RuleExplanation'), notice: { type: 'string', description: 'A reminder that the facts sent reach this service.' } } },
-        PublishedRelease: { type: 'object', required: ['commit', 'version', 'publishedAt', 'manifestSha256', 'engineSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
-          commit: { type: 'string' }, version: { type: 'string' }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },
+        PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
+          commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },
           rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
         Pack: { type: 'object', required: ['release', 'view', 'roots', 'prefixes', 'rules'], properties: {
           release: { type: 'object', required: ['commit', 'version', 'manifestSha256', 'engineSha256'], properties: { commit: { type: 'string' }, version: { type: 'string' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' } } },

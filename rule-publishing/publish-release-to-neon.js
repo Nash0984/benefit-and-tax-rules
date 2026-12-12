@@ -38,16 +38,16 @@ export async function publishRelease(client, release) {
     }
     const c = release.counts;
     await client.query(
-      `INSERT INTO published.releases (commit, version, manifest_sha256, manifest, rule_count, version_count, program_count, jurisdiction_count, fact_count, catalogs, engine, engine_sha256)
-       VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
-      [release.commit, release.version, release.manifestSha256, release.manifest, c.rules, c.versions, c.programs, c.jurisdictions, c.facts, release.catalogs, release.engine, release.engineSha256],
+      `INSERT INTO published.releases (commit, version, repository, manifest_sha256, manifest, rule_count, version_count, program_count, jurisdiction_count, fact_count, catalogs, engine, engine_sha256)
+       VALUES ($1, $2, $13, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+      [release.commit, release.version, release.manifestSha256, release.manifest, c.rules, c.versions, c.programs, c.jurisdictions, c.facts, release.catalogs, release.engine, release.engineSha256, release.repository],
     );
     for (let i = 0; i < release.rules.length; i += CHUNK) {
       const rows = release.rules.slice(i, i + CHUNK);
       await client.query(
-        `INSERT INTO published.release_rules (release_commit, rule_id, position, sha256)
-         SELECT $1, r.rule_id, r.position, r.sha256 FROM unnest($2::text[], $3::int[], $4::text[]) AS r(rule_id, position, sha256)`,
-        [release.commit, rows.map((r) => r.id), rows.map((r) => r.position), rows.map((r) => r.sha256)],
+        `INSERT INTO published.release_rules (release_commit, rule_id, position, path, sha256)
+         SELECT $1, r.rule_id, r.position, r.path, r.sha256 FROM unnest($2::text[], $3::int[], $4::text[], $5::text[]) AS r(rule_id, position, path, sha256)`,
+        [release.commit, rows.map((r) => r.id), rows.map((r) => r.position), rows.map((r) => r.path), rows.map((r) => r.sha256)],
       );
     }
     await client.query('COMMIT');

@@ -48,10 +48,10 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 
 | HTTP | MCP tool | What it gives |
 |---|---|---|
-| `GET /v1` | | Version, counts and the list of routes |
+| `GET /v1` | | Version, repository, counts and the list of routes |
 | `GET /v1/programs`, `/v1/jurisdictions`, `/v1/facts` | `list_programs`, `list_jurisdictions`, `list_facts` | The three catalogs |
 | `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |
-| `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, and the version in force that day |
+| `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, the version in force that day, and the rule's file path |
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, evidence tier and linked sources that day |
 | `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
@@ -59,7 +59,9 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 
 ### The rule browser
 
-Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The page searches rules by words, program, jurisdiction and kind, shows a rule's dated versions with the exact legal quotes and their links, and lets you pick the day. "Try this rule" reads the rule and the rules it uses with `GET`, then runs them in the browser with `/v1/engine.js`, so what you type is not sent anywhere. The page uses the USWDS 3.13.0 stylesheet, with its fonts and the four icons it needs, kept in `rule-browser/vendor/` (see `rule-browser/vendor/uswds/README.txt`). It sets no inline styles, adds all service text to the page as text, and is served with a content security policy that allows only its own files.
+Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The page searches rules by words, program, jurisdiction and kind, shows a rule's dated versions with the exact legal quotes and their links, and lets you pick the day. "Try this rule" reads the rule and the rules it uses with `GET`, then runs them in the browser with `/v1/engine.js`, so what you type is not sent anywhere. The page uses the USWDS 3.13.0 stylesheet, with its fonts and the four icons it needs, kept in `rule-browser/vendor/` (see `rule-browser/vendor/uswds/README.txt`). It sets no inline styles, adds all service text to the page as text, and is served with a content security policy that allows only its own files and `https://api.github.com`.
+
+"Propose a change" on a rule page adds a new dated version to a rule whose current version is a plain value (5,470 of the 6,830 rules; formulas come later). The person fills in the start day, the new value, the citation, the official link and, optionally, the exact words of the source (the page works out their SHA-256), and why. "Preview the change" shows the version that will be added, with `change.by` left to be filled in with the person's GitHub login, and which earlier version ends the day before. "Open a draft pull request" then uses a GitHub fine-grained token the person pastes (Contents and Pull requests, read and write, for this repository only): it makes a branch, rewrites the rule file with the new version, and opens a draft pull request. The token is held in the tab, goes only to `api.github.com`, and is cleared when the pull request is open. The new version is a draft with evidence tier 2 (entered, not yet checked). The reviewer reads the source, sets it to tier 0 and `active`, and merges. CI runs the schema, quote hash, solver and worked examples on the pull request, and nothing changes on `main` until it is merged.
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header.
 

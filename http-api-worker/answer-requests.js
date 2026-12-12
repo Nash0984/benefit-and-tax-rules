@@ -75,7 +75,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     const body = `{"release":${head},"view":"${view}","roots":${JSON.stringify(roots)},"prefixes":${JSON.stringify(prefixes)},"rules":[${rules.map((r) => `{"id":${JSON.stringify(r.id)},"sha256":"${r.sha256}","record":${r.text}}`).join(',')}]}\n`;
     return { status: 200, body, type: 'application/json; charset=utf-8', cache, release };
   };
-  const releaseIndex = (release) => ({ name: 'benefit-and-tax-rules', version: release.version, commit: release.commit, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
+  const releaseIndex = (release) => ({ name: 'benefit-and-tax-rules', version: release.version, repository: release.repository, commit: release.commit, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
 
   const routes = [
     { method: 'GET', path: '/healthz', run: async () => json({ ok: true }, { cache: 'no-store' }) },
@@ -97,7 +97,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       const rules = await book(r.commit, m[1]);
       const rule = rules.rule(m[1]);
       const inForce = versionOrNull(rules, m[1], d);
-      return json({ day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, rule }, { release: r });
+      return json({ day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, file: await store.rulePath(r.commit, m[1]), rule }, { release: r });
     } },
     { method: 'GET', path: '/v1/rules/{id}/explain', run: async (m, q) => {
       const r = await latest();

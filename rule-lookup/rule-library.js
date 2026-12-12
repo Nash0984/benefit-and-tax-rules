@@ -30,13 +30,19 @@ export function readRuleFiles(root = ROOT) {
   return files;
 }
 
+/** The GitHub repository the rules live in, as owner/name, from package.json; null when it names none. */
+export const readRepository = (root = ROOT) => readJson(join(root, 'package.json')).repository?.replace(/^github:/, '') ?? null;
+
 /** The three catalogs: programs, jurisdictions and facts. */
 export const readCatalogs = (root = ROOT) => ({ programs: readJson(join(root, 'catalogs', 'programs.json')), jurisdictions: readJson(join(root, 'catalogs', 'jurisdictions.json')), facts: readJson(join(root, 'catalogs', 'facts.json')) });
 
 /** Loads rules/, the three catalogs and the engine. `root` is the folder holding rules/ and the catalogs. */
 export function loadRuleService({ root = ROOT, version = readJson(join(root, 'package.json')).version } = {}) {
-  const rules = new Map(readRuleFiles(root).map(({ rule }) => [rule.id, rule]));
+  const ruleFiles = readRuleFiles(root);
+  const rules = new Map(ruleFiles.map(({ rule }) => [rule.id, rule]));
+  const files = new Map(ruleFiles.map(({ path, rule }) => [rule.id, path]));
   const catalogs = readCatalogs(root);
+  const repository = readRepository(root);
   const book = new RuleBook([...rules.values()]);
   const index = [...rules.values()].map((rule) => ({ rule, summary: summary(rule), text: searchText(rule) }));
   const find = (id) => {
@@ -51,7 +57,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     release() {
       const programs = new Set(index.map((e) => e.summary.program));
       const jurisdictions = new Set(index.map((e) => e.summary.jurisdiction));
-      return { name: 'benefit-and-tax-rules', version, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
+      return { name: 'benefit-and-tax-rules', version, repository, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
     },
     listPrograms: () => catalogs.programs.programs,
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,
@@ -69,7 +75,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       const rule = find(id);
       const d = day(on);
       const inForce = versionOrNull(id, d);
-      return { day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, rule };
+      return { day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, file: files.get(id), rule };
     },
     explainRule({ id, on } = {}) {
       find(id);

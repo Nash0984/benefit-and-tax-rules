@@ -5,7 +5,7 @@ const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 export function publishedRulesInMemory(releases) {
   const stored = releases.map((built, i) => ({ built, publishedAt: new Date(Date.UTC(2026, 0, 1) + i * 1000).toISOString(), byId: new Map(built.rules.map((r) => [r.id, r])) }));
   const find = (commit) => stored.find((s) => s.built.commit === commit);
-  const release = (s) => s && ({ commit: s.built.commit, version: s.built.version, publishedAt: s.publishedAt, manifestSha256: s.built.manifestSha256, engineSha256: s.built.engineSha256, ...s.built.counts });
+  const release = (s) => s && ({ commit: s.built.commit, version: s.built.version, repository: s.built.repository, publishedAt: s.publishedAt, manifestSha256: s.built.manifestSha256, engineSha256: s.built.engineSha256, ...s.built.counts });
   const newestFirst = () => [...stored].reverse();
   return {
     async latestRelease() { return release(newestFirst()[0]); },
@@ -13,6 +13,7 @@ export function publishedRulesInMemory(releases) {
     async listReleases(limit) { return newestFirst().slice(0, limit).map(release); },
     async catalogs(commit) { return JSON.parse(find(commit).built.catalogs); },
     async engine(commit) { return find(commit).built.engine; },
+    async rulePath(commit, id) { return find(commit).byId.get(id)?.path ?? null; },
     async manifest(commit) { return find(commit).built.manifest; },
     async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {
       const hits = find(commit).built.rules.filter((r) => (!program || r.program === program) && (!jurisdiction || r.jurisdiction === jurisdiction)

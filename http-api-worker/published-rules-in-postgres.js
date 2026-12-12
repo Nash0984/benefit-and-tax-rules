@@ -1,9 +1,9 @@
 // Reads published releases from the published schema (rule-publishing/neon-schema.sql). `query(text, params)` runs
 // one parameterized statement and resolves to its rows: neon(url).query in the worker, pg's client.query (wrapped)
 // in the tests. Every statement is read-only and takes its values as parameters, never as SQL text.
-const RELEASE_COLUMNS = `commit, version, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count`;
+const RELEASE_COLUMNS = `commit, version, repository, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count`;
 const release = (row) => row && ({
-  commit: row.commit, version: row.version, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256,
+  commit: row.commit, version: row.version, repository: row.repository, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256,
   rules: row.rule_count, versions: row.version_count, programs: row.program_count, jurisdictions: row.jurisdiction_count, facts: row.fact_count,
 });
 
@@ -15,6 +15,7 @@ export function publishedRulesInPostgres(query) {
     async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
     async catalogs(commit) { return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs); },
     async engine(commit) { return (await one('SELECT engine FROM published.releases WHERE commit = $1', [commit])).engine; },
+    async rulePath(commit, id) { return (await one('SELECT path FROM published.release_rules WHERE release_commit = $1 AND rule_id = $2', [commit, id]))?.path ?? null; },
     async manifest(commit) { return (await one('SELECT manifest FROM published.releases WHERE commit = $1', [commit])).manifest; },
     async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {
       const row = await one(

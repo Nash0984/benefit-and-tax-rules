@@ -9,6 +9,7 @@ CREATE SCHEMA IF NOT EXISTS published;
 CREATE TABLE IF NOT EXISTS published.releases (
   commit              text PRIMARY KEY CHECK (commit ~ '^[0-9a-f]{40}$'),
   version             text NOT NULL,                 -- package.json version at that commit
+  repository          text,                          -- package.json repository, as owner/name
   published_at        timestamptz NOT NULL DEFAULT now(),
   manifest_sha256     text NOT NULL CHECK (manifest_sha256 ~ '^[0-9a-f]{64}$'),
   manifest            text NOT NULL,                 -- one line per rule: "<sha256> <running_sha256> <id>"
@@ -41,6 +42,7 @@ CREATE TABLE IF NOT EXISTS published.release_rules (
   release_commit  text NOT NULL REFERENCES published.releases (commit),
   rule_id         text NOT NULL,
   position        integer NOT NULL,                  -- the order search answers use
+  path            text NOT NULL,                     -- the rule file, such as rules/US/snap/example.json
   sha256          text NOT NULL REFERENCES published.rule_records (sha256),
   PRIMARY KEY (release_commit, rule_id)
 );

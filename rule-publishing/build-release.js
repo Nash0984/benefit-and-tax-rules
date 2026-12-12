@@ -9,7 +9,7 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, readCatalogs, readRuleFiles, searchText, summary } from '../rule-lookup/rule-library.js';
+import { ROOT, readCatalogs, readRepository, readRuleFiles, searchText, summary } from '../rule-lookup/rule-library.js';
 
 export const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
@@ -72,7 +72,7 @@ export function buildRelease({ root = ROOT, commit }) {
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const manifest = manifestText(rules);
   return {
-    commit, version, rules, manifest, manifestSha256: sha256(manifest),
+    commit, version, repository: readRepository(root), rules, manifest, manifestSha256: sha256(manifest),
     catalogs: JSON.stringify(catalogs), engine, engineSha256: sha256(engine),
     counts: {
       rules: rules.length, versions: rules.reduce((n, r) => n + r.versions, 0),
