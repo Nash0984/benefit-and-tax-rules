@@ -1,5 +1,5 @@
 # Runs the four checks from README.md "How to change a rule" and the service tests on every pull request and every push to main.
-# .github/workflows/publish-rules.yml publishes a commit of main into Neon only after this workflow passes on it.
+# On a push to main, once every check passes, the publish job publishes the commit into Neon (see README.md).
 # A failing check blocks the merge once this workflow is a required status check on main.
 name: checks
 
@@ -13,7 +13,8 @@ permissions:
 
 concurrency:
   group: checks-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push cancels an older pull request run, but never a run on main, which may be publishing.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   rules:
@@ -58,20 +59,82 @@ jobs:
       postgres:
         image: postgres:17
         env:
-          POSTGRES_PASSWORD: throwaway
+          # A throwaway database that only this job can reach, so it takes no password.
+          POSTGRES_HOST_AUTH_METHOD: trust
           POSTGRES_DB: neondb
         ports: ['5432:5432']
         options: >-
           --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
     env:
-      PUBLISHING_TEST_DATABASE_URL: postgresql://postgres:throwaway@localhost:5432/neondb
+      PUBLISHING_TEST_DATABASE_URL: postgresql://postgres@localhost:5432/neondb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm test
       - name: Bundle the HTTP API worker without deploying it
         run: npx --yes wrangler@4.173.1 deploy --dry-run --outdir "$RUNNER_TEMP/http-api-worker" --config http-api-worker/wrangler.jsonc
+
+  # Publishes each commit of main into Neon once every check above has passed on it, records the manifest in a GitHub
+  # release, deploys the HTTP API worker and asks Cloudflare Pages to rebuild grahamoneill.com, whose build tests the
+  # new release before it goes live. Pull requests never reach this job, so no secret is exposed to them.
+  # Secrets (Settings > Secrets and variables > Actions). A step whose secret is not set is skipped with a notice.
+  #   RULES_PUBLISHING_DATABASE_URL  Neon connection string of the rules_publishing_workflow login (insert only)
+  #   CLOUDFLARE_API_TOKEN           Cloudflare API token with Workers Scripts: Edit on the account
+  #   SITE_DEPLOY_HOOK_URL           Cloudflare Pages deploy hook of the graham-oneill-website project, branch main
+  publish:
+    name: Publish the release, deploy the API worker, rebuild the site
+    needs: [rules, solver, service]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # to create the GitHub release that records the manifest
+    concurrency:
+      group: publish-rules
+      cancel-in-progress: false
+    env:
+      COMMIT: ${{ github.sha }}
+      RULES_PUBLISHING_DATABASE_URL: ${{ secrets.RULES_PUBLISHING_DATABASE_URL }}
+      HAS_CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      HAS_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK_URL != '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Publish the release into Neon
+        if: env.RULES_PUBLISHING_DATABASE_URL != ''
+        run: node rule-publishing/publish-release-to-neon.js --commit "$COMMIT" --manifest-out release-manifest.txt | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Record the manifest in a GitHub release
+        if: env.RULES_PUBLISHING_DATABASE_URL != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="published-${COMMIT:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then echo "Release $tag already exists."; exit 0; fi
+          sha=$(sha256sum release-manifest.txt | cut -d' ' -f1)
+          gh release create "$tag" release-manifest.txt --target "$COMMIT" --latest=false \
+            --title "Published rules ${COMMIT:0:12}" \
+            --notes "Published into Neon from $COMMIT. Manifest SHA-256: $sha. Each line of release-manifest.txt is the SHA-256 of a rule record, the SHA-256 of its running view, and its id."
+      - name: Deploy the HTTP API worker
+        if: env.HAS_CLOUDFLARE_TOKEN == 'true'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4.173.1 deploy --config http-api-worker/wrangler.jsonc
+      - name: Ask Cloudflare Pages to rebuild grahamoneill.com
+        if: env.HAS_DEPLOY_HOOK == 'true' && env.RULES_PUBLISHING_DATABASE_URL != ''
+        env:
+          SITE_DEPLOY_HOOK_URL: ${{ secrets.SITE_DEPLOY_HOOK_URL }}
+        run: curl --fail --silent --show-error -X POST "$SITE_DEPLOY_HOOK_URL" > /dev/null
+      - name: Say which secrets are missing
+        if: env.RULES_PUBLISHING_DATABASE_URL == '' || env.HAS_CLOUDFLARE_TOKEN != 'true' || env.HAS_DEPLOY_HOOK != 'true'
+        run: |
+          [ -n "$RULES_PUBLISHING_DATABASE_URL" ] || echo "::notice::RULES_PUBLISHING_DATABASE_URL is not set, so nothing was published."
+          [ "$HAS_CLOUDFLARE_TOKEN" = true ] || echo "::notice::CLOUDFLARE_API_TOKEN is not set, so the HTTP API worker was not deployed."
+          [ "$HAS_DEPLOY_HOOK" = true ] || echo "::notice::SITE_DEPLOY_HOOK_URL is not set, so the site was not asked to rebuild."

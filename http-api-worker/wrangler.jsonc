@@ -1,5 +1,5 @@
 // Cloudflare Workers settings for the HTTP API worker. Deploy with `npx wrangler deploy --config http-api-worker/wrangler.jsonc`
-// from the repository root after `npm ci`, or let .github/workflows/publish-rules.yml do it on every merge to main.
+// from the repository root after `npm ci`, or let the publish job of .github/workflows/checks.yml do it on every merge to main.
 // The read-only Neon login is a Worker secret, never a value here:
 //   npx wrangler secret put RULES_READING_DATABASE_URL --config http-api-worker/wrangler.jsonc
 {

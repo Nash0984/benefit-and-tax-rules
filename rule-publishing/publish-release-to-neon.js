@@ -1,5 +1,5 @@
 // Publishes the release of this checkout into the published schema (neon-schema.sql) of a Postgres database:
-// Neon in the publish-rules workflow, a throwaway Postgres in the tests. It only inserts, in one transaction, and
+// Neon in the publish job of .github/workflows/checks.yml, a throwaway Postgres in the tests. It only inserts, in one transaction, and
 // publishing a commit that is already there changes nothing. Afterwards it reads the release back and checks, in
 // Postgres, that every stored rule record still has the SHA-256 the manifest lists.
 //
