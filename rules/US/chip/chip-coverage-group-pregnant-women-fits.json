@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "chip.coverage-group.pregnant-women.fits",
   "title": "A person fits the CHIP group for pregnant women (Social Security Act 2112, 42 U.S.C. 1397ll)",
-  "statement": "A person fits the CHIP group for pregnant women when the jurisdiction gives a CHIP income standard for pregnant women, they are not found eligible for Medicaid, and they are pregnant, in the 60-day postpartum period, or in the 12-month postpartum period after having CHIP while pregnant where the jurisdiction elected 12 months.",
+  "statement": "A person fits the CHIP group for pregnant women when the jurisdiction gives a CHIP income standard for pregnant women, they are not found eligible or potentially eligible for Medicaid (a screen, which makes no finding, counts a woman who looks eligible for Medicaid the same way), and they are pregnant, in the 60-day postpartum period, or in the 12-month postpartum period after having CHIP while pregnant where the jurisdiction elected 12 months.",
   "program": "chip",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "US",
