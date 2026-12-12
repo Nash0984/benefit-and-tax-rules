@@ -21,7 +21,7 @@ benefit-and-tax-rules (rule-record/1), each piece quoted from its primary text r
 Run: python3 screening-tool/build-snap-screening-rules-2026-12-12.py (from anywhere; it writes into the repository that holds it and
 reads the FNS table copy that sits next to it, so it takes no path arguments)
 """
-import hashlib, json, re
+import hashlib, json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
