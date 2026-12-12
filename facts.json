@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1496,
+  "count": 1503,
   "facts": [
     {
       "id": "a_allot",
@@ -1748,7 +1748,7 @@
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 7
     },
     {
       "id": "elderly_disabled",
@@ -2049,6 +2049,14 @@
         "ssi"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "federal_eitc",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 28
     },
     {
       "id": "federal_poverty_level_cents",
@@ -2718,6 +2726,14 @@
         "chicago-utility-billing-relief"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "has_dependent_under_age_3",
+      "unit": "bool",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "has_dependents",
@@ -3932,10 +3948,12 @@
       "id": "jurisdiction_code",
       "unit": "code",
       "programs": [
+        "earned-income-tax-credit",
         "liheap",
-        "snap"
+        "snap",
+        "tanf"
       ],
-      "ruleCount": 8
+      "ruleCount": 13
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -6762,6 +6780,14 @@
       "ruleCount": 1
     },
     {
+      "id": "pennsylvania_county",
+      "unit": "code",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 7
+    },
+    {
       "id": "percentOfFpl",
       "unit": "unspecified",
       "programs": [
@@ -8833,6 +8859,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tanf_budget_group_size",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 5
+    },
+    {
       "id": "tanf_ca_income_eligible",
       "unit": "bool",
       "programs": [
@@ -9265,6 +9299,22 @@
       "ruleCount": 1
     },
     {
+      "id": "tanf_monthly_gross_earned_income",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "tanf_monthly_unearned_income",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "tanf_months_in_window",
       "unit": "unspecified",
       "programs": [
@@ -9487,6 +9537,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "tanf_received_in_last_4_months",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "tanf_recipient",
