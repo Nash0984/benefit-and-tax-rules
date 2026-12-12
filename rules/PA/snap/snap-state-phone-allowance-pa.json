@@ -5,8 +5,8 @@
     "snap.state.phone-allowance",
     "snap.state.phone_allowance"
   ],
-  "title": "Pennsylvania telephone utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
-  "statement": "Pennsylvania telephone utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
+  "title": "Pennsylvania telephone allowance",
+  "statement": "Pennsylvania telephone allowance, in cents a month, from the Pennsylvania SNAP Handbook, Chapter 560 Appendix A.",
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "parameter",
@@ -15,7 +15,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2001-10-01"
+        "from": "2001-10-01",
+        "to": "2003-09-30"
       },
       "status": "active",
       "value": 2600,
@@ -51,7 +52,113 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Pennsylvania telephone utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
-      "notes": "This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+      "notes": "Ends 2003-09-30 as of 2026-12-12: the Handbook's telephone table lists $26 from October 2001 and $28 from October 2003 (SNAP Handbook, Chapter 560 Appendix A, https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm). Days after it and before October 1, 2025 hold no Pennsylvania figure. Earlier note: This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "effective": {
+        "from": "2025-10-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "value": 10700,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2025, row 1–3",
+          "quote": "1–3 | $209 | $857 | $488 | $128 | $199 | Actual cost | $744 | $107",
+          "quote_sha256": "eae7391e9b3242608568dc548a915822270a2918fbac96ce07c5a2bd761af1aa",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2025, column heads under Standard Utility Allowance (SUA)",
+          "quote": "Heating | Non-heating | Limited | Homeless",
+          "quote_sha256": "70d172f70cc49e76f60a280e2523700c4690cb072b7624c6068a1a0327547742",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, 560.831 Four Mandatory Utility Allowances",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_8_Shelter_Utility_Deduction.htm",
+          "locator": "560.831",
+          "quote": "The telephone allowance is used when the telephone cost is the only utility expense incurred.",
+          "quote_sha256": "9fed26ae862b1fb3c85acee1546bf73745e85425ca9151721dffbcfe5340dc0e",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Adds Pennsylvania's own figure for federal fiscal year 2026 from its SNAP Handbook.",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "9ede53f3a6b36bfa27dddc69f1bbcf24561bfc03c1ec10d0864a64de19bee186"
+        }
+      },
+      "title": "Pennsylvania telephone allowance",
+      "notes": "Read 2026-12-12 through a fetch tool (Parallel web_fetch, page copy of 2026-11-26), because this session cannot reach services.dpw.state.pa.us; no stored copy of the page, so the quoted row is not matched against a file. The Handbook prints each table as \"Effective: October 1\" of the year with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the quoted row: household size, standard deduction, Heating, Non-heating and Limited utility allowances, homeless shelter deduction, dependent care, excess shelter cap, phone."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "value": 11100,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2026, row 1–3",
+          "quote": "1–3 | $217 | $887 | $505 | $132 | $206 | Actual cost | $769 | $111",
+          "quote_sha256": "71ecd4ce5b2abedc907a4dcd20f6601bd8dc37743850c91077d3670d9de4a553",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2026, column heads under Standard Utility Allowance (SUA)",
+          "quote": "Heating | Non-heating | Limited | Homeless",
+          "quote_sha256": "70d172f70cc49e76f60a280e2523700c4690cb072b7624c6068a1a0327547742",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, 560.831 Four Mandatory Utility Allowances",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_8_Shelter_Utility_Deduction.htm",
+          "locator": "560.831",
+          "quote": "The telephone allowance is used when the telephone cost is the only utility expense incurred.",
+          "quote_sha256": "9fed26ae862b1fb3c85acee1546bf73745e85425ca9151721dffbcfe5340dc0e",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Adds Pennsylvania's own figure for federal fiscal year 2027 from its SNAP Handbook.",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "9ede53f3a6b36bfa27dddc69f1bbcf24561bfc03c1ec10d0864a64de19bee186"
+        }
+      },
+      "title": "Pennsylvania telephone allowance",
+      "notes": "Read 2026-12-12 through a fetch tool (Parallel web_fetch, page copy of 2026-11-26), because this session cannot reach services.dpw.state.pa.us; no stored copy of the page, so the quoted row is not matched against a file. The Handbook prints each table as \"Effective: October 1\" of the year with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the quoted row: household size, standard deduction, Heating, Non-heating and Limited utility allowances, homeless shelter deduction, dependent care, excess shelter cap, phone."
     }
   ],
   "origin": [
