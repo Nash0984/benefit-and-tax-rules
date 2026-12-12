@@ -621,7 +621,7 @@
     },
     {
       "id": "liheap",
-      "ruleCount": 327,
+      "ruleCount": 385,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1323,7 +1323,7 @@
     },
     {
       "id": "wic",
-      "ruleCount": 46,
+      "ruleCount": 53,
       "jurisdictions": [
         "AK",
         "DC",
