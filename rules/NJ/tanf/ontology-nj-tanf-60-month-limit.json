@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "tanf_nj_time_limit_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "workFirstNjCountableMonths",

@@ -23,19 +23,19 @@
     },
     {
       "fact": "eitc_qualifying_child_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "full_time_student",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "meets_relationship_test",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "permanently_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

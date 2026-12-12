@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "hh.categorically_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

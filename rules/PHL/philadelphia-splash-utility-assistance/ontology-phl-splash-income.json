@@ -22,15 +22,15 @@
     },
     {
       "fact": "is_phl_resident",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_pwd_account_holder",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_splash_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "m.us_resident",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

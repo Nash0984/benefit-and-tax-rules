@@ -22,7 +22,7 @@
     },
     {
       "fact": "tanf_id_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

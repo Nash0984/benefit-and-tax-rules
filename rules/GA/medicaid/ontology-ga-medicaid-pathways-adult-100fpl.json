@@ -26,7 +26,7 @@
     },
     {
       "fact": "medicaid_ga_pathways_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "workEngagementHours",

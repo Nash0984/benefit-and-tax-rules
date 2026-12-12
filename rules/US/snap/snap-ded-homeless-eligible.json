@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "hh.all_members_homeless",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.free_shelter_throughout_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

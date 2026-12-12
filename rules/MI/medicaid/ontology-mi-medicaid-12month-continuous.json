@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "medicaid_mi_continuous_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "months_since_enrollment",

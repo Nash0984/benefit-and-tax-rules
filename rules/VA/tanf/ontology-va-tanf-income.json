@@ -18,7 +18,7 @@
     },
     {
       "fact": "tanf_va_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "va_tanf_income_limit",

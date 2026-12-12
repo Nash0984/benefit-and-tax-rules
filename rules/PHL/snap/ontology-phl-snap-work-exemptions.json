@@ -18,23 +18,23 @@
     },
     {
       "fact": "caring_child_under_6",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medically_unfit",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_phl_work_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_registered",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

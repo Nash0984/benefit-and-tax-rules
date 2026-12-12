@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "closed_before_due",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "prepopulated",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "response_days",

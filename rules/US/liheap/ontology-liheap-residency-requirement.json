@@ -19,7 +19,7 @@
     },
     {
       "fact": "liheap_residency_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "residency_state",

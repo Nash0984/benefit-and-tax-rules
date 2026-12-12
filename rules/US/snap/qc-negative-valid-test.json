@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.neg_verified_by_contact",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.neg_verified_in_record",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

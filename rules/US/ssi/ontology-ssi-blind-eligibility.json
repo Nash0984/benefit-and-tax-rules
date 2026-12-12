@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "ssi_blind_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "visual_acuity",

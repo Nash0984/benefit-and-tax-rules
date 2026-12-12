@@ -15,19 +15,19 @@
   "inputs": [
     {
       "fact": "receives_medicaid",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "receives_snap",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "receives_tanf",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "wic_income_test_passed",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

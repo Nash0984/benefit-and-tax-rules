@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "fleeing_felon",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "probation_violation",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_felon_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

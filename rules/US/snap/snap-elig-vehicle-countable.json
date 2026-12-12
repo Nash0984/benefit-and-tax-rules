@@ -19,11 +19,11 @@
     },
     {
       "fact": "v.excluded",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.exempt_from_equity_test",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.fair_market_value",

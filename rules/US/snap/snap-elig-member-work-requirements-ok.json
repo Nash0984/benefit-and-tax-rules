@@ -19,35 +19,35 @@
     },
     {
       "fact": "m.fails_sec_2029_requirements",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.physically_mentally_fit",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.quit_job_without_good_cause",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.reduced_work_below_30_hours_without_good_cause",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.refuses_employment_information",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.refuses_employment_training",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.refuses_suitable_job_offer",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.refuses_to_register",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -22,7 +22,7 @@
     },
     {
       "fact": "is_uninsured",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_income",
@@ -30,7 +30,7 @@
     },
     {
       "fact": "medicaid_va_famis_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

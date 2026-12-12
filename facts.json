@@ -12,7 +12,7 @@
     },
     {
       "id": "a_elig",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap-qc"
       ],
@@ -28,7 +28,7 @@
     },
     {
       "id": "abawdExempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -36,7 +36,7 @@
     },
     {
       "id": "abawdTimeExempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -44,7 +44,7 @@
     },
     {
       "id": "abawd_absence_temporary",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -52,7 +52,7 @@
     },
     {
       "id": "abawd_area_waived_in_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -68,7 +68,7 @@
     },
     {
       "id": "abawd_benefits_prorated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -84,7 +84,7 @@
     },
     {
       "id": "abawd_complying_with_workfare",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -92,7 +92,7 @@
     },
     {
       "id": "abawd_exempt_in_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -100,7 +100,7 @@
     },
     {
       "id": "abawd_met_work_requirement_in_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -108,7 +108,7 @@
     },
     {
       "id": "abawd_missed_hours_good_cause",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -124,7 +124,7 @@
     },
     {
       "id": "abawd_provider_determination_notice_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -132,7 +132,7 @@
     },
     {
       "id": "abawd_received_additional_months_in_36",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -140,7 +140,7 @@
     },
     {
       "id": "abawd_received_benefits_erroneously",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -148,7 +148,7 @@
     },
     {
       "id": "abawd_received_full_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -156,7 +156,7 @@
     },
     {
       "id": "abawd_regained_eligibility",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -164,7 +164,7 @@
     },
     {
       "id": "abawd_repaid_in_full",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -172,7 +172,7 @@
     },
     {
       "id": "abawd_would_have_met_requirement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -305,7 +305,7 @@
     },
     {
       "id": "all_members_ssi",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -313,7 +313,7 @@
     },
     {
       "id": "all_members_tanf",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -321,7 +321,7 @@
     },
     {
       "id": "all_reliable_data_checked",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -345,7 +345,7 @@
     },
     {
       "id": "amount_withheld_to_repay_prior_overpayment_same_source",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -432,7 +432,7 @@
     },
     {
       "id": "applied_ssi_prerelease_program",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -440,7 +440,7 @@
     },
     {
       "id": "applies_for_recert_before_cert_end",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -456,7 +456,7 @@
     },
     {
       "id": "areaWaiverActive",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -536,7 +536,7 @@
     },
     {
       "id": "b_elig",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap-qc"
       ],
@@ -552,7 +552,7 @@
     },
     {
       "id": "bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -560,7 +560,7 @@
     },
     {
       "id": "bridges_income_match",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -576,7 +576,7 @@
     },
     {
       "id": "c_elig",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap-qc"
       ],
@@ -584,7 +584,7 @@
     },
     {
       "id": "c_given",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap-qc"
       ],
@@ -632,7 +632,7 @@
     },
     {
       "id": "capable_of_managing_benefits",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -640,7 +640,7 @@
     },
     {
       "id": "care.provider_in_same_snap_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -648,7 +648,7 @@
     },
     {
       "id": "caretakerChildUnder6",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -656,7 +656,7 @@
     },
     {
       "id": "caretaker_child_under_6",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -664,7 +664,7 @@
     },
     {
       "id": "caretaker_included_in_unit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -672,7 +672,7 @@
     },
     {
       "id": "caring_child_under_6",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -680,7 +680,7 @@
     },
     {
       "id": "cat",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -688,7 +688,7 @@
     },
     {
       "id": "center_acts_as_authorized_representative",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -696,7 +696,7 @@
     },
     {
       "id": "cert_is_foreign_student",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -704,7 +704,7 @@
     },
     {
       "id": "cert_is_hsa",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -712,7 +712,7 @@
     },
     {
       "id": "cert_is_puerto_rico",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -760,7 +760,7 @@
     },
     {
       "id": "childSupportCooperationExempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -777,7 +777,7 @@
     },
     {
       "id": "child_immunized",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -809,7 +809,7 @@
     },
     {
       "id": "child_resident_alien",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -817,7 +817,7 @@
     },
     {
       "id": "child_ssn_valid",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -841,7 +841,7 @@
     },
     {
       "id": "child_us_citizen",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -882,7 +882,7 @@
     },
     {
       "id": "chipEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -898,7 +898,7 @@
     },
     {
       "id": "chip_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -930,7 +930,7 @@
     },
     {
       "id": "closed_before_due",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip",
         "medicaid"
@@ -1028,7 +1028,7 @@
     },
     {
       "id": "conference_delays_or_replaces_hearing",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1044,7 +1044,7 @@
     },
     {
       "id": "continuation_offered",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip"
       ],
@@ -1191,7 +1191,7 @@
     },
     {
       "id": "county_abawd_waived",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1207,7 +1207,7 @@
     },
     {
       "id": "court_found_ipv",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1215,7 +1215,7 @@
     },
     {
       "id": "court_imposed_period",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1223,7 +1223,7 @@
     },
     {
       "id": "coverage_continued",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1231,7 +1231,7 @@
     },
     {
       "id": "coverage_ended",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1239,7 +1239,7 @@
     },
     {
       "id": "crisis_situation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -1255,7 +1255,7 @@
     },
     {
       "id": "ctc_qualifying_child_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -1288,7 +1288,7 @@
     },
     {
       "id": "daa_center_fns_authorized_retailer",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1296,7 +1296,7 @@
     },
     {
       "id": "daa_center_phsa_part_b",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1304,7 +1304,7 @@
     },
     {
       "id": "daa_children_living_with_resident",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1360,7 +1360,7 @@
     },
     {
       "id": "delay_is_state_fault",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1368,7 +1368,7 @@
     },
     {
       "id": "delegation_documented",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1376,7 +1376,7 @@
     },
     {
       "id": "denied_for_noncompliance",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1408,7 +1408,7 @@
     },
     {
       "id": "dependent_claimed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -1432,7 +1432,7 @@
     },
     {
       "id": "disabilityVerified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid",
         "snap"
@@ -1441,7 +1441,7 @@
     },
     {
       "id": "disability_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1490,7 +1490,7 @@
     },
     {
       "id": "documentedEmergency",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chicago-emergency-aid"
       ],
@@ -1498,7 +1498,7 @@
     },
     {
       "id": "drug_felony_conviction",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1553,7 +1553,7 @@
     },
     {
       "id": "ed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1569,7 +1569,7 @@
     },
     {
       "id": "eitc_earned_income_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -1577,7 +1577,7 @@
     },
     {
       "id": "eitc_filing_status_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -1593,7 +1593,7 @@
     },
     {
       "id": "eitc_investment_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -1601,7 +1601,7 @@
     },
     {
       "id": "eitc_qualifying_child_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -1617,7 +1617,7 @@
     },
     {
       "id": "elderly_disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1625,7 +1625,7 @@
     },
     {
       "id": "elderly_or_disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1641,7 +1641,7 @@
     },
     {
       "id": "eligible_couple",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -1649,7 +1649,7 @@
     },
     {
       "id": "eligible_during_retroactive_period",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1666,7 +1666,7 @@
     },
     {
       "id": "emergency_medical_condition",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1674,7 +1674,7 @@
     },
     {
       "id": "employed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1682,7 +1682,7 @@
     },
     {
       "id": "employer_insurance_available",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1706,7 +1706,7 @@
     },
     {
       "id": "energy_efficiency_need",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -1714,7 +1714,7 @@
     },
     {
       "id": "enrolledInParticipatingSchool",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "national-school-lunch-program"
       ],
@@ -1722,7 +1722,7 @@
     },
     {
       "id": "equipment_failure",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -1754,7 +1754,7 @@
     },
     {
       "id": "exempt_from_work",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -1762,7 +1762,7 @@
     },
     {
       "id": "exp.already_deducted",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1770,7 +1770,7 @@
     },
     {
       "id": "exp.billed_or_due_this_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1778,7 +1778,7 @@
     },
     {
       "id": "exp.carried_forward",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1786,7 +1786,7 @@
     },
     {
       "id": "exp.covered_by_excluded_payment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1794,7 +1794,7 @@
     },
     {
       "id": "exp.paid_in_money",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1802,7 +1802,7 @@
     },
     {
       "id": "exp.provider_outside_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1810,7 +1810,7 @@
     },
     {
       "id": "expeditedServiceGranted",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1818,7 +1818,7 @@
     },
     {
       "id": "expedited_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1858,7 +1858,7 @@
     },
     {
       "id": "fdpirEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "national-school-lunch-program"
       ],
@@ -1907,7 +1907,7 @@
     },
     {
       "id": "federally_funded",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -1923,7 +1923,7 @@
     },
     {
       "id": "filed_after_cert_end",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1931,7 +1931,7 @@
     },
     {
       "id": "filed_before_cert_end",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -1981,7 +1981,7 @@
     },
     {
       "id": "filing_jointly",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -2001,7 +2001,7 @@
     },
     {
       "id": "fip_closure",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2017,7 +2017,7 @@
     },
     {
       "id": "fixed_income",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2033,7 +2033,7 @@
     },
     {
       "id": "fleeing_felon",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -2049,7 +2049,7 @@
     },
     {
       "id": "former_foster_care",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -2057,7 +2057,7 @@
     },
     {
       "id": "former_household_contains_abuser",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2065,7 +2065,7 @@
     },
     {
       "id": "fphaEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "lifeline"
       ],
@@ -2296,7 +2296,7 @@
     },
     {
       "id": "fuel_shortage",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -2304,7 +2304,7 @@
     },
     {
       "id": "fullTimeStudent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -2329,7 +2329,7 @@
     },
     {
       "id": "fvoWaiverActive",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -2353,7 +2353,7 @@
     },
     {
       "id": "gla_applies_through_gla_representative",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2361,7 +2361,7 @@
     },
     {
       "id": "good_cause",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2381,7 +2381,7 @@
     },
     {
       "id": "grossIncomeBelowExpedited",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2456,7 +2456,7 @@
     },
     {
       "id": "guardian_consent_present",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-city-id"
       ],
@@ -2464,7 +2464,7 @@
     },
     {
       "id": "hardshipExemptionActive",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -2472,7 +2472,7 @@
     },
     {
       "id": "hardship_determination",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -2480,7 +2480,7 @@
     },
     {
       "id": "hardship_extension_approved",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -2520,7 +2520,7 @@
     },
     {
       "id": "hasQualifyingDisability",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "cook-county-disability-exemption"
       ],
@@ -2536,7 +2536,7 @@
     },
     {
       "id": "hasShutoffNotice",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -2560,7 +2560,7 @@
     },
     {
       "id": "has_dependents",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2568,7 +2568,7 @@
     },
     {
       "id": "has_disabled_member",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -2576,7 +2576,7 @@
     },
     {
       "id": "has_elderly_member",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -2584,7 +2584,7 @@
     },
     {
       "id": "has_electric_account",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -2592,7 +2592,7 @@
     },
     {
       "id": "has_employer_statement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2600,7 +2600,7 @@
     },
     {
       "id": "has_heating_cooling_costs",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2608,7 +2608,7 @@
     },
     {
       "id": "has_hsa_contributions",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -2616,7 +2616,7 @@
     },
     {
       "id": "has_ipv_before_1983_04_01",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2624,7 +2624,7 @@
     },
     {
       "id": "has_minor_child",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -2632,7 +2632,7 @@
     },
     {
       "id": "has_pay_stubs",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2640,7 +2640,7 @@
     },
     {
       "id": "has_shutoff_notice",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -2648,7 +2648,7 @@
     },
     {
       "id": "has_student_exemption",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2656,7 +2656,7 @@
     },
     {
       "id": "has_tax_return",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2664,7 +2664,7 @@
     },
     {
       "id": "has_young_child",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -2672,7 +2672,7 @@
     },
     {
       "id": "heat_termination_risk",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -2688,7 +2688,7 @@
     },
     {
       "id": "hh.all_adults_elderly_or_disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2696,7 +2696,7 @@
     },
     {
       "id": "hh.all_members_homeless",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2704,7 +2704,7 @@
     },
     {
       "id": "hh.all_members_receive_qualifying_tanf_services",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2712,7 +2712,7 @@
     },
     {
       "id": "hh.all_members_receive_ssi",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2720,7 +2720,7 @@
     },
     {
       "id": "hh.all_members_receive_tanf_cash",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2728,7 +2728,7 @@
     },
     {
       "id": "hh.categorically_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2744,7 +2744,7 @@
     },
     {
       "id": "hh.entire_household_institutionalized_or_disqualified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2752,7 +2752,7 @@
     },
     {
       "id": "hh.free_shelter_throughout_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2760,7 +2760,7 @@
     },
     {
       "id": "hh.furnishes_majority_of_attendant_meals",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2768,7 +2768,7 @@
     },
     {
       "id": "hh.has_attendant_medical_cost",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2776,7 +2776,7 @@
     },
     {
       "id": "hh.has_disabled_ssi_recipient",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2784,7 +2784,7 @@
     },
     {
       "id": "hh.has_earned_income",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2792,7 +2792,7 @@
     },
     {
       "id": "hh.in_asset_transfer_period",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2808,7 +2808,7 @@
     },
     {
       "id": "hh.lives_in_state",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2816,7 +2816,7 @@
     },
     {
       "id": "hh.migrant_or_seasonal_farmworker",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2824,7 +2824,7 @@
     },
     {
       "id": "hh.migrant_or_seasonal_farmworker_destitute",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2848,7 +2848,7 @@
     },
     {
       "id": "hh.only_income_before_application_from_terminated_source",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2856,7 +2856,7 @@
     },
     {
       "id": "hh.refuses_to_cooperate",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2872,7 +2872,7 @@
     },
     {
       "id": "hh.substantial_winnings_bar_active",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2880,7 +2880,7 @@
     },
     {
       "id": "hh_has_adult",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2888,7 +2888,7 @@
     },
     {
       "id": "hh_has_earned_income",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2896,7 +2896,7 @@
     },
     {
       "id": "hh_has_elderly_or_disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2904,7 +2904,7 @@
     },
     {
       "id": "hh_has_member_subject_to_work_requirement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2920,7 +2920,7 @@
     },
     {
       "id": "higher_education_student",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2928,7 +2928,7 @@
     },
     {
       "id": "homeless",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2936,7 +2936,7 @@
     },
     {
       "id": "homeless_actual",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -2952,7 +2952,7 @@
     },
     {
       "id": "hospital_qualified_entity",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -2984,7 +2984,7 @@
     },
     {
       "id": "household_has_sponsored_alien",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3010,7 +3010,7 @@
     },
     {
       "id": "identity_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3018,7 +3018,7 @@
     },
     {
       "id": "ievs_wage_match",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3050,7 +3050,7 @@
     },
     {
       "id": "inEtProgram",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3074,7 +3074,7 @@
     },
     {
       "id": "in_approved_training",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3082,7 +3082,7 @@
     },
     {
       "id": "in_substance_treatment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3090,7 +3090,7 @@
     },
     {
       "id": "in_supervised_setting",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -3106,7 +3106,7 @@
     },
     {
       "id": "in_training",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3114,7 +3114,7 @@
     },
     {
       "id": "inc.amount_or_timing_uncertain",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3122,7 +3122,7 @@
     },
     {
       "id": "inc.child_support_paid_legally_obligated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3130,7 +3130,7 @@
     },
     {
       "id": "inc.diverted_to_third_party",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3138,7 +3138,7 @@
     },
     {
       "id": "inc.due_to_combat_zone_service",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3146,7 +3146,7 @@
     },
     {
       "id": "inc.for_identified_nonliving_expense",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3154,7 +3154,7 @@
     },
     {
       "id": "inc.for_nonhousehold_beneficiary",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3162,7 +3162,7 @@
     },
     {
       "id": "inc.hud_vendor_payment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3170,7 +3170,7 @@
     },
     {
       "id": "inc.in_addition_to_basic_pay",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3178,7 +3178,7 @@
     },
     {
       "id": "inc.is_eitc",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3186,7 +3186,7 @@
     },
     {
       "id": "inc.is_federal_energy_assistance",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3194,7 +3194,7 @@
     },
     {
       "id": "inc.is_loan",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3202,7 +3202,7 @@
     },
     {
       "id": "inc.is_nonrecurring_lump_sum",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3210,7 +3210,7 @@
     },
     {
       "id": "inc.is_reimbursement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3218,7 +3218,7 @@
     },
     {
       "id": "inc.is_tanf",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3226,7 +3226,7 @@
     },
     {
       "id": "inc.legally_payable_to_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3234,7 +3234,7 @@
     },
     {
       "id": "inc.military_chapter5_pay",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3242,7 +3242,7 @@
     },
     {
       "id": "inc.not_received_before_deployment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3250,7 +3250,7 @@
     },
     {
       "id": "inc.used_for_beneficiary",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3258,7 +3258,7 @@
     },
     {
       "id": "inc.used_for_purpose",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3290,7 +3290,7 @@
     },
     {
       "id": "income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -3298,7 +3298,7 @@
     },
     {
       "id": "income_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3306,7 +3306,7 @@
     },
     {
       "id": "independent_reviewer",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip",
         "medicaid"
@@ -3323,7 +3323,7 @@
     },
     {
       "id": "individual_facts_disputed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3339,7 +3339,7 @@
     },
     {
       "id": "initial",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3347,7 +3347,7 @@
     },
     {
       "id": "initial_application",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3371,7 +3371,7 @@
     },
     {
       "id": "insured",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -3379,7 +3379,7 @@
     },
     {
       "id": "interview_completed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3429,7 +3429,7 @@
     },
     {
       "id": "isEligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "lifeline"
       ],
@@ -3437,7 +3437,7 @@
     },
     {
       "id": "isHomeowner",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "cook-county-homeowner-exemption"
       ],
@@ -3463,7 +3463,7 @@
     },
     {
       "id": "isParent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -3489,7 +3489,7 @@
     },
     {
       "id": "isPregnant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid",
         "tanf"
@@ -3506,7 +3506,7 @@
     },
     {
       "id": "isPrimaryResidence",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "cook-county-disability-exemption",
         "cook-county-homeowner-exemption",
@@ -3536,7 +3536,7 @@
     },
     {
       "id": "is_abawd",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3544,7 +3544,7 @@
     },
     {
       "id": "is_blind",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -3552,7 +3552,7 @@
     },
     {
       "id": "is_disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap",
         "ssi"
@@ -3561,7 +3561,7 @@
     },
     {
       "id": "is_foreign_student",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -3569,7 +3569,7 @@
     },
     {
       "id": "is_migrant_farmworker",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3577,7 +3577,7 @@
     },
     {
       "id": "is_ojt_earnings",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3585,7 +3585,7 @@
     },
     {
       "id": "is_phl_resident",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-city-id",
         "philadelphia-splash-utility-assistance",
@@ -3595,7 +3595,7 @@
     },
     {
       "id": "is_pregnant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid",
         "snap",
@@ -3605,7 +3605,7 @@
     },
     {
       "id": "is_primary_residence",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-basic-systems-repair-program",
         "philadelphia-longtime-owner-occupants-program",
@@ -3615,7 +3615,7 @@
     },
     {
       "id": "is_public_assistance_payment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3623,7 +3623,7 @@
     },
     {
       "id": "is_puerto_rico_return",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -3631,7 +3631,7 @@
     },
     {
       "id": "is_pwd_account_holder",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-splash-utility-assistance"
       ],
@@ -3639,7 +3639,7 @@
     },
     {
       "id": "is_quality_reviewer",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
       ],
@@ -3647,7 +3647,7 @@
     },
     {
       "id": "is_uninsured",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -3655,7 +3655,7 @@
     },
     {
       "id": "jet_participation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -3695,7 +3695,7 @@
     },
     {
       "id": "lawfully_present",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -3711,7 +3711,7 @@
     },
     {
       "id": "legal_obligation_child_support",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3719,7 +3719,7 @@
     },
     {
       "id": "liheap_auto_enroll_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3727,7 +3727,7 @@
     },
     {
       "id": "liheap_ca_crisis_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3735,7 +3735,7 @@
     },
     {
       "id": "liheap_ca_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3743,7 +3743,7 @@
     },
     {
       "id": "liheap_cooling_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3751,7 +3751,7 @@
     },
     {
       "id": "liheap_crisis_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3759,7 +3759,7 @@
     },
     {
       "id": "liheap_dc_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3767,7 +3767,7 @@
     },
     {
       "id": "liheap_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3775,7 +3775,7 @@
     },
     {
       "id": "liheap_high_priority",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3783,7 +3783,7 @@
     },
     {
       "id": "liheap_in_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3791,7 +3791,7 @@
     },
     {
       "id": "liheap_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3799,7 +3799,7 @@
     },
     {
       "id": "liheap_md_arrearage_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3807,7 +3807,7 @@
     },
     {
       "id": "liheap_md_eusp_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3815,7 +3815,7 @@
     },
     {
       "id": "liheap_md_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3823,7 +3823,7 @@
     },
     {
       "id": "liheap_mi_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3831,7 +3831,7 @@
     },
     {
       "id": "liheap_nm_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3839,7 +3839,7 @@
     },
     {
       "id": "liheap_pa_crisis_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3847,7 +3847,7 @@
     },
     {
       "id": "liheap_pa_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3855,7 +3855,7 @@
     },
     {
       "id": "liheap_receiving_assistance",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3863,7 +3863,7 @@
     },
     {
       "id": "liheap_residency_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3871,7 +3871,7 @@
     },
     {
       "id": "liheap_ut_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3879,7 +3879,7 @@
     },
     {
       "id": "liheap_va_crisis_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3887,7 +3887,7 @@
     },
     {
       "id": "liheap_va_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3895,7 +3895,7 @@
     },
     {
       "id": "liheap_vulnerability_priority",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3903,7 +3903,7 @@
     },
     {
       "id": "liheap_weatherization_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -3911,7 +3911,7 @@
     },
     {
       "id": "liquidResourcesBelowExpedited",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3935,7 +3935,7 @@
     },
     {
       "id": "lives_in_another_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -3943,7 +3943,7 @@
     },
     {
       "id": "lives_in_others_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -3951,7 +3951,7 @@
     },
     {
       "id": "lives_with_parent_guardian",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -3959,7 +3959,7 @@
     },
     {
       "id": "living_together",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3967,7 +3967,7 @@
     },
     {
       "id": "m.acted_to_avoid_arrest",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3983,7 +3983,7 @@
     },
     {
       "id": "m.age_16_17_not_head_or_in_school",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3991,7 +3991,7 @@
     },
     {
       "id": "m.age_59_on_application",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -3999,7 +3999,7 @@
     },
     {
       "id": "m.age_under_18",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4007,7 +4007,7 @@
     },
     {
       "id": "m.aware_or_should_expect_warrant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4015,7 +4015,7 @@
     },
     {
       "id": "m.bona_fide_student_half_time",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4023,7 +4023,7 @@
     },
     {
       "id": "m.california_indian",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4031,7 +4031,7 @@
     },
     {
       "id": "m.cares_for_child_under_6_or_incapacitated_person",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4039,7 +4039,7 @@
     },
     {
       "id": "m.child_under18_under_parental_control_of_member",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4047,7 +4047,7 @@
     },
     {
       "id": "m.citizen_or_national",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4055,7 +4055,7 @@
     },
     {
       "id": "m.cofa_resident",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4063,7 +4063,7 @@
     },
     {
       "id": "m.commercial_boarding_house_resident",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4071,7 +4071,7 @@
     },
     {
       "id": "m.complying_with_tanf_or_ui_work_registration",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4079,7 +4079,7 @@
     },
     {
       "id": "m.conduct_after_1996_08_22",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4087,7 +4087,7 @@
     },
     {
       "id": "m.convicted_listed_offense",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4103,7 +4103,7 @@
     },
     {
       "id": "m.cuban_haitian_entrant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4111,7 +4111,7 @@
     },
     {
       "id": "m.deeming_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4119,7 +4119,7 @@
     },
     {
       "id": "m.dependent_of_ssi_or_disability_recipient",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4127,7 +4127,7 @@
     },
     {
       "id": "m.disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4135,7 +4135,7 @@
     },
     {
       "id": "m.disabled_or_blind_in_group_living_arrangement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4143,7 +4143,7 @@
     },
     {
       "id": "m.drug_felony_conviction",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4151,7 +4151,7 @@
     },
     {
       "id": "m.elderly",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4159,7 +4159,7 @@
     },
     {
       "id": "m.elementary_or_secondary_student",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4167,7 +4167,7 @@
     },
     {
       "id": "m.eligible_sponsored_alien",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4175,7 +4175,7 @@
     },
     {
       "id": "m.employed_20_hours_or_work_study",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4183,7 +4183,7 @@
     },
     {
       "id": "m.enrolled_half_time_higher_ed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4191,7 +4191,7 @@
     },
     {
       "id": "m.enrolled_through_work_incentive_program",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4199,7 +4199,7 @@
     },
     {
       "id": "m.exempt_under_general_work_rules",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4207,7 +4207,7 @@
     },
     {
       "id": "m.fails_sec_2029_requirements",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4215,7 +4215,7 @@
     },
     {
       "id": "m.fleeing_felon",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4223,7 +4223,7 @@
     },
     {
       "id": "m.in_battered_women_shelter",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4231,7 +4231,7 @@
     },
     {
       "id": "m.in_compliance_with_sentence_and_restrictions",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4239,7 +4239,7 @@
     },
     {
       "id": "m.in_drug_alcohol_treatment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4247,7 +4247,7 @@
     },
     {
       "id": "m.in_drug_alcohol_treatment_facility",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4255,7 +4255,7 @@
     },
     {
       "id": "m.in_federally_subsidized_elderly_housing",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4263,7 +4263,7 @@
     },
     {
       "id": "m.in_homeless_shelter",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4271,7 +4271,7 @@
     },
     {
       "id": "m.in_other_household_same_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4279,7 +4279,7 @@
     },
     {
       "id": "m.indian_or_urban_indian",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4287,7 +4287,7 @@
     },
     {
       "id": "m.institution_provides_majority_of_meals",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4295,7 +4295,7 @@
     },
     {
       "id": "m.is_spouse_of_member",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4303,7 +4303,7 @@
     },
     {
       "id": "m.law_enforcement_actively_seeking",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4311,7 +4311,7 @@
     },
     {
       "id": "m.lawful_permanent_resident",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4319,7 +4319,7 @@
     },
     {
       "id": "m.lives_with_parent_or_under_parental_control",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4327,7 +4327,7 @@
     },
     {
       "id": "m.medicaid_only",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4335,7 +4335,7 @@
     },
     {
       "id": "m.medically_certified_unfit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4343,7 +4343,7 @@
     },
     {
       "id": "m.meets_abawd_work_or_program",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4351,7 +4351,7 @@
     },
     {
       "id": "m.not_physically_mentally_fit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4359,7 +4359,7 @@
     },
     {
       "id": "m.outstanding_felony_warrant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4367,7 +4367,7 @@
     },
     {
       "id": "m.parent_of_child_6_to_11_without_child_care",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4375,7 +4375,7 @@
     },
     {
       "id": "m.parent_of_child_under_6",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4383,7 +4383,7 @@
     },
     {
       "id": "m.physically_mentally_fit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4391,7 +4391,7 @@
     },
     {
       "id": "m.placed_in_school_by_qualifying_program",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4399,7 +4399,7 @@
     },
     {
       "id": "m.pregnant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4407,7 +4407,7 @@
     },
     {
       "id": "m.quit_job_without_good_cause",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4415,7 +4415,7 @@
     },
     {
       "id": "m.receives_ssi_or_pa",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4423,7 +4423,7 @@
     },
     {
       "id": "m.receives_tanf",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4431,7 +4431,7 @@
     },
     {
       "id": "m.reduced_work_below_30_hours_without_good_cause",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4439,7 +4439,7 @@
     },
     {
       "id": "m.refuses_employment_information",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4447,7 +4447,7 @@
     },
     {
       "id": "m.refuses_employment_training",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4455,7 +4455,7 @@
     },
     {
       "id": "m.refuses_suitable_job_offer",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4463,7 +4463,7 @@
     },
     {
       "id": "m.refuses_to_register",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4471,7 +4471,7 @@
     },
     {
       "id": "m.responsible_for_dependent_child",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4479,7 +4479,7 @@
     },
     {
       "id": "m.serving_ipv_disqualification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4487,7 +4487,7 @@
     },
     {
       "id": "m.single_parent_full_time_student_child_under_12",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4495,7 +4495,7 @@
     },
     {
       "id": "m.ssn_applied",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4503,7 +4503,7 @@
     },
     {
       "id": "m.ssn_good_cause",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4511,7 +4511,7 @@
     },
     {
       "id": "m.ssn_provided",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4519,7 +4519,7 @@
     },
     {
       "id": "m.state_exempts_or_limits_period_elapsed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4527,7 +4527,7 @@
     },
     {
       "id": "m.turns_60_in_application_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4535,7 +4535,7 @@
     },
     {
       "id": "m.under22_with_parent_or_stepparent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4543,7 +4543,7 @@
     },
     {
       "id": "m.us_resident",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4551,7 +4551,7 @@
     },
     {
       "id": "m.violating_probation_or_parole",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4559,7 +4559,7 @@
     },
     {
       "id": "m.works_30_hours_or_equivalent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -4599,7 +4599,7 @@
     },
     {
       "id": "magi_based_group",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4655,7 +4655,7 @@
     },
     {
       "id": "marriedFilingJointly",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "eitc"
       ],
@@ -4703,7 +4703,7 @@
     },
     {
       "id": "medicaidEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "lifeline",
         "wic"
@@ -4720,7 +4720,7 @@
     },
     {
       "id": "medicaidWorkRequirementEnabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4728,7 +4728,7 @@
     },
     {
       "id": "medicaidWorkRequirementExempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4736,7 +4736,7 @@
     },
     {
       "id": "medicaid_adult_expansion_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4744,7 +4744,7 @@
     },
     {
       "id": "medicaid_ak_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4752,7 +4752,7 @@
     },
     {
       "id": "medicaid_ak_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4760,7 +4760,7 @@
     },
     {
       "id": "medicaid_ak_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4768,7 +4768,7 @@
     },
     {
       "id": "medicaid_asset_test_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4776,7 +4776,7 @@
     },
     {
       "id": "medicaid_at_aging_out",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4784,7 +4784,7 @@
     },
     {
       "id": "medicaid_az_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4792,7 +4792,7 @@
     },
     {
       "id": "medicaid_az_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4800,7 +4800,7 @@
     },
     {
       "id": "medicaid_az_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4808,7 +4808,7 @@
     },
     {
       "id": "medicaid_ca_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4816,7 +4816,7 @@
     },
     {
       "id": "medicaid_ca_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4824,7 +4824,7 @@
     },
     {
       "id": "medicaid_ca_continuous_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4832,7 +4832,7 @@
     },
     {
       "id": "medicaid_ca_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4840,7 +4840,7 @@
     },
     {
       "id": "medicaid_ca_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4848,7 +4848,7 @@
     },
     {
       "id": "medicaid_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4856,7 +4856,7 @@
     },
     {
       "id": "medicaid_citizenship_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4864,7 +4864,7 @@
     },
     {
       "id": "medicaid_co_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4872,7 +4872,7 @@
     },
     {
       "id": "medicaid_co_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4880,7 +4880,7 @@
     },
     {
       "id": "medicaid_co_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4888,7 +4888,7 @@
     },
     {
       "id": "medicaid_continuous_eligibility",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4896,7 +4896,7 @@
     },
     {
       "id": "medicaid_dc_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4904,7 +4904,7 @@
     },
     {
       "id": "medicaid_dc_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4912,7 +4912,7 @@
     },
     {
       "id": "medicaid_dc_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4920,7 +4920,7 @@
     },
     {
       "id": "medicaid_dc_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4928,7 +4928,7 @@
     },
     {
       "id": "medicaid_de_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4936,7 +4936,7 @@
     },
     {
       "id": "medicaid_de_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4944,7 +4944,7 @@
     },
     {
       "id": "medicaid_de_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4952,7 +4952,7 @@
     },
     {
       "id": "medicaid_emergency_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4960,7 +4960,7 @@
     },
     {
       "id": "medicaid_former_foster_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4968,7 +4968,7 @@
     },
     {
       "id": "medicaid_ga_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4976,7 +4976,7 @@
     },
     {
       "id": "medicaid_ga_pathways_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4984,7 +4984,7 @@
     },
     {
       "id": "medicaid_ga_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -4992,7 +4992,7 @@
     },
     {
       "id": "medicaid_hi_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5000,7 +5000,7 @@
     },
     {
       "id": "medicaid_hi_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5008,7 +5008,7 @@
     },
     {
       "id": "medicaid_hi_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5016,7 +5016,7 @@
     },
     {
       "id": "medicaid_id_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5024,7 +5024,7 @@
     },
     {
       "id": "medicaid_id_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5032,7 +5032,7 @@
     },
     {
       "id": "medicaid_id_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5040,7 +5040,7 @@
     },
     {
       "id": "medicaid_in_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5048,7 +5048,7 @@
     },
     {
       "id": "medicaid_in_hip_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5056,7 +5056,7 @@
     },
     {
       "id": "medicaid_in_hip_link_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5064,7 +5064,7 @@
     },
     {
       "id": "medicaid_in_hip_plus_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5072,7 +5072,7 @@
     },
     {
       "id": "medicaid_in_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5080,7 +5080,7 @@
     },
     {
       "id": "medicaid_in_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5088,7 +5088,7 @@
     },
     {
       "id": "medicaid_ma_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5096,7 +5096,7 @@
     },
     {
       "id": "medicaid_ma_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5104,7 +5104,7 @@
     },
     {
       "id": "medicaid_ma_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5120,7 +5120,7 @@
     },
     {
       "id": "medicaid_md_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5128,7 +5128,7 @@
     },
     {
       "id": "medicaid_md_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5136,7 +5136,7 @@
     },
     {
       "id": "medicaid_md_mchp_premium_required",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5144,7 +5144,7 @@
     },
     {
       "id": "medicaid_md_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5152,7 +5152,7 @@
     },
     {
       "id": "medicaid_md_presumptive_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5160,7 +5160,7 @@
     },
     {
       "id": "medicaid_md_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5168,7 +5168,7 @@
     },
     {
       "id": "medicaid_me_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5176,7 +5176,7 @@
     },
     {
       "id": "medicaid_me_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5184,7 +5184,7 @@
     },
     {
       "id": "medicaid_me_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5192,7 +5192,7 @@
     },
     {
       "id": "medicaid_medically_needy_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5200,7 +5200,7 @@
     },
     {
       "id": "medicaid_mi_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5208,7 +5208,7 @@
     },
     {
       "id": "medicaid_mi_continuous_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5216,7 +5216,7 @@
     },
     {
       "id": "medicaid_mi_cost_sharing_required",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5224,7 +5224,7 @@
     },
     {
       "id": "medicaid_mi_healthy_michigan_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5232,7 +5232,7 @@
     },
     {
       "id": "medicaid_mi_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5240,7 +5240,7 @@
     },
     {
       "id": "medicaid_mi_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5248,7 +5248,7 @@
     },
     {
       "id": "medicaid_mt_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5256,7 +5256,7 @@
     },
     {
       "id": "medicaid_mt_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5264,7 +5264,7 @@
     },
     {
       "id": "medicaid_mt_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5272,7 +5272,7 @@
     },
     {
       "id": "medicaid_nc_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5280,7 +5280,7 @@
     },
     {
       "id": "medicaid_nc_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5288,7 +5288,7 @@
     },
     {
       "id": "medicaid_nc_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5296,7 +5296,7 @@
     },
     {
       "id": "medicaid_nd_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5304,7 +5304,7 @@
     },
     {
       "id": "medicaid_nd_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5312,7 +5312,7 @@
     },
     {
       "id": "medicaid_nd_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5320,7 +5320,7 @@
     },
     {
       "id": "medicaid_nh_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5328,7 +5328,7 @@
     },
     {
       "id": "medicaid_nh_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5336,7 +5336,7 @@
     },
     {
       "id": "medicaid_nh_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5344,7 +5344,7 @@
     },
     {
       "id": "medicaid_nj_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5352,7 +5352,7 @@
     },
     {
       "id": "medicaid_nj_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5360,7 +5360,7 @@
     },
     {
       "id": "medicaid_nj_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5368,7 +5368,7 @@
     },
     {
       "id": "medicaid_nm_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5376,7 +5376,7 @@
     },
     {
       "id": "medicaid_nm_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5384,7 +5384,7 @@
     },
     {
       "id": "medicaid_nm_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5392,7 +5392,7 @@
     },
     {
       "id": "medicaid_nm_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5400,7 +5400,7 @@
     },
     {
       "id": "medicaid_pa_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5408,7 +5408,7 @@
     },
     {
       "id": "medicaid_pa_chip_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5416,7 +5416,7 @@
     },
     {
       "id": "medicaid_pa_continuous_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5424,7 +5424,7 @@
     },
     {
       "id": "medicaid_pa_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5432,7 +5432,7 @@
     },
     {
       "id": "medicaid_pa_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5440,7 +5440,7 @@
     },
     {
       "id": "medicaid_pregnancy_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5448,7 +5448,7 @@
     },
     {
       "id": "medicaid_presumptive_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5456,7 +5456,7 @@
     },
     {
       "id": "medicaid_retroactive_coverage_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5464,7 +5464,7 @@
     },
     {
       "id": "medicaid_ri_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5472,7 +5472,7 @@
     },
     {
       "id": "medicaid_ri_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5480,7 +5480,7 @@
     },
     {
       "id": "medicaid_ri_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5488,7 +5488,7 @@
     },
     {
       "id": "medicaid_sd_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5496,7 +5496,7 @@
     },
     {
       "id": "medicaid_sd_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5504,7 +5504,7 @@
     },
     {
       "id": "medicaid_sd_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5512,7 +5512,7 @@
     },
     {
       "id": "medicaid_ssi_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5528,7 +5528,7 @@
     },
     {
       "id": "medicaid_tn_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5536,7 +5536,7 @@
     },
     {
       "id": "medicaid_tn_parents_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5544,7 +5544,7 @@
     },
     {
       "id": "medicaid_tn_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5552,7 +5552,7 @@
     },
     {
       "id": "medicaid_ut_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5560,7 +5560,7 @@
     },
     {
       "id": "medicaid_ut_child_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5568,7 +5568,7 @@
     },
     {
       "id": "medicaid_ut_continuous_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5576,7 +5576,7 @@
     },
     {
       "id": "medicaid_ut_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5584,7 +5584,7 @@
     },
     {
       "id": "medicaid_ut_presumptive_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5592,7 +5592,7 @@
     },
     {
       "id": "medicaid_ut_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5600,7 +5600,7 @@
     },
     {
       "id": "medicaid_va_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5608,7 +5608,7 @@
     },
     {
       "id": "medicaid_va_famis_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5616,7 +5616,7 @@
     },
     {
       "id": "medicaid_va_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5624,7 +5624,7 @@
     },
     {
       "id": "medicaid_va_work_req_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5632,7 +5632,7 @@
     },
     {
       "id": "medicaid_vt_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5640,7 +5640,7 @@
     },
     {
       "id": "medicaid_vt_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5648,7 +5648,7 @@
     },
     {
       "id": "medicaid_vt_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5656,7 +5656,7 @@
     },
     {
       "id": "medicaid_wa_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5664,7 +5664,7 @@
     },
     {
       "id": "medicaid_wa_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5672,7 +5672,7 @@
     },
     {
       "id": "medicaid_wa_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5680,7 +5680,7 @@
     },
     {
       "id": "medicaid_wy_adult_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5688,7 +5688,7 @@
     },
     {
       "id": "medicaid_wy_children_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5696,7 +5696,7 @@
     },
     {
       "id": "medicaid_wy_pregnant_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5729,7 +5729,7 @@
     },
     {
       "id": "medicallyFrail",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5737,7 +5737,7 @@
     },
     {
       "id": "medically_determinable_impairment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -5745,7 +5745,7 @@
     },
     {
       "id": "medically_frail",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5761,7 +5761,7 @@
     },
     {
       "id": "medically_unfit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -5769,7 +5769,7 @@
     },
     {
       "id": "meetsAbawdDefinition",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -5785,7 +5785,7 @@
     },
     {
       "id": "meets_relationship_test",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -5793,7 +5793,7 @@
     },
     {
       "id": "member_disqualified_ipv",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -5801,7 +5801,7 @@
     },
     {
       "id": "member_sanctioned_workfare",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -5817,7 +5817,7 @@
     },
     {
       "id": "mid_cert_report_required",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -5954,7 +5954,7 @@
     },
     {
       "id": "non_recurrent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -5962,7 +5962,7 @@
     },
     {
       "id": "noncompliance_notice_sent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5978,7 +5978,7 @@
     },
     {
       "id": "notice_authority",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -5986,7 +5986,7 @@
     },
     {
       "id": "notice_basis",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip",
         "medicaid"
@@ -5995,7 +5995,7 @@
     },
     {
       "id": "notice_continuation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -6012,7 +6012,7 @@
     },
     {
       "id": "notice_rights",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip",
         "medicaid"
@@ -6021,7 +6021,7 @@
     },
     {
       "id": "nslpFreeEligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "summer-ebt"
       ],
@@ -6029,7 +6029,7 @@
     },
     {
       "id": "nslpReducedEligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "summer-ebt"
       ],
@@ -6109,7 +6109,7 @@
     },
     {
       "id": "ojt_earnings_wia_title_i",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6117,7 +6117,7 @@
     },
     {
       "id": "only_law_or_policy_issues",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6125,7 +6125,7 @@
     },
     {
       "id": "opt.child_support_deduction",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6133,7 +6133,7 @@
     },
     {
       "id": "other_bases_considered",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -6261,7 +6261,7 @@
     },
     {
       "id": "parent_included_in_unit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -6285,7 +6285,7 @@
     },
     {
       "id": "payable_in_money_directly_to_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6293,7 +6293,7 @@
     },
     {
       "id": "payer_is_foster_care_boarder",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6301,7 +6301,7 @@
     },
     {
       "id": "payer_is_roomer_or_boarder",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6325,7 +6325,7 @@
     },
     {
       "id": "penalty_contrary_to_court_order",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6349,7 +6349,7 @@
     },
     {
       "id": "permanently_disabled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tax-credits"
       ],
@@ -6365,7 +6365,7 @@
     },
     {
       "id": "phl_bsrp_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-basic-systems-repair-program"
       ],
@@ -6373,7 +6373,7 @@
     },
     {
       "id": "phl_city_id_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-city-id"
       ],
@@ -6381,7 +6381,7 @@
     },
     {
       "id": "phl_loop_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-longtime-owner-occupants-program"
       ],
@@ -6389,7 +6389,7 @@
     },
     {
       "id": "phl_splash_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-splash-utility-assistance"
       ],
@@ -6397,7 +6397,7 @@
     },
     {
       "id": "phl_tax_freeze_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-property-tax-freeze"
       ],
@@ -6405,7 +6405,7 @@
     },
     {
       "id": "phl_uesf_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -6413,7 +6413,7 @@
     },
     {
       "id": "phl_wage_tax_refund_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-wage-tax-refund"
       ],
@@ -6421,7 +6421,7 @@
     },
     {
       "id": "power_contribution_paid",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -6437,7 +6437,7 @@
     },
     {
       "id": "prepopulated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip",
         "medicaid"
@@ -6446,7 +6446,7 @@
     },
     {
       "id": "prior_overpayment_was_excludable",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6454,7 +6454,7 @@
     },
     {
       "id": "probation_violation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -6470,7 +6470,7 @@
     },
     {
       "id": "processing_delayed_beyond_30_days",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6478,7 +6478,7 @@
     },
     {
       "id": "project_eligible_household_reviewed_special_qc",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6494,7 +6494,7 @@
     },
     {
       "id": "purchase_prepare_food_together",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6610,7 +6610,7 @@
     },
     {
       "id": "receivesSnapTanfSsi",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -6618,7 +6618,7 @@
     },
     {
       "id": "receives_food_and_shelter",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -6626,7 +6626,7 @@
     },
     {
       "id": "receives_ism_food_shelter",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -6634,7 +6634,7 @@
     },
     {
       "id": "receives_medicaid",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -6642,7 +6642,7 @@
     },
     {
       "id": "receives_snap",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -6650,7 +6650,7 @@
     },
     {
       "id": "receives_snap_tanf_ssi",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -6658,7 +6658,7 @@
     },
     {
       "id": "receives_tanf",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -6666,7 +6666,7 @@
     },
     {
       "id": "receivingSsiInNonPassThroughState",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6674,7 +6674,7 @@
     },
     {
       "id": "recertification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6690,7 +6690,7 @@
     },
     {
       "id": "redetermination_completed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -6698,7 +6698,7 @@
     },
     {
       "id": "redetermination_due",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -6706,7 +6706,7 @@
     },
     {
       "id": "referred_to_hearing_office",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -6722,7 +6722,7 @@
     },
     {
       "id": "regularly_attending_school",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -6746,7 +6746,7 @@
     },
     {
       "id": "reliable_data_checked",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip",
         "medicaid"
@@ -6780,7 +6780,7 @@
     },
     {
       "id": "representative_payee_assigned",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -6812,7 +6812,7 @@
     },
     {
       "id": "res.cash_value_inaccessible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6820,7 +6820,7 @@
     },
     {
       "id": "res.essential_to_employment",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6828,7 +6828,7 @@
     },
     {
       "id": "res.is_529_or_coverdell_education_account",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6836,7 +6836,7 @@
     },
     {
       "id": "res.is_home_and_adjoining_property",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6844,7 +6844,7 @@
     },
     {
       "id": "res.is_retirement_pension_or_able_account",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6852,7 +6852,7 @@
     },
     {
       "id": "res.jointly_owned_with_other_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6860,7 +6860,7 @@
     },
     {
       "id": "res.produces_income_consistent_with_fmv",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6868,7 +6868,7 @@
     },
     {
       "id": "res.shown_inaccessible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6885,7 +6885,7 @@
     },
     {
       "id": "residency_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6893,7 +6893,7 @@
     },
     {
       "id": "resident_of_public_institution",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -6943,7 +6943,7 @@
     },
     {
       "id": "schoolAgeChildrenCount",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "national-school-lunch-program"
       ],
@@ -6951,7 +6951,7 @@
     },
     {
       "id": "school_attendance",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -6999,7 +6999,7 @@
     },
     {
       "id": "shelter_meets_271_2_definition",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7007,7 +7007,7 @@
     },
     {
       "id": "simplified_reporting_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7015,7 +7015,7 @@
     },
     {
       "id": "single_parent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -7047,7 +7047,7 @@
     },
     {
       "id": "snapEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "lifeline",
         "national-school-lunch-program",
@@ -7058,7 +7058,7 @@
     },
     {
       "id": "snap_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7066,7 +7066,7 @@
     },
     {
       "id": "snap_ak_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7074,7 +7074,7 @@
     },
     {
       "id": "snap_ak_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7082,7 +7082,7 @@
     },
     {
       "id": "snap_az_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7090,7 +7090,7 @@
     },
     {
       "id": "snap_az_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7106,7 +7106,7 @@
     },
     {
       "id": "snap_ca_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7114,7 +7114,7 @@
     },
     {
       "id": "snap_ca_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7122,7 +7122,7 @@
     },
     {
       "id": "snap_ca_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7130,7 +7130,7 @@
     },
     {
       "id": "snap_ca_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7138,7 +7138,7 @@
     },
     {
       "id": "snap_certification_period_valid",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7146,7 +7146,7 @@
     },
     {
       "id": "snap_citizenship_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7154,7 +7154,7 @@
     },
     {
       "id": "snap_co_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7162,7 +7162,7 @@
     },
     {
       "id": "snap_co_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7170,7 +7170,7 @@
     },
     {
       "id": "snap_dc_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7178,7 +7178,7 @@
     },
     {
       "id": "snap_dc_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7186,7 +7186,7 @@
     },
     {
       "id": "snap_dc_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7194,7 +7194,7 @@
     },
     {
       "id": "snap_dc_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7202,7 +7202,7 @@
     },
     {
       "id": "snap_de_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7210,7 +7210,7 @@
     },
     {
       "id": "snap_de_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7218,7 +7218,7 @@
     },
     {
       "id": "snap_drug_felony_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7226,7 +7226,7 @@
     },
     {
       "id": "snap_expedited_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7234,7 +7234,7 @@
     },
     {
       "id": "snap_ga_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7242,7 +7242,7 @@
     },
     {
       "id": "snap_ga_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7250,7 +7250,7 @@
     },
     {
       "id": "snap_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7258,7 +7258,7 @@
     },
     {
       "id": "snap_gross_income_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7266,7 +7266,7 @@
     },
     {
       "id": "snap_hi_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7274,7 +7274,7 @@
     },
     {
       "id": "snap_hi_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7282,7 +7282,7 @@
     },
     {
       "id": "snap_id_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7290,7 +7290,7 @@
     },
     {
       "id": "snap_id_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7298,7 +7298,7 @@
     },
     {
       "id": "snap_in_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7306,7 +7306,7 @@
     },
     {
       "id": "snap_in_all_vehicles_excluded",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7314,7 +7314,7 @@
     },
     {
       "id": "snap_in_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7322,7 +7322,7 @@
     },
     {
       "id": "snap_in_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7330,7 +7330,7 @@
     },
     {
       "id": "snap_in_income_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7338,7 +7338,7 @@
     },
     {
       "id": "snap_in_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7346,7 +7346,7 @@
     },
     {
       "id": "snap_in_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7354,7 +7354,7 @@
     },
     {
       "id": "snap_interview_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7362,7 +7362,7 @@
     },
     {
       "id": "snap_ma_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7370,7 +7370,7 @@
     },
     {
       "id": "snap_ma_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7378,7 +7378,7 @@
     },
     {
       "id": "snap_md_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7386,7 +7386,7 @@
     },
     {
       "id": "snap_md_transitional_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7394,7 +7394,7 @@
     },
     {
       "id": "snap_me_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7402,7 +7402,7 @@
     },
     {
       "id": "snap_me_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7410,7 +7410,7 @@
     },
     {
       "id": "snap_mi_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7418,7 +7418,7 @@
     },
     {
       "id": "snap_mi_abawd_time_limit_waived",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7426,7 +7426,7 @@
     },
     {
       "id": "snap_mi_all_vehicles_excluded",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7434,7 +7434,7 @@
     },
     {
       "id": "snap_mi_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7442,7 +7442,7 @@
     },
     {
       "id": "snap_mi_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7450,7 +7450,7 @@
     },
     {
       "id": "snap_mi_income_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7458,7 +7458,7 @@
     },
     {
       "id": "snap_mi_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7466,7 +7466,7 @@
     },
     {
       "id": "snap_mi_transitional_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7474,7 +7474,7 @@
     },
     {
       "id": "snap_mi_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7482,7 +7482,7 @@
     },
     {
       "id": "snap_mt_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7490,7 +7490,7 @@
     },
     {
       "id": "snap_mt_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7498,7 +7498,7 @@
     },
     {
       "id": "snap_nc_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7506,7 +7506,7 @@
     },
     {
       "id": "snap_nc_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7514,7 +7514,7 @@
     },
     {
       "id": "snap_nd_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7522,7 +7522,7 @@
     },
     {
       "id": "snap_nd_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7530,7 +7530,7 @@
     },
     {
       "id": "snap_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7538,7 +7538,7 @@
     },
     {
       "id": "snap_nh_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7546,7 +7546,7 @@
     },
     {
       "id": "snap_nh_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7554,7 +7554,7 @@
     },
     {
       "id": "snap_nj_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7562,7 +7562,7 @@
     },
     {
       "id": "snap_nj_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7570,7 +7570,7 @@
     },
     {
       "id": "snap_nm_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7578,7 +7578,7 @@
     },
     {
       "id": "snap_nm_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7586,7 +7586,7 @@
     },
     {
       "id": "snap_nm_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7594,7 +7594,7 @@
     },
     {
       "id": "snap_nm_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7602,7 +7602,7 @@
     },
     {
       "id": "snap_pa_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7610,7 +7610,7 @@
     },
     {
       "id": "snap_pa_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7618,7 +7618,7 @@
     },
     {
       "id": "snap_pa_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7626,7 +7626,7 @@
     },
     {
       "id": "snap_pa_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7634,7 +7634,7 @@
     },
     {
       "id": "snap_phl_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7642,7 +7642,7 @@
     },
     {
       "id": "snap_phl_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7650,7 +7650,7 @@
     },
     {
       "id": "snap_recipient",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -7658,7 +7658,7 @@
     },
     {
       "id": "snap_residency_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7666,7 +7666,7 @@
     },
     {
       "id": "snap_resource_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7674,7 +7674,7 @@
     },
     {
       "id": "snap_ri_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7682,7 +7682,7 @@
     },
     {
       "id": "snap_ri_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7690,7 +7690,7 @@
     },
     {
       "id": "snap_same_household",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7698,7 +7698,7 @@
     },
     {
       "id": "snap_sd_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7706,7 +7706,7 @@
     },
     {
       "id": "snap_sd_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7714,7 +7714,7 @@
     },
     {
       "id": "snap_student_ineligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7722,7 +7722,7 @@
     },
     {
       "id": "snap_tn_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7730,7 +7730,7 @@
     },
     {
       "id": "snap_tn_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7738,7 +7738,7 @@
     },
     {
       "id": "snap_ut_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7746,7 +7746,7 @@
     },
     {
       "id": "snap_ut_asset_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7754,7 +7754,7 @@
     },
     {
       "id": "snap_ut_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7762,7 +7762,7 @@
     },
     {
       "id": "snap_ut_income_verified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7770,7 +7770,7 @@
     },
     {
       "id": "snap_ut_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7778,7 +7778,7 @@
     },
     {
       "id": "snap_ut_vehicle_excluded",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7786,7 +7786,7 @@
     },
     {
       "id": "snap_ut_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7794,7 +7794,7 @@
     },
     {
       "id": "snap_va_abawd_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7802,7 +7802,7 @@
     },
     {
       "id": "snap_va_asset_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7810,7 +7810,7 @@
     },
     {
       "id": "snap_va_bbce_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7818,7 +7818,7 @@
     },
     {
       "id": "snap_va_work_exempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7826,7 +7826,7 @@
     },
     {
       "id": "snap_verification_complete",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7834,7 +7834,7 @@
     },
     {
       "id": "snap_voluntary_quit_disqualified",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7842,7 +7842,7 @@
     },
     {
       "id": "snap_vt_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7850,7 +7850,7 @@
     },
     {
       "id": "snap_vt_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7858,7 +7858,7 @@
     },
     {
       "id": "snap_wa_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7866,7 +7866,7 @@
     },
     {
       "id": "snap_wa_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7874,7 +7874,7 @@
     },
     {
       "id": "snap_wy_gross_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7882,7 +7882,7 @@
     },
     {
       "id": "snap_wy_net_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -7898,7 +7898,7 @@
     },
     {
       "id": "ssiEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "lifeline"
       ],
@@ -7922,7 +7922,7 @@
     },
     {
       "id": "ssi_age_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7938,7 +7938,7 @@
     },
     {
       "id": "ssi_blind_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7946,7 +7946,7 @@
     },
     {
       "id": "ssi_category_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7954,7 +7954,7 @@
     },
     {
       "id": "ssi_citizenship_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7970,7 +7970,7 @@
     },
     {
       "id": "ssi_disability_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7978,7 +7978,7 @@
     },
     {
       "id": "ssi_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7986,7 +7986,7 @@
     },
     {
       "id": "ssi_payee_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -7994,7 +7994,7 @@
     },
     {
       "id": "ssi_recipient",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -8002,7 +8002,7 @@
     },
     {
       "id": "ssi_redetermination_current",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -8010,7 +8010,7 @@
     },
     {
       "id": "ssi_resource_couple_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -8018,7 +8018,7 @@
     },
     {
       "id": "ssi_resource_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -8026,7 +8026,7 @@
     },
     {
       "id": "ssi_resource_individual_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -8034,7 +8034,7 @@
     },
     {
       "id": "ssi_vtr_reduction_applies",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -8042,7 +8042,7 @@
     },
     {
       "id": "stable_income",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -8106,7 +8106,7 @@
     },
     {
       "id": "state_drug_felony_opt_out",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -8122,7 +8122,7 @@
     },
     {
       "id": "state_medicaid_agency",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -8130,7 +8130,7 @@
     },
     {
       "id": "state_requires_immunization",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8146,7 +8146,7 @@
     },
     {
       "id": "studentEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -8170,7 +8170,7 @@
     },
     {
       "id": "summer_period",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -8226,7 +8226,7 @@
     },
     {
       "id": "tanfEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "national-school-lunch-program",
         "summer-ebt",
@@ -8284,7 +8284,7 @@
     },
     {
       "id": "tanf_ak_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8292,7 +8292,7 @@
     },
     {
       "id": "tanf_ak_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8300,7 +8300,7 @@
     },
     {
       "id": "tanf_ak_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8308,7 +8308,7 @@
     },
     {
       "id": "tanf_az_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8316,7 +8316,7 @@
     },
     {
       "id": "tanf_az_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8324,7 +8324,7 @@
     },
     {
       "id": "tanf_az_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8332,7 +8332,7 @@
     },
     {
       "id": "tanf_ca_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8340,7 +8340,7 @@
     },
     {
       "id": "tanf_ca_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8348,7 +8348,7 @@
     },
     {
       "id": "tanf_ca_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8356,7 +8356,7 @@
     },
     {
       "id": "tanf_child_support_must_transfer",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -8364,7 +8364,7 @@
     },
     {
       "id": "tanf_citizenship_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8372,7 +8372,7 @@
     },
     {
       "id": "tanf_co_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8380,7 +8380,7 @@
     },
     {
       "id": "tanf_co_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8388,7 +8388,7 @@
     },
     {
       "id": "tanf_co_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8404,7 +8404,7 @@
     },
     {
       "id": "tanf_dc_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8412,7 +8412,7 @@
     },
     {
       "id": "tanf_dc_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8420,7 +8420,7 @@
     },
     {
       "id": "tanf_dc_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8428,7 +8428,7 @@
     },
     {
       "id": "tanf_de_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8436,7 +8436,7 @@
     },
     {
       "id": "tanf_de_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8444,7 +8444,7 @@
     },
     {
       "id": "tanf_de_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8452,7 +8452,7 @@
     },
     {
       "id": "tanf_diversion_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8460,7 +8460,7 @@
     },
     {
       "id": "tanf_family_composition_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8468,7 +8468,7 @@
     },
     {
       "id": "tanf_felon_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8476,7 +8476,7 @@
     },
     {
       "id": "tanf_fl_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8484,7 +8484,7 @@
     },
     {
       "id": "tanf_fl_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8492,7 +8492,7 @@
     },
     {
       "id": "tanf_fl_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8500,7 +8500,7 @@
     },
     {
       "id": "tanf_fl_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8508,7 +8508,7 @@
     },
     {
       "id": "tanf_ga_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8516,7 +8516,7 @@
     },
     {
       "id": "tanf_ga_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8524,7 +8524,7 @@
     },
     {
       "id": "tanf_ga_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8532,7 +8532,7 @@
     },
     {
       "id": "tanf_hardship_extension_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8540,7 +8540,7 @@
     },
     {
       "id": "tanf_hi_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8548,7 +8548,7 @@
     },
     {
       "id": "tanf_hi_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8556,7 +8556,7 @@
     },
     {
       "id": "tanf_hi_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8564,7 +8564,7 @@
     },
     {
       "id": "tanf_id_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8572,7 +8572,7 @@
     },
     {
       "id": "tanf_id_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8580,7 +8580,7 @@
     },
     {
       "id": "tanf_id_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8588,7 +8588,7 @@
     },
     {
       "id": "tanf_il_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8596,7 +8596,7 @@
     },
     {
       "id": "tanf_il_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8604,7 +8604,7 @@
     },
     {
       "id": "tanf_il_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8612,7 +8612,7 @@
     },
     {
       "id": "tanf_il_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8620,7 +8620,7 @@
     },
     {
       "id": "tanf_immunization_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8628,7 +8628,7 @@
     },
     {
       "id": "tanf_in_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8636,7 +8636,7 @@
     },
     {
       "id": "tanf_in_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8644,7 +8644,7 @@
     },
     {
       "id": "tanf_in_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8652,7 +8652,7 @@
     },
     {
       "id": "tanf_in_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8660,7 +8660,7 @@
     },
     {
       "id": "tanf_ma_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8668,7 +8668,7 @@
     },
     {
       "id": "tanf_ma_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8676,7 +8676,7 @@
     },
     {
       "id": "tanf_ma_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8684,7 +8684,7 @@
     },
     {
       "id": "tanf_md_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8692,7 +8692,7 @@
     },
     {
       "id": "tanf_md_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8700,7 +8700,7 @@
     },
     {
       "id": "tanf_md_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8708,7 +8708,7 @@
     },
     {
       "id": "tanf_me_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8716,7 +8716,7 @@
     },
     {
       "id": "tanf_me_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8724,7 +8724,7 @@
     },
     {
       "id": "tanf_me_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8732,7 +8732,7 @@
     },
     {
       "id": "tanf_mi_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8740,7 +8740,7 @@
     },
     {
       "id": "tanf_mi_jet_compliant",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8748,7 +8748,7 @@
     },
     {
       "id": "tanf_mi_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8756,7 +8756,7 @@
     },
     {
       "id": "tanf_mi_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8780,7 +8780,7 @@
     },
     {
       "id": "tanf_mt_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8788,7 +8788,7 @@
     },
     {
       "id": "tanf_mt_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8796,7 +8796,7 @@
     },
     {
       "id": "tanf_mt_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8804,7 +8804,7 @@
     },
     {
       "id": "tanf_nc_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8812,7 +8812,7 @@
     },
     {
       "id": "tanf_nc_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8820,7 +8820,7 @@
     },
     {
       "id": "tanf_nc_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8828,7 +8828,7 @@
     },
     {
       "id": "tanf_nd_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8836,7 +8836,7 @@
     },
     {
       "id": "tanf_nd_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8844,7 +8844,7 @@
     },
     {
       "id": "tanf_nd_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8852,7 +8852,7 @@
     },
     {
       "id": "tanf_nh_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8860,7 +8860,7 @@
     },
     {
       "id": "tanf_nh_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8868,7 +8868,7 @@
     },
     {
       "id": "tanf_nh_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8876,7 +8876,7 @@
     },
     {
       "id": "tanf_nj_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8884,7 +8884,7 @@
     },
     {
       "id": "tanf_nj_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8892,7 +8892,7 @@
     },
     {
       "id": "tanf_nj_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8900,7 +8900,7 @@
     },
     {
       "id": "tanf_nm_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8908,7 +8908,7 @@
     },
     {
       "id": "tanf_nm_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8916,7 +8916,7 @@
     },
     {
       "id": "tanf_nm_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8924,7 +8924,7 @@
     },
     {
       "id": "tanf_oh_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8932,7 +8932,7 @@
     },
     {
       "id": "tanf_oh_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8940,7 +8940,7 @@
     },
     {
       "id": "tanf_oh_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8948,7 +8948,7 @@
     },
     {
       "id": "tanf_oh_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8956,7 +8956,7 @@
     },
     {
       "id": "tanf_pa_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8964,7 +8964,7 @@
     },
     {
       "id": "tanf_pa_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8972,7 +8972,7 @@
     },
     {
       "id": "tanf_pa_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8980,7 +8980,7 @@
     },
     {
       "id": "tanf_pa_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -8988,7 +8988,7 @@
     },
     {
       "id": "tanf_recipient",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -8996,7 +8996,7 @@
     },
     {
       "id": "tanf_ri_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9004,7 +9004,7 @@
     },
     {
       "id": "tanf_ri_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9012,7 +9012,7 @@
     },
     {
       "id": "tanf_ri_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9020,7 +9020,7 @@
     },
     {
       "id": "tanf_school_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9028,7 +9028,7 @@
     },
     {
       "id": "tanf_sd_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9036,7 +9036,7 @@
     },
     {
       "id": "tanf_sd_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9044,7 +9044,7 @@
     },
     {
       "id": "tanf_sd_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9052,7 +9052,7 @@
     },
     {
       "id": "tanf_state_participation_rate_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9060,7 +9060,7 @@
     },
     {
       "id": "tanf_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9068,7 +9068,7 @@
     },
     {
       "id": "tanf_tn_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9076,7 +9076,7 @@
     },
     {
       "id": "tanf_tn_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9084,7 +9084,7 @@
     },
     {
       "id": "tanf_tn_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9092,7 +9092,7 @@
     },
     {
       "id": "tanf_tx_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9100,7 +9100,7 @@
     },
     {
       "id": "tanf_tx_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9108,7 +9108,7 @@
     },
     {
       "id": "tanf_tx_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9116,7 +9116,7 @@
     },
     {
       "id": "tanf_tx_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9124,7 +9124,7 @@
     },
     {
       "id": "tanf_ut_child_only_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9132,7 +9132,7 @@
     },
     {
       "id": "tanf_ut_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9140,7 +9140,7 @@
     },
     {
       "id": "tanf_ut_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9148,7 +9148,7 @@
     },
     {
       "id": "tanf_ut_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9156,7 +9156,7 @@
     },
     {
       "id": "tanf_va_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9164,7 +9164,7 @@
     },
     {
       "id": "tanf_va_time_limit_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9172,7 +9172,7 @@
     },
     {
       "id": "tanf_va_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9180,7 +9180,7 @@
     },
     {
       "id": "tanf_vt_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9188,7 +9188,7 @@
     },
     {
       "id": "tanf_vt_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9196,7 +9196,7 @@
     },
     {
       "id": "tanf_vt_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9204,7 +9204,7 @@
     },
     {
       "id": "tanf_wa_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9212,7 +9212,7 @@
     },
     {
       "id": "tanf_wa_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9220,7 +9220,7 @@
     },
     {
       "id": "tanf_wa_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9228,7 +9228,7 @@
     },
     {
       "id": "tanf_work_requirement_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9236,7 +9236,7 @@
     },
     {
       "id": "tanf_wy_categorical_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9244,7 +9244,7 @@
     },
     {
       "id": "tanf_wy_income_eligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9252,7 +9252,7 @@
     },
     {
       "id": "tanf_wy_time_limit_met",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9300,7 +9300,7 @@
     },
     {
       "id": "tca_tanf_closure",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9316,7 +9316,7 @@
     },
     {
       "id": "terminal_prognosis",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -9324,7 +9324,7 @@
     },
     {
       "id": "timeLimitReached",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9332,7 +9332,7 @@
     },
     {
       "id": "timeLimitTolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9348,7 +9348,7 @@
     },
     {
       "id": "tol_known",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap-qc"
       ],
@@ -9396,7 +9396,7 @@
     },
     {
       "id": "training_allowance_under_wia",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9404,7 +9404,7 @@
     },
     {
       "id": "transitional_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9428,7 +9428,7 @@
     },
     {
       "id": "trust_is_excluded_resource",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9436,7 +9436,7 @@
     },
     {
       "id": "two_parent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9444,7 +9444,7 @@
     },
     {
       "id": "two_parent_family",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -9468,7 +9468,7 @@
     },
     {
       "id": "under_19_under_parental_control",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9492,7 +9492,7 @@
     },
     {
       "id": "us_citizen",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid",
         "snap",
@@ -9531,7 +9531,7 @@
     },
     {
       "id": "utilityServiceTerminated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -9555,7 +9555,7 @@
     },
     {
       "id": "utility_crisis",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -9563,7 +9563,7 @@
     },
     {
       "id": "utility_service_terminated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
@@ -9571,7 +9571,7 @@
     },
     {
       "id": "utility_shutoff_pending",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -9579,7 +9579,7 @@
     },
     {
       "id": "utility_shutoff_permitted",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "liheap"
       ],
@@ -9627,7 +9627,7 @@
     },
     {
       "id": "v.action_found_ineffective",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9651,7 +9651,7 @@
     },
     {
       "id": "v.alien_name_provided",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9659,7 +9659,7 @@
     },
     {
       "id": "v.alien_status_provided",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9667,7 +9667,7 @@
     },
     {
       "id": "v.alj_initial_decision_issued",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9683,7 +9683,7 @@
     },
     {
       "id": "v.appeal_targets_national_measure_or_prior_year_rate",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9691,7 +9691,7 @@
     },
     {
       "id": "v.applied_after_15th",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9699,7 +9699,7 @@
     },
     {
       "id": "v.asvi_or_g845_provided",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9731,7 +9731,7 @@
     },
     {
       "id": "v.based_on_save_verification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9739,7 +9739,7 @@
     },
     {
       "id": "v.billed_under_negligence_same_loss",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9747,7 +9747,7 @@
     },
     {
       "id": "v.billed_under_qc_liability",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9755,7 +9755,7 @@
     },
     {
       "id": "v.cap_causes",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9763,7 +9763,7 @@
     },
     {
       "id": "v.cap_completed_actions",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9771,7 +9771,7 @@
     },
     {
       "id": "v.cap_description",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9779,7 +9779,7 @@
     },
     {
       "id": "v.cap_geographic_extent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9787,7 +9787,7 @@
     },
     {
       "id": "v.cap_magnitude",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9795,7 +9795,7 @@
     },
     {
       "id": "v.cap_monitoring_method",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9803,7 +9803,7 @@
     },
     {
       "id": "v.cap_planned_actions_with_dates",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9811,7 +9811,7 @@
     },
     {
       "id": "v.cap_source",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9843,7 +9843,7 @@
     },
     {
       "id": "v.change_after_certification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9851,7 +9851,7 @@
     },
     {
       "id": "v.conclusive_documentation_of_attempts",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9867,7 +9867,7 @@
     },
     {
       "id": "v.correctly_processed_timely",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9875,7 +9875,7 @@
     },
     {
       "id": "v.deduction_not_provided_for_questionable_expense",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9883,7 +9883,7 @@
     },
     {
       "id": "v.deficiency_identified_by_fns_gao_or_audit_not_isolated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9891,7 +9891,7 @@
     },
     {
       "id": "v.direct_uncontrollable_impact_shown",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9899,7 +9899,7 @@
     },
     {
       "id": "v.dropped_oversampling_correction",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9915,7 +9915,7 @@
     },
     {
       "id": "v.element_is_child_support_deduction",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9931,7 +9931,7 @@
     },
     {
       "id": "v.event_adverse_uncontrollable_impact",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9939,7 +9939,7 @@
     },
     {
       "id": "v.event_caused_uncontrollable_rate_increase",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9947,7 +9947,7 @@
     },
     {
       "id": "v.event_ended_before_prior_year_second_half",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9955,7 +9955,7 @@
     },
     {
       "id": "v.excluded",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9963,7 +9963,7 @@
     },
     {
       "id": "v.exempt_from_equity_test",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9971,7 +9971,7 @@
     },
     {
       "id": "v.expedited_first_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9979,7 +9979,7 @@
     },
     {
       "id": "v.expedited_second_month",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -9995,7 +9995,7 @@
     },
     {
       "id": "v.fns_accepts_pending_report",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10003,7 +10003,7 @@
     },
     {
       "id": "v.fns_can_correct_accurately",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10011,7 +10011,7 @@
     },
     {
       "id": "v.fns_prior_approval",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10019,7 +10019,7 @@
     },
     {
       "id": "v.form_245_completed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10027,7 +10027,7 @@
     },
     {
       "id": "v.form_380_1_completed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10035,7 +10035,7 @@
     },
     {
       "id": "v.form_380_completed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10043,7 +10043,7 @@
     },
     {
       "id": "v.from_incorrect_written_federal_policy",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10051,7 +10051,7 @@
     },
     {
       "id": "v.from_new_provision",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10059,7 +10059,7 @@
     },
     {
       "id": "v.from_postponed_verification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10067,7 +10067,7 @@
     },
     {
       "id": "v.from_unreported_change_after_certification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10075,7 +10075,7 @@
     },
     {
       "id": "v.growth_in_final_three_months",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10091,7 +10091,7 @@
     },
     {
       "id": "v.income_source_refused_verification",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10099,7 +10099,7 @@
     },
     {
       "id": "v.info_from_appropriate_federal_source",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10107,7 +10107,7 @@
     },
     {
       "id": "v.invest_error_reduction_objectives",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10115,7 +10115,7 @@
     },
     {
       "id": "v.invest_funded_fully_by_state",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10123,7 +10123,7 @@
     },
     {
       "id": "v.invest_includes_waiver_request",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10131,7 +10131,7 @@
     },
     {
       "id": "v.invest_is_basic_training_or_ongoing_cap",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10139,7 +10139,7 @@
     },
     {
       "id": "v.invest_is_demo_research_or_evaluation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10147,7 +10147,7 @@
     },
     {
       "id": "v.invest_new_or_increased_spend",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10155,7 +10155,7 @@
     },
     {
       "id": "v.is_negative_case",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10163,7 +10163,7 @@
     },
     {
       "id": "v.is_residency_or_boi_or_identity_or_expedited_income_error",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10171,7 +10171,7 @@
     },
     {
       "id": "v.late_only",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10179,7 +10179,7 @@
     },
     {
       "id": "v.liability_amount_established",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10195,7 +10195,7 @@
     },
     {
       "id": "v.listed_incorrectly_in_negative_frame",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10203,7 +10203,7 @@
     },
     {
       "id": "v.migrant_orgs_contacted",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10211,7 +10211,7 @@
     },
     {
       "id": "v.mu_created_solely_to_reduce_frequency",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10219,7 +10219,7 @@
     },
     {
       "id": "v.mu_matches_state_structure",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10227,7 +10227,7 @@
     },
     {
       "id": "v.mu_supervisory_control_and_cap_authority",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10235,7 +10235,7 @@
     },
     {
       "id": "v.neg_action_based_on_erroneous_save",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10243,7 +10243,7 @@
     },
     {
       "id": "v.neg_verified_by_contact",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10251,7 +10251,7 @@
     },
     {
       "id": "v.neg_verified_in_record",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10275,7 +10275,7 @@
     },
     {
       "id": "v.new_action_implemented",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10291,7 +10291,7 @@
     },
     {
       "id": "v.no_other_verification_source",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10299,7 +10299,7 @@
     },
     {
       "id": "v.occurred_before_state_implemented",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10307,7 +10307,7 @@
     },
     {
       "id": "v.otherwise_effective_administration",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10323,7 +10323,7 @@
     },
     {
       "id": "v.pending_completion_date_given",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10331,7 +10331,7 @@
     },
     {
       "id": "v.pending_past_disposal_deadline",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10339,7 +10339,7 @@
     },
     {
       "id": "v.pending_progress_documented",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10347,7 +10347,7 @@
     },
     {
       "id": "v.pending_reason_given",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10355,7 +10355,7 @@
     },
     {
       "id": "v.plan_caseload_info",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10363,7 +10363,7 @@
     },
     {
       "id": "v.plan_methods_per_area",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10371,7 +10371,7 @@
     },
     {
       "id": "v.plan_project_area_and_dates",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10379,7 +10379,7 @@
     },
     {
       "id": "v.plan_size_class",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10387,7 +10387,7 @@
     },
     {
       "id": "v.plan_subunits_and_technique",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10419,7 +10419,7 @@
     },
     {
       "id": "v.rec_correspondence_and_case_notes_present",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10427,7 +10427,7 @@
     },
     {
       "id": "v.rec_forms_present",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10435,7 +10435,7 @@
     },
     {
       "id": "v.rec_sample_lists_and_frames_present",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10443,7 +10443,7 @@
     },
     {
       "id": "v.rec_tabulations_and_reports_present",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10451,7 +10451,7 @@
     },
     {
       "id": "v.recertified_or_acted_on_since",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10459,7 +10459,7 @@
     },
     {
       "id": "v.record_not_located_after_reasonable_efforts",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10467,7 +10467,7 @@
     },
     {
       "id": "v.reevaluated",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10475,7 +10475,7 @@
     },
     {
       "id": "v.rep_activity_description",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10483,7 +10483,7 @@
     },
     {
       "id": "v.rep_effect_on_errors",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10491,7 +10491,7 @@
     },
     {
       "id": "v.rep_expenditure_detail",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10499,7 +10499,7 @@
     },
     {
       "id": "v.reported_via_snapqcs",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10507,7 +10507,7 @@
     },
     {
       "id": "v.req_activity_description",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10515,7 +10515,7 @@
     },
     {
       "id": "v.req_anticipated_impact",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10523,7 +10523,7 @@
     },
     {
       "id": "v.req_liability_statement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10531,7 +10531,7 @@
     },
     {
       "id": "v.req_no_supplanting_documentation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10539,7 +10539,7 @@
     },
     {
       "id": "v.req_not_reallocation_statement",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10547,7 +10547,7 @@
     },
     {
       "id": "v.req_planned_expenditures",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10555,7 +10555,7 @@
     },
     {
       "id": "v.required_to_be_reported_by_review_date",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10563,7 +10563,7 @@
     },
     {
       "id": "v.review_timed_to_migration_or_special_review",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10579,7 +10579,7 @@
     },
     {
       "id": "v.save_properly_used",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10587,7 +10587,7 @@
     },
     {
       "id": "v.significant_migrant_influx",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10595,7 +10595,7 @@
     },
     {
       "id": "v.state_applied_it_correctly",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10603,7 +10603,7 @@
     },
     {
       "id": "v.state_gave_name_status_and_verification_number_or_g845",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10611,7 +10611,7 @@
     },
     {
       "id": "v.state_gave_request_date_or_g845",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10627,7 +10627,7 @@
     },
     {
       "id": "v.state_sampling_or_estimation_deficient",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10635,7 +10635,7 @@
     },
     {
       "id": "v.state_used_save_properly",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10643,7 +10643,7 @@
     },
     {
       "id": "v.subsequent_liability_reduced_to_zero",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10651,7 +10651,7 @@
     },
     {
       "id": "v.subsequent_year_liability_established",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10659,7 +10659,7 @@
     },
     {
       "id": "v.systemic_underissuance_or_improper_denial_by_state_rule",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10667,7 +10667,7 @@
     },
     {
       "id": "v.update_action_changes",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10675,7 +10675,7 @@
     },
     {
       "id": "v.update_new_deficiencies",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10683,7 +10683,7 @@
     },
     {
       "id": "v.update_removal_documentation",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10691,7 +10691,7 @@
     },
     {
       "id": "v.verification_later_provided_state_did_not_redetermine",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10699,7 +10699,7 @@
     },
     {
       "id": "v.waiting_for_ins_response",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10707,7 +10707,7 @@
     },
     {
       "id": "v.was_reported",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10723,7 +10723,7 @@
     },
     {
       "id": "v.within_120_days_of_implementation_date",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10731,7 +10731,7 @@
     },
     {
       "id": "v.ws_deficiency_and_cause",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10739,7 +10739,7 @@
     },
     {
       "id": "v.ws_method",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10747,7 +10747,7 @@
     },
     {
       "id": "v.ws_numerical_extent",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10755,7 +10755,7 @@
     },
     {
       "id": "v.ws_sample_description",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10763,7 +10763,7 @@
     },
     {
       "id": "v.ws_subunit_and_requirements",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10811,7 +10811,7 @@
     },
     {
       "id": "veh.driven_by_minor_for_work_or_training",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10819,7 +10819,7 @@
     },
     {
       "id": "veh.excluded_under_e3",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10827,7 +10827,7 @@
     },
     {
       "id": "veh.is_one_licensed_per_adult",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10843,7 +10843,7 @@
     },
     {
       "id": "vendor_for_child_care",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10851,7 +10851,7 @@
     },
     {
       "id": "vendor_for_emergency_special",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10859,7 +10859,7 @@
     },
     {
       "id": "vendor_for_energy",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10867,7 +10867,7 @@
     },
     {
       "id": "vendor_for_housing_authority",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10875,7 +10875,7 @@
     },
     {
       "id": "vendor_for_medical",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10883,7 +10883,7 @@
     },
     {
       "id": "vendor_for_migrant_emergency",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10891,7 +10891,7 @@
     },
     {
       "id": "vendor_payment_specifically_excluded",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -10924,7 +10924,7 @@
     },
     {
       "id": "veteransPensionEnrolled",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "lifeline"
       ],
@@ -10956,7 +10956,7 @@
     },
     {
       "id": "voluntary_quit",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -11020,7 +11020,7 @@
     },
     {
       "id": "wicIncomeEligible",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -11036,7 +11036,7 @@
     },
     {
       "id": "wic_adjunct_ok",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -11044,7 +11044,7 @@
     },
     {
       "id": "wic_income_test_passed",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "wic"
       ],
@@ -11052,7 +11052,7 @@
     },
     {
       "id": "wics_wage_match",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -11060,7 +11060,7 @@
     },
     {
       "id": "withdrawal_or_dividend_received",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -11068,7 +11068,7 @@
     },
     {
       "id": "withheld_under_273_11_k",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -11084,7 +11084,7 @@
     },
     {
       "id": "workExempt",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -11165,7 +11165,7 @@
     },
     {
       "id": "work_registered",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -11173,7 +11173,7 @@
     },
     {
       "id": "work_study_funded_under_heas",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
@@ -11181,7 +11181,7 @@
     },
     {
       "id": "written_request",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "chip"
       ],

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "eitc_investment_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "investment_income",

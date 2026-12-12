@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "magi_based_group",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_asset_test_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

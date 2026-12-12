@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "exp.paid_in_money",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "exp.provider_outside_household",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

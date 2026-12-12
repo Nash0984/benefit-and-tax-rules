@@ -15,19 +15,19 @@
   "inputs": [
     {
       "fact": "hh.all_members_receive_qualifying_tanf_services",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.all_members_receive_ssi",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.all_members_receive_tanf_cash",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.entire_household_institutionalized_or_disqualified",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

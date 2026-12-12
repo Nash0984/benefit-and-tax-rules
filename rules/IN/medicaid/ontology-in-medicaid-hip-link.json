@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "employer_insurance_available",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "fpl_138_percent",
@@ -26,7 +26,7 @@
     },
     {
       "fact": "medicaid_in_hip_link_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

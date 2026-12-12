@@ -19,7 +19,7 @@
     },
     {
       "fact": "v.growth_in_final_three_months",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.growth_over_excess_quotient",

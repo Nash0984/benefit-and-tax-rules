@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "inc.diverted_to_third_party",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "inc.legally_payable_to_household",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

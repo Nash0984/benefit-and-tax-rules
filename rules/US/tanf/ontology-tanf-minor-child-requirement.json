@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "has_minor_child",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_family_composition_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

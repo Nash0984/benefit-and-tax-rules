@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "abawdTimeExempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "areaWaiverActive",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "meetsAbawdDefinition",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

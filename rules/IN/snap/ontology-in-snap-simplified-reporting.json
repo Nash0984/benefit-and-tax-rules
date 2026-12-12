@@ -22,11 +22,11 @@
     },
     {
       "fact": "mid_cert_report_required",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "simplified_reporting_household",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

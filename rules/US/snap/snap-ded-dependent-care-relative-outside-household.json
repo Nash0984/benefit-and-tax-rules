@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "care.provider_in_same_snap_household",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

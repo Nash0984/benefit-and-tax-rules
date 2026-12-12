@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "documentedEmergency",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

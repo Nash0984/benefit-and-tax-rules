@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "abawd_absence_temporary",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_missed_hours_good_cause",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_would_have_met_requirement",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

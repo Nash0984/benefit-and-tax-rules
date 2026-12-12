@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "snap_md_transitional_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tca_tanf_closure",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "transitional_months",

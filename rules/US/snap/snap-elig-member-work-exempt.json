@@ -15,27 +15,27 @@
   "inputs": [
     {
       "fact": "m.age_16_17_not_head_or_in_school",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.bona_fide_student_half_time",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.cares_for_child_under_6_or_incapacitated_person",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.complying_with_tanf_or_ui_work_registration",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.in_drug_alcohol_treatment",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.works_30_hours_or_equivalent",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

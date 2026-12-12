@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "abawd_received_additional_months_in_36",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_regained_eligibility",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

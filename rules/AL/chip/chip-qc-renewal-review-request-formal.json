@@ -22,7 +22,7 @@
     },
     {
       "fact": "written_request",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "authority": {

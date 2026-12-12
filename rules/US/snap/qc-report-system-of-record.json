@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "v.reported_via_snapqcs",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

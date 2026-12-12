@@ -22,7 +22,7 @@
     },
     {
       "fact": "snap_pa_bbce_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

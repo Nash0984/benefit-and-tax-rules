@@ -22,11 +22,11 @@
     },
     {
       "fact": "is_phl_resident",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_wage_tax_refund_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "wage_tax_paid_cents",

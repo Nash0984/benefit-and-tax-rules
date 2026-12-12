@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "court_found_ipv",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "court_imposed_period",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "penalty_contrary_to_court_order",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

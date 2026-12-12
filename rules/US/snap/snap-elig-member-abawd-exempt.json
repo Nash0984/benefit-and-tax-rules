@@ -19,27 +19,27 @@
     },
     {
       "fact": "m.california_indian",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.exempt_under_general_work_rules",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.indian_or_urban_indian",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.medically_certified_unfit",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.responsible_for_dependent_child",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.youngest_dependent_child_age",

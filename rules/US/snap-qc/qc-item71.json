@@ -16,19 +16,19 @@
   "inputs": [
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "c_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "c_given",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tol_known",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

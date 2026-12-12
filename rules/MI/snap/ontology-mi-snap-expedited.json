@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "expedited_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "gross_income",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "is_migrant_farmworker",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liquid_assets",

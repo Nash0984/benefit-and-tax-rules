@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.pending_completion_date_given",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.pending_progress_documented",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.pending_reason_given",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

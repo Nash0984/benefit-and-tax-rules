@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.dropped_oversampling_correction",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.listed_incorrectly_in_negative_frame",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

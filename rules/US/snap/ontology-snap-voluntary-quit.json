@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "good_cause",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_voluntary_quit_disqualified",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "voluntary_quit",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

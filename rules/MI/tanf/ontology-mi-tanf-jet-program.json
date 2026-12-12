@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "jet_participation",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_mi_jet_compliant",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

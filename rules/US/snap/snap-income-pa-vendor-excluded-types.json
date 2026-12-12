@@ -15,27 +15,27 @@
   "inputs": [
     {
       "fact": "vendor_for_child_care",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "vendor_for_emergency_special",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "vendor_for_energy",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "vendor_for_housing_authority",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "vendor_for_medical",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "vendor_for_migrant_emergency",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

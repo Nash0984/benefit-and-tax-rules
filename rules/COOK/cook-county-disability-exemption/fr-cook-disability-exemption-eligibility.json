@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "hasQualifyingDisability",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "isPrimaryResidence",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

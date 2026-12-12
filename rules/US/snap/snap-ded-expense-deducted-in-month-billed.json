@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "exp.already_deducted",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "exp.billed_or_due_this_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "exp.carried_forward",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

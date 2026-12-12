@@ -15,27 +15,27 @@
   "inputs": [
     {
       "fact": "has_disabled_member",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "has_elderly_member",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "has_young_child",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_cooling_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "summer_period",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "hardship_extension_approved",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_va_time_limit_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "view_months_in_window",

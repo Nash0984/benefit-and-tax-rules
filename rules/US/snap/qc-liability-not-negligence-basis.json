@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.billed_under_negligence_same_loss",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.billed_under_qc_liability",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

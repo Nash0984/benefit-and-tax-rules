@@ -18,11 +18,11 @@
     },
     {
       "fact": "hospital_qualified_entity",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_md_presumptive_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "preliminary_income",

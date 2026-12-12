@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "eligible_during_retroactive_period",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_retroactive_coverage_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "retroactive_period_months",

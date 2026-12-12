@@ -16,7 +16,7 @@
   "inputs": [
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tol",
@@ -24,7 +24,7 @@
     },
     {
       "fact": "tol_known",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

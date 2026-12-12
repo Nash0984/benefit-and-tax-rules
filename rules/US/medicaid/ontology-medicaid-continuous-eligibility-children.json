@@ -19,7 +19,7 @@
     },
     {
       "fact": "medicaid_continuous_eligibility",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "months_since_determination",

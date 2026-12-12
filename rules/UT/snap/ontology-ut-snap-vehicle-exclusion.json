@@ -18,7 +18,7 @@
     },
     {
       "fact": "snap_ut_vehicle_excluded",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "vehicle_count",

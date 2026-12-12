@@ -19,23 +19,23 @@
     },
     {
       "fact": "child_resident_alien",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "child_ssn_valid",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "child_us_citizen",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ctc_qualifying_child_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "dependent_claimed",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

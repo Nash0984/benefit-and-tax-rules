@@ -22,7 +22,7 @@
     },
     {
       "fact": "liheap_ut_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.based_on_save_verification",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.state_gave_name_status_and_verification_number_or_g845",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.state_used_save_properly",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

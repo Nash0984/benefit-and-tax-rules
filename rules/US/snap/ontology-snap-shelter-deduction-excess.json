@@ -19,7 +19,7 @@
     },
     {
       "fact": "elderly_or_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "shelter_costs",

@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "tanf_citizenship_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "us_citizen",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "years_since_entry",

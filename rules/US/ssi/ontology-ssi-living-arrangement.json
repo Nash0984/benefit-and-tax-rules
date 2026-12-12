@@ -19,11 +19,11 @@
     },
     {
       "fact": "lives_in_others_household",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "receives_food_and_shelter",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ssi_adjusted_benefit",

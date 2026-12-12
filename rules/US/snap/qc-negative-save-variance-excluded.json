@@ -15,23 +15,23 @@
   "inputs": [
     {
       "fact": "v.alien_name_provided",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.alien_status_provided",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.asvi_or_g845_provided",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.neg_action_based_on_erroneous_save",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.save_properly_used",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

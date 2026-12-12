@@ -19,7 +19,7 @@
     },
     {
       "fact": "two_parent_family",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

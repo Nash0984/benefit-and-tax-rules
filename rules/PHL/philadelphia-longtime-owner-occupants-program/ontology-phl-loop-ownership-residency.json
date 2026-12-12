@@ -26,11 +26,11 @@
     },
     {
       "fact": "is_primary_residence",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_loop_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "years_owned",

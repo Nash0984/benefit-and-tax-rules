@@ -27,7 +27,7 @@
     },
     {
       "fact": "medicaid_adult_expansion_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

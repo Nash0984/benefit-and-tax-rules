@@ -19,7 +19,7 @@
     },
     {
       "fact": "snap_certification_period_valid",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

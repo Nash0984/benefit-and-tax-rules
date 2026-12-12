@@ -15,23 +15,23 @@
   "inputs": [
     {
       "fact": "v.applied_after_15th",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.expedited_first_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.expedited_second_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.from_postponed_verification",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.is_residency_or_boi_or_identity_or_expedited_income_error",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

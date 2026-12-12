@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "bbce_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_mi_all_vehicles_excluded",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

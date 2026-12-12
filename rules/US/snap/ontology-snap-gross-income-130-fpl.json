@@ -27,7 +27,7 @@
     },
     {
       "fact": "snap_gross_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

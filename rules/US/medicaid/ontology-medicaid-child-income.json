@@ -27,7 +27,7 @@
     },
     {
       "fact": "medicaid_child_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

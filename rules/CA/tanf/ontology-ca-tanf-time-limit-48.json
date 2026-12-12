@@ -18,7 +18,7 @@
     },
     {
       "fact": "tanf_ca_time_limit_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "total_tanf_months",

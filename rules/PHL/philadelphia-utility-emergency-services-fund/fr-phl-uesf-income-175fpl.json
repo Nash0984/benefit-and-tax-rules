@@ -22,7 +22,7 @@
     },
     {
       "fact": "receivesSnapTanfSsi",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -18,23 +18,23 @@
     },
     {
       "fact": "caring_child_under_6",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "county_abawd_waived",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "in_substance_treatment",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_mi_work_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

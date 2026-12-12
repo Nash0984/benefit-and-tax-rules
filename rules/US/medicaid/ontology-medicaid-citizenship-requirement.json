@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "medicaid_citizenship_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "qualified_alien",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "qualified_alien_years",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "us_citizen",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

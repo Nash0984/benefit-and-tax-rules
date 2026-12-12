@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "referred_to_hearing_office",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

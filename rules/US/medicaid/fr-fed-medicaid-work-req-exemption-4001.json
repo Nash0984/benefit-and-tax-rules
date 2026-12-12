@@ -15,27 +15,27 @@
   "inputs": [
     {
       "fact": "caretakerChildUnder6",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "disabilityVerified",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "fullTimeStudent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "isPregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaidWorkRequirementExempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicallyFrail",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

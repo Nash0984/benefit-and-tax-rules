@@ -18,7 +18,7 @@
     },
     {
       "fact": "tanf_ma_time_limit_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

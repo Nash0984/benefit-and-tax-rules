@@ -22,7 +22,7 @@
     },
     {
       "fact": "isPregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magiMonthlyIncome",
@@ -30,7 +30,7 @@
     },
     {
       "fact": "medicaid_wy_adult_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.from_incorrect_written_federal_policy",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.state_applied_it_correctly",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,19 +15,19 @@
   "inputs": [
     {
       "fact": "nslpFreeEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "nslpReducedEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snapEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanfEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

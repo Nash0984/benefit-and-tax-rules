@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "v.alj_initial_decision_issued",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

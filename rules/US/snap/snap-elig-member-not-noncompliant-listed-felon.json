@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "m.convicted_listed_offense",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.in_compliance_with_sentence_and_restrictions",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

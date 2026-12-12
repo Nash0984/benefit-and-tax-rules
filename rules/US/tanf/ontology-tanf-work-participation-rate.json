@@ -19,7 +19,7 @@
     },
     {
       "fact": "tanf_state_participation_rate_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "total_tanf_families",

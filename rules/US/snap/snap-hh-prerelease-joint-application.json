@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "applied_ssi_prerelease_program",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "resident_of_public_institution",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

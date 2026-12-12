@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "all_reliable_data_checked",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "noncompliance_notice_sent",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

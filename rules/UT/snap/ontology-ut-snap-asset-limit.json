@@ -18,11 +18,11 @@
     },
     {
       "fact": "elderly_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_ut_asset_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

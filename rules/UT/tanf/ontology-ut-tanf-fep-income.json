@@ -18,7 +18,7 @@
     },
     {
       "fact": "tanf_ut_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ut_fep_income_limit",

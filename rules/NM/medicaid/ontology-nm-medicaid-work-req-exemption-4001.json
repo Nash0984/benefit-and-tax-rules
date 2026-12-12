@@ -14,27 +14,27 @@
   "inputs": [
     {
       "fact": "caretaker_child_under_6",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "disability_verified",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "full_time_student",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_nm_work_req_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medically_frail",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

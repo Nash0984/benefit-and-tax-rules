@@ -22,11 +22,11 @@
     },
     {
       "fact": "has_electric_account",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_md_eusp_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

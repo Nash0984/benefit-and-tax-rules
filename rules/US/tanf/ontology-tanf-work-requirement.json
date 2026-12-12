@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "exempt_from_work",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "required_work_hours",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "tanf_work_requirement_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",

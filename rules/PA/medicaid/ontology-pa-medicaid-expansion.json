@@ -26,7 +26,7 @@
     },
     {
       "fact": "medicaid_pa_adult_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

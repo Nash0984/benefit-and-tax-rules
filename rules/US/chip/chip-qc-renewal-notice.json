@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "notice_basis",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "notice_days",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "notice_rights",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

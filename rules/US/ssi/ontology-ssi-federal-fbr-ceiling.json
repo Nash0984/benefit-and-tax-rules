@@ -19,7 +19,7 @@
     },
     {
       "fact": "eligible_couple",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ssi_benefit",

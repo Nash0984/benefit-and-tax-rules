@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "m.dependent_of_ssi_or_disability_recipient",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.elderly",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
