@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1367,
+  "count": 1388,
   "facts": [
     {
       "id": "a_allot",
@@ -215,6 +215,15 @@
       "ruleCount": 1
     },
     {
+      "id": "adjusted_gross_income",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit",
+        "policy-parameters"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "adjusted_income",
       "unit": "unspecified",
       "programs": [
@@ -240,7 +249,7 @@
     },
     {
       "id": "age",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "chicago-citykey",
         "cook-county-senior-exemption",
@@ -249,9 +258,10 @@
         "philadelphia-city-id",
         "philadelphia-property-tax-freeze",
         "snap",
-        "ssi"
+        "ssi",
+        "tax-credits"
       ],
-      "ruleCount": 100
+      "ruleCount": 101
     },
     {
       "id": "ageYears",
@@ -911,6 +921,14 @@
       "ruleCount": 1
     },
     {
+      "id": "citizen_national_or_resident_of_us_canada_or_mexico",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "closed_before_due",
       "unit": "unspecified",
       "programs": [
@@ -1244,6 +1262,15 @@
       "ruleCount": 1
     },
     {
+      "id": "ctc_qualifying_children",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "cuban_haitian_entrant",
       "unit": "bool",
       "programs": [
@@ -1497,14 +1524,16 @@
     },
     {
       "id": "earned_income",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
+        "child-tax-credit",
+        "earned-income-tax-credit",
         "snap",
         "ssi",
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 19
+      "ruleCount": 21
     },
     {
       "id": "earned_income_cents",
@@ -1575,6 +1604,14 @@
       "unit": "unspecified",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "eitc_qualifying_children",
+      "unit": "count",
+      "programs": [
+        "earned-income-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -1901,10 +1938,34 @@
       "ruleCount": 1
     },
     {
+      "id": "filed_joint_return_beyond_refund",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "filerAge",
       "unit": "unspecified",
       "programs": [
         "saver-s-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "filer_age",
+      "unit": "count",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "filer_provided_over_half_support",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -1928,12 +1989,15 @@
     },
     {
       "id": "filing_status",
-      "unit": "unspecified",
+      "unit": "code",
       "programs": [
+        "child-tax-credit-and-credit-for-other-dependents",
+        "earned-income-tax-credit",
+        "policy-parameters",
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 3
+      "ruleCount": 8
     },
     {
       "id": "fip_closure",
@@ -2256,12 +2320,12 @@
     },
     {
       "id": "full_time_student",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "medicaid",
         "tax-credits"
       ],
-      "ruleCount": 10
+      "ruleCount": 11
     },
     {
       "id": "fvoWaiverActive",
@@ -2359,15 +2423,16 @@
     },
     {
       "id": "gross_income",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "liheap",
         "medicaid",
         "snap",
         "ssi",
-        "tanf"
+        "tanf",
+        "tax-credits"
       ],
-      "ruleCount": 45
+      "ruleCount": 46
     },
     {
       "id": "gross_income_cents",
@@ -4597,6 +4662,14 @@
       "ruleCount": 1
     },
     {
+      "id": "married_at_year_end",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "married_filing_separately",
       "unit": "unspecified",
       "programs": [
@@ -5759,6 +5832,14 @@
       "ruleCount": 1
     },
     {
+      "id": "modified_adjusted_gross_income",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "monthlyEarnedIncome",
       "unit": "unspecified",
       "programs": [
@@ -5796,6 +5877,22 @@
       "programs": [
         "chip",
         "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "months_alive",
+      "unit": "count",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "months_lived_with_filer",
+      "unit": "count",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 2
     },
@@ -6043,6 +6140,14 @@
       "ruleCount": 1
     },
     {
+      "id": "other_dependents",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "owfAdultBenefitCents",
       "unit": "unspecified",
       "programs": [
@@ -6131,10 +6236,26 @@
       "ruleCount": 1
     },
     {
+      "id": "paid_over_half_cost_of_home",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "parent_age",
       "unit": "unspecified",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "parent_dependent_in_home_filer_pays_for",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -6217,6 +6338,14 @@
         "cross-program-enrollment"
       ],
       "ruleCount": 5
+    },
+    {
+      "id": "permanently_and_totally_disabled",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "permanently_disabled",
@@ -6356,6 +6485,14 @@
       "ruleCount": 1
     },
     {
+      "id": "provided_over_half_own_support",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "purchase_prepare_food_together",
       "unit": "unspecified",
       "programs": [
@@ -6444,6 +6581,22 @@
       "unit": "bool",
       "programs": [
         "eitc"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_child_of_any_taxpayer",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_person_lived_in_home_over_half_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -6574,6 +6727,14 @@
         "ssi"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "relationship",
+      "unit": "code",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "reliable_agency_information_available",
@@ -8012,6 +8173,14 @@
       "unit": "unspecified",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "surviving_spouse",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -10830,6 +10999,14 @@
       "unit": "unspecified",
       "programs": [
         "philadelphia-wage-tax-refund"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "was_spouse_during_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
