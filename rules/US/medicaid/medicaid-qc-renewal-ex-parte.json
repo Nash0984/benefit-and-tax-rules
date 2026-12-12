@@ -19,7 +19,7 @@
     },
     {
       "fact": "reliable_data_checked",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "renewed_without_contact",

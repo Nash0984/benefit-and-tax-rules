@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "filing_jointly",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_household_size",

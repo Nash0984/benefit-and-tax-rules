@@ -19,7 +19,7 @@
     },
     {
       "fact": "medically_determinable_impairment",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "sga_earnings",
@@ -27,11 +27,11 @@
     },
     {
       "fact": "ssi_disability_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "terminal_prognosis",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

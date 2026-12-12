@@ -19,7 +19,7 @@
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_income",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "medicaid_pregnancy_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

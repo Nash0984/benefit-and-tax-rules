@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.fns_accepts_pending_report",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.pending_past_disposal_deadline",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

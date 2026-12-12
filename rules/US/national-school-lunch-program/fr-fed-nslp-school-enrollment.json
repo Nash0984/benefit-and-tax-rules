@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "enrolledInParticipatingSchool",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "schoolAgeChildrenCount",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

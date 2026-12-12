@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "has_student_exemption",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "higher_education_student",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_student_ineligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",

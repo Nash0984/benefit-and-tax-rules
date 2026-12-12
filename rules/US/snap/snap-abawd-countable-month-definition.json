@@ -15,27 +15,27 @@
   "inputs": [
     {
       "fact": "abawd_area_waived_in_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_benefits_prorated",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_exempt_in_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_met_work_requirement_in_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_provider_determination_notice_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "abawd_received_full_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

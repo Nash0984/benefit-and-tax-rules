@@ -18,11 +18,11 @@
     },
     {
       "fact": "isPregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_mt_categorical_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

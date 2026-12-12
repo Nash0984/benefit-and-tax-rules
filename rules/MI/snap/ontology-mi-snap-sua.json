@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "has_heating_cooling_costs",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_allowance",

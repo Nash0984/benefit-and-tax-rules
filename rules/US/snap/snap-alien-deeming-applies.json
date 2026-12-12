@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "m.deeming_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.eligible_sponsored_alien",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.subsequent_liability_reduced_to_zero",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.subsequent_year_liability_established",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "hardshipExemptionActive",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "timeLimitReached",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "timeLimitTolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

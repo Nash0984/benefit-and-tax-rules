@@ -16,11 +16,11 @@
   "inputs": [
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "c_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

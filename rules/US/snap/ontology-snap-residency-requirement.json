@@ -23,7 +23,7 @@
     },
     {
       "fact": "snap_residency_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

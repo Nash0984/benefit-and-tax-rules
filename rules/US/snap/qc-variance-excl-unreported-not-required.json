@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.change_after_certification",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.required_to_be_reported_by_review_date",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.was_reported",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

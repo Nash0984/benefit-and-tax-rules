@@ -22,11 +22,11 @@
     },
     {
       "fact": "is_primary_residence",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_tax_freeze_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

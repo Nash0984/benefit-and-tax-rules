@@ -23,7 +23,7 @@
     },
     {
       "fact": "ssi_age_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

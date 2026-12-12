@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "hasShutoffNotice",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utilityServiceTerminated",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

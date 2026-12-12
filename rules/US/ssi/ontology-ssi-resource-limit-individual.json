@@ -27,7 +27,7 @@
     },
     {
       "fact": "ssi_resource_individual_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

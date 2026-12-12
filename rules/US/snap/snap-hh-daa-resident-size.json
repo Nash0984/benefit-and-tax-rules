@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "daa_children_living_with_resident",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

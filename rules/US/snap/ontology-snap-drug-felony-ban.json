@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "drug_felony_conviction",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_drug_felony_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "state_drug_felony_opt_out",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "tanf_mi_work_requirement_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",

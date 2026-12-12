@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "m.age_59_on_application",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.turns_60_in_application_month",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

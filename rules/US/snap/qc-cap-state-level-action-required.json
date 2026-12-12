@@ -19,7 +19,7 @@
     },
     {
       "fact": "v.deficiency_identified_by_fns_gao_or_audit_not_isolated",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.negative_error_rate_pct",
@@ -35,7 +35,7 @@
     },
     {
       "fact": "v.systemic_underissuance_or_improper_denial_by_state_rule",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

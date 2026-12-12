@@ -23,7 +23,7 @@
     },
     {
       "fact": "legal_obligation_child_support",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

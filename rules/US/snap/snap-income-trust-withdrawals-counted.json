@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "trust_is_excluded_resource",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "withdrawal_or_dividend_received",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

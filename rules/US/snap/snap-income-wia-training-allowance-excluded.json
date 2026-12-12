@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "is_ojt_earnings",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "training_allowance_under_wia",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

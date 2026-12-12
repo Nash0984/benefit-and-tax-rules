@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "crisis_situation",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "diversion_payment_amount",
@@ -23,11 +23,11 @@
     },
     {
       "fact": "non_recurrent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_diversion_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

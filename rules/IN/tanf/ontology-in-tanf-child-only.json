@@ -18,11 +18,11 @@
     },
     {
       "fact": "parent_included_in_unit",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_in_child_only_case",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

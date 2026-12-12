@@ -18,7 +18,7 @@
     },
     {
       "fact": "medicaid_pa_work_req_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours_monthly",

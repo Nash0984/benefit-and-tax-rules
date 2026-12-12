@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "expedited_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "gross_income",

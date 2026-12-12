@@ -19,11 +19,11 @@
     },
     {
       "fact": "school_attendance",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_school_requirement_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

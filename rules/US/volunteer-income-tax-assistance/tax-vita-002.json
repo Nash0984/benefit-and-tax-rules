@@ -19,7 +19,7 @@
     },
     {
       "fact": "is_quality_reviewer",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

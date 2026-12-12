@@ -22,19 +22,19 @@
     },
     {
       "fact": "has_shutoff_notice",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_uesf_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "receives_snap_tanf_ssi",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_service_terminated",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

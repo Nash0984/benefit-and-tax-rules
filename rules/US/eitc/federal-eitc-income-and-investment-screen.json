@@ -24,7 +24,7 @@
     },
     {
       "fact": "marriedFilingJointly",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "qualifyingChildrenCount",

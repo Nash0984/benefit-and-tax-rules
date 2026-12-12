@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "child_immunized",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "state_requires_immunization",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_immunization_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

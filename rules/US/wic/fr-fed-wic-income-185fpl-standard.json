@@ -23,7 +23,7 @@
     },
     {
       "fact": "wic_adjunct_ok",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "hh.refuses_to_cooperate",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

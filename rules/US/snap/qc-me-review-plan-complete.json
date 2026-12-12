@@ -15,23 +15,23 @@
   "inputs": [
     {
       "fact": "v.plan_caseload_info",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.plan_methods_per_area",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.plan_project_area_and_dates",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.plan_size_class",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.plan_subunits_and_technique",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

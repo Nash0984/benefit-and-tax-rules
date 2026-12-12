@@ -30,7 +30,7 @@
     },
     {
       "fact": "medicaid_md_mchp_premium_required",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

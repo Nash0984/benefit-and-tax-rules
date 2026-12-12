@@ -20,7 +20,7 @@
     },
     {
       "fact": "a_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "b_allot",
@@ -28,7 +28,7 @@
     },
     {
       "fact": "b_elig",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "cert_is_hsa",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "cert_tier_level",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "has_hsa_contributions",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

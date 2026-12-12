@@ -15,23 +15,23 @@
   "inputs": [
     {
       "fact": "chipEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaidEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snapEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanfEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "wicIncomeEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.fns_prior_approval",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.late_only",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.record_not_located_after_reasonable_efforts",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

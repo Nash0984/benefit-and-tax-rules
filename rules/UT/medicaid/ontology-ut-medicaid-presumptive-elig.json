@@ -18,15 +18,15 @@
     },
     {
       "fact": "hospital_qualified_entity",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_ut_presumptive_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

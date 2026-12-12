@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "living_together",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "purchase_prepare_food_together",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_same_household",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

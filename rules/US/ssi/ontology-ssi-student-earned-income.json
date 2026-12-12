@@ -23,7 +23,7 @@
     },
     {
       "fact": "regularly_attending_school",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "student_exclusion",

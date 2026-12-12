@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "receivingSsiInNonPassThroughState",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

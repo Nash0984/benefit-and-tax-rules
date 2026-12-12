@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "inc.for_nonhousehold_beneficiary",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "inc.used_for_beneficiary",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

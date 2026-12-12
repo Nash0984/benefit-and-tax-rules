@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "elderly_or_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "resources",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "snap_resource_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

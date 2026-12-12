@@ -22,7 +22,7 @@
     },
     {
       "fact": "liheap_ca_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "smi_60_percent",

@@ -19,15 +19,15 @@
     },
     {
       "fact": "is_blind",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ssi_category_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -19,7 +19,7 @@
     },
     {
       "fact": "abawd_complying_with_workfare",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

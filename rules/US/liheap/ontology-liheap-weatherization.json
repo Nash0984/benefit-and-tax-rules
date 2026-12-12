@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "energy_efficiency_need",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_income_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_weatherization_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "former_household_contains_abuser",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "shelter_meets_271_2_definition",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

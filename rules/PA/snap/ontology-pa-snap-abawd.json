@@ -22,15 +22,15 @@
     },
     {
       "fact": "has_dependents",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_pa_abawd_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",

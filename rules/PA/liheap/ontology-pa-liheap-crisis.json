@@ -22,11 +22,11 @@
     },
     {
       "fact": "heat_termination_risk",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "liheap_pa_crisis_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

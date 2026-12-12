@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "in_supervised_setting",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "lives_with_parent_guardian",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "parent_age",

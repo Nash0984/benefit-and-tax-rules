@@ -19,7 +19,7 @@
     },
     {
       "fact": "chip_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "chip_upper_limit",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "insured",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "magi_income",

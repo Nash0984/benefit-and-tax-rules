@@ -19,7 +19,7 @@
     },
     {
       "fact": "eitc_earned_income_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "eitc_income_limit",

@@ -19,7 +19,7 @@
     },
     {
       "fact": "m.meets_abawd_work_or_program",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

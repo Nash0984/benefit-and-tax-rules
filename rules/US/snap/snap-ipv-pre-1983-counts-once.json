@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "has_ipv_before_1983_04_01",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

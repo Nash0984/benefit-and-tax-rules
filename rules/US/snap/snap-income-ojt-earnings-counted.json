@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "ojt_earnings_wia_title_i",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "under_19_under_parental_control",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

@@ -19,11 +19,11 @@
     },
     {
       "fact": "is_pregnant",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_presumptive_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "preliminary_income",

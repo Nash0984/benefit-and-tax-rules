@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "m.fleeing_felon",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.violating_probation_or_parole",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

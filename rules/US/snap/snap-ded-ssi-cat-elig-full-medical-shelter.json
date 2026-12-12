@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "hh.categorically_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.has_disabled_ssi_recipient",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

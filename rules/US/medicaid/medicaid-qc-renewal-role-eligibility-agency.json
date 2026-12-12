@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "delegation_documented",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "state_medicaid_agency",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

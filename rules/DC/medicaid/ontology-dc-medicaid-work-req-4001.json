@@ -18,11 +18,11 @@
     },
     {
       "fact": "federally_funded",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaid_dc_work_req_exempt",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours_monthly",

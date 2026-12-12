@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "m.age_under_18",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.elementary_or_secondary_student",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "m.lives_with_parent_or_under_parental_control",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

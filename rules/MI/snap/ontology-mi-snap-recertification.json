@@ -18,11 +18,11 @@
     },
     {
       "fact": "elderly_disabled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "transitional_case",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

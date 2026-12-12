@@ -19,7 +19,7 @@
     },
     {
       "fact": "hh.migrant_or_seasonal_farmworker_destitute",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.monthly_gross_income",

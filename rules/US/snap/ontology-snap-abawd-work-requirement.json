@@ -19,11 +19,11 @@
     },
     {
       "fact": "is_abawd",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_abawd_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",

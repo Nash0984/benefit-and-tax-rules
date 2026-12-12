@@ -19,7 +19,7 @@
     },
     {
       "fact": "ssi_resource_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

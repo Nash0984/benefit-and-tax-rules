@@ -23,7 +23,7 @@
     },
     {
       "fact": "snap_expedited_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

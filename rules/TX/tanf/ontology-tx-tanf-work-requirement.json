@@ -18,15 +18,15 @@
     },
     {
       "fact": "single_parent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_tx_work_requirement_met",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "two_parent",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "work_hours",

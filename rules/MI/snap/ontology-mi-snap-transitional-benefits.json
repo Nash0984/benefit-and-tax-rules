@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "fip_closure",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_mi_transitional_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "transitional_months",

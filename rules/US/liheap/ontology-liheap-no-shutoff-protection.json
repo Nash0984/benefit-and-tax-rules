@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "liheap_receiving_assistance",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_shutoff_permitted",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

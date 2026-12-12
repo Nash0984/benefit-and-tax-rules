@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.mu_created_solely_to_reduce_frequency",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.mu_matches_state_structure",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.mu_supervisory_control_and_cap_authority",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

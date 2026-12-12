@@ -22,7 +22,7 @@
     },
     {
       "fact": "liheap_md_arrearage_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "utility_arrearage_balance",

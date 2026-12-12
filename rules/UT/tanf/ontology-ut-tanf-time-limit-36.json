@@ -18,11 +18,11 @@
     },
     {
       "fact": "hardship_extension_approved",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "tanf_ut_time_limit_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

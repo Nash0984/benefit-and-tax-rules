@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "hh.furnishes_majority_of_attendant_meals",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "hh.has_attendant_medical_cost",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

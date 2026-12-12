@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "county_abawd_waived",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snap_mi_abawd_time_limit_waived",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

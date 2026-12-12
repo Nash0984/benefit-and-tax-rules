@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "denied_for_noncompliance",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "other_bases_considered",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

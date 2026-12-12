@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "hh.substantial_winnings_bar_active",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

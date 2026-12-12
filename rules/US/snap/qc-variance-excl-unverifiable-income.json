@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.conclusive_documentation_of_attempts",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.income_source_refused_verification",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "v.no_other_verification_source",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

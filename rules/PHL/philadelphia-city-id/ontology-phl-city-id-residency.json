@@ -18,15 +18,15 @@
     },
     {
       "fact": "guardian_consent_present",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "is_phl_resident",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "phl_city_id_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

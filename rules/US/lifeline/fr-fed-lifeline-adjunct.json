@@ -15,27 +15,27 @@
   "inputs": [
     {
       "fact": "fphaEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "isEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medicaidEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "snapEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "ssiEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "veteransPensionEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

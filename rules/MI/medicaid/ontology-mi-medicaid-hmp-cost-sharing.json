@@ -22,7 +22,7 @@
     },
     {
       "fact": "medicaid_mi_cost_sharing_required",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

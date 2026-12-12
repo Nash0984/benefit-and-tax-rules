@@ -16,7 +16,7 @@
   "inputs": [
     {
       "fact": "cat",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

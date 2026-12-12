@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "chipEnrolled",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "wicIncomeEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

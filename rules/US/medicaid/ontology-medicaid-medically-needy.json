@@ -23,7 +23,7 @@
     },
     {
       "fact": "medicaid_medically_needy_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "medical_expenses",

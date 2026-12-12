@@ -23,11 +23,11 @@
     },
     {
       "fact": "employed",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "in_training",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

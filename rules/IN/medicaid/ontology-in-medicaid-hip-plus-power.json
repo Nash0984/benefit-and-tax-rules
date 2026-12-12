@@ -22,11 +22,11 @@
     },
     {
       "fact": "medicaid_in_hip_plus_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "power_contribution_paid",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [
