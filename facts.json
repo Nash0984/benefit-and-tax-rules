@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1388,
+  "count": 1416,
   "facts": [
     {
       "id": "a_allot",
@@ -3934,6 +3934,14 @@
       "ruleCount": 1
     },
     {
+      "id": "live_together",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "lives_in_another_household",
       "unit": "unspecified",
       "programs": [
@@ -6116,6 +6124,14 @@
       "ruleCount": 1
     },
     {
+      "id": "older_is_natural_adoptive_or_step_parent",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "only_law_or_policy_issues",
       "unit": "unspecified",
       "programs": [
@@ -6489,6 +6505,14 @@
       "unit": "bool",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "purchase_and_prepare_together",
+      "unit": "bool",
+      "programs": [
+        "snap"
       ],
       "ruleCount": 1
     },
@@ -7897,6 +7921,14 @@
       "ruleCount": 1
     },
     {
+      "id": "spouses",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "ssiEnrolled",
       "unit": "unspecified",
       "programs": [
@@ -8111,6 +8143,14 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "state_elects_age_21_for_full_time_students",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "state_exemption_rate",
@@ -11196,6 +11236,166 @@
       "ruleCount": 2
     },
     {
+      "id": "x_age",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_claimed_by_one_parent_living_with_both_parents",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_claimer_expects_to_claim_y",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "x_claimer_is_non_custodial_parent",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_expects_to_be_claimed",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_expects_to_claim_y",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "x_expects_to_file",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_full_time_student",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_is_spouse_or_child_of_claimer",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_parents_expect_to_file_jointly",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "y_age",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_full_time_student",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_child_of_x",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_parent_of_x",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_sibling_of_x",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_spouse_living_with_x",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_spouse_living_with_x_claimer",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_x",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_is_x_claimer",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "y_lives_with_x",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "yearsAtResidence",
       "unit": "unspecified",
       "programs": [
@@ -11226,6 +11426,30 @@
       "unit": "unspecified",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "younger_age",
+      "unit": "count",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "younger_is_foster_child",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "younger_under_parental_control_of_older",
+      "unit": "bool",
+      "programs": [
+        "snap"
       ],
       "ruleCount": 1
     },
