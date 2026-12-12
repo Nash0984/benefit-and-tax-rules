@@ -3,6 +3,8 @@
 // so facts typed into "Try this rule" never leave the page. All text from the service is added with textContent,
 // never as HTML, and only http and https links are made clickable.
 import { RuleBook } from '/v1/engine.js';
+import { ROLES, buildProposal, proposeToFileText, whyNotProposable } from '/rule-browser/propose-version.js';
+import { loginOf, openPullRequest } from '/rule-browser/github-pull-request.js';
 
 const app = document.getElementById('app');
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
@@ -27,13 +29,13 @@ function el(tag, attributes = {}, ...children) {
 const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 function ruleAddress(id, day) {
-  if (!RULE_ID.test(id)) throw new Error('That is not a rule id.');
+  if (!RULE_ID.test(id) || /^\.+$/.test(id)) throw new Error('That is not a rule id.');
   return `/v1/rules/${encodeURIComponent(id)}?on=${DAY.test(day) ? day : today()}`;
 }
 
 async function getJson(path) {
   const address = new URL(path, location.origin);
-  if (address.origin !== location.origin || !address.pathname.startsWith('/v1/')) throw new Error('The browser only reads this service.');
+  if (address.origin !== location.origin || (address.pathname !== '/v1' && !address.pathname.startsWith('/v1/'))) throw new Error('The browser only reads this service.');
   const response = await fetch(address);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error?.message ?? `The service answered ${response.status}.`);
@@ -49,6 +51,9 @@ function formatValue(value, unit) {
   if (value !== null && typeof value === 'object') return JSON.stringify(value);
   return String(value);
 }
+
+let release;
+const loadRelease = () => (release ??= getJson('/v1').catch((error) => { release = undefined; throw error; }));
 
 let catalogs;
 async function loadCatalogs() {
@@ -192,9 +197,82 @@ function versionRow(version, index, inForce, unit) {
       item.quote_sha256 ? el('p', { class: 'font-body-2xs' }, 'SHA-256 of the quote: ', el('span', { class: 'rule-id' }, item.quote_sha256)) : ''))));
 }
 
+// ---- Propose a change ------------------------------------------------------------------------------------------
+
+const VALUE_HINTS = {
+  cents: 'In dollars, such as 1,729 or 1729.50. The rule stores whole cents.', percent: 'A number, such as 130.', count: 'A whole number.', days: 'A whole number of days.',
+  months: 'A whole number of months.', bool: 'Yes or no.', date: 'YYYY-MM-DD.', json: 'JSON, in the same shape as the current value.',
+};
+
+function proposeChange(rule, file, repository) {
+  const blocked = whyNotProposable(rule) ?? (repository ? null : 'This service does not know which repository holds the rules.');
+  if (blocked) return el('section', { 'aria-labelledby': 'propose-heading' }, el('h2', { id: 'propose-heading' }, 'Propose a change'), el('p', {}, blocked));
+  const last = rule.versions.at(-1);
+  const out = el('div', { id: 'propose-result', 'aria-live': 'polite' });
+  const field = (id, label, hint, control) => el('div', {}, el('label', { class: 'usa-label', for: id }, label), hint ? el('span', { class: 'usa-hint', id: `${id}-hint` }, hint) : '', control);
+  const input = (id, attributes = {}) => el('input', { class: 'usa-input', id, name: id, autocomplete: 'off', 'aria-describedby': attributes.hint ? `${id}-hint` : false, ...attributes, hint: false });
+  const area = (id) => el('textarea', { class: 'usa-textarea', id, name: id, rows: 3 });
+  const submit = el('button', { class: 'usa-button', type: 'submit', disabled: true }, 'Open a draft pull request');
+  const values = () => Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, String(value)]));
+  const note = (kind, ...text) => out.replaceChildren(el('div', { class: `usa-alert usa-alert--${kind} usa-alert--slim` }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, ...text))));
+
+  async function preview() {
+    const built = await buildProposal(rule, values(), { today: today(), login: 'your GitHub name' });
+    if (built.errors) { submit.disabled = true; note('warning', built.errors.join(' ')); return false; }
+    out.replaceChildren(el('h3', {}, 'The change'),
+      built.closedVersion === null ? '' : el('p', {}, `The version that starts ${last.effective.from} will end on ${built.rule.versions[built.closedVersion].effective.to}.`),
+      el('p', {}, 'This new version is added as a draft with evidence tier 2 (entered, not yet checked):'),
+      el('pre', { class: 'rule-json' }, JSON.stringify(built.version, null, 2)),
+      el('p', {}, 'Checks run on the pull request. The reviewer reads the source, then sets the version active.'));
+    submit.disabled = false;
+    return true;
+  }
+
+  const form = el('form', { class: 'usa-form rule-facts', onsubmit: async (event) => {
+    event.preventDefault();
+    const typed = values();
+    const token = typed.token.trim();
+    if (!token) { note('warning', 'Paste your GitHub token first.'); return; }
+    submit.disabled = true;
+    note('info', 'Opening the pull request...');
+    try {
+      const login = await loginOf({ token });
+      const context = { today: today(), login };
+      const built = await buildProposal(rule, typed, context);
+      if (built.errors) throw new Error(built.errors.join(' '));
+      const heading = `Propose a new version of ${rule.id} from ${typed.from}`;
+      const { url } = await openPullRequest({
+        token, repository, path: file, title: heading, message: heading,
+        branch: `rule-edit/${rule.id.slice(0, 60)}-${typed.from}-${Math.random().toString(36).slice(2, 6)}`,
+        makeText: (text) => proposeToFileText(text, typed, context, { id: rule.id, versionCount: rule.versions.length, lastFrom: last.effective.from }),
+        body: `New draft version of \`${rule.id}\` from ${typed.from}, proposed in the rule browser by \`${login}\`.\n\n**Why:** ${typed.reason.trim()}\n\n**Source:** ${typed.citation.trim()}${typed.locator.trim() ? `, ${typed.locator.trim()}` : ''}\n${typed.url.trim()}\n\n**For the reviewer:** the version is a draft with evidence tier 2 (entered, not yet checked). Read the source, check the figure and the quote, then set \`evidence\` to tier 0 with \`verified_by\` and \`verified_at\`, and set the status to \`active\`. The checks on this pull request run the schema, quote hash, solver and worked examples.`,
+      });
+      form.elements.token.value = '';
+      out.replaceChildren(el('div', { class: 'usa-alert usa-alert--success usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, 'Opened a draft pull request: ', safeLink(url, url)))));
+    } catch (error) {
+      submit.disabled = false;
+      note('error', error.message);
+    }
+  } },
+  field('token', 'GitHub token', `A fine-grained token for ${repository} with Contents and Pull requests set to read and write. It stays in this tab, goes only to api.github.com, and is cleared when the pull request is open.`, input('token', { type: 'password', hint: true })),
+  field('from', 'New version starts on', `The latest version ${last.effective.to ? `ended ${last.effective.to}` : `starts ${last.effective.from} and has no end day`}.`, input('from', { type: 'date', hint: true, required: true })),
+  field('value', `New value (${rule.unit})`, VALUE_HINTS[rule.unit], input('value', { type: 'text', hint: Boolean(VALUE_HINTS[rule.unit]) })),
+  field('citation', 'Citation', 'Such as 7 CFR 273.9(a)(1).', input('citation', { type: 'text', hint: true })),
+  field('url', 'Link to the official source', 'Starts with https://.', input('url', { type: 'url', hint: true })),
+  field('locator', 'Where in the source (optional)', 'The paragraph, table or page.', input('locator', { type: 'text', hint: true })),
+  field('quote', 'Exact words of the source (optional)', 'Copy them exactly. This page works out the quote\'s SHA-256.', area('quote')),
+  field('role', 'What the source does for this rule', '', el('select', { class: 'usa-select', id: 'role', name: 'role' }, ROLES.map((role) => el('option', { value: role }, role)))),
+  field('reason', 'Why the rule changes', '', area('reason')),
+  el('div', {}, el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => { void preview(); } }, 'Preview the change'), ' ', submit));
+  form.addEventListener('input', () => { submit.disabled = true; });
+  return el('section', { 'aria-labelledby': 'propose-heading' }, el('h2', { id: 'propose-heading' }, 'Propose a change'),
+    el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
+      'This adds a new dated version and opens a draft pull request. Nothing changes until it is reviewed and merged.'))), form, out);
+}
+
 async function renderRule(id, params, current) {
   const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
-  const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs()]);
+  const [{ rule, inForceVersion, file }, { facts: factCatalog }, { repository }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs(), loadRelease()]);
   if (!current()) return;
   const dateForm = el('form', { class: 'usa-form', onsubmit: (event) => {
     event.preventDefault();
@@ -219,6 +297,7 @@ async function renderRule(id, params, current) {
     el('p', { class: 'font-body-2xs' }, 'Evidence tier 0 means the quote was read on the primary source. Tier 3 means a citation only. Only active versions decide outcomes.'),
   ];
   show(...nodes);
+  const proposal = proposeChange(rule, file, repository);
   if (inForceVersion !== null && versions[inForceVersion].status === 'active') {
     const holder = el('div', {}, el('p', {}, 'Reading the rules this one uses...'));
     app.append(holder);
@@ -227,6 +306,7 @@ async function renderRule(id, params, current) {
       if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog));
     } catch (error) { if (current()) holder.replaceChildren(el('p', {}, error.message)); }
   }
+  if (current()) app.append(proposal);
 }
 
 // ---- Routing ---------------------------------------------------------------------------------------------------
