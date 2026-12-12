@@ -4,7 +4,7 @@
   "jurisdictions": [
     {
       "id": "AK",
-      "ruleCount": 59,
+      "ruleCount": 60,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -23,7 +23,7 @@
     },
     {
       "id": "AL",
-      "ruleCount": 58,
+      "ruleCount": 59,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -38,7 +38,7 @@
     },
     {
       "id": "AR",
-      "ruleCount": 45,
+      "ruleCount": 46,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -64,7 +64,7 @@
     },
     {
       "id": "AZ",
-      "ruleCount": 93,
+      "ruleCount": 94,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -79,7 +79,7 @@
     },
     {
       "id": "CA",
-      "ruleCount": 180,
+      "ruleCount": 181,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -114,7 +114,7 @@
     },
     {
       "id": "CO",
-      "ruleCount": 78,
+      "ruleCount": 79,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -141,7 +141,7 @@
     },
     {
       "id": "CT",
-      "ruleCount": 38,
+      "ruleCount": 39,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -157,7 +157,7 @@
     },
     {
       "id": "DC",
-      "ruleCount": 105,
+      "ruleCount": 106,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -179,7 +179,7 @@
     },
     {
       "id": "DE",
-      "ruleCount": 92,
+      "ruleCount": 93,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -196,7 +196,7 @@
     },
     {
       "id": "FL",
-      "ruleCount": 75,
+      "ruleCount": 76,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -212,7 +212,7 @@
     },
     {
       "id": "GA",
-      "ruleCount": 74,
+      "ruleCount": 75,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -238,7 +238,7 @@
     },
     {
       "id": "HI",
-      "ruleCount": 59,
+      "ruleCount": 60,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -258,7 +258,7 @@
     },
     {
       "id": "IA",
-      "ruleCount": 35,
+      "ruleCount": 36,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -274,7 +274,7 @@
     },
     {
       "id": "ID",
-      "ruleCount": 37,
+      "ruleCount": 38,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -288,7 +288,7 @@
     },
     {
       "id": "IL",
-      "ruleCount": 120,
+      "ruleCount": 121,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -307,7 +307,7 @@
     },
     {
       "id": "IN",
-      "ruleCount": 113,
+      "ruleCount": 114,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -325,7 +325,7 @@
     },
     {
       "id": "KS",
-      "ruleCount": 50,
+      "ruleCount": 51,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -341,7 +341,7 @@
     },
     {
       "id": "KY",
-      "ruleCount": 55,
+      "ruleCount": 56,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -357,7 +357,7 @@
     },
     {
       "id": "LA",
-      "ruleCount": 56,
+      "ruleCount": 57,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -374,7 +374,7 @@
     },
     {
       "id": "MA",
-      "ruleCount": 82,
+      "ruleCount": 83,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -391,7 +391,7 @@
     },
     {
       "id": "MD",
-      "ruleCount": 170,
+      "ruleCount": 171,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -411,7 +411,7 @@
     },
     {
       "id": "ME",
-      "ruleCount": 77,
+      "ruleCount": 78,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -428,7 +428,7 @@
     },
     {
       "id": "MI",
-      "ruleCount": 127,
+      "ruleCount": 128,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -447,7 +447,7 @@
     },
     {
       "id": "MN",
-      "ruleCount": 84,
+      "ruleCount": 85,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -464,7 +464,7 @@
     },
     {
       "id": "MO",
-      "ruleCount": 70,
+      "ruleCount": 71,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -492,7 +492,7 @@
     },
     {
       "id": "MS",
-      "ruleCount": 28,
+      "ruleCount": 29,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -506,7 +506,7 @@
     },
     {
       "id": "MT",
-      "ruleCount": 50,
+      "ruleCount": 51,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -522,7 +522,7 @@
     },
     {
       "id": "NC",
-      "ruleCount": 75,
+      "ruleCount": 76,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -537,7 +537,7 @@
     },
     {
       "id": "ND",
-      "ruleCount": 40,
+      "ruleCount": 41,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -551,7 +551,7 @@
     },
     {
       "id": "NE",
-      "ruleCount": 37,
+      "ruleCount": 38,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -567,7 +567,7 @@
     },
     {
       "id": "NH",
-      "ruleCount": 46,
+      "ruleCount": 47,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -581,7 +581,7 @@
     },
     {
       "id": "NJ",
-      "ruleCount": 109,
+      "ruleCount": 110,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -598,7 +598,7 @@
     },
     {
       "id": "NM",
-      "ruleCount": 90,
+      "ruleCount": 91,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -619,7 +619,7 @@
     },
     {
       "id": "NV",
-      "ruleCount": 29,
+      "ruleCount": 30,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -633,7 +633,7 @@
     },
     {
       "id": "NY",
-      "ruleCount": 141,
+      "ruleCount": 142,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -665,7 +665,7 @@
     },
     {
       "id": "OH",
-      "ruleCount": 83,
+      "ruleCount": 84,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -683,7 +683,7 @@
     },
     {
       "id": "OK",
-      "ruleCount": 38,
+      "ruleCount": 39,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -699,7 +699,7 @@
     },
     {
       "id": "OR",
-      "ruleCount": 61,
+      "ruleCount": 62,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -716,7 +716,7 @@
     },
     {
       "id": "PA",
-      "ruleCount": 197,
+      "ruleCount": 198,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -776,7 +776,7 @@
     },
     {
       "id": "RI",
-      "ruleCount": 50,
+      "ruleCount": 51,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -792,7 +792,7 @@
     },
     {
       "id": "SC",
-      "ruleCount": 56,
+      "ruleCount": 57,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -809,7 +809,7 @@
     },
     {
       "id": "SD",
-      "ruleCount": 40,
+      "ruleCount": 41,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -823,7 +823,7 @@
     },
     {
       "id": "TN",
-      "ruleCount": 70,
+      "ruleCount": 71,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -838,7 +838,7 @@
     },
     {
       "id": "TX",
-      "ruleCount": 118,
+      "ruleCount": 119,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -855,7 +855,7 @@
     },
     {
       "id": "US",
-      "ruleCount": 2425,
+      "ruleCount": 2434,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -947,7 +947,7 @@
     },
     {
       "id": "UT",
-      "ruleCount": 127,
+      "ruleCount": 128,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -966,7 +966,7 @@
     },
     {
       "id": "VA",
-      "ruleCount": 143,
+      "ruleCount": 144,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1000,7 +1000,7 @@
     },
     {
       "id": "VT",
-      "ruleCount": 51,
+      "ruleCount": 52,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1016,7 +1016,7 @@
     },
     {
       "id": "WA",
-      "ruleCount": 85,
+      "ruleCount": 86,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1033,7 +1033,7 @@
     },
     {
       "id": "WI",
-      "ruleCount": 60,
+      "ruleCount": 61,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1050,7 +1050,7 @@
     },
     {
       "id": "WV",
-      "ruleCount": 52,
+      "ruleCount": 53,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1065,7 +1065,7 @@
     },
     {
       "id": "WY",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

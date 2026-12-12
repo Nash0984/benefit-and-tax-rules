@@ -458,7 +458,7 @@
     },
     {
       "id": "federal-poverty-guidelines",
-      "ruleCount": 27,
+      "ruleCount": 34,
       "jurisdictions": [
         "AK",
         "HI",
@@ -696,7 +696,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 736,
+      "ruleCount": 789,
       "jurisdictions": [
         "AK",
         "AL",

@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1414,
+  "count": 1421,
   "facts": [
     {
       "id": "a_allot",
@@ -2446,6 +2446,14 @@
       "ruleCount": 4
     },
     {
+      "id": "group_has_highest_income_standard",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "guardianConsentPresent",
       "unit": "unspecified",
       "programs": [
@@ -2991,14 +2999,23 @@
       "ruleCount": 1
     },
     {
+      "id": "household_monthly_magi_cents",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "household_size",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "chip",
+        "federal-poverty-guidelines",
         "medicaid",
         "snap"
       ],
-      "ruleCount": 4
+      "ruleCount": 7
     },
     {
       "id": "idTanfCountableMonths",
@@ -3291,6 +3308,14 @@
     {
       "id": "income_eligible",
       "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "income_standard_percent_fpl",
+      "unit": "percent",
       "programs": [
         "medicaid"
       ],
@@ -3934,12 +3959,30 @@
       "ruleCount": 1
     },
     {
+      "id": "lives_in_alaska",
+      "unit": "bool",
+      "programs": [
+        "federal-poverty-guidelines",
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "lives_in_another_household",
       "unit": "bool",
       "programs": [
         "ssi"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "lives_in_hawaii",
+      "unit": "bool",
+      "programs": [
+        "federal-poverty-guidelines",
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "lives_in_others_household",
@@ -11228,6 +11271,14 @@
       "ruleCount": 2
     },
     {
+      "id": "x_children_expected_to_deliver",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "x_claimed_by_one_parent_living_with_both_parents",
       "unit": "bool",
       "programs": [
@@ -11282,6 +11333,14 @@
         "medicaid"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "x_is_pregnant",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "x_is_spouse_or_child_of_claimer",
