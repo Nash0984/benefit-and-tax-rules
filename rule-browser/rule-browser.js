@@ -220,11 +220,11 @@ function proposeChange(rule, file, repository) {
   const note = (kind, ...text) => out.replaceChildren(el('div', { class: `usa-alert usa-alert--${kind} usa-alert--slim` }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, ...text))));
 
   async function preview() {
-    const built = await buildProposal(rule, values(), { today: today(), login: 'your GitHub name' });
+    const built = await buildProposal(rule, values(), { today: today(), login: '(your GitHub login)' });
     if (built.errors) { submit.disabled = true; note('warning', built.errors.join(' ')); return false; }
     out.replaceChildren(el('h3', {}, 'The change'),
       built.closedVersion === null ? '' : el('p', {}, `The version that starts ${last.effective.from} will end on ${built.rule.versions[built.closedVersion].effective.to}.`),
-      el('p', {}, 'This new version is added as a draft with evidence tier 2 (entered, not yet checked):'),
+      el('p', {}, 'This new version is added as a draft with evidence tier 2 (entered, not yet checked). The change.by field is filled in with your GitHub login when the pull request opens.'),
       el('pre', { class: 'rule-json' }, JSON.stringify(built.version, null, 2)),
       el('p', {}, 'Checks run on the pull request. The reviewer reads the source, then sets the version active.'));
     submit.disabled = false;

@@ -109,23 +109,47 @@ test('a changed or different file is refused instead of overwritten', async () =
   await assert.rejects(proposeToFileText(ruleFile(), form({ value: 'x' }), context, expected), /Enter dollars/);
 });
 
-test('real rules: every value rule accepts a proposal and rewrites to a file that differs only by the new version', async () => {
+// The lines of a rule file outside its "versions" array, which a proposal must leave byte for byte as they were.
+function outsideVersions(text) {
+  const lines = text.split('\n');
+  const start = lines.indexOf('  "versions": [');
+  const end = lines.findIndex((line, index) => index > start && line.startsWith('  ]'));
+  assert.ok(start >= 0 && end > start, 'the versions array is found');
+  return [...lines.slice(0, start), ...lines.slice(end + 1)].join('\n');
+}
+
+async function everyRuleFile(visit) {
   const { readdirSync } = await import('node:fs');
-  let checked = 0;
   for (const jurisdiction of readdirSync('rules')) {
     for (const program of readdirSync(`rules/${jurisdiction}`)) {
-      for (const name of readdirSync(`rules/${jurisdiction}/${program}`)) {
-        if (checked >= 400) return;
-        const text = readFileSync(`rules/${jurisdiction}/${program}/${name}`, 'utf8');
-        const real = JSON.parse(text);
-        if (whyNotProposable(real) !== null) continue;
-        const last = real.versions.at(-1);
-        const unitText = { cents: '1.00', percent: '1', count: '1', days: '1', months: '1', bool: 'yes', date: '2099-01-01', json: '{}' }[real.unit] ?? 'text';
-        const out = JSON.parse(await proposeToFileText(text, form({ from: '2099-01-01', value: unitText }), context, { id: real.id, versionCount: real.versions.length, lastFrom: last.effective.from }));
-        assert.equal(out.versions.length, real.versions.length + 1, real.id);
-        assert.deepEqual({ ...out, versions: undefined }, { ...real, versions: undefined }, `${real.id}: only versions change`);
-        checked += 1;
-      }
+      for (const name of readdirSync(`rules/${jurisdiction}/${program}`)) visit(`rules/${jurisdiction}/${program}/${name}`);
     }
   }
+}
+
+test('real rules: every one of the rule files rewrites to exactly the same text, escaped backslashes included', async () => {
+  let files = 0;
+  await everyRuleFile((path) => {
+    const text = readFileSync(path, 'utf8');
+    assert.equal(`${JSON.stringify(JSON.parse(text), null, 2)}\n`, text, path);
+    files += 1;
+  });
+  assert.ok(files > 6000);
+});
+
+test('real rules: a proposal for every value rule changes only the versions array, line for line', async () => {
+  const paths = [];
+  await everyRuleFile((path) => paths.push(path));
+  let proposals = 0;
+  for (const path of paths) {
+    const text = readFileSync(path, 'utf8');
+    const real = JSON.parse(text);
+    if (whyNotProposable(real) !== null) continue;
+    const unitText = { cents: '1.00', percent: '1', count: '1', days: '1', months: '1', bool: 'yes', date: '2099-01-01', json: '{}' }[real.unit] ?? 'text';
+    const out = await proposeToFileText(text, form({ from: '2099-01-01', value: unitText }), context, { id: real.id, versionCount: real.versions.length, lastFrom: real.versions.at(-1).effective.from });
+    assert.equal(outsideVersions(out), outsideVersions(text), `${path}: every line outside versions is unchanged`);
+    assert.equal(JSON.parse(out).versions.length, real.versions.length + 1, path);
+    proposals += 1;
+  }
+  assert.ok(proposals > 5000);
 });
