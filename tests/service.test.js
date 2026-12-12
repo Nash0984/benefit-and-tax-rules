@@ -67,6 +67,7 @@ const json = async (res) => ({ status: res.status, body: await res.json(), heade
 test('api: reads, search, rule, explain and evaluate', async () => {
   await withApi(async (base) => {
     assert.deepEqual((await json(await fetch(`${base}/healthz`))).body, { ok: true });
+    assert.equal((await fetch(`${base}/v1///`)).status, 200); // trailing slashes are ignored
     const index = await json(await fetch(`${base}/v1`));
     assert.equal(index.body.rules, service.release().rules);
     assert.equal((await json(await fetch(`${base}/v1/programs`))).body.length, service.listPrograms().length);

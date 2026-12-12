@@ -57,7 +57,9 @@ export function createApi(service, { root = ROOT } = {}) {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
       if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' }); return res.end(); }
-      const path = url.pathname.replace(/\/+$/, '') || '/';
+      let end = url.pathname.length;
+      while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
+      const path = url.pathname.slice(0, end);
       const matching = routes.filter(([, pattern]) => pattern.test(path));
       if (matching.length === 0) return fail(res, 404, 'not_found', 'No such route. GET /v1 lists them.');
       const route = matching.find(([method]) => method === req.method);

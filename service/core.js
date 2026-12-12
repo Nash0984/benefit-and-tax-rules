@@ -16,6 +16,7 @@ export class ServiceError extends Error {
   constructor(status, code, message) { super(message); this.status = status; this.code = code; }
 }
 
+const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
 export const today = () => new Date().toISOString().slice(0, 10);
 
@@ -26,12 +27,12 @@ function day(value) {
 }
 
 function summary(rule) {
-  const froms = rule.versions.map((v) => v.effective.from).sort();
+  const froms = rule.versions.map((v) => v.effective.from).sort(byText);
   const open = rule.versions.some((v) => !v.effective.to);
   return {
     id: rule.id, title: rule.title, program: rule.program, jurisdiction: rule.jurisdiction, kind: rule.kind, unit: rule.unit, period: rule.period,
     versions: rule.versions.length, firstEffective: froms[0] ?? null, ongoing: open,
-    statuses: [...new Set(rule.versions.map((v) => v.status))].sort(),
+    statuses: [...new Set(rule.versions.map((v) => v.status))].sort(byText),
   };
 }
 
