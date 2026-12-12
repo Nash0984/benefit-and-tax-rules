@@ -1,0 +1,128 @@
+{
+  "format": "rule-record/1",
+  "id": "state-eitc.credit.or",
+  "title": "Oregon earned income credit for tax year 2026",
+  "statement": "The Oregon earned income credit for tax year 2026, in cents: 9 percent of the federal credit, or 12 percent with a dependent under age 3. It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. The excess over tax owed is refunded (ORS 315.266(6)).",
+  "program": "earned-income-tax-credit",
+  "agency": "Oregon Department of Revenue",
+  "jurisdiction": "OR",
+  "kind": "computation",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "federal_eitc",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_dependent_under_age_3",
+      "unit": "bool"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "fact": "has_dependent_under_age_3"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 12,
+              "mode": "half-up"
+            },
+            {
+              "op": "pct",
+              "of": {
+                "fact": "federal_eitc"
+              },
+              "rate": 9,
+              "mode": "half-up"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "ORS 315.266(1) (text read 2026-12-12 in DingDuff's copy of the State code; line breaks joined)",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
+          "locator": "315.266(1)",
+          "quote": "(1)(a) In addition to any other credit available for purposes of ORS chapter 316, an eligible resident individual shall be allowed a credit against the tax otherwise due under ORS chapter 316 for the tax year in an amount equal to nine percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "1dabcf86e79eaf6236122325502995089e6393a46d513b7186b8fefa783d7f68",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "ORS 315.266(1)(b) (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
+          "locator": "315.266(1)(b)",
+          "quote": "for a taxpayer with a dependent under the age of three at the close of the tax year, the credit allowed under this section shall be in an amount equal to 12 percent of the earned income credit allowable to the individual for the same tax year under section 32 of the Internal Revenue Code.",
+          "quote_sha256": "5d103618f2d489d25a501be5db8ecb8ed57a8a6edee7e197350f567b123daee7",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "ORS 315.266(6) and note to sec. 6, ch. 880, Oregon Laws 2007 (line breaks joined)",
+          "role": "sets",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors315.html",
+          "locator": "315.266 note",
+          "quote": "Sec. 6. ORS 315.266 applies to tax years beginning before January 1, 2032.",
+          "quote_sha256": "9de17844e6ca7af78aaec7426170c1ab6af1f092931fb16d40d04392c805b079",
+          "retrieved_at": "2026-12-12"
+        }
+      ],
+      "evidence": {
+        "tier": 0,
+        "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_at": "2026-12-12"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Gathered for the screening tool's State earned income credit and TANF answers (2026-12-12).",
+        "ai_drafted": {
+          "model": "claude-opus-5-5",
+          "instructions_sha256": "ffe050e97554e3754fb12310f5c0036c9e599483e5785539134cb28d7b09e46b"
+        }
+      },
+      "notes": "Version covers tax year 2026 only; the law read was in force for that year on 2026-12-12. The excess over tax owed is refunded (ORS 315.266(6))."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Child under 3, $3,000 federal credit: $360",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 300000,
+        "has_dependent_under_age_3": true
+      },
+      "expect": 36000
+    },
+    {
+      "name": "Older children, $3,000 federal credit: $270",
+      "on": "2026-12-31",
+      "facts": {
+        "federal_eitc": 300000,
+        "has_dependent_under_age_3": false
+      },
+      "expect": 27000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "screening-tool/build-tanf-and-state-eitc-screening-rules-2026-12-12.py",
+      "locator": "written 2026-12-12 from the primary texts named in each version"
+    }
+  ]
+}

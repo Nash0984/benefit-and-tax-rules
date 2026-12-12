@@ -344,7 +344,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 449,
+      "ruleCount": 477,
       "jurisdictions": [
         "CA",
         "CO",
@@ -1154,7 +1154,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 852,
+      "ruleCount": 859,
       "jurisdictions": [
         "AK",
         "AL",
