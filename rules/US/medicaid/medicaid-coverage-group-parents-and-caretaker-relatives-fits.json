@@ -11,7 +11,7 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "jurisdiction_covers_group",
+      "fact": "jurisdiction_covers_medicaid_parents_and_caretaker_relatives",
       "unit": "bool"
     },
     {
@@ -64,7 +64,7 @@
       "name": "A father in Pennsylvania living with his 4-year-old",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": true,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
         "x_lives_with_spouse_who_is_caretaker_relative": false,
         "x_is_listed_relative_of_child": true,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -83,7 +83,7 @@
       "name": "A mother in Texas living with her 9-year-old, where the standard is 12%",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": true,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
         "x_lives_with_spouse_who_is_caretaker_relative": false,
         "x_is_listed_relative_of_child": true,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -102,7 +102,7 @@
       "name": "The husband of a grandmother raising her grandchild, who does not take primary responsibility for the child's care",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": true,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
         "x_lives_with_spouse_who_is_caretaker_relative": true,
         "x_is_listed_relative_of_child": true,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -118,10 +118,29 @@
       "expect": true
     },
     {
+      "name": "The spouse of a caretaker relative, with no facts given about the child",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
+        "x_lives_with_spouse_who_is_caretaker_relative": true,
+        "x_is_listed_relative_of_child": true,
+        "x_qualifies_as_caretaker_under_jurisdiction_option": false,
+        "child_lives_with_x": true,
+        "x_has_primary_responsibility_for_child_care": true,
+        "child_age": 4,
+        "child_is_full_time_secondary_student": false,
+        "child_expected_to_finish_school_before_19": false,
+        "jurisdiction_counts_18_year_old_students": true,
+        "child_deprived_of_parental_support": false,
+        "jurisdiction_dropped_deprivation_requirement": true
+      },
+      "expect": true
+    },
+    {
       "name": "An adult in Pennsylvania with no child at home",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": true,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
         "x_lives_with_spouse_who_is_caretaker_relative": false,
         "x_is_listed_relative_of_child": false,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -140,7 +159,7 @@
       "name": "A parent in Pennsylvania living with an 18-year-old high school student finishing before 19",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": true,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
         "x_lives_with_spouse_who_is_caretaker_relative": false,
         "x_is_listed_relative_of_child": true,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -159,7 +178,7 @@
       "name": "A parent in Pennsylvania living only with a 19-year-old",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": true,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": true,
         "x_lives_with_spouse_who_is_caretaker_relative": false,
         "x_is_listed_relative_of_child": true,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -178,7 +197,7 @@
       "name": "A parent where the record gives no standard for the group",
       "on": "2026-12-31",
       "facts": {
-        "jurisdiction_covers_group": false,
+        "jurisdiction_covers_medicaid_parents_and_caretaker_relatives": false,
         "x_lives_with_spouse_who_is_caretaker_relative": false,
         "x_is_listed_relative_of_child": true,
         "x_qualifies_as_caretaker_under_jurisdiction_option": false,
@@ -205,16 +224,17 @@
           "op": "and",
           "args": [
             {
-              "fact": "jurisdiction_covers_group"
+              "fact": "jurisdiction_covers_medicaid_parents_and_caretaker_relatives"
             },
             {
-              "op": "or",
+              "op": "if",
               "args": [
                 {
-                  "ref": "medicaid.caretaker-relative.fits"
-                },
-                {
                   "fact": "x_lives_with_spouse_who_is_caretaker_relative"
+                },
+                true,
+                {
+                  "ref": "medicaid.caretaker-relative.fits"
                 }
               ]
             }
@@ -234,7 +254,7 @@
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code, checked word for word against the official annual CFR (revised as of October 1, 2025) and U.S. Code (2024 edition) on govinfo.gov; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
       "change": {
@@ -246,7 +266,7 @@
           "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
         }
       },
-      "notes": "Reads medicaid.caretaker-relative.fits, which reads medicaid.dependent-child.fits, so its facts include theirs. x_lives_with_spouse_who_is_caretaker_relative covers the spouse who lives with a parent or other caretaker relative. jurisdiction_covers_group is true when the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard for this group, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+      "notes": "Reads medicaid.caretaker-relative.fits, which reads medicaid.dependent-child.fits, so its facts include theirs. x_lives_with_spouse_who_is_caretaker_relative covers the spouse who lives with a parent or other caretaker relative. When it is true the rule answers yes without reading the child's facts, so a screen for the spouse need not ask them. jurisdiction_covers_medicaid_parents_and_caretaker_relatives is true when the medicaid_parents_and_caretaker_relatives field of the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
     }
   ],
   "origin": [

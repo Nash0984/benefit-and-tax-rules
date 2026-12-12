@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "chip.coverage-group.children.fits",
   "title": "A person fits the CHIP group for children (42 CFR 457.310, 457.320)",
-  "statement": "A person fits the CHIP group for children when they are at least the jurisdiction's CHIP starting age, younger than its CHIP ending age and younger than 19, and the jurisdiction gives a CHIP income standard for children.",
+  "statement": "A person fits the CHIP group for children when they are at least the jurisdiction's CHIP starting age, younger than its CHIP ending age and younger than 19, they are not found eligible or potentially eligible for Medicaid, and the jurisdiction gives a CHIP income standard for children.",
   "program": "chip",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "US",
@@ -23,30 +23,36 @@
       "unit": "count"
     },
     {
-      "fact": "jurisdiction_covers_group",
+      "fact": "x_found_eligible_or_potentially_eligible_for_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_covers_chip_children",
       "unit": "bool"
     }
   ],
   "tests": [
     {
-      "name": "A newborn in Pennsylvania",
+      "name": "A newborn in Pennsylvania not eligible for Medicaid",
       "on": "2026-12-31",
       "facts": {
         "age": 0,
         "chip_children_from_age": 0,
         "chip_children_under_age": 19,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": true
     },
     {
-      "name": "An 18-year-old in Pennsylvania",
+      "name": "An 18-year-old in Pennsylvania not eligible for Medicaid",
       "on": "2026-12-31",
       "facts": {
         "age": 18,
         "chip_children_from_age": 0,
         "chip_children_under_age": 19,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": true
     },
@@ -57,9 +63,34 @@
         "age": 19,
         "chip_children_from_age": 0,
         "chip_children_under_age": 19,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": false
+    },
+    {
+      "name": "A 5-year-old in Pennsylvania whose income is at or under the Medicaid standard for children 1 to 5",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 5,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": true,
+        "jurisdiction_covers_chip_children": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A 5-year-old in Pennsylvania whose income is above the Medicaid standard for children 1 to 5",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 5,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
+      },
+      "expect": true
     },
     {
       "name": "A newborn in Florida, where CHIP starts at age 1",
@@ -68,7 +99,8 @@
         "age": 0,
         "chip_children_from_age": 1,
         "chip_children_under_age": 19,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": false
     },
@@ -79,31 +111,46 @@
         "age": 1,
         "chip_children_from_age": 1,
         "chip_children_under_age": 19,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": true
     },
     {
-      "name": "A 1-year-old in California, where the CHIP standard in the table covers children under 2",
+      "name": "A 1-year-old in California, where the CHIP standard covers children under 2 statewide",
       "on": "2026-12-31",
       "facts": {
         "age": 1,
         "chip_children_from_age": 0,
         "chip_children_under_age": 2,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": true
     },
     {
-      "name": "A 2-year-old in California",
+      "name": "A 10-year-old in California outside the three counties, where the app passes the statewide ending age of 2",
       "on": "2026-12-31",
       "facts": {
-        "age": 2,
+        "age": 10,
         "chip_children_from_age": 0,
         "chip_children_under_age": 2,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": false
+    },
+    {
+      "name": "A 10-year-old in one of the three California counties where CHIP covers children up to age 19, where the app passes 19",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 10,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
+      },
+      "expect": true
     },
     {
       "name": "A 5-year-old in Minnesota, which has no separate CHIP standard for children",
@@ -112,7 +159,8 @@
         "age": 5,
         "chip_children_from_age": 0,
         "chip_children_under_age": 19,
-        "jurisdiction_covers_group": false
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": false
       },
       "expect": false
     },
@@ -123,7 +171,8 @@
         "age": 19,
         "chip_children_from_age": 0,
         "chip_children_under_age": 20,
-        "jurisdiction_covers_group": true
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
       },
       "expect": false
     }
@@ -139,7 +188,15 @@
           "op": "and",
           "args": [
             {
-              "fact": "jurisdiction_covers_group"
+              "fact": "jurisdiction_covers_chip_children"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "x_found_eligible_or_potentially_eligible_for_medicaid"
+                }
+              ]
             },
             {
               "op": "ge",
@@ -186,6 +243,15 @@
           "retrieved_at": "2026-12-12"
         },
         {
+          "citation": "42 CFR 457.310(b)(2)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec457-310.xml",
+          "locator": "457.310(b)(2) (CFR annual edition revised as of October 1, 2025; same text in the eCFR, https://www.ecfr.gov/current/title-42/section-457.310)",
+          "quote": "(2) No other coverage standard. A targeted low-income child must not be— (i) Found eligible or potentially eligible for Medicaid under policies of the State plan (determined through either the Medicaid application process or the screening process described at § 457.350), except for eligibility under § 435.214 of this chapter (related to coverage for family planning services);",
+          "quote_sha256": "f78fabd42e2b7b840fe7aa67fb24c3df642b7e006ec91bd4dc94681319bdd05e",
+          "retrieved_at": "2026-12-12"
+        },
+        {
           "citation": "42 CFR 457.320(a)(2)",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4-sec457-320.xml",
@@ -202,11 +268,20 @@
           "quote": "Effective January 1, 2014, the State must apply the financial methodologies set forth in paragraphs (b) through (i) of § 435.603 of this chapter in determining the financial eligibility of all individuals for CHIP.",
           "quote_sha256": "f52e653868279d5b5c9f25151398f8953f9fdbc6040477c32e96015682c4af75",
           "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels (as of December 1, 2023), note 6",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "locator": "Table notes, note 6",
+          "quote": "The Separate CHIP in California covers certain children up to age 2 with incomes up to 317% of the FPL statewide; and it covers children up to age 19 also up to 317% of the FPL in three counties only.",
+          "quote_sha256": "efa302a5fb595485189eefeb527fbdff8f20799edb5800766c209e251c77ca38",
+          "retrieved_at": "2026-12-12"
         }
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code, checked word for word against the official annual CFR (revised as of October 1, 2025) and U.S. Code (2024 edition) on govinfo.gov; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
       "change": {
@@ -218,7 +293,7 @@
           "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
         }
       },
-      "notes": "chip_children_from_age and chip_children_under_age are the fields of the same names in the jurisdiction's medicaid.magi-income-standards record, passed in as facts. Federal law caps CHIP child coverage below age 19 (457.320(a)(2)). A targeted low-income child must also not be eligible for Medicaid (457.310(b)(2)); whoever applies this rule tests Medicaid first. jurisdiction_covers_group is true when the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard for this group, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+      "notes": "chip_children_from_age and chip_children_under_age are the fields of the same names in the jurisdiction's medicaid.magi-income-standards record, passed in as facts. Federal law caps CHIP child coverage below age 19 (457.320(a)(2)). California's CHIP ending age depends on the county: note 6 of CMS's table says CHIP covers children up to age 2 statewide and up to age 19 in three counties. Its record gives the statewide ending age of 2; for a child in one of those three counties the app passes 19. Neither the record nor CMS's table names the counties, so the app takes them from California's own CHIP rules. x_found_eligible_or_potentially_eligible_for_medicaid is true when the child is found eligible or potentially eligible for Medicaid (457.310(b)(2)(i)): the child fits a Medicaid coverage group and passes its income test (medicaid.magi-income-at-or-under-standard), or the agency otherwise finds them eligible. Fitting a Medicaid group by age alone does not count, since CHIP covers children whose income is above the Medicaid standard (457.310(b)(1)). Eligibility only for family planning services under 435.214 does not count either. An app runs the Medicaid test first. Other coverage under a group health plan or health insurance (457.310(b)(2)(ii)) and the exclusions of 457.310(c) are checked by the agency. jurisdiction_covers_chip_children is true when the chip_children field of the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
     }
   ],
   "origin": [
@@ -229,7 +304,7 @@
     },
     {
       "repository": "eCFR and govinfo.gov",
-      "path": "42 CFR 457.310(a), 457.320(a)(2)"
+      "path": "42 CFR 457.310(a), (b)(2), 457.320(a)(2)"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1461,
+  "count": 1476,
   "facts": [
     {
       "id": "a_allot",
@@ -3835,13 +3835,76 @@
       "ruleCount": 3
     },
     {
-      "id": "jurisdiction_covers_group",
+      "id": "jurisdiction_covers_chip_children",
       "unit": "bool",
       "programs": [
-        "chip",
+        "chip"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_chip_pregnant_women",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_adult_group",
+      "unit": "bool",
+      "programs": [
         "medicaid"
       ],
-      "ruleCount": 9
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_children_1_to_5",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_children_6_to_18",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_infants_under_1",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_parents_and_caretaker_relatives",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_pregnant_women",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_covers_medicaid_young_adults_19_and_20",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "jurisdiction_dropped_deprivation_requirement",
@@ -3850,6 +3913,22 @@
         "medicaid"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "jurisdiction_elected_chip_12_month_postpartum_coverage",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "jurisdiction_elected_medicaid_12_month_postpartum_coverage",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "lawful_permanent_resident",
@@ -11512,6 +11591,14 @@
       "ruleCount": 2
     },
     {
+      "id": "x_eligible_for_mandatory_medicaid_group",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "x_enrolled_in_mandatory_medicaid_group",
       "unit": "bool",
       "programs": [
@@ -11568,6 +11655,14 @@
       "ruleCount": 2
     },
     {
+      "id": "x_found_eligible_or_potentially_eligible_for_medicaid",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "x_full_time_student",
       "unit": "bool",
       "programs": [
@@ -11606,6 +11701,15 @@
         "wic"
       ],
       "ruleCount": 4
+    },
+    {
+      "id": "x_is_in_12_month_postpartum_period",
+      "unit": "bool",
+      "programs": [
+        "chip",
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "x_is_in_postpartum_period",
@@ -11689,6 +11793,22 @@
         "wic"
       ],
       "ruleCount": 4
+    },
+    {
+      "id": "x_was_eligible_for_and_received_chip_while_pregnant",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "x_was_eligible_for_and_received_medicaid_while_pregnant",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "y_age",
