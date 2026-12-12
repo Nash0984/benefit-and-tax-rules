@@ -17,7 +17,7 @@
   ],
   "tests": [
     {
-      "name": "Pennsylvania's agency has an approved plan for summer 2026: takes part",
+      "name": "An agency with an approved plan for summer 2026: takes part",
       "on": "2026-07-01",
       "facts": {
         "summer_ebt_agency_has_approved_plan_for_the_summer": true
@@ -25,7 +25,7 @@
       "expect": true
     },
     {
-      "name": "Alaska's State agency has no approved plan for summer 2026: does not take part",
+      "name": "An agency with no approved plan for summer 2026: does not take part",
       "on": "2026-07-01",
       "facts": {
         "summer_ebt_agency_has_approved_plan_for_the_summer": false
