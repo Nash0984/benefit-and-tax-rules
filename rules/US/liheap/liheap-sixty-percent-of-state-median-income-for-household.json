@@ -4246,7 +4246,7 @@
           "instructions_sha256": "219d367cc30b0a1ecb149536d759388c80875b0f4033d2c7e9b3a42c85bde64a"
         }
       },
-      "notes": "jurisdiction_code is a two-letter code from jurisdictions.json. ACF publishes figures for the 50 States, DC and Puerto Rico; any other code gives 0, so the State median income side never sets the limit there. OCS does not calculate sizes over 12; this rule rounds down to the dollar, the way every published figure is rounded. household_size is the LIHEAP household: people living together as one economic unit who buy residential energy in common or pay for it in rent."
+      "notes": "jurisdiction_code is a two-letter code from jurisdictions.json. ACF publishes figures for the 50 States, DC and Puerto Rico; any other code gives 0, so an app first reads liheap.state-median-income-figures-published and says it cannot tell when that is false. OCS does not calculate sizes over 12; this rule rounds down to the dollar, the way every published figure is rounded. household_size is the LIHEAP household: people living together as one economic unit who buy residential energy in common or pay for it in rent."
     }
   ],
   "origin": [
