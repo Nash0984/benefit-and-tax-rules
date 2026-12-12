@@ -22,8 +22,19 @@ function el(tag, attributes = {}, ...children) {
   return node;
 }
 
+// Every request goes to this service's own /v1 routes. A rule id comes from the address bar or from rule data, so it is
+// checked against the id format first, and the final address is checked to stay on this origin under /v1/.
+const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/;
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+function ruleAddress(id, day) {
+  if (!RULE_ID.test(id)) throw new Error('That is not a rule id.');
+  return `/v1/rules/${encodeURIComponent(id)}?on=${DAY.test(day) ? day : today()}`;
+}
+
 async function getJson(path) {
-  const response = await fetch(path);
+  const address = new URL(path, location.origin);
+  if (address.origin !== location.origin || !address.pathname.startsWith('/v1/')) throw new Error('The browser only reads this service.');
+  const response = await fetch(address);
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error?.message ?? `The service answered ${response.status}.`);
   return body;
@@ -85,7 +96,7 @@ async function renderSearch(params) {
   };
   const last = Math.min(offset + PAGE_SIZE, result.total);
   document.getElementById('results').replaceChildren(
-    el('h2', {}, result.total === 0 ? 'No rules match' : `${result.total.toLocaleString('en-US')} rules match`),
+    el('h2', {}, result.total === 0 ? 'No rules match' : `${result.total.toLocaleString('en-US')} ${result.total === 1 ? 'rule matches' : 'rules match'}`),
     result.total === 0 ? '' : el('p', {}, `Showing ${offset + 1} to ${last}.`),
     el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
       el('caption', { class: 'usa-sr-only' }, 'Matching rules'),
@@ -119,7 +130,7 @@ async function readClosure(id, day) {
     const next = queue.shift();
     if (records.has(next)) continue;
     if (records.size >= MAX_RULES_READ) throw new Error('This rule reads too many other rules to run here.');
-    const { rule, inForceVersion } = await getJson(`/v1/rules/${encodeURIComponent(next)}?on=${day}`);
+    const { rule, inForceVersion } = await getJson(ruleAddress(next, day));
     records.set(next, rule);
     const version = inForceVersion === null ? null : rule.versions[inForceVersion];
     if (version?.logic) {
@@ -128,7 +139,7 @@ async function readClosure(id, day) {
       reads.refs.forEach((ref) => queue.push(ref));
     }
   }
-  return { records: [...records.values()], facts: [...facts].sort() };
+  return { records: [...records.values()], facts: [...facts].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)) };
 }
 
 const parseFact = (text) => {
@@ -179,8 +190,8 @@ function versionRow(version, index, inForce, unit) {
 }
 
 async function renderRule(id, params) {
-  const day = /^\d{4}-\d{2}-\d{2}$/.test(params.get('on') ?? '') ? params.get('on') : today();
-  const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([getJson(`/v1/rules/${encodeURIComponent(id)}?on=${day}`), loadCatalogs()]);
+  const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
+  const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs()]);
   const dateForm = el('form', { class: 'usa-form', onsubmit: (event) => {
     event.preventDefault();
     location.hash = `#/rule/${encodeURIComponent(id)}?on=${new FormData(dateForm).get('on')}`;
@@ -222,5 +233,5 @@ async function route() {
     else await renderSearch(params);
   } catch (error) { showError(error); }
 }
-addEventListener('hashchange', route);
-route();
+addEventListener('hashchange', () => { void route(); });
+void route();
