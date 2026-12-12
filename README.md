@@ -19,7 +19,7 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`, `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json`, `python3 scripts/check-worked-examples.py` and `node scripts/check-worked-examples.mjs`. All four must pass with zero errors. The last two run every rule's worked examples, through a Python copy of the engine and through the engine apps copy, so the two must agree.
+3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`, `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json`, `python3 scripts/check-worked-examples.py` and `node scripts/check-worked-examples.mjs`. All four must pass with zero errors. The last two run every rule's worked examples, through a Python copy of the engine and through the engine apps copy, so the two must agree. GitHub Actions (`.github/workflows/checks.yml`) runs the same four checks on every pull request and every push to `main`.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
