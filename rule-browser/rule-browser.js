@@ -52,9 +52,10 @@ function formatValue(value, unit) {
 
 let catalogs;
 async function loadCatalogs() {
+  // A failed load is forgotten, so the next navigation tries again.
   catalogs ??= Promise.all([getJson('/v1/programs'), getJson('/v1/jurisdictions'), getJson('/v1/facts')]).then(([programs, jurisdictions, facts]) => ({
     programs, jurisdictions, facts: new Map(facts.map((fact) => [fact.id, fact])),
-  }));
+  })).catch((error) => { catalogs = undefined; throw error; });
   return catalogs;
 }
 
@@ -72,8 +73,9 @@ function select(id, label, options, selected) {
     el('select', { class: 'usa-select', id, name: id }, el('option', { value: '' }, 'Any'), options.map(([value, text]) => el('option', { value, selected: value === selected }, text))));
 }
 
-async function renderSearch(params) {
+async function renderSearch(params, current) {
   const { programs, jurisdictions } = await loadCatalogs();
+  if (!current()) return;
   const query = Object.fromEntries(['q', 'program', 'jurisdiction', 'kind'].map((name) => [name, params.get(name) ?? '']));
   const offset = Math.max(0, Number(params.get('offset')) || 0);
   const form = el('form', { class: 'usa-form usa-form--large', onsubmit: (event) => {
@@ -89,6 +91,7 @@ async function renderSearch(params) {
   show(el('h1', {}, 'Find a rule'), el('p', { class: 'usa-intro' }, 'Every rule has its dated history and the exact words of law behind each version.'), form, el('div', { id: 'results' }, el('p', {}, 'Searching...')));
   const wanted = new URLSearchParams([...Object.entries(query).filter(([, value]) => value !== ''), ['limit', PAGE_SIZE], ['offset', offset]]);
   const result = await getJson(`/v1/rules?${wanted}`);
+  if (!current()) return;
   const link = (rule) => el('a', { href: `#/rule/${encodeURIComponent(rule.id)}`, class: 'usa-link' }, rule.title);
   const pageLink = (label, newOffset) => {
     const next = new URLSearchParams([...Object.entries(query).filter(([, value]) => value !== ''), ['offset', newOffset]]);
@@ -189,9 +192,10 @@ function versionRow(version, index, inForce, unit) {
       item.quote_sha256 ? el('p', { class: 'font-body-2xs' }, 'SHA-256 of the quote: ', el('span', { class: 'rule-id' }, item.quote_sha256)) : ''))));
 }
 
-async function renderRule(id, params) {
+async function renderRule(id, params, current) {
   const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
   const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs()]);
+  if (!current()) return;
   const dateForm = el('form', { class: 'usa-form', onsubmit: (event) => {
     event.preventDefault();
     location.hash = `#/rule/${encodeURIComponent(id)}?on=${new FormData(dateForm).get('on')}`;
@@ -218,20 +222,27 @@ async function renderRule(id, params) {
   if (inForceVersion !== null && versions[inForceVersion].status === 'active') {
     const holder = el('div', {}, el('p', {}, 'Reading the rules this one uses...'));
     app.append(holder);
-    try { holder.replaceChildren(tryThisRule(rule, day, await readClosure(id, day), factCatalog)); } catch (error) { holder.replaceChildren(el('p', {}, error.message)); }
+    try {
+      const closure = await readClosure(id, day);
+      if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog));
+    } catch (error) { if (current()) holder.replaceChildren(el('p', {}, error.message)); }
   }
 }
 
 // ---- Routing ---------------------------------------------------------------------------------------------------
 
+// Each navigation gets a number. A page that finishes loading after the person has already moved on does not replace the newer one.
+let navigation = 0;
 async function route() {
+  const token = ++navigation;
+  const current = () => token === navigation;
   const [path, query = ''] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
   try {
     const match = /^\/rule\/(.+)$/.exec(path);
-    if (match) await renderRule(decodeURIComponent(match[1]), params);
-    else await renderSearch(params);
-  } catch (error) { showError(error); }
+    if (match) await renderRule(decodeURIComponent(match[1]), params, current);
+    else await renderSearch(params, current);
+  } catch (error) { if (current()) showError(error); }
 }
 addEventListener('hashchange', () => { void route(); });
 void route();
