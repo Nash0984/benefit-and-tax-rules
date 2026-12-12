@@ -36,7 +36,7 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `engine/run-rule.js`; only active versions decide |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
 
-Household facts stay on the person's device when the browser reads rules with `GET` and runs `engine/run-rule.js` itself. The API's CORS answer allows `GET` and `OPTIONS` only, so a web page cannot post facts to `evaluate` from another site. Anything that does call `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+Household facts stay on the person's device when the browser reads rules with `GET` and runs `engine/run-rule.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
 
 ## How to change a rule
 

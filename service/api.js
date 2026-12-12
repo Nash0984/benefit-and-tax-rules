@@ -10,25 +10,37 @@ const ID = '([A-Za-z0-9._-]{1,200})';
 
 function send(res, status, body, headers = {}) {
   const text = typeof body === 'string' ? body : `${JSON.stringify(body)}\n`;
+  // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
+  const cors = res.req?.method === 'GET'
+    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' } : {};
   res.writeHead(status, {
     'content-type': typeof body === 'string' ? 'text/javascript; charset=utf-8' : 'application/json; charset=utf-8',
-    'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type',
-    'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
+    ...cors, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
   });
   res.end(text);
 }
 const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message } }, headers);
 
+// The body must be sent as application/json. A page on another site cannot send that type without a preflight,
+// and the OPTIONS answer allows GET only, so the browser refuses it. A text/plain post is refused here as well.
 function readBody(req) {
   return new Promise((resolve, reject) => {
+    const type = (req.headers['content-type'] ?? '').split(';')[0].trim().toLowerCase();
+    if (type !== 'application/json') { req.resume(); reject(new ServiceError(415, 'unsupported_media_type', 'Send the body as application/json.')); return; }
     const chunks = [];
     let size = 0;
+    let refused = false;
     req.on('data', (chunk) => {
       size += chunk.length;
-      if (size > MAX_BODY) { reject(new ServiceError(413, 'body_too_large', `The body is over ${MAX_BODY} bytes.`)); req.destroy(); } else chunks.push(chunk);
+      if (refused) return;
+      if (size > MAX_BODY) { refused = true; chunks.length = 0; reject(new ServiceError(413, 'body_too_large', `The body is over ${MAX_BODY} bytes.`)); } else chunks.push(chunk);
     });
     req.on('end', () => {
-      try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')); } catch { reject(new ServiceError(400, 'bad_json', 'The body is not valid JSON.')); }
+      if (refused) return;
+      let body;
+      try { body = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}'); } catch { reject(new ServiceError(400, 'bad_json', 'The body is not valid JSON.')); return; }
+      if (body === null || typeof body !== 'object' || Array.isArray(body)) reject(new ServiceError(400, 'bad_body', 'The body must be a JSON object.'));
+      else resolve(body);
     });
     req.on('error', reject);
   });

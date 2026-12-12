@@ -42,7 +42,7 @@ test('core: evaluate runs the engine and matches a rule\'s own worked example', 
   assert.equal(result.value, true);
   assert.equal(result.unit, 'bool');
   assert.ok(result.notice.includes('facts you send'));
-  assert.ok(result.explanation.sources.length >= 0);
+  assert.ok(result.explanation.sources.length > 0, 'the explanation cites at least one source');
 });
 
 test('core: bad ids, days, facts and missing facts are refused with a reason', () => {
@@ -78,7 +78,7 @@ test('api: reads, search, rule, explain and evaluate', async () => {
     assert.equal(rule.body.rule.id, CONST);
     const explained = await json(await fetch(`${base}/v1/rules/${CONST}/explain?on=2026-12-12`));
     assert.equal(explained.body.id, CONST);
-    const evaluated = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
+    const evaluated = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
     assert.equal(evaluated.status, 200);
     assert.equal(evaluated.body.value, true);
   });
@@ -93,17 +93,30 @@ test('api: errors carry a status and a code', async () => {
     const wrongMethod = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`));
     assert.equal(wrongMethod.status, 405);
     assert.equal(wrongMethod.headers.get('allow'), 'POST');
-    const badJson = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', body: '{nope' }));
+    const badJson = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{nope' }));
     assert.equal(badJson.body.error.code, 'bad_json');
-    const refused = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', body: JSON.stringify({ facts: {}, on: '2026-12-11' }) }));
+    const refused = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: {}, on: '2026-12-11' }) }));
     assert.equal(refused.status, 422);
-    const huge = await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', body: 'x'.repeat(70 * 1024) }).then((r) => r.status, () => 413);
-    assert.equal(huge, 413);
+    const huge = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: 'x'.repeat(70 * 1024) }));
+    assert.equal(huge.status, 413);
+    assert.equal(huge.body.error.code, 'body_too_large');
+    for (const body of ['null', '[]', '"text"']) {
+      const refusedBody = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body }));
+      assert.equal(refusedBody.status, 400);
+      assert.equal(refusedBody.body.error.code, 'bad_body');
+    }
   });
 });
 
-test('api: browsers may read from any site but not post facts across sites; the engine is served', async () => {
+test('api: a cross-site post is refused and its answer cannot be read by a page; the engine is served', async () => {
   await withApi(async (base) => {
+    const simple = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
+    assert.equal(simple.status, 415); // a text/plain post needs no preflight, so the service itself refuses it
+    assert.equal(simple.headers.get('access-control-allow-origin'), null);
+    const posted = await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) });
+    assert.equal(posted.status, 200);
+    assert.equal(posted.headers.get('access-control-allow-origin'), null);
+    assert.equal((await fetch(`${base}/v1/programs`)).headers.get('access-control-allow-origin'), '*');
     const options = await fetch(`${base}/v1/rules`, { method: 'OPTIONS' });
     assert.equal(options.status, 204);
     assert.equal(options.headers.get('access-control-allow-origin'), '*');
