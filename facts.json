@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1416,
+  "count": 1414,
   "facts": [
     {
       "id": "a_allot",
@@ -3934,14 +3934,6 @@
       "ruleCount": 1
     },
     {
-      "id": "live_together",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "lives_in_another_household",
       "unit": "unspecified",
       "programs": [
@@ -3967,11 +3959,11 @@
     },
     {
       "id": "living_together",
-      "unit": "unspecified",
+      "unit": "bool",
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "m.acted_to_avoid_arrest",
@@ -6509,20 +6501,12 @@
       "ruleCount": 1
     },
     {
-      "id": "purchase_and_prepare_together",
+      "id": "purchase_prepare_food_together",
       "unit": "bool",
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
-    },
-    {
-      "id": "purchase_prepare_food_together",
-      "unit": "unspecified",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "qc.avg_monthly_active_caseload",
