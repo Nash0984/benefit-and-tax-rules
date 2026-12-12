@@ -18,7 +18,7 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py` and `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json`. Both must pass with zero errors.
+3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`, `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json` and `python3 scripts/check-worked-examples.py`. All three must pass with zero errors. The last one runs every rule's worked examples.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
