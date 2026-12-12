@@ -19,7 +19,7 @@
       "unit": "count"
     },
     {
-      "fact": "jurisdiction_covers_group",
+      "fact": "jurisdiction_covers_medicaid_infants_under_1",
       "unit": "bool"
     }
   ],
@@ -30,7 +30,7 @@
       "facts": {
         "age": 0,
         "medicaid_infants_under_age": 1,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_infants_under_1": true
       },
       "expect": true
     },
@@ -40,7 +40,7 @@
       "facts": {
         "age": 1,
         "medicaid_infants_under_age": 1,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_infants_under_1": true
       },
       "expect": false
     },
@@ -50,7 +50,7 @@
       "facts": {
         "age": 1,
         "medicaid_infants_under_age": 2,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_infants_under_1": true
       },
       "expect": true
     },
@@ -60,7 +60,7 @@
       "facts": {
         "age": 2,
         "medicaid_infants_under_age": 2,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_infants_under_1": true
       },
       "expect": false
     },
@@ -70,7 +70,7 @@
       "facts": {
         "age": 0,
         "medicaid_infants_under_age": 1,
-        "jurisdiction_covers_group": false
+        "jurisdiction_covers_medicaid_infants_under_1": false
       },
       "expect": false
     }
@@ -86,7 +86,7 @@
           "op": "and",
           "args": [
             {
-              "fact": "jurisdiction_covers_group"
+              "fact": "jurisdiction_covers_medicaid_infants_under_1"
             },
             {
               "op": "ge",
@@ -133,7 +133,7 @@
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code, checked word for word against the official annual CFR (revised as of October 1, 2025) and U.S. Code (2024 edition) on govinfo.gov; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
       "change": {
@@ -145,7 +145,7 @@
           "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
         }
       },
-      "notes": "medicaid_infants_under_age is the field of the same name in the jurisdiction's medicaid.magi-income-standards record, passed in as a fact. jurisdiction_covers_group is true when the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard for this group, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+      "notes": "medicaid_infants_under_age is the field of the same name in the jurisdiction's medicaid.magi-income-standards record, passed in as a fact. jurisdiction_covers_medicaid_infants_under_1 is true when the medicaid_infants_under_1 field of the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
     }
   ],
   "origin": [

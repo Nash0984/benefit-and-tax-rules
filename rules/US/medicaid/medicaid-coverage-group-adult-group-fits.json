@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.coverage-group.adult-group.fits",
   "title": "A person fits the Medicaid adult group, ages 19 to 64 (42 CFR 435.119)",
-  "statement": "A person fits the Medicaid adult group when they are 19 to 64, not pregnant or postpartum, not entitled to or enrolled in Medicare Part A or B, not enrolled in a mandatory Medicaid group, not raising a child under the specified age who lacks coverage, and the jurisdiction covers the adult group.",
+  "statement": "A person fits the Medicaid adult group when they are 19 to 64, not pregnant or in the 60-day postpartum period, not entitled to or enrolled in Medicare Part A or B, not both eligible for and enrolled in a mandatory Medicaid group, not raising a child under the specified age who lacks coverage, and the jurisdiction covers the adult group.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "US",
@@ -27,6 +27,10 @@
       "unit": "bool"
     },
     {
+      "fact": "x_eligible_for_mandatory_medicaid_group",
+      "unit": "bool"
+    },
+    {
       "fact": "x_enrolled_in_mandatory_medicaid_group",
       "unit": "bool"
     },
@@ -35,7 +39,7 @@
       "unit": "bool"
     },
     {
-      "fact": "jurisdiction_covers_group",
+      "fact": "jurisdiction_covers_medicaid_adult_group",
       "unit": "bool"
     }
   ],
@@ -48,9 +52,10 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": true
     },
@@ -62,9 +67,10 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": true
     },
@@ -76,9 +82,10 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
     },
@@ -90,9 +97,10 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
     },
@@ -104,9 +112,10 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": false
+        "jurisdiction_covers_medicaid_adult_group": false
       },
       "expect": false
     },
@@ -118,9 +127,10 @@
         "x_is_pregnant": true,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
     },
@@ -132,9 +142,40 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": true,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A 30-year-old in Pennsylvania 5 months after giving birth, past the 60-day postpartum period, with no Medicaid",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 30,
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
+        "x_enrolled_in_mandatory_medicaid_group": false,
+        "x_is_caretaker_of_child_without_coverage": false,
+        "jurisdiction_covers_medicaid_adult_group": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A 30-year-old in Pennsylvania 5 months after giving birth, eligible for and enrolled in the pregnant women group through the 12-month postpartum period",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 30,
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": true,
+        "x_enrolled_in_mandatory_medicaid_group": true,
+        "x_is_caretaker_of_child_without_coverage": false,
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
     },
@@ -146,25 +187,57 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": true,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
     },
     {
-      "name": "A 40-year-old in Pennsylvania already enrolled in the parents group",
+      "name": "A 40-year-old in Pennsylvania eligible for and enrolled in the parents group",
       "on": "2026-12-31",
       "facts": {
         "age": 40,
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": true,
         "x_enrolled_in_mandatory_medicaid_group": true,
         "x_is_caretaker_of_child_without_coverage": false,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
+    },
+    {
+      "name": "A 40-year-old parent in Pennsylvania still enrolled in the parents group whose income now exceeds the parents standard",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 40,
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
+        "x_enrolled_in_mandatory_medicaid_group": true,
+        "x_is_caretaker_of_child_without_coverage": false,
+        "jurisdiction_covers_medicaid_adult_group": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A 40-year-old parent in Pennsylvania eligible for the parents group but not enrolled in it",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 40,
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": true,
+        "x_enrolled_in_mandatory_medicaid_group": false,
+        "x_is_caretaker_of_child_without_coverage": false,
+        "jurisdiction_covers_medicaid_adult_group": true
+      },
+      "expect": true
     },
     {
       "name": "A 35-year-old parent in Pennsylvania whose 7-year-old has no coverage",
@@ -174,9 +247,10 @@
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
         "x_entitled_to_or_enrolled_in_medicare": false,
+        "x_eligible_for_mandatory_medicaid_group": false,
         "x_enrolled_in_mandatory_medicaid_group": false,
         "x_is_caretaker_of_child_without_coverage": true,
-        "jurisdiction_covers_group": true
+        "jurisdiction_covers_medicaid_adult_group": true
       },
       "expect": false
     }
@@ -192,7 +266,7 @@
           "op": "and",
           "args": [
             {
-              "fact": "jurisdiction_covers_group"
+              "fact": "jurisdiction_covers_medicaid_adult_group"
             },
             {
               "op": "ge",
@@ -240,7 +314,15 @@
               "op": "not",
               "args": [
                 {
-                  "fact": "x_enrolled_in_mandatory_medicaid_group"
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "x_eligible_for_mandatory_medicaid_group"
+                    },
+                    {
+                      "fact": "x_enrolled_in_mandatory_medicaid_group"
+                    }
+                  ]
                 }
               ]
             },
@@ -286,7 +368,7 @@
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code, checked word for word against the official annual CFR (revised as of October 1, 2025) and U.S. Code (2024 edition) on govinfo.gov; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
       "change": {
@@ -298,7 +380,7 @@
           "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
         }
       },
-      "notes": "A parent who is also in the parents group is in a mandatory group, so x_enrolled_in_mandatory_medicaid_group is true only once they are enrolled there; a screen that has not enrolled anyone passes false. x_is_caretaker_of_child_without_coverage is true when the person is a parent or other caretaker relative living with a dependent child under 19 (or the higher age a jurisdiction elected under 435.222 by March 23, 2010) who has no Medicaid, CHIP or other minimum essential coverage (435.119(c)). \"Pregnant\" counts the postpartum period, as 435.4 defines a pregnant woman. jurisdiction_covers_group is true when the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard for this group, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+      "notes": "435.119(b)(4) leaves out only a person who is both eligible for and enrolled in a mandatory group under subpart B of part 435, such as parents and other caretaker relatives (435.110) or pregnant women (435.116). x_eligible_for_mandatory_medicaid_group is true when the person fits such a group and passes its income test; x_enrolled_in_mandatory_medicaid_group is true when they are enrolled in one. A screen that has not enrolled anyone passes x_enrolled_in_mandatory_medicaid_group false. x_is_caretaker_of_child_without_coverage is true when the person is a parent or other caretaker relative living with a dependent child under 19 (or the higher age a jurisdiction elected under 435.222 by March 23, 2010) who has no Medicaid, CHIP or other minimum essential coverage (435.119(c)). \"Pregnant\" counts the 60-day postpartum period, as 435.4 defines a pregnant woman (x_is_in_postpartum_period). The optional 12-month postpartum period of section 1902(e)(16) of the Social Security Act does not make a person pregnant; a person kept on Medicaid through it is left out by 435.119(b)(4) when that coverage is a mandatory group. jurisdiction_covers_medicaid_adult_group is true when the medicaid_adult_group field of the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
     }
   ],
   "origin": [

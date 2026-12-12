@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "chip.coverage-group.pregnant-women.fits",
   "title": "A person fits the CHIP group for pregnant women (Social Security Act 2112, 42 U.S.C. 1397ll)",
-  "statement": "A person fits the CHIP group for pregnant women when they are pregnant or in the postpartum period and the jurisdiction gives a CHIP income standard for pregnant women.",
+  "statement": "A person fits the CHIP group for pregnant women when the jurisdiction gives a CHIP income standard for pregnant women, they are not found eligible for Medicaid, and they are pregnant, in the 60-day postpartum period, or in the 12-month postpartum period after having CHIP while pregnant where the jurisdiction elected 12 months.",
   "program": "chip",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "US",
@@ -19,7 +19,23 @@
       "unit": "bool"
     },
     {
-      "fact": "jurisdiction_covers_group",
+      "fact": "x_is_in_12_month_postpartum_period",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_was_eligible_for_and_received_chip_while_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_elected_chip_12_month_postpartum_coverage",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_found_eligible_or_potentially_eligible_for_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_covers_chip_pregnant_women",
       "unit": "bool"
     }
   ],
@@ -30,7 +46,11 @@
       "facts": {
         "x_is_pregnant": true,
         "x_is_in_postpartum_period": false,
-        "jurisdiction_covers_group": true
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
       },
       "expect": true
     },
@@ -40,7 +60,11 @@
       "facts": {
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": true,
-        "jurisdiction_covers_group": true
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
       },
       "expect": true
     },
@@ -50,7 +74,67 @@
       "facts": {
         "x_is_pregnant": false,
         "x_is_in_postpartum_period": false,
-        "jurisdiction_covers_group": true
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A pregnant woman in Virginia found eligible for Medicaid",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": true,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": true,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A woman 5 months after giving birth who had CHIP while pregnant, where the jurisdiction elected 12 months",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": true,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": true
+    },
+    {
+      "name": "The same woman where the jurisdiction did not elect 12 months",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": true,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": false,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A woman 5 months after giving birth who did not have CHIP while pregnant",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
       },
       "expect": false
     },
@@ -60,7 +144,11 @@
       "facts": {
         "x_is_pregnant": true,
         "x_is_in_postpartum_period": false,
-        "jurisdiction_covers_group": false
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": false
       },
       "expect": false
     }
@@ -76,7 +164,15 @@
           "op": "and",
           "args": [
             {
-              "fact": "jurisdiction_covers_group"
+              "fact": "jurisdiction_covers_chip_pregnant_women"
+            },
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "x_found_eligible_or_potentially_eligible_for_medicaid"
+                }
+              ]
             },
             {
               "op": "or",
@@ -86,6 +182,20 @@
                 },
                 {
                   "fact": "x_is_in_postpartum_period"
+                },
+                {
+                  "op": "and",
+                  "args": [
+                    {
+                      "fact": "x_is_in_12_month_postpartum_period"
+                    },
+                    {
+                      "fact": "x_was_eligible_for_and_received_chip_while_pregnant"
+                    },
+                    {
+                      "fact": "jurisdiction_elected_chip_12_month_postpartum_coverage"
+                    }
+                  ]
                 }
               ]
             }
@@ -104,11 +214,74 @@
         },
         {
           "citation": "42 U.S.C. 1397ll(d)(2)(A) (Social Security Act 2112(d)(2)(A))",
-          "role": "explains",
+          "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397ll.htm",
           "locator": "1397ll(d)(2)(A)",
           "quote": "during pregnancy and through the end of the month in which the 60-day period",
           "quote_sha256": "5a85efbc22f5092ed7beeb65acaff0afe57fbf5786cc1668c095dec030097d57",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1397ll(d)(2)(A) (Social Security Act 2112(d)(2)(A))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397ll.htm",
+          "locator": "1397ll(d)(2)(A)",
+          "quote": "in the case that subparagraph (A) of section 1396a(e)(16) of this title applies to the State child health plan (or waiver of such plan), pursuant to section 1397gg(e)(1) of this title, the 12-month period",
+          "quote_sha256": "92c688e8e4c2d6924dc537280f2876864373d8f39b37579e0d4a65a33010d1f6",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1397ll(d)(2)(C) (Social Security Act 2112(d)(2)(C))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397ll.htm",
+          "locator": "1397ll(d)(2)(C)",
+          "quote": "(C) who satisfies the requirements of paragraphs (1)(A), (1)(C), (2), and (3) of section 1397jj(b) of this title in the same manner as a child applying for child health assistance would have to satisfy such requirements.",
+          "quote_sha256": "848b5788d7e6213b71641a759e256061bcdbe67b22d15cdd772171b7df388d2f",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1397jj(b)(1)(C) (Social Security Act 2110(b)(1)(C))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397jj.htm",
+          "locator": "1397jj(b)(1)(C)",
+          "quote": "(C) who is not found to be eligible for medical assistance under subchapter XIX",
+          "quote_sha256": "10595dbc2c2377648ce8a50f83d37cb20980d8068d2a8114d6163455cfcfb6a4",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1397gg(e)(1)(J) (Social Security Act 2107(e)(1)(J))",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXXI-sec1397gg.htm",
+          "locator": "1397gg(e)(1)(J)",
+          "quote": "Paragraphs (5) and (16) of section 1396a(e) of this title (relating to the State option to provide medical assistance consisting of full benefits during pregnancy and throughout the 12-month postpartum period under subchapter XIX)",
+          "quote_sha256": "c1067ba49ebf625cea9e6c7cf6dbac60bf551595ea16c9918657a8655002e682",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1396a(e)(16)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm",
+          "locator": "1396a(e)(16)(A) (U.S. Code, 2024 edition)",
+          "quote": "At the option of the State, the State plan (or waiver of such State plan) may provide, that an individual who, while pregnant, is eligible for and has received medical assistance under the State plan approved under this subchapter (or a waiver of such plan) (including during a period of retroactive eligibility under subsection (a)(34)) shall, in addition to remaining",
+          "quote_sha256": "fc3ca936e2c69987c6e586090db6ca9e955a9df528b5e5a02297f1fc7eaf261b",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1396a(e)(16)(A)",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm",
+          "locator": "1396a(e)(16)(A) (U.S. Code, 2024 edition)",
+          "quote": "such 60-day period and ending on the last day of the month in which the 12-month period (beginning on the last day of her pregnancy) ends.",
+          "quote_sha256": "3797d06db6cdf66a7138468a93a6237a1ade0b5479b559a6e2ed1fe468b9cd39",
+          "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "42 U.S.C. 1396a(e)(16)(B)",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/USCODE-2024-title42/html/USCODE-2024-title42-chap7-subchapXIX-sec1396a.htm",
+          "locator": "1396a(e)(16)(B) (U.S. Code, 2024 edition)",
+          "quote": "without regard to the basis on which the individual is eligible for medical assistance under the State plan (or waiver)",
+          "quote_sha256": "d5a920dc788e8a44b7f6d05c180308f0a76e69044ea8050a6221648e381de01a",
           "retrieved_at": "2026-12-12"
         },
         {
@@ -123,7 +296,7 @@
       ],
       "evidence": {
         "tier": 0,
-        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code, checked word for word against the official annual CFR (revised as of October 1, 2025) and U.S. Code (2024 edition) on govinfo.gov; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
+        "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
       "change": {
@@ -135,7 +308,7 @@
           "instructions_sha256": "03eec6e26693e1d1d1d8c7be9144653fb850c2f75fb176fbfa17992d1dc7c3f6"
         }
       },
-      "notes": "CMS's chip_pregnant_women column counts both this State plan option and coverage of unborn children from conception under the definition of child in 42 CFR 457.10. The postpartum period runs through the end of the month in which the 60-day period ends, or 12 months where the jurisdiction extended it. jurisdiction_covers_group is true when the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard for this group, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+      "notes": "x_is_in_postpartum_period is the 60-day period of 42 CFR 435.4: from the day the pregnancy ends through the last day of the month in which the 60th day falls. x_is_in_12_month_postpartum_period runs from the day the pregnancy ends through the last day of the month in which the 12-month period ends. It counts only for a person who, while pregnant, was eligible for and received CHIP, and only where the jurisdiction elected the 12-month period (section 1902(e)(16) of the Social Security Act, applied to CHIP by section 2107(e)(1)(J)). x_found_eligible_or_potentially_eligible_for_medicaid is the same fact chip.coverage-group.children.fits reads: 1397ll(d)(2)(C) applies 1397jj(b)(1)(C), which leaves out a woman found eligible for Medicaid. CMS's chip_pregnant_women column counts both this State plan option and coverage of unborn children from conception under the definition of child in 42 CFR 457.10. jurisdiction_covers_chip_pregnant_women is true when the chip_pregnant_women field of the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
     }
   ],
   "origin": [
@@ -146,7 +319,7 @@
     },
     {
       "repository": "eCFR and govinfo.gov",
-      "path": "42 U.S.C. 1397ll(a), (d)(2)"
+      "path": "42 U.S.C. 1397ll(a), (d)(2), 1397jj(b)(1)(C), 1397gg(e)(1)(J), 1396a(e)(16)"
     }
   ]
 }
