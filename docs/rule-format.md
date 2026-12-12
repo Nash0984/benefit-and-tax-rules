@@ -52,7 +52,7 @@ The engine is neurosymbolic in the same way. The neural side (AI) reads document
 
 ## 4. Logic a solver can check
 
-A rule's logic is an expression tree in JSON: facts, numbers, comparisons (`lt`, `le`, `eq`), arithmetic, `and`, `or`, `not`, percentages with stated rounding, and table lookups. This is the format qc_platform's engine already runs.
+A rule's logic is an expression tree in JSON: facts, numbers, comparisons (`lt`, `le`, `eq`), arithmetic, `and`, `or`, `not`, percentages with stated rounding, and table lookups. This is the format qc_platform's engine already runs, and `engine/run-rule.js` runs it for every app.
 
 Law often states a general rule, then exceptions. The logic says so directly: `cases`, each with a `priority`, a `when`, a `then` and its own `legal_basis`, then a `default`. The highest-priority case whose `when` holds decides. That keeps each exception tied to the paragraph of law that creates it, the way Catala and LegalRuleML handle exceptions.
 
