@@ -1,21 +1,40 @@
 // Read-only HTTP API over rule-lookup/rule-library.js. JSON in and out. Browsers may read any GET from any site, but the CORS
 // answer allows GET and OPTIONS only, so a page cannot send household facts to this service across origins.
 import { createServer } from 'node:http';
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync } from 'node:fs';
+import { extname, join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 import { buildOpenApiDocument } from './openapi.js';
 
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
+// The rule browser's files: every .html, .js, .css, .woff2 and .svg file under rule-browser/, listed once when the server starts.
+// A request is matched against this list and never turned into a file path.
+const PAGE_TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
+function listPages(root) {
+  const found = [];
+  const walk = (folder, url) => {
+    for (const entry of readdirSync(join(root, folder), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
+      if (entry.isDirectory()) { walk(`${folder}/${entry.name}`, `${url}/${entry.name}`); continue; }
+      const type = PAGE_TYPES[extname(entry.name)];
+      if (type) found.push([entry.name === 'index.html' ? url : `${url}/${entry.name}`, `${folder}/${entry.name}`, type]);
+    }
+  };
+  walk('rule-browser', '/rule-browser');
+  return found;
+}
+// The page runs only its own scripts and styles, talks only to this service, and cannot be framed.
+const PAGE_POLICY = "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 function send(res, status, body, headers = {}, version = '') {
-  const text = typeof body === 'string' ? body : `${JSON.stringify(body)}\n`;
+  const isFile = body !== null && typeof body === 'object' && 'file' in body;
+  const text = isFile ? body.file : `${JSON.stringify(body)}\n`;
   // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
   const cors = res.req?.method === 'GET'
     ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version' } : {};
   res.writeHead(status, {
-    'content-type': typeof body === 'string' ? 'text/javascript; charset=utf-8' : 'application/json; charset=utf-8',
+    'content-type': isFile ? body.type : 'application/json; charset=utf-8',
+    ...(isFile && body.type.startsWith('text/html') ? { 'content-security-policy': PAGE_POLICY } : {}),
     ...cors, 'rules-release-version': version, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
   });
   res.end(text);
@@ -53,10 +72,10 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, engine, openApi) {
+function routeTable(service, engine, openApi, pages) {
   return [
     { method: 'GET', path: '/healthz', run: () => ({ ok: true }) },
-    { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({ ...service.release(), endpoints: routes.map((r) => `${r.method} ${r.path}`) }) },
+    { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({ ...service.release(), endpoints: routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`) }) },
     { method: 'GET', path: '/v1/openapi.json', run: () => openApi },
     { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
     { method: 'GET', path: '/v1/jurisdictions', run: () => service.listJurisdictions() },
@@ -68,14 +87,18 @@ function routeTable(service, engine, openApi) {
       const body = await readBody(req, res);
       return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on });
     } },
-    { method: 'GET', path: '/v1/engine.js', run: () => engine },
+    { method: 'GET', path: '/v1/engine.js', run: () => ({ file: engine, type: 'text/javascript; charset=utf-8' }) },
+    // Not part of the API description: the rule browser and the address that sends people to it.
+    { method: 'GET', path: '/', hidden: true, run: () => ({ redirect: '/rule-browser/' }) },
+    ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ file, type }) })),
   ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replace('{id}', ID)}$`) }));
 }
 
 export function createApi(service, { root = ROOT } = {}) {
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
-  const routes = routeTable(service, engine, buildOpenApiDocument({ version }));
+  const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
+  const routes = routeTable(service, engine, buildOpenApiDocument({ version }), pages);
   const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message } }, headers, version);
   const server = createServer(async (req, res) => {
     try {
@@ -89,6 +112,7 @@ export function createApi(service, { root = ROOT } = {}) {
       const route = matching.find((r) => r.method === req.method);
       if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`, { allow: matching.map((r) => r.method).join(', ') });
       const result = await route.run(route.pattern.exec(path), url.searchParams, req, res, routes);
+      if (result?.redirect) { res.writeHead(302, { location: result.redirect, 'rules-release-version': version }); return res.end(); }
       return send(res, 200, result, {}, version);
     } catch (error) {
       if (error instanceof ServiceError) return fail(res, error.status, error.code, error.message);
@@ -96,6 +120,7 @@ export function createApi(service, { root = ROOT } = {}) {
       return fail(res, 500, 'internal', 'Internal error.');
     }
   });
-  server.routes = routes.map((r) => `${r.method} ${r.path}`);
+  server.routes = routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`);
+  server.pageRoutes = routes.filter((r) => r.hidden).map((r) => `${r.method} ${r.path}`);
   return server;
 }

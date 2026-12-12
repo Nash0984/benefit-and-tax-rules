@@ -20,6 +20,7 @@ Each folder is named for what it does.
 | `rule-lookup/` | The library that finds, reads, explains and evaluates rules; the API and MCP server call it |
 | `http-api/` | The read-only HTTP API |
 | `mcp-server/` | The read-only MCP server |
+| `rule-browser/` | The rule browser: a page to search rules, read their history and legal quotes, and try a rule on facts. The HTTP API serves it |
 
 ## Where rules live
 
@@ -53,6 +54,10 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
 | `GET /v1/openapi.json` | | The OpenAPI 3.1 description of every route, built from the release version and checked against the routes by a test |
+
+### The rule browser
+
+Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The page searches rules by words, program, jurisdiction and kind, shows a rule's dated versions with the exact legal quotes and their links, and lets you pick the day. "Try this rule" reads the rule and the rules it uses with `GET`, then runs them in the browser with `/v1/engine.js`, so what you type is not sent anywhere. The page uses the USWDS 3.13.0 stylesheet, with its fonts and the four icons it needs, kept in `rule-browser/vendor/` (see `rule-browser/vendor/uswds/README.txt`). It sets no inline styles, adds all service text to the page as text, and is served with a content security policy that allows only its own files.
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header.
 

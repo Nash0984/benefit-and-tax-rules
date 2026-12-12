@@ -141,7 +141,8 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Static bundle per release | not started | none | Needed for the screener's browser use |
 | Tag `v1.2.0` | not started | none | Package is `1.2.0-pre` |
 | Merged branches | to delete by the user | `claude/eloquent-hypatia-r90ent`, `claude/api-and-mcp-server`, `claude/screaming-architecture`, `claude/openapi-spec` | Proxy blocks deletion |
-| This file | untracked | `handoff-benefit-and-tax-rules.md` in the repo root | Do not commit unless asked |
+| This file | committed (PR #29) | `handoff-benefit-and-tax-rules.md` in the repo root | Keep it current, or remove it when no longer needed |
+| Rule browser | in PR | `rule-browser/`, served by `http-api/` | Search, history with legal quotes, try a rule in the browser; USWDS vendored |
 
 ## 11. Next steps
 1. **Next action:** On the user's go, branch from fresh `main` and add ETag with `If-None-Match` and `304`, and a `docs_url` in every error, to `http-api/`, with tests and the OpenAPI document updated.
@@ -153,6 +154,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 7. Tag `v1.2.0` after review.
 8. Sonar pip fix in `checks.yml` if the user wants it (pin `z3-solver`, install with `--only-binary :all:`).
 9. Trust work: raise the solver-checked share above 1,262 of 6,830 and lift tier 2 and 3 evidence.
+10. Rewire the other repos to read rules from this service or its static bundle (user said it belongs in the plan, not now): jawn_the_younger (its `rules/shared` copy pinned at `6a3c5216879a3ef01fe4bd63d64441a5882d20c7` and its own SNAP rule files behind `src/mcp` and `/rules.html`), tax-benefits-policy-system (seed SQL and rules corpus), JAWNmono1 and jawnarch (`/api/rules` tables and rule admin pages), and the screener in graham-oneill-website. Each needs its own design; they also need the new paths from the folder rename.
 
 ## 12. Open questions ⚠️
 - Start ETag with `304` plus `docs_url` in errors now? (Asked, not yet answered.)
