@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1421,
+  "count": 1441,
   "facts": [
     {
       "id": "a_allot",
@@ -1665,6 +1665,14 @@
       "ruleCount": 2
     },
     {
+      "id": "embryos_or_fetuses_in_utero_in_family",
+      "unit": "count",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 4
+    },
+    {
       "id": "emergency_medical_condition",
       "unit": "bool",
       "programs": [
@@ -1853,6 +1861,14 @@
       "unit": "bool",
       "programs": [
         "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "family_monthly_gross_income_cents",
+      "unit": "cents",
+      "programs": [
+        "wic"
       ],
       "ruleCount": 1
     },
@@ -2999,6 +3015,38 @@
       "ruleCount": 1
     },
     {
+      "id": "household_member_receives_needs_based_veterans_payment",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "household_member_receives_snap",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "household_member_receives_ssi",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "household_member_receives_tanf_assistance",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "household_monthly_magi_cents",
       "unit": "cents",
       "programs": [
@@ -3012,10 +3060,28 @@
       "programs": [
         "chip",
         "federal-poverty-guidelines",
+        "liheap",
         "medicaid",
-        "snap"
+        "snap",
+        "wic"
       ],
-      "ruleCount": 8
+      "ruleCount": 16
+    },
+    {
+      "id": "household_ssi_link_excluded_by_8624_i",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "household_yearly_income_cents",
+      "unit": "cents",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "idTanfCountableMonths",
@@ -3687,6 +3753,14 @@
       "ruleCount": 1
     },
     {
+      "id": "jurisdiction_code",
+      "unit": "code",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "lawful_permanent_resident",
       "unit": "bool",
       "programs": [
@@ -3963,9 +4037,11 @@
       "unit": "bool",
       "programs": [
         "federal-poverty-guidelines",
-        "medicaid"
+        "liheap",
+        "medicaid",
+        "wic"
       ],
-      "ruleCount": 3
+      "ruleCount": 9
     },
     {
       "id": "lives_in_another_household",
@@ -3980,9 +4056,11 @@
       "unit": "bool",
       "programs": [
         "federal-poverty-guidelines",
-        "medicaid"
+        "liheap",
+        "medicaid",
+        "wic"
       ],
-      "ruleCount": 3
+      "ruleCount": 9
     },
     {
       "id": "lives_in_others_household",
@@ -11271,6 +11349,38 @@
       "ruleCount": 2
     },
     {
+      "id": "x_age_in_months",
+      "unit": "count",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_certified_eligible_for_snap",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_certified_or_presumptively_eligible_for_medicaid",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_certified_or_presumptively_eligible_for_tanf",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "x_children_expected_to_deliver",
       "unit": "count",
       "programs": [
@@ -11327,6 +11437,22 @@
       "ruleCount": 2
     },
     {
+      "id": "x_family_certified_eligible_for_tanf",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "x_full_time_student",
       "unit": "bool",
       "programs": [
@@ -11335,12 +11461,29 @@
       "ruleCount": 2
     },
     {
+      "id": "x_is_breastfeeding",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_is_family_member_of_pregnant_woman_and_increase_used",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 4
+    },
+    {
       "id": "x_is_pregnant",
       "unit": "bool",
       "programs": [
-        "medicaid"
+        "medicaid",
+        "wic"
       ],
-      "ruleCount": 3
+      "ruleCount": 9
     },
     {
       "id": "x_is_spouse_or_child_of_claimer",
@@ -11351,12 +11494,36 @@
       "ruleCount": 2
     },
     {
+      "id": "x_months_since_pregnancy_ended",
+      "unit": "count",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "x_parents_expect_to_file_jointly",
       "unit": "bool",
       "programs": [
         "medicaid"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "x_pregnancy_ended",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "x_waives_family_size_increase",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 4
     },
     {
       "id": "y_age",
