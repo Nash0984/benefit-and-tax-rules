@@ -69,7 +69,7 @@ Household facts stay on the person's device when the browser reads rules with `G
 
 Every commit of `main` that passes the checks is published as a release into the Neon project `benefit-and-tax-rules` (Free plan, AWS US East 1, project id `broad-bar-70648853`), and the HTTP API runs as a Cloudflare Worker (Workers Free plan) that reads those releases. Both cost $0 a month. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
 
-How a release is published (`the publish job of .github/workflows/checks.yml`, after `.github/workflows/checks.yml` passes on a push to `main`):
+How a release is published (the `publish` job of `.github/workflows/checks.yml`, after every other check passes on a push to `main`):
 
 1. `rule-publishing/build-release.js` reads the checkout: each rule record, the SHA-256 of `JSON.stringify(record)`, its running view (the record without legal quotes, worked examples and change notes) and that view's SHA-256, the rules it reads, the catalogs and the engine. The manifest lists every rule as `<sha256> <running sha256> <id>`, one line each in id order; the release's manifest SHA-256 is the SHA-256 of that text.
 2. `rule-publishing/publish-release-to-neon.js` inserts the release in one transaction with the `rules_publishing_workflow` login (insert only), stores each distinct record once, then reads the release back and has Postgres recompute every hash. Publishing the same commit again changes nothing.
