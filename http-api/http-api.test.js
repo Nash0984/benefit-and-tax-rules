@@ -30,6 +30,8 @@ test('http api: reads, search, rule, explain and evaluate', async () => {
     assert.ok(found.body.total >= 1);
     const rule = await json(await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`));
     assert.equal(rule.body.rule.id, CONST);
+    assert.match(rule.body.file, /^rules\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/[^/]+\.json$/, 'the rule file path is given');
+    assert.equal(index.body.repository, 'Nash0984/benefit-and-tax-rules');
     const explained = await json(await fetch(`${base}/v1/rules/${CONST}/explain?on=2026-12-12`));
     assert.equal(explained.body.id, CONST);
     const evaluated = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
@@ -133,6 +135,8 @@ test('http api: the rule browser is served from a fixed list of files with a str
     const policy = page.headers.get('content-security-policy');
     assert.match(policy, /default-src 'self'/);
     assert.match(policy, /frame-ancestors 'none'/);
+    assert.match(policy, /connect-src 'self' https:\/\/api\.github\.com;/, 'the only outside address is GitHub\'s API');
+    assert.equal([...policy.matchAll(/https?:\/\/[^\s;]+/g)].length, 1);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     const html = await page.text();
     assert.doesNotMatch(html, /\sstyle=|<style|\sonclick=/, 'the page sets no inline styles or handlers');
