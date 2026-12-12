@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1476,
+  "count": 1493,
   "facts": [
     {
       "id": "a_allot",
@@ -786,12 +786,28 @@
       "ruleCount": 6
     },
     {
+      "id": "child_certified_for_free_or_reduced_price_meals",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "child_deprived_of_parental_support",
       "unit": "bool",
       "programs": [
         "medicaid"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "child_enrolled_in_nslp_or_sbp_participating_school",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "child_expected_to_finish_school_before_19",
@@ -818,12 +834,65 @@
       "ruleCount": 1
     },
     {
+      "id": "child_is_foster_child",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt"
+      ],
+      "ruleCount": 6
+    },
+    {
       "id": "child_is_full_time_secondary_student",
       "unit": "bool",
       "programs": [
         "medicaid"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "child_is_head_start_child",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "child_is_homeless_child",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "child_is_migrant_child",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "child_is_runaway_child",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "child_is_school_aged",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "child_lives_with_x",
@@ -1926,9 +1995,11 @@
       "id": "family_monthly_gross_income_cents",
       "unit": "cents",
       "programs": [
+        "national-school-lunch-program",
+        "summer-ebt",
         "wic"
       ],
-      "ruleCount": 1
+      "ruleCount": 5
     },
     {
       "id": "fdpirEnrolled",
@@ -3081,6 +3152,31 @@
       "ruleCount": 1
     },
     {
+      "id": "household_member_receives_another_means_tested_program_approved_by_the_secretary",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "household_member_receives_fdpir",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "household_member_receives_medicaid",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "household_member_receives_needs_based_veterans_payment",
       "unit": "bool",
       "programs": [
@@ -3092,9 +3188,11 @@
       "id": "household_member_receives_snap",
       "unit": "bool",
       "programs": [
-        "liheap"
+        "liheap",
+        "national-school-lunch-program",
+        "summer-ebt"
       ],
-      "ruleCount": 2
+      "ruleCount": 8
     },
     {
       "id": "household_member_receives_ssi",
@@ -3108,9 +3206,11 @@
       "id": "household_member_receives_tanf_assistance",
       "unit": "bool",
       "programs": [
-        "liheap"
+        "liheap",
+        "national-school-lunch-program",
+        "summer-ebt"
       ],
-      "ruleCount": 2
+      "ruleCount": 8
     },
     {
       "id": "household_monthly_magi_cents",
@@ -3128,10 +3228,12 @@
         "federal-poverty-guidelines",
         "liheap",
         "medicaid",
+        "national-school-lunch-program",
         "snap",
+        "summer-ebt",
         "wic"
       ],
-      "ruleCount": 16
+      "ruleCount": 24
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -4209,9 +4311,11 @@
         "federal-poverty-guidelines",
         "liheap",
         "medicaid",
+        "national-school-lunch-program",
+        "summer-ebt",
         "wic"
       ],
-      "ruleCount": 9
+      "ruleCount": 17
     },
     {
       "id": "lives_in_another_household",
@@ -4228,9 +4332,11 @@
         "federal-poverty-guidelines",
         "liheap",
         "medicaid",
+        "national-school-lunch-program",
+        "summer-ebt",
         "wic"
       ],
-      "ruleCount": 9
+      "ruleCount": 17
     },
     {
       "id": "lives_in_others_household",
@@ -8490,6 +8596,54 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "summer_ebt_agency_approved_to_use_medicaid",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "summer_ebt_agency_has_approved_plan_for_the_summer",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "summer_ebt_agency_has_state_level_data_for_the_childs_program",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "summer_ebt_agency_has_state_level_fdpir_data",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "summer_ebt_agency_has_state_level_tanf_data",
+      "unit": "bool",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "summer_ebt_benefit_area",
+      "unit": "code",
+      "programs": [
+        "summer-ebt"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "summer_period",
