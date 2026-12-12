@@ -6,7 +6,8 @@ Run against a directory of rule-record/1 JSON files:
 
 Checks:
 1. Optional JSON Schema 2020-12 validation when --schema is provided.
-2. Required rule-record/1 structure, unique IDs per jurisdiction, and non-overlapping active dates.
+2. Required rule-record/1 structure, IDs unique across every jurisdiction (the engine finds a rule by id alone),
+   and non-overlapping active dates.
 3. Verbatim SHA-256 quote verification on every legal_basis quote (and Tier 0 primary-quote requirement).
 4. Reference integrity across ref, lookup table, and lookupAddl addl targets (flags underscore/hyphen drift).
 5. Native Python Z3 checks:
@@ -271,10 +272,9 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
         if not isinstance(rid, str) or not rid:
             problems.append(f"{rel}: missing rule id")
             continue
-        key = f"{rid}@{juris}"
-        if key in seen_keys:
-            problems.append(f"{rel}: duplicate id {key} (already in {seen_keys[key]})")
-        seen_keys[key] = rel
+        if rid in seen_keys:
+            problems.append(f"{rel}: duplicate id {rid} (already in {seen_keys[rid]}); a jurisdiction's copy ends in its own code, such as .{str(juris).lower()}")
+        seen_keys[rid] = rel
         rules_by_id[rid] = data
         normalized_map[normalize_id(rid)] = data
         records.append((rel, data))
