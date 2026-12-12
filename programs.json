@@ -210,7 +210,7 @@
     },
     {
       "id": "chip",
-      "ruleCount": 107,
+      "ruleCount": 109,
       "jurisdictions": [
         "AK",
         "AL",
@@ -696,7 +696,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 790,
+      "ruleCount": 801,
       "jurisdictions": [
         "AK",
         "AL",
