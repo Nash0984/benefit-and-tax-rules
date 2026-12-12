@@ -141,6 +141,30 @@
       "expect": false
     },
     {
+      "name": "A 2-year-old in California outside the three counties, where the app passes the statewide ending age of 2",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 2,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 2,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A 2-year-old in one of the three California counties, where the app passes 19",
+      "on": "2026-12-31",
+      "facts": {
+        "age": 2,
+        "chip_children_from_age": 0,
+        "chip_children_under_age": 19,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_children": true
+      },
+      "expect": true
+    },
+    {
       "name": "A 10-year-old in one of the three California counties where CHIP covers children up to age 19, where the app passes 19",
       "on": "2026-12-31",
       "facts": {

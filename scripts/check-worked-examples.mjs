@@ -44,6 +44,7 @@ function runExamples(runBook, id, rule, where) {
 }
 for (const [id, rule] of records) runExamples(book, id, rule, '');
 for (const { rule, where } of sameIdCopies) {
+  if (!rule.tests?.length) continue;
   const copyBook = new RuleBook([...records.values()].map((other) => (other.id === rule.id ? rule : other)), { includeDrafts: true });
   runExamples(copyBook, rule.id, rule, ` (${where})`);
 }
