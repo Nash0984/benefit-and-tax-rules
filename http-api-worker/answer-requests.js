@@ -9,6 +9,8 @@
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page } from '../rule-lookup/rule-answers.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
+import { entityTag, sameEntity } from '../http-api/entity-tags.js';
+import { errorDocsUrl } from '../http-api/error-links.js';
 
 export const DEFAULT_ALLOWED_ORIGINS = ['https://grahamoneill.com', 'https://www.grahamoneill.com', 'https://appliedpolicysystems.com', 'https://www.appliedpolicysystems.com'];
 const MAX_BODY = 64 * 1024;
@@ -47,6 +49,15 @@ function listParam(params, name, pattern, max) {
   const bad = items.find((item) => !pattern.test(item));
   if (bad !== undefined) throw new ServiceError(400, `bad_${name}`, `${name} must be rule ids (or the start of rule ids) separated by commas.`);
   return items;
+}
+
+/** Turns a 200 answer that has an ETag into 304 with no body when the request's If-None-Match names that tag. Any other answer is returned as it is. */
+export function notModifiedFor(request, response) {
+  const tag = response.headers.get('etag');
+  if (response.status !== 200 || !tag || !['GET', 'HEAD'].includes(request.method) || !sameEntity(request.headers.get('if-none-match'), tag)) return response;
+  const headers = new Headers(response.headers);
+  headers.delete('content-type');
+  return new Response(null, { status: 304, headers });
 }
 
 /** Builds the API over `store` (published-rules-in-postgres.js or published-rules-in-memory.js). */
@@ -136,18 +147,22 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
   const corsFor = (request) => {
     const origin = request.headers.get('origin');
     return origin && allowedOrigins.includes(origin)
-      ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version, Rules-Release-Commit', vary: 'Origin' }
+      ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, Rules-Release-Commit, ETag', vary: 'Origin' }
       : { vary: 'Origin' };
   };
-  const respond = (request, result) => {
+  const sha256 = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  // A successful GET answer carries an ETag, the same one for the same body. A caller that sends it back in If-None-Match gets 304 and no body.
+  const respond = async (request, result) => {
+    const etag = result.status === 200 && (request.method === 'GET' || request.method === 'HEAD') && typeof result.body === 'string' ? entityTag(await sha256(result.body)) : null;
     const headers = new Headers({
       'content-type': result.type, 'cache-control': result.cache, 'x-content-type-options': 'nosniff',
+      ...(etag ? { etag } : {}),
       ...(result.release ? { 'rules-release-version': result.release.version, 'rules-release-commit': result.release.commit } : {}),
       ...(request.method === 'GET' ? corsFor(request) : {}),
     });
-    return new Response(result.body, { status: result.status, headers });
+    return notModifiedFor(request, new Response(result.body, { status: result.status, headers }));
   };
-  const fail = (request, status, code, message, extra = {}) => respond(request, { ...json({ error: { code, message } }, { status, cache: 'no-store' }), ...extra });
+  const fail = (request, status, code, message, extra = {}) => respond(request, { ...json({ error: { code, message, docs_url: errorDocsUrl(code) } }, { status, cache: 'no-store' }), ...extra });
 
   async function answer(request) {
     const url = new URL(request.url);
@@ -159,12 +174,12 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     if (!matching.length) return fail(request, 404, 'not_found', 'No such route. GET /v1 lists them.');
     const route = matching.find((r) => r.method === request.method) ?? (request.method === 'HEAD' ? matching.find((r) => r.method === 'GET') : undefined);
     if (!route) {
-      const response = fail(request, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`);
+      const response = await fail(request, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`);
       response.headers.set('allow', matching.map((r) => r.method).join(', '));
       return response;
     }
     try {
-      return respond(request, await route.run(route.pattern.exec(path), url.searchParams, request));
+      return await respond(request, await route.run(route.pattern.exec(path), url.searchParams, request));
     } catch (error) {
       if (error instanceof ServiceError) return fail(request, error.status, error.code, error.message);
       console.error(`internal error: ${error?.stack ?? error}`);

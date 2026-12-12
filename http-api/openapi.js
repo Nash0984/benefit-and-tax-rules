@@ -40,7 +40,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
       title: 'Benefit and tax rules API',
       version,
       description: 'Read-only access to dated benefit and tax rules, with the exact legal quotes behind each version, and a way to run a rule on facts for a day. '
-        + 'Every answer carries the release version in the Rules-Release-Version header. A rule has one version in force on a given day, and only active versions decide outcomes. '
+        + 'Every answer carries the release version in the Rules-Release-Version header. Every successful GET answer carries an ETag: send it back in If-None-Match and an unchanged answer comes back as 304 with no body. Every error carries a code and a docs_url. A rule has one version in force on a given day, and only active versions decide outcomes. '
         + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to the evaluate route reach this service.',
     },
     servers: [{ url: '/' }],
@@ -101,9 +101,14 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
     components: {
       headers: {
         RulesReleaseVersion: { description: 'The release of the rules this service reads, as in package.json.', schema: { type: 'string' } },
+        ETag: { description: 'A tag for this answer\'s body. Send it back in If-None-Match to get 304 while the answer is unchanged.', schema: { type: 'string' } },
         RulesReleaseCommit: { description: 'The commit of main the release was published from (the HTTP API worker only).', schema: { type: 'string' } },
       },
+      parameters: {
+        IfNoneMatch: { name: 'If-None-Match', in: 'header', required: false, description: 'The ETag of an answer you already hold. While it is unchanged the service answers 304 with no body.', schema: { type: 'string' } },
+      },
       responses: {
+        NotModified: { description: 'The answer has not changed since the ETag in If-None-Match. No body.', headers: { ETag: { $ref: '#/components/headers/ETag' } } },
         Error400: { description: 'A parameter or the body is not valid. The code says which.', content: { 'application/json': { schema: ref('Error') } } },
         Error404: { description: 'No such rule, or no version of it in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
         Error413: { description: 'The body is over 65,536 bytes.', content: { 'application/json': { schema: ref('Error') } } },
@@ -112,7 +117,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
         Error422: { description: 'The rule could not run on those facts: a fact is missing or of the wrong type, or no version is in force.', content: { 'application/json': { schema: ref('Error') } } },
       },
       schemas: {
-        Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' } } } } },
+        Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message', 'docs_url'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' }, docs_url: { type: 'string', format: 'uri', description: 'A link to the paragraph of http-api/error-codes.md that explains the code.' } } } } },
         Release: { type: 'object', required: ['name', 'version', 'rules', 'versions', 'programs', 'jurisdictions', 'facts', 'today', 'endpoints'], properties: {
           name: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'], description: 'The GitHub repository the rules live in, as owner/name.' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
           today: { type: 'string', format: 'date' }, endpoints: { type: 'array', items: { type: 'string' } } } },
@@ -149,6 +154,14 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
   if (publishedReleases) {
     Object.assign(document.paths, PUBLISHED_RELEASE_PATHS);
     document.info.description += ' This deployment reads published releases from a database: unversioned routes answer from the newest release, and /v1/releases/{commit}/ routes from one release that never changes.';
+  }
+  // Every GET answer carries an ETag and takes If-None-Match, so each GET route can answer 304.
+  for (const operations of Object.values(document.paths)) {
+    const get = operations.get;
+    if (!get) continue;
+    get.parameters = [...(get.parameters ?? []), { $ref: '#/components/parameters/IfNoneMatch' }];
+    get.responses[200].headers = { ...get.responses[200].headers, ETag: { $ref: '#/components/headers/ETag' } };
+    get.responses[304] = { $ref: '#/components/responses/NotModified' };
   }
   return document;
 }
