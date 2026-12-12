@@ -4,22 +4,22 @@ import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
+import { buildOpenApiDocument } from './openapi.js';
 
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
 
-function send(res, status, body, headers = {}) {
+function send(res, status, body, headers = {}, version = '') {
   const text = typeof body === 'string' ? body : `${JSON.stringify(body)}\n`;
   // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
   const cors = res.req?.method === 'GET'
-    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' } : {};
+    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'access-control-expose-headers': 'Rules-Release-Version' } : {};
   res.writeHead(status, {
     'content-type': typeof body === 'string' ? 'text/javascript; charset=utf-8' : 'application/json; charset=utf-8',
-    ...cors, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
+    ...cors, 'rules-release-version': version, 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', ...headers,
   });
   res.end(text);
 }
-const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message } }, headers);
 
 // The body must be sent as application/json. A page on another site cannot send that type without a preflight,
 // and the OPTIONS answer allows GET only, so the browser refuses it. A text/plain post is refused here as well.
@@ -52,42 +52,50 @@ function readBody(req, res) {
   });
 }
 
-export function createApi(service, { root = ROOT } = {}) {
-  const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
-  const routes = [
-    ['GET', /^\/healthz$/, () => ({ ok: true })],
-    ['GET', /^\/v1$/, () => ({ ...service.release(), endpoints: [
-      'GET /v1/programs', 'GET /v1/jurisdictions', 'GET /v1/facts', 'GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=',
-      'GET /v1/rules/{id}?on=YYYY-MM-DD', 'GET /v1/rules/{id}/explain?on=YYYY-MM-DD', 'POST /v1/rules/{id}/evaluate {"facts":{},"on":"YYYY-MM-DD"}', 'GET /v1/engine.js'] })],
-    ['GET', /^\/v1\/programs$/, () => service.listPrograms()],
-    ['GET', /^\/v1\/jurisdictions$/, () => service.listJurisdictions()],
-    ['GET', /^\/v1\/facts$/, () => service.listFacts()],
-    ['GET', /^\/v1\/rules$/, (m, q) => service.searchRules(Object.fromEntries(q))],
-    ['GET', new RegExp(`^/v1/rules/${ID}$`), (m, q) => service.getRule({ id: m[1], on: q.get('on') ?? undefined })],
-    ['GET', new RegExp(`^/v1/rules/${ID}/explain$`), (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined })],
-    ['POST', new RegExp(`^/v1/rules/${ID}/evaluate$`), async (m, q, req, res) => {
+// The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
+function routeTable(service, engine, openApi) {
+  return [
+    { method: 'GET', path: '/healthz', run: () => ({ ok: true }) },
+    { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({ ...service.release(), endpoints: routes.map((r) => `${r.method} ${r.path}`) }) },
+    { method: 'GET', path: '/v1/openapi.json', run: () => openApi },
+    { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
+    { method: 'GET', path: '/v1/jurisdictions', run: () => service.listJurisdictions() },
+    { method: 'GET', path: '/v1/facts', run: () => service.listFacts() },
+    { method: 'GET', path: '/v1/rules', run: (m, q) => service.searchRules(Object.fromEntries(q)) },
+    { method: 'GET', path: '/v1/rules/{id}', run: (m, q) => service.getRule({ id: m[1], on: q.get('on') ?? undefined }) },
+    { method: 'GET', path: '/v1/rules/{id}/explain', run: (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined }) },
+    { method: 'POST', path: '/v1/rules/{id}/evaluate', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
       return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on });
-    }],
-    ['GET', /^\/v1\/engine\.js$/, () => engine],
-  ];
-  return createServer(async (req, res) => {
+    } },
+    { method: 'GET', path: '/v1/engine.js', run: () => engine },
+  ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replace('{id}', ID)}$`) }));
+}
+
+export function createApi(service, { root = ROOT } = {}) {
+  const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
+  const version = service.release().version;
+  const routes = routeTable(service, engine, buildOpenApiDocument({ version }));
+  const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message } }, headers, version);
+  const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
-      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type' }); return res.end(); }
+      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type', 'rules-release-version': version }); return res.end(); }
       let end = url.pathname.length;
       while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
       const path = url.pathname.slice(0, end);
-      const matching = routes.filter(([, pattern]) => pattern.test(path));
+      const matching = routes.filter((r) => r.pattern.test(path));
       if (matching.length === 0) return fail(res, 404, 'not_found', 'No such route. GET /v1 lists them.');
-      const route = matching.find(([method]) => method === req.method);
-      if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map(([m]) => m).join(' or ')} here.`, { allow: matching.map(([m]) => m).join(', ') });
-      const result = await route[2](route[1].exec(path), url.searchParams, req, res);
-      return send(res, 200, result);
+      const route = matching.find((r) => r.method === req.method);
+      if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`, { allow: matching.map((r) => r.method).join(', ') });
+      const result = await route.run(route.pattern.exec(path), url.searchParams, req, res, routes);
+      return send(res, 200, result, {}, version);
     } catch (error) {
       if (error instanceof ServiceError) return fail(res, error.status, error.code, error.message);
       process.stderr.write(`internal error: ${error.stack ?? error}\n`);
       return fail(res, 500, 'internal', 'Internal error.');
     }
   });
+  server.routes = routes.map((r) => `${r.method} ${r.path}`);
+  return server;
 }

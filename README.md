@@ -52,6 +52,9 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, evidence tier and linked sources that day |
 | `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
+| `GET /v1/openapi.json` | | The OpenAPI 3.1 description of every route, built from the release version and checked against the routes by a test |
+
+Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header.
 
 Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
 

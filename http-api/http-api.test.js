@@ -80,3 +80,44 @@ test('http api: a cross-site post is refused and its answer cannot be read by a 
     assert.match(await engine.text(), /export class RuleBook/);
   });
 });
+
+test('http api: the OpenAPI document lists exactly the routes the server answers', async () => {
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const response = await fetch(`${base}/v1/openapi.json`);
+    assert.equal(response.status, 200);
+    const spec = await response.json();
+    assert.equal(spec.openapi, '3.1.0');
+    assert.equal(spec.info.version, service.release().version);
+    const documented = Object.entries(spec.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`));
+    assert.deepEqual(documented.sort(), [...server.routes].sort());
+    const ids = Object.values(spec.paths).flatMap((item) => Object.values(item).map((operation) => operation.operationId));
+    assert.equal(new Set(ids).size, ids.length, 'operationId values are unique');
+    // Every $ref points at something that exists.
+    const refs = [...JSON.stringify(spec).matchAll(/"\$ref":"#\/([^"]+)"/g)].map((m) => m[1].split('/'));
+    assert.ok(refs.length > 10);
+    for (const parts of refs) assert.ok(parts.reduce((node, key) => node?.[key], spec) !== undefined, `#/${parts.join('/')} resolves`);
+    // The index lists the same routes.
+    assert.deepEqual((await (await fetch(`${base}/v1`)).json()).endpoints, server.routes);
+  } finally { server.close(); server.closeAllConnections(); }
+});
+
+test('http api: every answer carries the release version, errors and preflights included', async () => {
+  await withApi(async (base) => {
+    const version = service.release().version;
+    const answers = [
+      await fetch(`${base}/v1/programs`), await fetch(`${base}/v1/rules/nope`), await fetch(`${base}/nowhere`), await fetch(`${base}/v1/engine.js`),
+      await fetch(`${base}/v1/rules/${TEST}/evaluate`), await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' }),
+      await fetch(`${base}/v1/rules`, { method: 'OPTIONS' }),
+    ];
+    assert.deepEqual(answers.map((r) => r.status), [200, 404, 404, 200, 405, 415, 204]);
+    for (const answer of answers) assert.equal(answer.headers.get('rules-release-version'), version);
+    // A page on another site may read the header from a GET answer, and a POST answer carries no CORS header at all.
+    const crossSite = await fetch(`${base}/v1/programs`, { headers: { origin: 'https://example.org' } });
+    assert.equal(crossSite.headers.get('access-control-expose-headers'), 'Rules-Release-Version');
+    assert.equal(answers[5].headers.get('access-control-expose-headers'), null);
+  });
+});
