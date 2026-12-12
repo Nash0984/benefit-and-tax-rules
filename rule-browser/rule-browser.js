@@ -199,6 +199,9 @@ function versionRow(version, index, inForce, unit) {
 
 // ---- Propose a change ------------------------------------------------------------------------------------------
 
+// Four hex characters that keep two proposals for the same rule and day from sharing a branch name.
+const randomSuffix = () => [...crypto.getRandomValues(new Uint8Array(2))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+
 const VALUE_HINTS = {
   cents: 'In dollars, such as 1,729 or 1729.50. The rule stores whole cents.', percent: 'A number, such as 130.', count: 'A whole number.', days: 'A whole number of days.',
   months: 'A whole number of months.', bool: 'Yes or no.', date: 'YYYY-MM-DD.', json: 'JSON, in the same shape as the current value.',
@@ -243,7 +246,7 @@ function proposeChange(rule, file, repository) {
       const heading = `Propose a new version of ${rule.id} from ${typed.from}`;
       const { url } = await openPullRequest({
         token, repository, path: file, title: heading, message: heading,
-        branch: `rule-edit/${rule.id.slice(0, 60)}-${typed.from}-${Math.random().toString(36).slice(2, 6)}`,
+        branch: `rule-edit/${rule.id.slice(0, 60)}-${typed.from}-${randomSuffix()}`,
         makeText: (text) => proposeToFileText(text, typed, context, { id: rule.id, versionCount: rule.versions.length, lastFrom: last.effective.from }),
         body: `New draft version of \`${rule.id}\` from ${typed.from}, proposed in the rule browser by \`${login}\`.\n\n**Why:** ${typed.reason.trim()}\n\n**Source:** ${typed.citation.trim()}${typed.locator.trim() ? `, ${typed.locator.trim()}` : ''}\n${typed.url.trim()}\n\n**For the reviewer:** the version is a draft with evidence tier 2 (entered, not yet checked). Read the source, check the figure and the quote, then set \`evidence\` to tier 0 with \`verified_by\` and \`verified_at\`, and set the status to \`active\`. The checks on this pull request run the schema, quote hash, solver and worked examples.`,
       });
