@@ -218,6 +218,8 @@ smd_bases = [cfr('273.9(d)(3)', ECFR_2739, Q_D3),
                    CA_ACL, 'California standard medical deduction', Q_CA_SMD, 'excepts'),
              basis('CDSS All County Letter 26-04 (2026-01-15)', CA_ACL, 'actual expenses above $185', Q_CA_TOP, 'excepts')]
 MED_BASE = {'jurisdiction_code': 'CA', 'ed': True, 'medical': 0}
+# California's demonstration project and its figures run to 2029-09-30 (CDSS ACL 26-04).
+SMD_END, SMD_AFTER = '2029-09-30', '2029-10-01'
 write({'id': 'snap.standard-medical-deduction-applies',
        'title': 'SNAP standard medical deduction applies instead of actual medical costs',
        'statement': ('True when a household with an elderly or disabled member lives in a jurisdiction whose standard medical deduction '
@@ -227,10 +229,16 @@ write({'id': 'snap.standard-medical-deduction-applies',
                      'costs of the elderly or disabled members, in cents.'),
        'program': 'snap', 'agency': FNS_AGENCY, 'jurisdiction': 'US', 'kind': 'test', 'unit': 'bool', 'period': 'month',
        'inputs': MED_INPUTS,
-       'versions': [{'effective': {'from': '2024-10-01'}, 'status': 'active', 'logic': {'expr': smd_applies},
+       'versions': [{'effective': {'from': '2024-10-01', 'to': SMD_END}, 'status': 'active', 'logic': {'expr': smd_applies},
                      'legal_basis': smd_bases, 'evidence': EVID, 'change': change(),
                      'notes': ('Only California\'s standard medical deduction is held in the repository. Other jurisdictions with a standard '
-                               'medical deduction need their own figures (rules like snap.state.ca.medical-standard-deduction) and a case here.')}],
+                               'medical deduction need their own figures (rules like snap.state.ca.medical-standard-deduction) and a case here. '
+                               f'Ends {SMD_END}, the last day of California\'s demonstration project and of its figures.')},
+                    {'effective': {'from': SMD_AFTER}, 'status': 'active', 'logic': {'expr': False},
+                     'legal_basis': [cfr('273.9(d)(3)', ECFR_2739, Q_D3)], 'evidence': EVID,
+                     'change': change('After California\'s demonstration project ends, no held standard medical deduction applies, so every '
+                                      'household deducts actual costs over $35 (7 CFR 273.9(d)(3)).'),
+                     'notes': 'Add a case when a jurisdiction\'s standard medical deduction for these dates is held.'}],
        'tests': tests(MED_BASE, [
            ('California, $120 of costs: the $150 standard applies', {'medical': 12000}, True),
            ('California, $185 of costs: the standard applies', {'medical': 18500}, True),
@@ -238,7 +246,9 @@ write({'id': 'snap.standard-medical-deduction-applies',
            ('California, $35 of costs: nothing to deduct', {'medical': 3500}, False),
            ('Pennsylvania, $120 of costs: actual costs', {'jurisdiction_code': 'PA', 'medical': 12000}, False),
            ('California, no elderly or disabled member', {'ed': False, 'medical': 12000}, False),
-       ], '2026-12-12'),
+       ], '2026-12-12') + tests(MED_BASE, [
+           ('California after the demonstration project, $120 of costs: actual costs', {'medical': 12000}, False),
+       ], SMD_AFTER),
        'origin': ORIGIN})
 write({'id': 'snap.medical-deduction',
        'title': 'SNAP medical deduction for a household in a jurisdiction',
@@ -259,7 +269,9 @@ write({'id': 'snap.medical-deduction',
            ('California, $20 of costs: nothing', {'medical': 2000}, 0),
            ('Pennsylvania, $120 of costs: $85', {'jurisdiction_code': 'PA', 'medical': 12000}, 8500),
            ('Pennsylvania, no elderly or disabled member: nothing', {'jurisdiction_code': 'PA', 'ed': False, 'medical': 12000}, 0),
-       ], '2026-12-12'),
+       ], '2026-12-12') + tests(MED_BASE, [
+           ('California after the demonstration project, $120 of costs: $85 actual over $35', {'medical': 12000}, 8500),
+       ], SMD_AFTER),
        'origin': ORIGIN})
 
 # ---------------------------------------------------------------- 3a. FY2027 State figures for New York, New York City and Maryland
@@ -304,8 +316,10 @@ for rid, cents, cite, url, quote, note, title in fy27_updates:
 # allowances (Handbook 560.831) map to the lookup's kinds: Heating to heating-and-cooling (HSUA), Non-heating (two
 # utilities other than heating or cooling) to limited, Limited (one utility that is not a telephone) to each single
 # utility, and Phone to telephone. The FY2026 figures equal FNS's FY 2026 table row for Pennsylvania (857, 488, 128 and
-# 107). The four rules held before this only the October 1, 2001 figures printed in 55 Pa. Code 501.7; those versions are
-# retired here, ending the day before the Handbook's next printed figure.
+# 107). The rules held before this only the October 1, 2001 figures printed in 55 Pa. Code 501.7, open-ended. Those
+# versions stay active for the years their figure is known to hold: the telephone figure until the Handbook's next one
+# (October 2003), and the heating and non-heating figures for federal fiscal year 2002 only, since the Handbook prints
+# none of theirs before October 2004. The years between hold no Pennsylvania figure, so the lookup says none is held.
 PA_APPENDIX = 'https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm'
 PA_SECTION = 'https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_8_Shelter_Utility_Deduction.htm'
 PA_CITE = 'PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)'
@@ -327,9 +341,9 @@ PA_NOTE = ('Read 2026-12-12 through a fetch tool (Parallel web_fetch, page copy 
            'prints each table as "Effective: October 1" of the year with no end date; the end date is the end of the federal '
            'fiscal year, when the next table starts. Columns of the quoted row: household size, standard deduction, Heating, '
            'Non-heating and Limited utility allowances, homeless shelter deduction, dependent care, excess shelter cap, phone.')
-PA_RULES = [  # (rule id, column in the quoted row, kind quote, title, the Handbook's next figure after 2001)
-    ('snap.state.hcsua.pa', 2, 'heating', 'Pennsylvania heating standard utility allowance (HSUA)', '2004-09-30'),
-    ('snap.state.sua.pa', 3, 'non-heating', 'Pennsylvania non-heating standard utility allowance (NHSUA), two utilities other than heating or cooling', '2004-09-30'),
+PA_RULES = [  # (rule id, column in the quoted row, kind quote, title, the last day the 2001 figure is known to hold)
+    ('snap.state.hcsua.pa', 2, 'heating', 'Pennsylvania heating standard utility allowance (HSUA)', '2002-09-30'),
+    ('snap.state.sua.pa', 3, 'non-heating', 'Pennsylvania non-heating standard utility allowance (NHSUA), two utilities other than heating or cooling', '2002-09-30'),
     ('snap.state.sua-single.pa', 4, 'limited', 'Pennsylvania limited standard utility allowance (LSUA), one utility that is not a telephone or heating or cooling', None),
     ('snap.state.phone-allowance.pa', 8, 'phone', 'Pennsylvania telephone allowance', '2003-09-30'),
 ]
@@ -353,13 +367,14 @@ for rid, column, kind, title, old_end in PA_RULES:
         d = {'id': rid, 'title': title, 'statement': title, 'program': 'snap', 'agency': 'Pennsylvania Department of Human Services',
              'jurisdiction': 'PA', 'kind': 'parameter', 'unit': 'cents', 'period': 'none', 'versions': [], 'origin': ORIGIN}
     for v in d['versions']:
-        if v['effective']['from'] == '2001-10-01' and v['status'] == 'active':
-            v['status'] = 'retired'
+        if v['effective']['from'] == '2001-10-01' and 'to' not in v['effective']:
+            # Still active, so a day in its years keeps its figure; it ends where the figure is no longer known to hold.
             v['effective']['to'] = old_end
-            v['notes'] = (f'Retired 2026-12-12. 55 Pa. Code 501.7 prints this October 1, 2001 figure and says later figures are '
-                          f'issued by notice. The SNAP Handbook, Chapter 560 Appendix A ({PA_APPENDIX}), lists the next figure '
-                          f'from October {int(old_end[:4])}, so this version ends {old_end} at the latest; the Handbook prints no '
-                          f'figure for the years between. Earlier note: ' + v.get('notes', ''))
+            known = ('the Handbook\'s telephone table lists $26 from October 2001 and $28 from October 2003'
+                     if kind == 'phone' else 'the Handbook prints no heating or non-heating figure before October 2004, and '
+                     'Pennsylvania reviews the allowances each year (55 Pa. Code 501.7(a)(2)), so only federal fiscal year 2002 is claimed')
+            v['notes'] = (f'Ends {old_end} as of 2026-12-12: {known} (SNAP Handbook, Chapter 560 Appendix A, {PA_APPENDIX}). '
+                          'Days after it and before October 1, 2025 hold no Pennsylvania figure. Earlier note: ' + v.get('notes', ''))
     for fy in (FY26, FY27):
         if not any(v['effective']['from'] == fy[0] for v in d['versions']):
             d['versions'].append(pa_version(fy, rid, column, kind, title))

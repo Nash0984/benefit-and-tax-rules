@@ -18,7 +18,7 @@
         "from": "2001-10-01",
         "to": "2003-09-30"
       },
-      "status": "retired",
+      "status": "active",
       "value": 2600,
       "legal_basis": [
         {
@@ -52,7 +52,7 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Pennsylvania telephone utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
-      "notes": "Retired 2026-12-12. 55 Pa. Code 501.7 prints this October 1, 2001 figure and says later figures are issued by notice. The SNAP Handbook, Chapter 560 Appendix A (https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm), lists the next figure from October 2003, so this version ends 2003-09-30 at the latest; the Handbook prints no figure for the years between. Earlier note: This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+      "notes": "Ends 2003-09-30 as of 2026-12-12: the Handbook's telephone table lists $26 from October 2001 and $28 from October 2003 (SNAP Handbook, Chapter 560 Appendix A, https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm). Days after it and before October 1, 2025 hold no Pennsylvania figure. Earlier note: This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
     },
     {
       "effective": {
