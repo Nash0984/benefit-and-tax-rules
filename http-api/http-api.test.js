@@ -121,3 +121,49 @@ test('http api: every answer carries the release version, errors and preflights 
     assert.equal(answers[5].headers.get('access-control-expose-headers'), null);
   });
 });
+
+test('http api: the rule browser is served from a fixed list of files with a strict content security policy', async () => {
+  await withApi(async (base) => {
+    const root = await fetch(`${base}/`, { redirect: 'manual' });
+    assert.equal(root.status, 302);
+    assert.equal(root.headers.get('location'), '/rule-browser/');
+    const page = await fetch(`${base}/rule-browser/`);
+    assert.equal(page.status, 200);
+    assert.match(page.headers.get('content-type'), /text\/html/);
+    const policy = page.headers.get('content-security-policy');
+    assert.match(policy, /default-src 'self'/);
+    assert.match(policy, /frame-ancestors 'none'/);
+    assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
+    const html = await page.text();
+    assert.doesNotMatch(html, /\sstyle=|<style|\sonclick=/, 'the page sets no inline styles or handlers');
+    // Everything the page and its stylesheet load from this service is there.
+    const assets = [...html.matchAll(/(?:href|src)="(\/rule-browser\/[^"]+)"/g)].map((m) => m[1]);
+    assert.ok(assets.length >= 3);
+    for (const asset of assets) assert.equal((await fetch(`${base}${asset}`)).status, 200, asset);
+    const css = await (await fetch(`${base}/rule-browser/vendor/uswds/uswds.min.css`)).text();
+    const fonts = [...new Set([...css.matchAll(/url\(\.\.\/(fonts\/[^)]+\.woff2)\)/g)].map((m) => m[1]))];
+    assert.equal(fonts.length, 18);
+    for (const font of fonts) {
+      const answer = await fetch(`${base}/rule-browser/vendor/${font}`);
+      assert.equal(answer.status, 200, font);
+      assert.equal(answer.headers.get('content-type'), 'font/woff2');
+      assert.ok((await answer.arrayBuffer()).byteLength > 1000, `${font} has content`);
+    }
+    // Nothing else is reachable: not licence files, not the rest of the repository, not a path out of the folder.
+    for (const path of ['/rule-browser/vendor/uswds/LICENSE.md', '/rule-browser/vendor/uswds/README.txt', '/rule-browser/../package.json', '/rule-browser/%2e%2e/package.json', '/package.json']) {
+      assert.equal((await fetch(`${base}${path}`)).status, 404, path);
+    }
+  });
+});
+
+test('http api: the rule browser reads only the API and the engine it is served with', async () => {
+  const script = await (await (async () => {
+    const server = createApi(service);
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    try { return await fetch(`http://127.0.0.1:${server.address().port}/rule-browser/rule-browser.js`); } finally { server.close(); server.closeAllConnections(); }
+  })()).text();
+  assert.match(script, /from '\/v1\/engine\.js'/);
+  assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|https?:\/\/[a-z]/i, 'no HTML injection, eval or outside address');
+  assert.doesNotMatch(script, /method:\s*'POST'/, 'it never posts facts to the service');
+});

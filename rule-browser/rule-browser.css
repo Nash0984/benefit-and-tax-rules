@@ -1,0 +1,8 @@
+/* Small additions to the USWDS stylesheet. The page sets no inline styles, so its content security policy can forbid them. */
+.rule-quote { margin: 0.5rem 0; padding: 0.5rem 1rem; border-left: 0.25rem solid #005ea2; background: #f0f0f0; font-family: Georgia, serif; }
+.rule-id { font-family: "Roboto Mono", Menlo, Consolas, monospace; font-size: 0.9rem; overflow-wrap: anywhere; }
+.rule-in-force { background: #ecf3ec; }
+.rule-table-wrap { overflow-x: auto; }
+.rule-facts { max-width: 30rem; }
+.rule-result { font-size: 1.5rem; font-weight: bold; }
+.rule-json { white-space: pre-wrap; overflow-wrap: anywhere; }
