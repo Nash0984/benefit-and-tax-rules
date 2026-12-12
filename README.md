@@ -1,8 +1,25 @@
 # Benefit and tax rules
 
-This repository holds the benefit and tax rules every app reads, one file per rule, each with its dated history and the exact words of law behind every version, and the one engine every app runs them with (`engine/run-rule.js`). An app copies a tagged release of the rules and the engine together. A rule or the engine is fixed here once, and every app picks the fix up at its next release.
+This repository holds the benefit and tax rules every app reads, one file per rule, each with its dated history and the exact words of law behind every version, and the one engine every app runs them with (`rule-engine/rule-book.js`). An app copies a tagged release of the rules and the engine together. A rule or the engine is fixed here once, and every app picks the fix up at its next release.
 
-Every rule is neurosymbolic: a plain-language form that people and AI read, and a formal form that the Z3 solver checks. Only the formal form decides an outcome. `docs/rule-format.md` describes the format in full.
+Every rule is neurosymbolic: a plain-language form that people and AI read, and a formal form that the Z3 solver checks. Only the formal form decides an outcome. `rule-format/rule-format.md` describes the format in full.
+
+## Repository layout
+
+Each folder is named for what it does.
+
+| Folder | What it holds |
+|---|---|
+| `rules/` | The rules, one file each: `rules/<jurisdiction>/<program>/<rule>.json` |
+| `example-rules/` | Sample rule files that show the format |
+| `rule-format/` | The rule format (`rule-format.md`) and its JSON Schema |
+| `rule-engine/` | The engine that runs a rule on facts for a day (`rule-book.js`) |
+| `catalogs/` | The lists of programs, jurisdictions and facts, and the script that generates them |
+| `rule-checks/` | The checks every change must pass: file validation, quotes and solver, worked examples |
+| `rule-import/` | The converter that brings rule records from qc_platform into this format |
+| `rule-lookup/` | The library that finds, reads, explains and evaluates rules; the API and MCP server call it |
+| `http-api/` | The read-only HTTP API |
+| `mcp-server/` | The read-only MCP server |
 
 ## Where rules live
 
@@ -10,21 +27,21 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 ## How an app uses these rules
 
-1. Copy the rule files and the `engine/` folder from a tagged release into the app, and record the tag. Do not edit the copies.
+1. Copy the rule files and the `rule-engine/` folder from a tagged release into the app, and record the tag. Do not edit the copies.
 2. Run every rule through the engine: `new RuleBook(records).value(id, facts, day)` gives a rule's answer for the facts on a day, and `explain(id, day)` gives its title, the start of the version in force and its sources. Only active versions decide outcomes. App code turns its own screens into facts and shows the answers; it does not decide eligibility or figures itself.
 3. Load the app's database tables from that same tag.
-4. An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `docs/rule-format.md`).
+4. An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`).
 
 ## Reading the rules from other things: the API and the MCP server
 
-`service/` is a read-only HTTP API and an MCP server over the same rules and the same engine. Both call one core (`service/core.js`), so they give the same answers. They need Node 22 and nothing else (`npm test` runs their tests; there is nothing to install). They read the rule files in this checkout once at start, so a tagged release and its service always agree.
+`http-api/` and `mcp-server/` are a read-only HTTP API and an MCP server over the same rules and the same engine. Both call one library (`rule-lookup/rule-library.js`), so they give the same answers. They need Node 22 and nothing else (`npm test` runs their tests; there is nothing to install). They read the rule files in this checkout once at start, so a tagged release and its service always agree.
 
 | Run | Command |
 |---|---|
-| HTTP API on `http://127.0.0.1:8787` (`PORT` and `HOST` change it) | `npm run api` |
-| MCP server on stdio | `npm run mcp` |
+| HTTP API on `http://127.0.0.1:8787` (`PORT` and `HOST` change it) | `npm run http-api` |
+| MCP server on stdio | `npm run mcp-server` |
 
-MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", "args": ["service/start-mcp.js"], "cwd": "/path/to/this/repo"}}}`.
+MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", "args": ["mcp-server/start.js"], "cwd": "/path/to/this/repo"}}}`.
 
 | HTTP | MCP tool | What it gives |
 |---|---|---|
@@ -33,21 +50,21 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |
 | `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, and the version in force that day |
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, evidence tier and linked sources that day |
-| `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `engine/run-rule.js`; only active versions decide |
+| `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
 
-Household facts stay on the person's device when the browser reads rules with `GET` and runs `engine/run-rule.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
 
 ## How to change a rule
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`, `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json`, `python3 scripts/check-worked-examples.py` and `node scripts/check-worked-examples.mjs`. All four must pass with zero errors. The last two run every rule's worked examples, through a Python copy of the engine and through the engine apps copy, so the two must agree. GitHub Actions (`.github/workflows/checks.yml`) runs the same four checks on every pull request and every push to `main`.
+3. Run `python3 -m pip install -r requirements.txt` once, then `python3 rule-checks/validate-rule-files.py`, `python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json`, `python3 rule-checks/check-worked-examples.py` and `node rule-checks/check-worked-examples.mjs`. All four must pass with zero errors. The last two run every rule's worked examples, through a Python copy of the engine and through the engine apps copy, so the two must agree. GitHub Actions (`.github/workflows/checks.yml`) runs the same four checks on every pull request and every push to `main`.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
 
-On 2026-12-11 (`v1.1.0` plus the primary-source rules below, to be tagged `v1.2.0` after review): **6,597 rules** under `rules/` (6,599 including `examples/`) with **7,235 dated versions**, across **104 programs**, **61 jurisdictions**, and **1,367 facts**; **5,149 primary-source quotes** verified by SHA-256 and **1,209 rules** checked by native Python Z3 with zero errors.
+On 2026-12-11 (`v1.1.0` plus the primary-source rules below, to be tagged `v1.2.0` after review): **6,597 rules** under `rules/` (6,599 including `example-rules/`) with **7,235 dated versions**, across **104 programs**, **61 jurisdictions**, and **1,367 facts**; **5,149 primary-source quotes** verified by SHA-256 and **1,209 rules** checked by native Python Z3 with zero errors.
 
 | Came from | Scope |
 |---|---|

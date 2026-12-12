@@ -1,6 +1,6 @@
 // Starts the HTTP API. PORT (default 8787) and HOST (default 127.0.0.1) choose the address.
-import { loadRuleService } from './core.js';
-import { createApi } from './api.js';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { createApi } from './server.js';
 
 const service = loadRuleService();
 const port = Number(process.env.PORT ?? 8787);

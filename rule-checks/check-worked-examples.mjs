@@ -1,12 +1,12 @@
-// Runs every rule's worked examples (`tests`) through engine/run-rule.js, the engine apps copy, and checks each
-// result against `expect`. scripts/check-worked-examples.py does the same with a separate Python copy, so the two
+// Runs every rule's worked examples (`tests`) through rule-engine/rule-book.js, the engine apps copy, and checks each
+// result against `expect`. rule-checks/check-worked-examples.py does the same with a separate Python copy, so the two
 // engines must agree on every example. Run from the repository root:
-//     node scripts/check-worked-examples.mjs
+//     node rule-checks/check-worked-examples.mjs
 // It exits with 1 and lists every failed example, and prints the count when all pass.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RuleBook, RuleError } from '../engine/run-rule.js';
+import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const records = new Map();

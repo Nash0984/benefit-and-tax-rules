@@ -15,13 +15,13 @@ A rule lives under the jurisdiction that issues it, then its program: `rules/<ju
 | `former_ids` | Ids the rule had before, kept so old references can be traced. A former id is never another rule's id |
 | `title`, `description` | Plain-language name and one or two sentences on what the rule does |
 | `statement` | The rule in plain words, as a person would say it: the plain-language form of section 3 |
-| `program` | A code from `programs.json`, named with the words the regulations use |
+| `program` | A code from `catalogs/programs.json`, named with the words the regulations use |
 | `agency` | The agency that administers the program or issues the rule, such as USDA Food and Nutrition Service or the IRS |
-| `jurisdiction` | A code from `jurisdictions.json`: `US`, a State or territory, a tribal nation, a county or a city. Each jurisdiction names its parents, so a city rule can sit under a county and a State |
+| `jurisdiction` | A code from `catalogs/jurisdictions.json`: `US`, a State or territory, a tribal nation, a county or a city. Each jurisdiction names its parents, so a city rule can sit under a county and a State |
 | `kind` | `parameter` (a figure), `test` (a yes or no check), `computation` (a calculated amount), `deadline`, `gate`, `transition`, `permission` or `validation` |
 | `unit` | `cents`, `percent`, `count`, `days`, `months`, `bool`, `code`, `text`, `date` or `json` |
 | `period` | What one value covers: `month`, `year`, `day` or `none`. A monthly income limit and a yearly credit say so |
-| `inputs` | The facts the logic reads, each named in `facts.json` with its unit |
+| `inputs` | The facts the logic reads, each named in `catalogs/facts.json` with its unit |
 | `authority` | Only when this jurisdiction's rule replaces a rule above it: the kind of authority (State option, waiver, demonstration, jurisdiction-only or federal approval) and the id it replaces |
 | `versions` | The dated history (section 2) |
 | `tests` | Worked examples (section 5) |
@@ -53,7 +53,7 @@ The engine is neurosymbolic in the same way. The neural side (AI) reads document
 
 ## 4. Logic a solver can check
 
-A rule's logic is an expression tree in JSON: facts, numbers, comparisons (`lt`, `le`, `eq`), arithmetic, `and`, `or`, `not`, percentages with stated rounding, and table lookups. This is the format qc_platform's engine already runs, and `engine/run-rule.js` runs it for every app.
+A rule's logic is an expression tree in JSON: facts, numbers, comparisons (`lt`, `le`, `eq`), arithmetic, `and`, `or`, `not`, percentages with stated rounding, and table lookups. This is the format qc_platform's engine already runs, and `rule-engine/rule-book.js` runs it for every app.
 
 Law often states a general rule, then exceptions. The logic says so directly: `cases`, each with a `priority`, a `when`, a `then` and its own `legal_basis`, then a `default`. The highest-priority case whose `when` holds decides. That keeps each exception tied to the paragraph of law that creates it, the way Catala and LegalRuleML handle exceptions.
 
@@ -77,16 +77,16 @@ Each rule carries `tests`: a name, a date, the facts, and the expected result, s
 
 ## 7. Releases
 
-Every merged change is checked by `scripts/check-rules.py`. Releases are tagged with Semantic Versioning: a major release when a field changes meaning, a minor release when rules are added or changed, and a patch release for a fixed typo or broken link. Each app copies one tagged release and loads its database from that same tag.
+Every merged change is checked by `rule-checks/validate-rule-files.py`. Releases are tagged with Semantic Versioning: a major release when a field changes meaning, a minor release when rules are added or changed, and a patch release for a fixed typo or broken link. Each app copies one tagged release and loads its database from that same tag.
 
 ## 8. Shared lists
 
 | File | What it holds |
 |---|---|
-| `programs.json` | Every program code, its name as the regulations use it, and its governing law |
-| `jurisdictions.json` | Every jurisdiction and its parents, starting from qc_platform's list |
-| `facts.json` | Every fact a rule can read, with its unit and plain-language meaning |
-| `schema/rule-record.schema.json` | This format as a JSON Schema, so any tool can check a file |
+| `catalogs/programs.json` | Every program code, its name as the regulations use it, and its governing law |
+| `catalogs/jurisdictions.json` | Every jurisdiction and its parents, starting from qc_platform's list |
+| `catalogs/facts.json` | Every fact a rule can read, with its unit and plain-language meaning |
+| `rule-format/rule-record.schema.json` | This format as a JSON Schema, so any tool can check a file |
 
 ## 9. How each existing source maps into this format
 

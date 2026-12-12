@@ -1,9 +1,9 @@
-// Read-only HTTP API over service/core.js. JSON in and out. Browsers may read any GET from any site, but the CORS
+// Read-only HTTP API over rule-lookup/rule-library.js. JSON in and out. Browsers may read any GET from any site, but the CORS
 // answer allows GET and OPTIONS only, so a page cannot send household facts to this service across origins.
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, ServiceError } from './core.js';
+import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
@@ -53,7 +53,7 @@ function readBody(req, res) {
 }
 
 export function createApi(service, { root = ROOT } = {}) {
-  const engine = readFileSync(join(root, 'engine', 'run-rule.js'), 'utf8');
+  const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const routes = [
     ['GET', /^\/healthz$/, () => ({ ok: true })],
     ['GET', /^\/v1$/, () => ({ ...service.release(), endpoints: [

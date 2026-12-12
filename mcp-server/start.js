@@ -1,6 +1,6 @@
 // Starts the MCP server on stdin and stdout. Logs go to stderr only.
-import { loadRuleService } from './core.js';
-import { createHandler, createLineSplitter, tooLongResponse } from './mcp.js';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { createHandler, createLineSplitter, tooLongResponse } from './server.js';
 
 const service = loadRuleService();
 const handler = createHandler(service);

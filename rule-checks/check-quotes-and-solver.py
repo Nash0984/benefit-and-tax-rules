@@ -2,7 +2,7 @@
 """Publish-time validation and native Z3 contradiction checker for rule-record/1 files.
 
 Run against a directory of rule-record/1 JSON files:
-    .pythonlibs/bin/python scripts/publish-check-rules.py <rules_dir> [--schema <schema.json>] [--json]
+    .pythonlibs/bin/python rule-checks/check-quotes-and-solver.py <rules_dir> [--schema <schema.json>] [--json]
 
 Checks:
 1. Optional JSON Schema 2020-12 validation when --schema is provided.

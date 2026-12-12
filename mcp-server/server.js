@@ -1,6 +1,6 @@
 // MCP server core: newline-delimited JSON-RPC 2.0 for stdio, with no dependencies and no I/O of its own.
-// Every tool is read-only and calls service/core.js, the same core the HTTP API uses.
-import { FACTS_NOTICE, ServiceError } from './core.js';
+// Every tool is read-only and calls rule-lookup/rule-library.js, the same core the HTTP API uses.
+import { FACTS_NOTICE, ServiceError } from '../rule-lookup/rule-library.js';
 
 export const PROTOCOL_VERSION = '2025-06-18';
 export const MAX_LINE_BYTES = 64 * 1024;
