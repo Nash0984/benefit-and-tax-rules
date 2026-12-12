@@ -112,8 +112,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | `http-api-worker/` | Cloudflare Worker (`worker.js`, `wrangler.jsonc`) reading published releases from Neon |
 | `screening-tool/` | the SNAP rules builder script and its copy of the FNS FY2026 utility allowance table |
 
-**Counts measured on 2026-12-12 after PR #34 (validate-rule-files):** 6,833 rules; 7,501 versions; 6,146 quotes. Programs, jurisdictions, facts, solver-checked rules and worked examples were not re-measured after #34: run the checks in this section before quoting them. The line below is history from before #29 and is not for use.
-History (before #29): 
+**Counts measured on 2026-12-12 after PR #34 (validate-rule-files):** 6,833 rules; 7,501 versions; 6,146 quotes. Programs, jurisdictions, facts, solver-checked rules and worked examples were not re-measured after #34: run the checks in this section before quoting them.
 **HTTP routes:** `GET /healthz`, `/v1`, `/v1/openapi.json`, `/v1/programs`, `/v1/jurisdictions`, `/v1/facts`, `/v1/rules` (params program, jurisdiction, kind, q, limit 1 to 200, offset), `/v1/rules/{id}?on=YYYY-MM-DD`, `/v1/rules/{id}/explain?on=`, `POST /v1/rules/{id}/evaluate` (JSON only; body max 64 KiB), `GET /v1/engine.js`. CORS allows GET and OPTIONS only; POST answers carry no CORS header; GET answers expose `Rules-Release-Version`. Errors are `{"error":{"code","message"}}`. Ports: `PORT` default 8787, `HOST` default 127.0.0.1.
 
 **MCP tools (7, all read-only):** `list_programs`, `list_jurisdictions`, `list_facts`, `search_rules`, `get_rule`, `explain_rule`, `evaluate_rule`. Protocol version `2025-06-18`; line limit 65,536 bytes.
