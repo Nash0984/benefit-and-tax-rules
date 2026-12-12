@@ -1,6 +1,6 @@
 # Benefit and tax rules
 
-This repository holds the benefit and tax rules every app reads, one file per rule, each with its dated history and the exact words of law behind every version. It holds rule data only, not app code. An app copies a tagged release of these files. A rule is fixed here once, and every app picks the fix up at its next release.
+This repository holds the benefit and tax rules every app reads, one file per rule, each with its dated history and the exact words of law behind every version, and the one engine every app runs them with (`engine/run-rule.js`). An app copies a tagged release of the rules and the engine together. A rule or the engine is fixed here once, and every app picks the fix up at its next release.
 
 Every rule is neurosymbolic: a plain-language form that people and AI read, and a formal form that the Z3 solver checks. Only the formal form decides an outcome. `docs/rule-format.md` describes the format in full.
 
@@ -10,15 +10,16 @@ Every rule is neurosymbolic: a plain-language form that people and AI read, and 
 
 ## How an app uses these rules
 
-1. Copy the files from a tagged release into the app, and record the tag.
-2. Load the app's database tables from that same tag.
-3. An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `docs/rule-format.md`).
+1. Copy the rule files and the `engine/` folder from a tagged release into the app, and record the tag. Do not edit the copies.
+2. Run every rule through the engine: `new RuleBook(records).value(id, facts, day)` gives a rule's answer for the facts on a day, and `explain(id, day)` gives its title, the start of the version in force and its sources. Only active versions decide outcomes. App code turns its own screens into facts and shows the answers; it does not decide eligibility or figures itself.
+3. Load the app's database tables from that same tag.
+4. An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `docs/rule-format.md`).
 
 ## How to change a rule
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`, `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json` and `python3 scripts/check-worked-examples.py`. All three must pass with zero errors. The last one runs every rule's worked examples.
+3. Run `python3 -m pip install -r requirements.txt` once, then `python3 scripts/check-rules.py`, `python3 scripts/publish-check-rules.py rules --schema schema/rule-record.schema.json`, `python3 scripts/check-worked-examples.py` and `node scripts/check-worked-examples.mjs`. All four must pass with zero errors. The last two run every rule's worked examples, through a Python copy of the engine and through the engine apps copy, so the two must agree.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
