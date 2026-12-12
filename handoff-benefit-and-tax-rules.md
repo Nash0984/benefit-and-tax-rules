@@ -112,8 +112,8 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | `http-api-worker/` | Cloudflare Worker (`worker.js`, `wrangler.jsonc`) reading published releases from Neon |
 | `screening-tool/` | the SNAP rules builder script and its copy of the FNS FY2026 utility allowance table |
 
-**Counts measured on 2026-12-12 after PR #34 (validate-rule-files): 6,833 rules, 7,501 versions, 6,146 quotes. The older figures below are from before #29 and the README is still stale:** 6,830 rules; 7,485 versions in the service release (7,492 in the file check); 104 programs; 61 jurisdictions; 1,503 facts; 6,116 quotes verified; 1,262 rules solver-checked; 801 worked examples passing in both Python and Node engines; 15 `node --test` tests. README still says 6,597 rules, 1,209 solver-checked, 1,367 facts.
-
+**Counts measured on 2026-12-12 after PR #34 (validate-rule-files):** 6,833 rules; 7,501 versions; 6,146 quotes. Programs, jurisdictions, facts, solver-checked rules and worked examples were not re-measured after #34: run the checks in this section before quoting them. The line below is history from before #29 and is not for use.
+History (before #29): 
 **HTTP routes:** `GET /healthz`, `/v1`, `/v1/openapi.json`, `/v1/programs`, `/v1/jurisdictions`, `/v1/facts`, `/v1/rules` (params program, jurisdiction, kind, q, limit 1 to 200, offset), `/v1/rules/{id}?on=YYYY-MM-DD`, `/v1/rules/{id}/explain?on=`, `POST /v1/rules/{id}/evaluate` (JSON only; body max 64 KiB), `GET /v1/engine.js`. CORS allows GET and OPTIONS only; POST answers carry no CORS header; GET answers expose `Rules-Release-Version`. Errors are `{"error":{"code","message"}}`. Ports: `PORT` default 8787, `HOST` default 127.0.0.1.
 
 **MCP tools (7, all read-only):** `list_programs`, `list_jurisdictions`, `list_facts`, `search_rules`, `get_rule`, `explain_rule`, `evaluate_rule`. Protocol version `2025-06-18`; line limit 65,536 bytes.
@@ -168,7 +168,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 6. Generated README counts.
 7. Tag `v1.2.0` after review.
 8. Sonar pip fix in `checks.yml` if the user wants it (pin `z3-solver`, install with `--only-binary :all:`).
-9. Trust work: raise the solver-checked share above 1,262 of 6,830 and lift tier 2 and 3 evidence.
+9. Trust work: raise the solver-checked share above 1,262 solver-checked rules (measured before #29; re-measure first) and lift tier 2 and 3 evidence.
 10. Rewire the other repos to read rules from this service or its static bundle (user said it belongs in the plan, not now): jawn_the_younger (its `rules/shared` copy pinned at `6a3c5216879a3ef01fe4bd63d64441a5882d20c7` and its own SNAP rule files behind `src/mcp` and `/rules.html`), tax-benefits-policy-system (seed SQL and rules corpus), JAWNmono1 and jawnarch (`/api/rules` tables and rule admin pages), and the screener in graham-oneill-website. Each needs its own design; they also need the new paths from the folder rename.
 
 ## 12. Open questions ⚠️
