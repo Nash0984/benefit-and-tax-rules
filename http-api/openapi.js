@@ -127,6 +127,22 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             responses: { 200: json({ type: 'object' }, 'Whether the explanation passed symbolic grounding.'), ...errors(400, 413, 415) },
           },
         },
+        '/v1/microsimulation/caseload': {
+          post: {
+            tags: ['Engine'], summary: 'Run a caseload policy-impact microsimulation', operationId: 'simulateCaseload',
+            description: 'Compares baseline rules against temporary rule overrides across a weighted or unweighted household caseload (up to 500 households). Reports transitions, gainers/losers, monthly and annual fiscal impact, income deciles, and research disclosure.',
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['rules', 'households'], properties: { rules: { type: 'array' }, households: { type: 'array' }, overrides: { type: 'object' }, on: { type: 'string', format: 'date' }, incomeFact: { type: 'string' } } } } } },
+            responses: { 200: json({ type: 'object' }, 'Caseload policy-impact simulation result.'), ...errors(400, 404, 413, 415, 422) },
+          },
+        },
+        '/v1/microsimulation/income-sweep': {
+          post: {
+            tags: ['Engine'], summary: 'Run an income-sweep benefits-cliff and EMTR microsimulation', operationId: 'simulateIncomeSweep',
+            description: 'Evaluates selected rules across an income range (up to 250 steps), computing net resources, Effective Marginal Tax Rates (EMTR), cliff points, benefit desert zones (EMTR > 100%), and optional Area Median Income (AMI) tiers.',
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['rules', 'maxIncome', 'step'], properties: { rules: { type: 'array' }, baseFacts: { type: 'object' }, incomeFact: { type: 'string' }, minIncome: { type: 'integer' }, maxIncome: { type: 'integer' }, step: { type: 'integer' }, on: { type: 'string', format: 'date' }, overrides: { type: 'object' }, areaMedianIncome: { type: 'integer' } } } } } },
+            responses: { 200: json({ type: 'object' }, 'Income-sweep cliff and EMTR simulation result.'), ...errors(400, 404, 413, 415, 422) },
+          },
+        },
       } : {}),
       '/v1/engine.js': {
         get: {

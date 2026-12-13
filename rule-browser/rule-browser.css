@@ -13,3 +13,28 @@
 .jawn__note { display: none; position: absolute; left: 0; top: 100%; z-index: 10; width: 18rem; max-width: 80vw; margin-top: 0.25rem; padding: 0.5rem 0.75rem; font-size: 1rem; font-style: normal; font-weight: normal; letter-spacing: normal; line-height: 1.4; color: #1b1b1b; background: #fff; border: 1px solid #1b1b1b; }
 .jawn:hover .jawn__note, .jawn:focus-within .jawn__note { display: block; }
 .jawn.jawn--dismissed .jawn__note { display: none; }
+
+/* Header navigation & Microsimulation layout (responsive, zero inline styles) */
+.usa-navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.sim-nav { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 600; }
+.sim-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem 1rem; }
+.sim-grid--two { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
+.sim-mono { font-family: "Roboto Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }
+.sim-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.75rem; margin: 1rem 0; }
+.sim-card { padding: 0.75rem 1rem; border: 1px solid #dcdee0; border-radius: 0.25rem; background: #f9f9f9; }
+.sim-card--warn { border-color: #ffbe2e; background: #faf3d1; }
+.sim-card--alert { border-color: #d54309; background: #f4e3db; }
+.sim-card__label { font-size: 0.8rem; color: #565c65; text-transform: uppercase; letter-spacing: 0.03em; }
+.sim-card__value { font-size: 1.35rem; font-weight: 700; margin-top: 0.25rem; }
+.sim-chart-wrap { margin: 1.25rem 0; overflow-x: auto; }
+.sim-chart { width: 100%; max-width: 680px; height: auto; display: block; background: #fff; border: 1px solid #dcdee0; border-radius: 0.25rem; }
+.sim-axis { stroke: #71767a; stroke-width: 1; }
+.sim-axis-label { font-size: 11px; fill: #3d4551; }
+.sim-line-gross { fill: none; stroke: #71767a; stroke-width: 1.5; stroke-dasharray: 4 4; }
+.sim-line-net { fill: none; stroke: #005ea2; stroke-width: 2.5; }
+.sim-dot { fill: #005ea2; }
+.sim-cliff-band { fill: #d54309; fill-opacity: 0.16; }
+.sim-cliff-row { background: #f4e3db; }
+.sim-bar-pos { fill: #005ea2; }
+.sim-bar-neg { fill: #d54309; }

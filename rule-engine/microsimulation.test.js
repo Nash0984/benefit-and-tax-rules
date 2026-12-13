@@ -1,0 +1,120 @@
+// Tests for rule-engine/microsimulation.js (caseload policy-impact and income-sweep benefits-cliff / EMTR).
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { RuleBook } from './rule-book.js';
+import { RESEARCH_DISCLOSURE, SimulationError, simulateCaseload, simulateIncomeSweep } from './microsimulation.js';
+
+const makeRule = (id, version, extra = {}) => ({
+  format: 'rule-record/1',
+  id,
+  title: extra.title ?? id,
+  statement: extra.statement ?? id,
+  program: extra.program ?? 'snap',
+  jurisdiction: extra.jurisdiction ?? 'US',
+  kind: extra.kind ?? 'computation',
+  unit: extra.unit ?? 'cents',
+  period: extra.period ?? 'month',
+  versions: [{
+    effective: { from: '2025-01-01' },
+    status: 'active',
+    legal_basis: [{ citation: 'Test Cite', role: 'sets', url: 'https://example.gov/cite' }],
+    evidence: { tier: 2 },
+    change: { by: 'test', at: '2025-01-01', reason: 'test' },
+    ...version,
+  }],
+  origin: [{ repository: 'test', path: 'test.json' }],
+  ...extra,
+});
+
+function buildDemoBook() {
+  return new RuleBook([
+    makeRule('demo.cap', { value: 200000 }),
+    makeRule('demo.benefit', {
+      // $500/mo benefit if monthlyGrossIncome <= demo.cap, else $0 (hard cliff!)
+      logic: {
+        expr: {
+          op: 'if',
+          args: [
+            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] },
+            50000,
+            0,
+          ],
+        },
+      },
+    }),
+    makeRule('demo.tax', {
+      logic: { expr: { op: 'pct', of: { fact: 'monthlyGrossIncome' }, rate: 10, mode: 'floor' } },
+    }, { program: 'income_tax' }),
+    makeRule('demo.eligible', {
+      unit: 'bool',
+      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] } },
+    }),
+  ]);
+}
+
+test('simulateCaseload computes weighted transitions, fiscal impact, deciles, and disclosure without mutating rules', () => {
+  const book = buildDemoBook();
+  const households = [
+    { id: 'hh1', weight: 10, facts: { monthlyGrossIncome: 150000 } }, // eligible before & after
+    { id: 'hh2', weight: 20, facts: { monthlyGrossIncome: 220000 } }, // newly eligible under reform (cap 250000)
+    { id: 'hh3', weight: 5, facts: { monthlyGrossIncome: 300000 } },  // ineligible before & after
+  ];
+  const res = simulateCaseload(book, {
+    rules: ['demo.benefit'],
+    households,
+    overrides: { 'demo.cap': 250000 },
+    day: '2026-03-01',
+  });
+
+  assert.equal(res.sampleSize, 3);
+  assert.equal(res.weightedHouseholds, 35);
+  assert.equal(res.summary.newlyEligible, 20);
+  assert.equal(res.summary.newlyIneligible, 0);
+  assert.equal(res.summary.gainers, 20);
+  assert.equal(res.summary.losers, 0);
+  assert.equal(res.summary.unchanged, 15);
+  assert.equal(res.summary.affected, 20);
+  // Baseline: 10 * 50000 = 500,000c; Reform: 30 * 50000 = 1,500,000c; Delta = +1,000,000c/mo = +12,000,000c/yr
+  assert.equal(res.fiscalImpact.baselineMonthlyCents, 500000);
+  assert.equal(res.fiscalImpact.reformMonthlyCents, 1500000);
+  assert.equal(res.fiscalImpact.deltaMonthlyCents, 1000000);
+  assert.equal(res.fiscalImpact.deltaAnnualCents, 12000000);
+  assert.equal(res.deciles.length, 10);
+  assert.equal(res.disclosure, RESEARCH_DISCLOSURE);
+  // Confirm original RuleBook was not mutated
+  assert.equal(book.value('demo.cap', {}, '2026-03-01'), 200000);
+});
+
+test('simulateIncomeSweep detects benefit cliff, EMTR > 100% benefit desert, and AMI tiers', () => {
+  const book = buildDemoBook();
+  const sweep = simulateIncomeSweep(book, {
+    rules: ['demo.benefit', 'demo.tax', 'demo.eligible'],
+    minIncome: 150000,
+    maxIncome: 250000,
+    step: 25000,
+    day: '2026-03-01',
+    areaMedianIncome: 500000,
+  });
+
+  assert.equal(sweep.points.length, 5); // 150k, 175k, 200k, 225k, 250k
+  assert.equal(sweep.points[0].amiTier, 'extremely_low'); // 150k / 500k = 30%
+  assert.equal(sweep.points[2].amiTier, 'very_low');      // 200k / 500k = 40%
+  // From 200k -> 225k (+25k income): benefit drops 50k -> 0 (-50k), tax rises 20k -> 22.5k (+2.5k), net drops -27.5k => EMTR = 210%
+  assert.equal(sweep.cliffs.length, 1);
+  assert.equal(sweep.cliffs[0].fromIncomeCents, 200000);
+  assert.equal(sweep.cliffs[0].toIncomeCents, 225000);
+  assert.equal(sweep.cliffs[0].emtrPercent, 210);
+  assert.deepEqual(sweep.cliffs[0].rulesLost, ['demo.benefit', 'demo.eligible']);
+  assert.equal(sweep.benefitDeserts.length, 1);
+  assert.equal(sweep.benefitDeserts[0].peakEmtrPercent, 210);
+  assert.equal(sweep.peakEmtrPercent, 210);
+  assert.equal(sweep.disclosure, RESEARCH_DISCLOSURE);
+});
+
+test('microsimulation rejects invalid inputs cleanly', () => {
+  const book = buildDemoBook();
+  assert.throws(() => simulateCaseload(book, { rules: [], households: [{ facts: {} }], day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateCaseload(book, { rules: ['demo.benefit'], households: [{ weight: -1, facts: {} }], day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 100, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 0, maxIncome: 100000, step: 1, day: '2026-03-01' }), SimulationError);
+});

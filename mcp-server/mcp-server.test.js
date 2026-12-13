@@ -25,6 +25,7 @@ test('mcp server: initialize, ping and the tool list', () => {
   assert.deepEqual(tools.map((t) => t.name), [
     'list_programs', 'list_jurisdictions', 'list_facts', 'search_rules', 'get_rule', 'explain_rule',
     'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
+    'simulate_caseload', 'simulate_income_sweep',
   ]);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
   assert.equal(handler.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
@@ -46,6 +47,24 @@ test('mcp server: tools return text and structured content, and refuse with a re
   const gated = call('verify_explanation', { explanation: 'Denied under 130% FPL.', verification: verified.structuredContent });
   assert.equal(gated.isError, false);
   assert.equal(gated.structuredContent.allowed, true);
+  const simCase = call('simulate_caseload', {
+    rules: ['fr-al-snap-gross-income-130fpl'],
+    households: [{ weight: 5, facts: { monthlyGrossIncome: 200000, federalPovertyLevel: 150000 } }],
+    overrides: { 'fr-al-snap-gross-income-130fpl': { value: true } },
+    on: '2026-03-01',
+  });
+  assert.equal(simCase.isError, false);
+  assert.equal(simCase.structuredContent.summary.newlyEligible, 5);
+  const simSweep = call('simulate_income_sweep', {
+    rules: ['fr-al-snap-gross-income-130fpl'],
+    baseFacts: { federalPovertyLevel: 150000 },
+    minIncome: 150000,
+    maxIncome: 250000,
+    step: 50000,
+    on: '2026-03-01',
+  });
+  assert.equal(simSweep.isError, false);
+  assert.equal(simSweep.structuredContent.cliffs.length, 1);
   const refused = call('get_rule', { id: 'no.such.rule' });
   assert.equal(refused.isError, true);
   assert.match(refused.content[0].text, /unknown_rule/);

@@ -5,6 +5,7 @@
 import { RuleBook } from '/v1/engine.js';
 import { ROLES, buildProposal, proposeToFileText, whyNotProposable } from '/rule-browser/propose-version.js';
 import { loginOf, openPullRequest } from '/rule-browser/github-pull-request.js';
+import { buildMicrosimulationView } from '/rule-browser/microsimulation-view.js';
 
 const app = document.getElementById('app');
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
@@ -324,6 +325,7 @@ async function route() {
   try {
     const match = /^\/rule\/(.+)$/.exec(path);
     if (match) await renderRule(decodeURIComponent(match[1]), params, current);
+    else if (path === '/microsimulation') show(buildMicrosimulationView(today()));
     else await renderSearch(params, current);
   } catch (error) { if (current()) showError(error); }
 }

@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { solveRuleWithZ3, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today } from './rule-answers.js';
 
@@ -163,6 +164,34 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       if (explanation !== undefined && typeof explanation !== 'string') throw new ServiceError(400, 'bad_explanation', 'explanation must be a string.');
       return verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts });
     },
+    /** Caseload policy-impact microsimulation comparing baseline rules against temporary overrides. */
+    simulateCaseload({ rules, households, overrides = {}, on, incomeFact = 'monthlyGrossIncome' } = {}) {
+      const d = day(on);
+      try {
+        return { ...runCaseload(book, { rules, households, overrides, day: d, incomeFact }), notice: FACTS_NOTICE };
+      } catch (error) {
+        if (error instanceof SimulationError) throw new ServiceError(400, 'bad_simulation', error.message);
+        if (error instanceof RuleError) {
+          if (error.code === 'unknown_rule') throw new ServiceError(404, 'unknown_rule', error.message);
+          throw new ServiceError(422, 'rule_refused', error.message);
+        }
+        throw error;
+      }
+    },
+    /** Income-sweep benefits-cliff and Effective Marginal Tax Rate (EMTR) microsimulation. */
+    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'monthlyGrossIncome', minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null } = {}) {
+      const d = day(on);
+      try {
+        return { ...runIncomeSweep(book, { rules, baseFacts, incomeFact, minIncome, maxIncome, step, day: d, overrides, areaMedianIncome }), notice: FACTS_NOTICE };
+      } catch (error) {
+        if (error instanceof SimulationError) throw new ServiceError(400, 'bad_simulation', error.message);
+        if (error instanceof RuleError) {
+          if (error.code === 'unknown_rule') throw new ServiceError(404, 'unknown_rule', error.message);
+          throw new ServiceError(422, 'rule_refused', error.message);
+        }
+        throw error;
+      }
+    },
   };
   return operations;
 }
@@ -203,6 +232,8 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     flipPointRule: (args) => current.flipPointRule(args),
     verifyRule: (args) => current.verifyRule(args),
     verifyExplanation: (args) => current.verifyExplanation(args),
+    simulateCaseload: (args) => current.simulateCaseload(args),
+    simulateIncomeSweep: (args) => current.simulateIncomeSweep(args),
     reload,
     close() {
       closed = true;

@@ -149,6 +149,53 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     });
     assert.equal(gated.status, 200);
     assert.equal(gated.body.allowed, true);
+
+    // Caseload policy-impact microsimulation
+    const caseload = await post('/v1/microsimulation/caseload', {
+      rules: ['fr-al-snap-gross-income-130fpl'],
+      households: [
+        { id: 'h1', weight: 10, facts: { monthlyGrossIncome: 180000, federalPovertyLevel: 150000 } },
+        { id: 'h2', weight: 20, facts: { monthlyGrossIncome: 220000, federalPovertyLevel: 150000 } },
+      ],
+      overrides: {
+        'fr-al-snap-gross-income-130fpl': {
+          logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { op: 'pct', of: { fact: 'federalPovertyLevel' }, rate: 165, mode: 'floor' }] } },
+        },
+      },
+      on: '2026-03-01',
+    });
+    assert.equal(caseload.status, 200);
+    assert.equal(caseload.body.weightedHouseholds, 30);
+    assert.equal(caseload.body.summary.newlyEligible, 20);
+    assert.equal(caseload.body.deciles.length, 10);
+    assert.ok(caseload.body.disclosure.length > 20);
+
+    // Income-sweep benefits-cliff microsimulation
+    const sweep = await post('/v1/microsimulation/income-sweep', {
+      rules: ['fr-al-snap-gross-income-130fpl'],
+      baseFacts: { federalPovertyLevel: 150000 },
+      incomeFact: 'monthlyGrossIncome',
+      minIncome: 150000,
+      maxIncome: 250000,
+      step: 25000,
+      areaMedianIncome: 500000,
+      on: '2026-03-01',
+    });
+    assert.equal(sweep.status, 200);
+    assert.equal(sweep.body.points.length, 5);
+    assert.equal(sweep.body.cliffs.length, 1);
+    assert.deepEqual(sweep.body.cliffs[0].rulesLost, ['fr-al-snap-gross-income-130fpl']);
+
+    // Invalid microsimulation input returns 400 bad_simulation
+    const badSim = await post('/v1/microsimulation/income-sweep', {
+      rules: ['fr-al-snap-gross-income-130fpl'],
+      minIncome: 200000,
+      maxIncome: 100000,
+      step: 10000,
+      on: '2026-03-01',
+    });
+    assert.equal(badSim.status, 400);
+    assert.equal(badSim.body.error.code, 'bad_simulation');
   });
 });
 

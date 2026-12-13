@@ -113,6 +113,24 @@ function routeTable(service, engine, openApi, pages) {
       const body = await readBody(req, res);
       return service.verifyExplanation({ explanation: body.explanation, verification: body.verification, quotedExcerpts: body.quotedExcerpts ?? [] });
     } },
+    { method: 'POST', path: '/v1/microsimulation/caseload', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.simulateCaseload({ rules: body.rules, households: body.households, overrides: body.overrides ?? {}, on: body.on, incomeFact: body.incomeFact ?? 'monthlyGrossIncome' });
+    } },
+    { method: 'POST', path: '/v1/microsimulation/income-sweep', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.simulateIncomeSweep({
+        rules: body.rules,
+        baseFacts: body.baseFacts ?? {},
+        incomeFact: body.incomeFact ?? 'monthlyGrossIncome',
+        minIncome: body.minIncome ?? 0,
+        maxIncome: body.maxIncome,
+        step: body.step,
+        on: body.on,
+        overrides: body.overrides ?? null,
+        areaMedianIncome: body.areaMedianIncome ?? null,
+      });
+    } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
     // Not part of the API description: the rules jawn page and the address that sends people to it.
     { method: 'GET', path: '/', hidden: true, run: () => ({ redirect: '/rule-browser/' }) },
