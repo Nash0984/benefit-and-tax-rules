@@ -1,7 +1,7 @@
 // The one read-only core behind the HTTP API (http-api/server.js) and the MCP server (mcp-server/server.js). Both call the
 // operations below, so they cannot disagree. It reads the rule files in this checkout once at start and answers
 // from memory. It never writes, and no request supplies a file path: a rule is found by id in a Map.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
@@ -99,4 +99,45 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     },
   };
   return operations;
+}
+
+/** Development-only wrapper that reloads rules/ on file edits and keeps the last valid snapshot if a reload fails. */
+export function watchRuleService({ root = ROOT, version, debounceMs = 100, onReload, onError } = {}) {
+  let current = loadRuleService({ root, version });
+  let timer = null;
+  let closed = false;
+  const reload = () => {
+    if (closed) return false;
+    try {
+      current = loadRuleService({ root, version });
+      onReload?.(current.release());
+      return true;
+    } catch (error) {
+      onError?.(error);
+      return false;
+    }
+  };
+  const watcher = watch(join(root, 'rules'), { recursive: true }, () => {
+    if (closed) return;
+    clearTimeout(timer);
+    timer = setTimeout(reload, debounceMs);
+    timer.unref?.();
+  });
+  watcher.on('error', (error) => onError?.(error));
+  return {
+    release: () => current.release(),
+    listPrograms: () => current.listPrograms(),
+    listJurisdictions: () => current.listJurisdictions(),
+    listFacts: () => current.listFacts(),
+    searchRules: (args) => current.searchRules(args),
+    getRule: (args) => current.getRule(args),
+    explainRule: (args) => current.explainRule(args),
+    evaluateRule: (args) => current.evaluateRule(args),
+    reload,
+    close() {
+      closed = true;
+      clearTimeout(timer);
+      watcher.close();
+    },
+  };
 }

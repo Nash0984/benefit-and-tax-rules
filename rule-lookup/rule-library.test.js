@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { loadRuleService, ServiceError } from './rule-library.js';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT, loadRuleService, watchRuleService, ServiceError } from './rule-library.js';
 
 const service = loadRuleService();
 const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
@@ -48,4 +51,55 @@ test('rule library: bad ids, days, facts and missing facts are refused with a re
   assert.throws(() => service.evaluateRule({ id: TEST, facts: {}, on: '2026-12-11' }), { status: 422, code: 'rule_refused' });
   assert.throws(() => service.evaluateRule({ id: CONST, on: '1900-01-01' }), { status: 422, code: 'rule_refused' });
   assert.throws(() => service.explainRule({ id: CONST, on: '1900-01-01' }), { status: 404, code: 'no_version_in_force' });
+});
+
+test('rule library: watchRuleService reloads edits, survives invalid JSON, and leaves loadRuleService static', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'rules-watch-'));
+  mkdirSync(join(dir, 'catalogs'), { recursive: true });
+  mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
+  copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
+  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
+  copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);
+
+  const staticService = loadRuleService({ root: dir });
+  let waitEvent;
+  const nextEvent = () => new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('timed out waiting for rule reload event')), 5000);
+    waitEvent = (kind, payload) => { clearTimeout(t); waitEvent = null; resolve({ kind, payload }); };
+  });
+  const watched = watchRuleService({
+    root: dir,
+    debounceMs: 25,
+    onReload: (release) => waitEvent?.('reload', release),
+    onError: (error) => waitEvent?.('error', error),
+  });
+
+  try {
+    assert.equal(watched.evaluateRule({ id: CONST, on: '2026-12-12' }).value, 7);
+
+    const edited = JSON.parse(readFileSync(rulePath, 'utf8'));
+    edited.versions[0].value = 14;
+    let pending = nextEvent();
+    writeFileSync(rulePath, `${JSON.stringify(edited, null, 2)}\n`);
+    assert.equal((await pending).kind, 'reload');
+    assert.equal(watched.evaluateRule({ id: CONST, on: '2026-12-12' }).value, 14);
+    assert.equal(staticService.evaluateRule({ id: CONST, on: '2026-12-12' }).value, 7);
+
+    // Invalid JSON keeps serving the last valid snapshot instead of crashing.
+    pending = nextEvent();
+    writeFileSync(rulePath, '{ not valid json');
+    assert.equal((await pending).kind, 'error');
+    assert.equal(watched.evaluateRule({ id: CONST, on: '2026-12-12' }).value, 14);
+
+    // Recover once valid JSON is written again.
+    edited.versions[0].value = 21;
+    pending = nextEvent();
+    writeFileSync(rulePath, `${JSON.stringify(edited, null, 2)}\n`);
+    assert.equal((await pending).kind, 'reload');
+    assert.equal(watched.evaluateRule({ id: CONST, on: '2026-12-12' }).value, 21);
+  } finally {
+    watched.close();
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { loadRuleService } from '../rule-lookup/rule-library.js';
-import { readFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { ROOT, loadRuleService, watchRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from './server.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { sameEntity } from './entity-tags.js';
@@ -269,5 +271,62 @@ test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs
     assert.equal(reads, publishedReleases ? 16 : 10);
     assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
     assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
+  }
+});
+
+test('http api: watched rules reflect edits without restarting and invalidate old ETags', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'http-api-watch-'));
+  mkdirSync(join(dir, 'catalogs'), { recursive: true });
+  mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
+  copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
+  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
+  copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);
+
+  let onReloadResolve;
+  const nextReload = () => new Promise((resolve, reject) => {
+    const t = setTimeout(() => reject(new Error('timed out waiting for reload')), 5000);
+    onReloadResolve = (release) => { clearTimeout(t); onReloadResolve = null; resolve(release); };
+  });
+  const watched = watchRuleService({ root: dir, debounceMs: 25, onReload: (release) => onReloadResolve?.(release) });
+  const server = createApi(watched);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    const before = await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`);
+    const oldEtag = before.headers.get('etag');
+    assert.equal((await before.json()).rule.versions[0].value, 7);
+    assert.equal((await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`, { headers: { 'if-none-match': oldEtag } })).status, 304);
+
+    // Edit the rule file on disk without restarting the server.
+    const edited = JSON.parse(readFileSync(rulePath, 'utf8'));
+    edited.title = 'Updated expedited service window';
+    edited.versions[0].value = 10;
+    const reloaded = nextReload();
+    writeFileSync(rulePath, `${JSON.stringify(edited, null, 2)}\n`);
+    await reloaded;
+
+    // A request carrying the old ETag must not get a stale 304; it must return the updated rule.
+    const after = await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`, { headers: { 'if-none-match': oldEtag } });
+    assert.equal(after.status, 200);
+    assert.notEqual(after.headers.get('etag'), oldEtag);
+    assert.equal((await after.json()).rule.versions[0].value, 10);
+
+    // Search and evaluate also reflect the edit.
+    const searched = await json(await fetch(`${base}/v1/rules?q=updated+expedited+service+window`));
+    assert.equal(searched.body.total, 1);
+    const evaluated = await json(await fetch(`${base}/v1/rules/${CONST}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: {}, on: '2026-12-12' }),
+    }));
+    assert.equal(evaluated.body.value, 10);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+    watched.close();
+    rmSync(dir, { recursive: true, force: true });
   }
 });

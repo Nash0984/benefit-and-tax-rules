@@ -7,10 +7,10 @@ The Replit development preview runs the local HTTP API and browser interface. It
 Use the **Start application** workflow in Replit. It runs:
 
 ```sh
-HOST=0.0.0.0 PORT=5000 npm run http-api
+HOST=0.0.0.0 PORT=5000 WATCH_RULES=1 npm run http-api
 ```
 
-Open the preview to use the rules browser. The API is also available at `/v1`, and `/healthz` reports whether the local server is ready.
+Open the preview to use the rules browser. Edits to JSON files under `rules/` reload automatically in the development preview without restarting the workflow. The API is also available at `/v1`, and `/healthz` reports whether the local server is ready.
 
 ## Run rule checks locally
 
