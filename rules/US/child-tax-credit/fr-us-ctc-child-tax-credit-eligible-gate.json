@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-ctc-child-tax-credit-eligible-gate",
+  "former_ids": [
+    "fr_us_ctc_child_tax_credit_eligible_gate"
+  ],
+  "title": "CTC Child Tax Credit Eligible Determination Gate (26 U.S.C. § 24)",
+  "statement": "A taxpayer is CTC-eligible with at least one qualifying child under age 17 and modified AGI at or below the phaseout threshold.",
+  "program": "child-tax-credit",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "qualifying_child_count",
+      "unit": "count"
+    },
+    {
+      "fact": "youngest_qualifying_child_age",
+      "unit": "count"
+    },
+    {
+      "fact": "modified_agi_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "ctc_phaseout_threshold_cents",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "qualifying_child_count"
+                },
+                0
+              ]
+            },
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "youngest_qualifying_child_age"
+                },
+                17
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "modified_agi_cents"
+                },
+                {
+                  "fact": "ctc_phaseout_threshold_cents"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 24; 26 CFR § 1.24-1",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3
+      },
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_ctc_child_tax_credit_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_ctc_child_tax_credit_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "qualifying_child_count": 2,
+        "youngest_qualifying_child_age": 8,
+        "modified_agi_cents": 12000000,
+        "ctc_phaseout_threshold_cents": 40000000
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_ctc_child_tax_credit_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "qualifying_child_count": 1,
+        "youngest_qualifying_child_age": 17,
+        "modified_agi_cents": 12000000,
+        "ctc_phaseout_threshold_cents": 40000000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_ctc_child_tax_credit_eligible_gate"
+    }
+  ]
+}

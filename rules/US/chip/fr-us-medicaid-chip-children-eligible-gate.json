@@ -1,0 +1,126 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-medicaid-chip-children-eligible-gate",
+  "former_ids": [
+    "fr_us_medicaid_chip_children_eligible_gate"
+  ],
+  "title": "Medicaid CHIP Children Eligible Gate (42 U.S.C. § 1397aa)",
+  "statement": "A child under age 19 is CHIP-eligible when household MAGI income does not exceed the state CHIP FPL ceiling percentage.",
+  "program": "chip",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "child_age_years",
+      "unit": "count"
+    },
+    {
+      "fact": "magiIncome",
+      "unit": "cents"
+    },
+    {
+      "fact": "federalPovertyLevel",
+      "unit": "cents"
+    },
+    {
+      "fact": "chip_fpl_ceiling_pct",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "child_age_years"
+                },
+                19
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "magiIncome"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
+                    {
+                      "fact": "chip_fpl_ceiling_pct"
+                    },
+                    {
+                      "fact": "federalPovertyLevel"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. § 1397aa; 42 CFR § 457.310; 42 CFR § 435.603(d)",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3
+      },
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_medicaid_chip_children_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_medicaid_chip_children_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age_years": 10,
+        "magiIncome": 400000,
+        "federalPovertyLevel": 250000,
+        "chip_fpl_ceiling_pct": 200
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_medicaid_chip_children_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "child_age_years": 19,
+        "magiIncome": 400000,
+        "federalPovertyLevel": 250000,
+        "chip_fpl_ceiling_pct": 200
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_medicaid_chip_children_eligible_gate"
+    }
+  ]
+}

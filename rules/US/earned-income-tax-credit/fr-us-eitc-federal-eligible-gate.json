@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-us-eitc-federal-eligible-gate",
+  "former_ids": [
+    "fr_us_eitc_federal_eligible_gate"
+  ],
+  "title": "EITC Federal Eligible Determination Gate (26 U.S.C. § 32)",
+  "statement": "A taxpayer is eligible for the federal EITC when they have positive earned income, AGI at or below phaseout, a valid SSN, and investment income within the statutory limit.",
+  "program": "earned-income-tax-credit",
+  "jurisdiction": "US",
+  "kind": "gate",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "earned_income_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "agi_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "eitc_agi_phaseout_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "has_valid_ssn",
+      "unit": "bool"
+    },
+    {
+      "fact": "investment_income_cents",
+      "unit": "cents"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "gt",
+              "args": [
+                {
+                  "fact": "earned_income_cents"
+                },
+                0
+              ]
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "agi_cents"
+                },
+                {
+                  "fact": "eitc_agi_phaseout_cents"
+                }
+              ]
+            },
+            {
+              "fact": "has_valid_ssn"
+            },
+            {
+              "op": "le",
+              "args": [
+                {
+                  "fact": "investment_income_cents"
+                },
+                1160000
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. § 32; 26 CFR § 1.32-2",
+          "role": "sets"
+        }
+      ],
+      "evidence": {
+        "tier": 3
+      },
+      "change": {
+        "by": "Cross-repo axiom import",
+        "at": "2026-12-13",
+        "reason": "Imported missing federal overall eligibility gate fr_us_eitc_federal_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "fr_us_eitc_federal_eligible_gate passes when requirements are met",
+      "on": "2026-03-01",
+      "facts": {
+        "earned_income_cents": 2500000,
+        "agi_cents": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income_cents": 100000
+      },
+      "expect": true
+    },
+    {
+      "name": "fr_us_eitc_federal_eligible_gate fails when a requirement is violated",
+      "on": "2026-03-01",
+      "facts": {
+        "earned_income_cents": 2500000,
+        "agi_cents": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income_cents": 1200000
+      },
+      "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/JAWNmono1",
+      "path": "api/db/seeds/seedHighGapAxioms.ts",
+      "locator": "fr_us_eitc_federal_eligible_gate"
+    }
+  ]
+}
