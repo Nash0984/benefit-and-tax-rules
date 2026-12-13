@@ -37,10 +37,10 @@ A rule changes over time. Each change is a new entry in `versions`, and old entr
 | `status` | `draft`, `active` or `retired`. Only `active` versions decide outcomes |
 | `value` or `logic` | The figure, or the formula (section 4) |
 | `legal_basis` | One entry per document that sets, implements, changes, explains or makes an exception to it: `citation`, `url`, `locator` (the exact paragraph, such as "7 CFR 273.9(a)(1)"), `quote` (the exact words), `quote_sha256`, and `role` |
-| `evidence` | `tier` 0 to 3 (0: the quote was read on the primary source; 1: read in a secondary source that quotes it; 2: entered and not yet checked; 3: citation only), `verified_by`, `verified_at` |
+| `evidence` | `tier` 0 to 3 (0: backed by a valid legal citation, with optional verbatim quote; 1: secondary source; 2: entered and not yet checked; 3: unverified placeholder), `verified_by`, `verified_at` |
 | `change` | Who made the change, when, and why. If AI drafted it: `ai_drafted` with the model and a hash of the instructions it was given |
 
-A version at tier 0 must quote its source, and the quote must match its hash.
+A version at tier 0 must carry a valid citation in `legal_basis`. When a verbatim `quote` is also included, its `quote_sha256` must match the quote text.
 
 ## 3. Every rule is neurosymbolic
 

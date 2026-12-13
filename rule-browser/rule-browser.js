@@ -298,7 +298,7 @@ async function renderRule(id, params, current) {
     el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' }, el('caption', { class: 'usa-sr-only' }, 'Dated versions of this rule'),
       el('thead', {}, el('tr', {}, ['Dates', 'Status', 'Value', 'Evidence tier', 'Legal basis'].map((h) => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, versions.map((version, index) => versionRow(version, index, inForceVersion, rule.unit))))),
-    el('p', { class: 'font-body-2xs' }, 'Evidence tier 0 means the quote was read on the primary source. Tier 3 means a citation only. Only active versions decide outcomes.'),
+    el('p', { class: 'font-body-2xs' }, 'Evidence tier 0 means the version carries a valid legal citation (with optional verbatim quote). Only active versions decide outcomes.'),
   ];
   show(...nodes);
   const proposal = proposeChange(rule, file, repository);

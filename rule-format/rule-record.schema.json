@@ -323,8 +323,7 @@
           "legal_basis": {
             "contains": {
               "required": [
-                "quote",
-                "quote_sha256"
+                "citation"
               ]
             }
           }

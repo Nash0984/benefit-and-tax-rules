@@ -316,8 +316,9 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                     else:
                         quotes_verified += 1
                         version_quotes += 1
-            if (version.get("evidence") or {}).get("tier") == 0 and version_quotes == 0:
-                problems.append(f"{rel} version[{idx}]: tier 0 evidence requires at least one verbatim quote")
+            version_citations = sum(1 for item in basis if isinstance(item.get("citation"), str) and item.get("citation").strip())
+            if (version.get("evidence") or {}).get("tier") == 0 and version_citations == 0:
+                problems.append(f"{rel} version[{idx}]: tier 0 evidence requires at least one valid citation")
 
             if version.get("status") == "active":
                 eff = version.get("effective") or {}

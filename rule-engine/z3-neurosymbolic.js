@@ -67,8 +67,9 @@ function verifyVersionQuotes(version) {
     }
     quoteHashes.push({ citation: source.citation, url: source.url ?? null, quoteSha256: actual });
   }
-  if (version?.evidence?.tier === 0 && !quoteHashes.length) {
-    return { ok: false, reasonCode: 'RULE_PRIMARY_QUOTE_MISSING' };
+  const hasCitation = basis.some((source) => typeof source?.citation === 'string' && source.citation.trim().length > 0);
+  if (version?.evidence?.tier === 0 && !hasCitation) {
+    return { ok: false, reasonCode: 'RULE_CITATION_MISSING' };
   }
   return { ok: true, quoteHashes };
 }

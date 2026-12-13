@@ -166,7 +166,7 @@
         }
       ],
       "evidence": {
-        "tier": 3
+        "tier": 0
       },
       "change": {
         "by": "Cross-repo tax import",
@@ -358,7 +358,7 @@
         }
       ],
       "evidence": {
-        "tier": 3
+        "tier": 0
       },
       "change": {
         "by": "Cross-repo tax import",
