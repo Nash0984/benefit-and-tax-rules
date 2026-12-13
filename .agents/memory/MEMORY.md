@@ -1,0 +1,1 @@
+- [Neurosymbolic Z3 Runtime Role](neurosymbolic-z3-role.md) — Z3 is the runtime symbolic and AI-grounding layer (uniqueness proofs, unsat-core denials, counterfactuals, quote-attested explanations), not only a publish-time linter.
