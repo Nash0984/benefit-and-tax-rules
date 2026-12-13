@@ -58,6 +58,8 @@ def collect_refs(node: Any, refs: set[str]) -> None:
             refs.add(node["table"])
         if isinstance(node.get("addl"), str):
             refs.add(node["addl"])
+    if node.get("op") == "brackets" and isinstance(node.get("schedule"), str):
+        refs.add(node["schedule"])
     for value in node.values():
         collect_refs(value, refs)
 
@@ -162,9 +164,25 @@ class Z3RuleBuilder:
                     return self.expr(ver["value"])
                 if "logic" in ver and "expr" in ver["logic"]:
                     return self.expr(ver["logic"]["expr"])
+                if "logic" in ver and "cases" in ver["logic"] and "default" in ver["logic"]:
+                    acc = self.expr(ver["logic"]["default"])
+                    for c in sorted(ver["logic"]["cases"], key=lambda item: int(item["priority"])):
+                        w = self.expr(c["when"], "bool")
+                        t = self.expr(c["then"])
+                        t, acc = self._to_numeric_pair(t, acc)
+                        acc = z3.If(w, t, acc)
+                    return acc
                 raise ValueError(f"Unsupported referenced rule {rid}")
             finally:
                 self.active_stack.discard(rid)
+        if "field" in node and isinstance(node["field"], dict) and "ref" in node["field"]:
+            target = self._resolve(node["field"]["ref"])
+            if not target:
+                raise ValueError(f"Unresolved rule reference {node['field']['ref']}")
+            ver = self._active_version(target)
+            if not ver or not isinstance(ver.get("value"), dict) or node["key"] not in ver["value"]:
+                raise ValueError(f"Rule {node['field']['ref']} has no field {node['key']!r}")
+            return self.expr(ver["value"][node["key"]])
 
         op = node.get("op")
         if op in {"and", "or"}:
@@ -372,6 +390,48 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
         for (a_from, a_to), (b_from, _) in zip(active_windows, active_windows[1:]):
             if a_to is None or a_to >= b_from:
                 problems.append(f"{rel}: overlapping active versions ({a_from}..{a_to or 'open'} and {b_from})")
+
+        # Governance checks: authority.replaces and bounded_by / limit
+        authority = record.get("authority") or {}
+        if isinstance(authority.get("replaces"), str) and authority["replaces"] not in rules_by_id:
+            problems.append(f"{rel}: authority.replaces targets missing rule '{authority['replaces']}'")
+        bounded_by = record.get("bounded_by")
+        if isinstance(bounded_by, str):
+            bound_rec = rules_by_id.get(bounded_by)
+            if not bound_rec:
+                problems.append(f"{rel}: bounded_by targets missing rule '{bounded_by}'")
+            elif bound_rec.get("limit") not in ("min", "max"):
+                if bound_rec.get("unit") != "bool":
+                    warnings.append(f"{rel}: bounded_by target '{bounded_by}' has no limit ('min' or 'max')")
+            else:
+                limit_kind = bound_rec["limit"]
+                for v in record.get("versions") or []:
+                    if v.get("status") != "active" or "value" not in v:
+                        continue
+                    eff_from = (v.get("effective") or {}).get("from")
+                    if not is_valid_date(eff_from):
+                        continue
+                    bound_v = next(
+                        (
+                            bv for bv in bound_rec.get("versions") or []
+                            if bv.get("status") == "active"
+                            and "value" in bv
+                            and is_valid_date((bv.get("effective") or {}).get("from"))
+                            and bv["effective"]["from"] <= eff_from <= (bv["effective"].get("to") or "9999-12-31")
+                        ),
+                        None,
+                    )
+                    if not bound_v:
+                        continue
+                    val, bval = v["value"], bound_v["value"]
+                    violates = (lambda a, b: a > b) if limit_kind == "max" else (lambda a, b: a < b)
+                    if isinstance(val, (int, float)) and not isinstance(val, bool) and isinstance(bval, (int, float)) and not isinstance(bval, bool):
+                        if violates(val, bval):
+                            problems.append(f"{rel}: value {val} violates {limit_kind} bound {bval} of '{bounded_by}' on {eff_from}")
+                    elif isinstance(val, dict) and isinstance(bval, dict):
+                        for k, v_item in val.items():
+                            if k in bval and isinstance(v_item, (int, float)) and isinstance(bval[k], (int, float)) and violates(v_item, bval[k]):
+                                problems.append(f"{rel}[{k}]: value {v_item} violates {limit_kind} bound {bval[k]} of '{bounded_by}' on {eff_from}")
 
     return {
         "ok": len(problems) == 0,

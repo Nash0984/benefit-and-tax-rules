@@ -22,7 +22,10 @@ test('mcp server: initialize, ping and the tool list', () => {
   assert.deepEqual(init.capabilities, { tools: {} });
   assert.deepEqual(request('ping').result, {});
   const tools = request('tools/list').result.tools;
-  assert.deepEqual(tools.map((t) => t.name), ['list_programs', 'list_jurisdictions', 'list_facts', 'search_rules', 'get_rule', 'explain_rule', 'evaluate_rule']);
+  assert.deepEqual(tools.map((t) => t.name), [
+    'list_programs', 'list_jurisdictions', 'list_facts', 'search_rules', 'get_rule', 'explain_rule',
+    'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
+  ]);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
   assert.equal(handler.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
 });
@@ -34,6 +37,15 @@ test('mcp server: tools return text and structured content, and refuse with a re
   assert.ok(Array.isArray(call('list_programs', {}).structuredContent.items));
   assert.equal(call('evaluate_rule', { id: CONST, on: '2026-12-12' }).structuredContent.value, 7);
   assert.equal(call('evaluate_rule', { id: TEST, facts: FACTS, on: '2026-12-11' }).structuredContent.value, true);
+  const traced = call('trace_rule', { id: TEST, facts: FACTS, on: '2026-12-11' });
+  assert.equal(traced.isError, false);
+  assert.ok(Array.isArray(traced.structuredContent.trace));
+  const verified = call('verify_rule_z3', { id: 'fr-al-snap-gross-income-130fpl', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 }, on: '2026-03-01' });
+  assert.equal(verified.isError, false);
+  assert.equal(verified.structuredContent.solver.uniqueness, 'unsat');
+  const gated = call('verify_explanation', { explanation: 'Denied under 130% FPL.', verification: verified.structuredContent });
+  assert.equal(gated.isError, false);
+  assert.equal(gated.structuredContent.allowed, true);
   const refused = call('get_rule', { id: 'no.such.rule' });
   assert.equal(refused.isError, true);
   assert.match(refused.content[0].text, /unknown_rule/);

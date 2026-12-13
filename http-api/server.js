@@ -33,12 +33,13 @@ const PAGE_POLICY = "default-src 'self'; connect-src 'self' https://api.github.c
 function send(res, status, body, headers = {}, version = '') {
   const isFile = body !== null && typeof body === 'object' && 'asset' in body;
   const text = isFile ? body.asset : `${JSON.stringify(body)}\n`;
-  // Only GET answers may be read by a page on another site. A POST answer carries no CORS header.
-  const cors = res.req?.method === 'GET'
-    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, ETag' } : {};
-  // A successful GET answer carries an ETag. A caller that sends it back in If-None-Match gets 304 and no body while the answer is unchanged.
+  const isRead = res.req?.method === 'GET' || res.req?.method === 'HEAD';
+  // Only GET/HEAD answers may be read by a page on another site. A POST answer carries no CORS header.
+  const cors = isRead
+    ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, ETag' } : {};
+  // A successful GET/HEAD answer carries an ETag. A caller that sends it back in If-None-Match gets 304 and no body while the answer is unchanged.
   // no-cache lets a cache keep the answer but makes it ask first; errors and POST answers are never kept.
-  const etag = status === 200 && res.req?.method === 'GET' ? entityTag(createHash('sha256').update(text).digest('hex')) : null;
+  const etag = status === 200 && isRead ? entityTag(createHash('sha256').update(text).digest('hex')) : null;
   const common = { ...cors, 'rules-release-version': version, 'x-content-type-options': 'nosniff', ...(etag ? { etag, 'cache-control': 'no-cache' } : { 'cache-control': 'no-store' }), ...headers };
   if (etag && sameEntity(res.req.headers['if-none-match'], etag)) { res.writeHead(304, common); res.end(); return; }
   res.writeHead(status, {
@@ -46,7 +47,7 @@ function send(res, status, body, headers = {}, version = '') {
     ...(isFile && body.type.startsWith('text/html') ? { 'content-security-policy': PAGE_POLICY } : {}),
     ...common,
   });
-  res.end(text);
+  res.end(res.req?.method === 'HEAD' ? undefined : text);
 }
 
 // The body must be sent as application/json. A page on another site cannot send that type without a preflight,
@@ -94,7 +95,23 @@ function routeTable(service, engine, openApi, pages) {
     { method: 'GET', path: '/v1/rules/{id}/explain', run: (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined }) },
     { method: 'POST', path: '/v1/rules/{id}/evaluate', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
-      return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on });
+      return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on, trace: body.trace === true, overrides: body.overrides ?? null });
+    } },
+    { method: 'POST', path: '/v1/rules/{id}/trace', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.traceRule({ id: m[1], facts: body.facts, on: body.on, overrides: body.overrides ?? null });
+    } },
+    { method: 'POST', path: '/v1/rules/{id}/flip-point', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.flipPointRule({ id: m[1], facts: body.facts, on: body.on, fact: body.fact, step: body.step, limit: body.limit, overrides: body.overrides ?? null });
+    } },
+    { method: 'POST', path: '/v1/rules/{id}/verify', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.verifyRule({ id: m[1], facts: body.facts, on: body.on, overrides: body.overrides ?? null, explainDenial: body.explainDenial !== false, findCounterfactuals: body.findCounterfactuals !== false });
+    } },
+    { method: 'POST', path: '/v1/verify-explanation', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.verifyExplanation({ explanation: body.explanation, verification: body.verification, quotedExcerpts: body.quotedExcerpts ?? [] });
     } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
     // Not part of the API description: the rules jawn page and the address that sends people to it.
@@ -108,23 +125,23 @@ export function createApi(service, { root = ROOT } = {}) {
   const version = service.release().version;
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
   const routes = routeTable(service, engine, buildOpenApiDocument({ version }), pages);
-  const fail = (res, status, code, message, headers) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code) } }, headers, version);
+  const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
   const server = createServer(async (req, res) => {
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
-      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'rules-release-version': version }); return res.end(); }
+      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'rules-release-version': version }); return res.end(); }
       let end = url.pathname.length;
       while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
       const path = url.pathname.slice(0, end);
       const matching = routes.filter((r) => r.pattern.test(path));
       if (matching.length === 0) return fail(res, 404, 'not_found', 'No such route. GET /v1 lists them.');
-      const route = matching.find((r) => r.method === req.method);
+      const route = matching.find((r) => r.method === req.method) ?? (req.method === 'HEAD' ? matching.find((r) => r.method === 'GET') : undefined);
       if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`, { allow: matching.map((r) => r.method).join(', ') });
       const result = await route.run(route.pattern.exec(path), url.searchParams, req, res, routes);
       if (result?.redirect) { res.writeHead(302, { location: result.redirect, 'rules-release-version': version }); return res.end(); }
       return send(res, 200, result, {}, version);
     } catch (error) {
-      if (error instanceof ServiceError) return fail(res, error.status, error.code, error.message);
+      if (error instanceof ServiceError) return fail(res, error.status, error.code, error.message, {}, error.extra ?? null);
       process.stderr.write(`internal error: ${error.stack ?? error}\n`);
       return fail(res, 500, 'internal', 'Internal error.');
     }

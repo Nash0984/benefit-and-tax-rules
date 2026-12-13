@@ -12,6 +12,12 @@ Status 400. The body of an evaluate request must be a JSON object, not `null`, a
 ## bad_day
 Status 400. `on` must be a real date written YYYY-MM-DD.
 
+## bad_explanation
+Status 400. `explanation` must be a string.
+
+## bad_fact
+Status 400. `fact` must be a non-empty fact name string.
+
 ## bad_facts
 Status 400. `facts` must be an object of fact names and values.
 
@@ -23,6 +29,9 @@ Status 400. `limit` must be a whole number from 1 to 200.
 
 ## bad_offset
 Status 400. `offset` must be a whole number of 0 or more.
+
+## bad_overrides
+Status 400. `overrides` must be an object mapping rule ids to replacement values or logic.
 
 ## bad_prefixes
 Status 400. `prefixes` must be the starts of rule ids, 3 characters or more each, separated by commas (published releases only).

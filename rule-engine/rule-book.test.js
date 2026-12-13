@@ -1,0 +1,312 @@
+// Tests for rule-engine/rule-book.js and rule-engine/z3-neurosymbolic.js.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import crypto from 'node:crypto';
+import { RuleBook, RuleError, isIsoDate } from './rule-book.js';
+import { compileRuleToSmtLib, solveRuleWithZ3, verifyProofAttestedExplanation } from './z3-neurosymbolic.js';
+import { readRuleFiles } from '../rule-lookup/rule-library.js';
+
+const sha256 = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
+
+const makeRule = (id, version, extra = {}) => ({
+  format: 'rule-record/1',
+  id,
+  title: extra.title ?? id,
+  statement: extra.statement ?? id,
+  program: extra.program ?? 'test',
+  jurisdiction: extra.jurisdiction ?? 'US',
+  kind: extra.kind ?? 'computation',
+  unit: extra.unit ?? 'cents',
+  period: extra.period ?? 'month',
+  versions: [{
+    effective: { from: '2025-01-01' },
+    status: 'active',
+    legal_basis: [{ citation: 'Test Cite', role: 'sets', url: 'https://example.gov/cite' }],
+    evidence: { tier: 2 },
+    change: { by: 'test', at: '2025-01-01', reason: 'test' },
+    ...version,
+  }],
+  origin: [{ repository: 'test', path: 'test.json' }],
+  ...extra,
+});
+
+test('strict calendar-date validation rejects impossible dates', () => {
+  assert.equal(isIsoDate('2026-03-01'), true);
+  assert.equal(isIsoDate('2024-02-29'), true);
+  assert.equal(isIsoDate('2026-02-29'), false);
+  assert.equal(isIsoDate('2026-02-30'), false);
+  assert.equal(isIsoDate('3/1/2026'), false);
+  const book = new RuleBook([makeRule('r.const', { value: 100 })]);
+  assert.throws(() => book.value('r.const', {}, '2026-02-30'), RuleError);
+});
+
+test('multi-entity household list operators: sum, count, any, all, filter, map, field, item', () => {
+  const book = new RuleBook([
+    makeRule('hh.earned', {
+      logic: { expr: { op: 'sum', list: { fact: 'members' }, where: { op: 'ge', args: [{ item: 'age' }, 18] }, of: { item: 'wages' } } },
+    }),
+    makeRule('hh.children', {
+      unit: 'count',
+      logic: { expr: { op: 'count', list: { fact: 'members' }, where: { op: 'lt', args: [{ item: 'age' }, 18] } } },
+    }),
+    makeRule('hh.has-elderly', {
+      unit: 'bool',
+      logic: { expr: { op: 'any', list: { fact: 'members' }, where: { op: 'ge', args: [{ item: 'age' }, 60] } } },
+    }),
+    makeRule('hh.all-citizens', {
+      unit: 'bool',
+      logic: { expr: { op: 'all', list: { fact: 'members' }, where: { item: 'citizen' } } },
+    }),
+    makeRule('hh.adult-wages', {
+      unit: 'json',
+      logic: {
+        expr: {
+          op: 'map',
+          list: { op: 'filter', list: { fact: 'members' }, where: { op: 'ge', args: [{ item: 'age' }, 18] } },
+          of: { item: 'wages' },
+        },
+      },
+    }),
+    makeRule('hh.head-age', {
+      unit: 'count',
+      logic: { expr: { field: { fact: 'head' }, key: 'age' } },
+    }),
+  ]);
+  const facts = {
+    head: { age: 34 },
+    members: [
+      { age: 34, wages: 200000, citizen: true },
+      { age: 62, wages: 50000, citizen: true },
+      { age: 10, wages: 1000, citizen: true },
+    ],
+  };
+  assert.equal(book.value('hh.earned', facts, '2026-03-01'), 250000);
+  assert.equal(book.value('hh.children', facts, '2026-03-01'), 1);
+  assert.equal(book.value('hh.has-elderly', facts, '2026-03-01'), true);
+  assert.equal(book.value('hh.all-citizens', facts, '2026-03-01'), true);
+  assert.deepEqual(book.value('hh.adult-wages', facts, '2026-03-01'), [200000, 50000]);
+  assert.equal(book.value('hh.head-age', facts, '2026-03-01'), 34);
+});
+
+test('date math, period conversion, and multi-period lookbacks', () => {
+  const book = new RuleBook([
+    makeRule('d.plus10', { unit: 'date', logic: { expr: { op: 'addDays', args: [{ fact: 'start' }, 10] } } }),
+    makeRule('d.plus1m', { unit: 'date', logic: { expr: { op: 'addMonths', args: [{ fact: 'start' }, 1] } } }),
+    makeRule('d.span', { unit: 'days', logic: { expr: { op: 'daysBetween', args: [{ fact: 'start' }, { fact: 'end' }] } } }),
+    makeRule('d.age', { unit: 'count', logic: { expr: { op: 'ageYears', args: [{ fact: 'dob' }] } } }),
+    makeRule('p.week-to-month', { logic: { expr: { op: 'convertPeriod', amount: { fact: 'weekly' }, from: 'week', to: 'month' } } }),
+    makeRule('p.month-to-year', { logic: { expr: { op: 'convertPeriod', amount: { fact: 'monthly' }, from: 'month', to: 'year' } } }),
+    makeRule('lb.avg3', { logic: { expr: { op: 'lookback', fact: 'history', periods: 3, agg: 'avg' } } }),
+    makeRule('lb.sum2', { logic: { expr: { op: 'lookback', fact: 'history', periods: 2, agg: 'sum' } } }),
+  ]);
+  const facts = { start: '2026-01-31', end: '2026-03-01', dob: '2000-03-02', weekly: 10000, monthly: 10000, history: [100, 200, 300, 400] };
+  assert.equal(book.value('d.plus10', facts, '2026-03-01'), '2026-02-10');
+  assert.equal(book.value('d.plus1m', facts, '2026-03-01'), '2026-02-28');
+  assert.equal(book.value('d.span', facts, '2026-03-01'), 29);
+  assert.equal(book.value('d.age', facts, '2026-03-01'), 25); // birthday is March 2
+  assert.equal(book.value('d.age', facts, '2026-03-02'), 26);
+  assert.equal(book.value('p.week-to-month', facts, '2026-03-01'), 43333);
+  assert.equal(book.value('p.month-to-year', facts, '2026-03-01'), 120000);
+  assert.equal(book.value('lb.avg3', facts, '2026-03-01'), 300); // avg(200,300,400)
+  assert.equal(book.value('lb.sum2', facts, '2026-03-01'), 700); // sum(300,400)
+});
+
+test('progressive tax brackets (percent and filing-status schedule)', () => {
+  const book = new RuleBook([
+    makeRule('tax.schedule', {
+      unit: 'json',
+      value: {
+        single: [
+          { upTo: 1000000, rate: 10 },
+          { upTo: 4000000, rate: 12 },
+          { upTo: null, rate: 22 },
+        ],
+      },
+    }),
+    makeRule('tax.owed', {
+      logic: { expr: { op: 'brackets', amount: { fact: 'taxableIncome' }, schedule: 'tax.schedule', filingStatus: { fact: 'filingStatus' } } },
+    }),
+  ]);
+  // $50,000 taxable (5,000,000 cents):
+  // 10% on $10,000 = $1,000 (100,000c) + 12% on $30,000 = $3,600 (360,000c) + 22% on $10,000 = $2,200 (220,000c) = 680,000c
+  assert.equal(book.value('tax.owed', { taxableIncome: 5000000, filingStatus: 'single' }, '2026-03-01'), 680000);
+  assert.equal(book.value('tax.owed', { taxableIncome: 0, filingStatus: 'single' }, '2026-03-01'), 0);
+});
+
+test('trace, sorted missingFacts, flipPoint, and non-mutating withOverrides', () => {
+  const book = new RuleBook([
+    makeRule('limit.gross', { value: 200000 }),
+    makeRule('test.eligible', {
+      unit: 'bool',
+      logic: {
+        expr: {
+          op: 'and',
+          args: [
+            { op: 'le', args: [{ fact: 'income' }, { ref: 'limit.gross' }] },
+            { fact: 'resident' },
+          ],
+        },
+      },
+    }),
+  ]);
+
+  // Missing facts sorted
+  assert.deepEqual(book.missingFacts('test.eligible', {}, '2026-03-01'), ['income', 'resident']);
+  // Short-circuit when income already fails
+  assert.deepEqual(book.missingFacts('test.eligible', { income: 300000 }, '2026-03-01'), []);
+
+  // Trace records dependency first, then root
+  const traced = book.trace('test.eligible', { income: 180000, resident: true }, '2026-03-01');
+  assert.equal(traced.value, true);
+  assert.deepEqual(traced.trace.map((t) => t.id), ['limit.gross', 'test.eligible']);
+  assert.equal(traced.trace[1].reads['fact:income'], 180000);
+  assert.equal(traced.trace[1].reads['limit.gross'], 200000);
+
+  // Flip-point locates exact cliff (+20100 in $1 steps from 180000 -> 200100)
+  const fp = book.flipPoint('test.eligible', { income: 180000, resident: true }, '2026-03-01', 'income', { step: 100 });
+  assert.equal(fp.base, true);
+  assert.equal(fp.up.value, 200100);
+  assert.equal(fp.up.delta, 20100);
+  assert.equal(fp.up.to, false);
+  assert.equal(fp.down, null);
+
+  // Flip-point locates exact downward cliff in the lower half of [min, start] (start=200000, cliff=50000, min=0)
+  const lowCliffBook = new RuleBook([
+    makeRule('low.cliff', {
+      unit: 'bool',
+      logic: { expr: { op: 'le', args: [{ fact: 'income' }, 50000] } },
+    }),
+  ]);
+  const lowFp = lowCliffBook.flipPoint('low.cliff', { income: 200000 }, '2026-03-01', 'income', { step: 100, min: 0 });
+  assert.equal(lowFp.base, false);
+  assert.equal(lowFp.down.value, 50000);
+  assert.equal(lowFp.down.delta, -150000);
+  assert.equal(lowFp.down.to, true);
+
+  // Non-mutating reform override raises gross limit to 250000
+  const reform = book.withOverrides({ 'limit.gross': 250000 });
+  assert.equal(book.value('test.eligible', { income: 220000, resident: true }, '2026-03-01'), false);
+  assert.equal(reform.value('test.eligible', { income: 220000, resident: true }, '2026-03-01'), true);
+  assert.equal(reform.trace('test.eligible', { income: 220000, resident: true }, '2026-03-01').trace[0].overridden, true);
+});
+
+test('checkGovernance flags missing authority.replaces and bounded_by violations', () => {
+  const book = new RuleBook([
+    makeRule('fed.cap', { value: 100 }, { limit: 'max' }),
+    makeRule('state.over', { value: 150 }, { bounded_by: 'fed.cap' }),
+    makeRule('state.bad-auth', { value: 50 }, { authority: { type: 'waiver', replaces: 'no.such.rule' } }),
+  ]);
+  const gov = book.checkGovernance('2026-03-01');
+  assert.equal(gov.ok, false);
+  assert.equal(gov.problems.length, 2);
+});
+
+test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfactuals, and AI grounding gate', () => {
+  const quote = 'Gross monthly income shall not exceed 130 percent of the federal poverty level.';
+  const quoteHash = sha256(quote);
+  const book = new RuleBook([
+    makeRule('demo.snap.gross', {
+      unit: 'bool',
+      legal_basis: [{ citation: '7 CFR 273.9(a)(1)', role: 'sets', url: 'https://example.gov/cfr', quote, quote_sha256: quoteHash }],
+      evidence: { tier: 0 },
+      logic: {
+        expr: {
+          op: 'le',
+          args: [
+            { fact: 'monthlyGrossIncome' },
+            { op: 'pct', of: { fact: 'federalPovertyLevel' }, rate: 130, mode: 'floor' },
+          ],
+        },
+      },
+    }),
+  ]);
+
+  // Missing facts returns unresolved with sorted missingFacts
+  const missing = compileRuleToSmtLib(book, 'demo.snap.gross', { day: '2026-03-01', facts: {} });
+  assert.equal(missing.status, 'unresolved');
+  assert.deepEqual(missing.missingFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
+
+  // Denied household: Z3 proves false, proves uniqueness (unsat), extracts unsat core, and finds minimal counterfactual
+  const verified = solveRuleWithZ3(book, 'demo.snap.gross', {
+    day: '2026-03-01',
+    facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+  });
+  assert.equal(verified.status, 'resolved');
+  assert.equal(verified.value, false);
+  assert.equal(verified.jsValue, false);
+  assert.equal(verified.jsAgreement, true);
+  assert.equal(verified.solver.uniqueness, 'unsat');
+  assert.equal(verified.solver.proofVerified, true);
+  assert.deepEqual(verified.solver.because.rules, ['demo.snap.gross']);
+  assert.deepEqual(verified.solver.because.facts, ['federalPovertyLevel', 'monthlyGrossIncome']);
+  const incomeCf = verified.solver.counterfactuals.find((c) => c.fact === 'monthlyGrossIncome');
+  assert.equal(incomeCf.to, 195000);
+  assert.equal(incomeCf.delta, -55000);
+
+  // Proof-attested AI explanation grounding gate
+  const okGate = verifyProofAttestedExplanation({
+    explanation: 'Denied because gross income ($2,500) exceeds 130% FPL ($1,950).',
+    verification: verified,
+    quotedExcerpts: [quote],
+  });
+  assert.equal(okGate.allowed, true);
+  assert.equal(okGate.attestedQuoteCount, 1);
+
+  const badQuote = verifyProofAttestedExplanation({
+    explanation: 'Denied.',
+    verification: verified,
+    quotedExcerpts: ['Invented statutory quote not in legal_basis.'],
+  });
+  assert.equal(badQuote.allowed, false);
+  assert.equal(badQuote.reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
+
+  const noProof = verifyProofAttestedExplanation({
+    explanation: 'Denied.',
+    verification: { status: 'unresolved' },
+  });
+  assert.equal(noProof.allowed, false);
+  assert.equal(noProof.reasonCode, 'MISSING_VERIFIED_SYMBOLIC_PROOF');
+
+  // Tampered proofDigest rejected
+  const tampered = verifyProofAttestedExplanation({
+    explanation: 'Denied.',
+    verification: { ...verified, value: true },
+  });
+  assert.equal(tampered.allowed, false);
+  assert.equal(tampered.reasonCode, 'PROOF_DIGEST_MISMATCH');
+
+  // String (Code) facts do not emit bogus integer counterfactuals
+  const codeBook = new RuleBook([
+    makeRule('demo.status.gate', {
+      unit: 'bool',
+      logic: {
+        expr: {
+          op: 'and',
+          args: [
+            { op: 'eq', args: [{ fact: 'status' }, 'citizen'] },
+            { op: 'le', args: [{ fact: 'income' }, 100000] },
+          ],
+        },
+      },
+    }),
+  ]);
+  const codeRes = solveRuleWithZ3(codeBook, 'demo.status.gate', {
+    day: '2026-03-01',
+    facts: { status: 'visitor', income: 50000 },
+  });
+  assert.equal(codeRes.status, 'resolved');
+  assert.equal(codeRes.value, false);
+  assert.equal(codeRes.solver.counterfactuals.some((c) => c.fact === 'status'), false);
+});
+
+test('neurosymbolic Z3 runtime verifies a real repository rule end-to-end', () => {
+  const book = new RuleBook(readRuleFiles().map((f) => f.rule));
+  const res = solveRuleWithZ3(book, 'fr-al-snap-gross-income-130fpl', {
+    day: '2026-03-01',
+    facts: { monthlyGrossIncome: 190000, federalPovertyLevel: 150000 },
+  });
+  assert.equal(res.status, 'resolved');
+  assert.equal(res.value, true);
+  assert.equal(res.jsAgreement, true);
+  assert.equal(res.solver.uniqueness, 'unsat');
+});

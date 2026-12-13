@@ -5,6 +5,7 @@ import { readdirSync, readFileSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { solveRuleWithZ3, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today } from './rule-answers.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
@@ -86,16 +87,81 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
     },
     /** Runs a rule on facts for a day with the same engine apps copy. Only active versions decide. */
-    evaluateRule({ id, facts = {}, on } = {}) {
+    evaluateRule({ id, facts = {}, on, trace = false, overrides = null } = {}) {
       const rule = find(id);
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (overrides !== null && overrides !== undefined && (typeof overrides !== 'object' || Array.isArray(overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const runBook = overrides ? book.withOverrides(overrides) : book;
       let value;
-      try { value = book.value(id, facts, d); } catch (error) {
+      let traceEntries;
+      try {
+        if (trace) {
+          const traced = runBook.trace(id, facts, d);
+          value = traced.value;
+          traceEntries = traced.trace;
+        } else {
+          value = runBook.value(id, facts, d);
+        }
+      } catch (error) {
+        if (error instanceof RuleError) {
+          let missing = null;
+          try { missing = runBook.missingFacts(id, facts, d); } catch { /* ignore */ }
+          throw new ServiceError(422, 'rule_refused', error.message, missing?.length ? { missingFacts: missing } : null);
+        }
+        throw error;
+      }
+      return {
+        id,
+        day: d,
+        value,
+        unit: rule.unit,
+        period: rule.period,
+        ...(trace ? { trace: traceEntries } : {}),
+        explanation: runBook.explain(id, d),
+        notice: FACTS_NOTICE,
+      };
+    },
+    /** Runs a rule and returns the full decision trace of every rule and fact read. */
+    traceRule({ id, facts = {}, on, overrides = null } = {}) {
+      return operations.evaluateRule({ id, facts, on, trace: true, overrides });
+    },
+    /** Finds the smallest upward and downward change in one numeric fact that flips a rule's outcome. */
+    flipPointRule({ id, facts = {}, on, fact, step, limit, overrides = null } = {}) {
+      find(id);
+      const d = day(on);
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (typeof fact !== 'string' || !fact) throw new ServiceError(400, 'bad_fact', 'fact must be a non-empty fact name.');
+      if (overrides !== null && overrides !== undefined && (typeof overrides !== 'object' || Array.isArray(overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const runBook = overrides ? book.withOverrides(overrides) : book;
+      try {
+        const result = runBook.flipPoint(id, facts, d, fact, { ...(step !== undefined ? { step } : {}), ...(limit !== undefined ? { limit } : {}) });
+        return { id, day: d, ...result, notice: FACTS_NOTICE };
+      } catch (error) {
         if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
         throw error;
       }
-      return { id, day: d, value, unit: rule.unit, period: rule.period, explanation: book.explain(id, d), notice: FACTS_NOTICE };
+    },
+    /** Runs the neurosymbolic Z3 runtime solver: proves uniqueness, cross-checks JS, and returns unsat-core denial explanations and counterfactuals. */
+    verifyRule({ id, facts = {}, on, overrides = null, explainDenial = true, findCounterfactuals = true } = {}) {
+      find(id);
+      const d = day(on);
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (overrides !== null && overrides !== undefined && (typeof overrides !== 'object' || Array.isArray(overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const runBook = overrides ? book.withOverrides(overrides) : book;
+      const result = solveRuleWithZ3(runBook, id, { facts, day: d, explainDenial, findCounterfactuals });
+      return { ...result, notice: FACTS_NOTICE };
+    },
+    /** Neurosymbolic AI grounding gate: checks that an explanation is backed by a verified Z3 proof and attested legal quotes. */
+    verifyExplanation({ explanation, verification, quotedExcerpts = [] } = {}) {
+      if (explanation !== undefined && typeof explanation !== 'string') throw new ServiceError(400, 'bad_explanation', 'explanation must be a string.');
+      return verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts });
     },
   };
   return operations;
@@ -133,6 +199,10 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     getRule: (args) => current.getRule(args),
     explainRule: (args) => current.explainRule(args),
     evaluateRule: (args) => current.evaluateRule(args),
+    traceRule: (args) => current.traceRule(args),
+    flipPointRule: (args) => current.flipPointRule(args),
+    verifyRule: (args) => current.verifyRule(args),
+    verifyExplanation: (args) => current.verifyExplanation(args),
     reload,
     close() {
       closed = true;

@@ -125,14 +125,74 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       const d = day(body.on);
       const facts = body.facts ?? {};
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
-      const rules = await book(r.commit, m[1]);
+      if (body.overrides !== undefined && body.overrides !== null && (typeof body.overrides !== 'object' || Array.isArray(body.overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const baseBook = await book(r.commit, m[1]);
+      const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
       const rule = rules.rule(m[1]);
       let value;
-      try { value = rules.value(m[1], facts, d); } catch (error) {
+      let traceEntries;
+      try {
+        if (body.trace === true) {
+          const traced = rules.trace(m[1], facts, d);
+          value = traced.value;
+          traceEntries = traced.trace;
+        } else {
+          value = rules.value(m[1], facts, d);
+        }
+      } catch (error) {
+        if (error instanceof RuleError) {
+          let missing = null;
+          try { missing = rules.missingFacts(m[1], facts, d); } catch { /* ignore */ }
+          throw new ServiceError(422, 'rule_refused', error.message, missing?.length ? { missingFacts: missing } : null);
+        }
+        throw error;
+      }
+      return json({ id: m[1], day: d, value, unit: rule.unit, period: rule.period, ...(body.trace === true ? { trace: traceEntries } : {}), explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+    } },
+    { method: 'POST', path: '/v1/rules/{id}/trace', run: async (m, q, request) => {
+      const body = await readJsonBody(request);
+      const r = await latest();
+      const d = day(body.on);
+      const facts = body.facts ?? {};
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (body.overrides !== undefined && body.overrides !== null && (typeof body.overrides !== 'object' || Array.isArray(body.overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const baseBook = await book(r.commit, m[1]);
+      const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
+      const rule = rules.rule(m[1]);
+      let traced;
+      try { traced = rules.trace(m[1], facts, d); } catch (error) {
+        if (error instanceof RuleError) {
+          let missing = null;
+          try { missing = rules.missingFacts(m[1], facts, d); } catch { /* ignore */ }
+          throw new ServiceError(422, 'rule_refused', error.message, missing?.length ? { missingFacts: missing } : null);
+        }
+        throw error;
+      }
+      return json({ id: m[1], day: d, value: traced.value, unit: rule.unit, period: rule.period, trace: traced.trace, explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+    } },
+    { method: 'POST', path: '/v1/rules/{id}/flip-point', run: async (m, q, request) => {
+      const body = await readJsonBody(request);
+      const r = await latest();
+      const d = day(body.on);
+      const facts = body.facts ?? {};
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (typeof body.fact !== 'string' || !body.fact) throw new ServiceError(400, 'bad_fact', 'fact must be a non-empty fact name.');
+      if (body.overrides !== undefined && body.overrides !== null && (typeof body.overrides !== 'object' || Array.isArray(body.overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const baseBook = await book(r.commit, m[1]);
+      const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
+      try {
+        const result = rules.flipPoint(m[1], facts, d, body.fact, { ...(body.step !== undefined ? { step: body.step } : {}), ...(body.limit !== undefined ? { limit: body.limit } : {}) });
+        return json({ id: m[1], day: d, ...result, notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+      } catch (error) {
         if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
         throw error;
       }
-      return json({ id: m[1], day: d, value, unit: rule.unit, period: rule.period, explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
     } },
     { method: 'GET', path: '/v1/engine.js', run: async () => { const r = await latest(); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: LATEST, release: r }); } },
     { method: 'GET', path: '/v1/releases', run: async () => { const list = await store.listReleases(100); return json(list, { release: list[0], cache: 'no-store' }); } },
@@ -153,16 +213,17 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
   const sha256 = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
   // A successful GET answer carries an ETag, the same one for the same body. A caller that sends it back in If-None-Match gets 304 and no body.
   const respond = async (request, result) => {
-    const etag = result.status === 200 && (request.method === 'GET' || request.method === 'HEAD') && typeof result.body === 'string' ? entityTag(await sha256(result.body)) : null;
+    const isRead = request.method === 'GET' || request.method === 'HEAD';
+    const etag = result.status === 200 && isRead && typeof result.body === 'string' ? entityTag(await sha256(result.body)) : null;
     const headers = new Headers({
       'content-type': result.type, 'cache-control': result.cache, 'x-content-type-options': 'nosniff',
       ...(etag ? { etag } : {}),
       ...(result.release ? { 'rules-release-version': result.release.version, 'rules-release-commit': result.release.commit } : {}),
-      ...(request.method === 'GET' ? corsFor(request) : {}),
+      ...(isRead ? corsFor(request) : {}),
     });
-    return notModifiedFor(request, new Response(result.body, { status: result.status, headers }));
+    return notModifiedFor(request, new Response(request.method === 'HEAD' ? null : result.body, { status: result.status, headers }));
   };
-  const fail = (request, status, code, message, extra = {}) => respond(request, { ...json({ error: { code, message, docs_url: errorDocsUrl(code) } }, { status, cache: 'no-store' }), ...extra });
+  const fail = (request, status, code, message, extra = {}) => respond(request, { ...json({ error: { code, message, docs_url: errorDocsUrl(code), ...(extra.details ?? {}) } }, { status, cache: 'no-store' }), ...extra });
 
   async function answer(request) {
     const url = new URL(request.url);
@@ -181,7 +242,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     try {
       return await respond(request, await route.run(route.pattern.exec(path), url.searchParams, request));
     } catch (error) {
-      if (error instanceof ServiceError) return fail(request, error.status, error.code, error.message);
+      if (error instanceof ServiceError) return fail(request, error.status, error.code, error.message, error.extra ? { details: error.extra } : {});
       console.error(`internal error: ${error?.stack ?? error}`);
       return fail(request, 500, 'internal', 'Internal error.');
     }

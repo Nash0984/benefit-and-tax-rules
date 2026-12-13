@@ -32,8 +32,8 @@ const PUBLISHED_RELEASE_PATHS = {
   } },
 };
 
-/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers. */
-export function buildOpenApiDocument({ version, publishedReleases = false }) {
+/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds server-side Z3 verification routes. */
+export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases }) {
   const document = {
     openapi: '3.1.0',
     info: {
@@ -85,12 +85,49 @@ export function buildOpenApiDocument({ version, publishedReleases = false }) {
       '/v1/rules/{id}/evaluate': {
         post: {
           tags: ['Rules'], summary: 'Run a rule on facts for a day', operationId: 'evaluateRule',
-          description: 'Runs the rule with the shared engine. Money is whole cents. The body must be sent as application/json. The facts sent here reach this service.',
+          description: 'Runs the rule with the shared engine. Money is whole cents. Accepts optional trace (boolean) and overrides (temporary reform map).',
           parameters: [RULE_ID],
           requestBody: { required: false, content: { 'application/json': { schema: ref('EvaluateRequest') } } },
           responses: { 200: json(ref('EvaluationResult'), 'The rule\'s value.'), ...errors(400, 404, 413, 415, 422) },
         },
       },
+      '/v1/rules/{id}/trace': {
+        post: {
+          tags: ['Rules'], summary: 'Run a rule and return its full decision trace', operationId: 'traceRule',
+          description: 'Runs the rule and returns every rule, version, citation, evidence tier, and fact read along the decision path.',
+          parameters: [RULE_ID],
+          requestBody: { required: false, content: { 'application/json': { schema: ref('EvaluateRequest') } } },
+          responses: { 200: json(ref('EvaluationResult'), 'The rule\'s value and decision trace.'), ...errors(400, 404, 413, 415, 422) },
+        },
+      },
+      '/v1/rules/{id}/flip-point': {
+        post: {
+          tags: ['Rules'], summary: 'Find the smallest fact change that flips a rule outcome', operationId: 'flipPointRule',
+          description: 'Binary-searches upward and downward on one numeric fact to locate the benefit cliff or threshold where the rule outcome changes.',
+          parameters: [RULE_ID],
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['fact'], properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, fact: { type: 'string' }, step: { type: 'integer', minimum: 1 }, limit: { type: 'integer', minimum: 1 }, overrides: { type: 'object' } } } } } },
+          responses: { 200: json({ type: 'object' }, 'The upward and downward flip points.'), ...errors(400, 404, 413, 415, 422) },
+        },
+      },
+      ...(runtimeZ3 ? {
+        '/v1/rules/{id}/verify': {
+          post: {
+            tags: ['Rules'], summary: 'Verify a rule outcome with the neurosymbolic Z3 runtime solver', operationId: 'verifyRule',
+            description: 'Compiles the rule closure to SMT-LIB 2, proves uniqueness in Z3, cross-checks JavaScript, and returns a SHA-256 proof digest, attested quote hashes, unsat-core denial explanations, and minimal symbolic counterfactuals.',
+            parameters: [RULE_ID],
+            requestBody: { required: false, content: { 'application/json': { schema: { type: 'object', properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, overrides: { type: 'object' }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } } } } } },
+            responses: { 200: json({ type: 'object' }, 'The Z3 symbolic proof result.'), ...errors(400, 404, 413, 415, 422) },
+          },
+        },
+        '/v1/verify-explanation': {
+          post: {
+            tags: ['Engine'], summary: 'Verify an AI explanation against a Z3 proof and attested legal quotes', operationId: 'verifyExplanation',
+            description: 'Neurosymbolic AI grounding gate: checks that an explanation is backed by a verified Z3 proof digest and that every quoted excerpt matches an attested SHA-256 legal-basis quote hash.',
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['explanation', 'verification'], properties: { explanation: { type: 'string' }, verification: { type: 'object' }, quotedExcerpts: { type: 'array', items: { type: 'string' } } } } } } },
+            responses: { 200: json({ type: 'object' }, 'Whether the explanation passed symbolic grounding.'), ...errors(400, 413, 415) },
+          },
+        },
+      } : {}),
       '/v1/engine.js': {
         get: {
           tags: ['Engine'], summary: 'The engine, for a browser that runs rules itself', operationId: 'getEngine',

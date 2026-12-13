@@ -1,0 +1,619 @@
+// Server-side Neurosymbolic Z3 Runtime for rule-record/1 rules.
+// Compiles any rule and its active dependency closure to SMT-LIB 2, verifies verbatim legal_basis
+// quote SHA-256 hashes, runs native Python Z3 to compute the result, proves uniqueness (second query
+// returns unsat), cross-verifies against RuleBook's JavaScript evaluation, extracts Z3 unsat-core
+// denial explanations and minimal symbolic counterfactuals, and provides the proof-attested AI
+// explanation grounding gate (verifyProofAttestedExplanation).
+import crypto from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { join } from 'node:path';
+import { RuleError, isIsoDate } from './rule-book.js';
+
+const HERE = fileURLToPath(new URL('.', import.meta.url));
+const WORKER_SCRIPT = join(HERE, 'z3-runtime.py');
+const SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
+const PERIOD_PER_YEAR = Object.freeze({ year: 1, month: 12, semimonth: 24, biweek: 26, week: 52, day: 365 });
+
+export class SmtCompileError extends Error {
+  constructor(code, message) {
+    super(message);
+    this.name = 'SmtCompileError';
+    this.code = code;
+  }
+}
+
+function sha256Hex(text) {
+  return crypto.createHash('sha256').update(text, 'utf8').digest('hex');
+}
+
+function identifier(prefix, value) {
+  return `${prefix}_${sha256Hex(String(value)).slice(0, 12)}`;
+}
+
+function integerLiteral(value) {
+  if (!Number.isSafeInteger(value)) throw new SmtCompileError('RULE_NUMBER_INVALID', 'Rule integer values must be safe integers.');
+  return value < 0 ? `(- ${Math.abs(value)})` : String(value);
+}
+
+function decimalLiteral(value) {
+  if (!Number.isFinite(value)) throw new SmtCompileError('RULE_NUMBER_INVALID', 'Rule numbers must be finite.');
+  const neg = value < 0;
+  const text = String(Math.abs(value)).toLowerCase();
+  const [coeff, expText] = text.split('e');
+  const exp = expText ? Number(expText) : 0;
+  const [intPart, fracPart = ''] = coeff.split('.');
+  const digits = `${intPart}${fracPart}`;
+  const pos = intPart.length + exp;
+  let dec;
+  if (pos <= 0) dec = `0.${'0'.repeat(-pos)}${digits}`;
+  else if (pos >= digits.length) dec = `${digits}${'0'.repeat(pos - digits.length)}.0`;
+  else dec = `${digits.slice(0, pos)}.${digits.slice(pos)}`;
+  return neg ? `(- ${dec})` : dec;
+}
+
+function verifyVersionQuotes(version) {
+  const basis = Array.isArray(version?.legal_basis) ? version.legal_basis : [];
+  const quoteHashes = [];
+  for (const source of basis) {
+    if (source.quote === undefined) continue;
+    if (typeof source.quote !== 'string' || typeof source.quote_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(source.quote_sha256)) {
+      return { ok: false, reasonCode: 'RULE_QUOTE_HASH_INVALID' };
+    }
+    const actual = sha256Hex(source.quote);
+    if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(source.quote_sha256, 'hex'))) {
+      return { ok: false, reasonCode: 'RULE_QUOTE_HASH_MISMATCH' };
+    }
+    quoteHashes.push({ citation: source.citation, url: source.url ?? null, quoteSha256: actual });
+  }
+  if (version?.evidence?.tier === 0 && !quoteHashes.length) {
+    return { ok: false, reasonCode: 'RULE_PRIMARY_QUOTE_MISSING' };
+  }
+  return { ok: true, quoteHashes };
+}
+
+function expectedFactSort(unit) {
+  if (unit === 'bool') return 'Bool';
+  if (unit === 'percent') return 'Number';
+  if (['cents', 'count', 'days', 'months'].includes(unit)) return 'Int';
+  if (['code', 'text', 'date'].includes(unit)) return 'Code';
+  return null;
+}
+
+class SmtCompiler {
+  constructor(book, rootId, facts, day) {
+    this.book = book;
+    this.rootId = rootId;
+    this.facts = facts;
+    this.day = day;
+    this.factUnits = new Map();
+    this.declarations = [];
+    this.declaredSet = new Set();
+    this.ruleAssertions = [];
+    this.factAssertions = [];
+    this.factDeclared = new Set();
+    this.stringCodes = new Map();
+    this.missingFacts = new Set();
+    this.quoteHashes = [];
+    this.rulesUsed = new Set();
+    this.activeRules = new Set();
+    this.compiledRules = new Map();
+    this.counter = 0;
+  }
+
+  declare(line) {
+    if (!this.declaredSet.has(line)) {
+      this.declaredSet.add(line);
+      this.declarations.push(line);
+    }
+  }
+
+  collectFactUnits(record) {
+    for (const input of record.inputs ?? []) {
+      if (typeof input.fact === 'string' && typeof input.unit === 'string' && !this.factUnits.has(input.fact)) {
+        this.factUnits.set(input.fact, input.unit);
+      }
+    }
+  }
+
+  stringCode(value) {
+    if (!this.stringCodes.has(value)) this.stringCodes.set(value, this.stringCodes.size + 1);
+    return { sort: 'Code', smtSort: 'Int', term: String(this.stringCodes.get(value)) };
+  }
+
+  numberTerm(value) {
+    if (Number.isSafeInteger(value)) return { sort: 'Int', smtSort: 'Int', term: integerLiteral(value) };
+    if (!Number.isFinite(value)) throw new SmtCompileError('RULE_NUMBER_INVALID', 'Rule numbers must be finite.');
+    return { sort: 'Real', smtSort: 'Real', term: decimalLiteral(value) };
+  }
+
+  valueTerm(value) {
+    if (typeof value === 'boolean') return { sort: 'Bool', smtSort: 'Bool', term: String(value) };
+    if (typeof value === 'number') return this.numberTerm(value);
+    if (typeof value === 'string') return this.stringCode(value);
+    throw new SmtCompileError('RULE_VALUE_UNSUPPORTED', `Unsupported value type ${typeof value} for SMT-LIB compilation.`);
+  }
+
+  numericPair(left, right, op) {
+    const isNum = (t) => t.sort === 'Int' || t.sort === 'Real';
+    if (!isNum(left) || !isNum(right)) throw new SmtCompileError('RULE_EXPRESSION_TYPE_INVALID', `Operation "${op}" requires numeric operands.`);
+    const sort = left.sort === 'Real' || right.sort === 'Real' ? 'Real' : 'Int';
+    const promote = (t) => (sort === 'Real' && t.sort === 'Int' ? `(to_real ${t.term})` : t.term);
+    return { sort, left: promote(left), right: promote(right) };
+  }
+
+  factTerm(name) {
+    const symbol = identifier('fact', name);
+    const unit = this.factUnits.get(name);
+    const declaredSort = expectedFactSort(unit);
+    if (!Object.hasOwn(this.facts, name) || this.facts[name] === undefined || this.facts[name] === null) {
+      this.missingFacts.add(name);
+      return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
+    }
+    const raw = this.facts[name];
+    const term = this.valueTerm(raw);
+    if (!this.factDeclared.has(name)) {
+      this.factDeclared.add(name);
+      this.declare(`(declare-const ${symbol} ${term.smtSort})`);
+      this.factAssertions.push({
+        label: `fact:${name}`,
+        name,
+        symbol,
+        sort: term.smtSort,
+        kind: term.sort,
+        value: term.sort === 'Code' ? Number(term.term) : raw,
+        expr: `(= ${symbol} ${term.term})`,
+      });
+    }
+    return { ...term, term: symbol };
+  }
+
+  pctTerm(amountTerm, rateTerm, mode = 'half-up', step = 1) {
+    if (amountTerm.sort !== 'Int' || !['Int', 'Real'].includes(rateTerm.sort)) {
+      throw new SmtCompileError('RULE_PERCENT_UNSUPPORTED', 'pct requires an integer amount and numeric rate.');
+    }
+    const scaledRate = rateTerm.sort === 'Int' ? `(* ${rateTerm.term} 10000)` : `(to_int (* ${rateTerm.term} 10000.0))`;
+    const numerator = `(* ${amountTerm.term} ${scaledRate})`;
+    const denom = 1_000_000n * BigInt(step);
+    if (denom > BigInt(SAFE_INTEGER)) throw new SmtCompileError('RULE_PERCENT_INVALID', 'pct denominator exceeds safe integer range.');
+    const d = String(denom);
+    let rounded;
+    if (mode === 'floor') rounded = `(div ${numerator} ${d})`;
+    else if (mode === 'ceil') rounded = `(- (div (- ${numerator}) ${d}))`;
+    else rounded = `(ite (>= ${numerator} 0) (div (+ (* 2 ${numerator}) ${d}) ${2n * denom}) (- (div (+ (* (- 2) ${numerator}) ${d}) ${2n * denom})))`;
+    return { sort: 'Int', smtSort: 'Int', term: `(* ${rounded} ${step})` };
+  }
+
+  divRoundTerm(numeratorExpr, denomBigInt, mode = 'half-up') {
+    const d = String(denomBigInt);
+    if (mode === 'floor') return `(div ${numeratorExpr} ${d})`;
+    if (mode === 'ceil') return `(- (div (- ${numeratorExpr}) ${d}))`;
+    return `(ite (>= ${numeratorExpr} 0) (div (+ (* 2 ${numeratorExpr}) ${d}) ${2n * denomBigInt}) (- (div (+ (* (- 2) ${numeratorExpr}) ${d}) ${2n * denomBigInt})))`;
+  }
+
+  lookupTableEntries(id) {
+    const record = this.book.rule(id);
+    this.collectFactUnits(record);
+    const version = this.book.versionOn(id, this.day);
+    const qc = verifyVersionQuotes(version);
+    if (!qc.ok) throw new SmtCompileError(qc.reasonCode, `Rule table "${id}" has invalid quote evidence.`);
+    this.quoteHashes.push(...qc.quoteHashes);
+    this.rulesUsed.add(id);
+    if (!version.value || typeof version.value !== 'object' || Array.isArray(version.value)) {
+      throw new SmtCompileError('RULE_TABLE_INVALID', `Rule "${id}" is not a table.`);
+    }
+    return version.value;
+  }
+
+  lookupTerm(id, node) {
+    const table = this.lookupTableEntries(id);
+    const entries = Object.entries(table).map(([k, v]) => [Number(k), v]).sort((a, b) => a[0] - b[0]);
+    if (!entries.length || entries.some(([k, v]) => !Number.isSafeInteger(k) || !Number.isFinite(v))) {
+      throw new SmtCompileError('RULE_TABLE_INVALID', `Rule table "${id}" has invalid numeric entries.`);
+    }
+    const key = this.expression(node.key);
+    let keyTerm = key.term;
+    if (node.clamp !== undefined) {
+      const clampLit = integerLiteral(node.clamp);
+      keyTerm = `(ite (<= ${keyTerm} ${clampLit}) ${keyTerm} ${clampLit})`;
+    }
+    const cases = entries.map(([k, v]) => [k, this.numberTerm(v)]);
+    let term = cases[cases.length - 1][1].term;
+    let sort = cases[cases.length - 1][1].sort;
+    for (let i = cases.length - 2; i >= 0; i -= 1) {
+      const pair = cases[i][1].sort === sort
+        ? { left: cases[i][1].term, right: term, sort }
+        : this.numericPair(cases[i][1], { sort, term, smtSort: sort }, 'lookup');
+      sort = pair.sort;
+      term = `(ite (= ${keyTerm} ${cases[i][0]}) ${pair.left} ${pair.right})`;
+    }
+    return { sort, smtSort: sort, term };
+  }
+
+  bracketsTerm(node) {
+    const amount = this.expression(node.amount);
+    if (amount.sort !== 'Int') throw new SmtCompileError('RULE_BRACKETS_INVALID', 'brackets amount must be an integer.');
+    let rawSchedule;
+    if (typeof node.schedule === 'string') rawSchedule = this.lookupTableEntries(node.schedule);
+    else throw new SmtCompileError('RULE_BRACKETS_UNSUPPORTED', 'brackets schedule in SMT-LIB must reference a rule id.');
+    let tiers = rawSchedule;
+    if (!Array.isArray(tiers)) {
+      const fs = node.filingStatus !== undefined ? this.book.evaluate(node.filingStatus, { facts: this.facts, day: this.day, stack: [] }) : null;
+      if (typeof fs !== 'string' || !Object.hasOwn(tiers, fs)) {
+        throw new SmtCompileError('RULE_BRACKETS_INVALID', `brackets schedule has no filingStatus "${fs}".`);
+      }
+      tiers = tiers[fs];
+    }
+    const mode = node.mode ?? 'half-up';
+    const step = node.step ?? 1;
+    const rateUnit = node.rateUnit ?? 'percent';
+    const terms = [];
+    let prev = 0;
+    for (const tier of tiers) {
+      const upper = tier.upTo !== undefined ? tier.upTo : tier.upperLimit;
+      const ratePct = rateUnit === 'decimal' ? tier.rate * 100 : tier.rate;
+      const rateTerm = this.numberTerm(ratePct);
+      let sliceExpr;
+      if (upper !== null && upper !== undefined) {
+        const capped = `(ite (<= ${amount.term} ${integerLiteral(upper)}) ${amount.term} ${integerLiteral(upper)})`;
+        const diff = `(- ${capped} ${integerLiteral(prev)})`;
+        sliceExpr = `(ite (> ${diff} 0) ${diff} 0)`;
+        prev = upper;
+      } else {
+        const diff = `(- ${amount.term} ${integerLiteral(prev)})`;
+        sliceExpr = `(ite (> ${diff} 0) ${diff} 0)`;
+      }
+      terms.push(this.pctTerm({ sort: 'Int', smtSort: 'Int', term: sliceExpr }, rateTerm, mode, step).term);
+    }
+    const sum = terms.length === 0 ? '0' : terms.length === 1 ? terms[0] : `(+ ${terms.join(' ')})`;
+    return { sort: 'Int', smtSort: 'Int', term: `(ite (<= ${amount.term} 0) 0 ${sum})` };
+  }
+
+  expression(node) {
+    if (typeof node === 'number' || typeof node === 'boolean' || typeof node === 'string') return this.valueTerm(node);
+    if (!node || typeof node !== 'object' || Array.isArray(node)) {
+      throw new SmtCompileError('RULE_EXPRESSION_INVALID', 'Rule expression is malformed.');
+    }
+    if (!('op' in node) && 'fact' in node) return this.factTerm(node.fact);
+    if ('ref' in node) return this.referenceTerm(node.ref);
+    if ('field' in node && node.field && typeof node.field === 'object' && 'ref' in node.field) {
+      const table = this.lookupTableEntries(node.field.ref);
+      if (!Object.hasOwn(table, node.key)) throw new SmtCompileError('RULE_LOOKUP_INVALID', `Rule "${node.field.ref}" has no field "${node.key}".`);
+      return this.valueTerm(table[node.key]);
+    }
+    const op = node.op;
+    if (op === 'pct') return this.pctTerm(this.expression(node.of), this.expression(node.rate), node.mode ?? 'half-up', node.step ?? 1);
+    if (op === 'lookup') return this.lookupTerm(node.table, node);
+    if (op === 'lookupAddl') {
+      const table = this.lookupTableEntries(node.table);
+      const baseVal = table[String(node.from)];
+      const key = this.expression(node.key);
+      const addl = this.referenceTerm(node.addl);
+      const below = this.lookupTerm(node.table, { key: node.key });
+      return {
+        sort: 'Int',
+        smtSort: 'Int',
+        term: `(ite (<= ${key.term} ${integerLiteral(node.from)}) ${below.term} (+ ${integerLiteral(baseVal)} (* (- ${key.term} ${integerLiteral(node.from)}) ${addl.term})))`,
+      };
+    }
+    if (op === 'brackets') return this.bracketsTerm(node);
+    if (op === 'convertPeriod') {
+      const amt = this.expression(node.amount);
+      const fFrom = PERIOD_PER_YEAR[node.from];
+      const fTo = PERIOD_PER_YEAR[node.to];
+      if (!fFrom || !fTo) throw new SmtCompileError('RULE_EXPRESSION_INVALID', 'convertPeriod requires valid period names.');
+      if (node.from === node.to) return amt;
+      return { sort: 'Int', smtSort: 'Int', term: this.divRoundTerm(`(* ${amt.term} ${fFrom})`, BigInt(fTo), node.mode ?? 'half-up') };
+    }
+
+    const args = (node.args ?? []).map((a) => this.expression(a));
+    switch (op) {
+      case 'add':
+      case 'sub':
+      case 'mul': {
+        let sort = args[0].sort;
+        for (const a of args.slice(1)) sort = this.numericPair({ sort, smtSort: sort, term: '0' }, a, op).sort;
+        const promoted = args.map((t) => (sort === 'Real' && t.sort === 'Int' ? `(to_real ${t.term})` : t.term));
+        const sym = op === 'add' ? '+' : op === 'sub' ? '-' : '*';
+        return { sort, smtSort: sort, term: promoted.length === 1 && op === 'sub' ? `(- ${promoted[0]})` : `(${sym} ${promoted.join(' ')})` };
+      }
+      case 'div': {
+        const pair = this.numericPair(args[0], args[1], 'div');
+        return { sort: pair.sort, smtSort: pair.sort, term: pair.sort === 'Int' ? `(div ${pair.left} ${pair.right})` : `(/ ${pair.left} ${pair.right})` };
+      }
+      case 'min':
+      case 'max': {
+        let acc = args[0];
+        for (const nxt of args.slice(1)) {
+          const pair = this.numericPair(acc, nxt, op);
+          const cmp = op === 'min' ? '<=' : '>=';
+          acc = { sort: pair.sort, smtSort: pair.sort, term: `(ite (${cmp} ${pair.left} ${pair.right}) ${pair.left} ${pair.right})` };
+        }
+        return acc;
+      }
+      case 'and':
+      case 'or':
+        return { sort: 'Bool', smtSort: 'Bool', term: args.length === 1 ? args[0].term : `(${op} ${args.map((a) => a.term).join(' ')})` };
+      case 'not':
+        return { sort: 'Bool', smtSort: 'Bool', term: `(not ${args[0].term})` };
+      case 'eq':
+      case 'ne': {
+        const pair = args[0].sort === args[1].sort
+          ? { left: args[0].term, right: args[1].term }
+          : this.numericPair(args[0], args[1], op);
+        return { sort: 'Bool', smtSort: 'Bool', term: op === 'eq' ? `(= ${pair.left} ${pair.right})` : `(not (= ${pair.left} ${pair.right}))` };
+      }
+      case 'lt':
+      case 'le':
+      case 'gt':
+      case 'ge': {
+        const pair = this.numericPair(args[0], args[1], op);
+        const sym = { lt: '<', le: '<=', gt: '>', ge: '>=' }[op];
+        return { sort: 'Bool', smtSort: 'Bool', term: `(${sym} ${pair.left} ${pair.right})` };
+      }
+      case 'if': {
+        const pair = args[1].sort === args[2].sort
+          ? { sort: args[1].sort, left: args[1].term, right: args[2].term }
+          : this.numericPair(args[1], args[2], 'if');
+        return { sort: pair.sort, smtSort: pair.sort === 'Code' ? 'Int' : pair.sort, term: `(ite ${args[0].term} ${pair.left} ${pair.right})` };
+      }
+      default:
+        throw new SmtCompileError('RULE_EXPRESSION_UNSUPPORTED', `Operator "${op}" is not supported by the runtime SMT-LIB compiler.`);
+    }
+  }
+
+  casesTerm(logic) {
+    const sorted = [...logic.cases].sort((a, b) => a.priority - b.priority);
+    const compiled = sorted.map((c) => ({ priority: c.priority, when: this.expression(c.when), then: this.expression(c.then) }));
+    const fallback = this.expression(logic.default);
+    const outSort = compiled.some((c) => c.then.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : fallback.sort;
+    const promote = (t) => (outSort === 'Real' && t.sort === 'Int' ? { ...t, sort: 'Real', smtSort: 'Real', term: `(to_real ${t.term})` } : t);
+    let acc = promote(fallback);
+    for (const c of compiled) {
+      const th = promote(c.then);
+      acc = { ...th, term: `(ite ${c.when.term} ${th.term} ${acc.term})` };
+    }
+    return acc;
+  }
+
+  referenceTerm(id) {
+    if (this.activeRules.has(id)) throw new SmtCompileError('RULE_REFERENCE_CYCLE', `Rule reference cycle includes "${id}".`);
+    if (this.compiledRules.has(id)) return this.compiledRules.get(id);
+    const record = this.book.rule(id);
+    this.collectFactUnits(record);
+    const version = this.book.versionOn(id, this.day);
+    const qc = verifyVersionQuotes(version);
+    if (!qc.ok) throw new SmtCompileError(qc.reasonCode, `Referenced rule "${id}" has invalid quote evidence.`);
+    this.quoteHashes.push(...qc.quoteHashes);
+    this.rulesUsed.add(id);
+
+    this.activeRules.add(id);
+    try {
+      const body = this.versionTerm(record, version);
+      const symbol = identifier('rule', id);
+      this.declare(`(declare-const ${symbol} ${body.smtSort})`);
+      this.ruleAssertions.push({ label: `rule:${id}`, expr: `(= ${symbol} ${body.term})` });
+      const term = { ...body, term: symbol };
+      this.compiledRules.set(id, term);
+      return term;
+    } finally {
+      this.activeRules.delete(id);
+    }
+  }
+
+  versionTerm(record, version) {
+    if ('value' in version) return this.valueTerm(version.value);
+    if (version.logic?.expr !== undefined) return this.expression(version.logic.expr);
+    if (version.logic?.cases && version.logic.default !== undefined) return this.casesTerm(version.logic);
+    throw new SmtCompileError('RULE_VERSION_INVALID', `Rule "${record.id}" has no value or supported logic.`);
+  }
+}
+
+export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
+  if (!isIsoDate(day)) return { status: 'unresolved', reasonCode: 'INVALID_EFFECTIVE_DATE' };
+  if (!facts || typeof facts !== 'object' || Array.isArray(facts)) return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID' };
+
+  let record;
+  let version;
+  try {
+    record = book.rule(id);
+    version = book.versionOn(id, day);
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: error?.code === 'unknown_rule' ? 'UNKNOWN_RULE' : 'RULE_VERSION_UNAVAILABLE', message: error.message };
+  }
+  const qc = verifyVersionQuotes(version);
+  if (!qc.ok) return { status: 'unresolved', reasonCode: qc.reasonCode };
+
+  const compiler = new SmtCompiler(book, id, facts, day);
+  compiler.collectFactUnits(record);
+  compiler.quoteHashes.push(...qc.quoteHashes);
+  compiler.rulesUsed.add(id);
+  compiler.activeRules.add(id);
+  let result;
+  try {
+    result = compiler.versionTerm(record, version);
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: error?.code || 'RULE_COMPILATION_FAILED', message: error.message };
+  } finally {
+    compiler.activeRules.delete(id);
+  }
+
+  if (compiler.missingFacts.size > 0) {
+    return {
+      status: 'unresolved',
+      reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+      missingFacts: [...compiler.missingFacts].sort(),
+    };
+  }
+
+  compiler.declare(`(declare-const rule_result ${result.smtSort})`);
+  compiler.ruleAssertions.push({ label: `rule:${id}`, expr: `(= rule_result ${result.term})` });
+
+  const script = [
+    '(set-logic ALL)',
+    ...compiler.declarations,
+    ...compiler.factAssertions.map((f) => `(assert ${f.expr})`),
+    ...compiler.ruleAssertions.map((r) => `(assert ${r.expr})`),
+  ].join('\n');
+
+  return {
+    status: 'ready',
+    ruleId: id,
+    day,
+    resultSymbol: 'rule_result',
+    resultSort: result.smtSort,
+    resultKind: result.sort,
+    stringCodes: Object.fromEntries(compiler.stringCodes),
+    declarations: compiler.declarations,
+    ruleAssertions: compiler.ruleAssertions,
+    factAssertions: compiler.factAssertions,
+    quoteHashes: compiler.quoteHashes,
+    rulesUsed: [...compiler.rulesUsed].sort(),
+    script,
+    scriptSha256: sha256Hex(script),
+  };
+}
+
+function findPython() {
+  const local = join(HERE, '..', '.pythonlibs', 'bin', 'python');
+  return existsSync(local) ? local : 'python3';
+}
+
+export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
+  const compiled = compileRuleToSmtLib(book, id, { facts, day });
+  if (compiled.status !== 'ready') return compiled;
+
+  let raw;
+  try {
+    raw = execFileSync(findPython(), [WORKER_SCRIPT], {
+      input: JSON.stringify({
+        declarations: compiled.declarations,
+        ruleAssertions: compiled.ruleAssertions,
+        factAssertions: compiled.factAssertions,
+        resultSymbol: compiled.resultSymbol,
+        resultSort: compiled.resultSort,
+        explainDenial,
+        findCounterfactuals,
+        timeoutMs,
+      }),
+      encoding: 'utf8',
+      timeout: timeoutMs + 5000,
+      maxBuffer: 4 * 1024 * 1024,
+    });
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: error.message };
+  }
+
+  let solved;
+  try { solved = JSON.parse(raw); } catch {
+    return { status: 'unresolved', reasonCode: 'SOLVER_BAD_OUTPUT' };
+  }
+  if (solved.status !== 'sat' || solved.uniqueness !== 'unsat') {
+    return {
+      status: 'unresolved',
+      reasonCode: solved.status === 'sat' ? 'RULE_RESULT_UNPROVEN' : 'RULE_SOLVER_NO_RESULT',
+      solverStatus: solved.status,
+      uniqueness: solved.uniqueness ?? null,
+    };
+  }
+
+  let value = solved.value;
+  if (compiled.resultKind === 'Code') {
+    const rev = new Map(Object.entries(compiled.stringCodes).map(([k, v]) => [v, k]));
+    if (rev.has(value)) value = rev.get(value);
+  }
+
+  let jsValue;
+  let jsAgreement = false;
+  try {
+    jsValue = book.value(id, facts, day);
+    jsAgreement = jsValue === value;
+  } catch (error) {
+    if (!(error instanceof RuleError)) throw error;
+    jsValue = null;
+  }
+
+  const proofDigest = sha256Hex(JSON.stringify({
+    ruleId: compiled.ruleId,
+    day: compiled.day,
+    value,
+    uniqueness: solved.uniqueness,
+    scriptSha256: compiled.scriptSha256,
+    quoteHashes: compiled.quoteHashes,
+  }));
+
+  return {
+    status: 'resolved',
+    rule: {
+      id: compiled.ruleId,
+      day: compiled.day,
+      rulesUsed: compiled.rulesUsed,
+      quoteHashes: compiled.quoteHashes,
+    },
+    value,
+    jsValue,
+    jsAgreement,
+    solver: {
+      version: solved.solverVersion ?? 'z3',
+      uniqueness: solved.uniqueness,
+      proofVerified: true,
+      scriptSha256: compiled.scriptSha256,
+      proofDigest,
+      because: solved.because ?? null,
+      counterfactuals: solved.counterfactuals ?? [],
+    },
+  };
+}
+
+/** Neurosymbolic AI grounding gate: an AI explanation is allowed only when backed by a verified Z3 proof and attested legal quote hashes. */
+export function verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts = [] } = {}) {
+  if (
+    !verification
+    || verification.status !== 'resolved'
+    || verification.solver?.proofVerified !== true
+    || verification.solver?.uniqueness !== 'unsat'
+    || verification.jsAgreement !== true
+    || typeof verification.solver?.proofDigest !== 'string'
+    || !/^[0-9a-f]{64}$/.test(verification.solver.proofDigest)
+    || typeof verification.solver?.scriptSha256 !== 'string'
+  ) {
+    return { allowed: false, reasonCode: 'MISSING_VERIFIED_SYMBOLIC_PROOF' };
+  }
+  const recomputedDigest = sha256Hex(JSON.stringify({
+    ruleId: verification.rule?.id,
+    day: verification.rule?.day,
+    value: verification.value,
+    uniqueness: verification.solver.uniqueness,
+    scriptSha256: verification.solver.scriptSha256,
+    quoteHashes: verification.rule?.quoteHashes ?? [],
+  }));
+  if (!crypto.timingSafeEqual(Buffer.from(recomputedDigest, 'hex'), Buffer.from(verification.solver.proofDigest, 'hex'))) {
+    return { allowed: false, reasonCode: 'PROOF_DIGEST_MISMATCH' };
+  }
+  if (typeof explanation !== 'string' || !explanation.trim()) {
+    return { allowed: false, reasonCode: 'EXPLANATION_EMPTY' };
+  }
+  if (!Array.isArray(quotedExcerpts)) {
+    return { allowed: false, reasonCode: 'QUOTE_EXCERPTS_INVALID' };
+  }
+  const attestedHashes = (verification.rule?.quoteHashes ?? [])
+    .map((entry) => entry?.quoteSha256)
+    .filter((h) => typeof h === 'string' && /^[0-9a-f]{64}$/.test(h));
+
+  for (const excerpt of quotedExcerpts) {
+    if (typeof excerpt !== 'string' || !excerpt) {
+      return { allowed: false, reasonCode: 'QUOTE_EXCERPT_INVALID' };
+    }
+    const digest = sha256Hex(excerpt);
+    const matched = attestedHashes.some((h) => crypto.timingSafeEqual(Buffer.from(digest, 'hex'), Buffer.from(h, 'hex')));
+    if (!matched) {
+      return { allowed: false, reasonCode: 'UNATTESTED_QUOTE_EXCERPT', digest };
+    }
+  }
+  return {
+    allowed: true,
+    proofDigest: verification.solver.proofDigest,
+    attestedQuoteCount: quotedExcerpts.length,
+  };
+}

@@ -7,16 +7,28 @@ const MAX_LIMIT = 200;
 
 /** A user error: a bad id, day or fact. `status` is the HTTP status the API uses for it. */
 export class ServiceError extends Error {
-  constructor(status, code, message) { super(message); this.status = status; this.code = code; }
+  constructor(status, code, message, extra = null) {
+    super(message);
+    this.status = status;
+    this.code = code;
+    if (extra && typeof extra === 'object') this.extra = extra;
+  }
 }
 
 export const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 export const today = () => new Date().toISOString().slice(0, 10);
 
+/** True only when `value` is a real calendar date written YYYY-MM-DD (rejects 2026-02-30, 3/1/2026, etc.). */
+export function isIsoDate(value) {
+  if (typeof value !== 'string' || !DAY.test(value)) return false;
+  const parsed = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+
 /** A day written YYYY-MM-DD, today (UTC) when none is given. */
 export function day(value) {
   const d = value ?? today();
-  if (typeof d !== 'string' || !DAY.test(d) || Number.isNaN(Date.parse(`${d}T00:00:00Z`))) throw new ServiceError(400, 'bad_day', 'day must be a date written YYYY-MM-DD.');
+  if (!isIsoDate(d)) throw new ServiceError(400, 'bad_day', 'day must be a date written YYYY-MM-DD.');
   return d;
 }
 

@@ -82,10 +82,73 @@ test('http api: a cross-site post is refused and its answer cannot be read by a 
     const options = await fetch(`${base}/v1/rules`, { method: 'OPTIONS' });
     assert.equal(options.status, 204);
     assert.equal(options.headers.get('access-control-allow-origin'), '*');
-    assert.equal(options.headers.get('access-control-allow-methods'), 'GET, OPTIONS');
+    assert.equal(options.headers.get('access-control-allow-methods'), 'GET, HEAD, OPTIONS');
+    const head = await fetch(`${base}/v1/programs`, { method: 'HEAD' });
+    assert.equal(head.status, 200);
+    assert.equal(head.headers.get('access-control-allow-origin'), '*');
+    assert.ok(head.headers.get('etag'));
+    assert.equal(await head.text(), '');
     const engine = await fetch(`${base}/v1/engine.js`);
     assert.match(engine.headers.get('content-type'), /javascript/);
     assert.match(await engine.text(), /export class RuleBook/);
+  });
+});
+
+test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and explanation grounding', async () => {
+  await withApi(async (base) => {
+    const post = (path, body) => fetch(`${base}${path}`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    }).then(json);
+
+    // Invalid calendar date rejected with 400 bad_day
+    const badDate = await post(`/v1/rules/${TEST}/evaluate`, { facts: FACTS, on: '2026-02-30' });
+    assert.equal(badDate.status, 400);
+    assert.equal(badDate.body.error.code, 'bad_day');
+
+    // Missing facts returns 422 with sorted missingFacts array
+    const missing = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', { facts: {}, on: '2026-03-01' });
+    assert.equal(missing.status, 422);
+    assert.deepEqual(missing.body.error.missingFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
+
+    // Trace endpoint returns structured decision trace
+    const traced = await post('/v1/rules/fr-al-snap-gross-income-130fpl/trace', {
+      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      on: '2026-03-01',
+    });
+    assert.equal(traced.status, 200);
+    assert.equal(traced.body.value, false);
+    assert.ok(Array.isArray(traced.body.trace) && traced.body.trace.length >= 1);
+
+    // Flip-point finds exact downward cliff to 195000
+    const fp = await post('/v1/rules/fr-al-snap-gross-income-130fpl/flip-point', {
+      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      fact: 'monthlyGrossIncome',
+      step: 100,
+      on: '2026-03-01',
+    });
+    assert.equal(fp.status, 200);
+    assert.equal(fp.body.down.value, 195000);
+    assert.equal(fp.body.down.to, true);
+
+    // Neurosymbolic Z3 verify + proof-attested explanation grounding gate
+    const verified = await post('/v1/rules/fr-al-snap-gross-income-130fpl/verify', {
+      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      on: '2026-03-01',
+    });
+    assert.equal(verified.status, 200);
+    assert.equal(verified.body.status, 'resolved');
+    assert.equal(verified.body.solver.uniqueness, 'unsat');
+    assert.equal(verified.body.jsAgreement, true);
+    assert.ok(verified.body.solver.because.facts.includes('monthlyGrossIncome'));
+
+    const gated = await post('/v1/verify-explanation', {
+      explanation: 'Gross income exceeds 130% FPL.',
+      verification: verified.body,
+    });
+    assert.equal(gated.status, 200);
+    assert.equal(gated.body.allowed, true);
   });
 });
 

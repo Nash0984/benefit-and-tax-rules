@@ -455,7 +455,7 @@
       ]
     },
     "expr": {
-      "description": "qc_platform's expression tree (server/rules/types.ts Expr): a number, boolean, string, {fact}, {ref}, or {op, args} with ops add, sub, mul, div, min, max, and, or, not, eq, ne, lt, le, gt, ge, if, pct, lookup, lookupAddl.",
+      "description": "Expression tree: a number, boolean, string, {fact}, {ref}, {field, key}, {item}, or {op, ...} with ops add, sub, mul, div, min, max, and, or, not, eq, ne, lt, le, gt, ge, if, pct, lookup, lookupAddl, brackets, convertPeriod, lookback, addDays, addMonths, daysBetween, ageYears, sum, count, any, all, filter, map.",
       "anyOf": [
         {
           "type": "number"
