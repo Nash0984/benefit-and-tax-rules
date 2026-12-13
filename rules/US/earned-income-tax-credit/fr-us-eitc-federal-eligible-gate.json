@@ -36,7 +36,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "logic": {
@@ -72,7 +73,9 @@
                 {
                   "fact": "investment_income_cents"
                 },
-                1160000
+                {
+                  "ref": "register.eitc-investment-cap-cents.default.us"
+                }
               ]
             }
           ]
@@ -90,8 +93,9 @@
       "change": {
         "by": "Cross-repo axiom import",
         "at": "2026-12-13",
-        "reason": "Imported missing federal overall eligibility gate fr_us_eitc_federal_eligible_gate from Nash0984/JAWNmono1 seedHighGapAxioms.ts."
-      }
+        "reason": "Imported fr_us_eitc_federal_eligible_gate from Nash0984/JAWNmono1; replaced its fixed TY2024 investment limit with the existing dated TY2025-TY2026 parameter, independently checked against IRS EITC tables."
+      },
+      "notes": "Source assertion used a fixed $11,600 investment limit and an October 2025 start. IRS tables instead specify $11,950 for TY2025 and $12,200 for TY2026. Other eligibility conditions in this imported gate remain under review; these passing component tests do not verify a complete EITC determination."
     }
   ],
   "tests": [
@@ -108,8 +112,20 @@
       "expect": true
     },
     {
-      "name": "fr_us_eitc_federal_eligible_gate fails when a requirement is violated",
+      "name": "Investment income above the TY2026 limit fails the imported gate",
       "on": "2026-03-01",
+      "facts": {
+        "earned_income_cents": 2500000,
+        "agi_cents": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income_cents": 1220001
+      },
+      "expect": false
+    },
+    {
+      "name": "$12,000 investment income fails on the last day of TY2025",
+      "on": "2025-12-31",
       "facts": {
         "earned_income_cents": 2500000,
         "agi_cents": 2500000,
@@ -118,6 +134,18 @@
         "investment_income_cents": 1200000
       },
       "expect": false
+    },
+    {
+      "name": "$12,000 investment income passes the investment condition on the first day of TY2026",
+      "on": "2026-01-01",
+      "facts": {
+        "earned_income_cents": 2500000,
+        "agi_cents": 2500000,
+        "eitc_agi_phaseout_cents": 5600000,
+        "has_valid_ssn": true,
+        "investment_income_cents": 1200000
+      },
+      "expect": true
     }
   ],
   "origin": [
