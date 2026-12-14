@@ -111,6 +111,46 @@ test('simulateCaseload counts a household once when multiple selected rules make
   ]);
 });
 
+test('simulateCaseload keeps aggregate eligibility stable when one selected rule replaces another', () => {
+  const book = new RuleBook([
+    makeRule('demo.cap', { value: 200000 }),
+    makeRule('demo.benefit', {
+      logic: {
+        expr: {
+          op: 'if',
+          args: [
+            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] },
+            50000,
+            0,
+          ],
+        },
+      },
+    }),
+    makeRule('demo.transitional', {
+      logic: { expr: { op: 'gt', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] } },
+    }, { unit: 'bool' }),
+  ]);
+
+  const res = simulateCaseload(book, {
+    rules: ['demo.benefit', { id: 'demo.transitional', role: 'eligibility' }],
+    households: [
+      { id: 'hh1', weight: 9, facts: { monthlyGrossIncome: 150000 } },
+    ],
+    overrides: { 'demo.cap': 100000 },
+    day: '2026-03-01',
+  });
+
+  // The household loses demo.benefit and gains demo.transitional, so it remains aggregate-eligible.
+  assert.equal(res.summary.newlyEligible, 0);
+  assert.equal(res.summary.newlyIneligible, 0);
+  assert.deepEqual(res.byRule.map(({ id, role, newlyEligible, newlyIneligible }) => ({
+    id, role, newlyEligible, newlyIneligible,
+  })), [
+    { id: 'demo.benefit', role: 'benefit', newlyEligible: 0, newlyIneligible: 9 },
+    { id: 'demo.transitional', role: 'eligibility', newlyEligible: 9, newlyIneligible: 0 },
+  ]);
+});
+
 test('simulateCaseload returns distinct fiscal totals for multiple benefit and tax rules', () => {
   const res = simulateCaseload(buildDemoBook(), {
     rules: ['demo.benefit', { id: 'demo.tax', role: 'tax' }],
