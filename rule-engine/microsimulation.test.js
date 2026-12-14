@@ -90,6 +90,27 @@ test('simulateCaseload computes weighted transitions, fiscal impact, deciles, an
   assert.equal(book.value('demo.cap', {}, '2026-03-01'), 200000);
 });
 
+test('simulateCaseload counts a household once when multiple selected rules make it newly eligible', () => {
+  const res = simulateCaseload(buildDemoBook(), {
+    rules: ['demo.benefit', 'demo.eligible'],
+    households: [
+      { id: 'hh1', weight: 7, facts: { monthlyGrossIncome: 220000 } },
+    ],
+    overrides: { 'demo.cap': 250000 },
+    day: '2026-03-01',
+  });
+
+  // Both selected rules change for this household, but the aggregate counts its weight once.
+  assert.equal(res.summary.newlyEligible, 7);
+  assert.equal(res.summary.newlyIneligible, 0);
+  assert.deepEqual(res.byRule.map(({ id, newlyEligible, newlyIneligible }) => ({
+    id, newlyEligible, newlyIneligible,
+  })), [
+    { id: 'demo.benefit', newlyEligible: 7, newlyIneligible: 0 },
+    { id: 'demo.eligible', newlyEligible: 7, newlyIneligible: 0 },
+  ]);
+});
+
 test('simulateCaseload returns distinct fiscal totals for multiple benefit and tax rules', () => {
   const res = simulateCaseload(buildDemoBook(), {
     rules: ['demo.benefit', { id: 'demo.tax', role: 'tax' }],
