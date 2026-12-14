@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RuleBook } from './rule-book.js';
 import { RESEARCH_DISCLOSURE, SimulationError, simulateCaseload, simulateIncomeSweep } from './microsimulation.js';
+import { readRuleFiles } from '../rule-lookup/rule-library.js';
 
 const makeRule = (id, version, extra = {}) => ({
   format: 'rule-record/1',
@@ -284,6 +285,103 @@ test('simulateIncomeSweep detects benefit cliff, EMTR > 100% benefit desert, and
   assert.equal(sweep.disclosure, RESEARCH_DISCLOSURE);
 });
 
+test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual inputs without mutating the RuleBook', () => {
+  const book = new RuleBook(readRuleFiles().map(({ rule }) => rule));
+  const day = '2025-10-01';
+  const rules = [
+    { id: 'snap.allotment', role: 'benefit', period: 'month' },
+    { id: 'fr-pa-wic-income-185', role: 'eligibility', period: 'month' },
+    { id: 'pa.income-tax.tax-liability', role: 'tax', period: 'year' },
+  ];
+  const incomeFactPeriods = {
+    earned: 'month',
+    monthlyGrossIncome: 'month',
+    pa_taxable_income_cents: 'year',
+  };
+  const baseFacts = {
+    cat: false,
+    child: 0,
+    depcare: 0,
+    ed: false,
+    federalPovertyLevel: 200000,
+    hh: 2,
+    homeless: false,
+    homeless_actual: 0,
+    initial: false,
+    medical: 0,
+    rent: 50000,
+    unearned: 0,
+    util: 0,
+  };
+  const before = structuredClone(book.rules);
+  const sweepArgs = {
+    rules,
+    baseFacts,
+    incomeFact: 'monthlyGrossIncome',
+    incomeFactPeriods,
+    minIncome: 0,
+    maxIncome: 400000,
+    step: 50000,
+    day,
+  };
+
+  const sweep = simulateIncomeSweep(book, sweepArgs);
+  assert.deepEqual(simulateIncomeSweep(book, sweepArgs), sweep);
+  assert.deepEqual(sweep.incomeFactPeriods, incomeFactPeriods);
+  assert.deepEqual(sweep.points.map((point) => point.netResourcesCents), [
+    54600, 103065, 139830, 170295, 206660, 242325, 290790, 339255, 387720,
+  ]);
+  assert.ok(sweep.points.every((point) => [
+    point.incomeCents, point.totalBenefitsCents, point.totalTaxesCents, point.netResourcesCents,
+  ].every(Number.isSafeInteger)));
+  assert.deepEqual(sweep.points.map((point) => point.totalTaxesCents), [
+    0, 1535, 3070, 4605, 6140, 7675, 9210, 10745, 12280,
+  ]);
+  assert.deepEqual(sweep.points.map((point) => point.emtrPercent), [
+    null, 3.07, 26.47, 39.07, 27.27, 28.67, 3.07, 3.07, 3.07,
+  ]);
+  assert.equal(sweep.peakEmtrPercent, 39.07);
+  assert.deepEqual(sweep.cliffs.map(({ fromIncomeCents, toIncomeCents, rulesLost }) => ({
+    fromIncomeCents, toIncomeCents, rulesLost,
+  })), [
+    { fromIncomeCents: 200000, toIncomeCents: 250000, rulesLost: ['snap.allotment'] },
+    { fromIncomeCents: 350000, toIncomeCents: 400000, rulesLost: ['fr-pa-wic-income-185'] },
+  ]);
+
+  // This fixture deliberately treats monthly gross income as annual taxable income x 12.
+  // It verifies time-period conversion, not deductions or a cross-program income definition.
+  const households = [100000, 200000, 300000].map((income, index) => ({
+    id: `hh-${index + 1}`,
+    weight: 1,
+    income,
+    facts: {
+      ...baseFacts,
+      earned: income,
+      monthlyGrossIncome: income,
+      pa_taxable_income_cents: income * 12,
+    },
+  }));
+  const caseload = simulateCaseload(book, {
+    rules,
+    households,
+    overrides: { 'pa.income-tax.flat-rate': 4.07 },
+    day,
+    incomeFact: 'monthlyGrossIncome',
+  });
+  assert.equal(caseload.fiscalImpact.baselineMonthlyCents, 37280);
+  assert.equal(caseload.fiscalImpact.reformMonthlyCents, 31280);
+  assert.equal(caseload.fiscalImpact.deltaMonthlyCents, -6000);
+  assert.deepEqual(caseload.byRule.map(({ id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents }) => ({
+    id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+  })), [
+    { id: 'snap.allotment', role: 'benefit', baselineMonthlyCents: 55700, reformMonthlyCents: 55700, deltaMonthlyCents: 0 },
+    { id: 'fr-pa-wic-income-185', role: 'eligibility', baselineMonthlyCents: 0, reformMonthlyCents: 0, deltaMonthlyCents: 0 },
+    { id: 'pa.income-tax.tax-liability', role: 'tax', baselineMonthlyCents: -18420, reformMonthlyCents: -24420, deltaMonthlyCents: -6000 },
+  ]);
+  assert.deepEqual(book.rules, before);
+  assert.equal(book.value('pa.income-tax.flat-rate', {}, day), 3.07);
+});
+
 test('simulateCaseload converts annual benefit and tax rules into monthly and annual fiscal totals and per-rule breakdowns', () => {
   const book = new RuleBook([
     makeRule('demo.annual_cap', { value: 200000 }),
@@ -551,4 +649,6 @@ test('microsimulation rejects invalid inputs cleanly', () => {
   assert.throws(() => simulateCaseload(book, { rules: ['demo.benefit'], households: [{ weight: -1, facts: {} }], day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 100, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 0, maxIncome: 100000, step: 1, day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { monthlyGrossIncome: 'week' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { anotherFact: 'month' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
 });

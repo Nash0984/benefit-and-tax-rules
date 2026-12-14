@@ -265,6 +265,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
       rules: ['fr-al-snap-gross-income-130fpl'],
       baseFacts: { federalPovertyLevel: 150000 },
       incomeFact: 'monthlyGrossIncome',
+      incomeFactPeriods: { monthlyGrossIncome: 'month' },
       minIncome: 150000,
       maxIncome: 250000,
       step: 25000,
@@ -274,6 +275,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(sweep.status, 200);
     assert.equal(sweep.body.points.length, 5);
     assert.equal(sweep.body.cliffs.length, 1);
+    assert.deepEqual(sweep.body.incomeFactPeriods, { monthlyGrossIncome: 'month' });
     assert.deepEqual(sweep.body.cliffs[0].rulesLost, ['fr-al-snap-gross-income-130fpl']);
 
     // Invalid microsimulation input returns 400 bad_simulation
@@ -286,6 +288,17 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     });
     assert.equal(badSim.status, 400);
     assert.equal(badSim.body.error.code, 'bad_simulation');
+
+    const badIncomePeriod = await post('/v1/microsimulation/income-sweep', {
+      rules: ['fr-al-snap-gross-income-130fpl'],
+      incomeFactPeriods: { monthlyGrossIncome: 'week' },
+      minIncome: 0,
+      maxIncome: 100000,
+      step: 10000,
+      on: '2026-03-01',
+    });
+    assert.equal(badIncomePeriod.status, 400);
+    assert.equal(badIncomePeriod.body.error.code, 'bad_simulation');
   });
 });
 
@@ -462,12 +475,13 @@ test('browser downloads every Income Sweep step and cliff row and preserves the 
       const response = await simulationResponse;
       assert.equal(response.status(), 200);
       const result = await response.json();
+      assert.deepEqual(result.incomeFactPeriods, { monthlyGrossIncome: 'month' });
       await page.getByRole('heading', { name: 'Income Sweep Results' }).waitFor();
 
       const csv = parseCsv(await downloadFrom(page, 'csv', `income-sweep-${result.day}.csv`));
       const columns = [
         'row_type', 'income_cents', 'total_benefits_cents', 'total_taxes_cents', 'net_resources_cents',
-        'emtr_percent', 'rules_json', 'ami_percent', 'ami_tier', 'from_income_cents', 'to_income_cents',
+        'emtr_percent', 'rules_json', 'income_fact_periods_json', 'ami_percent', 'ami_tier', 'from_income_cents', 'to_income_cents',
         'delta_income_cents', 'delta_net_resources_cents', 'cliff_emtr_percent', 'rules_lost_json',
       ];
       const expectedRows = [
@@ -479,6 +493,7 @@ test('browser downloads every Income Sweep step and cliff row and preserves the 
           net_resources_cents: point.netResourcesCents,
           emtr_percent: point.emtrPercent,
           rules_json: point.rules,
+          income_fact_periods_json: result.incomeFactPeriods,
           ami_percent: point.amiPercent,
           ami_tier: point.amiTier,
         })),
@@ -503,7 +518,7 @@ test('browser downloads every Income Sweep step and cliff row and preserves the 
   });
 });
 
-test('browser downloads every Caseload Impact summary, fiscal, and decile row and preserves the full JSON response', async () => {
+test('browser downloads Caseload Impact summary, fiscal, per-rule, and decile rows with the full JSON response', async () => {
   await withApi(async (base) => {
     await withMicrosimulationBrowser(base, async (page) => {
       await page.getByRole('button', { name: 'Caseload Policy Impact' }).click();
@@ -517,7 +532,9 @@ test('browser downloads every Caseload Impact summary, fiscal, and decile row an
 
       const csv = parseCsv(await downloadFrom(page, 'csv', `caseload-impact-${result.day}.csv`));
       const columns = [
-        'row_type', 'metric', 'value', 'decile', 'min_income_cents', 'max_income_cents',
+        'row_type', 'metric', 'value', 'rule_id', 'rule_role',
+        'baseline_monthly_cents', 'reform_monthly_cents', 'delta_monthly_cents',
+        'decile', 'min_income_cents', 'max_income_cents',
         'weighted_households', 'gainers', 'losers', 'unchanged',
         'avg_delta_monthly_cents', 'total_delta_monthly_cents',
       ];
@@ -526,6 +543,14 @@ test('browser downloads every Caseload Impact summary, fiscal, and decile row an
           .map(([metric, value]) => ({ row_type: 'summary', metric, value })),
         ...Object.entries(result.fiscalImpact)
           .map(([metric, value]) => ({ row_type: 'fiscal_impact', metric, value })),
+        ...result.byRule.map((rule) => ({
+          row_type: 'rule_fiscal_impact',
+          rule_id: rule.id,
+          rule_role: rule.role,
+          baseline_monthly_cents: rule.baselineMonthlyCents,
+          reform_monthly_cents: rule.reformMonthlyCents,
+          delta_monthly_cents: rule.deltaMonthlyCents,
+        })),
         ...result.deciles.map((decile) => ({
           row_type: 'decile',
           decile: decile.decile,

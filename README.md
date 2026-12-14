@@ -55,6 +55,8 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, the version in force that day, and the rule's file path |
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, evidence tier and linked sources that day |
 | `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
+| `POST /v1/microsimulation/income-sweep` | `simulate_income_sweep` | Sweep monthly cents across selected rules. `incomeFactPeriods` maps each changing fact to `month` or `year`; annual inputs receive 12 times the monthly amount. |
+| `POST /v1/microsimulation/caseload` | `simulate_caseload` | Compare selected rules across weighted households and temporary rule overrides. |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
 | `GET /v1/openapi.json` | | The OpenAPI 3.1 description of every route, built from the release version and checked against the routes by a test |
 
@@ -67,6 +69,8 @@ Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The p
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header. Every successful `GET` answer also carries an `ETag`: send it back in `If-None-Match` and an unchanged answer comes back as `304` with no body. Every error carries a `docs_url` that links to its paragraph in `http-api/error-codes.md`.
 
 Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+
+Microsimulation uses `POST` endpoints and sends household facts to this service for calculation; it is not an on-device calculation. The current service does not persist those request facts, but it has no sign-in, so do not send identifiable household records to an exposed instance.
 
 ## Published releases in Neon and the HTTP API worker
 

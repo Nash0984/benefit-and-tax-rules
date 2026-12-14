@@ -58,6 +58,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
   const simSweep = call('simulate_income_sweep', {
     rules: ['fr-al-snap-gross-income-130fpl'],
     baseFacts: { federalPovertyLevel: 150000 },
+    incomeFactPeriods: { monthlyGrossIncome: 'month' },
     minIncome: 150000,
     maxIncome: 250000,
     step: 50000,
@@ -65,6 +66,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
   });
   assert.equal(simSweep.isError, false);
   assert.equal(simSweep.structuredContent.cliffs.length, 1);
+  assert.deepEqual(simSweep.structuredContent.incomeFactPeriods, { monthlyGrossIncome: 'month' });
   const refused = call('get_rule', { id: 'no.such.rule' });
   assert.equal(refused.isError, true);
   assert.match(refused.content[0].text, /unknown_rule/);

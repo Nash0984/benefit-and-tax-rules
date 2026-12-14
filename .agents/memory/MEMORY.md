@@ -1,3 +1,4 @@
 - [Neurosymbolic Z3 Runtime Role](neurosymbolic-z3-role.md) — Z3 is the runtime symbolic and AI-grounding layer (uniqueness proofs, unsat-core denials, counterfactuals, quote-attested explanations), not only a publish-time linter.
 - [Cross-repository rule activation](cross-repository-rule-activation.md) — correct conflicting source axioms against primary authority before activation.
 - [Caseload eligibility count basis](caseload-eligibility-count-basis.md) — aggregate status includes every selected rule, including nonzero tax outcomes; fiscal totals still subtract tax.
+- [Rules Jawn product purpose](rules-jawn-product-purpose.md) — the shared rules registry and engine for all JAWN products; do not narrow it to one feature.

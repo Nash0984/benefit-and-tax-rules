@@ -179,10 +179,10 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
     },
     /** Income-sweep benefits-cliff and Effective Marginal Tax Rate (EMTR) microsimulation. */
-    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'monthlyGrossIncome', minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null } = {}) {
+    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'monthlyGrossIncome', incomeFactPeriods, minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null } = {}) {
       const d = day(on);
       try {
-        return { ...runIncomeSweep(book, { rules, baseFacts, incomeFact, minIncome, maxIncome, step, day: d, overrides, areaMedianIncome }), notice: FACTS_NOTICE };
+        return { ...runIncomeSweep(book, { rules, baseFacts, incomeFact, incomeFactPeriods, minIncome, maxIncome, step, day: d, overrides, areaMedianIncome }), notice: FACTS_NOTICE };
       } catch (error) {
         if (error instanceof SimulationError) throw new ServiceError(400, 'bad_simulation', error.message);
         if (error instanceof RuleError) {

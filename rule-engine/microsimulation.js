@@ -24,7 +24,7 @@ function assertPositiveFinite(value, label) {
 }
 
 function assertWholeCents(value, label) {
-  if (typeof value !== 'number' || !Number.isInteger(value)) {
+  if (typeof value !== 'number' || !Number.isSafeInteger(value)) {
     throw new SimulationError(`${label} must be a whole number of cents.`);
   }
   return value;
@@ -55,6 +55,35 @@ function toMonthlyCents(value, period) {
   if (period === 'month') return rounded;
   if (period === 'year') return Math.round(rounded / 12);
   throw new SimulationError(`unsupported period ${JSON.stringify(period)}; use month or year.`);
+}
+
+function normalizeIncomeFactPeriods(incomeFact, input) {
+  if (input === undefined || input === null) return { [incomeFact]: 'month' };
+  if (typeof input !== 'object' || Array.isArray(input)) {
+    throw new SimulationError('incomeFactPeriods must map fact names to month or year.');
+  }
+
+  const entries = Object.entries(input).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+  if (entries.length === 0) throw new SimulationError('incomeFactPeriods must contain at least one fact.');
+  for (const [fact, period] of entries) {
+    if (!fact.trim()) throw new SimulationError('incomeFactPeriods fact names must not be empty.');
+    if (period !== 'month' && period !== 'year') {
+      throw new SimulationError(`incomeFactPeriods.${fact} must be month or year.`);
+    }
+  }
+  if (!Object.hasOwn(input, incomeFact)) {
+    throw new SimulationError('incomeFactPeriods must include incomeFact.');
+  }
+  return Object.fromEntries(entries);
+}
+
+function incomeAtPeriod(monthlyIncomeCents, period, fact) {
+  if (period === 'month') return monthlyIncomeCents;
+  const annualIncomeCents = monthlyIncomeCents * 12;
+  if (!Number.isSafeInteger(annualIncomeCents)) {
+    throw new SimulationError(`annualized income for ${fact} exceeds the safe whole-cent range.`);
+  }
+  return annualIncomeCents;
 }
 
 function roundWeight(value) {
@@ -258,6 +287,7 @@ export function simulateIncomeSweep(book, {
   rules,
   baseFacts = {},
   incomeFact = 'monthlyGrossIncome',
+  incomeFactPeriods,
   minIncome = 0,
   maxIncome,
   step,
@@ -269,6 +299,7 @@ export function simulateIncomeSweep(book, {
   if (!Array.isArray(rules) || rules.length === 0) throw new SimulationError('rules must be a non-empty array of rule ids or specs.');
   if (!baseFacts || typeof baseFacts !== 'object' || Array.isArray(baseFacts)) throw new SimulationError('baseFacts must be an object.');
   if (typeof incomeFact !== 'string' || !incomeFact) throw new SimulationError('incomeFact must be a non-empty string.');
+  const factPeriods = normalizeIncomeFactPeriods(incomeFact, incomeFactPeriods);
 
   const minC = assertWholeCents(minIncome, 'minIncome');
   const maxC = assertWholeCents(maxIncome, 'maxIncome');
@@ -276,6 +307,9 @@ export function simulateIncomeSweep(book, {
   if (minC < 0) throw new SimulationError('minIncome must be 0 or greater.');
   if (maxC <= minC) throw new SimulationError('maxIncome must be greater than minIncome.');
   if (stepC < 1) throw new SimulationError('step must be at least 1 cent.');
+  if (Object.values(factPeriods).includes('year') && !Number.isSafeInteger(maxC * 12)) {
+    throw new SimulationError('annualized income exceeds the safe whole-cent range.');
+  }
   const stepCount = Math.floor((maxC - minC) / stepC) + 1;
   if (stepCount > MAX_SWEEP_STEPS) throw new SimulationError(`income sweep may have at most ${MAX_SWEEP_STEPS} steps (requested ${stepCount}).`);
   const amiC = areaMedianIncome === null || areaMedianIncome === undefined ? null : assertWholeCents(areaMedianIncome, 'areaMedianIncome');
@@ -289,7 +323,9 @@ export function simulateIncomeSweep(book, {
   let peakEmtrPercent = 0;
 
   for (let income = minC; income <= maxC; income += stepC) {
-    const facts = { ...baseFacts, [incomeFact]: income };
+    const sweptFacts = Object.fromEntries(Object.entries(factPeriods)
+      .map(([fact, period]) => [fact, incomeAtPeriod(income, period, fact)]));
+    const facts = { ...baseFacts, ...sweptFacts };
     let totalBenefitsCents = 0;
     let totalTaxesCents = 0;
     const ruleValues = {};
@@ -371,6 +407,7 @@ export function simulateIncomeSweep(book, {
   return {
     day,
     incomeFact,
+    incomeFactPeriods: factPeriods,
     minIncomeCents: minC,
     maxIncomeCents: maxC,
     stepCents: stepC,

@@ -123,6 +123,7 @@ function routeTable(service, engine, openApi, pages) {
         rules: body.rules,
         baseFacts: body.baseFacts ?? {},
         incomeFact: body.incomeFact ?? 'monthlyGrossIncome',
+        incomeFactPeriods: body.incomeFactPeriods ?? null,
         minIncome: body.minIncome ?? 0,
         maxIncome: body.maxIncome,
         step: body.step,
