@@ -79,10 +79,34 @@ test('simulateCaseload computes weighted transitions, fiscal impact, deciles, an
   assert.equal(res.fiscalImpact.reformMonthlyCents, 1500000);
   assert.equal(res.fiscalImpact.deltaMonthlyCents, 1000000);
   assert.equal(res.fiscalImpact.deltaAnnualCents, 12000000);
+  assert.deepEqual(res.byRule.map(({ id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents }) => ({
+    id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+  })), [
+    { id: 'demo.benefit', role: 'benefit', baselineMonthlyCents: 500000, reformMonthlyCents: 1500000, deltaMonthlyCents: 1000000 },
+  ]);
   assert.equal(res.deciles.length, 10);
   assert.equal(res.disclosure, RESEARCH_DISCLOSURE);
   // Confirm original RuleBook was not mutated
   assert.equal(book.value('demo.cap', {}, '2026-03-01'), 200000);
+});
+
+test('simulateCaseload returns distinct fiscal totals for multiple benefit and tax rules', () => {
+  const res = simulateCaseload(buildDemoBook(), {
+    rules: ['demo.benefit', { id: 'demo.tax', role: 'tax' }],
+    households: [
+      { id: 'hh1', weight: 1, facts: { monthlyGrossIncome: 150000 } },
+      { id: 'hh2', weight: 1, facts: { monthlyGrossIncome: 180000 } },
+    ],
+    overrides: { 'demo.cap': 210000 },
+    day: '2026-03-01',
+  });
+
+  assert.deepEqual(res.byRule.map(({ id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents }) => ({
+    id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+  })), [
+    { id: 'demo.benefit', role: 'benefit', baselineMonthlyCents: 100000, reformMonthlyCents: 100000, deltaMonthlyCents: 0 },
+    { id: 'demo.tax', role: 'tax', baselineMonthlyCents: -33000, reformMonthlyCents: -33000, deltaMonthlyCents: 0 },
+  ]);
 });
 
 test('simulateIncomeSweep detects benefit cliff, EMTR > 100% benefit desert, and AMI tiers', () => {

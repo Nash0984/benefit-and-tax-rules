@@ -9,8 +9,8 @@ import { createApi } from './server.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { sameEntity } from './entity-tags.js';
 import { errorDocsUrl } from './error-links.js';
-import { serializeCsv } from '../rule-browser/microsimulation-view.js';
 import { chromium } from 'playwright-core';
+import { buildCaseloadCsvData, serializeCsv } from '../rule-browser/microsimulation-view.js';
 
 const service = loadRuleService();
 const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
@@ -394,6 +394,52 @@ test('microsimulation CSV exports quote values, neutralize formulas, and preserv
     '"cliff","[""rule,one"",""rule-two""]","\'=SUM(A1:A2)","-125"',
     '"step","","ordinary text","0"',
   ].join('\r\n'));
+});
+
+test('caseload CSV keeps summary and deciles and exports each rule fiscal total in whole cents', () => {
+  const result = {
+    weightedHouseholds: 2,
+    summary: { affected: 2, newlyEligible: 1 },
+    fiscalImpact: { baselineMonthlyCents: 12001, reformMonthlyCents: 12345, deltaMonthlyCents: 344 },
+    byRule: [
+      { id: 'benefit.one', role: 'benefit', baselineMonthlyCents: 1250, reformMonthlyCents: 1600, deltaMonthlyCents: 350 },
+      { id: 'tax.one', role: 'tax', baselineMonthlyCents: -249, reformMonthlyCents: -255, deltaMonthlyCents: -6 },
+    ],
+    deciles: [{
+      decile: 1,
+      minIncomeCents: 10001,
+      maxIncomeCents: 20002,
+      weightedHouseholds: 2,
+      gainers: 1,
+      losers: 1,
+      unchanged: 0,
+      avgDeltaMonthlyCents: 172,
+      totalDeltaMonthlyCents: 344,
+    }],
+  };
+  const { columns, rows } = buildCaseloadCsvData(result);
+  const csv = serializeCsv(columns, rows);
+
+  assert.deepEqual(rows.map((row) => row.row_type), [
+    'summary', 'summary', 'summary',
+    'fiscal_impact', 'fiscal_impact', 'fiscal_impact',
+    'rule_fiscal_impact', 'rule_fiscal_impact',
+    'decile',
+  ]);
+  assert.deepEqual(rows.filter((row) => row.row_type === 'rule_fiscal_impact').map((row) => [
+    row.rule_id,
+    row.rule_role,
+    row.baseline_monthly_cents,
+    row.reform_monthly_cents,
+    row.delta_monthly_cents,
+  ]), [
+    ['benefit.one', 'benefit', 1250, 1600, 350],
+    ['tax.one', 'tax', -249, -255, -6],
+  ]);
+  assert.match(csv, /"rule_fiscal_impact","","","benefit\.one","benefit","1250","1600","350"/u);
+  assert.match(csv, /"rule_fiscal_impact","","","tax\.one","tax","-249","-255","-6"/u);
+  assert.match(csv, /"summary","affected","2"/u);
+  assert.match(csv, /"decile","","","","","","","","1","10001","20002"/u);
 });
 
 test('microsimulation result views provide CSV and JSON downloads without inline handlers', async () => {
