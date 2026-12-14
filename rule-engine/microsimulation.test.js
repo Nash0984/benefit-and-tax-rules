@@ -467,6 +467,83 @@ test('simulateIncomeSweep converts annual benefit and tax rules to monthly cents
   assert.equal(sweep.peakEmtrPercent, 200);
 });
 
+test('microsimulation rejects unsupported record periods instead of coercing them to month', () => {
+  const unsupportedPeriods = ['week', 'quarter', 'one_time', 'day', 'none'];
+  const rules = [
+    ...unsupportedPeriods.map((period) => makeRule(`demo.benefit_${period}`, { value: 10000 }, { period })),
+    makeRule('demo.tax_quarter', { value: 5000 }, { program: 'income_tax', period: 'quarter' }),
+    makeRule('demo.benefit_missing_period', { value: 10000 }, { period: undefined }),
+    makeRule('demo.elig_week', {
+      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, 200000] } },
+    }, { unit: 'bool', period: 'week' }),
+    makeRule('demo.elig_none', {
+      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, 200000] } },
+    }, { unit: 'bool', period: 'none' }),
+  ];
+  const book = new RuleBook(rules);
+
+  for (const period of unsupportedPeriods) {
+    const id = `demo.benefit_${period}`;
+    assert.throws(
+      () => simulateCaseload(book, { rules: [id], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+      (err) => err instanceof SimulationError && err.message.includes(`unsupported period ${JSON.stringify(period)}`),
+    );
+    assert.throws(
+      () => simulateIncomeSweep(book, { rules: [id], minIncome: 100000, maxIncome: 200000, step: 50000, day: '2026-03-01' }),
+      (err) => err instanceof SimulationError && err.message.includes(`unsupported period ${JSON.stringify(period)}`),
+    );
+  }
+
+  assert.throws(
+    () => simulateCaseload(book, { rules: ['demo.tax_quarter'], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    (err) => err instanceof SimulationError && err.message.includes('unsupported period "quarter"'),
+  );
+  assert.throws(
+    () => simulateCaseload(book, { rules: ['demo.benefit_missing_period'], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    (err) => err instanceof SimulationError && err.message.includes('unsupported period undefined'),
+  );
+  assert.throws(
+    () => simulateCaseload(book, { rules: ['demo.elig_week'], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    (err) => err instanceof SimulationError && err.message.includes('unsupported period "week"'),
+  );
+  assert.throws(
+    () => simulateCaseload(book, { rules: [{ id: 'demo.benefit_none', period: 'none' }], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    SimulationError,
+  );
+  assert.throws(
+    () => simulateCaseload(book, { rules: [{ id: 'demo.benefit_none', period: null }], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    SimulationError,
+  );
+
+  // Explicit month/year override still allows simulating a monetary rule whose record has period: 'none'.
+  const overridden = simulateCaseload(book, {
+    rules: [{ id: 'demo.benefit_none', period: 'month' }],
+    households: [{ facts: { monthlyGrossIncome: 150000 } }],
+    day: '2026-03-01',
+  });
+  assert.equal(overridden.byRule[0].period, 'month');
+  assert.equal(overridden.fiscalImpact.baselineMonthlyCents, 10000);
+
+  // Eligibility rules with period: 'none' remain supported and keep period: 'none' without coercing to 'month'.
+  const eligCaseload = simulateCaseload(book, {
+    rules: ['demo.elig_none'],
+    households: [{ facts: { monthlyGrossIncome: 150000 } }],
+    day: '2026-03-01',
+  });
+  assert.equal(eligCaseload.byRule[0].period, 'none');
+  assert.equal(eligCaseload.fiscalImpact.baselineMonthlyCents, 0);
+
+  const eligSweep = simulateIncomeSweep(book, {
+    rules: ['demo.elig_none'],
+    minIncome: 150000,
+    maxIncome: 250000,
+    step: 50000,
+    day: '2026-03-01',
+  });
+  assert.equal(eligSweep.cliffs.length, 1);
+  assert.deepEqual(eligSweep.cliffs[0].rulesLost, ['demo.elig_none']);
+});
+
 test('microsimulation rejects invalid inputs cleanly', () => {
   const book = buildDemoBook();
   assert.throws(() => simulateCaseload(book, { rules: [], households: [{ facts: {} }], day: '2026-03-01' }), SimulationError);

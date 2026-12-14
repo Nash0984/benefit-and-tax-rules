@@ -40,9 +40,11 @@ function normalizeRuleSpec(book, spec) {
   if (!['benefit', 'tax', 'eligibility'].includes(role)) {
     throw new SimulationError(`rule ${raw.id} has invalid role ${JSON.stringify(role)}; use benefit, tax, or eligibility.`);
   }
-  const period = raw.period ?? (record.period === 'year' ? 'year' : 'month');
-  if (period !== 'month' && period !== 'year') {
-    throw new SimulationError(`rule ${raw.id} has unsupported period ${JSON.stringify(period)}; use month or year.`);
+  const period = raw.period === undefined ? record.period : raw.period;
+  const supportedPeriods = role === 'eligibility' ? ['month', 'year', 'none'] : ['month', 'year'];
+  if (!supportedPeriods.includes(period)) {
+    const allowed = role === 'eligibility' ? 'month, year, or none' : 'month or year';
+    throw new SimulationError(`rule ${raw.id} has unsupported period ${JSON.stringify(period)}; use ${allowed}.`);
   }
   return { id: raw.id, role, period, unit: record.unit, title: record.title };
 }
@@ -50,7 +52,9 @@ function normalizeRuleSpec(book, spec) {
 function toMonthlyCents(value, period) {
   if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
   const rounded = Math.round(value);
-  return period === 'year' ? Math.round(rounded / 12) : rounded;
+  if (period === 'month') return rounded;
+  if (period === 'year') return Math.round(rounded / 12);
+  throw new SimulationError(`unsupported period ${JSON.stringify(period)}; use month or year.`);
 }
 
 function roundWeight(value) {
