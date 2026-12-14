@@ -284,9 +284,193 @@ test('simulateIncomeSweep detects benefit cliff, EMTR > 100% benefit desert, and
   assert.equal(sweep.disclosure, RESEARCH_DISCLOSURE);
 });
 
+test('simulateCaseload converts annual benefit and tax rules into monthly and annual fiscal totals and per-rule breakdowns', () => {
+  const book = new RuleBook([
+    makeRule('demo.annual_cap', { value: 200000 }),
+    makeRule('demo.annual_benefit', {
+      // $1,200/yr ($100/mo) benefit if monthlyGrossIncome <= demo.annual_cap, else $0
+      logic: {
+        expr: {
+          op: 'if',
+          args: [
+            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.annual_cap' }] },
+            120000,
+            0,
+          ],
+        },
+      },
+    }, { period: 'year' }),
+    makeRule('demo.annual_tax', {
+      // $240/yr ($20/mo) tax
+      value: 24000,
+    }, { program: 'income_tax', period: 'year' }),
+  ]);
+
+  const res = simulateCaseload(book, {
+    rules: ['demo.annual_benefit', 'demo.annual_tax'],
+    households: [
+      { id: 'hh1', weight: 10, facts: { monthlyGrossIncome: 150000 } }, // benefit + tax before & after
+      { id: 'hh2', weight: 5, facts: { monthlyGrossIncome: 220000 } },  // gains annual benefit under reform
+      { id: 'hh3', weight: 2, facts: { monthlyGrossIncome: 300000 } },  // tax only before & after
+    ],
+    overrides: { 'demo.annual_cap': 250000, 'demo.annual_tax': 36000 }, // tax rises to $360/yr ($30/mo)
+    day: '2026-03-01',
+  });
+
+  // Baseline monthly: benefit 10 * 10000 = 100000; tax 17 * -2000 = -34000; net = 66000/mo = 792000/yr
+  // Reform monthly:   benefit 15 * 10000 = 150000; tax 17 * -3000 = -51000; net = 99000/mo = 1188000/yr
+  assert.deepEqual(res.fiscalImpact, {
+    baselineMonthlyCents: 66000,
+    reformMonthlyCents: 99000,
+    deltaMonthlyCents: 33000,
+    baselineAnnualCents: 792000,
+    reformAnnualCents: 1188000,
+    deltaAnnualCents: 396000,
+    averageMonthlyDeltaCents: 1941,
+  });
+
+  assert.deepEqual(res.byRule.map(({
+    id, role, period, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+    newlyEligible, newlyIneligible, gainers, losers,
+  }) => ({
+    id, role, period, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+    newlyEligible, newlyIneligible, gainers, losers,
+  })), [
+    {
+      id: 'demo.annual_benefit',
+      role: 'benefit',
+      period: 'year',
+      baselineMonthlyCents: 100000,
+      reformMonthlyCents: 150000,
+      deltaMonthlyCents: 50000,
+      newlyEligible: 5,
+      newlyIneligible: 0,
+      gainers: 5,
+      losers: 0,
+    },
+    {
+      id: 'demo.annual_tax',
+      role: 'tax',
+      period: 'year',
+      baselineMonthlyCents: -34000,
+      reformMonthlyCents: -51000,
+      deltaMonthlyCents: -17000,
+      newlyEligible: 0,
+      newlyIneligible: 0,
+      gainers: 0,
+      losers: 17,
+    },
+  ]);
+});
+
+test('simulateCaseload rounds non-divisible annual rule amounts to whole monthly cents and honors explicit period overrides', () => {
+  const book = new RuleBook([
+    makeRule('demo.annual_credit', { value: 100000 }, { period: 'year' }), // $1,000/yr -> 8333c/mo
+    makeRule('demo.monthly_as_annual', { value: 12000 }, { period: 'month' }),
+  ]);
+
+  const res = simulateCaseload(book, {
+    rules: [
+      'demo.annual_credit',
+      { id: 'demo.monthly_as_annual', period: 'year' },
+    ],
+    households: [
+      { id: 'hh1', weight: 3, facts: { monthlyGrossIncome: 150000 } },
+    ],
+    overrides: { 'demo.annual_credit': 100006 }, // $1,000.06/yr -> 8334c/mo
+    day: '2026-03-01',
+  });
+
+  // demo.annual_credit: baseline 8333 * 3 = 24999c/mo; reform 8334 * 3 = 25002c/mo
+  // demo.monthly_as_annual (period overridden to year): 12000 / 12 = 1000c/mo -> 3000c/mo weighted
+  // Combined: baseline 27999c/mo (335988c/yr), reform 28002c/mo (336024c/yr), delta +3c/mo (+36c/yr)
+  assert.deepEqual(res.fiscalImpact, {
+    baselineMonthlyCents: 27999,
+    reformMonthlyCents: 28002,
+    deltaMonthlyCents: 3,
+    baselineAnnualCents: 335988,
+    reformAnnualCents: 336024,
+    deltaAnnualCents: 36,
+    averageMonthlyDeltaCents: 1,
+  });
+
+  assert.deepEqual(res.byRule.map(({ id, period, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents }) => ({
+    id, period, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+  })), [
+    { id: 'demo.annual_credit', period: 'year', baselineMonthlyCents: 24999, reformMonthlyCents: 25002, deltaMonthlyCents: 3 },
+    { id: 'demo.monthly_as_annual', period: 'year', baselineMonthlyCents: 3000, reformMonthlyCents: 3000, deltaMonthlyCents: 0 },
+  ]);
+});
+
+test('simulateIncomeSweep converts annual benefit and tax rules to monthly cents for net resources, EMTR, and cliffs', () => {
+  const book = new RuleBook([
+    makeRule('demo.annual_cap', { value: 200000 }),
+    makeRule('demo.annual_benefit', {
+      // $6,000/yr ($500/mo) benefit if monthlyGrossIncome <= demo.annual_cap, else $0
+      logic: {
+        expr: {
+          op: 'if',
+          args: [
+            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.annual_cap' }] },
+            600000,
+            0,
+          ],
+        },
+      },
+    }, { period: 'year' }),
+    makeRule('demo.annual_tax', {
+      // $1,000/yr -> rounds to 8333c/mo
+      value: 100000,
+    }, { program: 'income_tax', period: 'year' }),
+  ]);
+
+  const sweep = simulateIncomeSweep(book, {
+    rules: ['demo.annual_benefit', 'demo.annual_tax'],
+    minIncome: 175000,
+    maxIncome: 225000,
+    step: 25000,
+    day: '2026-03-01',
+  });
+
+  assert.equal(sweep.points.length, 3);
+  // Raw annual values stay in point.rules while totals and net resources use monthly cents.
+  assert.deepEqual(sweep.points[0].rules, { 'demo.annual_benefit': 600000, 'demo.annual_tax': 100000 });
+  assert.equal(sweep.points[0].totalBenefitsCents, 50000);
+  assert.equal(sweep.points[0].totalTaxesCents, 8333);
+  assert.equal(sweep.points[0].netResourcesCents, 216667);
+  assert.equal(sweep.points[0].emtrPercent, null);
+
+  assert.equal(sweep.points[1].totalBenefitsCents, 50000);
+  assert.equal(sweep.points[1].totalTaxesCents, 8333);
+  assert.equal(sweep.points[1].netResourcesCents, 241667);
+  assert.equal(sweep.points[1].emtrPercent, 0);
+
+  // From 200k -> 225k (+25k income): monthly-normalized benefit drops 50k -> 0 (-50k), net drops -25k => EMTR = 200%
+  assert.deepEqual(sweep.points[2].rules, { 'demo.annual_benefit': 0, 'demo.annual_tax': 100000 });
+  assert.equal(sweep.points[2].totalBenefitsCents, 0);
+  assert.equal(sweep.points[2].totalTaxesCents, 8333);
+  assert.equal(sweep.points[2].netResourcesCents, 216667);
+  assert.equal(sweep.points[2].emtrPercent, 200);
+
+  assert.deepEqual(sweep.cliffs, [{
+    fromIncomeCents: 200000,
+    toIncomeCents: 225000,
+    deltaIncomeCents: 25000,
+    deltaNetResourcesCents: -25000,
+    emtrPercent: 200,
+    rulesLost: ['demo.annual_benefit'],
+  }]);
+  assert.equal(sweep.benefitDeserts.length, 1);
+  assert.equal(sweep.benefitDeserts[0].peakEmtrPercent, 200);
+  assert.equal(sweep.benefitDeserts[0].netResourceLossCents, 25000);
+  assert.deepEqual(sweep.benefitDeserts[0].rulesLost, ['demo.annual_benefit']);
+  assert.equal(sweep.peakEmtrPercent, 200);
+});
+
 test('microsimulation rejects invalid inputs cleanly', () => {
   const book = buildDemoBook();
   assert.throws(() => simulateCaseload(book, { rules: [], households: [{ facts: {} }], day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateCaseload(book, { rules: [{ id: 'demo.benefit', period: 'week' }], households: [{ facts: {} }], day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateCaseload(book, { rules: ['demo.benefit'], households: [{ weight: -1, facts: {} }], day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 100, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 0, maxIncome: 100000, step: 1, day: '2026-03-01' }), SimulationError);
