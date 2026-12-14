@@ -109,6 +109,33 @@ test('simulateCaseload returns distinct fiscal totals for multiple benefit and t
   ]);
 });
 
+test('simulateCaseload counts nonzero tax outcomes while preserving signed fiscal accounting', () => {
+  const res = simulateCaseload(buildDemoBook(), {
+    rules: ['demo.benefit', { id: 'demo.tax', role: 'tax' }, { id: 'demo.eligible', role: 'eligibility' }],
+    households: [
+      { id: 'benefit-eligible', facts: { monthlyGrossIncome: 150000 } },
+      { id: 'tax-only-eligible', facts: { monthlyGrossIncome: 300000 } },
+    ],
+    overrides: { 'demo.tax': 0 },
+    day: '2026-03-01',
+  });
+
+  // The high-income household has no benefit and fails the explicit eligibility rule.
+  // Its nonzero baseline tax result is the only reason it is aggregate-eligible.
+  assert.equal(res.summary.newlyEligible, 0);
+  assert.equal(res.summary.newlyIneligible, 1);
+  assert.equal(res.fiscalImpact.baselineMonthlyCents, 5000);
+  assert.equal(res.fiscalImpact.reformMonthlyCents, 50000);
+  assert.equal(res.fiscalImpact.deltaMonthlyCents, 45000);
+  assert.deepEqual(res.byRule.map(({ id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents }) => ({
+    id, role, baselineMonthlyCents, reformMonthlyCents, deltaMonthlyCents,
+  })), [
+    { id: 'demo.benefit', role: 'benefit', baselineMonthlyCents: 50000, reformMonthlyCents: 50000, deltaMonthlyCents: 0 },
+    { id: 'demo.tax', role: 'tax', baselineMonthlyCents: -45000, reformMonthlyCents: 0, deltaMonthlyCents: 45000 },
+    { id: 'demo.eligible', role: 'eligibility', baselineMonthlyCents: 0, reformMonthlyCents: 0, deltaMonthlyCents: 0 },
+  ]);
+});
+
 test('simulateIncomeSweep detects benefit cliff, EMTR > 100% benefit desert, and AMI tiers', () => {
   const book = buildDemoBook();
   const sweep = simulateIncomeSweep(book, {

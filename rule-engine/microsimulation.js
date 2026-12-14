@@ -72,6 +72,10 @@ function amiTierFor(incomeCents, amiCents) {
 
 /**
  * Compares baseline rules against temporary reform overrides across a weighted or unweighted household caseload.
+ * Aggregate newlyEligible/newlyIneligible counts use an any-selected-rule definition:
+ * a true eligibility result, positive benefit amount, or nonzero tax amount marks
+ * the household as eligible for that aggregate. Fiscal totals still add benefits
+ * and subtract taxes; these counts are rule-outcome transitions, not agency determinations.
  */
 export function simulateCaseload(book, {
   rules,
@@ -129,6 +133,7 @@ export function simulateCaseload(book, {
 
     let hhBaseNet = 0;
     let hhReformNet = 0;
+    // Aggregate eligibility intentionally includes every selected rule role; a nonzero tax result counts as eligible.
     let hhBaseElig = false;
     let hhReformElig = false;
 
