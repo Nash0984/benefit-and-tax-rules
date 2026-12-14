@@ -53,6 +53,10 @@ function toMonthlyCents(value, period) {
   return period === 'year' ? Math.round(rounded / 12) : rounded;
 }
 
+function roundWeight(value) {
+  return Math.round(value * 1000) / 1000;
+}
+
 function isEligibleOutcome(value, role) {
   if (role === 'eligibility' || typeof value === 'boolean') return value === true;
   if (typeof value === 'number') return role === 'tax' ? value !== 0 : value > 0;
@@ -199,10 +203,10 @@ export function simulateCaseload(book, {
       decile: d,
       minIncomeCents: items.length ? items[0].incomeCents : null,
       maxIncomeCents: items.length ? items[items.length - 1].incomeCents : null,
-      weightedHouseholds: Math.round(wSum * 1000) / 1000,
-      gainers: Math.round(items.filter((x) => x.deltaMonthlyCents > 0).reduce((s, x) => s + x.weight, 0) * 1000) / 1000,
-      losers: Math.round(items.filter((x) => x.deltaMonthlyCents < 0).reduce((s, x) => s + x.weight, 0) * 1000) / 1000,
-      unchanged: Math.round(items.filter((x) => x.deltaMonthlyCents === 0 && !x.eligChanged).reduce((s, x) => s + x.weight, 0) * 1000) / 1000,
+      weightedHouseholds: roundWeight(wSum),
+      gainers: roundWeight(items.filter((x) => x.deltaMonthlyCents > 0).reduce((s, x) => s + x.weight, 0)),
+      losers: roundWeight(items.filter((x) => x.deltaMonthlyCents < 0).reduce((s, x) => s + x.weight, 0)),
+      unchanged: roundWeight(items.filter((x) => x.deltaMonthlyCents === 0 && !x.eligChanged).reduce((s, x) => s + x.weight, 0)),
       avgDeltaMonthlyCents: wSum > 0 ? Math.round(totalDelta / wSum) : 0,
       totalDeltaMonthlyCents: totalDelta,
     });
@@ -212,14 +216,14 @@ export function simulateCaseload(book, {
   return {
     day,
     sampleSize: households.length,
-    weightedHouseholds: Math.round(weightedHouseholds * 1000) / 1000,
+    weightedHouseholds: roundWeight(weightedHouseholds),
     summary: {
-      affected: Math.round(affected * 1000) / 1000,
-      newlyEligible: Math.round(newlyEligible * 1000) / 1000,
-      newlyIneligible: Math.round(newlyIneligible * 1000) / 1000,
-      gainers: Math.round(gainers * 1000) / 1000,
-      losers: Math.round(losers * 1000) / 1000,
-      unchanged: Math.round(unchanged * 1000) / 1000,
+      affected: roundWeight(affected),
+      newlyEligible: roundWeight(newlyEligible),
+      newlyIneligible: roundWeight(newlyIneligible),
+      gainers: roundWeight(gainers),
+      losers: roundWeight(losers),
+      unchanged: roundWeight(unchanged),
     },
     fiscalImpact: {
       baselineMonthlyCents: baselineMonthlyTotal,
@@ -230,7 +234,13 @@ export function simulateCaseload(book, {
       deltaAnnualCents: deltaMonthlyCents * 12,
       averageMonthlyDeltaCents: weightedHouseholds > 0 ? Math.round(deltaMonthlyCents / weightedHouseholds) : 0,
     },
-    byRule: [...perRule.values()],
+    byRule: [...perRule.values()].map((agg) => ({
+      ...agg,
+      newlyEligible: roundWeight(agg.newlyEligible),
+      newlyIneligible: roundWeight(agg.newlyIneligible),
+      gainers: roundWeight(agg.gainers),
+      losers: roundWeight(agg.losers),
+    })),
     deciles,
     disclosure: RESEARCH_DISCLOSURE,
   };

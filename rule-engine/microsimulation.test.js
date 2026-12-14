@@ -197,6 +197,67 @@ test('simulateCaseload counts nonzero tax outcomes while preserving signed fisca
   ]);
 });
 
+test('simulateCaseload rounds fractional household weights to three decimals in summary and byRule', () => {
+  const book = new RuleBook([
+    makeRule('demo.lowCap', { value: 150000 }),
+    makeRule('demo.highFloor', { value: 300000 }),
+    makeRule('demo.lowBenefit', {
+      logic: {
+        expr: {
+          op: 'if',
+          args: [
+            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.lowCap' }] },
+            50000,
+            0,
+          ],
+        },
+      },
+    }),
+    makeRule('demo.highBenefit', {
+      logic: {
+        expr: {
+          op: 'if',
+          args: [
+            { op: 'ge', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.highFloor' }] },
+            40000,
+            0,
+          ],
+        },
+      },
+    }),
+  ]);
+
+  const res = simulateCaseload(book, {
+    rules: ['demo.lowBenefit', 'demo.highBenefit'],
+    households: [
+      { id: 'gain1', weight: 0.1, facts: { monthlyGrossIncome: 180000 } },
+      { id: 'gain2', weight: 0.2, facts: { monthlyGrossIncome: 190000 } },
+      { id: 'lose1', weight: 0.1, facts: { monthlyGrossIncome: 320000 } },
+      { id: 'lose2', weight: 0.2, facts: { monthlyGrossIncome: 350000 } },
+      { id: 'same1', weight: 0.1, facts: { monthlyGrossIncome: 250000 } },
+      { id: 'same2', weight: 0.2, facts: { monthlyGrossIncome: 260000 } },
+    ],
+    overrides: { 'demo.lowCap': 200000, 'demo.highFloor': 400000 },
+    day: '2026-03-01',
+  });
+
+  assert.equal(res.weightedHouseholds, 0.9);
+  assert.deepEqual(res.summary, {
+    affected: 0.6,
+    newlyEligible: 0.3,
+    newlyIneligible: 0.3,
+    gainers: 0.3,
+    losers: 0.3,
+    unchanged: 0.3,
+  });
+  assert.deepEqual(res.byRule.map(({ id, newlyEligible, newlyIneligible, gainers, losers }) => ({
+    id, newlyEligible, newlyIneligible, gainers, losers,
+  })), [
+    { id: 'demo.lowBenefit', newlyEligible: 0.3, newlyIneligible: 0, gainers: 0.3, losers: 0 },
+    { id: 'demo.highBenefit', newlyEligible: 0, newlyIneligible: 0.3, gainers: 0, losers: 0.3 },
+  ]);
+});
+
 test('simulateIncomeSweep detects benefit cliff, EMTR > 100% benefit desert, and AMI tiers', () => {
   const book = buildDemoBook();
   const sweep = simulateIncomeSweep(book, {
