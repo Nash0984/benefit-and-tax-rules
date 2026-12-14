@@ -9,6 +9,7 @@ import { createApi } from './server.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { sameEntity } from './entity-tags.js';
 import { errorDocsUrl } from './error-links.js';
+import { serializeCsv } from '../rule-browser/microsimulation-view.js';
 
 const service = loadRuleService();
 const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
@@ -292,6 +293,29 @@ test('http api: the rules jawn page reads only the API and the engine it is serv
   assert.match(script, /from '\/v1\/engine\.js'/);
   assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|https?:\/\/[a-z]/i, 'no HTML injection, eval or outside address');
   assert.doesNotMatch(script, /method:\s*'POST'/, 'it never posts facts to the service');
+});
+
+test('microsimulation CSV exports quote values, neutralize formulas, and preserve negative amounts', () => {
+  const csv = serializeCsv(['row_type', 'rules_json', 'note', 'delta_cents'], [
+    { row_type: 'cliff', rules_json: ['rule,one', 'rule-two'], note: '=SUM(A1:A2)', delta_cents: -125 },
+    { row_type: 'step', rules_json: null, note: 'ordinary text', delta_cents: 0 },
+  ]);
+  assert.equal(csv, [
+    '"row_type","rules_json","note","delta_cents"',
+    '"cliff","[""rule,one"",""rule-two""]","\'=SUM(A1:A2)","-125"',
+    '"step","","ordinary text","0"',
+  ].join('\r\n'));
+});
+
+test('microsimulation result views provide CSV and JSON downloads without inline handlers', async () => {
+  const script = readFileSync(new URL('../rule-browser/microsimulation-view.js', import.meta.url), 'utf8');
+  assert.equal((script.match(/'Download CSV'/gu) ?? []).length, 1);
+  assert.equal((script.match(/'Download JSON'/gu) ?? []).length, 1);
+  assert.match(script, /row_type: 'step'/u);
+  assert.match(script, /row_type: 'cliff'/u);
+  assert.match(script, /row_type: 'fiscal_impact'/u);
+  assert.match(script, /row_type: 'decile'/u);
+  assert.doesNotMatch(script, /\sstyle=|<style|\sonclick=/u);
 });
 
 test('http api: a GET answer carries an ETag and an unchanged answer comes back as 304 with no body', async () => {

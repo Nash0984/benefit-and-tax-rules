@@ -18,6 +18,7 @@
 .usa-navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .sim-nav { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 600; }
 .sim-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.sim-exports { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
 .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem 1rem; }
 .sim-grid--two { grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr)); }
 .sim-mono { font-family: "Roboto Mono", Menlo, Consolas, monospace; font-size: 0.85rem; }

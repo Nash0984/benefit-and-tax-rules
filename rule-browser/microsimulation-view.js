@@ -28,6 +28,42 @@ const fmtDollars = (cents) => {
 
 const fmtSignedDollars = (cents) => (cents > 0 ? `+${fmtDollars(cents)}` : fmtDollars(cents));
 
+function csvCell(value) {
+  const text = value === null || value === undefined
+    ? ''
+    : typeof value === 'object' ? JSON.stringify(value) : String(value);
+  const safeText = typeof value === 'string' && /^[\t\r ]*[=+\-@]/u.test(text) ? `'${text}` : text;
+  return `"${safeText.replaceAll('"', '""')}"`;
+}
+
+export function serializeCsv(columns, rows) {
+  return [
+    columns.map(csvCell).join(','),
+    ...rows.map((row) => columns.map((column) => csvCell(row[column])).join(',')),
+  ].join('\r\n');
+}
+
+function downloadResult(result, mode, format, columns, rows) {
+  const extension = format === 'json' ? 'json' : 'csv';
+  const filename = `${mode}-${result.day}.${extension}`;
+  const content = format === 'json'
+    ? `${JSON.stringify(result, null, 2)}\n`
+    : serializeCsv(columns, rows);
+  const blob = new Blob([content], { type: format === 'json' ? 'application/json;charset=utf-8' : 'text/csv;charset=utf-8' });
+  const address = URL.createObjectURL(blob);
+  const link = el('a', { href: address, download: filename });
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(address), 0);
+}
+
+function exportButtons(result, mode, columns, rows) {
+  return el('div', { class: 'sim-exports', 'aria-label': 'Download simulation results' },
+    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => downloadResult(result, mode, 'csv', columns, rows) }, 'Download CSV'),
+    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => downloadResult(result, mode, 'json', columns, rows) }, 'Download JSON'));
+}
+
 async function postJson(path, payload) {
   const address = new URL(path, location.origin);
   if (address.origin !== location.origin || !address.pathname.startsWith('/v1/')) throw new Error('The browser only talks to this service.');
@@ -163,8 +199,36 @@ export function buildMicrosimulationView(today) {
           ...(overrides ? { overrides } : {}),
           ...(amiRaw ? { areaMedianIncome: Math.round(Number(amiRaw) * 100) } : {}),
         });
+        const csvColumns = [
+          'row_type', 'income_cents', 'total_benefits_cents', 'total_taxes_cents', 'net_resources_cents',
+          'emtr_percent', 'rules_json', 'ami_percent', 'ami_tier', 'from_income_cents', 'to_income_cents',
+          'delta_income_cents', 'delta_net_resources_cents', 'cliff_emtr_percent', 'rules_lost_json',
+        ];
+        const csvRows = [
+          ...res.points.map((point) => ({
+            row_type: 'step',
+            income_cents: point.incomeCents,
+            total_benefits_cents: point.totalBenefitsCents,
+            total_taxes_cents: point.totalTaxesCents,
+            net_resources_cents: point.netResourcesCents,
+            emtr_percent: point.emtrPercent,
+            rules_json: point.rules,
+            ami_percent: point.amiPercent,
+            ami_tier: point.amiTier,
+          })),
+          ...res.cliffs.map((cliff) => ({
+            row_type: 'cliff',
+            from_income_cents: cliff.fromIncomeCents,
+            to_income_cents: cliff.toIncomeCents,
+            delta_income_cents: cliff.deltaIncomeCents,
+            delta_net_resources_cents: cliff.deltaNetResourcesCents,
+            cliff_emtr_percent: cliff.emtrPercent,
+            rules_lost_json: cliff.rulesLost,
+          })),
+        ];
         out.replaceChildren(
           el('h2', {}, 'Income Sweep Results'),
+          exportButtons(res, 'income-sweep', csvColumns, csvRows),
           el('div', { class: 'sim-cards' },
             metricCard('Steps Evaluated', String(res.points.length)),
             metricCard('Peak EMTR', `${res.peakEmtrPercent}%`, res.peakEmtrPercent > 100 ? 'alert' : ''),
@@ -233,8 +297,32 @@ export function buildMicrosimulationView(today) {
           on: String(data.get('on') || today),
           incomeFact: String(data.get('incomeFact') || 'monthlyGrossIncome').trim(),
         });
+        const csvColumns = [
+          'row_type', 'metric', 'value', 'decile', 'min_income_cents', 'max_income_cents',
+          'weighted_households', 'gainers', 'losers', 'unchanged',
+          'avg_delta_monthly_cents', 'total_delta_monthly_cents',
+        ];
+        const csvRows = [
+          ...Object.entries({ weightedHouseholds: res.weightedHouseholds, ...res.summary })
+            .map(([metric, value]) => ({ row_type: 'summary', metric, value })),
+          ...Object.entries(res.fiscalImpact)
+            .map(([metric, value]) => ({ row_type: 'fiscal_impact', metric, value })),
+          ...res.deciles.map((decile) => ({
+            row_type: 'decile',
+            decile: decile.decile,
+            min_income_cents: decile.minIncomeCents,
+            max_income_cents: decile.maxIncomeCents,
+            weighted_households: decile.weightedHouseholds,
+            gainers: decile.gainers,
+            losers: decile.losers,
+            unchanged: decile.unchanged,
+            avg_delta_monthly_cents: decile.avgDeltaMonthlyCents,
+            total_delta_monthly_cents: decile.totalDeltaMonthlyCents,
+          })),
+        ];
         out.replaceChildren(
           el('h2', {}, 'Caseload Policy Impact'),
+          exportButtons(res, 'caseload-impact', csvColumns, csvRows),
           el('div', { class: 'sim-cards' },
             metricCard('Weighted Households', String(res.weightedHouseholds)),
             metricCard('Affected', String(res.summary.affected)),
