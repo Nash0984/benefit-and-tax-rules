@@ -1,6 +1,6 @@
 # Rule format, version 1 (draft for Graham's review, 2026-12-06)
 
-Every benefit and tax rule is one JSON file that holds the rule's whole dated history, the exact words of law behind each version, its logic as a formula a solver can check, and worked examples that prove it. The symbolic rules are the only thing that decides an outcome. AI may draft a rule or read a document, but nothing it drafts takes effect until the Z3 solver checks it, its quote matches the law's text, and a named person approves it.
+Every benefit and tax rule is one JSON file that holds the rule's whole dated history, the legal citations (and optional excerpts) behind each version, its logic as a formula a solver can check, and worked examples that prove it. The symbolic rules are the only thing that decides an outcome. AI may draft a rule or read a document, but nothing it drafts takes effect until the Z3 solver checks it, its legal citations and worked examples pass, and a named person approves it.
 
 Each part of the format follows a published pattern, named in the last section, so the design can be pointed to.
 
@@ -36,11 +36,10 @@ A rule changes over time. Each change is a new entry in `versions`, and old entr
 | `effective.from`, `effective.to` | The days the version applies. Versions of one rule never overlap. The newest has no `to` until a newer one is added |
 | `status` | `draft`, `active` or `retired`. Only `active` versions decide outcomes |
 | `value` or `logic` | The figure, or the formula (section 4) |
-| `legal_basis` | One entry per document that sets, implements, changes, explains or makes an exception to it: `citation`, `url`, `locator` (the exact paragraph, such as "7 CFR 273.9(a)(1)"), `quote` (the exact words), `quote_sha256`, and `role` |
-| `evidence` | `tier` 0 to 3 (0: backed by a valid legal citation, with optional verbatim quote; 1: secondary source; 2: entered and not yet checked; 3: unverified placeholder), `verified_by`, `verified_at` |
+| `legal_basis` | One entry per legal authority that sets, implements, changes, explains or makes an exception to it: `citation`, `role`, `url`, and optional `locator`, `quote`, and `quote_sha256` |
 | `change` | Who made the change, when, and why. If AI drafted it: `ai_drafted` with the model and a hash of the instructions it was given |
 
-A version at tier 0 must carry a valid citation in `legal_basis`. When a verbatim `quote` is also included, its `quote_sha256` must match the quote text.
+Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed solely by lifecycle `status` (`active`, `draft`, or `retired`) and `effective` dates, paired with at least one valid citation in `legal_basis`. There is no bespoke numeric evidence-tier gate; verbatim quotes are optional, and when both `quote` and `quote_sha256` are supplied, the hash must match the quote text.
 
 ## 3. Every rule is neurosymbolic
 
@@ -72,7 +71,7 @@ Each rule carries `tests`: a name, a date, the facts, and the expected result, s
 
 1. **AI drafts and reads.** It may draft a new version from the law's text, or pull facts from a case document.
 2. **AI never decides.** An outcome comes only from active symbolic rules.
-3. **Nothing AI drafts takes effect on its own.** A drafted version stays `draft` until the solver checks pass, its quote matches the source text by hash, its examples pass, and a named person approves it.
+3. **Nothing AI drafts takes effect on its own.** A drafted version stays `draft` until the solver checks pass, its legal citations and worked examples pass, and a named person approves it.
 4. **Every outcome explains itself.** A decision lists each rule, version and quote it used, so a reviewer or a hearing officer can trace it to the law.
 
 ## 7. Releases
@@ -120,7 +119,7 @@ Editing a rule is something a `program_admin` allows, not a separate role: `poli
 2. **An agency's change stays its own.** When an agency changes any rule, the change is saved as a new version in that agency's deployment, with who, when and why. It never changes the shared release or another agency's rules.
 3. **Changes to rules from above are shown, never blocked.** If an agency changes a federal rule, or a rule set above its jurisdiction, the checks mark that version as different from the shared release and show the law the shared version cites. The agency decides; the record shows the difference.
 4. **Every edit is a form.** Staff fill in the figure, the dates, the quote, the citation and the link. Logic is edited as a table of conditions and results, which the app turns into the logic tree. No one writes code.
-5. **The same checks run before approval.** The schema check, the solver checks, the quote hash and the worked examples run on every draft. A failed check is explained in plain words. A second person, another `program_admin` of the agency, approves before the version takes effect.
+5. **The same checks run before approval.** The schema check, legal citation check, solver checks, optional quote hash check, and worked examples run on every draft. A failed check is explained in plain words. A second person, another `program_admin` of the agency, approves before the version takes effect.
 6. **Approved changes can come back to the shared release.** The `platform_owner` can send any agency's approved change to this repository as a pull request, so every other agency can take it in its next release.
 7. **New releases are the agency's choice.** When a new shared release comes out, the app shows which of the agency's own versions differ from it, and the agency decides when to take it.
 8. **Branding stays out of the rules.** Each agency's name, colors and logo live in the app's settings, never in a rule file.

@@ -1,6 +1,6 @@
 // Builds a proposed new version of a rule from what a person typed. It does no page work and no network work, so it
-// runs the same in the browser and in tests. The version it builds is always a draft with evidence tier 2 ("entered and
-// not yet checked"); the person who reviews the pull request reads the source and sets it active.
+// runs the same in the browser and in tests. The version it builds is always a draft with its legal citation; the person
+// who reviews the pull request checks the source and sets status to active.
 
 export const ROLES = ['sets', 'implements', 'changes', 'explains', 'excepts'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -86,7 +86,6 @@ export async function buildProposal(rule, form, { today, login }) {
     status: 'draft',
     value: parsed.value,
     legal_basis: [basis],
-    evidence: { tier: 2 },
     change: { by: login, at: today, reason: form.reason.trim() },
   };
   const versions = structuredClone(rule.versions);

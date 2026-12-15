@@ -11,7 +11,7 @@ Checks, from rule-format/rule-format.md:
 2. A rule's file sits at rules/<jurisdiction>/<program>/, matching its own jurisdiction and program.
 3. Every id is used by one rule file only, across every jurisdiction folder, because the engine finds a rule by its id
    alone; no former id points to two rules in one jurisdiction; and no former id is another rule's id.
-4. Every quote matches its SHA-256 hash.
+4. Every active version carries at least one legal citation; any supplied quote_sha256 matches its quote text.
 5. Two active versions of one rule never cover the same day.
 
 The solver checks of section 4 run in a separate step once the SMT-LIB compiler is built.
@@ -67,10 +67,14 @@ def main() -> int:
         active = []
         for v in rule.get('versions', []):
             counts['versions'] += 1
-            for b in v.get('legal_basis', []):
+            basis = v.get('legal_basis', [])
+            has_citation = any(isinstance(b.get('citation'), str) and b['citation'].strip() for b in basis)
+            if v.get('status') == 'active' and not has_citation:
+                problems.append(f'{where}: active version must include at least one legal citation in legal_basis')
+            for b in basis:
                 if b.get('quote'):
                     counts['quotes'] += 1
-                    if hashlib.sha256(b['quote'].encode('utf-8')).hexdigest() != b.get('quote_sha256'):
+                    if b.get('quote_sha256') is not None and hashlib.sha256(b['quote'].encode('utf-8')).hexdigest() != b.get('quote_sha256'):
                         problems.append(f'{where}: a quote does not match its quote_sha256')
             if v.get('status') == 'active':
                 active.append((v['effective']['from'], v['effective'].get('to')))

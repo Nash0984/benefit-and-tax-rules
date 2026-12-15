@@ -8,7 +8,7 @@ Checks:
 1. Optional JSON Schema 2020-12 validation when --schema is provided.
 2. Required rule-record/1 structure, IDs unique across every jurisdiction (the engine finds a rule by id alone),
    and non-overlapping active dates.
-3. Verbatim SHA-256 quote verification on every legal_basis quote (and Tier 0 primary-quote requirement).
+3. Standard Rules-as-Code legal citation check on every active version, plus SHA-256 verification whenever quote_sha256 is supplied alongside a quote.
 4. Reference integrity across ref, lookup table, and lookupAddl addl targets (flags underscore/hyphen drift).
 5. Native Python Z3 checks:
    - Detects same-priority `cases` contradictions (two conditions simultaneously satisfiable with different outputs).
@@ -311,14 +311,14 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                 if quote is not None:
                     expected = item.get("quote_sha256")
                     actual = hashlib.sha256(quote.encode("utf-8")).hexdigest()
-                    if actual != expected:
+                    if expected is not None and actual != expected:
                         problems.append(f"{rel} version[{idx}]: quote_sha256 mismatch")
                     else:
                         quotes_verified += 1
                         version_quotes += 1
             version_citations = sum(1 for item in basis if isinstance(item.get("citation"), str) and item.get("citation").strip())
-            if (version.get("evidence") or {}).get("tier") == 0 and version_citations == 0:
-                problems.append(f"{rel} version[{idx}]: tier 0 evidence requires at least one valid citation")
+            if version.get("status") == "active" and version_citations == 0:
+                problems.append(f"{rel} version[{idx}]: active version requires at least one valid citation in legal_basis")
 
             if version.get("status") == "active":
                 eff = version.get("effective") or {}

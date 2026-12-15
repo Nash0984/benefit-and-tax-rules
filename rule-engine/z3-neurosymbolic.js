@@ -58,17 +58,22 @@ function verifyVersionQuotes(version) {
   const quoteHashes = [];
   for (const source of basis) {
     if (source.quote === undefined) continue;
-    if (typeof source.quote !== 'string' || typeof source.quote_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(source.quote_sha256)) {
+    if (typeof source.quote !== 'string') {
       return { ok: false, reasonCode: 'RULE_QUOTE_HASH_INVALID' };
     }
     const actual = sha256Hex(source.quote);
-    if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(source.quote_sha256, 'hex'))) {
-      return { ok: false, reasonCode: 'RULE_QUOTE_HASH_MISMATCH' };
+    if (source.quote_sha256 !== undefined) {
+      if (typeof source.quote_sha256 !== 'string' || !/^[0-9a-f]{64}$/.test(source.quote_sha256)) {
+        return { ok: false, reasonCode: 'RULE_QUOTE_HASH_INVALID' };
+      }
+      if (!crypto.timingSafeEqual(Buffer.from(actual, 'hex'), Buffer.from(source.quote_sha256, 'hex'))) {
+        return { ok: false, reasonCode: 'RULE_QUOTE_HASH_MISMATCH' };
+      }
     }
     quoteHashes.push({ citation: source.citation, url: source.url ?? null, quoteSha256: actual });
   }
   const hasCitation = basis.some((source) => typeof source?.citation === 'string' && source.citation.trim().length > 0);
-  if (version?.evidence?.tier === 0 && !hasCitation) {
+  if (version?.status === 'active' && !version?.overridden && !hasCitation) {
     return { ok: false, reasonCode: 'RULE_CITATION_MISSING' };
   }
   return { ok: true, quoteHashes };

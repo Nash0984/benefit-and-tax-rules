@@ -94,7 +94,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       '/v1/rules/{id}/trace': {
         post: {
           tags: ['Rules'], summary: 'Run a rule and return its full decision trace', operationId: 'traceRule',
-          description: 'Runs the rule and returns every rule, version, citation, evidence tier, and fact read along the decision path.',
+          description: 'Runs the rule and returns every rule, version, lifecycle status, legal citation, and fact read along the decision path.',
           parameters: [RULE_ID],
           requestBody: { required: false, content: { 'application/json': { schema: ref('EvaluateRequest') } } },
           responses: { 200: json(ref('EvaluationResult'), 'The rule\'s value and decision trace.'), ...errors(400, 404, 413, 415, 422) },
@@ -187,9 +187,9 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           day: { type: 'string', format: 'date' }, inForceVersion: { type: ['integer', 'null'], description: 'The index in rule.versions of the version in force on the day, or null when none is.' },
           rule: { type: 'object', description: 'The rule record, as in rule-format/rule-record.schema.json.' } } },
         RuleSource: { type: 'object', required: ['label', 'url'], properties: { label: { type: 'string' }, url: { type: 'string', format: 'uri' }, detail: { type: ['string', 'null'] } } },
-        RuleExplanation: { type: 'object', required: ['id', 'title', 'versionFrom', 'inForceFrom', 'sources'], properties: {
+        RuleExplanation: { type: 'object', required: ['id', 'title', 'versionFrom', 'inForceFrom', 'status', 'sources'], properties: {
           id: { type: 'string' }, title: { type: 'string' }, statement: { type: ['string', 'null'] }, versionFrom: { type: 'string', format: 'date' }, inForceFrom: { type: 'string', format: 'date', description: 'The latest start day among this rule and every rule it reads.' },
-          evidenceTier: { type: ['integer', 'null'], minimum: 0, maximum: 3, description: '0 is read on the primary source; 3 is citation only.' }, sources: { type: 'array', items: ref('RuleSource') } } },
+          status: { type: 'string', enum: ['draft', 'active', 'retired'], description: 'Lifecycle status of the version in force.' }, sources: { type: 'array', items: ref('RuleSource') } } },
         EvaluateRequest: { type: 'object', properties: { facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } }, on: { type: 'string', format: 'date' } } },
         EvaluationResult: { type: 'object', required: ['id', 'day', 'value', 'unit', 'period', 'explanation', 'notice'], properties: {
           id: { type: 'string' }, day: { type: 'string', format: 'date' }, value: { description: 'The rule\'s value. Its type follows the rule\'s unit.', oneOf: [{ type: 'number' }, { type: 'boolean' }, { type: 'string' }, { type: 'object', additionalProperties: { type: 'number' } }] },

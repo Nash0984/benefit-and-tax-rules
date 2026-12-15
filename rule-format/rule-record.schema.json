@@ -192,7 +192,6 @@
         "effective",
         "status",
         "legal_basis",
-        "evidence",
         "change"
       ],
       "additionalProperties": false,
@@ -232,11 +231,10 @@
         },
         "evidence": {
           "type": "object",
-          "required": [
-            "tier"
-          ],
+          "description": "Optional legacy verification metadata retained for existing records. Runtime inclusion is governed by status, effective dates, and legal_basis.",
           "properties": {
             "tier": {
+              "deprecated": true,
               "enum": [
                 0,
                 1,
@@ -306,29 +304,7 @@
             "logic"
           ]
         }
-      ],
-      "if": {
-        "properties": {
-          "evidence": {
-            "properties": {
-              "tier": {
-                "const": 0
-              }
-            }
-          }
-        }
-      },
-      "then": {
-        "properties": {
-          "legal_basis": {
-            "contains": {
-              "required": [
-                "citation"
-              ]
-            }
-          }
-        }
-      }
+      ]
     },
     "basis": {
       "type": "object",

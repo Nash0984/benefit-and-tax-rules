@@ -17,9 +17,9 @@ const COMMIT = /^[0-9a-f]{40}$/u;
 
 const pick = (object, keys) => Object.fromEntries(keys.filter((key) => key in object).map((key) => [key, object[key]]));
 /**
- * What an app needs to run a rule and cite it: its names, each version's dates, status, value or logic, and each
- * source's citation, link and place, with the evidence tier. The legal quotes, worked examples and change notes
- * stay in the full record, which /v1/rules/{id} and a pack with view=full return.
+ * What an app needs to run a rule and cite it: its names, each version's dates, lifecycle status, value or logic, and
+ * each legal source's citation, link and place. Optional quotes, worked examples and change notes stay in the full
+ * record, which /v1/rules/{id} and a pack with view=full return.
  */
 export function runningView(rule) {
   return {
@@ -27,7 +27,6 @@ export function runningView(rule) {
     versions: rule.versions.map((version) => ({
       ...pick(version, ['effective', 'status', 'value', 'logic']),
       legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),
-      evidence: { tier: version.evidence?.tier ?? null },
     })),
   };
 }

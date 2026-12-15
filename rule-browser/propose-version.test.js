@@ -53,7 +53,7 @@ test('only a rule whose current version is a plain value can be changed', () => 
   assert.match(whyNotProposable(rule({ versions: [] })), /no versions/);
 });
 
-test('a new version is a draft at tier 2, closes the open version the day before, and hashes the quote', async () => {
+test('a new version is a draft with legal basis, closes the open version the day before, and hashes the quote', async () => {
   const built = await buildProposal(rule(), form(), context);
   assert.equal(built.errors, undefined);
   assert.equal(built.closedVersion, 1);
@@ -62,10 +62,10 @@ test('a new version is a draft at tier 2, closes the open version the day before
   assert.deepEqual(added.effective, { from: '2026-10-01' });
   assert.equal(added.status, 'draft');
   assert.equal(added.value, 172900);
-  assert.deepEqual(added.evidence, { tier: 2 });
+  assert.equal(added.evidence, undefined);
   assert.deepEqual(added.change, { by: 'someone', at: '2026-12-12', reason: 'New fiscal year.' });
   assert.equal(added.legal_basis[0].quote_sha256, createHash('sha256').update('The limit is $1,729.', 'utf8').digest('hex'));
-  assert.deepEqual(Object.keys(added), ['effective', 'status', 'value', 'legal_basis', 'evidence', 'change']);
+  assert.deepEqual(Object.keys(added), ['effective', 'status', 'value', 'legal_basis', 'change']);
   // The input rule is not changed.
   assert.equal(rule().versions.length, 2);
 });

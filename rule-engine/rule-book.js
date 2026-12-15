@@ -188,7 +188,6 @@ function buildOverrideRule(id, override, baseRule) {
       ? (Object.hasOwn(override, 'logic') ? { logic: override.logic } : { value: override.value })
       : { value: override }),
     legal_basis: base.versions?.[0]?.legal_basis ?? [],
-    evidence: { tier: 3 },
     change: { by: 'override', at: '0000-01-01', reason: 'Temporary reform override' },
     overridden: true,
   };
@@ -295,7 +294,6 @@ export class RuleBook {
         overridden: Boolean(version.overridden),
         value: out,
         reads,
-        evidenceTier: version.evidence?.tier ?? null,
         matchedCase,
         sources: (version.legal_basis ?? []).map((b) => ({ citation: b.citation, url: b.url ?? null, role: b.role, quoteSha256: b.quote_sha256 ?? null })),
       });
@@ -652,7 +650,7 @@ export class RuleBook {
       statement: rule.statement ?? null,
       versionFrom: version.effective.from,
       inForceFrom: this.inForceFrom(id, day),
-      evidenceTier: version.evidence?.tier ?? null,
+      status: version.status,
       sources: (version.legal_basis ?? []).filter((basis) => basis.url).map((basis) => ({ label: basis.citation, url: basis.url, detail: null })),
     };
   }
