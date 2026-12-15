@@ -10,6 +10,9 @@
   "compatibility_date": "2026-12-01",
   "workers_dev": true,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "rules.appliedpolicysystems.com", "custom_domain": true }
+  ],
   "observability": { "enabled": true },
   "vars": {
     "ALLOWED_ORIGINS": "https://grahamoneill.com,https://www.grahamoneill.com,https://appliedpolicysystems.com,https://www.appliedpolicysystems.com"

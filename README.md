@@ -106,6 +106,8 @@ Tables (`rule-publishing/neon-schema.sql`, schema `published`): `releases` (comm
 
 The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the newest published release, plus:
 
+The published API is available at `https://rules.appliedpolicysystems.com`. Its health check is `GET /healthz`; the release index and catalogs are available at `/v1`, `/v1/programs`, and `/v1/decisions`. For example, `GET /v1/decisions/child-care-assistance-ccdf/US` looks up a program decision.
+
 | HTTP | What it gives |
 |---|---|
 | `GET /v1/releases`, `/v1/releases/latest`, `/v1/releases/{commit}` | Published releases with their manifest SHA-256 |
