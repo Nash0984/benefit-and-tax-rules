@@ -2,3 +2,5 @@
 - [Cross-repository rule activation](cross-repository-rule-activation.md) — correct conflicting source axioms against primary authority before activation.
 - [Caseload eligibility count basis](caseload-eligibility-count-basis.md) — aggregate status includes every selected rule, including nonzero tax outcomes; fiscal totals still subtract tax.
 - [Rules Jawn product purpose](rules-jawn-product-purpose.md) — the shared rules registry and engine for all JAWN products; do not narrow it to one feature.
+- [Assemble existing pieces](assemble-existing-pieces.md) — underlying JAWN work is already done; assemble existing pieces instead of inventing new ideas or review queues.
+- [Standard Rules-as-Code lifecycle](no-bespoke-evidence-tiers.md) — drop bespoke 0–3 evidence tiers; use lifecycle status + effective dates + standard legal_basis citations.
