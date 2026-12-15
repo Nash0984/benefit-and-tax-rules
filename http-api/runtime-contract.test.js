@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { solveRuleWithZ3 } from '../rule-engine/z3-neurosymbolic.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from './server.js';
 import { parsePort, startServer } from './start.js';
@@ -82,15 +83,24 @@ test('runtime contract: typed { value, unit, period } facts succeed when matchin
   };
   const book = new RuleBook([sampleRule]);
 
-  assert.equal(book.value('test.typed-fact-check', { monthlyGrossIncome: { value: 150000, unit: 'cents', period: 'month' } }, '2026-06-01'), true);
+  const matchingFacts = { monthlyGrossIncome: { value: 150000, unit: 'cents', period: 'month' } };
+  assert.equal(book.value('test.typed-fact-check', matchingFacts, '2026-06-01'), true);
+  const z3Matching = solveRuleWithZ3(book, 'test.typed-fact-check', { facts: matchingFacts, day: '2026-06-01' });
+  assert.equal(z3Matching.status, 'resolved');
+  assert.equal(z3Matching.value, true);
   assert.throws(
     () => book.value('test.typed-fact-check', { monthlyGrossIncome: { value: 1500, unit: 'percent', period: 'month' } }, '2026-06-01'),
     (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
   );
+  const conflictingPeriodFacts = { monthlyGrossIncome: { value: 1800000, unit: 'cents', period: 'year' } };
   assert.throws(
-    () => book.value('test.typed-fact-check', { monthlyGrossIncome: { value: 1800000, unit: 'cents', period: 'year' } }, '2026-06-01'),
+    () => book.value('test.typed-fact-check', conflictingPeriodFacts, '2026-06-01'),
     (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
   );
+  const z3PeriodConflict = solveRuleWithZ3(book, 'test.typed-fact-check', { facts: conflictingPeriodFacts, day: '2026-06-01' });
+  assert.equal(z3PeriodConflict.status, 'unresolved');
+  assert.equal(z3PeriodConflict.reasonCode, 'FACT_PERIOD_CONFLICT');
+  assert.match(z3PeriodConflict.message, /period "year" does not match rule period "month"/);
 });
 
 test('runtime contract: overlapping active versions fail closed and drafts never decide runtime outcomes', () => {

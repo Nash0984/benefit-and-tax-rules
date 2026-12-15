@@ -93,6 +93,7 @@ class SmtCompiler {
     this.rootId = rootId;
     this.facts = facts;
     this.day = day;
+    this.rulePeriod = undefined;
     this.factUnits = new Map();
     this.declarations = [];
     this.declaredSet = new Set();
@@ -165,6 +166,9 @@ class SmtCompiler {
       }
       if (raw.unit !== undefined && unit && unit !== 'unspecified' && raw.unit !== unit) {
         throw new SmtCompileError('FACT_TYPE_CONFLICT', `Fact "${name}" unit "${raw.unit}" does not match expected unit "${unit}".`);
+      }
+      if (raw.period !== undefined && this.rulePeriod && this.rulePeriod !== 'none' && raw.period !== 'none' && raw.period !== this.rulePeriod) {
+        throw new SmtCompileError('FACT_PERIOD_CONFLICT', `Fact "${name}" period "${raw.period}" does not match rule period "${this.rulePeriod}".`);
       }
       raw = raw.value;
     }
@@ -419,10 +423,16 @@ class SmtCompiler {
   }
 
   versionTerm(record, version) {
-    if ('value' in version) return this.valueTerm(version.value);
-    if (version.logic?.expr !== undefined) return this.expression(version.logic.expr);
-    if (version.logic?.cases && version.logic.default !== undefined) return this.casesTerm(version.logic);
-    throw new SmtCompileError('RULE_VERSION_INVALID', `Rule "${record.id}" has no value or supported logic.`);
+    const previousPeriod = this.rulePeriod;
+    this.rulePeriod = record.period;
+    try {
+      if ('value' in version) return this.valueTerm(version.value);
+      if (version.logic?.expr !== undefined) return this.expression(version.logic.expr);
+      if (version.logic?.cases && version.logic.default !== undefined) return this.casesTerm(version.logic);
+      throw new SmtCompileError('RULE_VERSION_INVALID', `Rule "${record.id}" has no value or supported logic.`);
+    } finally {
+      this.rulePeriod = previousPeriod;
+    }
   }
 }
 
