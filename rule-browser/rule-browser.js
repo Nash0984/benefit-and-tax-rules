@@ -1,11 +1,10 @@
-// The rules jawn page: search rules, read a rule's dated history with the exact legal quotes, and try a rule on facts.
-// It reads this service's API with GET and runs rules in the browser with the same engine apps use (/v1/engine.js),
-// so facts typed into "Try this rule" never leave the page. All text from the service is added with textContent,
-// never as HTML, and only http and https links are made clickable.
+// Rules Jawn workbench: search rules across programs and jurisdictions, inspect dated history and legal citations,
+// run rules locally in the browser with full decision traces (/v1/engine.js), optionally verify with Z3 on this
+// service, inspect release/suite status, and open the specialist microsimulation view.
+// All text from the service is added with textContent, never as HTML, and only http/https links are clickable.
 import { RuleBook } from '/v1/engine.js';
-import { ROLES, buildProposal, proposeToFileText, whyNotProposable } from '/rule-browser/propose-version.js';
-import { loginOf, openPullRequest } from '/rule-browser/github-pull-request.js';
 import { buildMicrosimulationView } from '/rule-browser/microsimulation-view.js';
+import { summarizeZ3Result, verifyRuleWithServer } from '/rule-browser/z3-verify-client.js';
 
 const app = document.getElementById('app');
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
@@ -25,8 +24,7 @@ function el(tag, attributes = {}, ...children) {
   return node;
 }
 
-// Every request goes to this service's own /v1 routes. A rule id comes from the address bar or from rule data, so it is
-// checked against the id format first, and the final address is checked to stay on this origin under /v1/.
+// Every request stays on this origin under /v1.
 const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 function ruleAddress(id, day) {
@@ -45,7 +43,7 @@ async function getJson(path) {
 
 const safeLink = (url, label) => (/^https?:\/\//i.test(url ?? '') ? el('a', { href: url, class: 'usa-link', rel: 'noopener noreferrer', target: '_blank' }, label ?? url) : String(label ?? url ?? ''));
 
-function formatValue(value, unit) {
+export function formatValue(value, unit) {
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
   if (typeof value === 'number' && unit === 'cents') return `$${(value / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
   if (typeof value === 'number' && unit === 'percent') return `${value}%`;
@@ -58,11 +56,17 @@ const loadRelease = () => (release ??= getJson('/v1').catch((error) => { release
 
 let catalogs;
 async function loadCatalogs() {
-  // A failed load is forgotten, so the next navigation tries again.
   catalogs ??= Promise.all([getJson('/v1/programs'), getJson('/v1/jurisdictions'), getJson('/v1/facts')]).then(([programs, jurisdictions, facts]) => ({
     programs, jurisdictions, facts: new Map(facts.map((fact) => [fact.id, fact])),
   })).catch((error) => { catalogs = undefined; throw error; });
   return catalogs;
+}
+
+function setActiveNav(key) {
+  for (const link of document.querySelectorAll('[data-nav]')) {
+    if (link.getAttribute('data-nav') === key) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
 }
 
 function show(...nodes) {
@@ -80,7 +84,8 @@ function select(id, label, options, selected) {
 }
 
 async function renderSearch(params, current) {
-  const { programs, jurisdictions } = await loadCatalogs();
+  setActiveNav('search');
+  const [{ programs, jurisdictions }, rel] = await Promise.all([loadCatalogs(), loadRelease()]);
   if (!current()) return;
   const query = Object.fromEntries(['q', 'program', 'jurisdiction', 'kind'].map((name) => [name, params.get(name) ?? '']));
   const offset = Math.max(0, Number(params.get('offset')) || 0);
@@ -90,11 +95,16 @@ async function renderSearch(params, current) {
     location.hash = `#/search?${data}`;
   } },
   el('div', {}, el('label', { class: 'usa-label', for: 'q' }, 'Words in the rule'), el('input', { class: 'usa-input', id: 'q', name: 'q', type: 'text', autocomplete: 'off', value: query.q })),
-  select('program', 'Program', programs.map((p) => [p.id, p.id]), query.program),
-  select('jurisdiction', 'Jurisdiction', jurisdictions.map((j) => [j.id, j.id]), query.jurisdiction),
+  select('program', 'Program', programs.map((p) => [p.id, `${p.id} (${p.ruleCount})`]), query.program),
+  select('jurisdiction', 'Jurisdiction', jurisdictions.map((j) => [j.id, `${j.id} (${j.ruleCount})`]), query.jurisdiction),
   select('kind', 'Kind of rule', KINDS.map((k) => [k, k]), query.kind),
   el('button', { class: 'usa-button', type: 'submit' }, 'Search rules'));
-  show(el('h1', {}, 'Find a rule'), el('p', { class: 'usa-intro' }, 'Every rule has its dated history and the exact words of law behind each version.'), form, el('div', { id: 'results' }, el('p', {}, 'Searching...')));
+  show(
+    el('h1', {}, 'Find a rule'),
+    el('p', { class: 'usa-intro' }, `${rel.rules.toLocaleString('en-US')} benefit and tax rules across ${rel.programs.toLocaleString('en-US')} programs and ${rel.jurisdictions.toLocaleString('en-US')} jurisdictions, each with dated versions and legal authority citations.`),
+    form,
+    el('div', { id: 'results' }, el('p', {}, 'Searching...')),
+  );
   const wanted = new URLSearchParams([...Object.entries(query).filter(([, value]) => value !== ''), ['limit', PAGE_SIZE], ['offset', offset]]);
   const result = await getJson(`/v1/rules?${wanted}`);
   if (!current()) return;
@@ -115,10 +125,49 @@ async function renderSearch(params, current) {
       offset > 0 ? pageLink('Previous', Math.max(0, offset - PAGE_SIZE)) : el('span', {}), last < result.total ? pageLink('Next', offset + PAGE_SIZE) : el('span', {})));
 }
 
+// ---- Release & suite status ------------------------------------------------------------------------------------
+
+async function renderRelease(current) {
+  setActiveNav('release');
+  const [rel, { programs, jurisdictions }] = await Promise.all([loadRelease(), loadCatalogs()]);
+  if (!current()) return;
+  const cards = [
+    ['Release version', rel.version],
+    ['Rules', rel.rules.toLocaleString('en-US')],
+    ['Dated versions', rel.versions.toLocaleString('en-US')],
+    ['Programs', rel.programs.toLocaleString('en-US')],
+    ['Jurisdictions', rel.jurisdictions.toLocaleString('en-US')],
+    ['Cataloged facts', rel.facts.toLocaleString('en-US')],
+  ];
+  const integrationRows = [
+    ['Local HTTP API', 'GET /v1/*, POST /v1/rules/{id}/evaluate, /trace, /flip-point, /verify', 'RuleBook + native Python Z3 runtime over this checkout'],
+    ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and Z3 runtime exposed to AI assistants'],
+    ['Published Cloudflare Worker', 'GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'SHA-256 verified rule packs for browser and edge consumers'],
+    ['Pinned consumer releases', 'rules/ + rule-engine/rule-book.js + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
+  ];
+  const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
+  const topJurisdictions = [...jurisdictions].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
+  show(
+    el('h1', {}, 'Release & JAWN platform status'),
+    el('p', { class: 'usa-intro' }, 'Rules Jawn is the shared benefit and tax rules registry and evaluation engine across the JAWN product suite. Runtime inclusion is governed by lifecycle status (active, draft, retired), effective dates, and legal authority citations.'),
+    el('div', { class: 'sim-cards' }, cards.map(([label, value]) => el('div', { class: 'sim-card' },
+      el('div', { class: 'sim-card__label' }, label),
+      el('div', { class: 'sim-card__value' }, value)))),
+    el('p', {}, el('a', { class: 'usa-link', href: '/v1/openapi.json' }, 'OpenAPI 3.1 contract'), ' · ', el('a', { class: 'usa-link', href: '/v1/engine.js' }, 'Shared JavaScript engine'), ' · ', el('a', { class: 'usa-link', href: '/healthz' }, 'Health check')),
+    el('h2', {}, 'Runtime integration paths'),
+    el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
+      el('caption', { class: 'usa-sr-only' }, 'Runtime integration paths'),
+      el('thead', {}, el('tr', {}, ['Channel', 'Interface', 'Role'].map((h) => el('th', { scope: 'col' }, h)))),
+      el('tbody', {}, integrationRows.map(([ch, iface, role]) => el('tr', {}, el('td', {}, ch), el('td', { class: 'rule-id' }, iface), el('td', {}, role)))))),
+    el('div', { class: 'sim-grid sim-grid--two' },
+      el('section', {}, el('h2', {}, 'Largest programs'), el('ul', { class: 'usa-list' }, topPrograms.map((p) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?program=${encodeURIComponent(p.id)}` }, p.id), ` — ${p.ruleCount.toLocaleString('en-US')} rules`)))),
+      el('section', {}, el('h2', {}, 'Largest jurisdictions'), el('ul', { class: 'usa-list' }, topJurisdictions.map((j) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?jurisdiction=${encodeURIComponent(j.id)}` }, j.id), ` — ${j.ruleCount.toLocaleString('en-US')} rules`))))),
+  );
+}
+
 // ---- One rule --------------------------------------------------------------------------------------------------
 
-// The facts and rules a version's logic reads: {fact} names the facts, and ref, table and addl name other rules.
-function readsOf(node, facts = new Set(), refs = new Set()) {
+export function readsOf(node, facts = new Set(), refs = new Set()) {
   if (Array.isArray(node)) node.forEach((item) => readsOf(item, facts, refs));
   else if (node !== null && typeof node === 'object') {
     for (const [key, child] of Object.entries(node)) {
@@ -130,7 +179,6 @@ function readsOf(node, facts = new Set(), refs = new Set()) {
   return { facts, refs };
 }
 
-// Reads the rule and every rule it refers to, as of the day, so the engine can run them here in the browser.
 async function readClosure(id, day) {
   const records = new Map();
   const facts = new Set();
@@ -151,35 +199,101 @@ async function readClosure(id, day) {
   return { records: [...records.values()], facts: [...facts].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)) };
 }
 
-const parseFact = (text) => {
+export const parseFact = (text) => {
   const trimmed = text.trim();
   if (trimmed === 'true') return true;
   if (trimmed === 'false') return false;
   return /^-?\d+(\.\d+)?$/.test(trimmed) ? Number(trimmed) : trimmed;
 };
 
+function renderTrace(trace) {
+  if (!Array.isArray(trace) || trace.length === 0) return '';
+  return el('details', { class: 'margin-top-2' },
+    el('summary', {}, `Decision trace (${trace.length} ${trace.length === 1 ? 'rule' : 'rules'} evaluated)`),
+    el('div', { class: 'rule-table-wrap margin-top-1' }, el('table', { class: 'usa-table usa-table--borderless usa-table--compact width-full' },
+      el('caption', { class: 'usa-sr-only' }, 'Decision trace'),
+      el('thead', {}, el('tr', {}, ['Rule', 'Version', 'Value', 'Citations'].map((h) => el('th', { scope: 'col' }, h)))),
+      el('tbody', {}, trace.map((step) => el('tr', {},
+        el('td', {}, el('a', { class: 'usa-link rule-id', href: `#/rule/${encodeURIComponent(step.id)}` }, step.id)),
+        el('td', {}, `${step.effectiveFrom} (${step.status})`),
+        el('td', {}, formatValue(step.value, step.unit)),
+        el('td', {}, (step.sources ?? []).map((s) => s.citation).join('; ') || 'None')))))));
+}
+
+function renderZ3Result(result, unit) {
+  const summary = summarizeZ3Result(result);
+  if (!summary.resolved) {
+    return el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2' },
+      el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
+        `Z3 status: ${summary.status} (${summary.reasonCode}). ${summary.message}`)));
+  }
+  const proofStatus = [
+    summary.uniquenessProven ? 'uniqueness proven (unsat)' : 'uniqueness not proven',
+    summary.jsAgreement ? 'agrees with JavaScript engine' : 'differs from JavaScript engine',
+  ].join('; ');
+  const denialFacts = summary.becauseFacts.length
+    ? el('p', {}, 'Denial unsat-core facts: ', summary.becauseFacts.join(', '))
+    : '';
+  const denialRules = summary.becauseRules.length
+    ? el('p', {}, 'Denial unsat-core rules: ', summary.becauseRules.join(', '))
+    : '';
+  const counterfactuals = summary.counterfactuals.length
+    ? el('ul', { class: 'usa-list' }, summary.counterfactuals.map((line) => el('li', {}, line)))
+    : '';
+  return el('div', { class: 'sim-card margin-top-2' },
+    el('div', { class: 'sim-card__label' }, 'Z3 neurosymbolic proof'),
+    el('p', {}, 'Result: ', el('strong', {}, formatValue(summary.value, unit)), ` — ${proofStatus}.`),
+    summary.proofDigest ? el('p', { class: 'font-body-2xs' }, 'Proof digest: ', el('span', { class: 'rule-id' }, summary.proofDigest)) : '',
+    summary.scriptSha256 ? el('p', { class: 'font-body-2xs' }, 'SMT-LIB SHA-256: ', el('span', { class: 'rule-id' }, summary.scriptSha256)) : '',
+    denialFacts,
+    denialRules,
+    counterfactuals ? el('div', {}, el('p', {}, 'Minimal counterfactuals:'), counterfactuals) : '');
+}
+
 function tryThisRule(rule, day, closure, factCatalog) {
   const out = el('div', { id: 'try-result', 'aria-live': 'polite' });
+  const z3Out = el('div', { id: 'z3-result', 'aria-live': 'polite' });
   const inputs = closure.facts.map((fact) => {
     const unit = factCatalog.get(fact)?.unit;
     return el('div', {}, el('label', { class: 'usa-label', for: `fact-${fact}` }, fact, unit && unit !== 'unspecified' ? ` (${unit})` : ''),
       el('input', { class: 'usa-input', id: `fact-${fact}`, name: fact, type: 'text', autocomplete: 'off' }));
   });
+  const readFacts = () => Object.fromEntries([...new FormData(form)].filter(([, value]) => value.trim() !== '').map(([name, value]) => [name, parseFact(value)]));
+  const z3Button = el('button', {
+    class: 'usa-button usa-button--outline',
+    type: 'button',
+    onclick: async () => {
+      z3Button.disabled = true;
+      z3Out.replaceChildren(el('p', {}, 'Running Z3 verification on this service...'));
+      try {
+        const verified = await verifyRuleWithServer(rule.id, { facts: readFacts(), on: day });
+        z3Out.replaceChildren(renderZ3Result(verified, rule.unit));
+      } catch (error) {
+        z3Out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
+      } finally {
+        z3Button.disabled = false;
+      }
+    },
+  }, 'Verify with Z3 (sends facts to server)');
   const form = el('form', { class: 'usa-form rule-facts', onsubmit: (event) => {
     event.preventDefault();
-    const facts = Object.fromEntries([...new FormData(form)].filter(([, value]) => value.trim() !== '').map(([name, value]) => [name, parseFact(value)]));
+    const facts = readFacts();
     try {
-      const value = new RuleBook(closure.records).value(rule.id, facts, day);
-      out.replaceChildren(el('p', {}, 'On ', day, ' the rule gives:'), el('p', { class: 'rule-result' }, formatValue(value, rule.unit)),
-        typeof value === 'object' && value !== null ? el('pre', { class: 'rule-json' }, JSON.stringify(value, null, 2)) : '');
+      const { value, trace } = new RuleBook(closure.records).trace(rule.id, facts, day);
+      out.replaceChildren(
+        el('p', {}, 'On ', day, ' the rule gives:'),
+        el('p', { class: 'rule-result' }, formatValue(value, rule.unit)),
+        typeof value === 'object' && value !== null ? el('pre', { class: 'rule-json' }, JSON.stringify(value, null, 2)) : '',
+        renderTrace(trace),
+      );
     } catch (error) {
       out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
     }
-  } }, inputs, el('button', { class: 'usa-button', type: 'submit' }, closure.facts.length > 0 ? 'Run the rule' : 'Show the value'));
-  return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Try this rule'),
+  } }, inputs, el('div', { class: 'sim-exports' }, el('button', { class: 'usa-button', type: 'submit' }, closure.facts.length > 0 ? 'Run in browser' : 'Show value'), z3Button));
+  return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Try and verify this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-      'This runs in your browser with the same engine apps use. What you type is not sent anywhere. Money is in whole cents. Leave a field empty and the rule says which fact it needs.'))),
-    form, out);
+      '"Run in browser" evaluates locally with the shared engine and shows the full decision trace without sending facts anywhere. Money is in whole cents. "Verify with Z3" explicitly sends the entered facts to this server to run the Z3 solver.'))),
+    form, out, z3Out);
 }
 
 function versionRow(version, index, inForce, unit) {
@@ -189,7 +303,6 @@ function versionRow(version, index, inForce, unit) {
     el('td', {}, version.effective.from, ' to ', version.effective.to ?? 'now', el('br'), inForceNote),
     el('td', {}, version.status),
     el('td', {}, 'value' in version ? formatValue(version.value, unit) : 'Formula'),
-    el('td', {}, version.evidence?.tier ?? 'Not stated'),
     el('td', {}, basis.length === 0 ? 'None' : basis.map((item) => el('details', {},
       el('summary', {}, item.citation ?? item.locator ?? 'Source'),
       item.locator ? el('p', {}, 'Where: ', item.locator) : '',
@@ -198,110 +311,42 @@ function versionRow(version, index, inForce, unit) {
       item.quote_sha256 ? el('p', { class: 'font-body-2xs' }, 'SHA-256 of the quote: ', el('span', { class: 'rule-id' }, item.quote_sha256)) : ''))));
 }
 
-// ---- Propose a change ------------------------------------------------------------------------------------------
-
-// Four hex characters that keep two proposals for the same rule and day from sharing a branch name.
-const randomSuffix = () => [...crypto.getRandomValues(new Uint8Array(2))].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-
-const VALUE_HINTS = {
-  cents: 'In dollars, such as 1,729 or 1729.50. The rule stores whole cents.', percent: 'A number, such as 130.', count: 'A whole number.', days: 'A whole number of days.',
-  months: 'A whole number of months.', bool: 'Yes or no.', date: 'YYYY-MM-DD.', json: 'JSON, in the same shape as the current value.',
-};
-
-function proposeChange(rule, file, repository) {
-  const blocked = whyNotProposable(rule) ?? (repository ? null : 'This service does not know which repository holds the rules.');
-  if (blocked) return el('section', { 'aria-labelledby': 'propose-heading' }, el('h2', { id: 'propose-heading' }, 'Propose a change'), el('p', {}, blocked));
-  const last = rule.versions.at(-1);
-  const out = el('div', { id: 'propose-result', 'aria-live': 'polite' });
-  const field = (id, label, hint, control) => el('div', {}, el('label', { class: 'usa-label', for: id }, label), hint ? el('span', { class: 'usa-hint', id: `${id}-hint` }, hint) : '', control);
-  const input = (id, attributes = {}) => el('input', { class: 'usa-input', id, name: id, autocomplete: 'off', 'aria-describedby': attributes.hint ? `${id}-hint` : false, ...attributes, hint: false });
-  const area = (id) => el('textarea', { class: 'usa-textarea', id, name: id, rows: 3 });
-  const submit = el('button', { class: 'usa-button', type: 'submit', disabled: true }, 'Open a draft pull request');
-  const values = () => Object.fromEntries([...new FormData(form)].map(([name, value]) => [name, String(value)]));
-  const note = (kind, ...text) => out.replaceChildren(el('div', { class: `usa-alert usa-alert--${kind} usa-alert--slim` }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, ...text))));
-
-  async function preview() {
-    const built = await buildProposal(rule, values(), { today: today(), login: '(your GitHub login)' });
-    if (built.errors) { submit.disabled = true; note('warning', built.errors.join(' ')); return false; }
-    out.replaceChildren(el('h3', {}, 'The change'),
-      built.closedVersion === null ? '' : el('p', {}, `The version that starts ${last.effective.from} will end on ${built.rule.versions[built.closedVersion].effective.to}.`),
-      el('p', {}, 'This new version is added as a draft with evidence tier 2 (entered, not yet checked). The change.by field is filled in with your GitHub login when the pull request opens.'),
-      el('pre', { class: 'rule-json' }, JSON.stringify(built.version, null, 2)),
-      el('p', {}, 'Checks run on the pull request. The reviewer reads the source, then sets the version active.'));
-    submit.disabled = false;
-    return true;
-  }
-
-  const form = el('form', { class: 'usa-form rule-facts', onsubmit: async (event) => {
-    event.preventDefault();
-    const typed = values();
-    const token = typed.token.trim();
-    if (!token) { note('warning', 'Paste your GitHub token first.'); return; }
-    submit.disabled = true;
-    note('info', 'Opening the pull request...');
-    try {
-      const login = await loginOf({ token });
-      const context = { today: today(), login };
-      const built = await buildProposal(rule, typed, context);
-      if (built.errors) throw new Error(built.errors.join(' '));
-      const heading = `Propose a new version of ${rule.id} from ${typed.from}`;
-      const { url } = await openPullRequest({
-        token, repository, path: file, title: heading, message: heading,
-        branch: `rule-edit/${rule.id.slice(0, 60)}-${typed.from}-${randomSuffix()}`,
-        makeText: (text) => proposeToFileText(text, typed, context, { id: rule.id, versionCount: rule.versions.length, lastFrom: last.effective.from }),
-        body: `New draft version of \`${rule.id}\` from ${typed.from}, proposed in rules jawn by \`${login}\`.\n\n**Why:** ${typed.reason.trim()}\n\n**Source:** ${typed.citation.trim()}${typed.locator.trim() ? `, ${typed.locator.trim()}` : ''}\n${typed.url.trim()}\n\n**For the reviewer:** the version is a draft with evidence tier 2 (entered, not yet checked). Read the source, check the figure and the quote, then set \`evidence\` to tier 0 with \`verified_by\` and \`verified_at\`, and set the status to \`active\`. The checks on this pull request run the schema, quote hash, solver and worked examples.`,
-      });
-      form.elements.token.value = '';
-      out.replaceChildren(el('div', { class: 'usa-alert usa-alert--success usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, 'Opened a draft pull request: ', safeLink(url, url)))));
-    } catch (error) {
-      submit.disabled = false;
-      note('error', error.message);
-    }
-  } },
-  field('token', 'GitHub token', `A fine-grained token for ${repository} with Contents and Pull requests set to read and write. It stays in this tab, goes only to api.github.com, and is cleared when the pull request is open.`, input('token', { type: 'password', hint: true })),
-  field('from', 'New version starts on', `The latest version ${last.effective.to ? `ended ${last.effective.to}` : `starts ${last.effective.from} and has no end day`}.`, input('from', { type: 'date', hint: true, required: true })),
-  field('value', `New value (${rule.unit})`, VALUE_HINTS[rule.unit], input('value', { type: 'text', hint: Boolean(VALUE_HINTS[rule.unit]) })),
-  field('citation', 'Citation', 'Such as 7 CFR 273.9(a)(1).', input('citation', { type: 'text', hint: true })),
-  field('url', 'Link to the official source', 'Starts with https://.', input('url', { type: 'url', hint: true })),
-  field('locator', 'Where in the source (optional)', 'The paragraph, table or page.', input('locator', { type: 'text', hint: true })),
-  field('quote', 'Exact words of the source (optional)', 'Copy them exactly. This page works out the quote\'s SHA-256.', area('quote')),
-  field('role', 'What the source does for this rule', '', el('select', { class: 'usa-select', id: 'role', name: 'role' }, ROLES.map((role) => el('option', { value: role }, role)))),
-  field('reason', 'Why the rule changes', '', area('reason')),
-  el('div', {}, el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => { void preview(); } }, 'Preview the change'), ' ', submit));
-  form.addEventListener('input', () => { submit.disabled = true; });
-  return el('section', { 'aria-labelledby': 'propose-heading' }, el('h2', { id: 'propose-heading' }, 'Propose a change'),
-    el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-      'This adds a new dated version and opens a draft pull request. Nothing changes until it is reviewed and merged.'))), form, out);
-}
-
 async function renderRule(id, params, current) {
+  setActiveNav('search');
   const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
-  const [{ rule, inForceVersion, file }, { facts: factCatalog }, { repository }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs(), loadRelease()]);
+  const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs()]);
   if (!current()) return;
   const dateForm = el('form', { class: 'usa-form', onsubmit: (event) => {
     event.preventDefault();
     location.hash = `#/rule/${encodeURIComponent(id)}?on=${new FormData(dateForm).get('on')}`;
   } }, el('label', { class: 'usa-label', for: 'on' }, 'Day the question is about'),
   el('input', { class: 'usa-input', id: 'on', name: 'on', type: 'date', value: day, required: true }), el('button', { class: 'usa-button', type: 'submit' }, 'Show this day'));
-  const facts = [['Program', rule.program], ['Jurisdiction', rule.jurisdiction], ['Agency', rule.agency], ['Kind', rule.kind], ['Unit', rule.unit], ['Period', rule.period]].filter(([, value]) => value);
+  const metadata = [
+    ['Program', rule.program],
+    ['Jurisdiction', rule.jurisdiction],
+    ['Agency', rule.agency],
+    ['Kind', rule.kind],
+    ['Unit', rule.unit],
+    ['Period', rule.period],
+    ['Former IDs', rule.former_ids?.length ? rule.former_ids.join(', ') : null],
+  ].filter(([, value]) => value);
   const versions = rule.versions;
   const nodes = [
     el('p', {}, el('a', { href: '#/search', class: 'usa-link' }, 'Back to search')),
     el('h1', {}, rule.title), el('p', { class: 'rule-id' }, rule.id),
     rule.statement ? el('p', { class: 'usa-intro' }, rule.statement) : '',
-    el('dl', {}, facts.map(([name, value]) => [el('dt', { class: 'text-bold' }, name), el('dd', { class: 'margin-left-0 margin-bottom-1' }, value)])),
+    el('dl', {}, metadata.map(([name, value]) => [el('dt', { class: 'text-bold' }, name), el('dd', { class: 'margin-left-0 margin-bottom-1' }, value)])),
     dateForm,
     inForceVersion === null
       ? el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, `No version of this rule is in force on ${day}.`)))
       : el('p', {}, 'Version in force on ', day, ': ', el('strong', {}, 'value' in versions[inForceVersion] ? formatValue(versions[inForceVersion].value, rule.unit) : 'a formula; run it below')),
-    el('h2', {}, 'History'),
+    el('h2', {}, 'History and legal citations'),
     el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' }, el('caption', { class: 'usa-sr-only' }, 'Dated versions of this rule'),
-      el('thead', {}, el('tr', {}, ['Dates', 'Status', 'Value', 'Evidence tier', 'Legal basis'].map((h) => el('th', { scope: 'col' }, h)))),
+      el('thead', {}, el('tr', {}, ['Dates', 'Status', 'Value', 'Legal basis'].map((h) => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, versions.map((version, index) => versionRow(version, index, inForceVersion, rule.unit))))),
-    el('p', { class: 'font-body-2xs' }, 'Evidence tier 0 means the version carries a valid legal citation (with optional verbatim quote). Only active versions decide outcomes.'),
+    el('p', { class: 'font-body-2xs' }, 'Runtime inclusion is governed by lifecycle status (active, draft, retired), effective dates, and legal authority citations. Only active versions decide outcomes.'),
   ];
   show(...nodes);
-  const proposal = proposeChange(rule, file, repository);
   if (inForceVersion !== null && versions[inForceVersion].status === 'active') {
     const holder = el('div', {}, el('p', {}, 'Reading the rules this one uses...'));
     app.append(holder);
@@ -310,12 +355,10 @@ async function renderRule(id, params, current) {
       if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog));
     } catch (error) { if (current()) holder.replaceChildren(el('p', {}, error.message)); }
   }
-  if (current()) app.append(proposal);
 }
 
 // ---- Routing ---------------------------------------------------------------------------------------------------
 
-// Each navigation gets a number. A page that finishes loading after the person has already moved on does not replace the newer one.
 let navigation = 0;
 async function route() {
   const token = ++navigation;
@@ -325,18 +368,22 @@ async function route() {
   try {
     const match = /^\/rule\/(.+)$/.exec(path);
     if (match) await renderRule(decodeURIComponent(match[1]), params, current);
-    else if (path === '/microsimulation') show(buildMicrosimulationView(today()));
+    else if (path === '/release') await renderRelease(current);
+    else if (path === '/microsimulation') { setActiveNav('microsimulation'); show(buildMicrosimulationView(today())); }
     else await renderSearch(params, current);
   } catch (error) { if (current()) showError(error); }
 }
-addEventListener('hashchange', () => { void route(); });
-void route();
+if (typeof addEventListener === 'function' && app) {
+  addEventListener('hashchange', () => { void route(); });
+  void route();
+}
 
-// The note on "JAWN" can be dismissed with Escape without moving the pointer; it comes back on the next hover or focus.
-const jawn = document.querySelector('.jawn');
-document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !jawn) return;
-  jawn.classList.add('jawn--dismissed');
-  jawn.querySelector('.jawn__word').blur();
-});
-for (const name of ['mouseleave', 'focusin']) jawn?.addEventListener(name, () => jawn.classList.remove('jawn--dismissed'));
+const jawn = typeof document !== 'undefined' ? document.querySelector('.jawn') : null;
+if (typeof document !== 'undefined' && jawn) {
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    jawn.classList.add('jawn--dismissed');
+    jawn.querySelector('.jawn__word')?.blur();
+  });
+  for (const name of ['mouseleave', 'focusin']) jawn.addEventListener(name, () => jawn.classList.remove('jawn--dismissed'));
+}

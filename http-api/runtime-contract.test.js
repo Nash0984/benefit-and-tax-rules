@@ -1,0 +1,162 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { createApi } from './server.js';
+import { parsePort, startServer } from './start.js';
+import { createHandler } from '../mcp-server/server.js';
+import { buildRelease, runningView } from '../rule-publishing/build-release.js';
+import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-memory.js';
+import { createWorkerApi } from '../http-api-worker/answer-requests.js';
+
+const service = loadRuleService();
+const DAY = '2026-10-15';
+const RULE_ID = 'snap-abawd-medically-unfit-exception';
+const FACTS = {
+  receivesDisabilityBenefits: true,
+  obviouslyUnfitPerStateAgency: false,
+  hasMedicalPersonnelStatementOfUnfitness: false,
+};
+
+test('runtime contract: HTTP API, MCP server, Cloudflare Worker, and RuleBook agree on evaluate, trace, and explain', async () => {
+  const release = buildRelease({ commit: 'a'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+  const mcp = createHandler(service);
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const httpEval = await (await fetch(`${base}/v1/rules/${RULE_ID}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: FACTS, on: DAY, trace: true }),
+    })).json();
+
+    const workerEval = await (await worker.answer(new Request(`https://worker.test/v1/rules/${RULE_ID}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: FACTS, on: DAY, trace: true }),
+    }))).json();
+
+    const mcpReply = mcp.handleMessage({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'tools/call',
+      params: { name: 'trace_rule', arguments: { id: RULE_ID, facts: FACTS, on: DAY } },
+    });
+    const mcpEval = JSON.parse(mcpReply.result.content[0].text);
+
+    assert.equal(httpEval.value, true);
+    assert.deepEqual(httpEval, workerEval, 'HTTP API and Cloudflare Worker must return identical traced evaluation results');
+    assert.deepEqual(httpEval, mcpEval, 'HTTP API and MCP server must return identical traced evaluation results');
+    assert.equal(httpEval.explanation.status, 'active');
+    assert.ok(!('evidenceTier' in httpEval.explanation), 'bespoke evidenceTier must not appear in explain() output');
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
+test('runtime contract: typed { value, unit, period } facts succeed when matching and fail closed on unit or period conflict', () => {
+  const sampleRule = {
+    format: 'rule-record/1',
+    id: 'test.typed-fact-check',
+    title: 'Typed fact check',
+    statement: 'Monthly income must be at most $2,000.',
+    program: 'snap',
+    jurisdiction: 'US',
+    kind: 'test',
+    unit: 'bool',
+    period: 'month',
+    inputs: [{ fact: 'monthlyGrossIncome', unit: 'cents' }],
+    versions: [{
+      effective: { from: '2026-01-01' },
+      status: 'active',
+      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, 200000] } },
+      legal_basis: [{ citation: '7 CFR 273.9(a)', role: 'sets' }],
+      change: { by: 'test', at: '2026-01-01', reason: 'contract test' },
+    }],
+    origin: [{ repository: 'test', path: 'test.json' }],
+  };
+  const book = new RuleBook([sampleRule]);
+
+  assert.equal(book.value('test.typed-fact-check', { monthlyGrossIncome: { value: 150000, unit: 'cents', period: 'month' } }, '2026-06-01'), true);
+  assert.throws(
+    () => book.value('test.typed-fact-check', { monthlyGrossIncome: { value: 1500, unit: 'percent', period: 'month' } }, '2026-06-01'),
+    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
+  );
+  assert.throws(
+    () => book.value('test.typed-fact-check', { monthlyGrossIncome: { value: 1800000, unit: 'cents', period: 'year' } }, '2026-06-01'),
+    (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
+  );
+});
+
+test('runtime contract: overlapping active versions fail closed and drafts never decide runtime outcomes', () => {
+  const overlapping = {
+    format: 'rule-record/1',
+    id: 'test.overlapping',
+    title: 'Overlapping active versions',
+    statement: 'Test overlap fail-closed.',
+    program: 'snap',
+    jurisdiction: 'US',
+    kind: 'parameter',
+    unit: 'cents',
+    period: 'month',
+    versions: [
+      { effective: { from: '2026-01-01', to: '2026-12-31' }, status: 'active', value: 100, legal_basis: [{ citation: '7 CFR 1', role: 'sets' }], change: { by: 'test', at: '2026-01-01', reason: 'a' } },
+      { effective: { from: '2026-06-01' }, status: 'active', value: 200, legal_basis: [{ citation: '7 CFR 2', role: 'sets' }], change: { by: 'test', at: '2026-06-01', reason: 'b' } },
+    ],
+    origin: [{ repository: 'test', path: 'test.json' }],
+  };
+  const draftOnly = {
+    ...overlapping,
+    id: 'test.draft-only',
+    versions: [{ effective: { from: '2026-01-01' }, status: 'draft', value: 100, legal_basis: [{ citation: '7 CFR 1', role: 'sets' }], change: { by: 'test', at: '2026-01-01', reason: 'draft' } }],
+  };
+  const book = new RuleBook([overlapping, draftOnly]);
+  assert.throws(() => book.value('test.overlapping', {}, '2026-07-01'), (err) => err instanceof RuleError && err.code === 'ambiguous_version');
+  assert.throws(() => book.value('test.draft-only', {}, '2026-07-01'), (err) => err instanceof RuleError && err.code === 'no_version_in_force');
+});
+
+test('release contract: runningView preserves former_ids and inputs while dropping quotes and bespoke evidence tiers', () => {
+  const ruleWithFormer = service.getRule({ id: RULE_ID, on: DAY }).rule;
+  const view = runningView({ ...ruleWithFormer, former_ids: ['legacy.snap.unfit'] });
+  assert.deepEqual(view.former_ids, ['legacy.snap.unfit']);
+  assert.ok(Array.isArray(view.inputs));
+  assert.ok(view.versions.every((v) => !('evidence' in v)));
+});
+
+test('portable operations: port validation, /healthz readiness, graceful shutdown, and privacy-safe structured logging', async () => {
+  assert.equal(parsePort('5000'), 5000);
+  assert.throws(() => parsePort('0'), RangeError);
+  assert.throws(() => parsePort('99999'), RangeError);
+  assert.throws(() => parsePort('abc'), RangeError);
+
+  const logs = [];
+  const { server, shutdown } = startServer({ port: 0, host: '127.0.0.1', watching: false, log: (entry) => logs.push(entry) });
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  const health = await (await fetch(`${base}/healthz`)).json();
+  assert.equal(health.ok, true);
+  assert.ok(health.rules > 6000);
+
+  const secretIncome = 987654321;
+  const evalRes = await fetch(`${base}/v1/rules/${RULE_ID}/evaluate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', 'x-request-id': 'req-privacy-check' },
+    body: JSON.stringify({ facts: { ...FACTS, secretHouseholdMarker: secretIncome }, on: DAY }),
+  });
+  assert.equal(evalRes.status, 200);
+  assert.equal(evalRes.headers.get('x-request-id'), 'req-privacy-check');
+
+  const serializedLogs = JSON.stringify(logs);
+  assert.ok(logs.some((l) => l.event === 'http_request' && l.requestId === 'req-privacy-check' && l.path === '/v1/rules/{id}/evaluate' && l.status === 200));
+  assert.doesNotMatch(serializedLogs, /secretHouseholdMarker|987654321|receivesDisabilityBenefits/, 'household facts must never appear in server logs');
+
+  shutdown('SIGTERM');
+  await once(server, 'close');
+  assert.ok(logs.some((l) => l.event === 'server_shutdown_complete' && l.signal === 'SIGTERM'));
+});

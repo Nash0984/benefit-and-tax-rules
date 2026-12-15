@@ -220,11 +220,15 @@ export class RuleBook {
     return rule;
   }
 
-  /** The version of a rule in force on a day (YYYY-MM-DD): the active one, or a draft only when includeDrafts is set and no active one covers the day. */
+  /** The version of a rule in force on a day (YYYY-MM-DD): the active one, or a draft only when includeDrafts is set and no active one covers the day. Fails closed if multiple active versions overlap. */
   versionOn(id, day) {
     assertIsoDate(day, 'day');
     const covering = this.rule(id).versions.filter((v) => v.effective.from <= day && day <= (v.effective.to ?? '9999-12-31'));
-    const found = covering.find((v) => v.status === 'active') ?? (this.includeDrafts ? covering.find((v) => v.status === 'draft') : undefined);
+    const activeCovering = covering.filter((v) => v.status === 'active');
+    if (activeCovering.length > 1) {
+      throw new RuleError(`${id} has ${activeCovering.length} overlapping active versions on ${day}`, { code: 'ambiguous_version', ruleId: id });
+    }
+    const found = activeCovering[0] ?? (this.includeDrafts ? covering.find((v) => v.status === 'draft') : undefined);
     if (!found) throw new RuleError(`${id} has no version in force on ${day}`, { code: 'no_version_in_force', ruleId: id });
     return found;
   }
@@ -256,7 +260,7 @@ export class RuleBook {
     if ('value' in version) {
       out = version.value;
     } else {
-      const env = { facts, day, stack: [...stack, id], trace, cache, reads, item: undefined };
+      const env = { facts, day, stack: [...stack, id], trace, cache, reads, item: undefined, rule };
       const { logic } = version;
       if ('expr' in logic) {
         out = this.evaluate(logic.expr, env);
@@ -476,13 +480,32 @@ export class RuleBook {
     return { ok: problems.length === 0, problems };
   }
 
+  _readFact(factName, env) {
+    if (!(factName in env.facts) || env.facts[factName] === undefined) {
+      throw new RuleError(`no fact ${factName} was given`, { code: 'missing_fact', missingFacts: [factName] });
+    }
+    const raw = env.facts[factName];
+    if (raw !== null && typeof raw === 'object' && !Array.isArray(raw) && Object.hasOwn(raw, 'value') && (Object.hasOwn(raw, 'unit') || Object.hasOwn(raw, 'period'))) {
+      if (raw.value === undefined || raw.value === null) {
+        throw new RuleError(`no fact ${factName} was given`, { code: 'missing_fact', missingFacts: [factName] });
+      }
+      const declaredUnit = env.rule?.inputs?.find((input) => input.fact === factName)?.unit;
+      if (raw.unit !== undefined && declaredUnit && declaredUnit !== 'unspecified' && raw.unit !== declaredUnit) {
+        throw new RuleError(`fact ${factName} unit ${JSON.stringify(raw.unit)} does not match expected unit ${JSON.stringify(declaredUnit)}`, { code: 'fact_type_conflict', ruleId: env.rule?.id ?? null });
+      }
+      const rulePeriod = env.rule?.period;
+      if (raw.period !== undefined && rulePeriod && rulePeriod !== 'none' && raw.period !== 'none' && raw.period !== rulePeriod) {
+        throw new RuleError(`fact ${factName} period ${JSON.stringify(raw.period)} does not match rule period ${JSON.stringify(rulePeriod)}`, { code: 'fact_period_conflict', ruleId: env.rule?.id ?? null });
+      }
+      return raw.value;
+    }
+    return raw;
+  }
+
   evaluate(e, env) {
     if (e === null || typeof e !== 'object') return e;
     if (!('op' in e) && 'fact' in e) {
-      if (!(e.fact in env.facts) || env.facts[e.fact] === undefined) {
-        throw new RuleError(`no fact ${e.fact} was given`, { code: 'missing_fact', missingFacts: [e.fact] });
-      }
-      const val = env.facts[e.fact];
+      const val = this._readFact(e.fact, env);
       if (env.reads) env.reads[`fact:${e.fact}`] = val;
       return val;
     }

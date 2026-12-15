@@ -90,7 +90,6 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | 29 | This handoff file |
 | 30 | Rule browser (`rule-browser/`), served by the HTTP API |
 | 31 | Editing roles named after what the products already call them |
-| 32 | Propose a change to a rule from the rule browser (opens a draft pull request with the user's own GitHub token) |
 | 33 | `rule-publishing/` publishes each passing commit of main into Neon; `http-api-worker/` serves the HTTP API from a Cloudflare Worker, with packs of rules for browsers |
 | 34 | `screening-tool/`: SNAP expedited service, medical deduction and standard utility allowance rules (FY2026 and FY2027 for PA, NY, NYC, MD, AZ, CA, IL), written by `screening-tool/build-snap-screening-rules-2026-12-12.py` (takes no path arguments) |
 
@@ -107,7 +106,7 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | `rule-lookup/` | `rule-library.js` (+ test): loads rules and answers list, search, get, explain, evaluate |
 | `http-api/` | `server.js`, `openapi.js`, `start.js`, `http-api.test.js` |
 | `mcp-server/` | `server.js`, `start.js`, `mcp-server.test.js` |
-| `rule-browser/` | page to search rules, read history and legal quotes, try a rule, propose a change; USWDS vendored |
+| `rule-browser/` | page to search rules, inspect dated history and legal citations, evaluate rules with traces, verify with Z3, and view release status; microsimulation is a specialist view |
 | `rule-publishing/` | `build-release.js`, `publish-release-to-neon.js`, `neon-schema.sql`, `neon-roles.sql` |
 | `http-api-worker/` | Cloudflare Worker (`worker.js`, `wrangler.jsonc`) reading published releases from Neon |
 | `screening-tool/` | the SNAP rules builder script and its copy of the FNS FY2026 utility allowance table |

@@ -1,7 +1,7 @@
 // Read-only HTTP API over rule-lookup/rule-library.js. JSON in and out. Browsers may read any GET from any site, but the CORS
 // answer allows GET and OPTIONS only, so a page cannot send household facts to this service across origins.
 import { createServer } from 'node:http';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
@@ -27,8 +27,7 @@ function listPages(root) {
   return found;
 }
 // The page runs only its own scripts and styles, talks only to this service, and cannot be framed.
-// The one outside address is GitHub's API, which the "propose a change" form uses to open a pull request with the person's own token.
-const PAGE_POLICY = "default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const PAGE_POLICY = "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
 
 function send(res, status, body, headers = {}, version = '') {
   const isFile = body !== null && typeof body === 'object' && 'asset' in body;
@@ -84,7 +83,13 @@ function readBody(req, res) {
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
 function routeTable(service, engine, openApi, pages) {
   return [
-    { method: 'GET', path: '/healthz', run: () => ({ ok: true }) },
+    { method: 'GET', path: '/healthz', run: () => {
+      const rel = service.release();
+      if (!rel || !Number.isInteger(rel.rules) || rel.rules <= 0) {
+        throw new ServiceError(503, 'not_ready', 'The rule library is not loaded.');
+      }
+      return { ok: true, version: rel.version, rules: rel.rules, versions: rel.versions };
+    } },
     { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({ ...service.release(), endpoints: routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`) }) },
     { method: 'GET', path: '/v1/openapi.json', run: () => openApi },
     { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
@@ -139,29 +144,54 @@ function routeTable(service, engine, openApi, pages) {
   ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replace('{id}', ID)}$`) }));
 }
 
-export function createApi(service, { root = ROOT } = {}) {
+export function createApi(service, { root = ROOT, log = null } = {}) {
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
   const routes = routeTable(service, engine, buildOpenApiDocument({ version }), pages);
+  const emitLog = typeof log === 'function' ? log : null;
   const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
   const server = createServer(async (req, res) => {
+    const startedAt = Date.now();
+    const requestIdHeader = typeof req.headers['x-request-id'] === 'string' && /^[A-Za-z0-9._-]{1,128}$/.test(req.headers['x-request-id'])
+      ? req.headers['x-request-id']
+      : randomUUID();
+    let loggedPath = '/';
+    res.setHeader('x-request-id', requestIdHeader);
+    if (emitLog) {
+      res.once('finish', () => {
+        emitLog({
+          event: 'http_request',
+          requestId: requestIdHeader,
+          method: req.method,
+          path: loggedPath,
+          status: res.statusCode,
+          durationMs: Date.now() - startedAt,
+        });
+      });
+    }
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
       if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'rules-release-version': version }); return res.end(); }
       let end = url.pathname.length;
       while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
       const path = url.pathname.slice(0, end);
+      loggedPath = path;
       const matching = routes.filter((r) => r.pattern.test(path));
       if (matching.length === 0) return fail(res, 404, 'not_found', 'No such route. GET /v1 lists them.');
       const route = matching.find((r) => r.method === req.method) ?? (req.method === 'HEAD' ? matching.find((r) => r.method === 'GET') : undefined);
       if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`, { allow: matching.map((r) => r.method).join(', ') });
+      loggedPath = route.path;
       const result = await route.run(route.pattern.exec(path), url.searchParams, req, res, routes);
       if (result?.redirect) { res.writeHead(302, { location: result.redirect, 'rules-release-version': version }); return res.end(); }
       return send(res, 200, result, {}, version);
     } catch (error) {
       if (error instanceof ServiceError) return fail(res, error.status, error.code, error.message, {}, error.extra ?? null);
-      process.stderr.write(`internal error: ${error.stack ?? error}\n`);
+      if (emitLog) {
+        emitLog({ event: 'http_error', requestId: requestIdHeader, method: req.method, path: loggedPath, errorName: error?.name ?? 'Error' });
+      } else {
+        process.stderr.write(`internal error [${requestIdHeader}]: ${error?.name ?? 'Error'}\n`);
+      }
       return fail(res, 500, 'internal', 'Internal error.');
     }
   });

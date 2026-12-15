@@ -1,0 +1,69 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
+import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+
+test('rule-browser microsimulation CSV serialization escapes commas and quotes cleanly', () => {
+  const csv = serializeCsv(['name', 'note'], [{ name: 'SNAP, FY2026', note: 'Quoted "text"' }]);
+  assert.equal(csv, '"name","note"\r\n"SNAP, FY2026","Quoted ""text"""');
+});
+
+test('rule-browser buildCaseloadCsvData emits summary, fiscal, per-rule, and decile rows', () => {
+  const { columns, rows } = buildCaseloadCsvData({
+    sampleSize: 2,
+    weightedHouseholds: 2,
+    summary: { affected: 1, newlyEligible: 1, newlyIneligible: 0, gainers: 1, losers: 0, unchanged: 1 },
+    fiscalImpact: { baselineMonthlyCents: 0, reformMonthlyCents: 10000, deltaMonthlyCents: 10000, baselineAnnualCents: 0, reformAnnualCents: 120000, deltaAnnualCents: 120000, averageMonthlyDeltaCents: 5000 },
+    byRule: [{ id: 'snap.allotment', role: 'benefit', period: 'month', baselineMonthlyCents: 0, reformMonthlyCents: 10000, deltaMonthlyCents: 10000, newlyEligible: 1, newlyIneligible: 0, gainers: 1, losers: 0 }],
+    deciles: [{ decile: 1, minIncomeCents: 0, maxIncomeCents: 100000, weightedHouseholds: 2, gainers: 1, losers: 0, unchanged: 1, avgDeltaMonthlyCents: 5000, totalDeltaMonthlyCents: 10000 }],
+  });
+  assert.ok(columns.includes('row_type'));
+  assert.ok(rows.some((r) => r.row_type === 'summary'));
+  assert.ok(rows.some((r) => r.row_type === 'fiscal_impact'));
+  assert.ok(rows.some((r) => r.row_type === 'rule_fiscal_impact'));
+  assert.ok(rows.some((r) => r.row_type === 'decile'));
+});
+
+test('rule-browser summarizeZ3Result matches live service.verifyRule payloads for resolved, denied, and unresolved outcomes', () => {
+  const service = loadRuleService();
+  const approved = service.verifyRule({
+    id: 'snap-abawd-medically-unfit-exception',
+    facts: {
+      receivesDisabilityBenefits: true,
+      obviouslyUnfitPerStateAgency: false,
+      hasMedicalPersonnelStatementOfUnfitness: false,
+    },
+    on: '2026-10-15',
+  });
+  const approvedSummary = summarizeZ3Result(approved);
+  assert.equal(approvedSummary.resolved, true);
+  assert.equal(approvedSummary.value, true);
+  assert.equal(approvedSummary.uniquenessProven, true);
+  assert.equal(approvedSummary.jsAgreement, true);
+  assert.match(approvedSummary.proofDigest, /^[0-9a-f]{64}$/);
+  assert.match(approvedSummary.scriptSha256, /^[0-9a-f]{64}$/);
+
+  const denied = service.verifyRule({
+    id: 'snap-abawd-medically-unfit-exception',
+    facts: {
+      receivesDisabilityBenefits: false,
+      obviouslyUnfitPerStateAgency: false,
+      hasMedicalPersonnelStatementOfUnfitness: false,
+    },
+    on: '2026-10-15',
+  });
+  const deniedSummary = summarizeZ3Result(denied);
+  assert.equal(deniedSummary.resolved, true);
+  assert.equal(deniedSummary.value, false);
+  assert.ok(deniedSummary.becauseFacts.length > 0, 'denial unsat-core facts are extracted');
+  assert.ok(deniedSummary.counterfactuals.length > 0, 'boolean counterfactuals are extracted');
+  assert.ok(deniedSummary.counterfactuals.every((line) => !line.includes('null')), 'boolean counterfactuals never render (+null)');
+
+  assert.equal(formatCounterfactual({ fact: 'monthlyGrossIncome', from: 200000, to: 172900, delta: -27100 }), 'monthlyGrossIncome: change from 200000 to 172900 (-27100)');
+  assert.equal(formatCounterfactual({ fact: 'receivesDisabilityBenefits', from: false, to: true, delta: null }), 'receivesDisabilityBenefits: change from false to true');
+
+  const unresolved = summarizeZ3Result({ status: 'unresolved', reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID' });
+  assert.equal(unresolved.resolved, false);
+  assert.equal(unresolved.reasonCode, 'REQUIRED_FACTS_MISSING_OR_INVALID');
+});

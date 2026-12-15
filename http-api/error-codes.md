@@ -69,6 +69,9 @@ Status 503. The service has no database login set (published releases only).
 ## not_found
 Status 404. No such route. `GET /v1` lists the routes.
 
+## not_ready
+Status 503. The rule library is not loaded yet.
+
 ## rule_refused
 Status 422. The rule could not run on those facts: a fact is missing or of the wrong type.
 

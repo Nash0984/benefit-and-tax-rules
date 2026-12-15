@@ -1,0 +1,16 @@
+.git
+.gitignore
+.local
+.agents
+.pythonlibs
+.cache
+.env
+.env.*
+node_modules
+__pycache__
+*.pyc
+*.log
+*.test.js
+attached_assets
+generated-artifacts
+handoff-benefit-and-tax-rules.md

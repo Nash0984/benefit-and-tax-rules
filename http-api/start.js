@@ -1,19 +1,80 @@
 // Starts the HTTP API. PORT (default 8787) and HOST (default 127.0.0.1) choose the address.
 // Set WATCH_RULES=1 in local development to reload rules/ on edit without restarting.
+// Emits privacy-safe structured JSON logs (metadata only; never logs request bodies or household facts)
+// and drains active connections cleanly on SIGTERM and SIGINT.
+import { fileURLToPath } from 'node:url';
 import { loadRuleService, watchRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from './server.js';
 
-const watching = process.env.WATCH_RULES === '1';
-const service = watching
-  ? watchRuleService({
-      onReload: ({ rules, versions }) => process.stderr.write(`reloaded rules (${rules} rules, ${versions} versions)\n`),
-      onError: (error) => process.stderr.write(`rule reload failed, keeping previous rules: ${error.message}\n`),
-    })
-  : loadRuleService();
-const port = Number(process.env.PORT ?? 8787);
-const host = process.env.HOST ?? '127.0.0.1';
-const server = createApi(service).listen(port, host, () => {
-  const { rules, versions } = service.release();
-  process.stderr.write(`benefit-and-tax-rules API on http://${host}:${port}/v1 (${rules} rules, ${versions} versions${watching ? ', watching rules/' : ''})\n`);
-});
-if (watching) server.on('close', () => service.close());
+export function parsePort(raw = '8787') {
+  const text = String(raw).trim();
+  if (!/^\d+$/.test(text)) {
+    throw new RangeError(`Invalid PORT ${JSON.stringify(raw)}: expected an integer between 1 and 65535.`);
+  }
+  const value = Number(text);
+  if (!Number.isInteger(value) || value < 1 || value > 65535) {
+    throw new RangeError(`Invalid PORT ${JSON.stringify(raw)}: expected an integer between 1 and 65535.`);
+  }
+  return value;
+}
+
+export function writeLog(entry, stream = process.stderr) {
+  stream.write(`${JSON.stringify({ timestamp: new Date().toISOString(), ...entry })}\n`);
+}
+
+export function startServer({
+  port = parsePort(process.env.PORT ?? '8787'),
+  host = process.env.HOST ?? '127.0.0.1',
+  watching = process.env.WATCH_RULES === '1',
+  log = (entry) => writeLog(entry),
+  shutdownTimeoutMs = 10_000,
+} = {}) {
+  const service = watching
+    ? watchRuleService({
+        onReload: ({ rules, versions }) => log({ event: 'rules_reloaded', rules, versions }),
+        onError: (error) => log({ event: 'rules_reload_failed', error: error.message }),
+      })
+    : loadRuleService();
+
+  const server = createApi(service, { log });
+  let shuttingDown = false;
+
+  const shutdown = (signal) => {
+    if (shuttingDown) return;
+    shuttingDown = true;
+    log({ event: 'server_shutdown_started', signal });
+    const forceTimer = setTimeout(() => {
+      log({ event: 'server_shutdown_forced', signal });
+      server.closeAllConnections?.();
+      process.exit(0);
+    }, shutdownTimeoutMs);
+    forceTimer.unref?.();
+    server.close(() => {
+      clearTimeout(forceTimer);
+      if (watching) service.close();
+      log({ event: 'server_shutdown_complete', signal });
+    });
+    server.closeIdleConnections?.();
+  };
+
+  server.listen(port, host, () => {
+    const { rules, versions, version } = service.release();
+    log({ event: 'server_started', host, port, version, rules, versions, watching });
+  });
+  if (watching) server.on('close', () => service.close());
+
+  return { server, service, shutdown };
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  let port;
+  try {
+    port = parsePort(process.env.PORT ?? '8787');
+  } catch (error) {
+    writeLog({ event: 'server_startup_failed', error: error.message });
+    process.exit(1);
+  }
+  const { shutdown } = startServer({ port });
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
+}

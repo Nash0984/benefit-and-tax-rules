@@ -17,6 +17,7 @@
 /* Header navigation & Microsimulation layout (responsive, zero inline styles) */
 .usa-navbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
 .sim-nav { display: flex; flex-wrap: wrap; gap: 1rem; font-weight: 600; }
+.sim-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 0.15rem; text-underline-offset: 0.25rem; color: #005ea2; }
 .sim-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
 .sim-exports { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
 .sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 0.75rem 1rem; }

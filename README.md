@@ -68,9 +68,18 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 
 ### rules jawn
 
-Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The page searches rules by words, program, jurisdiction and kind, shows a rule's dated versions with the exact legal quotes and their links, and lets you pick the day. "Try this rule" reads the rule and the rules it uses with `GET`, then runs them in the browser with `/v1/engine.js`, so what you type is not sent anywhere. The page uses the USWDS 3.13.0 stylesheet, with its fonts and the four icons it needs, kept in `rule-browser/vendor/` (see `rule-browser/vendor/uswds/README.txt`). It sets no inline styles, adds all service text to the page as text, and is served with a content security policy that allows only its own files and `https://api.github.com`.
+Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The workbench searches rules by words, program, jurisdiction and kind, shows each rule's dated versions, lifecycle status, and legal authority citations, and shows live release and JAWN integration status under **Release & suite**. "Run in browser" reads the rule and the rules it uses with `GET`, then runs them locally with `/v1/engine.js` and displays the full decision trace without sending facts anywhere. "Verify with Z3" explicitly posts the entered facts to this server to run the Z3 solver. **Microsimulation (specialist)** is available as a separate analysis view. The page uses the USWDS 3.13.0 stylesheet, kept in `rule-browser/vendor/`, sets no inline styles, adds all service text as text, and is served with a strict `connect-src 'self'` content security policy.
 
-"Propose a change" on a rule page adds a new dated version to a rule whose current version is a plain value (5,535 parameter rules; formulas come later). The person fills in the start day, the new value, the legal citation, the official link and, optionally, the exact words of the source (the page works out their SHA-256), and why. "Preview the change" shows the draft version that will be added, with `change.by` left to be filled in with the person's GitHub login, and which earlier version ends the day before. "Open a draft pull request" then uses a GitHub fine-grained token the person pastes (Contents and Pull requests, read and write, for this repository only): it makes a branch, rewrites the rule file with the new version, and opens a draft pull request. The token is held in the tab, goes only to `api.github.com`, and is cleared when the pull request is open. The new version is a `draft` with its `legal_basis` citation. The reviewer checks the source, sets `status` to `active`, and merges. CI runs the schema, legal citation, solver, and worked-example checks on the pull request, and nothing changes on `main` until it is merged.
+## Portable container deployment
+
+A hardened `Dockerfile` (Node.js 22 + Python 3 with `z3-solver` and `jsonschema` from `requirements.txt`) runs the HTTP API and Rules Jawn workbench as the non-root `node` user on `0.0.0.0:$PORT` (default `5000`), with a `/healthz` readiness check, privacy-safe structured JSON request logs (metadata only; household facts are never logged), and graceful `SIGTERM`/`SIGINT` shutdown.
+
+```sh
+docker build -t rules-jawn .
+docker run --rm -p 5000:5000 -e PORT=5000 rules-jawn
+```
+
+Deploy the same image to Railway, Google Cloud Run, Fly.io, Render, or any OCI container host that injects `$PORT`. The existing Neon publishing and Cloudflare Workers pipeline remains unchanged.
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header. Every successful `GET` answer also carries an `ETag`: send it back in `If-None-Match` and an unchanged answer comes back as `304` with no body. Every error carries a `docs_url` that links to its paragraph in `http-api/error-codes.md`.
 
@@ -118,7 +127,7 @@ Setup that needs the owner (once):
 
 ## What is in it
 
-On 2026-12-11 (`v1.1.0` plus the primary-source rules below, to be tagged `v1.2.0` after review): **6,597 rules** under `rules/` (6,599 including `example-rules/`) with **7,235 dated versions**, across **104 programs**, **61 jurisdictions**, and **1,367 facts**; **5,149 primary-source quotes** verified by SHA-256 and **1,209 rules** checked by native Python Z3 with zero errors.
+On 2026-12-15 (`v1.2.0-pre`): **6,978 rules** under `rules/` with **7,650 dated versions** (7,612 active, 28 draft, 10 retired), across **104 programs**, **61 jurisdictions**, **1,503 cataloged facts**, and **6,482 `former_ids`**, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|

@@ -23,7 +23,7 @@ const pick = (object, keys) => Object.fromEntries(keys.filter((key) => key in ob
  */
 export function runningView(rule) {
   return {
-    ...pick(rule, ['id', 'title', 'statement', 'jurisdiction', 'program', 'kind', 'unit', 'period']),
+    ...pick(rule, ['id', 'former_ids', 'title', 'statement', 'jurisdiction', 'program', 'kind', 'unit', 'period', 'inputs']),
     versions: rule.versions.map((version) => ({
       ...pick(version, ['effective', 'status', 'value', 'logic']),
       legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),

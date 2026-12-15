@@ -157,7 +157,17 @@ class SmtCompiler {
       this.missingFacts.add(name);
       return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
     }
-    const raw = this.facts[name];
+    let raw = this.facts[name];
+    if (raw !== null && typeof raw === 'object' && !Array.isArray(raw) && Object.hasOwn(raw, 'value') && (Object.hasOwn(raw, 'unit') || Object.hasOwn(raw, 'period'))) {
+      if (raw.value === undefined || raw.value === null) {
+        this.missingFacts.add(name);
+        return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
+      }
+      if (raw.unit !== undefined && unit && unit !== 'unspecified' && raw.unit !== unit) {
+        throw new SmtCompileError('FACT_TYPE_CONFLICT', `Fact "${name}" unit "${raw.unit}" does not match expected unit "${unit}".`);
+      }
+      raw = raw.value;
+    }
     const term = this.valueTerm(raw);
     if (!this.factDeclared.has(name)) {
       this.factDeclared.add(name);
