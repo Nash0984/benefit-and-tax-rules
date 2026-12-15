@@ -1,0 +1,61 @@
+{
+  "format": "program-decisions/1",
+  "decisions": [
+    {
+      "program": "child-care-assistance-ccdf",
+      "jurisdiction": "US",
+      "ruleId": "fr-us-ccdf-overall-eligible-gate",
+      "limitations": [
+        "Federal gate only; state-specific income limits and other state-plan requirements are not evaluated."
+      ]
+    },
+    {
+      "program": "liheap",
+      "jurisdiction": "US",
+      "ruleId": "fr-us-liheap-overall-eligible-gate",
+      "limitations": [
+        "Federal gate only; state-specific eligibility choices and benefit amounts are not evaluated."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "US",
+      "ruleId": "fr-us-medicaid-overall-eligible-gate",
+      "limitations": [
+        "Federal gate only; category, income, and residency determinations must be supplied as facts, and state-specific rules are not evaluated."
+      ]
+    },
+    {
+      "program": "snap",
+      "jurisdiction": "US",
+      "ruleId": "snap.eligible",
+      "limitations": [
+        "Federal SNAP rule closure only; state options, waivers, and state-specific rules are not composed."
+      ]
+    },
+    {
+      "program": "ssi",
+      "jurisdiction": "US",
+      "ruleId": "fr-us-ssi-overall-eligible-gate",
+      "limitations": [
+        "Federal gate only; categorical, resource, income, and residency determinations must be supplied as facts."
+      ]
+    },
+    {
+      "program": "tanf",
+      "jurisdiction": "US",
+      "ruleId": "fr-us-tanf-overall-eligible-gate",
+      "limitations": [
+        "Federal gate only; state-specific income rules, family definitions, and other state-plan requirements are not evaluated."
+      ]
+    },
+    {
+      "program": "wic",
+      "jurisdiction": "US",
+      "ruleId": "fr-us-wic-overall-eligible-gate",
+      "limitations": [
+        "Federal gate only; state-plan variation applies, and category, income, adjunct eligibility, and nutritional-risk determinations must be supplied as facts."
+      ]
+    }
+  ]
+}

@@ -23,7 +23,8 @@ test('mcp server: initialize, ping and the tool list', () => {
   assert.deepEqual(request('ping').result, {});
   const tools = request('tools/list').result.tools;
   assert.deepEqual(tools.map((t) => t.name), [
-    'list_programs', 'list_jurisdictions', 'list_facts', 'search_rules', 'get_rule', 'explain_rule',
+    'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'get_program_decision', 'evaluate_program_decision',
+    'search_rules', 'get_rule', 'explain_rule',
     'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
     'simulate_caseload', 'simulate_income_sweep',
   ]);
@@ -36,6 +37,29 @@ test('mcp server: tools return text and structured content, and refuse with a re
   assert.equal(found.isError, false);
   assert.ok(found.structuredContent.total >= 1);
   assert.ok(Array.isArray(call('list_programs', {}).structuredContent.items));
+  const totalDecisionPairs = service.listPrograms().length * service.listJurisdictions().length;
+  const decisionPairs = [];
+  for (let offset = 0; offset < totalDecisionPairs; offset += 200) {
+    const pageResult = call('list_program_decisions', { limit: 200, offset }).structuredContent;
+    assert.equal(pageResult.total, totalDecisionPairs);
+    assert.equal(pageResult.offset, offset);
+    decisionPairs.push(...pageResult.decisions);
+  }
+  assert.equal(decisionPairs.length, service.listPrograms().length * service.listJurisdictions().length);
+  assert.equal(decisionPairs.filter((entry) => entry.status === 'partial').length, 7);
+  assert.equal(call('get_program_decision', { program: 'snap', jurisdiction: 'new york city' }).structuredContent.jurisdiction, 'NYC');
+  const programDecision = call('evaluate_program_decision', {
+    program: 'child-care-assistance-ccdf',
+    jurisdiction: 'United States',
+    on: '2026-12-15',
+    facts: { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
+  });
+  assert.equal(programDecision.isError, false);
+  assert.equal(programDecision.structuredContent.status, 'resolved');
+  assert.deepEqual(programDecision.structuredContent.result, { value: true, unit: 'bool', period: 'none' });
+  assert.ok(programDecision.structuredContent.release.version);
+  assert.ok(programDecision.structuredContent.trace.length > 0);
+  assert.ok(programDecision.structuredContent.legalSources.length > 0);
   assert.equal(call('evaluate_rule', { id: CONST, on: '2026-12-12' }).structuredContent.value, 7);
   assert.equal(call('evaluate_rule', { id: TEST, facts: FACTS, on: '2026-12-11' }).structuredContent.value, true);
   const traced = call('trace_rule', { id: TEST, facts: FACTS, on: '2026-12-11' });

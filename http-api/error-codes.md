@@ -9,6 +9,12 @@ Every error answer is JSON in this shape. Branch on `code`, never on `message`. 
 ## bad_body
 Status 400. The body of an evaluate request must be a JSON object, not `null`, a list or a string.
 
+## bad_jurisdiction
+Status 400. `jurisdiction` must be a non-empty ID or explicit alias; URL path aliases must be properly encoded.
+
+## bad_program
+Status 400. `program` must be a non-empty program code.
+
 ## bad_day
 Status 400. `on` must be a real date written YYYY-MM-DD.
 
@@ -83,6 +89,12 @@ Status 400. Send at most 300 `roots` (published releases only).
 
 ## unknown_release
 Status 404. No published release has that commit.
+
+## unknown_jurisdiction
+Status 404. No jurisdiction ID or explicit alias matches the supplied value.
+
+## unknown_program
+Status 404. No program has the supplied ID.
 
 ## unknown_rule
 Status 404. No rule has that id.

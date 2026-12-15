@@ -8,6 +8,7 @@
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page } from '../rule-lookup/rule-answers.js';
+import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
@@ -15,9 +16,13 @@ import { errorDocsUrl } from '../http-api/error-links.js';
 export const DEFAULT_ALLOWED_ORIGINS = ['https://grahamoneill.com', 'https://www.grahamoneill.com', 'https://appliedpolicysystems.com', 'https://www.appliedpolicysystems.com'];
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
+const JURISDICTION_SEGMENT = '([^/]{1,300})';
 const COMMIT = '([0-9a-f]{40})';
 const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/u;
 const PREFIX = /^[A-Za-z0-9._-]{3,200}$/u;
+const decodeJurisdiction = (value) => {
+  try { return decodeURIComponent(value); } catch { throw new ServiceError(400, 'bad_jurisdiction', 'jurisdiction must be a valid URL path segment.'); }
+};
 const MAX_ROOTS = 300;
 const MAX_PREFIXES = 20;
 const LATEST = 'public, max-age=300';
@@ -95,6 +100,49 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/programs', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
     { method: 'GET', path: '/v1/jurisdictions', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
     { method: 'GET', path: '/v1/facts', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).facts.facts, { release: r }); } },
+    { method: 'GET', path: '/v1/decisions', run: async () => {
+      const r = await latest();
+      const catalogs = await store.catalogs(r.commit);
+      const decisionIndex = indexProgramDecisions({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
+      });
+      return json(listProgramDecisions({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+      }), { release: r });
+    } },
+    { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: async (m) => {
+      const r = await latest();
+      const catalogs = await store.catalogs(r.commit);
+      const decisionIndex = indexProgramDecisions({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
+      });
+      return json(describeProgramDecision({
+        program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+      }), { release: r });
+    } },
+    { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, request) => {
+      const body = await readJsonBody(request);
+      const r = await latest();
+      const catalogs = await store.catalogs(r.commit);
+      const decisionIndex = indexProgramDecisions({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
+      });
+      const description = describeProgramDecision({
+        program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+      });
+      const rules = description.ruleId ? await book(r.commit, description.ruleId) : null;
+      const result = evaluateProgramDecision({
+        program: m[1],
+        jurisdiction: decodeJurisdiction(m[2]),
+        facts: body.facts,
+        on: body.on,
+        catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
+        decisionIndex,
+        book: rules,
+        release: r,
+      });
+      return json(result, { release: r, cache: 'no-store' });
+    } },
     { method: 'GET', path: '/v1/rules', run: async (m, q) => {
       const r = await latest();
       const { limit, offset } = page(q.get('limit') ?? 25, q.get('offset') ?? 0);
@@ -201,7 +249,10 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/releases/{commit}/manifest', run: async (m) => { const r = await named(m[1]); return text(await store.manifest(r.commit), 'text/plain; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/engine.js', run: async (m) => { const r = await named(m[1]); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/pack', run: async (m, q) => pack(await named(m[1]), q, FOREVER) },
-  ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replace('{id}', ID).replace('{commit}', COMMIT)}$`, 'u') }));
+  ].map((route) => ({
+    ...route,
+    pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT).replaceAll('{commit}', COMMIT)}$`, 'u'),
+  }));
   const publicRoutes = routes.map((r) => `${r.method} ${r.path}`);
 
   const corsFor = (request) => {

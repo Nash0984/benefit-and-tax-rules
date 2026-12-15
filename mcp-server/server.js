@@ -1,6 +1,6 @@
 // MCP server core: newline-delimited JSON-RPC 2.0 for stdio, with no dependencies and no I/O of its own.
 // Every tool is read-only and calls rule-lookup/rule-library.js, the same core the HTTP API uses.
-import { FACTS_NOTICE, ServiceError } from '../rule-lookup/rule-library.js';
+import { FACTS_NOTICE, ServiceError, page } from '../rule-lookup/rule-library.js';
 
 export const PROTOCOL_VERSION = '2025-06-18';
 export const MAX_LINE_BYTES = 64 * 1024;
@@ -15,6 +15,21 @@ export function toolDefinitions(service) {
     ['list_programs', 'Every program code with its rule count and the jurisdictions that have rules for it.', {}, () => service.listPrograms()],
     ['list_jurisdictions', 'Every jurisdiction (US, States, counties, cities) with its rule count and programs.', {}, () => service.listJurisdictions()],
     ['list_facts', 'Every fact a rule can read, with its unit and the programs that use it. Use it to know what facts evaluate_rule needs.', {}, () => service.listFacts()],
+    ['list_program_decisions', 'Every program-by-jurisdiction pair, including unsupported pairs. Use offset to read the complete catalog page by page.', {
+      limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Page size, default 100.' },
+      offset: { type: 'integer', minimum: 0, description: 'Rows to skip, default 0.' },
+    }, (a) => {
+      const all = service.listProgramDecisions();
+      const { limit, offset } = page(a.limit ?? 100, a.offset ?? 0);
+      return { total: all.length, limit, offset, decisions: all.slice(offset, offset + limit) };
+    }],
+    ['get_program_decision', 'The explicit decision-rule mapping or unsupported status for one program and jurisdiction.', {
+      program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'),
+    }, (a) => service.getProgramDecision(a), ['program', 'jurisdiction']],
+    ['evaluate_program_decision', `Runs the registered program decision rule through the shared engine. Partial coverage is stated, required facts are returned, and results are not official agency determinations. ${FACTS_NOTICE}`, {
+      program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'),
+      facts: { type: 'object', description: 'Fact names and values from list_facts.' }, on: ON,
+    }, (a) => service.evaluateProgramDecision(a), ['program', 'jurisdiction']],
     ['search_rules', 'Finds rules by program, jurisdiction, kind and words in the id, title or statement. Returns summaries, one page at a time.',
       { program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'), kind: str('parameter, test, computation, deadline, gate, transition, permission or validation.'), q: str('Words that must all appear.'),
         limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Page size, default 25.' }, offset: { type: 'integer', minimum: 0, description: 'Rows to skip.' } }, (a) => service.searchRules(a)],
@@ -61,7 +76,7 @@ export function createHandler(service) {
       case 'initialize':
         if (!isObject(params) || typeof params.protocolVersion !== 'string') return failure(id, -32602, 'initialize needs params.protocolVersion.');
         return reply(id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: {} }, serverInfo: { name: 'benefit-and-tax-rules', title: 'Benefit and tax rules', version: service.release().version },
-          instructions: 'Read-only access to dated benefit and tax rules with the exact legal quotes behind each version. Find a rule with search_rules, read its history and sources with get_rule or explain_rule, and run it with evaluate_rule. Only active versions decide outcomes. Say so when a rule has no version in force on the day.' });
+          instructions: 'Read-only access to dated benefit and tax rules with the exact legal quotes behind each version. Use get_program_decision and evaluate_program_decision for a program/jurisdiction decision; partial coverage and required facts are explicit, and results are not official agency determinations. Use search_rules, get_rule, explain_rule, and evaluate_rule for individual rules. Only active versions decide outcomes.' });
       case 'ping': return reply(id, {});
       case 'tools/list': return reply(id, { tools: listing });
       case 'tools/call': {

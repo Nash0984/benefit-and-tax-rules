@@ -18,7 +18,7 @@ CREATE TABLE IF NOT EXISTS published.releases (
   program_count       integer NOT NULL,
   jurisdiction_count  integer NOT NULL,
   fact_count          integer NOT NULL,
-  catalogs            text NOT NULL,                 -- JSON: { programs, jurisdictions, facts }
+  catalogs            text NOT NULL,                 -- JSON: programs, jurisdictions (with aliases), facts and decision rules
   engine              text NOT NULL,                 -- rule-engine/rule-book.js at that commit
   engine_sha256       text NOT NULL CHECK (engine_sha256 ~ '^[0-9a-f]{64}$')
 );

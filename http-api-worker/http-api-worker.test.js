@@ -43,6 +43,20 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(evaluated.status, 200);
   assert.deepEqual(await evaluated.json(), service.evaluateRule({ id: TEST, facts: FACTS, on: '2026-12-11' }));
   assert.equal(evaluated.headers.get('access-control-allow-origin'), null);
+  assert.deepEqual((await read('/v1/decisions')).body, service.listProgramDecisions());
+  assert.deepEqual(
+    (await read(`/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`)).body,
+    service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'United States' }),
+  );
+  const decisionFacts = { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true };
+  const decisionResponse = await api.answer(new Request(`https://rules.example/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('U.S.')}/evaluate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ on: '2026-12-15', facts: decisionFacts }),
+  }));
+  assert.deepEqual(await decisionResponse.json(), service.evaluateProgramDecision({
+    program: 'child-care-assistance-ccdf', jurisdiction: 'United States', on: '2026-12-15', facts: decisionFacts,
+  }));
   const plain = await api.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' }));
   assert.equal(plain.status, 415);
 });

@@ -2,6 +2,8 @@
 // http-api/http-api.test.js checks that it lists exactly the routes the server answers, so the two cannot drift apart.
 
 const RULE_ID = { name: 'id', in: 'path', required: true, description: 'A rule id from /v1/rules.', schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,200}$' } };
+const PROGRAM_ID = { name: 'program', in: 'path', required: true, description: 'A program code from /v1/programs.', schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,200}$' } };
+const JURISDICTION_ID = { name: 'jurisdiction', in: 'path', required: true, description: 'A jurisdiction code or explicit case-insensitive alias from /v1/jurisdictions.', schema: { type: 'string', minLength: 1, maxLength: 300 } };
 const ON = { name: 'on', in: 'query', required: false, description: 'The day the question is about, YYYY-MM-DD. Defaults to today (UTC).', schema: { type: 'string', format: 'date' } };
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema, description) => ({ description, headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'application/json': { schema } } });
@@ -41,7 +43,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       version,
       description: 'Read-only access to dated benefit and tax rules, with the exact legal quotes behind each version, and a way to run a rule on facts for a day. '
         + 'Every answer carries the release version in the Rules-Release-Version header. Every successful GET answer carries an ETag: send it back in If-None-Match and an unchanged answer comes back as 304 with no body. Every error carries a code and a docs_url. A rule has one version in force on a given day, and only active versions decide outcomes. '
-        + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to the evaluate route reach this service.',
+        + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service.',
     },
     servers: [{ url: '/' }],
     tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
@@ -52,6 +54,23 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       '/v1/programs': { get: { tags: ['Catalogs'], summary: 'Every program with its rule count and jurisdictions', operationId: 'listPrograms', responses: { 200: json({ type: 'array', items: ref('Program') }, 'The programs.') } } },
       '/v1/jurisdictions': { get: { tags: ['Catalogs'], summary: 'Every jurisdiction with its rule count and programs', operationId: 'listJurisdictions', responses: { 200: json({ type: 'array', items: ref('Jurisdiction') }, 'The jurisdictions.') } } },
       '/v1/facts': { get: { tags: ['Catalogs'], summary: 'Every fact a rule can read, with its unit', operationId: 'listFacts', responses: { 200: json({ type: 'array', items: ref('Fact') }, 'The facts.') } } },
+      '/v1/decisions': { get: { tags: ['Catalogs'], summary: 'Every program and jurisdiction decision mapping, including unsupported pairs', operationId: 'listProgramDecisions', responses: { 200: json({ type: 'array', items: ref('ProgramDecision') }, 'Every program-by-jurisdiction pair.') } } },
+      '/v1/decisions/{program}/{jurisdiction}': {
+        get: {
+          tags: ['Catalogs'], summary: 'A program and jurisdiction decision mapping', operationId: 'getProgramDecision',
+          parameters: [PROGRAM_ID, JURISDICTION_ID],
+          responses: { 200: json(ref('ProgramDecision'), 'The explicit mapping or unsupported status.'), ...errors(400, 404) },
+        },
+      },
+      '/v1/decisions/{program}/{jurisdiction}/evaluate': {
+        post: {
+          tags: ['Rules'], summary: 'Run the registered decision rule for a program and jurisdiction', operationId: 'evaluateProgramDecision',
+          description: 'Uses the platform-registered rule, reports partial or unsupported coverage and required facts, and never represents the result as an official agency determination.',
+          parameters: [PROGRAM_ID, JURISDICTION_ID],
+          requestBody: { required: false, content: { 'application/json': { schema: ref('ProgramDecisionRequest') } } },
+          responses: { 200: json(ref('ProgramDecisionResult'), 'The decision result, required facts, trace, legal sources, and coverage limits.'), ...errors(400, 404, 413, 415, 422) },
+        },
+      },
       '/v1/rules': {
         get: {
           tags: ['Rules'], summary: 'Search rules', operationId: 'searchRules',
@@ -175,7 +194,26 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           name: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'], description: 'The GitHub repository the rules live in, as owner/name.' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
           today: { type: 'string', format: 'date' }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
-        Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } } } },
+        Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs', 'aliases'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } }, aliases: { type: 'array', items: { type: 'string' }, description: 'Explicit aliases accepted case-insensitively by program-decision routes.' } } },
+        ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'ruleId', 'limitations'], properties: {
+          program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['partial', 'unsupported'] },
+          ruleId: { type: ['string', 'null'], description: 'The explicit decision rule, or null when unsupported.' },
+          limitations: { type: 'array', items: { type: 'string' }, description: 'Coverage limits for partial rules; empty when unsupported.' } } },
+        ProgramDecisionRequest: { type: 'object', properties: {
+          facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
+          on: { type: 'string', format: 'date' } } },
+        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'decisionStatus', 'ruleId', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'legalSources', 'notice', 'limitations'], properties: {
+          program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['resolved', 'needs_facts', 'unsupported'] },
+          decisionStatus: { type: 'string', enum: ['partial', 'unsupported'], description: 'Coverage status of the registered program/jurisdiction mapping.' },
+          ruleId: { type: ['string', 'null'] }, day: { type: 'string', format: 'date' },
+          release: { type: 'object', required: ['name', 'version'], properties: { name: { type: 'string' }, version: { type: 'string' } } },
+          effectiveDate: { type: ['string', 'null'], format: 'date' }, coverage: { type: 'string', enum: ['partial', 'unsupported'] },
+          result: { type: ['object', 'null'], properties: { value: { type: ['number', 'boolean', 'string', 'object'] }, unit: { type: 'string' }, period: { type: 'string' } } },
+          requiredFacts: { type: 'array', items: { type: 'string' } }, trace: { type: 'array', items: { type: 'object' } },
+          legalSources: { type: 'array', items: { type: 'object', required: ['ruleId', 'title', 'citation', 'url', 'role', 'effectiveFrom', 'effectiveTo'], properties: {
+            ruleId: { type: 'string' }, title: { type: 'string' }, citation: { type: 'string' }, url: { type: ['string', 'null'] }, role: { type: 'string' },
+            effectiveFrom: { type: 'string', format: 'date' }, effectiveTo: { type: ['string', 'null'], format: 'date' } } } },
+          notice: { type: 'string' }, limitations: { type: 'array', items: { type: 'string' } } } },
         Fact: { type: 'object', required: ['id', 'unit', 'programs', 'ruleCount'], properties: { id: { type: 'string' }, unit: { type: 'string' }, programs: { type: 'array', items: { type: 'string' } }, ruleCount: { type: 'integer' } } },
         RuleSummary: { type: 'object', required: ['id', 'title', 'program', 'jurisdiction', 'kind', 'unit', 'period', 'versions', 'firstEffective', 'ongoing', 'statuses'], properties: {
           id: { type: 'string' }, title: { type: 'string' }, program: { type: 'string' }, jurisdiction: { type: 'string' }, kind: { type: 'string' }, unit: { type: 'string' }, period: { type: 'string' },

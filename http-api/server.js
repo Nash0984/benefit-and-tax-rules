@@ -11,6 +11,10 @@ import { errorDocsUrl } from './error-links.js';
 
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
+const JURISDICTION_SEGMENT = '([^/]{1,300})';
+const decodedSegment = (value, field) => {
+  try { return decodeURIComponent(value); } catch { throw new ServiceError(400, `bad_${field}`, `${field} must be a valid URL path segment.`); }
+};
 // The rules jawn page's files: every .html, .js, .css, .woff2 and .svg file under rule-browser/, listed once when the server starts.
 // A request is matched against this list and never turned into a file path.
 const PAGE_TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.woff2': 'font/woff2', '.svg': 'image/svg+xml' };
@@ -95,6 +99,12 @@ function routeTable(service, engine, openApi, pages) {
     { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
     { method: 'GET', path: '/v1/jurisdictions', run: () => service.listJurisdictions() },
     { method: 'GET', path: '/v1/facts', run: () => service.listFacts() },
+    { method: 'GET', path: '/v1/decisions', run: () => service.listProgramDecisions() },
+    { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: (m) => service.getProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction') }) },
+    { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.evaluateProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction'), facts: body.facts, on: body.on });
+    } },
     { method: 'GET', path: '/v1/rules', run: (m, q) => service.searchRules(Object.fromEntries(q)) },
     { method: 'GET', path: '/v1/rules/{id}', run: (m, q) => service.getRule({ id: m[1], on: q.get('on') ?? undefined }) },
     { method: 'GET', path: '/v1/rules/{id}/explain', run: (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined }) },
@@ -141,7 +151,10 @@ function routeTable(service, engine, openApi, pages) {
     // Not part of the API description: the rules jawn page and the address that sends people to it.
     { method: 'GET', path: '/', hidden: true, run: () => ({ redirect: '/rule-browser/' }) },
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
-  ].map((route) => ({ ...route, pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replace('{id}', ID)}$`) }));
+  ].map((route) => ({
+    ...route,
+    pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT)}$`),
+  }));
 }
 
 export function createApi(service, { root = ROOT, log = null } = {}) {

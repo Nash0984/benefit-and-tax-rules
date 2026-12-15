@@ -8,6 +8,7 @@ import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { solveRuleWithZ3, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today } from './rule-answers.js';
+import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 
@@ -35,8 +36,30 @@ export function readRuleFiles(root = ROOT) {
 /** The GitHub repository the rules live in, as owner/name, from package.json; null when it names none. */
 export const readRepository = (root = ROOT) => readJson(join(root, 'package.json')).repository?.replace(/^github:/, '') ?? null;
 
-/** The three catalogs: programs, jurisdictions and facts. */
-export const readCatalogs = (root = ROOT) => ({ programs: readJson(join(root, 'catalogs', 'programs.json')), jurisdictions: readJson(join(root, 'catalogs', 'jurisdictions.json')), facts: readJson(join(root, 'catalogs', 'facts.json')) });
+/** The catalogs shipped with a release. Jurisdiction aliases are explicit data, not guessed from request text. */
+export function readCatalogs(root = ROOT) {
+  const programs = readJson(join(root, 'catalogs', 'programs.json'));
+  const jurisdictions = readJson(join(root, 'catalogs', 'jurisdictions.json'));
+  const aliases = readJson(join(root, 'catalogs', 'jurisdiction-aliases.json'));
+  const known = new Set(jurisdictions.jurisdictions.map(({ id }) => id));
+  for (const id of known) {
+    if (!Array.isArray(aliases[id]) || aliases[id].some((alias) => typeof alias !== 'string' || !alias.trim())) {
+      throw new Error(`jurisdiction ${id} needs an explicit alias list`);
+    }
+  }
+  for (const id of Object.keys(aliases)) {
+    if (!known.has(id)) throw new Error(`jurisdiction aliases name unknown jurisdiction ${id}`);
+  }
+  return {
+    programs,
+    jurisdictions: {
+      ...jurisdictions,
+      jurisdictions: jurisdictions.jurisdictions.map((entry) => ({ ...entry, aliases: aliases[entry.id] })),
+    },
+    facts: readJson(join(root, 'catalogs', 'facts.json')),
+    decisionRules: readJson(join(root, 'catalogs', 'decision-rules.json')),
+  };
+}
 
 /** Loads rules/, the three catalogs and the engine. `root` is the folder holding rules/ and the catalogs. */
 export function loadRuleService({ root = ROOT, version = readJson(join(root, 'package.json')).version } = {}) {
@@ -44,6 +67,12 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
   const rules = new Map(ruleFiles.map(({ rule }) => [rule.id, rule]));
   const files = new Map(ruleFiles.map(({ path, rule }) => [rule.id, path]));
   const catalogs = readCatalogs(root);
+  const decisionIndex = indexProgramDecisions({
+    programs: catalogs.programs.programs,
+    jurisdictions: catalogs.jurisdictions.jurisdictions,
+    decisionRules: catalogs.decisionRules,
+    rules,
+  });
   const repository = readRepository(root);
   const book = new RuleBook([...rules.values()]);
   const index = [...rules.values()].map((rule) => ({ rule, summary: summary(rule), text: searchText(rule) }));
@@ -64,6 +93,16 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     listPrograms: () => catalogs.programs.programs,
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,
     listFacts: () => catalogs.facts.facts,
+    listProgramDecisions: () => listProgramDecisions({
+      programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+    }),
+    getProgramDecision: ({ program, jurisdiction } = {}) => describeProgramDecision({
+      program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+    }),
+    evaluateProgramDecision: ({ program, jurisdiction, facts = {}, on } = {}) => evaluateProgramDecision({
+      program, jurisdiction, facts, on, catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
+      decisionIndex, book, release: { version },
+    }),
     /** Rule summaries, filtered by program, jurisdiction, kind and words, one page at a time. */
     searchRules({ program, jurisdiction, kind, q, limit = 25, offset = 0 } = {}) {
       const { limit: lim, offset: off } = page(limit, offset);
@@ -224,6 +263,9 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     listPrograms: () => current.listPrograms(),
     listJurisdictions: () => current.listJurisdictions(),
     listFacts: () => current.listFacts(),
+    listProgramDecisions: () => current.listProgramDecisions(),
+    getProgramDecision: (args) => current.getProgramDecision(args),
+    evaluateProgramDecision: (args) => current.evaluateProgramDecision(args),
     searchRules: (args) => current.searchRules(args),
     getRule: (args) => current.getRule(args),
     explainRule: (args) => current.explainRule(args),

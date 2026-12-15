@@ -60,6 +60,40 @@ test('runtime contract: HTTP API, MCP server, Cloudflare Worker, and RuleBook ag
   }
 });
 
+test('runtime contract: HTTP, MCP, and the published Worker return the same program decision contract', async () => {
+  const release = buildRelease({ commit: 'b'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+  const mcp = createHandler(service);
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const facts = { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true };
+  const input = { program: 'child-care-assistance-ccdf', jurisdiction: 'United States', facts, on: '2026-12-15' };
+  try {
+    const http = await (await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('United States')}/evaluate`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts, on: input.on }),
+    })).json();
+    const published = await (await worker.answer(new Request(`https://worker.test/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('United States')}/evaluate`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts, on: input.on }),
+    }))).json();
+    const reply = mcp.handleMessage({
+      jsonrpc: '2.0', id: 8, method: 'tools/call',
+      params: { name: 'evaluate_program_decision', arguments: input },
+    });
+    const mcpDecision = reply.result.structuredContent;
+    assert.deepEqual(http, service.evaluateProgramDecision(input));
+    assert.deepEqual(published, http);
+    assert.deepEqual(mcpDecision, http);
+    for (const field of ['release', 'effectiveDate', 'result', 'requiredFacts', 'trace', 'legalSources', 'limitations', 'notice']) {
+      assert.ok(Object.hasOwn(http, field), `decision contract includes ${field}`);
+    }
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
 test('runtime contract: typed { value, unit, period } facts succeed when matching and fail closed on unit or period conflict', () => {
   const sampleRule = {
     format: 'rule-record/1',

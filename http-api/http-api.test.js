@@ -148,6 +148,47 @@ test('http api: reads, search, rule, explain and evaluate', async () => {
   });
 });
 
+test('http api: program decisions include every pair and accept case-insensitive jurisdiction aliases', async () => {
+  await withApi(async (base) => {
+    const catalog = await json(await fetch(`${base}/v1/decisions`));
+    assert.equal(catalog.body.length, service.listPrograms().length * service.listJurisdictions().length);
+    assert.equal(catalog.body.filter((entry) => entry.status === 'partial').length, 7);
+    assert.ok(catalog.body.some((entry) => entry.program === 'snap' && entry.jurisdiction === 'CA' && entry.status === 'unsupported'));
+
+    const metadata = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('uNiTeD sTaTeS')}`));
+    assert.equal(metadata.body.jurisdiction, 'US');
+    assert.equal(metadata.body.status, 'partial');
+    assert.equal(metadata.body.ruleId, 'fr-us-ccdf-overall-eligible-gate');
+
+    const decision = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('u.s.')}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        on: '2026-12-15',
+        facts: { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
+      }),
+    }));
+    assert.equal(decision.status, 200);
+    assert.equal(decision.body.status, 'resolved');
+    assert.equal(decision.body.decisionStatus, 'partial');
+    assert.deepEqual(decision.body.result, { value: true, unit: 'bool', period: 'none' });
+    assert.deepEqual(decision.body.requiredFacts, []);
+    assert.equal(decision.body.trace[0].id, decision.body.ruleId);
+    assert.ok(decision.body.legalSources.length > 0);
+    assert.equal(decision.body.effectiveDate, '2025-10-01');
+    assert.match(decision.body.notice, /not an official agency determination/u);
+
+    const missingFacts = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/US/evaluate`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+    }));
+    assert.equal(missingFacts.body.status, 'needs_facts');
+    assert.equal(missingFacts.body.requiredFacts.length, 4);
+    assert.deepEqual(missingFacts.body.trace, []);
+    const unknownJurisdiction = await json(await fetch(`${base}/v1/decisions/snap/Atlantis`));
+    assert.equal(unknownJurisdiction.body.error.code, 'unknown_jurisdiction');
+  });
+});
+
 test('http api: errors carry a status and a code', async () => {
   await withApi(async (base) => {
     assert.equal((await json(await fetch(`${base}/v1/rules/nope`))).status, 404);
@@ -659,7 +700,7 @@ test('http api: every error carries a docs_url that leads to a paragraph for its
 test('http api: error-codes.md has a heading for every error code the services can send', () => {
   const page = readFileSync(new URL('./error-codes.md', import.meta.url), 'utf8');
   const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
-  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
+  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
     .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
   const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+), '([a-z_]+)'/gu)].map((m) => m[1]));
   for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'not_configured']) sent.add(code); // built from a template in the worker, or sent outside fail()
@@ -679,7 +720,7 @@ test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs
       assert.ok(item.get.responses[200].headers.ETag, `${path} sends ETag`);
       assert.deepEqual(item.get.responses[304], { $ref: '#/components/responses/NotModified' }, `${path} can answer 304`);
     }
-    assert.equal(reads, publishedReleases ? 16 : 10);
+    assert.equal(reads, publishedReleases ? 18 : 12);
     assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
     assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
   }
@@ -690,7 +731,8 @@ test('http api: watched rules reflect edits without restarting and invalidate ol
   mkdirSync(join(dir, 'catalogs'), { recursive: true });
   mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
   copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
-  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/1","decisions":[]}\n');
   const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
   copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);
 

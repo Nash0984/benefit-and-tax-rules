@@ -53,6 +53,9 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 |---|---|---|
 | `GET /v1` | | Version, repository, counts and the list of routes |
 | `GET /v1/programs`, `/v1/jurisdictions`, `/v1/facts` | `list_programs`, `list_jurisdictions`, `list_facts` | The three catalogs |
+| `GET /v1/decisions` | `list_program_decisions` | Every pair, including unsupported pairs; MCP pages include total and offset |
+| `GET /v1/decisions/{program}/{jurisdiction}` | `get_program_decision` | The registered rule and limitations, or an explicit unsupported status |
+| `POST /v1/decisions/{program}/{jurisdiction}/evaluate` | `evaluate_program_decision` | Result, release, effective date, missing facts, full trace, legal sources, and coverage notice |
 | `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |
 | `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, the version in force that day, and the rule's file path |
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, lifecycle status, effective dates, and linked legal sources that day |
@@ -65,6 +68,8 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `POST /v1/microsimulation/caseload` | `simulate_caseload` | Compare selected rules across weighted households and temporary rule overrides. |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
 | `GET /v1/openapi.json` | | The OpenAPI 3.1 description of every route, built from the release version and checked against the routes by a test |
+
+Decision routes use explicit, case-insensitive jurisdiction IDs and aliases listed by `GET /v1/jurisdictions`; they do not guess parent/child matches. The full decision catalog lists every program against every jurisdiction, including unsupported combinations. Registered decision roots are marked partial and include their limits. Missing facts are returned as `requiredFacts`; a result is never an official agency determination.
 
 ### rules jawn
 
@@ -83,7 +88,7 @@ Deploy the same image to Railway, Google Cloud Run, Fly.io, Render, or any OCI c
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header. Every successful `GET` answer also carries an `ETag`: send it back in `If-None-Match` and an unchanged answer comes back as `304` with no body. Every error carries a `docs_url` that links to its paragraph in `http-api/error-codes.md`.
 
-Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, `evaluate` accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate` or `evaluate_rule` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, evaluation accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate`, `evaluate_rule`, or `evaluate_program_decision` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
 
 Microsimulation uses `POST` endpoints and sends household facts to this service for calculation; it is not an on-device calculation. The current service does not persist those request facts, but it has no sign-in, so do not send identifiable household records to an exposed instance.
 
