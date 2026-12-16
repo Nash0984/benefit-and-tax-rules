@@ -20,6 +20,18 @@ test('rule checks match the four rule-validation commands in .github/workflows/c
   }
 });
 
+test('publish workflow requires deployment secrets and verifies the deployed dashboard and API', () => {
+  const workflow = readFileSync(join(REPO_ROOT, '.github/workflows/checks.yml'), 'utf8');
+
+  assert.match(workflow, /Require release and deployment credentials/u);
+  assert.match(workflow, /RULES_PUBLISHING_DATABASE_URL/u);
+  assert.match(workflow, /CLOUDFLARE_API_TOKEN/u);
+  assert.match(workflow, /Verify the public dashboard and API/u);
+  assert.match(workflow, /rules\.appliedpolicysystems\.com/u);
+  assert.doesNotMatch(workflow, /if: env\.RULES_PUBLISHING_DATABASE_URL != ''/u);
+  assert.doesNotMatch(workflow, /HAS_CLOUDFLARE_TOKEN/u);
+});
+
 test('checkPythonDependencies reports missing python3 clearly', () => {
   const enoent = Object.assign(new Error('spawn python3 ENOENT'), { code: 'ENOENT' });
   const result = checkPythonDependencies({

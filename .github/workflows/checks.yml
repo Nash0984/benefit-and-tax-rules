@@ -87,9 +87,10 @@ jobs:
   # Publishes each commit of main into Neon once every check above has passed on it, records the manifest in a GitHub
   # release, deploys the HTTP API worker and asks Cloudflare Pages to rebuild grahamoneill.com, whose build tests the
   # new release before it goes live. Pull requests never reach this job, so no secret is exposed to them.
-  # Secrets (Settings > Secrets and variables > Actions). A step whose secret is not set is skipped with a notice.
+  # Required secrets (Settings > Secrets and variables > Actions):
   #   RULES_PUBLISHING_DATABASE_URL  Neon connection string of the rules_publishing_workflow login (insert only)
   #   CLOUDFLARE_API_TOKEN           Cloudflare API token with Workers Scripts: Edit on the account
+  # Optional:
   #   SITE_DEPLOY_HOOK_URL           Cloudflare Pages deploy hook of the graham-oneill-website project, branch main
   publish:
     name: Publish the release, deploy the API worker, rebuild the site
@@ -105,7 +106,6 @@ jobs:
     env:
       COMMIT: ${{ github.sha }}
       RULES_PUBLISHING_DATABASE_URL: ${{ secrets.RULES_PUBLISHING_DATABASE_URL }}
-      HAS_CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
       HAS_DEPLOY_HOOK: ${{ secrets.SITE_DEPLOY_HOOK_URL != '' }}
     steps:
       - uses: actions/checkout@v4
@@ -114,11 +114,21 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Require release and deployment credentials
+        env:
+          RULES_PUBLISHING_DATABASE_URL: ${{ secrets.RULES_PUBLISHING_DATABASE_URL }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          missing=()
+          [ -n "$RULES_PUBLISHING_DATABASE_URL" ] || missing+=("RULES_PUBLISHING_DATABASE_URL")
+          [ -n "$CLOUDFLARE_API_TOKEN" ] || missing+=("CLOUDFLARE_API_TOKEN")
+          if [ "${#missing[@]}" -gt 0 ]; then
+            printf '::error::Publish cannot run; configure these GitHub Actions secrets: %s\n' "${missing[*]}"
+            exit 1
+          fi
       - name: Publish the release into Neon
-        if: env.RULES_PUBLISHING_DATABASE_URL != ''
         run: node rule-publishing/publish-release-to-neon.js --commit "$COMMIT" --manifest-out release-manifest.txt | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Record the manifest in a GitHub release
-        if: env.RULES_PUBLISHING_DATABASE_URL != ''
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -129,18 +139,43 @@ jobs:
             --title "Published rules ${COMMIT:0:12}" \
             --notes "Published into Neon from $COMMIT. Manifest SHA-256: $sha. Each line of release-manifest.txt is the SHA-256 of a rule record, the SHA-256 of its running view, and its id."
       - name: Deploy the HTTP API worker
-        if: env.HAS_CLOUDFLARE_TOKEN == 'true'
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: npx --no-install wrangler deploy --config http-api-worker/wrangler.jsonc
+      - name: Verify the public dashboard and API
+        run: |
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 6 \
+            https://rules.appliedpolicysystems.com/ --output "$RUNNER_TEMP/dashboard.html"
+          grep -Fq '<title>Rules Jawn — public rule catalog</title>' "$RUNNER_TEMP/dashboard.html"
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 6 \
+            https://rules.appliedpolicysystems.com/rule-browser.js --output /dev/null
+          curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 6 \
+            https://rules.appliedpolicysystems.com/rule-browser.css --output /dev/null
+          for attempt in {1..10}; do
+            if ! curl --fail --silent --show-error \
+              https://rules.appliedpolicysystems.com/v1 --output "$RUNNER_TEMP/api.json"; then
+              sleep 6
+              continue
+            fi
+            if node -e '
+              const index = JSON.parse(require("node:fs").readFileSync(process.argv[1], "utf8"));
+              if (index.commit !== process.env.COMMIT) {
+                console.error(`Expected API commit ${process.env.COMMIT}, received ${index.commit ?? "none"}`);
+                process.exit(1);
+              }
+            ' "$RUNNER_TEMP/api.json"; then
+              exit 0
+            fi
+            sleep 6
+          done
+          echo "::error::The live API did not serve commit $COMMIT after deployment."
+          exit 1
       - name: Ask Cloudflare Pages to rebuild grahamoneill.com
         if: env.HAS_DEPLOY_HOOK == 'true' && env.RULES_PUBLISHING_DATABASE_URL != ''
         env:
           SITE_DEPLOY_HOOK_URL: ${{ secrets.SITE_DEPLOY_HOOK_URL }}
         run: curl --fail --silent --show-error -X POST "$SITE_DEPLOY_HOOK_URL" > /dev/null
-      - name: Say which secrets are missing
-        if: env.RULES_PUBLISHING_DATABASE_URL == '' || env.HAS_CLOUDFLARE_TOKEN != 'true' || env.HAS_DEPLOY_HOOK != 'true'
+      - name: Note optional site rebuild hook
+        if: env.HAS_DEPLOY_HOOK != 'true'
         run: |
-          [ -n "$RULES_PUBLISHING_DATABASE_URL" ] || echo "::notice::RULES_PUBLISHING_DATABASE_URL is not set, so nothing was published."
-          [ "$HAS_CLOUDFLARE_TOKEN" = true ] || echo "::notice::CLOUDFLARE_API_TOKEN is not set, so the HTTP API worker was not deployed."
-          [ "$HAS_DEPLOY_HOOK" = true ] || echo "::notice::SITE_DEPLOY_HOOK_URL is not set, so the site was not asked to rebuild."
+          echo "::notice::SITE_DEPLOY_HOOK_URL is not set; the optional grahamoneill.com Pages rebuild was skipped."
