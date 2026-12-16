@@ -27,6 +27,9 @@ Status 400. The policy authoring change request is missing required fields or ha
 ## bad_day
 Status 400. `on` must be a real date written YYYY-MM-DD.
 
+## bad_expected_manifest
+Status 400. `expectedManifestSha256` must be a 64-character lowercase SHA-256 digest.
+
 ## bad_explanation
 Status 400. `explanation` must be a string.
 
@@ -101,6 +104,9 @@ Status 409. A rule with that id already exists; submit an amendment change reque
 
 ## rule_refused
 Status 422. The rule could not run on those facts: a fact is missing or of the wrong type.
+
+## rules_release_mismatch
+Status 409. The service's active rule records do not match `expectedManifestSha256`; submit against the matching release instead.
 
 ## separation_of_duties_violation
 Status 403. Separation of duties (NIST SP 800-53 AC-5) prohibits the same person from authoring, reviewing, or granting final approval on the same policy change.

@@ -1,7 +1,7 @@
 // The parts of the rule library that read no files: errors, days, search pages and rule summaries. The HTTP API
 // worker (http-api-worker/) runs where there is no file system, so it imports these from here, and rule-library.js
 // re-exports them, so both services give the same answers.
-export const FACTS_NOTICE = 'The facts you send reach this service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
+export const FACTS_NOTICE = 'The facts you send reach this service and, when an independent check is requested, its configured solver service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
 const UNSUPPORTED_VERIFICATION = /(?:UNSUPPORTED|COMPILATION|INVALID)/u;
 
 /** The explicit status attached when a caller requests an independent symbolic check. */

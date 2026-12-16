@@ -66,7 +66,7 @@ export function notModifiedFor(request, response) {
 }
 
 /** Builds the API over `store` (published-rules-in-postgres.js or published-rules-in-memory.js). */
-export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGINS } = {}) {
+export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGINS, solver = null } = {}) {
   const latest = async () => (await store.latestRelease()) ?? (() => { throw noRelease(); })();
   const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
   const book = async (commit, id) => {
@@ -91,15 +91,18 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     const body = `{"release":${head},"view":"${view}","roots":${JSON.stringify(roots)},"prefixes":${JSON.stringify(prefixes)},"rules":[${rules.map((r) => `{"id":${JSON.stringify(r.id)},"sha256":"${r.sha256}","record":${r.text}}`).join(',')}]}\n`;
     return { status: 200, body, type: 'application/json; charset=utf-8', cache, release };
   };
-  const releaseIndex = (release) => ({ name: 'benefit-and-tax-rules', version: release.version, repository: release.repository, commit: release.commit, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
+  const releaseIndex = (release) => ({ name: 'benefit-and-tax-rules', version: release.version, repository: release.repository, commit: release.commit, manifestSha256: release.manifestSha256, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
 
   const routes = [
     { method: 'GET', path: '/healthz', run: async () => json({ ok: true }, { cache: 'no-store' }) },
-    { method: 'GET', path: '/v1', run: async () => {
+    { method: 'GET', path: '/v1', run: async (m, q, request) => {
       const r = await latest();
+      const verification = solver
+        ? await solver.availability({ release: r, origin: new URL(request.url).origin })
+        : { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE' };
       return json({
         ...releaseIndex(r),
-        capabilities: { ruleCalculation: { optionalZ3Verification: { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE' } } },
+        capabilities: { ruleCalculation: { optionalZ3Verification: verification } },
         endpoints: publicRoutes,
       }, { release: r, cache: 'no-store' });
     } },
@@ -208,7 +211,12 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       const answer = { id: m[1], day: d, value, unit: rule.unit, period: rule.period, ...(body.trace === true ? { trace: traceEntries } : {}), explanation: rules.explain(m[1], d), notice: FACTS_NOTICE };
       if (body.verify === true) {
         answer.calculatedValue = value;
-        answer.verification = unavailableVerification(value);
+        answer.verification = solver
+          ? await solver.verifyRule({
+            id: m[1], facts, on: d, overrides: body.overrides ?? null, release: r,
+            origin: new URL(request.url).origin, calculatedValue: value,
+          })
+          : unavailableVerification(value);
       }
       return json(answer, { release: r, cache: 'no-store' });
     } },

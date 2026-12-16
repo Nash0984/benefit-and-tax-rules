@@ -6,30 +6,17 @@
 // is the SHA-256 of JSON.stringify(runningView(record)). A browser that parses a rule and stringifies it again gets
 // the same text, so it can check either hash itself. The manifest lists every rule's id with both hashes, one line
 // each in id order, and the release's manifest_sha256 is the SHA-256 of that text.
-import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, readCatalogs, readRepository, readRuleFiles, searchText, summary } from '../rule-lookup/rule-library.js';
+import { manifestText, runningView, sha256 } from './manifest.js';
 
-export const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+export { manifestText, runningView, sha256 } from './manifest.js';
+
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 const COMMIT = /^[0-9a-f]{40}$/u;
 
 const pick = (object, keys) => Object.fromEntries(keys.filter((key) => key in object).map((key) => [key, object[key]]));
-/**
- * What an app needs to run a rule and cite it: its names, each version's dates, lifecycle status, value or logic, and
- * each legal source's citation, link and place. Optional quotes, worked examples and change notes stay in the full
- * record, which /v1/rules/{id} and a pack with view=full return.
- */
-export function runningView(rule) {
-  return {
-    ...pick(rule, ['id', 'former_ids', 'title', 'statement', 'jurisdiction', 'program', 'kind', 'unit', 'period', 'inputs']),
-    versions: rule.versions.map((version) => ({
-      ...pick(version, ['effective', 'status', 'value', 'logic']),
-      legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),
-    })),
-  };
-}
 
 /** The ids of the rules a rule reads in any version: every string under a ref, table or addl key, as the engine follows them. */
 export function rulesRead(rule) {
@@ -45,9 +32,6 @@ export function rulesRead(rule) {
   for (const version of rule.versions) walk(version.logic);
   return [...found].sort(byCodeUnit);
 }
-
-/** The manifest text: one line per rule, "<sha256> <running_sha256> <id>", in id order. */
-export const manifestText = (rules) => [...rules].sort((a, b) => byCodeUnit(a.id, b.id)).map((r) => `${r.sha256} ${r.runningSha256} ${r.id}\n`).join('');
 
 /** Builds the release of the checkout at `root` for `commit`, the 40-character commit it was built from. */
 export function buildRelease({ root = ROOT, commit }) {

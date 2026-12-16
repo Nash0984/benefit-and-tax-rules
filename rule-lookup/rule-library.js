@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { solveRuleWithZ3, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
+import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
 
@@ -74,6 +75,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     rules,
   });
   const repository = readRepository(root);
+  const manifestSha256 = manifestSha256ForRules([...rules.values()]);
   const book = new RuleBook([...rules.values()]);
   const index = [...rules.values()].map((rule) => ({ rule, summary: summary(rule), text: searchText(rule) }));
   const find = (id) => {
@@ -88,7 +90,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     release() {
       const programs = new Set(index.map((e) => e.summary.program));
       const jurisdictions = new Set(index.map((e) => e.summary.jurisdiction));
-      return { name: 'benefit-and-tax-rules', version, repository, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
+      return { name: 'benefit-and-tax-rules', version, repository, manifestSha256, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
     },
     listPrograms: () => catalogs.programs.programs,
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,

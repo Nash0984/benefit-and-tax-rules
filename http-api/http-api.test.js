@@ -292,6 +292,27 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(unified.body.verification.result.solver.uniqueness, 'unsat');
     assert.ok(unified.body.verification.result.solver.because.facts.includes('monthlyGrossIncome'));
 
+    const releaseIndex = await fetch(`${base}/v1`).then((response) => response.json());
+    assert.equal(releaseIndex.manifestSha256, service.release().manifestSha256);
+    const pinned = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
+      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      on: '2026-03-01',
+      expectedManifestSha256: releaseIndex.manifestSha256,
+    });
+    assert.equal(pinned.status, 200);
+    const stale = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
+      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      on: '2026-03-01',
+      expectedManifestSha256: '0'.repeat(64),
+    });
+    assert.equal(stale.status, 409);
+    assert.equal(stale.body.error.code, 'rules_release_mismatch');
+    const malformed = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
+      expectedManifestSha256: 'not-a-digest',
+    });
+    assert.equal(malformed.status, 400);
+    assert.equal(malformed.body.error.code, 'bad_expected_manifest');
+
     // Existing callers can continue to use the documented compatibility route.
     const verified = await post('/v1/rules/fr-al-snap-gross-income-130fpl/verify', {
       facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },

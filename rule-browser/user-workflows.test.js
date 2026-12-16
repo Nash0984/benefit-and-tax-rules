@@ -3,13 +3,17 @@ import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { createApi } from '../http-api/server.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { verificationOutcome } from '../rule-lookup/rule-answers.js';
 import { RuleBook } from '../rule-engine/rule-book.js';
+import { buildRelease } from '../rule-publishing/build-release.js';
+import { createWorkerApi } from '../http-api-worker/answer-requests.js';
+import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-memory.js';
+import { createZ3SolverApi } from '../http-api-worker/z3-solver-api.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
 import { renderRuleVerification } from './verification-view.js';
-import { verificationOutcome } from '../rule-lookup/rule-answers.js';
-import { summarizeZ3Result } from './z3-verify-client.js';
+import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
 const service = loadRuleService();
 
@@ -183,16 +187,69 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
       }, true),
     }, 'boolean', (value) => value ? 'Yes' : 'No');
     assert.match(disagreement.textContent, /Calculated result/u);
-    assert.match(disagreement.textContent, /Independent Z3 result/u);
+    assert.match(disagreement.textContent, /Independent rule-check result/u);
     assert.match(disagreement.textContent, /Engine agreement/u);
     assert.match(disagreement.textContent, /disagreement/u);
     assert.match(disagreement.textContent, /No/u);
+
+    for (const [reasonCode, status] of [
+      ['RULE_LOGIC_UNSUPPORTED', 'unsupported'],
+      ['SOLVER_TIMEOUT', 'timeout'],
+    ]) {
+      const unavailable = renderRuleVerification({
+        verification: verificationOutcome({ status: 'unresolved', reasonCode }, true),
+      }, 'boolean', (value) => value ? 'Yes' : 'No');
+      assert.match(unavailable.textContent, new RegExp(`Check status: ${status}`, 'u'));
+    }
 
     const specialist = buildMicrosimulationView('2026-12-16');
     assert.match(specialist.textContent, /Specialist policy analysis/u);
     assert.match(specialist.textContent, /not an official agency decision/u);
     assert.match(specialist.textContent, /Income field name \(must match a rule input\)/u);
     assert.doesNotMatch(specialist.textContent, /\bEMTR\b|\bJSON\b|decile|Microsimulation/u);
+  });
+});
+
+test('browser check flow submits the optional check through the published evaluate route', async () => {
+  await withLiveServer(async (solverBase) => {
+    const published = buildRelease({ commit: '9'.repeat(40) });
+    const nativeFetch = globalThis.fetch;
+    const solver = createZ3SolverApi({
+      url: 'https://solver.example',
+      fetcher: (input, init) => {
+        const url = new URL(input);
+        return nativeFetch(`${solverBase}${url.pathname}${url.search}`, init);
+      },
+    });
+    const workerApi = createWorkerApi(publishedRulesInMemory([published]), { solver });
+    const previousFetch = globalThis.fetch;
+    const previousLocation = globalThis.location;
+    globalThis.location = { origin: 'https://rules.example' };
+    globalThis.fetch = (input, init = {}) => workerApi.answer(new Request(input, init));
+    try {
+      const releaseResponse = await workerApi.answer(new Request('https://rules.example/v1'));
+      const release = await releaseResponse.json();
+      assert.equal(release.capabilities.ruleCalculation.optionalZ3Verification.available, true);
+      assert.equal(release.manifestSha256, published.manifestSha256);
+
+      const answer = await verifyRuleWithServer('snap-abawd-medically-unfit-exception', {
+        facts: {
+          receivesDisabilityBenefits: true,
+          obviouslyUnfitPerStateAgency: false,
+          hasMedicalPersonnelStatementOfUnfitness: false,
+        },
+        on: '2026-12-11',
+      });
+      assert.equal(answer.verification.status, 'verified');
+      assert.equal(answer.calculatedValue, true);
+      const view = withDomHarness(() => renderRuleVerification(answer, 'boolean', (value) => value ? 'Yes' : 'No'));
+      assert.match(view.textContent, /Check status: verified/u);
+      assert.match(view.textContent, /Independent rule-check result/u);
+      assert.match(view.textContent, /Engine agreement/u);
+    } finally {
+      globalThis.fetch = previousFetch;
+      globalThis.location = previousLocation;
+    }
   });
 });
 

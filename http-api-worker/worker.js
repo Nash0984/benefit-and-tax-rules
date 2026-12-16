@@ -4,6 +4,7 @@
 import { neon } from '@neondatabase/serverless';
 import { createWorkerApi, DEFAULT_ALLOWED_ORIGINS, notModifiedFor } from './answer-requests.js';
 import { publishedRulesInPostgres } from './published-rules-in-postgres.js';
+import { createZ3SolverApi } from './z3-solver-api.js';
 
 let api;
 let apiFor;
@@ -17,11 +18,20 @@ export function workerAssetPath(pathname) {
 }
 
 function apiOf(env) {
-  if (!api || apiFor !== env.RULES_READING_DATABASE_URL) {
+  const allowedOrigins = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean) : DEFAULT_ALLOWED_ORIGINS;
+  const config = {
+    databaseUrl: env.RULES_READING_DATABASE_URL,
+    solverApiUrl: env.Z3_SOLVER_API_URL ?? '',
+    allowedOrigins,
+  };
+  const key = JSON.stringify(config);
+  if (!api || apiFor !== key) {
     const sql = neon(env.RULES_READING_DATABASE_URL);
-    const allowedOrigins = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean) : DEFAULT_ALLOWED_ORIGINS;
-    api = createWorkerApi(publishedRulesInPostgres((text, params) => sql.query(text, params)), { allowedOrigins });
-    apiFor = env.RULES_READING_DATABASE_URL;
+    api = createWorkerApi(publishedRulesInPostgres((text, params) => sql.query(text, params)), {
+      allowedOrigins,
+      solver: createZ3SolverApi({ url: env.Z3_SOLVER_API_URL }),
+    });
+    apiFor = key;
   }
   return api;
 }

@@ -9,8 +9,8 @@ Z3 in this repository is intended to serve both publish-time verification and th
 
 **How to apply:** Whenever designing or extending rule evaluation, API routes, MCP tools, or microsimulation in this repository, treat Z3 as a first-class runtime symbolic reasoning and AI-grounding layer alongside publish-time validation.
 
-The user wants one rule-calculation route and flow, with Z3 verification as a feature that can be switched on or off inside it; callers should not need to choose between separate calculation and verification routes.
+The user wants one supported rule-calculation route and flow, with Z3 verification as a feature that can be switched on or off inside it; callers should not need to choose between separate calculation and verification routes. A solver may run in separate infrastructure, but that is an implementation detail, not a separate user-facing feature or route.
 
-**Why:** The user explicitly repeated that Z3 should be wired into one route with its functionality toggleable, rather than treated as a separate thing.
+**Why:** The user explicitly repeated that Z3 should be wired into one route with its functionality toggleable, rather than treated as a separate thing, and clarified that a backend service does not make the supported check a separate feature.
 
-**How to apply:** When changing rule calculation APIs or browser controls, keep ordinary evaluation and optional Z3 checking within one documented calculation path. Make availability, disagreement, and unsupported-rule outcomes explicit; do not silently imply that a Z3 check ran.
+**How to apply:** When changing rule calculation APIs or browser controls, keep ordinary evaluation and optional Z3 checking within one documented calculation path. A server-side solver may be an internal backend, but callers must not need a separate verification route. Make availability, disagreement, unsupported-rule, and timeout outcomes explicit; do not silently imply that a check ran.

@@ -5,6 +5,7 @@ import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { buildRelease } from '../rule-publishing/build-release.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { createWorkerApi, notModifiedFor } from './answer-requests.js';
+import { createZ3SolverApi } from './z3-solver-api.js';
 import worker, { workerAssetPath } from './worker.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
@@ -65,6 +66,8 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(index.body.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
   for (const key of ['rules', 'versions', 'programs', 'jurisdictions', 'facts']) assert.equal(index.body[key], service.release()[key]);
   assert.equal(index.body.commit, NEWER);
+  assert.equal(index.body.manifestSha256, built.manifestSha256);
+  assert.equal(index.body.manifestSha256, service.release().manifestSha256);
   assert.equal(index.headers.get('rules-release-commit'), NEWER);
   assert.deepEqual((await read('/v1/programs')).body, service.listPrograms());
   assert.deepEqual((await read('/v1/facts')).body, service.listFacts());
@@ -110,6 +113,86 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   }));
   const plain = await api.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' }));
   assert.equal(plain.status, 415);
+});
+
+test('published Worker keeps optional checks on evaluate and matches local verification outcomes', async () => {
+  const makeApi = (result, { timeout = false, available = true, version = built.version, manifestSha256 = built.manifestSha256 } = {}) => {
+    const fetcher = async (input, init = {}) => {
+      const url = new URL(input);
+      if (url.pathname === '/v1') {
+        if (timeout) throw Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+        return Response.json({
+          version,
+          manifestSha256,
+          capabilities: { ruleCalculation: { optionalZ3Verification: { available, ...(!available ? { reasonCode: 'Z3_RUNTIME_UNAVAILABLE' } : {}) } } },
+        });
+      }
+      assert.equal(url.pathname, `/v1/rules/${TEST}/evaluate`);
+      assert.equal(init.method, 'POST');
+      const body = JSON.parse(init.body);
+      assert.equal(body.verify, true);
+      assert.equal(body.expectedManifestSha256, built.manifestSha256);
+      if (timeout) throw Object.assign(new Error('timed out'), { name: 'TimeoutError' });
+      return Response.json({ value: true, verification: { result } });
+    };
+    return createWorkerApi(publishedRulesInMemory([built]), {
+      solver: createZ3SolverApi({ url: 'https://solver.example', fetcher }),
+    });
+  };
+  const checked = async (solverApi) => {
+    const response = await solverApi.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: FACTS, on: '2026-12-11', verify: true }),
+    }));
+    assert.equal(response.status, 200);
+    return response.json();
+  };
+
+  const verified = await checked(makeApi({
+    status: 'resolved',
+    value: true,
+    solver: { uniqueness: 'unsat', proofVerified: true },
+  }));
+  assert.equal(verified.verification.status, 'verified');
+  assert.equal(verified.verification.uniqueness, 'proven');
+  assert.equal(verified.verification.enginesAgree, true);
+
+  const disagreement = await checked(makeApi({
+    status: 'resolved',
+    value: false,
+    solver: { uniqueness: 'unsat', proofVerified: true },
+  }));
+  assert.equal(disagreement.verification.status, 'disagreement');
+  assert.equal(disagreement.verification.enginesAgree, false);
+
+  const unsupported = await checked(makeApi({ status: 'unresolved', reasonCode: 'RULE_LOGIC_UNSUPPORTED' }));
+  assert.equal(unsupported.verification.status, 'unsupported');
+
+  const notProven = await checked(makeApi({
+    status: 'unresolved',
+    reasonCode: 'RULE_RESULT_UNPROVEN',
+    uniqueness: 'sat',
+  }));
+  assert.equal(notProven.verification.status, 'unresolved');
+  assert.equal(notProven.verification.uniqueness, 'not_proven');
+
+  const unavailable = await checked(makeApi(null, { available: false }));
+  assert.equal(unavailable.verification.status, 'unavailable');
+
+  const timeout = await checked(makeApi(null, { timeout: true }));
+  assert.equal(timeout.verification.status, 'timeout');
+  assert.equal(timeout.verification.reasonCode, 'SOLVER_TIMEOUT');
+
+  for (const options of [
+    { version: 'different-version' },
+    { manifestSha256: '0'.repeat(64) },
+  ]) {
+    const mismatch = await makeApi(null, options).answer(new Request('https://rules.example/v1'));
+    const capability = await mismatch.json();
+    assert.equal(capability.capabilities.ruleCalculation.optionalZ3Verification.available, false);
+    assert.equal(capability.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
+  }
 });
 
 test('http api worker: a pack holds the roots and every rule they read, each with a SHA-256 the manifest lists', async () => {

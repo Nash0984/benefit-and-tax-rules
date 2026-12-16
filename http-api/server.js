@@ -122,6 +122,14 @@ function routeTable(service, authoring, engine, openApi, pages, z3Available) {
     { method: 'GET', path: '/v1/rules/{id}/explain', run: (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined }) },
     { method: 'POST', path: '/v1/rules/{id}/evaluate', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
+      if (body.expectedManifestSha256 !== undefined) {
+        if (typeof body.expectedManifestSha256 !== 'string' || !/^[0-9a-f]{64}$/u.test(body.expectedManifestSha256)) {
+          throw new ServiceError(400, 'bad_expected_manifest', 'expectedManifestSha256 must be a lowercase SHA-256 digest.');
+        }
+        if (body.expectedManifestSha256 !== service.release().manifestSha256) {
+          throw new ServiceError(409, 'rules_release_mismatch', 'The service is running a different rules release than the requested calculation.');
+        }
+      }
       return service.evaluateRule({
         id: m[1], facts: body.facts, on: body.on, trace: body.trace === true,
         overrides: body.overrides ?? null, verify: body.verify === undefined ? false : body.verify,

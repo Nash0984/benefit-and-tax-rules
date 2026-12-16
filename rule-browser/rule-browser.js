@@ -171,7 +171,7 @@ async function renderRelease(current) {
   const integrationRows = [
     ['Local HTTP API', 'POST /v1/rules/{id}/evaluate (verify: true enables Z3)', 'RuleBook calculation with an optional independent check; facts are sent only when the route is called'],
     ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and automated rule-checking engine exposed to AI assistants'],
-    ['Published Cloudflare Worker', 'POST /v1/rules/{id}/evaluate; GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'Rule calculation is available; optional Z3 verification is reported unavailable'],
+    ['Published Cloudflare Worker', 'POST /v1/rules/{id}/evaluate; GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'The same calculation route offers an independent check when its configured solver service is available'],
     ['Pinned consumer releases', 'rules/ + rule-engine/rule-book.js + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
   ];
   const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
@@ -300,12 +300,12 @@ function tryThisRule(rule, day, closure, factCatalog, z3Available) {
   const calculateButton = el('button', { class: 'usa-button', type: 'submit' }, 'Calculate this rule');
   form.append(verifyControl, el('p', { class: 'font-body-2xs' },
     z3Available
-      ? 'The check runs only after you select this option and calculate. It checks the encoded rule logic and supplied values, not the legal sources.'
+      ? 'The check runs only after you select this option and calculate. It sends the entered values to this service and its configured solver backend, and checks encoded rule logic rather than legal sources.'
       : 'This service does not offer the independent check. Values stay in this browser when you calculate.'));
   form.append(el('div', { class: 'sim-exports' }, calculateButton));
   return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Calculate this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. Loading this page does not send your entered values; calculation stays on this device unless you select the independent check and press Calculate this rule. That option sends the values to this service. Money is in whole cents.'))),
+      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. Loading this page does not send your entered values; calculation stays on this device unless you select the independent check and press Calculate this rule. That option sends the values to this service and its configured solver backend. Money is in whole cents.'))),
     form, out, checkOut);
 }
 

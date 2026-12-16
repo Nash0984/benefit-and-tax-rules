@@ -26,7 +26,7 @@ export function renderRuleVerification(result, unit, formatValue) {
         el('p', {}, 'Check status: ', verification.status, verification.reasonCode ? ` (${verification.reasonCode})` : ''),
         el('dl', { class: 'definition-list' },
           el('div', {}, el('dt', {}, 'Calculated result'), el('dd', {}, formatValue(verification.calculatedValue, unit))),
-          el('div', {}, el('dt', {}, 'Independent Z3 result'), el('dd', {}, z3Result)),
+          el('div', {}, el('dt', {}, 'Independent rule-check result'), el('dd', {}, z3Result)),
           el('div', {}, el('dt', {}, 'Uniqueness'), el('dd', {}, verification.uniqueness)),
           el('div', {}, el('dt', {}, 'Engine agreement'), el('dd', {}, verification.enginesAgree === null ? 'Not established' : verification.enginesAgree ? 'Yes' : 'No'))),
         verification.status === 'verified' || verification.status === 'disagreement'
