@@ -6,7 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 import { isZ3RuntimeAvailable } from '../rule-engine/z3-neurosymbolic.js';
-import { createAuthoringService } from '../rule-authoring/authoring-service.js';
+import { createAuthoringAuthenticator, createAuthoringService } from '../rule-authoring/authoring-service.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { entityTag, sameEntity } from './entity-tags.js';
 import { errorDocsUrl } from './error-links.js';
@@ -45,13 +45,15 @@ function send(res, status, body, headers = {}, version = '') {
   const isFile = body !== null && typeof body === 'object' && 'asset' in body;
   const text = isFile ? body.asset : `${JSON.stringify(body)}\n`;
   const isRead = res.req?.method === 'GET' || res.req?.method === 'HEAD';
-  // Only GET/HEAD answers may be read by a page on another site. A POST answer carries no CORS header.
-  const cors = isRead
+  const isPrivateAuthoring = typeof res.req?.url === 'string' && res.req.url.startsWith('/v1/authoring');
+  // Only public GET/HEAD answers may be read by a page on another site. POST and authenticated authoring answers carry no CORS header.
+  const cors = isRead && !isPrivateAuthoring
     ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, ETag' } : {};
   // A successful GET/HEAD answer carries an ETag. A caller that sends it back in If-None-Match gets 304 and no body while the answer is unchanged.
-  // no-cache lets a cache keep the answer but makes it ask first; errors and POST answers are never kept.
-  const etag = status === 200 && isRead ? entityTag(createHash('sha256').update(text).digest('hex')) : null;
-  const common = { ...cors, 'rules-release-version': version, 'x-content-type-options': 'nosniff', ...(etag ? { etag, 'cache-control': 'no-cache' } : { 'cache-control': 'no-store' }), ...headers };
+  // no-cache lets a cache keep the answer but makes it ask first; errors, POST answers, and authenticated authoring answers are never kept.
+  const etag = status === 200 && isRead && !isPrivateAuthoring ? entityTag(createHash('sha256').update(text).digest('hex')) : null;
+  const authChallenge = status === 401 ? { 'www-authenticate': 'Bearer realm="rules-jawn-authoring"' } : {};
+  const common = { ...cors, ...authChallenge, 'rules-release-version': version, 'x-content-type-options': 'nosniff', ...(etag ? { etag, 'cache-control': 'no-cache' } : { 'cache-control': 'no-store' }), ...headers };
   if (etag && sameEntity(res.req.headers['if-none-match'], etag)) { res.writeHead(304, common); res.end(); return; }
   res.writeHead(status, {
     'content-type': isFile ? body.type : 'application/json; charset=utf-8',
@@ -93,7 +95,7 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, authoring, engine, openApi, pages, z3Available) {
+function routeTable(service, authoring, requireAuthoringActor, engine, openApi, pages, z3Available) {
   return [
     { method: 'GET', path: '/healthz', run: () => {
       const rel = service.release();
@@ -171,31 +173,47 @@ function routeTable(service, authoring, engine, openApi, pages, z3Available) {
         areaMedianIncome: body.areaMedianIncome ?? null,
       });
     } },
-    { method: 'GET', path: '/v1/authoring/proposals', run: (m, q) => authoring.listProposals({
-      status: q.get('status') || null,
-      changeType: q.get('changeType') || null,
-      program: q.get('program') || null,
-      jurisdiction: q.get('jurisdiction') || null,
-    }) },
-    { method: 'POST', path: '/v1/authoring/proposals', run: async (m, q, req, res) => {
-      const body = await readBody(req, res);
-      return authoring.createProposal(body);
+    { method: 'GET', path: '/v1/authoring/proposals', run: (m, q, req) => {
+      requireAuthoringActor(req);
+      return authoring.listProposals({
+        status: q.get('status') || null,
+        changeType: q.get('changeType') || null,
+        program: q.get('program') || null,
+        jurisdiction: q.get('jurisdiction') || null,
+      });
     } },
-    { method: 'GET', path: '/v1/authoring/proposals/{id}', run: (m) => authoring.getProposal(m[1]) },
-    { method: 'POST', path: '/v1/authoring/proposals/{id}/validate', run: (m) => authoring.validateProposal(m[1]) },
-    { method: 'POST', path: '/v1/authoring/proposals/{id}/submit', run: async (m, q, req, res) => {
+    { method: 'POST', path: '/v1/authoring/proposals', run: async (m, q, req, res) => {
+      const actor = requireAuthoringActor(req);
       const body = await readBody(req, res);
-      return authoring.submitProposal(m[1], body);
+      return authoring.createProposal({ ...body, author: actor });
+    } },
+    { method: 'GET', path: '/v1/authoring/proposals/{id}', run: (m, q, req) => {
+      requireAuthoringActor(req);
+      return authoring.getProposal(m[1]);
+    } },
+    { method: 'POST', path: '/v1/authoring/proposals/{id}/validate', run: (m, q, req) => {
+      requireAuthoringActor(req);
+      return authoring.validateProposal(m[1]);
+    } },
+    { method: 'POST', path: '/v1/authoring/proposals/{id}/submit', run: async (m, q, req, res) => {
+      const actor = requireAuthoringActor(req);
+      const body = await readBody(req, res);
+      return authoring.submitProposal(m[1], { ...body, actor });
     } },
     { method: 'POST', path: '/v1/authoring/proposals/{id}/review', run: async (m, q, req, res) => {
+      const actor = requireAuthoringActor(req);
       const body = await readBody(req, res);
-      return authoring.reviewProposal(m[1], body);
+      return authoring.reviewProposal(m[1], { ...body, actor });
     } },
     { method: 'POST', path: '/v1/authoring/proposals/{id}/decide', run: async (m, q, req, res) => {
+      const actor = requireAuthoringActor(req);
       const body = await readBody(req, res);
-      return authoring.decideProposal(m[1], body);
+      return authoring.decideProposal(m[1], { ...body, actor });
     } },
-    { method: 'GET', path: '/v1/authoring/audit', run: () => authoring.getAuditLog() },
+    { method: 'GET', path: '/v1/authoring/audit', run: (m, q, req) => {
+      requireAuthoringActor(req);
+      return authoring.getAuditLog();
+    } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
     // Not part of the API description: the dashboard and its static files.
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
@@ -205,13 +223,24 @@ function routeTable(service, authoring, engine, openApi, pages, z3Available) {
   }));
 }
 
-export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, onRuleActivated = null } = {}) {
+export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, onRuleActivated = null, authoringTokens = undefined } = {}) {
   const z3Available = isZ3RuntimeAvailable();
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
   const authoring = createAuthoringService({ ruleService: service, root, ...(authoringStorageDir ? { storageDir: authoringStorageDir } : {}), onRuleActivated });
+  const authenticateAuthoring = authoringTokens === null ? null : createAuthoringAuthenticator(authoringTokens ?? process.env.RULES_AUTHORING_TOKENS);
+  const requireAuthoringActor = (req) => {
+    if (!authenticateAuthoring) {
+      throw new ServiceError(503, 'authoring_not_configured', 'Policy authoring is disabled until RULES_AUTHORING_TOKENS is configured on the server.');
+    }
+    const actor = authenticateAuthoring(req.headers.authorization);
+    if (!actor) {
+      throw new ServiceError(401, 'authentication_required', 'Send a valid Bearer token in the Authorization header to use policy authoring.');
+    }
+    return actor;
+  };
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
-  const routes = routeTable(service, authoring, engine, buildOpenApiDocument({ version }), pages, z3Available);
+  const routes = routeTable(service, authoring, requireAuthoringActor, engine, buildOpenApiDocument({ version }), pages, z3Available);
   const emitLog = typeof log === 'function' ? log : null;
   const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
   const server = createServer(async (req, res) => {

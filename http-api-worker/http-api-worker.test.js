@@ -363,3 +363,20 @@ test('http api worker: every error carries a docs_url for its code', async () =>
   const empty = createWorkerApi(publishedRulesInMemory([]));
   assert.equal((await (await empty.answer(new Request('https://rules.example/v1/rules'))).json()).error.docs_url, errorDocsUrl('no_release_published'));
 });
+
+test('http api worker: progressive tax bracket rules include their schedule in closure, packs, and evaluate cleanly', async () => {
+  const pack = await read(`/v1/releases/${NEWER}/pack?roots=federal.income-tax.regular-tax-liability`);
+  assert.equal(pack.status, 200);
+  const packIds = pack.body.rules.map((r) => r.id);
+  assert.ok(packIds.includes('federal.income-tax.regular-tax-liability'));
+  assert.ok(packIds.includes('federal.income-tax.brackets'), 'pack includes the referenced bracket schedule rule');
+
+  const evaluated = await api.answer(new Request('https://rules.example/v1/rules/federal.income-tax.regular-tax-liability/evaluate', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ facts: { taxable_income_cents: 5000000, filing_status: 'single' }, on: '2025-06-15' }),
+  }));
+  assert.equal(evaluated.status, 200);
+  const body = await evaluated.json();
+  assert.equal(body.value, 591400);
+});

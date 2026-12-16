@@ -6,6 +6,12 @@ Every error answer is JSON in this shape. Branch on `code`, never on `message`. 
 { "error": { "code": "bad_day", "message": "day must be a date written YYYY-MM-DD.", "docs_url": "https://github.com/Nash0984/benefit-and-tax-rules/blob/main/http-api/error-codes.md#bad_day" } }
 ```
 
+## authentication_required
+Status 401. Send a valid server-issued Bearer token in the `Authorization` header to call policy authoring endpoints.
+
+## authoring_not_configured
+Status 503. Policy authoring endpoints are disabled until `RULES_AUTHORING_TOKENS` is configured on the server.
+
 ## bad_actor
 Status 400. `actor` or `author` must include a non-empty staff `id`, `name`, and designated `role`.
 

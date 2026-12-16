@@ -28,7 +28,25 @@ test('build release: the running view keeps what the engine and a citation need 
   assert.ok(!('tests' in view));
 });
 
-test('build release: reads follows ref, table and addl at any depth', () => {
-  const rule = { versions: [{ logic: { expr: { op: 'add', args: [{ ref: 'b' }, { op: 'lookupAddl', table: 'c', addl: 'd', key: { fact: 'n' }, from: 8 }] } } }, { value: 1 }] };
-  assert.deepEqual(rulesRead(rule), ['b', 'c', 'd']);
+test('build release: reads follows ref, table, addl and schedule at any depth', () => {
+  const rule = {
+    versions: [
+      {
+        logic: {
+          expr: {
+            op: 'add',
+            args: [
+              { ref: 'b' },
+              { op: 'lookupAddl', table: 'c', addl: 'd', key: { fact: 'n' }, from: 8 },
+              { op: 'brackets', amount: { fact: 'income' }, schedule: 'e' },
+            ],
+          },
+        },
+      },
+      { value: 1 },
+    ],
+  };
+  assert.deepEqual(rulesRead(rule), ['b', 'c', 'd', 'e']);
+  const federalTax = release.rules.find((r) => r.id === 'federal.income-tax.regular-tax-liability');
+  assert.ok(federalTax.reads.includes('federal.income-tax.brackets'), 'federal income tax liability records its bracket schedule in reads');
 });

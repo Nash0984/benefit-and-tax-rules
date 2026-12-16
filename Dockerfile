@@ -28,6 +28,7 @@ COPY catalogs/ ./catalogs/
 COPY http-api/ ./http-api/
 COPY http-api-worker/ ./http-api-worker/
 COPY mcp-server/ ./mcp-server/
+COPY rule-authoring/ ./rule-authoring/
 COPY rule-browser/ ./rule-browser/
 COPY rule-checks/ ./rule-checks/
 COPY rule-engine/ ./rule-engine/

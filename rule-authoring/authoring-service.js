@@ -1,9 +1,9 @@
 // Governed policy authoring, DMN-style decision-table compilation, pre-flight verification,
 // before/after impact analysis, multi-level maker-checker separation of duties (NIST SP 800-53 AC-5),
 // and SHA-256 hash-chained audit logging for Rules Jawn.
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 
@@ -23,11 +23,76 @@ export const VALID_BASIS_ROLES = new Set(['sets', 'implements', 'changes', 'expl
 export const TABLE_OPS = new Set(['eq', 'ne', 'lt', 'le', 'gt', 'ge']);
 
 const RULE_ID_RE = /^[a-z0-9]+([.-][a-z0-9]+)*$/;
+const PATH_SEGMENT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const HTTPS_RE = /^https:\/\/\S+$/;
 const GENESIS_HASH = '0'.repeat(64);
 
 const sha256 = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value), 'utf8').digest('hex');
+
+function safePathSegment(value, field) {
+  const text = typeof value === 'string' ? value.trim() : '';
+  if (!PATH_SEGMENT_RE.test(text) || text.includes('..')) {
+    throw new ServiceError(400, 'bad_proposal', `${field} must be a single safe folder name (letters, numbers, ".", "_", or "-").`);
+  }
+  return text;
+}
+
+function resolveRulePath(root, relativeFile) {
+  if (typeof relativeFile !== 'string' || !relativeFile.startsWith('rules/') || !relativeFile.endsWith('.json')) {
+    throw new ServiceError(400, 'bad_proposal', `Invalid target rule path: ${String(relativeFile)}`);
+  }
+  const rulesRoot = resolve(root, 'rules');
+  const fullPath = resolve(root, relativeFile);
+  if (!fullPath.startsWith(`${rulesRoot}${sep}`)) {
+    throw new ServiceError(400, 'bad_proposal', `Target rule path escapes the rules directory: ${relativeFile}`);
+  }
+  return fullPath;
+}
+
+/**
+ * Builds a server-side Bearer token authenticator for /v1/authoring/* routes.
+ * Accepts a map of `{ [secretToken]: { id, name, role } }` or a JSON string via `RULES_AUTHORING_TOKENS`.
+ * Returns `null` when no credentials are configured so the server fails closed.
+ */
+export function createAuthoringAuthenticator(rawConfig = process.env.RULES_AUTHORING_TOKENS) {
+  if (!rawConfig) return null;
+  let parsed = rawConfig;
+  if (typeof rawConfig === 'string') {
+    const trimmed = rawConfig.trim();
+    if (!trimmed) return null;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch {
+      throw new Error('RULES_AUTHORING_TOKENS must be a valid JSON object mapping opaque tokens to { id, name, role }.');
+    }
+  }
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+    throw new Error('authoringTokens must be an object mapping opaque tokens to { id, name, role }.');
+  }
+  const entries = Object.entries(parsed).map(([token, actor]) => {
+    if (typeof token !== 'string' || token.trim().length < 16) {
+      throw new Error('Each authoring token must be a string of at least 16 characters.');
+    }
+    return {
+      digest: createHash('sha256').update(token, 'utf8').digest(),
+      actor: normalizeActor(actor, 'configured staff actor'),
+    };
+  });
+  if (entries.length === 0) return null;
+
+  return function authenticate(authorizationHeader) {
+    if (typeof authorizationHeader !== 'string') return null;
+    const match = /^Bearer\s+(\S+)$/i.exec(authorizationHeader.trim());
+    if (!match) return null;
+    const presented = createHash('sha256').update(match[1], 'utf8').digest();
+    let matched = null;
+    for (const entry of entries) {
+      if (timingSafeEqual(presented, entry.digest)) matched = entry.actor;
+    }
+    return matched;
+  };
+}
 
 function isValidCalendarDate(text) {
   if (typeof text !== 'string' || !DATE_RE.test(text)) return false;
@@ -464,7 +529,7 @@ export function createAuthoringService({
       if (!node || typeof node !== 'object') return;
       if (Array.isArray(node)) { node.forEach(collectRefs); return; }
       for (const [key, val] of Object.entries(node)) {
-        if (['ref', 'table', 'addl'].includes(key) && typeof val === 'string' && !seenIds.has(val)) {
+        if (['ref', 'table', 'addl', 'schedule'].includes(key) && typeof val === 'string' && !seenIds.has(val)) {
           seenIds.add(val);
           const refRule = existingRuleRecord(val);
           if (refRule) {
@@ -632,6 +697,8 @@ export function createAuthoringService({
       if (existing) throw new ServiceError(409, 'rule_already_exists', `Rule ${ruleId} already exists.`);
       if (!program) throw new ServiceError(400, 'bad_proposal', 'program is required for a new rule.');
       if (!jurisdiction) throw new ServiceError(400, 'bad_proposal', 'jurisdiction is required for a new rule.');
+      program = safePathSegment(program, 'program');
+      jurisdiction = safePathSegment(jurisdiction, 'jurisdiction');
       if (!title) throw new ServiceError(400, 'bad_proposal', 'title is required for a new rule.');
       if (!statement) throw new ServiceError(400, 'bad_proposal', 'statement (plain-language rule description) is required.');
       if (!VALID_KINDS.has(kind)) throw new ServiceError(400, 'bad_proposal', `kind must be one of: ${[...VALID_KINDS].join(', ')}.`);
@@ -668,6 +735,7 @@ export function createAuthoringService({
       : defaultPolicy;
 
     const targetFile = existing?.file ?? `rules/${jurisdiction}/${program}/${ruleId}.json`;
+    resolveRulePath(root, targetFile);
     const now = new Date().toISOString();
     const proposal = {
       id: `cr-${randomUUID().slice(0, 8)}`,
@@ -861,7 +929,7 @@ export function createAuthoringService({
     let writtenFile = null;
     if (decision === 'approve') {
       const { file, record } = buildCandidateRule(proposal, 'active');
-      const fullPath = join(root, file);
+      const fullPath = resolveRulePath(root, file);
       writeJsonAtomic(fullPath, record);
       writtenFile = file;
       if (typeof onRuleActivated === 'function') onRuleActivated({ file, record, proposal });

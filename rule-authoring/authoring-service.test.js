@@ -213,17 +213,84 @@ test('amendment proposal auto-closes prior version effective.to, computes Before
   }
 });
 
-test('retirement proposal marks rule retired with legal citation and preserves history over HTTP API', async () => {
+test('createProposal rejects path traversal in jurisdiction or program so writes stay inside rules/', () => {
   const service = loadRuleService();
   const ws = makeTempWorkspace();
-  const server = createApi(service, { authoringStorageDir: ws.storageDir });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  const { port } = server.address();
-  const base = `http://127.0.0.1:${port}`;
   try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+    for (const [jurisdiction, program] of [
+      ['..', 'rule-format'],
+      ['../..', 'workspace'],
+      ['US', '../rule-format'],
+      ['US/sub', 'snap'],
+      ['.hidden', 'snap'],
+    ]) {
+      assert.throws(
+        () => authoring.createProposal({
+          changeType: 'create',
+          ruleId: 'rule-record.schema',
+          program,
+          jurisdiction,
+          title: 'Traversal attempt',
+          statement: 'Must be rejected.',
+          kind: 'parameter',
+          unit: 'cents',
+          period: 'month',
+          effectiveFrom: '2026-01-01',
+          value: 100,
+          legalBasis: [{ citation: '7 CFR 273.1' }],
+          rationale: 'Path traversal check.',
+          author: AUTHOR,
+        }),
+        (err) => err.code === 'bad_proposal' && err.status === 400,
+        `rejects ${jurisdiction}/${program}`,
+      );
+    }
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('HTTP authoring fails closed when unconfigured and enforces server-verified Bearer identity', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+
+  // 1. Default server without RULES_AUTHORING_TOKENS fails closed with 503.
+  const lockedServer = createApi(service, { authoringStorageDir: ws.storageDir, authoringTokens: null });
+  await new Promise((resolve) => lockedServer.listen(0, '127.0.0.1', resolve));
+  const lockedBase = `http://127.0.0.1:${lockedServer.address().port}`;
+  try {
+    const lockedGet = await fetch(`${lockedBase}/v1/authoring/proposals`);
+    assert.equal(lockedGet.status, 503);
+    assert.equal((await lockedGet.json()).error.code, 'authoring_not_configured');
+    assert.equal(lockedGet.headers.get('access-control-allow-origin'), null);
+  } finally {
+    lockedServer.close();
+  }
+
+  // 2. Configured server requires Bearer token and ignores spoofed body actor/author.
+  const authorToken = 'author-secret-token-0001';
+  const reviewerToken = 'reviewer-secret-token-0002';
+  const server = createApi(service, {
+    authoringStorageDir: ws.storageDir,
+    authoringTokens: {
+      [authorToken]: AUTHOR,
+      [reviewerToken]: REVIEWER,
+    },
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    // Missing token -> 401
+    const unauth = await fetch(`${base}/v1/authoring/proposals`);
+    assert.equal(unauth.status, 401);
+    assert.match(unauth.headers.get('www-authenticate') ?? '', /^Bearer /);
+    assert.equal((await unauth.json()).error.code, 'authentication_required');
+
+    // Author tries to spoof Director in request body; server records verified AUTHOR instead.
     const createRes = await fetch(`${base}/v1/authoring/proposals`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authorToken}` },
       body: JSON.stringify({
         changeType: 'retire',
         approvalPolicy: 'three_level',
@@ -232,36 +299,49 @@ test('retirement proposal marks rule retired with legal citation and preserves h
         effectiveTo: '2027-06-30',
         rationale: 'Repeal superseded provision.',
         legalBasis: [{ citation: 'P.L. 120-10 sec. 4', role: 'changes' }],
-        author: AUTHOR,
+        author: DIRECTOR,
       }),
     });
     assert.equal(createRes.status, 200);
     const created = await createRes.json();
     assert.equal(created.validation.passed, true);
+    assert.equal(created.proposal.author.id, AUTHOR.id, 'server uses verified token identity, not spoofed body author');
 
     // Submit via HTTP
     const subRes = await fetch(`${base}/v1/authoring/proposals/${created.proposal.id}/submit`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ actor: AUTHOR }),
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authorToken}` },
+      body: JSON.stringify({}),
     });
     assert.equal(subRes.status, 200);
 
-    // Self-review via HTTP is rejected with 403 separation_of_duties_violation
-    const selfRev = await fetch(`${base}/v1/authoring/proposals/${created.proposal.id}/review`, {
+    // Author tries to self-review by spoofing REVIEWER in the JSON body -> still rejected with 403.
+    const spoofedSelfRev = await fetch(`${base}/v1/authoring/proposals/${created.proposal.id}/review`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ actor: { ...AUTHOR, role: 'policy_reviewer' }, decision: 'approve_review' }),
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authorToken}` },
+      body: JSON.stringify({ actor: REVIEWER, decision: 'approve_review' }),
     });
-    assert.equal(selfRev.status, 403);
-    assert.equal((await selfRev.json()).error.code, 'separation_of_duties_violation');
+    assert.equal(spoofedSelfRev.status, 403);
+    assert.equal((await spoofedSelfRev.json()).error.code, 'insufficient_approval_level');
 
-    // Audit log endpoint verifies chain integrity
-    const auditRes = await fetch(`${base}/v1/authoring/audit`);
+    // Genuine Level 2 reviewer token succeeds.
+    const revRes = await fetch(`${base}/v1/authoring/proposals/${created.proposal.id}/review`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${reviewerToken}` },
+      body: JSON.stringify({ decision: 'approve_review', rationale: 'Verified statutory citation.' }),
+    });
+    assert.equal(revRes.status, 200);
+
+    // Audit log endpoint verifies chain integrity and never sends wildcard CORS.
+    const auditRes = await fetch(`${base}/v1/authoring/audit`, {
+      headers: { authorization: `Bearer ${reviewerToken}` },
+    });
     assert.equal(auditRes.status, 200);
+    assert.equal(auditRes.headers.get('access-control-allow-origin'), null);
+    assert.equal(auditRes.headers.get('cache-control'), 'no-store');
     const audit = await auditRes.json();
     assert.equal(audit.integrity.valid, true);
-    assert.equal(audit.entries.length, 2);
+    assert.equal(audit.entries.length, 3);
   } finally {
     server.close();
     ws.cleanup();

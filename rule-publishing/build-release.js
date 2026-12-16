@@ -18,14 +18,14 @@ const COMMIT = /^[0-9a-f]{40}$/u;
 
 const pick = (object, keys) => Object.fromEntries(keys.filter((key) => key in object).map((key) => [key, object[key]]));
 
-/** The ids of the rules a rule reads in any version: every string under a ref, table or addl key, as the engine follows them. */
+/** The ids of the rules a rule reads in any version: every string under a ref, table, addl or schedule key, as the engine follows them. */
 export function rulesRead(rule) {
   const found = new Set();
   const walk = (node) => {
     if (node === null || typeof node !== 'object') return;
     if (Array.isArray(node)) { node.forEach(walk); return; }
     for (const [key, child] of Object.entries(node)) {
-      if ((key === 'ref' || key === 'table' || key === 'addl') && typeof child === 'string') found.add(child);
+      if ((key === 'ref' || key === 'table' || key === 'addl' || key === 'schedule') && typeof child === 'string') found.add(child);
       else walk(child);
     }
   };

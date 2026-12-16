@@ -53,12 +53,13 @@ const UNITS = ['cents', 'percent', 'count', 'days', 'months', 'bool', 'code', 't
 const PERIODS = ['none', 'month', 'year', 'day'];
 const BASIS_ROLES = ['sets', 'implements', 'changes', 'explains', 'excepts'];
 
-async function apiJson(path, { method = 'GET', body = null } = {}) {
+async function apiJson(path, { method = 'GET', body = null, token = '' } = {}) {
   const url = new URL(path, location.origin);
   if (url.origin !== location.origin || !url.pathname.startsWith('/v1/authoring')) {
     throw new Error('Authoring requests must stay on this service under /v1/authoring.');
   }
   const init = { method, headers: {} };
+  if (token) init.headers.authorization = `Bearer ${token}`;
   if (body !== null) {
     init.headers['content-type'] = 'application/json';
     init.body = JSON.stringify(body);
@@ -147,39 +148,31 @@ function renderValidationPanel(validation) {
 }
 
 export function buildAuthoringView({ programs = [], jurisdictions = [], today = new Date().toISOString().slice(0, 10) } = {}) {
-  const actorState = {
-    id: 'maya.patel',
-    name: 'Maya Patel',
-    role: 'policy_author',
-  };
+  let staffToken = '';
+  const authedJson = (path, options = {}) => apiJson(path, { ...options, token: staffToken });
 
   let activeTab = 'draft';
   const tabPanels = new Map();
   const tabButtons = new Map();
 
-  // ---- Staff identity bar (workspace role selector for maker-checker testing) ----
-  const actorIdInput = el('input', {
-    class: 'usa-input', id: 'auth-actor-id', type: 'text', value: actorState.id,
-    oninput: (e) => { actorState.id = e.target.value.trim(); },
+  // ---- Staff authentication bar (server-verified Bearer token; never persisted in storage) ----
+  const tokenInput = el('input', {
+    class: 'usa-input',
+    id: 'auth-staff-token',
+    type: 'password',
+    autocomplete: 'off',
+    placeholder: 'Paste your server-issued staff access token',
+    oninput: (e) => { staffToken = e.target.value.trim(); },
   });
-  const actorNameInput = el('input', {
-    class: 'usa-input', id: 'auth-actor-name', type: 'text', value: actorState.name,
-    oninput: (e) => { actorState.name = e.target.value.trim(); },
-  });
-  const actorRoleSelect = el('select', {
-    class: 'usa-select', id: 'auth-actor-role',
-    onchange: (e) => { actorState.role = e.target.value; },
-  }, ROLE_OPTIONS.map(([val, label]) => el('option', { value: val, selected: val === actorState.role }, label)));
 
-  const staffBar = el('section', { class: 'auth-staff-bar', 'aria-label': 'Who is making or approving this change' },
+  const staffBar = el('section', { class: 'auth-staff-bar', 'aria-label': 'Staff sign-in for rule changes' },
     el('div', { class: 'auth-staff-bar__header' },
-      el('strong', {}, 'Who is acting right now'),
-      el('span', { class: 'font-body-2xs' }, 'The server enforces two- and three-person checks: the person who drafts a rule change cannot review or approve it.'),
+      el('strong', {}, 'Staff sign-in'),
+      el('span', { class: 'font-body-2xs' }, 'Your staff token determines your verified name, ID, and approval level on the server. It is kept only in memory for this page view.'),
     ),
-    el('div', { class: 'auth-grid-3' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-name' }, 'Name'), actorNameInput),
-      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-id' }, 'Staff ID'), actorIdInput),
-      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-role' }, 'Role & approval level'), actorRoleSelect),
+    el('div', {},
+      el('label', { class: 'usa-label', for: 'auth-staff-token' }, 'Staff access token'),
+      tokenInput,
     ),
   );
 
@@ -344,7 +337,6 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
       effectiveFrom: effectiveFromInput.value,
       effectiveTo: effectiveToInput.value || null,
       legalBasis,
-      author: { id: actorState.id, name: actorState.name, role: actorState.role },
     };
 
     if (changeType !== 'retire') {
@@ -376,12 +368,12 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
   async function saveDraft(andSubmit) {
     feedbackBox.replaceChildren(el('p', { role: 'status' }, 'Running automated pre-flight checks and saving proposal…'));
     try {
-      const created = await apiJson('/v1/authoring/proposals', { method: 'POST', body: buildPayloadFromForm() });
+      const created = await authedJson('/v1/authoring/proposals', { method: 'POST', body: buildPayloadFromForm() });
       let finalResult = created;
       if (andSubmit) {
-        finalResult = await apiJson(`/v1/authoring/proposals/${encodeURIComponent(created.proposal.id)}/submit`, {
+        finalResult = await authedJson(`/v1/authoring/proposals/${encodeURIComponent(created.proposal.id)}/submit`, {
           method: 'POST',
-          body: { actor: { id: actorState.id, name: actorState.name, role: actorState.role }, rationale: rationaleInput.value.trim() },
+          body: { rationale: rationaleInput.value.trim() },
         });
       }
       feedbackBox.replaceChildren(
@@ -469,16 +461,16 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
   async function inspectProposal(id) {
     detailContainer.replaceChildren(el('p', { role: 'status' }, `Loading ${id}…`));
     try {
-      const { proposal, validation, history } = await apiJson(`/v1/authoring/proposals/${encodeURIComponent(id)}`);
+      const { proposal, validation, history } = await authedJson(`/v1/authoring/proposals/${encodeURIComponent(id)}`);
       const actionNote = el('input', { class: 'usa-input', type: 'text', placeholder: 'Written review or approval rationale' });
       const actionFeedback = el('div', { 'aria-live': 'polite' });
 
       const runTransition = async (endpoint, extra = {}) => {
         actionFeedback.replaceChildren(el('p', { role: 'status' }, 'Recording action…'));
         try {
-          await apiJson(`/v1/authoring/proposals/${encodeURIComponent(id)}/${endpoint}`, {
+          await authedJson(`/v1/authoring/proposals/${encodeURIComponent(id)}/${endpoint}`, {
             method: 'POST',
-            body: { actor: { id: actorState.id, name: actorState.name, role: actorState.role }, rationale: actionNote.value.trim(), ...extra },
+            body: { rationale: actionNote.value.trim(), ...extra },
           });
           await Promise.all([refreshQueue(), refreshAudit(), inspectProposal(id)]);
         } catch (error) {
@@ -531,7 +523,7 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
 
   async function refreshQueue() {
     try {
-      const proposals = await apiJson('/v1/authoring/proposals');
+      const proposals = await authedJson('/v1/authoring/proposals');
       if (proposals.length === 0) {
         queueContainer.replaceChildren(el('p', {}, 'No policy change requests yet. Use the Draft a policy change tab to create one.'));
         return;
@@ -569,7 +561,7 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
   const auditContainer = el('div');
   async function refreshAudit() {
     try {
-      const { integrity, entries } = await apiJson('/v1/authoring/audit');
+      const { integrity, entries } = await authedJson('/v1/authoring/audit');
       auditContainer.replaceChildren(
         el('div', { class: integrity.valid ? 'usa-alert usa-alert--success' : 'usa-alert usa-alert--error' },
           el('div', { class: 'usa-alert__body' },
