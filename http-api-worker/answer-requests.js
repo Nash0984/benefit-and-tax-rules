@@ -27,6 +27,16 @@ const MAX_ROOTS = 300;
 const MAX_PREFIXES = 20;
 const LATEST = 'public, max-age=300';
 const FOREVER = 'public, max-age=31536000, immutable';
+const PROXIED_AUTHORING_ROUTES = [
+  'GET /v1/authoring/proposals',
+  'POST /v1/authoring/proposals',
+  'GET /v1/authoring/proposals/{id}',
+  'POST /v1/authoring/proposals/{id}/validate',
+  'POST /v1/authoring/proposals/{id}/submit',
+  'POST /v1/authoring/proposals/{id}/review',
+  'POST /v1/authoring/proposals/{id}/decide',
+  'GET /v1/authoring/audit',
+];
 
 const json = (body, { status = 200, cache = LATEST, release } = {}) => ({ status, body: `${JSON.stringify(body)}\n`, type: 'application/json; charset=utf-8', cache, release });
 const text = (body, type, { cache, release }) => ({ status: 200, body, type, cache, release });
@@ -66,7 +76,7 @@ export function notModifiedFor(request, response) {
 }
 
 /** Builds the API over `store` (published-rules-in-postgres.js or published-rules-in-memory.js). */
-export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGINS, solver = null } = {}) {
+export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGINS, solver = null, proxiedAuthoring = false } = {}) {
   const latest = async () => (await store.latestRelease()) ?? (() => { throw noRelease(); })();
   const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
   const book = async (commit, id) => {
@@ -106,7 +116,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         endpoints: publicRoutes,
       }, { release: r, cache: 'no-store' });
     } },
-    { method: 'GET', path: '/v1/openapi.json', run: async () => { const r = await latest(); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true }), { release: r }); } },
+    { method: 'GET', path: '/v1/openapi.json', run: async () => { const r = await latest(); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true, proxiedAuthoring }), { release: r }); } },
     { method: 'GET', path: '/v1/programs', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
     { method: 'GET', path: '/v1/jurisdictions', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
     { method: 'GET', path: '/v1/facts', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).facts.facts, { release: r }); } },
@@ -274,7 +284,10 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     ...route,
     pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT).replaceAll('{commit}', COMMIT)}$`, 'u'),
   }));
-  const publicRoutes = routes.map((r) => `${r.method} ${r.path}`);
+  const publicRoutes = [
+    ...routes.map((r) => `${r.method} ${r.path}`),
+    ...(proxiedAuthoring ? PROXIED_AUTHORING_ROUTES : []),
+  ];
 
   const corsFor = (request) => {
     const origin = request.headers.get('origin');

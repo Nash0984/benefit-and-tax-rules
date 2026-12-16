@@ -6,7 +6,7 @@ import { buildRelease } from '../rule-publishing/build-release.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { createWorkerApi, notModifiedFor } from './answer-requests.js';
 import { createZ3SolverApi } from './z3-solver-api.js';
-import worker, { workerAssetPath } from './worker.js';
+import worker, { forwardAuthoringRequest, workerAssetPath } from './worker.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
 
@@ -57,6 +57,62 @@ test('published Worker serves the dashboard and its browser-prefixed assets with
   const refused = await worker.fetch(new Request('https://rules.example/', { method: 'POST' }), env, {});
   assert.equal(refused.status, 405);
   assert.equal(refused.headers.get('allow'), 'GET, HEAD');
+});
+
+test('published Worker forwards only configured authoring paths to Railway without caching or browser cookies', async (t) => {
+  let forwardedRequest;
+  let fetchOptions;
+  t.mock.method(globalThis, 'fetch', async (request, options) => {
+    forwardedRequest = request;
+    fetchOptions = options;
+    return new Response('{"ok":true}\n', {
+      status: 201,
+      headers: {
+        'content-type': 'application/json',
+        'cache-control': 'public, max-age=300',
+        etag: '"upstream-tag"',
+        'access-control-allow-origin': '*',
+      },
+    });
+  });
+
+  const request = new Request('https://rules.appliedpolicysystems.com/v1/authoring/proposals?status=draft', {
+    method: 'POST',
+    headers: {
+      authorization: 'Bearer staff-token',
+      'content-type': 'application/json',
+      cookie: 'browser-session=ignored',
+    },
+    body: '{"title":"Draft"}',
+  });
+  const response = await worker.fetch(request, {
+    AUTHORING_API_ORIGIN: 'https://9nqok4ij.up.railway.app',
+  }, {});
+
+  assert.equal(response.status, 201);
+  assert.equal(await response.text(), '{"ok":true}\n');
+  assert.equal(forwardedRequest.url, 'https://9nqok4ij.up.railway.app/v1/authoring/proposals?status=draft');
+  assert.equal(forwardedRequest.method, 'POST');
+  assert.equal(forwardedRequest.headers.get('authorization'), 'Bearer staff-token');
+  assert.equal(forwardedRequest.headers.get('cookie'), null);
+  assert.equal(await forwardedRequest.text(), '{"title":"Draft"}');
+  assert.deepEqual(fetchOptions, { cf: { cacheTtl: 0, cacheEverything: false } });
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(response.headers.get('etag'), null);
+  assert.equal(response.headers.get('access-control-allow-origin'), null);
+});
+
+test('authoring proxy rejects non-Railway origins and never makes the outbound request', async () => {
+  let called = false;
+  const response = await forwardAuthoringRequest(
+    new Request('https://rules.appliedpolicysystems.com/v1/authoring/audit'),
+    { AUTHORING_API_ORIGIN: 'http://169.254.169.254/latest/meta-data' },
+    async () => { called = true; return new Response('unexpected'); },
+  );
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error.code, 'authoring_not_configured');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(called, false);
 });
 
 test('http api worker: unversioned routes give the same answers as the HTTP API over the checkout', async () => {
@@ -293,6 +349,17 @@ test('http api worker: the OpenAPI document lists exactly the routes the worker 
   const listed = Object.entries(document.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`)).sort();
   assert.deepEqual([...api.routes].sort(), listed);
   assert.deepEqual((await read('/v1/openapi.json')).body, document);
+});
+
+test('published Worker documents and lists the authoring routes it proxies to Railway', async () => {
+  const proxiedApi = createWorkerApi(publishedRulesInMemory([built]), { proxiedAuthoring: true });
+  const document = buildOpenApiDocument({ version: built.version, publishedReleases: true, proxiedAuthoring: true });
+  const listed = Object.entries(document.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`)).sort();
+  assert.deepEqual([...proxiedApi.routes].sort(), listed);
+  const index = await proxiedApi.answer(new Request('https://rules.example/v1'));
+  const body = await index.json();
+  assert.ok(body.endpoints.includes('POST /v1/authoring/proposals/{id}/decide'));
+  assert.deepEqual((await proxiedApi.answer(new Request('https://rules.example/v1/openapi.json')).then((response) => response.json())), document);
 });
 
 test('http api worker: before any release is published every rule route answers 503', async () => {

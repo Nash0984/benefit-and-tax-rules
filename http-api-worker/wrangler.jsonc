@@ -4,6 +4,7 @@
 // Set the HTTPS origin with `npx wrangler secret put Z3_SOLVER_API_URL`; leave it unset to report the check unavailable.
 // The read-only Neon login is a Worker secret, never a value here:
 //   npx wrangler secret put RULES_READING_DATABASE_URL --config http-api-worker/wrangler.jsonc
+// The public Worker keeps rules.appliedpolicysystems.com and forwards only /v1/authoring/* to Railway.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "benefit-and-tax-rules-api",
@@ -22,6 +23,7 @@
   ],
   "observability": { "enabled": true },
   "vars": {
-    "ALLOWED_ORIGINS": "https://grahamoneill.com,https://www.grahamoneill.com,https://appliedpolicysystems.com,https://www.appliedpolicysystems.com"
+    "ALLOWED_ORIGINS": "https://grahamoneill.com,https://www.grahamoneill.com,https://appliedpolicysystems.com,https://www.appliedpolicysystems.com",
+    "AUTHORING_API_ORIGIN": "https://9nqok4ij.up.railway.app"
   }
 }

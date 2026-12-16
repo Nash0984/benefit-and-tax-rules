@@ -34,8 +34,8 @@ const PUBLISHED_RELEASE_PATHS = {
   } },
 };
 
-/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds local-only runtime and authoring routes. */
-export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases }) {
+/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds local-only routes; proxiedAuthoring documents authoring paths forwarded by the public Worker. */
+export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases, proxiedAuthoring = false }) {
   const document = {
     openapi: '3.1.0',
     info: {
@@ -46,7 +46,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service. POST /v1/rules/{id}/evaluate calculates by default; set verify: true to request an independent Z3 check where available. The check evaluates encoded rule logic and supplied facts, not the rule\'s legal sources.',
     },
     servers: [{ url: '/' }],
-    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, ...(runtimeZ3 ? [{ name: 'Authoring' }] : []), { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
+    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, ...(runtimeZ3 || proxiedAuthoring ? [{ name: 'Authoring' }] : []), { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
     paths: {
       '/healthz': { get: { tags: ['Service'], summary: 'Liveness check', operationId: 'getHealth', responses: { 200: json({ type: 'object', required: ['ok'], properties: { ok: { type: 'boolean' } } }, 'The service is running.') } } },
       '/v1': { get: { tags: ['Service'], summary: 'Release version, counts and the routes', operationId: 'getRelease', responses: { 200: json(ref('Release'), 'The release this service reads.') } } },
@@ -163,6 +163,8 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             responses: { 200: json({ type: 'object' }, 'Income-sweep cliff and EMTR simulation result.'), ...errors(400, 404, 413, 415, 422) },
           },
         },
+      } : {}),
+      ...(runtimeZ3 || proxiedAuthoring ? {
         '/v1/authoring/proposals': {
           get: {
             tags: ['Authoring'], summary: 'List policy change requests (create, amend, retire)', operationId: 'listAuthoringProposals',
@@ -173,13 +175,13 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
               { name: 'program', in: 'query', schema: { type: 'string' } },
               { name: 'jurisdiction', in: 'query', schema: { type: 'string' } },
             ],
-            responses: { 200: json({ type: 'array', items: { type: 'object' } }, 'Policy change requests.'), ...errors(401, 503) },
+            responses: { 200: json({ type: 'array', items: { type: 'object' } }, 'Policy change requests.'), ...errors(401, 502, 503) },
           },
           post: {
             tags: ['Authoring'], summary: 'Create a governed policy change request (create, amend, or retire)', operationId: 'createAuthoringProposal',
             security: [{ AuthoringBearer: [] }],
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'The created proposal, pre-flight validation report, and audit entry.'), ...errors(400, 401, 404, 409, 413, 415, 503) },
+            responses: { 200: json({ type: 'object' }, 'The created proposal, pre-flight validation report, and audit entry.'), ...errors(400, 401, 404, 409, 413, 415, 502, 503) },
           },
         },
         '/v1/authoring/proposals/{id}': {
@@ -187,7 +189,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             tags: ['Authoring'], summary: 'Inspect a single policy change request, validation report, impact diff, and history', operationId: 'getAuthoringProposal',
             security: [{ AuthoringBearer: [] }],
             parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-            responses: { 200: json({ type: 'object' }, 'The proposal detail, validation report, impact diff, and audit trail.'), ...errors(401, 404, 503) },
+            responses: { 200: json({ type: 'object' }, 'The proposal detail, validation report, impact diff, and audit trail.'), ...errors(401, 404, 502, 503) },
           },
         },
         '/v1/authoring/proposals/{id}/validate': {
@@ -195,7 +197,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             tags: ['Authoring'], summary: 'Run pre-flight checks and Before/After impact analysis on a policy change request', operationId: 'validateAuthoringProposal',
             security: [{ AuthoringBearer: [] }],
             parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-            responses: { 200: json({ type: 'object' }, 'Pre-flight validation and impact diff report.'), ...errors(401, 404, 503) },
+            responses: { 200: json({ type: 'object' }, 'Pre-flight validation and impact diff report.'), ...errors(401, 404, 502, 503) },
           },
         },
         '/v1/authoring/proposals/{id}/submit': {
@@ -204,7 +206,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             security: [{ AuthoringBearer: [] }],
             parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 503) },
+            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
           },
         },
         '/v1/authoring/proposals/{id}/review': {
@@ -213,7 +215,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             security: [{ AuthoringBearer: [] }],
             parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 503) },
+            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
           },
         },
         '/v1/authoring/proposals/{id}/decide': {
@@ -222,14 +224,14 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             security: [{ AuthoringBearer: [] }],
             parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'Updated proposal, written rule file path, and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 503) },
+            responses: { 200: json({ type: 'object' }, 'Updated proposal, written rule file path, and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
           },
         },
         '/v1/authoring/audit': {
           get: {
             tags: ['Authoring'], summary: 'Read the tamper-evident SHA-256 hash-chained policy authoring audit log', operationId: 'getAuthoringAuditLog',
             security: [{ AuthoringBearer: [] }],
-            responses: { 200: json({ type: 'object' }, 'Chain integrity verification and audit entries.'), ...errors(401, 503) },
+            responses: { 200: json({ type: 'object' }, 'Chain integrity verification and audit entries.'), ...errors(401, 502, 503) },
           },
         },
       } : {}),
@@ -256,6 +258,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         NotModified: { description: 'The answer has not changed since the ETag in If-None-Match. No body.', headers: { ETag: { $ref: '#/components/headers/ETag' } } },
         Error400: { description: 'A parameter or the body is not valid. The code says which.', content: { 'application/json': { schema: ref('Error') } } },
         Error401: { description: 'Missing or invalid server-verified staff Bearer token.', content: { 'application/json': { schema: ref('Error') } } },
+        Error502: { description: 'The policy authoring service could not be reached.', content: { 'application/json': { schema: ref('Error') } } },
         Error403: { description: 'Forbidden by role level or separation-of-duties policy.', content: { 'application/json': { schema: ref('Error') } } },
         Error404: { description: 'No such rule, proposal, or version in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
         Error409: { description: 'Conflict with existing rule or proposal lifecycle state.', content: { 'application/json': { schema: ref('Error') } } },
