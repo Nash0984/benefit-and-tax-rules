@@ -10,7 +10,7 @@ Use the **Start application** workflow in Replit. It runs:
 HOST=0.0.0.0 PORT=5000 WATCH_RULES=1 npm run http-api
 ```
 
-Open the preview to use the rules browser. Edits to JSON files under `rules/` reload automatically in the development preview without restarting the workflow. The API is also available at `/v1`, and `/healthz` reports whether the local server is ready.
+Open the preview to use the public Rules Dashboard. Choose **Browse rules** to inspect sourced, dated records. Edits to JSON files under `rules/` reload automatically in the development preview without restarting the workflow. The API is also available at `/v1`, and `/healthz` reports whether the local server is ready.
 
 ## Run rule checks locally
 

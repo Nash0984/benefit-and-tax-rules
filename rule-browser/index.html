@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>rules jawn</title>
+  <title>Rules Jawn — public rule catalog</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="/rule-browser/vendor/uswds/uswds.min.css">
-  <link rel="stylesheet" href="/rule-browser/rule-browser.css">
+  <link rel="stylesheet" href="./vendor/uswds/uswds.min.css">
+  <link rel="stylesheet" href="./rule-browser.css">
 </head>
 <body>
   <a class="usa-skipnav" href="#main-content">Skip to main content</a>
@@ -14,12 +14,13 @@
     <div class="usa-nav-container">
       <div class="usa-navbar">
         <div class="usa-logo">
-          <em class="usa-logo__text"><a href="#/" class="usa-link">RULES</a> <span class="jawn"><button type="button" class="jawn__word" aria-describedby="jawn-note">JAWN</button><span id="jawn-note" class="jawn__note" role="tooltip">jawn: Philly for &quot;thing&quot;. This is the shared benefit and tax rules registry and evaluation engine behind the JAWN ecosystem (Joint Access Welfare Network). Search rules, inspect legal citations and effective dates, and evaluate or verify rules with Z3.</span></span></em>
+          <em class="usa-logo__text"><a href="#/" class="usa-link">RULES</a> <span class="jawn"><button type="button" class="jawn__word" aria-describedby="jawn-note">JAWN</button><span id="jawn-note" class="jawn__note" role="tooltip">Jawn is Philadelphia slang for “thing.” Rules Jawn is a shared catalog of benefit and tax rules. Explore what is represented, its sources, and its effective dates.</span></span></em>
         </div>
         <nav class="sim-nav" aria-label="Primary navigation">
-          <a href="#/search" class="usa-link" data-nav="search">Search rules</a>
-          <a href="#/release" class="usa-link" data-nav="release">Release &amp; suite</a>
-          <a href="#/microsimulation" class="usa-link" data-nav="microsimulation">Microsimulation (specialist)</a>
+          <a href="#/" class="usa-link" data-nav="overview">Overview</a>
+          <a href="#/search" class="usa-link" data-nav="search">Browse rules</a>
+          <a href="#/release" class="usa-link" data-nav="release">Data &amp; sources</a>
+          <a href="#/microsimulation" class="usa-link" data-nav="microsimulation">Specialist analysis</a>
         </nav>
       </div>
     </div>
@@ -32,6 +33,6 @@
       <p class="font-body-2xs">Rules, effective dates, and legal citations come from this service's rule files. Informational only, not legal advice. Check each citation before relying on it. <a class="usa-link" href="/v1/openapi.json">OpenAPI description</a></p>
     </div>
   </footer>
-  <script type="module" src="/rule-browser/rule-browser.js"></script>
+  <script type="module" src="./rule-browser.js"></script>
 </body>
 </html>

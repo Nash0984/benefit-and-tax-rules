@@ -3,8 +3,9 @@
 // service, inspect release/suite status, and open the specialist microsimulation view.
 // All text from the service is added with textContent, never as HTML, and only http/https links are clickable.
 import { RuleBook } from '/v1/engine.js';
-import { buildMicrosimulationView } from '/rule-browser/microsimulation-view.js';
-import { summarizeZ3Result, verifyRuleWithServer } from '/rule-browser/z3-verify-client.js';
+import { buildMicrosimulationView } from './microsimulation-view.js';
+import { buildDashboardView, catalogLabel, humanizeCatalogId } from './dashboard-view.js';
+import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
 const app = document.getElementById('app');
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
@@ -74,7 +75,23 @@ function show(...nodes) {
   const heading = app.querySelector('h1');
   if (heading) { heading.setAttribute('tabindex', '-1'); heading.focus({ preventScroll: true }); }
 }
-const showError = (error) => show(el('h1', { class: 'usa-prose' }, 'Something went wrong'), el('div', { class: 'usa-alert usa-alert--error' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
+const showError = (error) => show(
+  el('h1', { class: 'usa-prose' }, 'The catalog did not load'),
+  el('div', { class: 'usa-alert usa-alert--error' }, el('div', { class: 'usa-alert__body' },
+    el('p', { class: 'usa-alert__text' }, error.message),
+    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => { void route(); } }, 'Try again'))));
+
+async function renderOverview(current) {
+  setActiveNav('overview');
+  show(el('section', { 'aria-label': 'Loading public catalog overview' },
+    el('h1', {}, 'Loading the public catalog'),
+    el('p', { role: 'status' }, 'Getting the latest API snapshot…')));
+  const [snapshot, programs, jurisdictions] = await Promise.all([
+    loadRelease(), getJson('/v1/programs'), getJson('/v1/jurisdictions'),
+  ]);
+  if (!current()) return;
+  show(buildDashboardView(snapshot, programs, jurisdictions));
+}
 
 // ---- Search ----------------------------------------------------------------------------------------------------
 
@@ -94,20 +111,23 @@ async function renderSearch(params, current) {
     const data = new URLSearchParams([...new FormData(form)].filter(([, value]) => value !== ''));
     location.hash = `#/search?${data}`;
   } },
-  el('div', {}, el('label', { class: 'usa-label', for: 'q' }, 'Words in the rule'), el('input', { class: 'usa-input', id: 'q', name: 'q', type: 'text', autocomplete: 'off', value: query.q })),
-  select('program', 'Program', programs.map((p) => [p.id, `${p.id} (${p.ruleCount})`]), query.program),
-  select('jurisdiction', 'Jurisdiction', jurisdictions.map((j) => [j.id, `${j.id} (${j.ruleCount})`]), query.jurisdiction),
-  select('kind', 'Kind of rule', KINDS.map((k) => [k, k]), query.kind),
+  el('div', {}, el('label', { class: 'usa-label', for: 'q' }, 'Words or phrase'), el('input', { class: 'usa-input', id: 'q', name: 'q', type: 'text', autocomplete: 'off', value: query.q })),
+  select('program', 'Benefit or tax program', programs.map((p) => [p.id, catalogLabel(p, 'program')]), query.program),
+  select('jurisdiction', 'State or jurisdiction', jurisdictions.map((j) => [j.id, catalogLabel(j, 'jurisdiction')]), query.jurisdiction),
+  select('kind', 'Rule type', KINDS.map((k) => [k, humanizeCatalogId(k)]), query.kind),
   el('button', { class: 'usa-button', type: 'submit' }, 'Search rules'));
   show(
     el('h1', {}, 'Find a rule'),
-    el('p', { class: 'usa-intro' }, `${rel.rules.toLocaleString('en-US')} benefit and tax rules across ${rel.programs.toLocaleString('en-US')} programs and ${rel.jurisdictions.toLocaleString('en-US')} jurisdictions, each with dated versions and legal authority citations.`),
+    el('p', { class: 'usa-intro' }, 'Search the records in this catalog by words, a benefit or tax program, a state or jurisdiction, or a rule type. The catalog count does not show every rule for a program or prove complete coverage.'),
+    el('p', { class: 'font-body-2xs' }, `API snapshot date: ${rel.today ?? 'Not reported'} — this is not a publication date.`),
     form,
     el('div', { id: 'results' }, el('p', {}, 'Searching...')),
   );
   const wanted = new URLSearchParams([...Object.entries(query).filter(([, value]) => value !== ''), ['limit', PAGE_SIZE], ['offset', offset]]);
   const result = await getJson(`/v1/rules?${wanted}`);
   if (!current()) return;
+  const programNames = new Map(programs.map((program) => [program.id, catalogLabel(program, 'program')]));
+  const jurisdictionNames = new Map(jurisdictions.map((jurisdiction) => [jurisdiction.id, catalogLabel(jurisdiction, 'jurisdiction')]));
   const link = (rule) => el('a', { href: `#/rule/${encodeURIComponent(rule.id)}`, class: 'usa-link' }, rule.title);
   const pageLink = (label, newOffset) => {
     const next = new URLSearchParams([...Object.entries(query).filter(([, value]) => value !== ''), ['offset', newOffset]]);
@@ -119,8 +139,13 @@ async function renderSearch(params, current) {
     result.total === 0 ? '' : el('p', {}, `Showing ${offset + 1} to ${last}.`),
     el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
       el('caption', { class: 'usa-sr-only' }, 'Matching rules'),
-      el('thead', {}, el('tr', {}, ['Rule', 'Jurisdiction', 'Program', 'Kind', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
-      el('tbody', {}, result.rules.map((rule) => el('tr', {}, el('td', {}, link(rule)), el('td', {}, rule.jurisdiction), el('td', {}, rule.program), el('td', {}, rule.kind), el('td', {}, rule.statuses.join(', '))))))),
+       el('thead', {}, el('tr', {}, ['Rule', 'State or jurisdiction', 'Program', 'Rule type', 'Status'].map((h) => el('th', { scope: 'col' }, h)))),
+       el('tbody', {}, result.rules.map((rule) => el('tr', {},
+         el('td', {}, link(rule)),
+         el('td', {}, jurisdictionNames.get(rule.jurisdiction) ?? humanizeCatalogId(rule.jurisdiction)),
+         el('td', {}, programNames.get(rule.program) ?? humanizeCatalogId(rule.program)),
+         el('td', {}, humanizeCatalogId(rule.kind)),
+         el('td', {}, rule.statuses.map(humanizeCatalogId).join(', '))))))),
     el('nav', { 'aria-label': 'Pages of results', class: 'display-flex flex-row flex-justify' },
       offset > 0 ? pageLink('Previous', Math.max(0, offset - PAGE_SIZE)) : el('span', {}), last < result.total ? pageLink('Next', offset + PAGE_SIZE) : el('span', {})));
 }
@@ -137,7 +162,7 @@ async function renderRelease(current) {
     ['Dated versions', rel.versions.toLocaleString('en-US')],
     ['Programs', rel.programs.toLocaleString('en-US')],
     ['Jurisdictions', rel.jurisdictions.toLocaleString('en-US')],
-    ['Cataloged facts', rel.facts.toLocaleString('en-US')],
+    ['Rule inputs', rel.facts.toLocaleString('en-US')],
   ];
   const integrationRows = [
     ['Local HTTP API', 'GET /v1/*, POST /v1/rules/{id}/evaluate, /trace, /flip-point, /verify', 'RuleBook + native Python Z3 runtime over this checkout'],
@@ -148,13 +173,13 @@ async function renderRelease(current) {
   const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
   const topJurisdictions = [...jurisdictions].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
   show(
-    el('h1', {}, 'Release & JAWN platform status'),
-    el('p', { class: 'usa-intro' }, 'Rules Jawn is the shared benefit and tax rules registry and evaluation engine across the JAWN product suite. Runtime inclusion is governed by lifecycle status (active, draft, retired), effective dates, and legal authority citations.'),
+    el('h1', {}, 'Data and release details'),
+    el('p', { class: 'usa-intro' }, 'Rules Jawn is shared infrastructure for benefit and tax products. This page shows which catalog version the service provides, how rules are dated and sourced, and how software can connect to it.'),
     el('div', { class: 'sim-cards' }, cards.map(([label, value]) => el('div', { class: 'sim-card' },
       el('div', { class: 'sim-card__label' }, label),
       el('div', { class: 'sim-card__value' }, value)))),
     el('p', {}, el('a', { class: 'usa-link', href: '/v1/openapi.json' }, 'OpenAPI 3.1 contract'), ' · ', el('a', { class: 'usa-link', href: '/v1/engine.js' }, 'Shared JavaScript engine'), ' · ', el('a', { class: 'usa-link', href: '/healthz' }, 'Health check')),
-    el('h2', {}, 'Runtime integration paths'),
+    el('h2', {}, 'For developers and system integrations'),
     el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
       el('caption', { class: 'usa-sr-only' }, 'Runtime integration paths'),
       el('thead', {}, el('tr', {}, ['Channel', 'Interface', 'Role'].map((h) => el('th', { scope: 'col' }, h)))),
@@ -292,7 +317,7 @@ function tryThisRule(rule, day, closure, factCatalog) {
   } }, inputs, el('div', { class: 'sim-exports' }, el('button', { class: 'usa-button', type: 'submit' }, closure.facts.length > 0 ? 'Run in browser' : 'Show value'), z3Button));
   return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Try and verify this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-      '"Run in browser" evaluates locally with the shared engine and shows the full decision trace without sending facts anywhere. Money is in whole cents. "Verify with Z3" explicitly sends the entered facts to this server to run the Z3 solver.'))),
+      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. "Run in browser" evaluates on this device and shows the rule trace. "Verify with Z3" sends the entered values to this service for verification. Money is in whole cents.'))),
     form, out, z3Out);
 }
 
@@ -369,8 +394,14 @@ async function route() {
     const match = /^\/rule\/(.+)$/.exec(path);
     if (match) await renderRule(decodeURIComponent(match[1]), params, current);
     else if (path === '/release') await renderRelease(current);
-    else if (path === '/microsimulation') { setActiveNav('microsimulation'); show(buildMicrosimulationView(today())); }
-    else await renderSearch(params, current);
+    else if (path === '/microsimulation') {
+      setActiveNav('microsimulation');
+      const rel = await loadRelease();
+      if (current()) show(buildMicrosimulationView(rel.today ?? today()));
+    }
+    else if (path === '/' || path === '') await renderOverview(current);
+    else if (path === '/search') await renderSearch(params, current);
+    else await renderOverview(current);
   } catch (error) { if (current()) showError(error); }
 }
 if (typeof addEventListener === 'function' && app) {

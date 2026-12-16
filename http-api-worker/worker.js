@@ -7,6 +7,15 @@ import { publishedRulesInPostgres } from './published-rules-in-postgres.js';
 
 let api;
 let apiFor;
+const PAGE_POLICY = "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
+const isApiPath = (pathname) => pathname === '/healthz' || pathname === '/v1' || pathname.startsWith('/v1/');
+
+export function workerAssetPath(pathname) {
+  if (pathname === '/' || pathname === '/rule-browser' || pathname === '/rule-browser/') return '/';
+  if (pathname.startsWith('/rule-browser/')) return pathname.slice('/rule-browser'.length);
+  return pathname;
+}
+
 function apiOf(env) {
   if (!api || apiFor !== env.RULES_READING_DATABASE_URL) {
     const sql = neon(env.RULES_READING_DATABASE_URL);
@@ -19,6 +28,33 @@ function apiOf(env) {
 
 export default {
   async fetch(request, env, ctx) {
+    const url = new URL(request.url);
+    const normalizedPath = url.pathname.length > 1 ? url.pathname.replace(/\/+$/u, '') : url.pathname;
+    if (!isApiPath(normalizedPath)) {
+      if (!['GET', 'HEAD'].includes(request.method)) {
+        return new Response('Method not allowed.\n', { status: 405, headers: { allow: 'GET, HEAD', 'cache-control': 'no-store' } });
+      }
+      const assetUrl = new URL(request.url);
+      assetUrl.pathname = workerAssetPath(url.pathname);
+      try {
+        const asset = await env.ASSETS.fetch(new Request(assetUrl, request));
+        const headers = new Headers(asset.headers);
+        headers.set('x-content-type-options', 'nosniff');
+        if ((headers.get('content-type') ?? '').startsWith('text/html')) headers.set('content-security-policy', PAGE_POLICY);
+        return new Response(asset.body, { status: asset.status, statusText: asset.statusText, headers });
+      } catch (error) {
+        console.error(JSON.stringify({
+          event: 'public_asset_error',
+          requestId: request.headers.get('cf-ray') ?? request.headers.get('x-request-id') ?? null,
+          path: url.pathname,
+          errorName: error?.name ?? 'Error',
+        }));
+        return new Response('{"error":{"code":"asset_unavailable","message":"The public page is temporarily unavailable."}}\n', {
+          status: 500,
+          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
+        });
+      }
+    }
     if (!env.RULES_READING_DATABASE_URL) return new Response('{"error":{"code":"not_configured","message":"The RULES_READING_DATABASE_URL secret is not set."}}\n', { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
     const { answer } = apiOf(env);
     if (request.method !== 'GET') return answer(request);

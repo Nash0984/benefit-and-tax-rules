@@ -71,9 +71,9 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 
 Decision routes use explicit, case-insensitive jurisdiction IDs and aliases listed by `GET /v1/jurisdictions`; they do not guess parent/child matches. The full decision catalog lists every program against every jurisdiction, including unsupported combinations. Registered decision roots are marked partial and include their limits. Missing facts are returned as `requiredFacts`; a result is never an official agency determination.
 
-### rules jawn
+### Public dashboard and browser tools
 
-Start the HTTP API (`npm run http-api`) and open `http://127.0.0.1:8787/`. The workbench searches rules by words, program, jurisdiction and kind, shows each rule's dated versions, lifecycle status, and legal authority citations, and shows live release and JAWN integration status under **Release & suite**. "Run in browser" reads the rule and the rules it uses with `GET`, then runs them locally with `/v1/engine.js` and displays the full decision trace without sending facts anywhere. "Verify with Z3" explicitly posts the entered facts to this server to run the Z3 solver. **Microsimulation (specialist)** is available as a separate analysis view. The page uses the USWDS 3.13.0 stylesheet, kept in `rule-browser/vendor/`, sets no inline styles, adds all service text as text, and is served with a strict `connect-src 'self'` content security policy.
+The HTTP API and public dashboard run together (`npm run http-api`). Open the service root for the dashboard; `/rule-browser/` remains available as the local preview path. The overview uses live API catalogs, shows program and jurisdiction distributions, and explains that counts do not prove complete coverage. **Browse rules** opens source citations, dated versions, and rule history. **Data & sources** identifies the release; technical connection details stay in a clearly labeled section. **Specialist analysis** is separate from the public overview and is not an individual eligibility checker. The dashboard does not ask for household facts or determine eligibility. The page uses the USWDS 3.13.0 stylesheet, sets no inline styles, inserts service text as text, and is served with a strict same-origin content security policy.
 
 ## Portable container deployment
 
@@ -106,7 +106,7 @@ Tables (`rule-publishing/neon-schema.sql`, schema `published`): `releases` (comm
 
 The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the newest published release, plus:
 
-The published API is available at `https://rules.appliedpolicysystems.com`. Its health check is `GET /healthz`; the release index and catalogs are available at `/v1`, `/v1/programs`, and `/v1/decisions`. For example, `GET /v1/decisions/child-care-assistance-ccdf/US` looks up a program decision.
+The public Rules Dashboard is available at `https://rules.appliedpolicysystems.com/`. The published API remains available under `/v1`; its route index is `GET /v1`, its health check is `GET /healthz`, and its catalogs include `/v1/programs` and `/v1/decisions`. For example, `GET /v1/decisions/child-care-assistance-ccdf/US` looks up a program decision.
 
 | HTTP | What it gives |
 |---|---|

@@ -5,6 +5,7 @@ import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { buildRelease } from '../rule-publishing/build-release.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { createWorkerApi, notModifiedFor } from './answer-requests.js';
+import worker, { workerAssetPath } from './worker.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
 
@@ -21,6 +22,41 @@ const SITE = 'https://grahamoneill.com';
 const get = (path, headers = {}) => api.answer(new Request(`https://rules.example${path}`, { headers }));
 const read = async (path, headers) => { const res = await get(path, headers); return { status: res.status, headers: res.headers, body: await res.json() }; };
 const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest('hex');
+
+test('published Worker serves the dashboard and its browser-prefixed assets with a restrictive page policy', async () => {
+  const requested = [];
+  const env = {
+    ASSETS: {
+      async fetch(request) {
+        requested.push(new URL(request.url).pathname);
+        return new Response('<!doctype html><title>Rules Jawn</title>', { headers: { 'content-type': 'text/html; charset=utf-8' } });
+      },
+    },
+  };
+  const root = await worker.fetch(new Request('https://rules.example/'), env, {});
+  assert.equal(root.status, 200);
+  assert.equal(root.headers.get('content-security-policy'), "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'");
+  assert.equal(root.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(await root.text(), '<!doctype html><title>Rules Jawn</title>');
+
+  for (const [path, assetPath] of [
+    ['/', '/'],
+    ['/rule-browser/', '/'],
+    ['/rule-browser/rule-browser.js', '/rule-browser.js'],
+    ['/rule-browser/vendor/uswds/uswds.min.css', '/vendor/uswds/uswds.min.css'],
+  ]) assert.equal(workerAssetPath(path), assetPath);
+  await worker.fetch(new Request('https://rules.example/rule-browser/rule-browser.js'), env, {});
+  assert.deepEqual(requested, ['/', '/rule-browser.js']);
+
+  const api = await worker.fetch(new Request('https://rules.example/v1/'), env, {});
+  assert.equal(api.status, 503, 'API paths still reach the API even when no database is configured');
+  assert.equal((await api.json()).error.code, 'not_configured');
+  assert.deepEqual(requested, ['/', '/rule-browser.js'], 'API requests are never passed to static assets');
+
+  const refused = await worker.fetch(new Request('https://rules.example/', { method: 'POST' }), env, {});
+  assert.equal(refused.status, 405);
+  assert.equal(refused.headers.get('allow'), 'GET, HEAD');
+});
 
 test('http api worker: unversioned routes give the same answers as the HTTP API over the checkout', async () => {
   const index = await read('/v1');

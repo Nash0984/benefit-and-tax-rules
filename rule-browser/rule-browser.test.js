@@ -1,8 +1,28 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
+import { catalogLabel, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
 import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
+
+test('public dashboard ranks real catalog rows without mutating or inventing entries', () => {
+  const rows = [
+    { id: 'program-c', ruleCount: 4 },
+    { id: 'program-b', ruleCount: 11 },
+    { id: 'program-a', ruleCount: 11 },
+    { id: 'program-d', ruleCount: 1 },
+  ];
+  const ranked = rankCatalogRows(rows, 3);
+  assert.deepEqual(ranked.map((row) => row.id), ['program-a', 'program-b', 'program-c']);
+  assert.equal(ranked.reduce((total, row) => total + row.ruleCount, 0), 26);
+  assert.deepEqual(rows.map((row) => row.id), ['program-c', 'program-b', 'program-a', 'program-d']);
+});
+
+test('public catalog labels read naturally while retaining jurisdiction names and stable program IDs', () => {
+  assert.equal(humanizeCatalogId('aca-marketplace'), 'ACA Marketplace');
+  assert.equal(catalogLabel({ id: 'AK', aliases: ['Alaska'] }, 'jurisdiction'), 'Alaska (AK)');
+  assert.equal(catalogLabel({ id: 'snap' }, 'program'), 'SNAP');
+});
 
 test('rule-browser microsimulation CSV serialization escapes commas and quotes cleanly', () => {
   const csv = serializeCsv(['name', 'note'], [{ name: 'SNAP, FY2026', note: 'Quoted "text"' }]);

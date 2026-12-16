@@ -399,9 +399,8 @@ test('http api: every answer carries the release version, errors and preflights 
 test('http api: the rules jawn page is served from a fixed list of files with a strict content security policy', async () => {
   await withApi(async (base) => {
     const root = await fetch(`${base}/`, { redirect: 'manual' });
-    assert.equal(root.status, 302);
-    assert.equal(root.headers.get('location'), '/rule-browser/');
-    const page = await fetch(`${base}/rule-browser/`);
+    assert.equal(root.status, 200, 'the service root is the public dashboard');
+    const page = root;
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-type'), /text\/html/);
     const policy = page.headers.get('content-security-policy');
@@ -412,27 +411,32 @@ test('http api: the rules jawn page is served from a fixed list of files with a 
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     const html = await page.text();
     assert.doesNotMatch(html, /\sstyle=|<style|\sonclick=/, 'the page sets no inline styles or handlers');
-    // The product name: RULES with a smaller JAWN that explains itself on hover and focus, and never "rules browser".
-    assert.match(html, /<title>rules jawn<\/title>/);
-    assert.match(html, /<a href="#\/" class="usa-link">RULES<\/a> <span class="jawn"><button type="button" class="jawn__word" aria-describedby="jawn-note">JAWN<\/button><span id="jawn-note" class="jawn__note" role="tooltip">jawn: Philly for &quot;thing&quot;\./);
-    assert.match(html, /\(Joint Access Welfare Network\)/);
+    assert.match(html, /<title>Rules Jawn — public rule catalog<\/title>/);
+    assert.match(html, /Jawn is Philadelphia slang for “thing.” Rules Jawn is a shared catalog/);
     assert.doesNotMatch(html, /<a [^>]*>[^<]*<(button|span)/, 'no button or note sits inside the home link');
     assert.doesNotMatch(html, /rules? browser/i);
-    // Everything the page and its stylesheet load from this service is there.
-    const assets = [...html.matchAll(/(?:href|src)="(\/rule-browser\/[^"]+)"/g)].map((m) => m[1]);
-    assert.ok(assets.length >= 3);
+    const legacyPage = await fetch(`${base}/rule-browser/`);
+    assert.equal(legacyPage.status, 200, 'the development preview path remains available');
+    // The dashboard uses root-relative-to-page asset URLs; both root and preview routes serve them.
+    const assets = [...html.matchAll(/(?:href|src)="(\.\/[^"]+)"/g)].map((match) => new URL(match[1], `${base}/`).pathname);
+    assert.ok(assets.includes('/rule-browser.css'));
+    assert.ok(assets.includes('/rule-browser.js'));
+    assert.ok(assets.includes('/vendor/uswds/uswds.min.css'));
     for (const asset of assets) assert.equal((await fetch(`${base}${asset}`)).status, 200, asset);
-    const css = await (await fetch(`${base}/rule-browser/vendor/uswds/uswds.min.css`)).text();
+    for (const asset of ['/rule-browser/rule-browser.css', '/rule-browser/rule-browser.js', '/rule-browser/vendor/uswds/uswds.min.css']) {
+      assert.equal((await fetch(`${base}${asset}`)).status, 200, asset);
+    }
+    const css = await (await fetch(`${base}/vendor/uswds/uswds.min.css`)).text();
     const fonts = [...new Set([...css.matchAll(/url\(\.\.\/(fonts\/[^)]+\.woff2)\)/g)].map((m) => m[1]))];
     assert.equal(fonts.length, 18);
     for (const font of fonts) {
-      const answer = await fetch(`${base}/rule-browser/vendor/${font}`);
+      const answer = await fetch(`${base}/vendor/${font}`);
       assert.equal(answer.status, 200, font);
       assert.equal(answer.headers.get('content-type'), 'font/woff2');
       assert.ok((await answer.arrayBuffer()).byteLength > 1000, `${font} has content`);
     }
     // Nothing else is reachable: not licence files, not the rest of the repository, not a path out of the folder.
-    for (const path of ['/rule-browser/vendor/uswds/LICENSE.md', '/rule-browser/vendor/uswds/README.txt', '/rule-browser/../package.json', '/rule-browser/%2e%2e/package.json', '/package.json']) {
+    for (const path of ['/vendor/uswds/LICENSE.md', '/vendor/uswds/README.txt', '/rule-browser/vendor/uswds/LICENSE.md', '/rule-browser/../package.json', '/rule-browser/%2e%2e/package.json', '/package.json']) {
       assert.equal((await fetch(`${base}${path}`)).status, 404, path);
     }
   });
@@ -638,7 +642,7 @@ test('browser downloads Caseload Impact summary, fiscal, per-rule, and decile ro
 
 test('http api: a GET answer carries an ETag and an unchanged answer comes back as 304 with no body', async () => {
   await withApi(async (base) => {
-    for (const path of ['/v1/programs', `/v1/rules/${CONST}?on=2026-12-12`, '/v1/engine.js', '/rule-browser/']) {
+    for (const path of ['/v1/programs', `/v1/rules/${CONST}?on=2026-12-12`, '/v1/engine.js', '/', '/rule-browser/', '/rule-browser.js', '/rule-browser.css', '/vendor/uswds/uswds.min.css']) {
       const first = await fetch(`${base}${path}`);
       const tag = first.headers.get('etag');
       assert.match(tag, /^"[0-9a-f]{32}"$/u, path);
@@ -653,6 +657,10 @@ test('http api: a GET answer carries an ETag and an unchanged answer comes back 
       assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': `W/${tag}` } })).status, 304, `${path} weak tag`);
       assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': `"1", ${tag}` } })).status, 304, `${path} tag in a list`);
       assert.equal((await fetch(`${base}${path}`, { headers: { 'if-none-match': '*' } })).status, 304, `${path} star`);
+      if (path === '/') {
+        assert.match(first.headers.get('content-type'), /text\/html/u);
+        assert.match(await (await fetch(`${base}${path}`)).text(), /<title>/u);
+      }
     }
     // A different answer has a different tag.
     const a = (await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`)).headers.get('etag');

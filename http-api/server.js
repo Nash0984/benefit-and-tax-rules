@@ -24,14 +24,19 @@ function listPages(root) {
     for (const entry of readdirSync(join(root, folder), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
       if (entry.isDirectory()) { walk(`${folder}/${entry.name}`, `${url}/${entry.name}`); continue; }
       const type = PAGE_TYPES[extname(entry.name)];
-      if (type) found.push([entry.name === 'index.html' ? url : `${url}/${entry.name}`, `${folder}/${entry.name}`, type]);
+      if (type) {
+        const path = entry.name === 'index.html' ? url : `${url}/${entry.name}`;
+        found.push([path, `${folder}/${entry.name}`, type]);
+        if (path === '/rule-browser') found.push(['/', `${folder}/${entry.name}`, type]);
+        else if (path.startsWith('/rule-browser/')) found.push([path.slice('/rule-browser'.length), `${folder}/${entry.name}`, type]);
+      }
     }
   };
   walk('rule-browser', '/rule-browser');
   return found;
 }
 // The page runs only its own scripts and styles, talks only to this service, and cannot be framed.
-const PAGE_POLICY = "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
+const PAGE_POLICY = "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 
 function send(res, status, body, headers = {}, version = '') {
   const isFile = body !== null && typeof body === 'object' && 'asset' in body;
@@ -148,8 +153,7 @@ function routeTable(service, engine, openApi, pages) {
       });
     } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
-    // Not part of the API description: the rules jawn page and the address that sends people to it.
-    { method: 'GET', path: '/', hidden: true, run: () => ({ redirect: '/rule-browser/' }) },
+    // Not part of the API description: the dashboard and its static files.
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
   ].map((route) => ({
     ...route,
