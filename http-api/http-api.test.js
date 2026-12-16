@@ -63,7 +63,7 @@ async function withMicrosimulationBrowser(base, run) {
     const response = await page.goto(`${base}/rule-browser/#/microsimulation`);
     assert.equal(response.status(), 200);
     assert.equal(response.headers()['content-security-policy'], "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'");
-    await page.getByRole('heading', { name: 'Policy Microsimulation' }).waitFor();
+    await page.getByRole('heading', { name: 'Specialist policy analysis' }).waitFor();
     await run(page);
     assert.deepEqual(consoleErrors, [], 'the browser console has no errors during microsimulation exports');
     assert.deepEqual(pageErrors, [], 'the page has no uncaught errors during microsimulation exports');
