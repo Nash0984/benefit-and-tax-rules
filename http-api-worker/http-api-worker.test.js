@@ -195,6 +195,52 @@ test('published Worker keeps optional checks on evaluate and matches local verif
   }
 });
 
+test('published Worker capability reason codes match the OpenAPI contract', async () => {
+  const document = buildOpenApiDocument({ version: built.version, publishedReleases: true });
+  const reasonSchema = document.components.schemas.Z3CapabilityReasonCode;
+  const documentedCodes = reasonSchema.oneOf.map((reason) => reason.const);
+  assert.deepEqual(documentedCodes, [
+    'Z3_NOT_CONFIGURED',
+    'Z3_RELEASE_MISMATCH',
+    'Z3_RUNTIME_UNAVAILABLE',
+    'SOLVER_TIMEOUT',
+  ]);
+  assert.match(reasonSchema.oneOf[0].description, /No independent checker is configured/u);
+  assert.match(reasonSchema.oneOf[1].description, /different rules release/u);
+  assert.match(reasonSchema.oneOf[2].description, /Check configuration or retry/u);
+  assert.match(reasonSchema.oneOf[3].description, /Retry later/u);
+  assert.equal(
+    document.components.schemas.Release.properties.capabilities.properties.ruleCalculation.properties.optionalZ3Verification.properties.reasonCode.$ref,
+    '#/components/schemas/Z3CapabilityReasonCode',
+  );
+
+  const fetchers = [
+    undefined,
+    async () => Response.json({ version: 'different-release', manifestSha256: built.manifestSha256 }),
+    async () => { throw Object.assign(new Error('timed out'), { name: 'TimeoutError' }); },
+    async () => new Response('unavailable', { status: 503 }),
+    async () => Response.json({
+      version: built.version,
+      manifestSha256: built.manifestSha256,
+      capabilities: { ruleCalculation: { optionalZ3Verification: { available: false, reasonCode: 'UNDOCUMENTED_REASON' } } },
+    }),
+  ];
+  const observed = [];
+  for (const fetcher of fetchers) {
+    const solver = createZ3SolverApi({
+      url: fetcher ? 'https://solver.example' : '',
+      ...(fetcher ? { fetcher } : {}),
+    });
+    const workerApi = createWorkerApi(publishedRulesInMemory([built]), { solver });
+    const response = await workerApi.answer(new Request('https://rules.example/v1'));
+    assert.equal(response.status, 200);
+    const body = await response.json();
+    assert.equal(body.capabilities.ruleCalculation.optionalZ3Verification.available, false);
+    observed.push(body.capabilities.ruleCalculation.optionalZ3Verification.reasonCode);
+  }
+  assert.deepEqual([...new Set(observed)].sort(), [...documentedCodes].sort());
+});
+
 test('http api worker: a pack holds the roots and every rule they read, each with a SHA-256 the manifest lists', async () => {
   const roots = ['snap.allotment', CONST];
   const { status, headers, body } = await read(`/v1/releases/${NEWER}/pack?roots=${roots.join(',')}&prefixes=medicaid.magi-income-standards.`);

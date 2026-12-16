@@ -3,6 +3,12 @@ import { verificationOutcome } from '../rule-lookup/rule-answers.js';
 const DEFAULT_CAPABILITY_TIMEOUT_MS = 1500;
 const DEFAULT_SOLVER_TIMEOUT_MS = 12_000;
 const MAX_SOLVER_RESPONSE_BYTES = 256 * 1024;
+const CAPABILITY_REASON_CODES = new Set([
+  'Z3_NOT_CONFIGURED',
+  'Z3_RELEASE_MISMATCH',
+  'Z3_RUNTIME_UNAVAILABLE',
+  'SOLVER_TIMEOUT',
+]);
 const sameValue = (left, right) => {
   if (Object.is(left, right)) return true;
   if (left === null || right === null || typeof left !== 'object' || typeof right !== 'object') return false;
@@ -94,9 +100,12 @@ export function createZ3SolverApi({
       }
       const capability = service.capabilities?.ruleCalculation?.optionalZ3Verification;
       if (capability?.available !== true) {
+        const reasonCode = CAPABILITY_REASON_CODES.has(capability?.reasonCode)
+          ? capability.reasonCode
+          : 'Z3_RUNTIME_UNAVAILABLE';
         return {
           available: false,
-          reasonCode: capability?.reasonCode ?? 'Z3_RUNTIME_UNAVAILABLE',
+          reasonCode,
           message: 'The configured rule-check service does not currently have its solver available.',
         };
       }

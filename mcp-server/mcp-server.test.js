@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { fileURLToPath } from 'node:url';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { unavailableVerification } from '../rule-lookup/rule-answers.js';
 import { createHandler, createLineSplitter, MAX_LINE_BYTES } from './server.js';
 
 const service = loadRuleService();
@@ -29,7 +30,41 @@ test('mcp server: initialize, ping and the tool list', () => {
     'simulate_caseload', 'simulate_income_sweep',
   ]);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
+  const evaluatedTool = tools.find((tool) => tool.name === 'evaluate_rule');
+  const verifiedTool = tools.find((tool) => tool.name === 'verify_rule_z3');
+  assert.ok(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description.includes('Z3_NOT_CONFIGURED'));
+  assert.ok(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description.includes('Z3_RELEASE_MISMATCH'));
+  assert.ok(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description.includes('Z3_RUNTIME_UNAVAILABLE'));
+  assert.ok(verifiedTool.outputSchema.properties.reasonCode.description.includes('SOLVER_TIMEOUT'));
+  assert.ok(verifiedTool.outputSchema.properties.reasonCode.description.includes('Z3_RUNTIME_TIMEOUT'));
   assert.equal(handler.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
+});
+
+test('mcp server exposes availability reasons in structured verification outputs', () => {
+  const api = createHandler({
+    ...service,
+    evaluateRule: () => ({
+      id: TEST,
+      day: '2026-12-11',
+      value: true,
+      verification: unavailableVerification(true),
+    }),
+    verifyRule: () => ({
+      status: 'unresolved',
+      reasonCode: 'SOLVER_TIMEOUT',
+      message: 'The independent rule check exceeded its time limit.',
+    }),
+  });
+  const call = (name) => api.handleMessage({
+    jsonrpc: '2.0',
+    id: 1,
+    method: 'tools/call',
+    params: { name, arguments: { id: TEST, facts: FACTS, on: '2026-12-11', verify: true } },
+  }).result;
+  const evaluated = call('evaluate_rule');
+  assert.equal(evaluated.structuredContent.verification.reasonCode, 'Z3_NOT_CONFIGURED');
+  const raw = call('verify_rule_z3');
+  assert.equal(raw.structuredContent.reasonCode, 'SOLVER_TIMEOUT');
 });
 
 test('mcp server: tools return text and structured content, and refuse with a reason', () => {

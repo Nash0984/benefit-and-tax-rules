@@ -5,3 +5,4 @@
 - [Assemble existing pieces](assemble-existing-pieces.md) — underlying JAWN work is already done; assemble existing pieces instead of inventing new ideas or review queues.
 - [Standard Rules-as-Code lifecycle](no-bespoke-evidence-tiers.md) — drop bespoke 0–3 evidence tiers; use lifecycle status + effective dates + standard legal_basis citations.
 - [Plain-language public interface](plain-language-public-interface.md) — use everyday labels for public and specialist screens; expand technical terms or keep them in clearly marked implementation details.
+- [API reason-code standards](api-reason-code-standards.md) — model successful-response reason codes as documented OpenAPI enums; reserve RFC 9457 Problem Details for HTTP errors.

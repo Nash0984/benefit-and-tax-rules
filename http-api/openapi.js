@@ -136,7 +136,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             description: 'Compatibility route for existing callers. New callers should use POST /v1/rules/{id}/evaluate with verify: true, which returns the calculated result and the verification result together. This route remains available locally for compatibility. Z3 checks encoded rule logic and supplied facts; it does not independently read legal sources.',
             parameters: [RULE_ID],
             requestBody: { required: false, content: { 'application/json': { schema: { type: 'object', properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, overrides: { type: 'object' }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } } } } } },
-            responses: { 200: json({ type: 'object' }, 'The Z3 symbolic proof result.'), ...errors(400, 404, 413, 415, 422) },
+            responses: { 200: json(ref('Z3RuntimeResult'), 'The Z3 symbolic proof result, including a reason when the check did not complete.'), ...errors(400, 404, 413, 415, 422) },
           },
         },
         '/v1/verify-explanation': {
@@ -254,9 +254,41 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       },
       schemas: {
         Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message', 'docs_url'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' }, docs_url: { type: 'string', format: 'uri', description: 'A link to the paragraph of http-api/error-codes.md that explains the code.' } } } } },
+        Z3CapabilityReasonCode: {
+          type: 'string',
+          description: 'Stable JAWN capability reasons, not HTTP error codes. RFC 9457 Problem Details applies to HTTP error responses, not successful capability responses.',
+          oneOf: [
+            { const: 'Z3_NOT_CONFIGURED', title: 'Not configured', description: 'No independent checker is configured.' },
+            { const: 'Z3_RELEASE_MISMATCH', title: 'Release mismatch', description: 'The independent checker uses a different rules release; align the releases before checking.' },
+            { const: 'Z3_RUNTIME_UNAVAILABLE', title: 'Checker unavailable', description: 'The checker could not be reached or did not provide usable availability information. Check configuration or retry if the interruption is temporary.' },
+            { const: 'SOLVER_TIMEOUT', title: 'Check timed out', description: 'The independent check did not answer within its time limit. Retry later if the interruption is temporary.' },
+          ],
+        },
+        VerificationOutcomeReasonCode: {
+          description: 'Reason returned with an optional independent check. Availability codes describe configuration, release alignment, or temporary checker failures. Other string codes may describe rule-specific unsupported or unresolved outcomes.',
+          anyOf: [
+            { type: 'null' },
+            { oneOf: [
+              { const: 'Z3_NOT_CONFIGURED', title: 'Not configured', description: 'No independent checker is configured.' },
+              { const: 'Z3_RELEASE_MISMATCH', title: 'Release mismatch', description: 'The checker uses a different rules release.' },
+              { const: 'RELEASE_MISMATCH', title: 'Release mismatch', description: 'Compatibility alias for a checker using a different rules release.' },
+              { const: 'Z3_RUNTIME_UNAVAILABLE', title: 'Checker unavailable', description: 'The checker could not be reached or did not provide usable availability information.' },
+              { const: 'SOLVER_UNAVAILABLE', title: 'Checker unavailable', description: 'The independent checker could not complete the request.' },
+              { const: 'SOLVER_TIMEOUT', title: 'Check timed out', description: 'The independent check did not answer within its time limit; retry later if the interruption is temporary.' },
+              { const: 'Z3_RUNTIME_TIMEOUT', title: 'Check timed out', description: 'Compatibility alias for an independent check that exceeded its time limit.' },
+              { const: 'VERIFICATION_DISABLED', title: 'Check disabled', description: 'Independent checking is disabled for this service.' },
+            ] },
+            { type: 'string', description: 'Other rule-specific codes may identify unsupported logic, invalid facts, or an unresolved proof.' },
+          ],
+        },
+        Z3RuntimeResult: { type: 'object', required: ['status'], properties: {
+          status: { type: 'string', enum: ['resolved', 'unresolved'] },
+          reasonCode: { type: 'string', description: 'Present when the raw check did not resolve. SOLVER_TIMEOUT means the check exceeded its time limit; SOLVER_UNAVAILABLE means the checker could not complete the request. Other codes identify invalid inputs, unsupported rule logic, or an unresolved result.' },
+          message: { type: 'string', description: 'Plain-language explanation; wording may change.' },
+        } },
         Release: { type: 'object', required: ['name', 'version', 'manifestSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts', 'today', 'endpoints'], properties: {
           name: { type: 'string' }, version: { type: 'string' }, manifestSha256: { type: 'string', description: 'Digest of the full and running rule records in this release.' }, repository: { type: ['string', 'null'], description: 'The GitHub repository the rules live in, as owner/name.' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
-          today: { type: 'string', format: 'date' }, capabilities: { type: 'object', properties: { ruleCalculation: { type: 'object', properties: { optionalZ3Verification: { type: 'object', required: ['available'], properties: { available: { type: 'boolean' }, reasonCode: { type: 'string' }, message: { type: 'string' } } } } } } }, endpoints: { type: 'array', items: { type: 'string' } } } },
+          today: { type: 'string', format: 'date' }, capabilities: { type: 'object', properties: { ruleCalculation: { type: 'object', properties: { optionalZ3Verification: { type: 'object', required: ['available'], properties: { available: { type: 'boolean' }, reasonCode: { ...ref('Z3CapabilityReasonCode'), description: 'Present when available is false. Use this stable code rather than message to explain the reason.' }, message: { type: 'string', description: 'A plain-language explanation; wording may change.' } } } } } } }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
         Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs', 'aliases'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } }, aliases: { type: 'array', items: { type: 'string' }, description: 'Explicit aliases accepted case-insensitively by program-decision routes.' } } },
         ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'ruleId', 'limitations'], properties: {
@@ -314,9 +346,9 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           z3Value: { description: 'The Z3 result, or null when no result was confirmed.' },
           uniqueness: { type: 'string', enum: ['proven', 'not_proven', 'not_checked'] },
           enginesAgree: { type: ['boolean', 'null'] },
-          reasonCode: { type: ['string', 'null'] },
+          reasonCode: ref('VerificationOutcomeReasonCode'),
           message: { type: 'string' },
-          result: { type: ['object', 'null'], description: 'The full Z3 verification response, or null when the runtime is unavailable.' },
+          result: { anyOf: [ref('Z3RuntimeResult'), { type: 'null' }], description: 'The full Z3 verification response, or null when the runtime is unavailable.' },
         } },
         EvaluationResult: { type: 'object', required: ['id', 'day', 'value', 'unit', 'period', 'explanation', 'notice'], properties: {
           id: { type: 'string' }, day: { type: 'string', format: 'date' }, value: { description: 'The rule\'s value. Its type follows the rule\'s unit.', oneOf: [{ type: 'number' }, { type: 'boolean' }, { type: 'string' }, { type: 'object', additionalProperties: { type: 'number' } }] },

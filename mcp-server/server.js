@@ -9,6 +9,34 @@ const reply = (id, result) => ({ jsonrpc: '2.0', id, result });
 const failure = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
 const str = (description) => ({ type: 'string', description });
 const ON = str('The day the question is about, YYYY-MM-DD. Defaults to today.');
+const CHECK_REASON_CODES_DESCRIPTION = 'Known availability reasons include Z3_NOT_CONFIGURED (no checker is configured), Z3_RELEASE_MISMATCH or RELEASE_MISMATCH (the checker uses a different rules release), Z3_RUNTIME_UNAVAILABLE or SOLVER_UNAVAILABLE (the checker could not be reached or complete the request), SOLVER_TIMEOUT or Z3_RUNTIME_TIMEOUT (the check exceeded its time limit), and VERIFICATION_DISABLED (checking is disabled). Other codes may identify rule-specific unsupported or unresolved outcomes.';
+const EVALUATION_OUTPUT_SCHEMA = {
+  type: 'object',
+  properties: {
+    id: { type: 'string' },
+    day: { type: 'string', format: 'date' },
+    value: {},
+    calculatedValue: {},
+    verification: {
+      type: 'object',
+      properties: {
+        requested: { const: true },
+        status: { type: 'string', enum: ['verified', 'disagreement', 'unsupported', 'timeout', 'unavailable', 'unresolved'] },
+        reasonCode: { type: ['string', 'null'], description: CHECK_REASON_CODES_DESCRIPTION },
+        message: { type: 'string' },
+      },
+    },
+  },
+};
+const Z3_OUTPUT_SCHEMA = {
+  type: 'object',
+  required: ['status'],
+  properties: {
+    status: { type: 'string', enum: ['resolved', 'unresolved'] },
+    reasonCode: { type: 'string', description: `SOLVER_TIMEOUT means the check exceeded its time limit; SOLVER_UNAVAILABLE means the checker could not complete the request. ${CHECK_REASON_CODES_DESCRIPTION}` },
+    message: { type: 'string' },
+  },
+};
 
 export function toolDefinitions(service) {
   const tools = [
@@ -36,13 +64,13 @@ export function toolDefinitions(service) {
     ['get_rule', 'The whole rule record: its dated versions, the exact legal quotes and their sources, worked examples, and which version is in force on a day.', { id: str('A rule id from search_rules.'), on: ON }, (a) => service.getRule(a), ['id']],
     ['explain_rule', 'A rule\'s title, plain statement, lifecycle status, the day its answer took its current form, and its legal sources with links, on a day.', { id: str('A rule id.'), on: ON }, (a) => service.explainRule(a), ['id']],
     ['evaluate_rule', `Runs a rule on facts for a day with the shared engine. Set verify to true to add an independent Z3 check; it checks encoded rule logic and supplied facts, not legal sources. Only active versions decide. Money is whole cents. ${FACTS_NOTICE}`,
-      { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names from list_facts and their values.' }, on: ON, trace: { type: 'boolean', description: 'When true, include the full decision trace.' }, overrides: { type: 'object', description: 'Optional temporary rule overrides for what-if testing.' }, verify: { type: 'boolean', description: 'When true, add an independent Z3 check to this calculation.' }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } }, (a) => service.evaluateRule(a), ['id']],
+      { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names from list_facts and their values.' }, on: ON, trace: { type: 'boolean', description: 'When true, include the full decision trace.' }, overrides: { type: 'object', description: 'Optional temporary rule overrides for what-if testing.' }, verify: { type: 'boolean', description: 'When true, add an independent Z3 check to this calculation.' }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } }, (a) => service.evaluateRule(a), ['id'], EVALUATION_OUTPUT_SCHEMA],
     ['trace_rule', `Runs a rule on facts for a day and returns the full decision trace of every rule, version, citation, and fact read. ${FACTS_NOTICE}`,
       { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names and values.' }, on: ON, overrides: { type: 'object', description: 'Optional temporary rule overrides.' } }, (a) => service.traceRule(a), ['id']],
     ['flip_point_rule', `Finds the smallest upward and downward change in one numeric fact that changes a rule's outcome (benefit cliff / sensitivity). ${FACTS_NOTICE}`,
       { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names and values.' }, fact: str('The numeric fact name to vary.'), on: ON, step: { type: 'integer', minimum: 1, description: 'Search step size in fact units (default 100).' }, limit: { type: 'integer', minimum: 1, description: 'Maximum search distance (default 10000000).' }, overrides: { type: 'object', description: 'Optional temporary rule overrides.' } }, (a) => service.flipPointRule(a), ['id', 'fact']],
     ['verify_rule_z3', `Compatibility tool. Prefer evaluate_rule with verify: true to receive the calculated result and optional Z3 check together. ${FACTS_NOTICE}`,
-      { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names and values.' }, on: ON, overrides: { type: 'object', description: 'Optional temporary rule overrides.' }, explainDenial: { type: 'boolean', description: 'Include Z3 unsat-core denial explanation when false (default true).' }, findCounterfactuals: { type: 'boolean', description: 'Include Z3 minimal symbolic counterfactuals when false (default true).' } }, (a) => service.verifyRule(a), ['id']],
+      { id: str('A rule id.'), facts: { type: 'object', description: 'Fact names and values.' }, on: ON, overrides: { type: 'object', description: 'Optional temporary rule overrides.' }, explainDenial: { type: 'boolean', description: 'Include Z3 unsat-core denial explanation when false (default true).' }, findCounterfactuals: { type: 'boolean', description: 'Include Z3 minimal symbolic counterfactuals when false (default true).' } }, (a) => service.verifyRule(a), ['id'], Z3_OUTPUT_SCHEMA],
     ['verify_explanation', 'Neurosymbolic AI grounding gate: verifies an AI-generated explanation is backed by a verified Z3 proof and attested verbatim legal quote hashes.',
       { explanation: str('The AI-generated explanation text.'), verification: { type: 'object', description: 'The result object returned by verify_rule_z3.' }, quotedExcerpts: { type: 'array', items: { type: 'string' }, description: 'Verbatim legal excerpts quoted in the explanation.' } }, (a) => service.verifyExplanation(a), ['explanation', 'verification']],
     ['simulate_caseload', `Runs a caseload policy-impact microsimulation comparing baseline rules against temporary overrides across weighted or unweighted households. Reports transitions, gainers/losers, monthly and annual fiscal impact, income deciles, and a research disclosure. ${FACTS_NOTICE}`,
@@ -50,13 +78,25 @@ export function toolDefinitions(service) {
     ['simulate_income_sweep', `Runs an income-sweep benefits-cliff and Effective Marginal Tax Rate (EMTR) microsimulation across an income range. Reports per-step benefits, taxes, net resources, EMTR, cliffs, benefit desert zones (EMTR > 100%), and optional AMI tiers. ${FACTS_NOTICE}`,
       { rules: { type: 'array', description: 'Non-empty list of rule ids or {id, role, period} specs.' }, baseFacts: { type: 'object', description: 'Fixed household facts held constant across the sweep.' }, incomeFact: str('Primary fact to change as monthly income rises (default monthlyGrossIncome).'), incomeFactPeriods: { type: 'object', description: 'Map every fact changed by the sweep, including incomeFact, to month or year. The sweep amount is monthly cents; annual facts receive 12 times that amount.', minProperties: 1, additionalProperties: { type: 'string', enum: ['month', 'year'] } }, minIncome: { type: 'integer', minimum: 0, description: 'Minimum monthly income in cents (default 0).' }, maxIncome: { type: 'integer', minimum: 1, description: 'Maximum monthly income in cents.' }, step: { type: 'integer', minimum: 1, description: 'Monthly income step in cents.' }, on: ON, overrides: { type: 'object', description: 'Optional temporary rule overrides.' }, areaMedianIncome: { type: 'integer', minimum: 1, description: 'Optional monthly Area Median Income in cents for HUD AMI tier tagging.' } }, (a) => service.simulateIncomeSweep(a), ['rules', 'maxIncome', 'step']],
   ];
-  return tools.map(([name, description, properties, run, required = []]) => ({ name, description, inputSchema: { type: 'object', properties, required, additionalProperties: false }, run }));
+  return tools.map(([name, description, properties, run, required = [], outputSchema]) => ({
+    name,
+    description,
+    inputSchema: { type: 'object', properties, required, additionalProperties: false },
+    ...(outputSchema ? { outputSchema } : {}),
+    run,
+  }));
 }
 
 export function createHandler(service) {
   const tools = toolDefinitions(service);
   const byName = new Map(tools.map((t) => [t.name, t]));
-  const listing = tools.map(({ name, description, inputSchema }) => ({ name, description, inputSchema, annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false } }));
+  const listing = tools.map(({ name, description, inputSchema, outputSchema }) => ({
+    name,
+    description,
+    inputSchema,
+    ...(outputSchema ? { outputSchema } : {}),
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+  }));
 
   function callTool(name, args) {
     const tool = byName.get(name);
