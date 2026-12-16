@@ -632,7 +632,7 @@ test('browser downloads Caseload Impact summary, fiscal, per-rule, and decile ro
   }
   await withApi(async (base) => {
     await withMicrosimulationBrowser(base, async (page) => {
-      await page.getByRole('button', { name: 'Compare a sample group' }).click();
+      await page.getByRole('tab', { name: 'Compare a sample group' }).click();
       const simulationResponse = page.waitForResponse((response) =>
         response.url() === `${base}/v1/microsimulation/caseload` && response.request().method() === 'POST');
       await page.getByRole('button', { name: 'Compare sample group' }).click();
