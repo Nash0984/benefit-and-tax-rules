@@ -7,7 +7,7 @@ import { buildMicrosimulationView } from './microsimulation-view.js';
 import { buildDashboardView, catalogLabel, humanizeCatalogId } from './dashboard-view.js';
 import { buildAuthoringView } from './authoring-view.js';
 import { verifyRuleWithServer } from './z3-verify-client.js';
-import { renderRuleVerification } from './verification-view.js';
+import { renderRuleVerification, verificationAvailabilityMessage } from './verification-view.js';
 
 const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
@@ -249,7 +249,7 @@ function renderTrace(trace) {
         el('td', {}, (step.sources ?? []).map((s) => s.citation).join('; ') || 'None')))))));
 }
 
-function tryThisRule(rule, day, closure, factCatalog, z3Available) {
+function tryThisRule(rule, day, closure, factCatalog, verificationCapability) {
   const out = el('div', { id: 'try-result', 'aria-live': 'polite' });
   const checkOut = el('div', { id: 'calculation-check-result', 'aria-live': 'polite' });
   const inputs = closure.facts.map((fact) => {
@@ -275,8 +275,8 @@ function tryThisRule(rule, day, closure, factCatalog, z3Available) {
           renderTrace(answer.trace),
         );
         checkOut.replaceChildren(renderRuleVerification(answer, rule.unit, formatValue));
-      }).catch((error) => {
-        out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
+      }).catch(() => {
+        out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, 'The rule could not be checked right now. Please try again.'))));
       }).finally(() => { calculateButton.disabled = false; });
       return;
     }
@@ -293,6 +293,7 @@ function tryThisRule(rule, day, closure, factCatalog, z3Available) {
     }
     calculateButton.disabled = false;
   } }, inputs);
+  const z3Available = verificationCapability?.available === true;
   const verifyInput = el('input', { class: 'usa-checkbox__input', id: 'request-z3-check', type: 'checkbox', disabled: !z3Available });
   const verifyControl = el('div', { class: 'usa-checkbox' },
     verifyInput,
@@ -300,8 +301,8 @@ function tryThisRule(rule, day, closure, factCatalog, z3Available) {
   const calculateButton = el('button', { class: 'usa-button', type: 'submit' }, 'Calculate this rule');
   form.append(verifyControl, el('p', { class: 'font-body-2xs' },
     z3Available
-      ? 'The check runs only after you select this option and calculate. It sends the entered values to this service and its configured solver backend, and checks encoded rule logic rather than legal sources.'
-      : 'This service does not offer the independent check. Values stay in this browser when you calculate.'));
+      ? verificationAvailabilityMessage(verificationCapability)
+      : `${verificationAvailabilityMessage(verificationCapability)} Values stay in this browser when you calculate.`));
   form.append(el('div', { class: 'sim-exports' }, calculateButton));
   return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Calculate this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
@@ -365,7 +366,7 @@ async function renderRule(id, params, current) {
     app.append(holder);
     try {
       const closure = await readClosure(id, day);
-      if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog, rel.capabilities?.ruleCalculation?.optionalZ3Verification?.available === true));
+      if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog, rel.capabilities?.ruleCalculation?.optionalZ3Verification));
     } catch (error) { if (current()) holder.replaceChildren(el('p', {}, error.message)); }
   }
 }

@@ -15,7 +15,7 @@ export function verificationOutcome(result, calculatedValue) {
   const status = resolved
     ? enginesAgree === false ? 'disagreement' : uniquenessProven && enginesAgree === true ? 'verified' : 'unresolved'
     : ['SOLVER_TIMEOUT', 'Z3_RUNTIME_TIMEOUT'].includes(reasonCode) ? 'timeout'
-      : ['SOLVER_UNAVAILABLE', 'Z3_RUNTIME_UNAVAILABLE'].includes(reasonCode) ? 'unavailable'
+      : ['SOLVER_UNAVAILABLE', 'Z3_RUNTIME_UNAVAILABLE', 'Z3_NOT_CONFIGURED', 'VERIFICATION_DISABLED', 'Z3_RELEASE_MISMATCH', 'RELEASE_MISMATCH'].includes(reasonCode) ? 'unavailable'
         : UNSUPPORTED_VERIFICATION.test(reasonCode) && !reasonCode.includes('MISSING') ? 'unsupported'
           : 'unresolved';
   return {
@@ -40,7 +40,7 @@ export function unavailableVerification(calculatedValue) {
   return {
     ...verificationOutcome({
       status: 'unresolved',
-      reasonCode: 'Z3_RUNTIME_UNAVAILABLE',
+      reasonCode: 'Z3_NOT_CONFIGURED',
       message: 'This service can calculate the rule but does not have a Z3 runtime for independent checking.',
     }, calculatedValue),
     result: null,

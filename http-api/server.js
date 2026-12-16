@@ -104,7 +104,7 @@ function routeTable(service, authoring, engine, openApi, pages, z3Available) {
     } },
     { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({
       ...service.release(),
-      capabilities: { ruleCalculation: { optionalZ3Verification: { available: z3Available, ...(!z3Available ? { reasonCode: 'Z3_RUNTIME_UNAVAILABLE' } : {}) } } },
+      capabilities: { ruleCalculation: { optionalZ3Verification: { available: z3Available, ...(!z3Available ? { reasonCode: 'Z3_NOT_CONFIGURED' } : {}) } } },
       endpoints: routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`),
     }) },
     { method: 'GET', path: '/v1/openapi.json', run: () => openApi },

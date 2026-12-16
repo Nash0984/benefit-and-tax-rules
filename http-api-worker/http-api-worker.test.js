@@ -63,7 +63,7 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   const index = await read('/v1');
   assert.equal(index.status, 200);
   assert.equal(index.body.capabilities.ruleCalculation.optionalZ3Verification.available, false);
-  assert.equal(index.body.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
+  assert.equal(index.body.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_NOT_CONFIGURED');
   for (const key of ['rules', 'versions', 'programs', 'jurisdictions', 'facts']) assert.equal(index.body[key], service.release()[key]);
   assert.equal(index.body.commit, NEWER);
   assert.equal(index.body.manifestSha256, built.manifestSha256);
@@ -93,7 +93,7 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(checked.status, 200);
   assert.equal(checkedBody.calculatedValue, true);
   assert.equal(checkedBody.verification.status, 'unavailable');
-  assert.equal(checkedBody.verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
+  assert.equal(checkedBody.verification.reasonCode, 'Z3_NOT_CONFIGURED');
   assert.equal(checkedBody.verification.z3Value, null);
   assert.equal(checkedBody.verification.uniqueness, 'not_checked');
   assert.equal(checkedBody.verification.enginesAgree, null);
@@ -191,7 +191,7 @@ test('published Worker keeps optional checks on evaluate and matches local verif
     const mismatch = await makeApi(null, options).answer(new Request('https://rules.example/v1'));
     const capability = await mismatch.json();
     assert.equal(capability.capabilities.ruleCalculation.optionalZ3Verification.available, false);
-    assert.equal(capability.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
+    assert.equal(capability.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_RELEASE_MISMATCH');
   }
 });
 

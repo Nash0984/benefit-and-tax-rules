@@ -12,7 +12,7 @@ import { createZ3SolverApi } from '../http-api-worker/z3-solver-api.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
-import { renderRuleVerification } from './verification-view.js';
+import { renderRuleVerification, verificationAvailabilityMessage } from './verification-view.js';
 import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
 const service = loadRuleService();
@@ -189,18 +189,32 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
     assert.match(disagreement.textContent, /Calculated result/u);
     assert.match(disagreement.textContent, /Independent rule-check result/u);
     assert.match(disagreement.textContent, /Engine agreement/u);
-    assert.match(disagreement.textContent, /disagreement/u);
+    assert.match(disagreement.textContent, /different result/u);
     assert.match(disagreement.textContent, /No/u);
 
-    for (const [reasonCode, status] of [
-      ['RULE_LOGIC_UNSUPPORTED', 'unsupported'],
-      ['SOLVER_TIMEOUT', 'timeout'],
+    for (const [reasonCode, status, message] of [
+      ['RULE_LOGIC_UNSUPPORTED', 'Rule not supported', /cannot evaluate this rule/u],
+      ['Z3_NOT_CONFIGURED', 'Unavailable', /not configured for this service/u],
+      ['Z3_RELEASE_MISMATCH', 'Unavailable', /different rules release/u],
+      ['SOLVER_TIMEOUT', 'Timed out', /too long to respond/u],
     ]) {
       const unavailable = renderRuleVerification({
-        verification: verificationOutcome({ status: 'unresolved', reasonCode }, true),
+        verification: verificationOutcome({
+          status: 'unresolved',
+          reasonCode,
+          message: 'Internal detail: https://private.example/solver?token=hidden',
+        }, true),
       }, 'boolean', (value) => value ? 'Yes' : 'No');
       assert.match(unavailable.textContent, new RegExp(`Check status: ${status}`, 'u'));
+      assert.match(unavailable.textContent, message);
+      assert.equal(unavailable.textContent.includes('https://'), false);
+      assert.doesNotMatch(unavailable.textContent, /token=hidden|Z3_(?:NOT_CONFIGURED|RELEASE_MISMATCH)|SOLVER_TIMEOUT/u);
     }
+
+    assert.match(verificationAvailabilityMessage({ available: false, reasonCode: 'Z3_NOT_CONFIGURED' }), /not configured/u);
+    assert.match(verificationAvailabilityMessage({ available: false, reasonCode: 'Z3_RELEASE_MISMATCH' }), /different rules release/u);
+    assert.match(verificationAvailabilityMessage({ available: false, reasonCode: 'SOLVER_TIMEOUT' }), /too long to respond/u);
+    assert.match(verificationAvailabilityMessage({ available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE' }), /temporarily unavailable/u);
 
     const specialist = buildMicrosimulationView('2026-12-16');
     assert.match(specialist.textContent, /Specialist policy analysis/u);
@@ -243,7 +257,7 @@ test('browser check flow submits the optional check through the published evalua
       assert.equal(answer.verification.status, 'verified');
       assert.equal(answer.calculatedValue, true);
       const view = withDomHarness(() => renderRuleVerification(answer, 'boolean', (value) => value ? 'Yes' : 'No'));
-      assert.match(view.textContent, /Check status: verified/u);
+      assert.match(view.textContent, /Check status: Confirmed/u);
       assert.match(view.textContent, /Independent rule-check result/u);
       assert.match(view.textContent, /Engine agreement/u);
     } finally {

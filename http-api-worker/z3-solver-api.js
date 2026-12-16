@@ -76,7 +76,7 @@ export function createZ3SolverApi({
       return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'The configured rule-check service URL is invalid.' };
     }
     if (!endpoint) {
-      return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'This Worker has no configured rule-check service.' };
+      return { available: false, reasonCode: 'Z3_NOT_CONFIGURED', message: 'This Worker has no configured rule-check service.' };
     }
     if (endpoint.origin === origin) {
       return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'The rule-check service cannot point back to this Worker.' };
@@ -90,7 +90,7 @@ export function createZ3SolverApi({
       const service = await readJson(response);
       if (!service || typeof service !== 'object' || Array.isArray(service)
         || service.version !== release.version || service.manifestSha256 !== release.manifestSha256) {
-        return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'The configured rule-check service has a different rules release.' };
+        return { available: false, reasonCode: 'Z3_RELEASE_MISMATCH', message: 'The configured rule-check service has a different rules release.' };
       }
       const capability = service.capabilities?.ruleCalculation?.optionalZ3Verification;
       if (capability?.available !== true) {

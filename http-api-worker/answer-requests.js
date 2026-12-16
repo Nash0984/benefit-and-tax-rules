@@ -99,7 +99,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       const r = await latest();
       const verification = solver
         ? await solver.availability({ release: r, origin: new URL(request.url).origin })
-        : { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE' };
+        : { available: false, reasonCode: 'Z3_NOT_CONFIGURED' };
       return json({
         ...releaseIndex(r),
         capabilities: { ruleCalculation: { optionalZ3Verification: verification } },
