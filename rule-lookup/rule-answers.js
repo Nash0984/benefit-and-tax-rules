@@ -2,6 +2,51 @@
 // worker (http-api-worker/) runs where there is no file system, so it imports these from here, and rule-library.js
 // re-exports them, so both services give the same answers.
 export const FACTS_NOTICE = 'The facts you send reach this service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
+const UNSUPPORTED_VERIFICATION = /(?:UNSUPPORTED|COMPILATION|INVALID)/u;
+
+/** The explicit status attached when a caller requests an independent symbolic check. */
+export function verificationOutcome(result, calculatedValue) {
+  const resolved = result?.status === 'resolved';
+  const enginesAgree = resolved && typeof result.jsAgreement === 'boolean' ? result.jsAgreement : null;
+  const uniquenessProven = resolved && result.solver?.uniqueness === 'unsat' && result.solver?.proofVerified === true;
+  const reasonCode = resolved
+    ? uniquenessProven ? null : 'RULE_RESULT_UNPROVEN'
+    : (result?.reasonCode ?? 'VERIFICATION_UNRESOLVED');
+  const status = resolved
+    ? enginesAgree === false ? 'disagreement' : uniquenessProven && enginesAgree === true ? 'verified' : 'unresolved'
+    : ['SOLVER_TIMEOUT', 'Z3_RUNTIME_TIMEOUT'].includes(reasonCode) ? 'timeout'
+      : ['SOLVER_UNAVAILABLE', 'Z3_RUNTIME_UNAVAILABLE'].includes(reasonCode) ? 'unavailable'
+        : UNSUPPORTED_VERIFICATION.test(reasonCode) && !reasonCode.includes('MISSING') ? 'unsupported'
+          : 'unresolved';
+  return {
+    requested: true,
+    status,
+    calculatedValue,
+    z3Value: resolved ? result.value : null,
+    uniqueness: uniquenessProven
+      ? 'proven'
+      : result?.uniqueness !== null && result?.uniqueness !== undefined ? 'not_proven' : 'not_checked',
+    enginesAgree,
+    reasonCode,
+    message: resolved
+      ? !uniquenessProven ? 'The independent check did not prove that the result is unique.'
+        : enginesAgree ? 'The Z3 result is unique and agrees with the rule engine.' : 'The Z3 result differs from the rule engine.'
+      : (result?.message ?? 'The independent rule check did not complete.'),
+    result,
+  };
+}
+
+export function unavailableVerification(calculatedValue) {
+  return {
+    ...verificationOutcome({
+      status: 'unresolved',
+      reasonCode: 'Z3_RUNTIME_UNAVAILABLE',
+      message: 'This service can calculate the rule but does not have a Z3 runtime for independent checking.',
+    }, calculatedValue),
+    result: null,
+  };
+}
+
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_LIMIT = 200;
 

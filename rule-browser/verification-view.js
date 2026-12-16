@@ -14,6 +14,25 @@ function el(tag, attributes = {}, ...children) {
 }
 
 export function renderRuleVerification(result, unit, formatValue) {
+  if (result?.verification?.requested === true) {
+    const verification = result.verification;
+    const successful = verification.status === 'verified';
+    const z3Result = verification.z3Value === null || verification.z3Value === undefined
+      ? 'Not confirmed'
+      : formatValue(verification.z3Value, unit);
+    return el('div', { class: `usa-alert usa-alert--${successful ? 'success' : 'warning'} usa-alert--slim margin-top-2`, role: 'status' },
+      el('div', { class: 'usa-alert__body' },
+        el('p', { class: 'usa-alert__text' }, verification.message),
+        el('p', {}, 'Check status: ', verification.status, verification.reasonCode ? ` (${verification.reasonCode})` : ''),
+        el('dl', { class: 'definition-list' },
+          el('div', {}, el('dt', {}, 'Calculated result'), el('dd', {}, formatValue(verification.calculatedValue, unit))),
+          el('div', {}, el('dt', {}, 'Independent Z3 result'), el('dd', {}, z3Result)),
+          el('div', {}, el('dt', {}, 'Uniqueness'), el('dd', {}, verification.uniqueness)),
+          el('div', {}, el('dt', {}, 'Engine agreement'), el('dd', {}, verification.enginesAgree === null ? 'Not established' : verification.enginesAgree ? 'Yes' : 'No'))),
+        verification.status === 'verified' || verification.status === 'disagreement'
+          ? renderRuleVerification(verification.result, unit, formatValue)
+          : ''));
+  }
   const summary = summarizeZ3Result(result);
   if (!summary.resolved) {
     return el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2' },

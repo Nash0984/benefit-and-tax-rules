@@ -11,6 +11,7 @@ import { createHandler } from '../mcp-server/server.js';
 import { buildRelease, runningView } from '../rule-publishing/build-release.js';
 import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-memory.js';
 import { createWorkerApi } from '../http-api-worker/answer-requests.js';
+import { verificationOutcome } from '../rule-lookup/rule-answers.js';
 
 const service = loadRuleService();
 const DAY = '2026-10-15';
@@ -20,6 +21,68 @@ const FACTS = {
   obviouslyUnfitPerStateAgency: false,
   hasMedicalPersonnelStatementOfUnfitness: false,
 };
+
+test('runtime contract: optional verification is absent by default and reports unresolved outcomes without implying success', () => {
+  const ordinary = service.evaluateRule({ id: RULE_ID, facts: FACTS, on: DAY });
+  assert.equal(Object.hasOwn(ordinary, 'verification'), false);
+
+  const disagreement = verificationOutcome({
+    status: 'resolved',
+    value: false,
+    jsAgreement: false,
+    solver: { uniqueness: 'unsat', proofVerified: true },
+  }, true);
+  assert.equal(disagreement.status, 'disagreement');
+  assert.equal(disagreement.calculatedValue, true);
+  assert.equal(disagreement.z3Value, false);
+  assert.equal(disagreement.uniqueness, 'proven');
+  assert.equal(disagreement.enginesAgree, false);
+
+  const unproven = verificationOutcome({ status: 'resolved', value: true, jsAgreement: true }, true);
+  assert.equal(unproven.status, 'unresolved');
+  assert.equal(unproven.uniqueness, 'not_checked');
+  assert.equal(unproven.reasonCode, 'RULE_RESULT_UNPROVEN');
+
+  const timeout = verificationOutcome({ status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT' }, true);
+  assert.equal(timeout.status, 'timeout');
+  assert.equal(timeout.uniqueness, 'not_checked');
+  assert.equal(timeout.enginesAgree, null);
+  assert.notEqual(timeout.status, 'verified');
+});
+
+test('runtime contract: an unsupported encoded operation is reported with the calculated result intact', () => {
+  const response = service.evaluateRule({
+    id: RULE_ID,
+    facts: { birthDate: '2006-10-16' },
+    on: DAY,
+    verify: true,
+    overrides: {
+      [RULE_ID]: { logic: { expr: { op: 'eq', args: [{ op: 'ageYears', args: [{ fact: 'birthDate' }] }, 19] } } },
+    },
+  });
+  assert.equal(response.calculatedValue, true);
+  assert.equal(response.verification.status, 'unsupported');
+  assert.equal(response.verification.reasonCode, 'RULE_EXPRESSION_UNSUPPORTED');
+  assert.equal(response.verification.z3Value, null);
+  assert.equal(response.verification.enginesAgree, null);
+});
+
+test('runtime contract: missing facts needed only by Z3 stay unresolved rather than passing verification', () => {
+  const response = service.evaluateRule({
+    id: RULE_ID,
+    facts: {},
+    on: DAY,
+    verify: true,
+    overrides: {
+      [RULE_ID]: { logic: { expr: { op: 'or', args: [true, { op: 'eq', args: [{ fact: 'unusedMissingFact' }, 0] }] } } },
+    },
+  });
+  assert.equal(response.calculatedValue, true);
+  assert.equal(response.verification.status, 'unresolved');
+  assert.equal(response.verification.reasonCode, 'REQUIRED_FACTS_MISSING_OR_INVALID');
+  assert.equal(response.verification.z3Value, null);
+  assert.equal(response.verification.uniqueness, 'not_checked');
+});
 
 test('runtime contract: HTTP API, MCP server, Cloudflare Worker, and RuleBook agree on evaluate, trace, and explain', async () => {
   const release = buildRelease({ commit: 'a'.repeat(40) });

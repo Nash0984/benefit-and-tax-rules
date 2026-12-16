@@ -506,6 +506,18 @@ function findPython() {
   return existsSync(local) ? local : 'python3';
 }
 
+let runtimeAvailable;
+export function isZ3RuntimeAvailable() {
+  if (runtimeAvailable !== undefined) return runtimeAvailable;
+  try {
+    execFileSync(findPython(), ['-c', 'import z3'], { encoding: 'utf8', timeout: 1500, stdio: 'ignore' });
+    runtimeAvailable = true;
+  } catch {
+    runtimeAvailable = false;
+  }
+  return runtimeAvailable;
+}
+
 export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
   const compiled = compileRuleToSmtLib(book, id, { facts, day });
   if (compiled.status !== 'ready') return compiled;
@@ -528,7 +540,13 @@ export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = tru
       maxBuffer: 4 * 1024 * 1024,
     });
   } catch (error) {
-    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: error.message };
+    if (error?.code === 'ETIMEDOUT' || error?.signal === 'SIGTERM') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The independent rule check exceeded its time limit.' };
+    }
+    if (error?.code === 'ENOENT') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime is not available in this service.' };
+    }
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
   }
 
   let solved;
@@ -536,11 +554,13 @@ export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = tru
     return { status: 'unresolved', reasonCode: 'SOLVER_BAD_OUTPUT' };
   }
   if (solved.status !== 'sat' || solved.uniqueness !== 'unsat') {
+    const timedOut = /timeout/iu.test(`${solved.reason ?? ''} ${solved.uniquenessReason ?? ''}`);
     return {
       status: 'unresolved',
-      reasonCode: solved.status === 'sat' ? 'RULE_RESULT_UNPROVEN' : 'RULE_SOLVER_NO_RESULT',
+      reasonCode: timedOut ? 'SOLVER_TIMEOUT' : solved.status === 'sat' ? 'RULE_RESULT_UNPROVEN' : 'RULE_SOLVER_NO_RESULT',
       solverStatus: solved.status,
       uniqueness: solved.uniqueness ?? null,
+      ...(timedOut ? { message: 'The independent rule check exceeded its time limit.' } : {}),
     };
   }
 

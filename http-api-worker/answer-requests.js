@@ -7,7 +7,7 @@
 // Browsers on the allowed origins may read every GET. POST /v1/rules/{id}/evaluate stays for callers that are not
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
-import { FACTS_NOTICE, ServiceError, day, page } from '../rule-lookup/rule-answers.js';
+import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
@@ -95,7 +95,14 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
 
   const routes = [
     { method: 'GET', path: '/healthz', run: async () => json({ ok: true }, { cache: 'no-store' }) },
-    { method: 'GET', path: '/v1', run: async () => { const r = await latest(); return json({ ...releaseIndex(r), endpoints: publicRoutes }, { release: r, cache: 'no-store' }); } },
+    { method: 'GET', path: '/v1', run: async () => {
+      const r = await latest();
+      return json({
+        ...releaseIndex(r),
+        capabilities: { ruleCalculation: { optionalZ3Verification: { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE' } } },
+        endpoints: publicRoutes,
+      }, { release: r, cache: 'no-store' });
+    } },
     { method: 'GET', path: '/v1/openapi.json', run: async () => { const r = await latest(); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true }), { release: r }); } },
     { method: 'GET', path: '/v1/programs', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
     { method: 'GET', path: '/v1/jurisdictions', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
@@ -173,6 +180,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       const d = day(body.on);
       const facts = body.facts ?? {};
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (body.verify !== undefined && typeof body.verify !== 'boolean') throw new ServiceError(400, 'bad_verification', 'verify must be true or false.');
       if (body.overrides !== undefined && body.overrides !== null && (typeof body.overrides !== 'object' || Array.isArray(body.overrides))) {
         throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
       }
@@ -197,7 +205,12 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         }
         throw error;
       }
-      return json({ id: m[1], day: d, value, unit: rule.unit, period: rule.period, ...(body.trace === true ? { trace: traceEntries } : {}), explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+      const answer = { id: m[1], day: d, value, unit: rule.unit, period: rule.period, ...(body.trace === true ? { trace: traceEntries } : {}), explanation: rules.explain(m[1], d), notice: FACTS_NOTICE };
+      if (body.verify === true) {
+        answer.calculatedValue = value;
+        answer.verification = unavailableVerification(value);
+      }
+      return json(answer, { release: r, cache: 'no-store' });
     } },
     { method: 'POST', path: '/v1/rules/{id}/trace', run: async (m, q, request) => {
       const body = await readJsonBody(request);

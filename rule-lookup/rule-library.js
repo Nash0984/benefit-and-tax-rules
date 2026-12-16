@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { solveRuleWithZ3, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
-import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today } from './rule-answers.js';
+import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
@@ -127,10 +127,11 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
     },
     /** Runs a rule on facts for a day with the same engine apps copy. Only active versions decide. */
-    evaluateRule({ id, facts = {}, on, trace = false, overrides = null } = {}) {
+    evaluateRule({ id, facts = {}, on, trace = false, overrides = null, verify = false, explainDenial = true, findCounterfactuals = true } = {}) {
       const rule = find(id);
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (typeof verify !== 'boolean') throw new ServiceError(400, 'bad_verification', 'verify must be true or false.');
       if (overrides !== null && overrides !== undefined && (typeof overrides !== 'object' || Array.isArray(overrides))) {
         throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
       }
@@ -153,7 +154,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
         }
         throw error;
       }
-      return {
+      const answer = {
         id,
         day: d,
         value,
@@ -163,6 +164,12 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
         explanation: runBook.explain(id, d),
         notice: FACTS_NOTICE,
       };
+      if (verify) {
+        const z3Result = solveRuleWithZ3(runBook, id, { facts, day: d, explainDenial, findCounterfactuals });
+        answer.calculatedValue = value;
+        answer.verification = verificationOutcome(z3Result, value);
+      }
+      return answer;
     },
     /** Runs a rule and returns the full decision trace of every rule and fact read. */
     traceRule({ id, facts = {}, on, overrides = null } = {}) {

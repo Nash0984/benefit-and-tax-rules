@@ -5,6 +5,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
+import { isZ3RuntimeAvailable } from '../rule-engine/z3-neurosymbolic.js';
 import { createAuthoringService } from '../rule-authoring/authoring-service.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { entityTag, sameEntity } from './entity-tags.js';
@@ -92,7 +93,7 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, authoring, engine, openApi, pages) {
+function routeTable(service, authoring, engine, openApi, pages, z3Available) {
   return [
     { method: 'GET', path: '/healthz', run: () => {
       const rel = service.release();
@@ -101,7 +102,11 @@ function routeTable(service, authoring, engine, openApi, pages) {
       }
       return { ok: true, version: rel.version, rules: rel.rules, versions: rel.versions };
     } },
-    { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({ ...service.release(), endpoints: routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`) }) },
+    { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({
+      ...service.release(),
+      capabilities: { ruleCalculation: { optionalZ3Verification: { available: z3Available, ...(!z3Available ? { reasonCode: 'Z3_RUNTIME_UNAVAILABLE' } : {}) } } },
+      endpoints: routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`),
+    }) },
     { method: 'GET', path: '/v1/openapi.json', run: () => openApi },
     { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
     { method: 'GET', path: '/v1/jurisdictions', run: () => service.listJurisdictions() },
@@ -117,7 +122,11 @@ function routeTable(service, authoring, engine, openApi, pages) {
     { method: 'GET', path: '/v1/rules/{id}/explain', run: (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined }) },
     { method: 'POST', path: '/v1/rules/{id}/evaluate', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
-      return service.evaluateRule({ id: m[1], facts: body.facts, on: body.on, trace: body.trace === true, overrides: body.overrides ?? null });
+      return service.evaluateRule({
+        id: m[1], facts: body.facts, on: body.on, trace: body.trace === true,
+        overrides: body.overrides ?? null, verify: body.verify === undefined ? false : body.verify,
+        explainDenial: body.explainDenial !== false, findCounterfactuals: body.findCounterfactuals !== false,
+      });
     } },
     { method: 'POST', path: '/v1/rules/{id}/trace', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
@@ -189,11 +198,12 @@ function routeTable(service, authoring, engine, openApi, pages) {
 }
 
 export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, onRuleActivated = null } = {}) {
+  const z3Available = isZ3RuntimeAvailable();
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
   const authoring = createAuthoringService({ ruleService: service, root, ...(authoringStorageDir ? { storageDir: authoringStorageDir } : {}), onRuleActivated });
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
-  const routes = routeTable(service, authoring, engine, buildOpenApiDocument({ version }), pages);
+  const routes = routeTable(service, authoring, engine, buildOpenApiDocument({ version }), pages, z3Available);
   const emitLog = typeof log === 'function' ? log : null;
   const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
   const server = createServer(async (req, res) => {

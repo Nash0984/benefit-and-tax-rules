@@ -12,6 +12,9 @@ Status 400. `actor` or `author` must include a non-empty staff `id`, `name`, and
 ## bad_body
 Status 400. The body of an evaluate request must be a JSON object, not `null`, a list or a string.
 
+## bad_verification
+Status 400. `verify` must be `true` or `false`.
+
 ## bad_jurisdiction
 Status 400. `jurisdiction` must be a non-empty ID or explicit alias; URL path aliases must be properly encoded.
 

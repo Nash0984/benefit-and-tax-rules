@@ -61,6 +61,8 @@ test('published Worker serves the dashboard and its browser-prefixed assets with
 test('http api worker: unversioned routes give the same answers as the HTTP API over the checkout', async () => {
   const index = await read('/v1');
   assert.equal(index.status, 200);
+  assert.equal(index.body.capabilities.ruleCalculation.optionalZ3Verification.available, false);
+  assert.equal(index.body.capabilities.ruleCalculation.optionalZ3Verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
   for (const key of ['rules', 'versions', 'programs', 'jurisdictions', 'facts']) assert.equal(index.body[key], service.release()[key]);
   assert.equal(index.body.commit, NEWER);
   assert.equal(index.headers.get('rules-release-commit'), NEWER);
@@ -79,6 +81,19 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(evaluated.status, 200);
   assert.deepEqual(await evaluated.json(), service.evaluateRule({ id: TEST, facts: FACTS, on: '2026-12-11' }));
   assert.equal(evaluated.headers.get('access-control-allow-origin'), null);
+  const checked = await api.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ facts: FACTS, on: '2026-12-11', verify: true }),
+  }));
+  const checkedBody = await checked.json();
+  assert.equal(checked.status, 200);
+  assert.equal(checkedBody.calculatedValue, true);
+  assert.equal(checkedBody.verification.status, 'unavailable');
+  assert.equal(checkedBody.verification.reasonCode, 'Z3_RUNTIME_UNAVAILABLE');
+  assert.equal(checkedBody.verification.z3Value, null);
+  assert.equal(checkedBody.verification.uniqueness, 'not_checked');
+  assert.equal(checkedBody.verification.enginesAgree, null);
   assert.deepEqual((await read('/v1/decisions')).body, service.listProgramDecisions());
   assert.deepEqual(
     (await read(`/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`)).body,

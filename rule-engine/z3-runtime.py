@@ -81,7 +81,13 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
     solver.from_string(base_smt)
     status = str(solver.check())
     if status != "sat":
-        return {"status": status, "uniqueness": None, "value": None, "solverVersion": version}
+        return {
+            "status": status,
+            "reason": solver.reason_unknown() if status == "unknown" else None,
+            "uniqueness": None,
+            "value": None,
+            "solverVersion": version,
+        }
 
     value = extract_model_value(solver.model(), result_symbol, result_sort)
     if value is None:
@@ -93,6 +99,7 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
     lit = smt_literal(value, result_sort)
     uniq_solver.from_string(f"{base_smt}\n(assert (not (= {result_symbol} {lit})))")
     uniqueness = str(uniq_solver.check())
+    uniqueness_reason = uniq_solver.reason_unknown() if uniqueness == "unknown" else None
 
     because = None
     counterfactuals: list[dict[str, Any]] = []
@@ -169,6 +176,7 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
         "status": status,
         "value": value,
         "uniqueness": uniqueness,
+        "uniquenessReason": uniqueness_reason,
         "because": because,
         "counterfactuals": counterfactuals,
         "solverVersion": version,

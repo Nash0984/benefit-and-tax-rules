@@ -34,7 +34,7 @@ const PUBLISHED_RELEASE_PATHS = {
   } },
 };
 
-/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds server-side Z3 verification routes. */
+/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds local-only runtime and authoring routes. */
 export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases }) {
   const document = {
     openapi: '3.1.0',
@@ -43,7 +43,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       version,
       description: 'Read-only access to dated benefit and tax rules, with the exact legal quotes behind each version, and a way to run a rule on facts for a day. '
         + 'Every answer carries the release version in the Rules-Release-Version header. Every successful GET answer carries an ETag: send it back in If-None-Match and an unchanged answer comes back as 304 with no body. Every error carries a code and a docs_url. A rule has one version in force on a given day, and only active versions decide outcomes. '
-        + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service.',
+        + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service. POST /v1/rules/{id}/evaluate calculates by default; set verify: true to request an independent Z3 check where available. The check evaluates encoded rule logic and supplied facts, not the rule\'s legal sources.',
     },
     servers: [{ url: '/' }],
     tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, ...(runtimeZ3 ? [{ name: 'Authoring' }] : []), { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
@@ -104,7 +104,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       '/v1/rules/{id}/evaluate': {
         post: {
           tags: ['Rules'], summary: 'Run a rule on facts for a day', operationId: 'evaluateRule',
-          description: 'Runs the rule with the shared engine. Money is whole cents. Accepts optional trace (boolean) and overrides (temporary reform map).',
+          description: 'Runs the rule with the shared engine. Money is whole cents. Accepts optional trace (boolean), overrides (temporary reform map), and verify (boolean, default false). When verify is true, this same route adds the independent Z3 result, uniqueness, and engine-agreement status. Facts are sent to this service for calculation and checking. Z3 checks encoded rule logic and supplied facts; it does not independently read legal sources. The published Worker reports verification as unavailable.',
           parameters: [RULE_ID],
           requestBody: { required: false, content: { 'application/json': { schema: ref('EvaluateRequest') } } },
           responses: { 200: json(ref('EvaluationResult'), 'The rule\'s value.'), ...errors(400, 404, 413, 415, 422) },
@@ -115,7 +115,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           tags: ['Rules'], summary: 'Run a rule and return its full decision trace', operationId: 'traceRule',
           description: 'Runs the rule and returns every rule, version, lifecycle status, legal citation, and fact read along the decision path.',
           parameters: [RULE_ID],
-          requestBody: { required: false, content: { 'application/json': { schema: ref('EvaluateRequest') } } },
+          requestBody: { required: false, content: { 'application/json': { schema: ref('TraceRequest') } } },
           responses: { 200: json(ref('EvaluationResult'), 'The rule\'s value and decision trace.'), ...errors(400, 404, 413, 415, 422) },
         },
       },
@@ -132,7 +132,8 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         '/v1/rules/{id}/verify': {
           post: {
             tags: ['Rules'], summary: 'Verify a rule outcome with the neurosymbolic Z3 runtime solver', operationId: 'verifyRule',
-            description: 'Compiles the rule closure to SMT-LIB 2, proves uniqueness in Z3, cross-checks JavaScript, and returns a SHA-256 proof digest, attested quote hashes, unsat-core denial explanations, and minimal symbolic counterfactuals.',
+            deprecated: true,
+            description: 'Compatibility route for existing callers. New callers should use POST /v1/rules/{id}/evaluate with verify: true, which returns the calculated result and the verification result together. This route remains available locally for compatibility. Z3 checks encoded rule logic and supplied facts; it does not independently read legal sources.',
             parameters: [RULE_ID],
             requestBody: { required: false, content: { 'application/json': { schema: { type: 'object', properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, overrides: { type: 'object' }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } } } } } },
             responses: { 200: json({ type: 'object' }, 'The Z3 symbolic proof result.'), ...errors(400, 404, 413, 415, 422) },
@@ -255,7 +256,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         Error: { type: 'object', required: ['error'], properties: { error: { type: 'object', required: ['code', 'message', 'docs_url'], properties: { code: { type: 'string', description: 'A stable code. Branch on this, not on the message.' }, message: { type: 'string' }, docs_url: { type: 'string', format: 'uri', description: 'A link to the paragraph of http-api/error-codes.md that explains the code.' } } } } },
         Release: { type: 'object', required: ['name', 'version', 'rules', 'versions', 'programs', 'jurisdictions', 'facts', 'today', 'endpoints'], properties: {
           name: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'], description: 'The GitHub repository the rules live in, as owner/name.' }, rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' },
-          today: { type: 'string', format: 'date' }, endpoints: { type: 'array', items: { type: 'string' } } } },
+          today: { type: 'string', format: 'date' }, capabilities: { type: 'object', properties: { ruleCalculation: { type: 'object', properties: { optionalZ3Verification: { type: 'object', required: ['available'], properties: { available: { type: 'boolean' }, reasonCode: { type: 'string' } } } } } } }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
         Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs', 'aliases'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } }, aliases: { type: 'array', items: { type: 'string' }, description: 'Explicit aliases accepted case-insensitively by program-decision routes.' } } },
         ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'ruleId', 'limitations'], properties: {
@@ -291,9 +292,35 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         RuleExplanation: { type: 'object', required: ['id', 'title', 'versionFrom', 'inForceFrom', 'status', 'sources'], properties: {
           id: { type: 'string' }, title: { type: 'string' }, statement: { type: ['string', 'null'] }, versionFrom: { type: 'string', format: 'date' }, inForceFrom: { type: 'string', format: 'date', description: 'The latest start day among this rule and every rule it reads.' },
           status: { type: 'string', enum: ['draft', 'active', 'retired'], description: 'Lifecycle status of the version in force.' }, sources: { type: 'array', items: ref('RuleSource') } } },
-        EvaluateRequest: { type: 'object', properties: { facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } }, on: { type: 'string', format: 'date' } } },
+        EvaluateRequest: { type: 'object', properties: {
+          facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
+          on: { type: 'string', format: 'date' },
+          trace: { type: 'boolean', description: 'Include the full decision trace.' },
+          overrides: { type: 'object', description: 'Temporary rule overrides for what-if testing.' },
+          verify: { type: 'boolean', default: false, description: 'Request an independent Z3 check. This sends facts to the service. The published Worker reports unavailable.' },
+          explainDenial: { type: 'boolean', default: true },
+          findCounterfactuals: { type: 'boolean', default: true },
+        } },
+        TraceRequest: { type: 'object', properties: {
+          facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
+          on: { type: 'string', format: 'date' },
+          overrides: { type: 'object', description: 'Temporary rule overrides for what-if testing.' },
+        } },
+        VerificationResult: { type: 'object', required: ['requested', 'status', 'calculatedValue', 'z3Value', 'uniqueness', 'enginesAgree', 'reasonCode', 'message', 'result'], properties: {
+          requested: { const: true },
+          status: { type: 'string', enum: ['verified', 'disagreement', 'unsupported', 'timeout', 'unavailable', 'unresolved'] },
+          calculatedValue: { description: 'The ordinary rule-engine result.' },
+          z3Value: { description: 'The Z3 result, or null when no result was confirmed.' },
+          uniqueness: { type: 'string', enum: ['proven', 'not_proven', 'not_checked'] },
+          enginesAgree: { type: ['boolean', 'null'] },
+          reasonCode: { type: ['string', 'null'] },
+          message: { type: 'string' },
+          result: { type: ['object', 'null'], description: 'The full Z3 verification response, or null when the runtime is unavailable.' },
+        } },
         EvaluationResult: { type: 'object', required: ['id', 'day', 'value', 'unit', 'period', 'explanation', 'notice'], properties: {
           id: { type: 'string' }, day: { type: 'string', format: 'date' }, value: { description: 'The rule\'s value. Its type follows the rule\'s unit.', oneOf: [{ type: 'number' }, { type: 'boolean' }, { type: 'string' }, { type: 'object', additionalProperties: { type: 'number' } }] },
+          calculatedValue: { description: 'Present when verify is true; the ordinary rule-engine result.' },
+          verification: ref('VerificationResult'),
           unit: { type: 'string' }, period: { type: 'string' }, explanation: ref('RuleExplanation'), notice: { type: 'string', description: 'A reminder that the facts sent reach this service.' } } },
         PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
           commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },

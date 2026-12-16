@@ -59,10 +59,10 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |
 | `GET /v1/rules/{id}?on=YYYY-MM-DD` | `get_rule` | The whole record with every dated version and legal quote, the version in force that day, and the rule's file path |
 | `GET /v1/rules/{id}/explain?on=` | `explain_rule` | Title, plain statement, lifecycle status, effective dates, and linked legal sources that day |
-| `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value for the facts, run by `rule-engine/rule-book.js`; only active versions decide |
+| `POST /v1/rules/{id}/evaluate` with `{"facts": {}, "on": ""}` | `evaluate_rule` | The rule's value; set `verify: true` for an optional Z3 check in the same response |
 | `POST /v1/rules/{id}/trace` | `trace_rule` | Full decision trace of every rule, version, legal citation, and fact read |
 | `POST /v1/rules/{id}/flip-point` | `flip_point_rule` | Smallest upward and downward change in one numeric fact that flips the outcome |
-| `POST /v1/rules/{id}/verify` | `verify_rule_z3` | Neurosymbolic Z3 runtime proof, denial unsat-core, and minimal symbolic counterfactuals |
+| `POST /v1/rules/{id}/verify` (local compatibility alias) | `verify_rule_z3` (compatibility tool) | Existing callers can migrate to `evaluate` with `verify: true`; the published Worker does not expose this legacy route |
 | `POST /v1/verify-explanation` | `verify_explanation` | AI explanation grounding gate backed by a Z3 proof and attested legal quotes |
 | `POST /v1/microsimulation/income-sweep` | `simulate_income_sweep` | Sweep monthly cents across selected rules. `incomeFactPeriods` maps each changing fact to `month` or `year`; annual inputs receive 12 times the monthly amount. |
 | `POST /v1/microsimulation/caseload` | `simulate_caseload` | Compare selected rules across weighted households and temporary rule overrides. |
@@ -70,6 +70,10 @@ MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", 
 | `GET /v1/openapi.json` | | The OpenAPI 3.1 description of every route, built from the release version and checked against the routes by a test |
 
 Decision routes use explicit, case-insensitive jurisdiction IDs and aliases listed by `GET /v1/jurisdictions`; they do not guess parent/child matches. The full decision catalog lists every program against every jurisdiction, including unsupported combinations. Registered decision roots are marked partial and include their limits. Missing facts are returned as `requiredFacts`; a result is never an official agency determination.
+
+`POST /v1/rules/{id}/evaluate` calculates normally unless `verify: true` is supplied. The optional response includes `calculatedValue`, `verification.z3Value`, `verification.uniqueness`, and `verification.enginesAgree`. Unsupported logic, timeouts, unavailable runtimes, and disagreements have explicit statuses; a requested check never silently appears successful. `GET /v1` reports whether the deployment has Z3 available. The local HTTP API can run Z3; the published Cloudflare Worker reports it unavailable and returns that status if `verify: true` is requested. The check evaluates encoded rule logic and submitted facts; it does not independently read or validate legal sources.
+
+The rule browser loads rule and catalog data with GET requests only. It calculates entered facts in the browser by default. Selecting the independent check and pressing **Calculate this rule** sends those values to the current service; loading the page alone never sends entered facts. When the check is unavailable, the browser disables that option.
 
 ### Public dashboard and browser tools
 

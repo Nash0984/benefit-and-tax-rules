@@ -252,7 +252,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(badDate.body.error.code, 'bad_day');
 
     // Missing facts returns 422 with sorted missingFacts array
-    const missing = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', { facts: {}, on: '2026-03-01' });
+    const missing = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', { facts: {}, on: '2026-03-01', verify: true });
     assert.equal(missing.status, 422);
     assert.deepEqual(missing.body.error.missingFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
 
@@ -276,16 +276,30 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(fp.body.down.value, 195000);
     assert.equal(fp.body.down.to, true);
 
-    // Neurosymbolic Z3 verify + proof-attested explanation grounding gate
+    // One calculation route returns both the ordinary result and optional Z3 outcome.
+    const unified = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
+      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      on: '2026-03-01',
+      verify: true,
+    });
+    assert.equal(unified.status, 200);
+    assert.equal(unified.body.value, false);
+    assert.equal(unified.body.calculatedValue, false);
+    assert.equal(unified.body.verification.status, 'verified');
+    assert.equal(unified.body.verification.z3Value, false);
+    assert.equal(unified.body.verification.uniqueness, 'proven');
+    assert.equal(unified.body.verification.enginesAgree, true);
+    assert.equal(unified.body.verification.result.solver.uniqueness, 'unsat');
+    assert.ok(unified.body.verification.result.solver.because.facts.includes('monthlyGrossIncome'));
+
+    // Existing callers can continue to use the documented compatibility route.
     const verified = await post('/v1/rules/fr-al-snap-gross-income-130fpl/verify', {
       facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
       on: '2026-03-01',
     });
     assert.equal(verified.status, 200);
     assert.equal(verified.body.status, 'resolved');
-    assert.equal(verified.body.solver.uniqueness, 'unsat');
     assert.equal(verified.body.jsAgreement, true);
-    assert.ok(verified.body.solver.because.facts.includes('monthlyGrossIncome'));
 
     const gated = await post('/v1/verify-explanation', {
       explanation: 'Gross income exceeds 130% FPL.',
@@ -367,6 +381,9 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
     const spec = await response.json();
     assert.equal(spec.openapi, '3.1.0');
     assert.equal(spec.info.version, service.release().version);
+    assert.equal(spec.paths['/v1/rules/{id}/verify'].post.deprecated, true);
+    assert.equal(spec.paths['/v1/rules/{id}/evaluate'].post.requestBody.content['application/json'].schema.$ref, '#/components/schemas/EvaluateRequest');
+    assert.equal(spec.components.schemas.EvaluateRequest.properties.verify.default, false);
     const documented = Object.entries(spec.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`));
     assert.deepEqual(documented.sort(), [...server.routes].sort());
     const ids = Object.values(spec.paths).flatMap((item) => Object.values(item).map((operation) => operation.operationId));

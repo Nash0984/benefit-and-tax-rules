@@ -1,5 +1,4 @@
-// Opt-in client and response formatter for server-side Z3 neurosymbolic verification (/v1/rules/{id}/verify).
-// Kept separate from rule-browser.js so on-device browser evaluation remains strictly GET-only.
+// Opt-in client for the unified calculation route. It is called only after the visitor submits the rule form.
 
 export function formatCounterfactual(item) {
   const deltaText = typeof item.delta === 'number' && Number.isFinite(item.delta)
@@ -39,14 +38,14 @@ export function summarizeZ3Result(result) {
 }
 
 export async function verifyRuleWithServer(ruleId, { facts, on }) {
-  const address = new URL(`/v1/rules/${encodeURIComponent(ruleId)}/verify`, location.origin);
+  const address = new URL(`/v1/rules/${encodeURIComponent(ruleId)}/evaluate`, location.origin);
   if (address.origin !== location.origin || !address.pathname.startsWith('/v1/')) {
     throw new Error('Verification only posts to this service.');
   }
   const response = await fetch(address, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ facts, on }),
+    body: JSON.stringify({ facts, on, verify: true, trace: true }),
   });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) throw new Error(body.error?.message ?? `The service answered ${response.status}.`);

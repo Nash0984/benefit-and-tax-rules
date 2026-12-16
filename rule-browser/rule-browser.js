@@ -1,6 +1,6 @@
 // Rules Jawn workbench: search rules across programs and jurisdictions, inspect dated history and legal citations,
-// run rules locally in the browser with full decision traces (/v1/engine.js), optionally verify with Z3 on this
-// service, inspect release/suite status, and open the specialist microsimulation view.
+// calculate rules locally by default, optionally request an independent server-side Z3 check, inspect release/suite
+// status, and open the specialist microsimulation view.
 // All text from the service is added with textContent, never as HTML, and only http/https links are clickable.
 import { RuleBook } from '/v1/engine.js';
 import { buildMicrosimulationView } from './microsimulation-view.js';
@@ -169,9 +169,9 @@ async function renderRelease(current) {
     ['Rule inputs', rel.facts.toLocaleString('en-US')],
   ];
   const integrationRows = [
-    ['Local HTTP API', 'GET /v1/*, POST /v1/rules/{id}/evaluate, /trace, /flip-point, /verify', 'RuleBook + Z3 automated rule-checking engine (a solver that checks whether rule logic supports a result)'],
+    ['Local HTTP API', 'POST /v1/rules/{id}/evaluate (verify: true enables Z3)', 'RuleBook calculation with an optional independent check; facts are sent only when the route is called'],
     ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and automated rule-checking engine exposed to AI assistants'],
-    ['Published Cloudflare Worker', 'GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'SHA-256 verified rule packs for browser and edge consumers'],
+    ['Published Cloudflare Worker', 'POST /v1/rules/{id}/evaluate; GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'Rule calculation is available; optional Z3 verification is reported unavailable'],
     ['Pinned consumer releases', 'rules/ + rule-engine/rule-book.js + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
   ];
   const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
@@ -249,34 +249,37 @@ function renderTrace(trace) {
         el('td', {}, (step.sources ?? []).map((s) => s.citation).join('; ') || 'None')))))));
 }
 
-function tryThisRule(rule, day, closure, factCatalog) {
+function tryThisRule(rule, day, closure, factCatalog, z3Available) {
   const out = el('div', { id: 'try-result', 'aria-live': 'polite' });
-  const z3Out = el('div', { id: 'z3-result', 'aria-live': 'polite' });
+  const checkOut = el('div', { id: 'calculation-check-result', 'aria-live': 'polite' });
   const inputs = closure.facts.map((fact) => {
     const unit = factCatalog.get(fact)?.unit;
     return el('div', {}, el('label', { class: 'usa-label', for: `fact-${fact}` }, fact, unit && unit !== 'unspecified' ? ` (${unit})` : ''),
       el('input', { class: 'usa-input', id: `fact-${fact}`, name: fact, type: 'text', autocomplete: 'off' }));
   });
   const readFacts = () => Object.fromEntries([...new FormData(form)].filter(([, value]) => value.trim() !== '').map(([name, value]) => [name, parseFact(value)]));
-  const z3Button = el('button', {
-    class: 'usa-button usa-button--outline',
-    type: 'button',
-    onclick: async () => {
-      z3Button.disabled = true;
-      z3Out.replaceChildren(el('p', {}, 'Checking the rule with an automated verification service...'));
-      try {
-        const verified = await verifyRuleWithServer(rule.id, { facts: readFacts(), on: day });
-        z3Out.replaceChildren(renderRuleVerification(verified, rule.unit, formatValue));
-      } catch (error) {
-        z3Out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
-      } finally {
-        z3Button.disabled = false;
-      }
-    },
-  }, 'Check rule consistency (sends values to service)');
   const form = el('form', { class: 'usa-form rule-facts', onsubmit: (event) => {
     event.preventDefault();
     const facts = readFacts();
+    const requestVerification = verifyInput.checked;
+    calculateButton.disabled = true;
+    out.replaceChildren();
+    checkOut.replaceChildren();
+    if (requestVerification) {
+      out.replaceChildren(el('p', {}, 'Calculating and checking the rule on this service...'));
+      void verifyRuleWithServer(rule.id, { facts, on: day }).then((answer) => {
+        out.replaceChildren(
+          el('p', {}, 'On ', day, ' the rule gives:'),
+          el('p', { class: 'rule-result' }, formatValue(answer.calculatedValue, rule.unit)),
+          typeof answer.calculatedValue === 'object' && answer.calculatedValue !== null ? el('pre', { class: 'rule-json' }, JSON.stringify(answer.calculatedValue, null, 2)) : '',
+          renderTrace(answer.trace),
+        );
+        checkOut.replaceChildren(renderRuleVerification(answer, rule.unit, formatValue));
+      }).catch((error) => {
+        out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
+      }).finally(() => { calculateButton.disabled = false; });
+      return;
+    }
     try {
       const { value, trace } = new RuleBook(closure.records).trace(rule.id, facts, day);
       out.replaceChildren(
@@ -288,11 +291,22 @@ function tryThisRule(rule, day, closure, factCatalog) {
     } catch (error) {
       out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
     }
-  } }, inputs, el('div', { class: 'sim-exports' }, el('button', { class: 'usa-button', type: 'submit' }, closure.facts.length > 0 ? 'Run in browser' : 'Show value'), z3Button));
-  return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Try and verify this rule'),
+    calculateButton.disabled = false;
+  } }, inputs);
+  const verifyInput = el('input', { class: 'usa-checkbox__input', id: 'request-z3-check', type: 'checkbox', disabled: !z3Available });
+  const verifyControl = el('div', { class: 'usa-checkbox' },
+    verifyInput,
+    el('label', { class: 'usa-checkbox__label', for: 'request-z3-check' }, 'Send entered values for an independent rule check'));
+  const calculateButton = el('button', { class: 'usa-button', type: 'submit' }, 'Calculate this rule');
+  form.append(verifyControl, el('p', { class: 'font-body-2xs' },
+    z3Available
+      ? 'The check runs only after you select this option and calculate. It checks the encoded rule logic and supplied values, not the legal sources.'
+      : 'This service does not offer the independent check. Values stay in this browser when you calculate.'));
+  form.append(el('div', { class: 'sim-exports' }, calculateButton));
+  return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Calculate this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. "Run in browser" evaluates on this device and shows the rule trace. "Check rule consistency" sends the entered values to this service for an independent automated check. Money is in whole cents.'))),
-    form, out, z3Out);
+      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. Loading this page does not send your entered values; calculation stays on this device unless you select the independent check and press Calculate this rule. That option sends the values to this service. Money is in whole cents.'))),
+    form, out, checkOut);
 }
 
 function versionRow(version, index, inForce, unit) {
@@ -313,7 +327,7 @@ function versionRow(version, index, inForce, unit) {
 async function renderRule(id, params, current) {
   setActiveNav('search');
   const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
-  const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs()]);
+  const [{ rule, inForceVersion }, { facts: factCatalog }, rel] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs(), loadRelease()]);
   if (!current()) return;
   const dateForm = el('form', { class: 'usa-form', onsubmit: (event) => {
     event.preventDefault();
@@ -351,7 +365,7 @@ async function renderRule(id, params, current) {
     app.append(holder);
     try {
       const closure = await readClosure(id, day);
-      if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog));
+      if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog, rel.capabilities?.ruleCalculation?.optionalZ3Verification?.available === true));
     } catch (error) { if (current()) holder.replaceChildren(el('p', {}, error.message)); }
   }
 }

@@ -8,17 +8,21 @@ import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
 import { renderRuleVerification } from './verification-view.js';
+import { verificationOutcome } from '../rule-lookup/rule-answers.js';
 import { summarizeZ3Result } from './z3-verify-client.js';
 
 const service = loadRuleService();
 
 async function withLiveServer(fn) {
-  const server = createApi(service);
+  const requests = [];
+  const server = createApi(service, { log: (entry) => {
+    if (entry.event === 'http_request') requests.push({ method: entry.method, path: entry.path });
+  } });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
-    return await fn(base);
+    return await fn(base, requests);
   } finally {
     server.close();
     server.closeAllConnections();
@@ -170,6 +174,20 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
     assert.match(verification.textContent, /Conditions behind this result/u);
     assert.doesNotMatch(verification.textContent, /\bZ3\b|unsat-core|neurosymbolic|SMT-LIB/u);
 
+    const disagreement = renderRuleVerification({
+      verification: verificationOutcome({
+        status: 'resolved',
+        value: false,
+        jsAgreement: false,
+        solver: { uniqueness: 'unsat', proofVerified: true, counterfactuals: [] },
+      }, true),
+    }, 'boolean', (value) => value ? 'Yes' : 'No');
+    assert.match(disagreement.textContent, /Calculated result/u);
+    assert.match(disagreement.textContent, /Independent Z3 result/u);
+    assert.match(disagreement.textContent, /Engine agreement/u);
+    assert.match(disagreement.textContent, /disagreement/u);
+    assert.match(disagreement.textContent, /No/u);
+
     const specialist = buildMicrosimulationView('2026-12-16');
     assert.match(specialist.textContent, /Specialist policy analysis/u);
     assert.match(specialist.textContent, /not an official agency decision/u);
@@ -203,8 +221,8 @@ test('Workflow 2 (Policy researcher / caseworker): drill down from dashboard int
   });
 });
 
-test('Workflow 3 (On-device browser evaluation & Z3 verification): run rule locally with zero facts sent, then verify with Z3', async () => {
-  await withLiveServer(async (base) => {
+test('Workflow 3 (On-device calculation and optional check): calculate locally by default, then opt in through the same route', async () => {
+  await withLiveServer(async (base, requests) => {
     const ruleId = 'snap-abawd-medically-unfit-exception';
     const day = '2026-10-15';
 
@@ -234,10 +252,15 @@ test('Workflow 3 (On-device browser evaluation & Z3 verification): run rule loca
     const localApproved = book.trace(ruleId, approvedFacts, day);
     assert.equal(localApproved.value, true);
     assert.ok(localApproved.trace.length > 0);
+    assert.ok(requests.every(({ method }) => method === 'GET'), 'rule loading and local calculation send no fact-bearing POST');
 
-    // Explicit "Verify with Z3" action for both approved and denied cases.
-    const z3ApprovedRaw = await postJson(base, `/v1/rules/${encodeURIComponent(ruleId)}/verify`, { facts: approvedFacts, on: day });
-    const z3Approved = summarizeZ3Result(z3ApprovedRaw);
+    // No facts were sent during the preceding GET reads and local calculation.
+    const z3ApprovedRaw = await postJson(base, `/v1/rules/${encodeURIComponent(ruleId)}/evaluate`, { facts: approvedFacts, on: day, verify: true, trace: true });
+    const z3Approved = summarizeZ3Result(z3ApprovedRaw.verification.result);
+    assert.equal(z3ApprovedRaw.calculatedValue, localApproved.value);
+    assert.equal(z3ApprovedRaw.verification.status, 'verified');
+    assert.equal(requests.filter(({ method }) => method === 'POST').length, 1);
+    assert.ok(requests.some(({ method, path }) => method === 'POST' && path === '/v1/rules/{id}/evaluate'));
     assert.equal(z3Approved.resolved, true);
     assert.equal(z3Approved.value, true);
     assert.equal(z3Approved.uniquenessProven, true);
@@ -248,8 +271,8 @@ test('Workflow 3 (On-device browser evaluation & Z3 verification): run rule loca
       obviouslyUnfitPerStateAgency: false,
       hasMedicalPersonnelStatementOfUnfitness: false,
     };
-    const z3DeniedRaw = await postJson(base, `/v1/rules/${encodeURIComponent(ruleId)}/verify`, { facts: deniedFacts, on: day });
-    const z3Denied = summarizeZ3Result(z3DeniedRaw);
+    const z3DeniedRaw = await postJson(base, `/v1/rules/${encodeURIComponent(ruleId)}/evaluate`, { facts: deniedFacts, on: day, verify: true });
+    const z3Denied = summarizeZ3Result(z3DeniedRaw.verification.result);
     assert.equal(z3Denied.resolved, true);
     assert.equal(z3Denied.value, false);
     assert.ok(z3Denied.becauseFacts.length > 0, 'denial includes unsat-core facts');
