@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { once } from 'node:events';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createApi } from '../http-api/server.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { verificationOutcome } from '../rule-lookup/rule-answers.js';
@@ -77,6 +80,85 @@ function withDomHarness(fn) {
   } finally {
     globalThis.document = prevDoc;
     globalThis.Node = prevNode;
+  }
+}
+
+async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
+  class FakeNode {
+    constructor(tag) {
+      this.tagName = tag.toLowerCase();
+      this.attrs = new Map();
+      this.children = [];
+      this.className = '';
+      this.disabled = false;
+    }
+    setAttribute(name, value) {
+      if (name === 'class') this.className = String(value);
+      else this.attrs.set(name, String(value));
+      if (name === 'disabled') this.disabled = true;
+    }
+    getAttribute(name) {
+      return name === 'class' ? this.className : (this.attrs.get(name) ?? null);
+    }
+    addEventListener() {}
+    append(...items) { this.children.push(...items); }
+    replaceChildren(...items) { this.children = []; this.append(...items); }
+    focus() {}
+    querySelector(selector) {
+      return selector === 'h1' ? this.findAll((node) => node.tagName === 'h1')[0] ?? null : null;
+    }
+    get textContent() {
+      return this.children.map((child) => child instanceof FakeNode ? child.textContent : String(child)).join('');
+    }
+    findAll(predicate, acc = []) {
+      if (predicate(this)) acc.push(this);
+      for (const child of this.children) if (child instanceof FakeNode) child.findAll(predicate, acc);
+      return acc;
+    }
+  }
+  const app = new FakeNode('main');
+  const previous = {
+    document: globalThis.document,
+    Node: globalThis.Node,
+    location: globalThis.location,
+    fetch: globalThis.fetch,
+    addEventListener: globalThis.addEventListener,
+  };
+  globalThis.Node = FakeNode;
+  globalThis.document = {
+    createElement: (tag) => new FakeNode(tag),
+    getElementById: () => app,
+    querySelector: (selector) => selector === '#app' ? app : null,
+    querySelectorAll: () => [],
+  };
+  globalThis.location = { origin, hash };
+  globalThis.fetch = fetcher;
+  globalThis.addEventListener = () => {};
+
+  const cleanup = () => {
+    globalThis.document = previous.document;
+    globalThis.Node = previous.Node;
+    globalThis.location = previous.location;
+    globalThis.fetch = previous.fetch;
+    if (previous.addEventListener === undefined) delete globalThis.addEventListener;
+    else globalThis.addEventListener = previous.addEventListener;
+  };
+  try {
+    const sourcePath = fileURLToPath(new URL('./rule-browser.js', import.meta.url));
+    const root = dirname(sourcePath);
+    const source = await readFile(sourcePath, 'utf8');
+    const runnable = source.replace(/from '([^']+)'/gu, (_match, specifier) => {
+      const target = specifier === '/v1/engine.js'
+        ? resolve(root, '../rule-engine/rule-book.js')
+        : resolve(root, specifier);
+      return `from '${pathToFileURL(target).href}'`;
+    });
+    const moduleUrl = `data:text/javascript;base64,${Buffer.from(runnable).toString('base64')}#${Math.random()}`;
+    await import(moduleUrl);
+    return { app, FakeNode, cleanup };
+  } catch (error) {
+    cleanup();
+    throw error;
   }
 }
 
@@ -263,6 +345,79 @@ test('browser check flow submits the optional check through the published evalua
     } finally {
       globalThis.fetch = previousFetch;
       globalThis.location = previousLocation;
+    }
+  });
+});
+
+test('rule details and local calculation render while check availability is delayed', async () => {
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    let resolveRelease;
+    const releaseResponse = new Promise((resolve) => { resolveRelease = resolve; });
+    const fetcher = (input, init) => {
+      const url = new URL(input, base);
+      if (url.pathname === '/v1') return releaseResponse;
+      return nativeFetch(`${base}${url.pathname}${url.search}`, init);
+    };
+    const { app, FakeNode, cleanup } = await loadRuleBrowserInDom({
+      origin: base,
+      fetcher,
+      hash: '#/rule/snap-abawd-medically-unfit-exception?on=2026-10-15',
+    });
+    const waitFor = async (predicate) => {
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        if (predicate()) return;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      assert.fail(`The rule page did not reach the expected state: ${app.textContent}`);
+    };
+    try {
+      await waitFor(() => app.textContent.includes('Calculate this rule'));
+      assert.match(app.textContent, /snap-abawd-medically-unfit-exception/u);
+      assert.match(app.textContent, /Checking whether an independent rule check is available/u);
+      const checkbox = app.findAll((node) => node.getAttribute('id') === 'request-z3-check')[0];
+      assert.ok(checkbox?.disabled, 'the check stays disabled while availability is unknown');
+
+      resolveRelease(new Response(JSON.stringify({
+        capabilities: { ruleCalculation: { optionalZ3Verification: { available: true } } },
+      }), { status: 200, headers: { 'content-type': 'application/json' } }));
+      await waitFor(() => !checkbox.disabled);
+      assert.match(app.textContent, /The check runs only after you select this option/u);
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+test('rule details and local calculation remain available when check availability fails', async () => {
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    const fetcher = (input, init) => {
+      const url = new URL(input, base);
+      if (url.pathname === '/v1') return Promise.reject(new Error('release endpoint unavailable'));
+      return nativeFetch(`${base}${url.pathname}${url.search}`, init);
+    };
+    const { app, FakeNode, cleanup } = await loadRuleBrowserInDom({
+      origin: base,
+      fetcher,
+      hash: '#/rule/snap-abawd-medically-unfit-exception?on=2026-10-15',
+    });
+    const waitFor = async (predicate) => {
+      for (let attempt = 0; attempt < 100; attempt += 1) {
+        if (predicate()) return;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      assert.fail(`The rule page did not reach the expected state: ${app.textContent}`);
+    };
+    try {
+      await waitFor(() => app.textContent.includes('Calculate this rule'));
+      await waitFor(() => app.textContent.includes('temporarily unavailable'));
+      assert.match(app.textContent, /snap-abawd-medically-unfit-exception/u);
+      const checkbox = app.findAll((node) => node.getAttribute('id') === 'request-z3-check')[0];
+      assert.ok(checkbox?.disabled, 'a failed availability request cannot enable the optional check');
+      assert.match(app.textContent, /Values stay in this browser when you calculate/u);
+    } finally {
+      cleanup();
     }
   });
 });

@@ -298,16 +298,27 @@ function tryThisRule(rule, day, closure, factCatalog, verificationCapability) {
   const verifyControl = el('div', { class: 'usa-checkbox' },
     verifyInput,
     el('label', { class: 'usa-checkbox__label', for: 'request-z3-check' }, 'Send entered values for an independent rule check'));
+  const availability = el('p', { class: 'font-body-2xs', 'aria-live': 'polite' });
+  const updateVerificationCapability = (capability) => {
+    verifyInput.disabled = capability?.available !== true;
+    if (capability === undefined) {
+      availability.replaceChildren('Checking whether an independent rule check is available. Values stay in this browser when you calculate.');
+    } else {
+      availability.replaceChildren(
+        verificationAvailabilityMessage(capability),
+        capability?.available === true ? '' : ' Values stay in this browser when you calculate.',
+      );
+    }
+  };
   const calculateButton = el('button', { class: 'usa-button', type: 'submit' }, 'Calculate this rule');
-  form.append(verifyControl, el('p', { class: 'font-body-2xs' },
-    z3Available
-      ? verificationAvailabilityMessage(verificationCapability)
-      : `${verificationAvailabilityMessage(verificationCapability)} Values stay in this browser when you calculate.`));
+  form.append(verifyControl, availability);
   form.append(el('div', { class: 'sim-exports' }, calculateButton));
-  return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Calculate this rule'),
+  updateVerificationCapability(verificationCapability);
+  const section = el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Calculate this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
       'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. Loading this page does not send your entered values; calculation stays on this device unless you select the independent check and press Calculate this rule. That option sends the values to this service and its configured solver backend. Money is in whole cents.'))),
     form, out, checkOut);
+  return { element: section, updateVerificationCapability };
 }
 
 function versionRow(version, index, inForce, unit) {
@@ -328,7 +339,16 @@ function versionRow(version, index, inForce, unit) {
 async function renderRule(id, params, current) {
   setActiveNav('search');
   const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
-  const [{ rule, inForceVersion }, { facts: factCatalog }, rel] = await Promise.all([getJson(ruleAddress(id, day)), loadCatalogs(), loadRelease()]);
+  const verificationCapability = loadRelease()
+    .then((rel) => rel.capabilities?.ruleCalculation?.optionalZ3Verification ?? {
+      available: false,
+      reasonCode: 'Z3_RUNTIME_UNAVAILABLE',
+    })
+    .catch(() => ({ available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE' }));
+  const [{ rule, inForceVersion }, { facts: factCatalog }] = await Promise.all([
+    getJson(ruleAddress(id, day)),
+    loadCatalogs(),
+  ]);
   if (!current()) return;
   const dateForm = el('form', { class: 'usa-form', onsubmit: (event) => {
     event.preventDefault();
@@ -366,7 +386,13 @@ async function renderRule(id, params, current) {
     app.append(holder);
     try {
       const closure = await readClosure(id, day);
-      if (current()) holder.replaceChildren(tryThisRule(rule, day, closure, factCatalog, rel.capabilities?.ruleCalculation?.optionalZ3Verification));
+      if (current()) {
+        const calculator = tryThisRule(rule, day, closure, factCatalog);
+        holder.replaceChildren(calculator.element);
+        void verificationCapability.then((capability) => {
+          if (current()) calculator.updateVerificationCapability(capability);
+        });
+      }
     } catch (error) { if (current()) holder.replaceChildren(el('p', {}, error.message)); }
   }
 }
