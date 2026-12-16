@@ -2,6 +2,262 @@
   "format": "program-decisions/1",
   "decisions": [
     {
+      "program": "chip",
+      "jurisdiction": "AL",
+      "ruleId": "chip.qc.renewal.income.children",
+      "limitations": [
+        "Income-band screen only, using whole monthly dollars and published family sizes 1–8 for February–December 2026. Does not determine age, residency, citizenship, insurance status, Medicaid eligibility beyond the income band, or renewal protections."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "AL",
+      "ruleId": "fr-al-medicaid-children-146fpl",
+      "limitations": [
+        "Children's income-percentage screen only; monthly MAGI and the matching monthly poverty guideline must be supplied. Published whole-dollar guidelines may differ from the exact percentage calculation. Age, household composition, residency, citizenship, other coverage groups, and renewal protections are not determined."
+      ]
+    },
+    {
+      "program": "tanf",
+      "jurisdiction": "PA",
+      "ruleId": "tanf.screen.income-under-limit.pa",
+      "limitations": [
+        "Income screening estimate only, using county allowance schedules and recent receipt status. Omits adult-care deductions, unearned-income deductions, special needs, resources, sponsor and stepparent income, sanctions, time limits, and non-income conditions. A false result does not rule out eligibility; the county assistance office decides."
+      ]
+    },
+    {
+      "program": "national-school-lunch-program",
+      "jurisdiction": "US",
+      "ruleId": "free-and-reduced-price-meals.eligibility",
+      "limitations": [
+        "Federal categorical and monthly income classification only, using guidelines beginning July 2026. Supplied household, income, location, and categorical facts are not independently verified. Does not determine school participation, application documentation, direct certification procedures, or universal free meals under state programs or school provisions."
+      ]
+    },
+    {
+      "program": "summer-ebt",
+      "jurisdiction": "US",
+      "ruleId": "summer-ebt.eligible-child",
+      "limitations": [
+        "Federal child eligibility pathways only, using guidelines beginning July 2026 for instructional year 2026–2027 and summer 2027. Jurisdiction participation is not checked. Compulsory-school-age status, qualifying enrollment during the relevant period, categorical facts, and agency approval to use Medicaid must be supplied. Certification, duplicate issuance, application timing, and benefit amounts are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "US",
+      "ruleId": "federal.eitc.credit-amount",
+      "limitations": [
+        "Tax year 2026 amount calculation only. Supplied qualifying-child count, filing status, earned income, and AGI must already use federal definitions. Eligibility requirements, including the investment-income cap, SSNs, residency, age, dependency, and separated-spouse exceptions, are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "CO",
+      "ruleId": "state-eitc.credit.co",
+      "limitations": [
+        "Tax year 2026 base credit calculation only, using a supplied federal credit. Does not determine eligibility, part-year treatment, whole-dollar rounding, or revenue-triggered percentage increases above the stored base rate."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "CT",
+      "ruleId": "state-eitc.credit.ct",
+      "limitations": [
+        "Tax year 2026 amount calculation only, using supplied federal credit and qualifying-child count. Eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "DC",
+      "ruleId": "state-eitc.credit.dc",
+      "limitations": [
+        "Tax year 2026 percentage calculation for filers with a qualifying child only, using a supplied federal credit. Does not implement the separate childless credit, eligibility, part-year treatment, or whole-dollar rounding."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "HI",
+      "ruleId": "state-eitc.credit.hi",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "IA",
+      "ruleId": "state-eitc.credit.ia",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "IL",
+      "ruleId": "state-eitc.credit.il",
+      "limitations": [
+        "Tax year 2026 percentage calculation from a supplied federal credit only; expanded state eligibility, residency, part-year treatment, and whole-dollar rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "IN",
+      "ruleId": "state-eitc.credit.in",
+      "limitations": [
+        "Tax year 2026 percentage calculation only. The supplied federal credit must be figured under Indiana's applicable federal-law conformity rules; the current federal credit is not necessarily the correct base. Eligibility, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "KS",
+      "ruleId": "state-eitc.credit.ks",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "LA",
+      "ruleId": "state-eitc.credit.la",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "MA",
+      "ruleId": "state-eitc.credit.ma",
+      "limitations": [
+        "Tax year 2026 percentage calculation from a supplied federal credit only; state eligibility extensions, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "ME",
+      "ruleId": "state-eitc.credit.me",
+      "limitations": [
+        "Tax year 2026 amount calculation from supplied federal credit and qualifying-child count only; eligibility, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "MI",
+      "ruleId": "state-eitc.credit.mi",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "MT",
+      "ruleId": "state-eitc.credit.mt",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "NE",
+      "ruleId": "state-eitc.credit.ne",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "NJ",
+      "ruleId": "state-eitc.credit.nj",
+      "limitations": [
+        "Tax year 2026 percentage calculation from a supplied federal credit only; state eligibility extensions, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "NM",
+      "ruleId": "state-eitc.credit.nm",
+      "limitations": [
+        "Tax year 2026 percentage calculation from a supplied federal credit only; state eligibility extensions, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "NY",
+      "ruleId": "state-eitc.credit.ny",
+      "limitations": [
+        "Tax year 2026 gross percentage calculation only; the required household-credit reduction and tax/refund interactions are not applied. Eligibility, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "OH",
+      "ruleId": "state-eitc.credit.oh",
+      "limitations": [
+        "Tax year 2026 gross percentage calculation only. The credit is nonrefundable but the tax-owed cap is not applied; this result is not the usable credit or refund. Eligibility, residency, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "OR",
+      "ruleId": "state-eitc.credit.or",
+      "limitations": [
+        "Tax year 2026 amount calculation from supplied federal credit and dependent-under-three status only; eligibility, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "PA",
+      "ruleId": "state-eitc.credit.pa",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "RI",
+      "ruleId": "state-eitc.credit.ri",
+      "limitations": [
+        "Tax year 2026 amount estimate from a supplied federal credit only; eligibility, residency, part-year treatment, and whole-dollar filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "SC",
+      "ruleId": "state-eitc.credit.sc",
+      "limitations": [
+        "Tax year 2026 gross percentage calculation for full-year residents only. The credit is nonrefundable but the tax-owed cap is not applied; this result is not the usable credit or refund. Eligibility, residency, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "UT",
+      "ruleId": "state-eitc.credit.ut",
+      "limitations": [
+        "Tax year 2026 gross percentage calculation only; the Utah wages-earned-income restriction and nonrefundable tax-owed cap are not applied. Eligibility, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "VA",
+      "ruleId": "state-eitc.credit.va",
+      "limitations": [
+        "Tax year 2026 refundable option calculation from a supplied federal credit only; the alternative nonrefundable credit election is not compared. Eligibility, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "VT",
+      "ruleId": "state-eitc.credit.vt",
+      "limitations": [
+        "Tax year 2026 amount calculation from supplied federal credit and qualifying-child count only; eligibility, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
+      "program": "earned-income-tax-credit",
+      "jurisdiction": "WI",
+      "ruleId": "state-eitc.credit.wi",
+      "limitations": [
+        "Tax year 2026 amount calculation from supplied federal credit and qualifying-child count only; eligibility, residency, part-year treatment, and filing rounding are not determined."
+      ]
+    },
+    {
       "program": "child-care-assistance-ccdf",
       "jurisdiction": "US",
       "ruleId": "fr-us-ccdf-overall-eligible-gate",

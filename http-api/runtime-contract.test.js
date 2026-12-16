@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
+import { readFileSync } from 'node:fs';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { solveRuleWithZ3 } from '../rule-engine/z3-neurosymbolic.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
@@ -71,6 +72,27 @@ test('runtime contract: HTTP, MCP, and the published Worker return the same prog
   const facts = { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true };
   const input = { program: 'child-care-assistance-ccdf', jurisdiction: 'United States', facts, on: '2026-12-15' };
   try {
+    const register = JSON.parse(readFileSync(new URL('../catalogs/decision-rules.json', import.meta.url), 'utf8'));
+    for (const decision of register.decisions) {
+      const { rule } = service.getRule({ id: decision.ruleId });
+      for (const example of rule.tests) {
+        const args = { program: decision.program, jurisdiction: decision.jurisdiction, facts: example.facts, on: example.on };
+        const path = `/v1/decisions/${args.program}/${args.jurisdiction}/evaluate`;
+        const options = {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ facts: args.facts, on: args.on }),
+        };
+        const expected = service.evaluateProgramDecision(args);
+        assert.deepEqual((await (await fetch(`${base}${path}`, options)).json()), expected, `${rule.id}: HTTP`);
+        assert.deepEqual((await (await worker.answer(new Request(`https://worker.test${path}`, options))).json()),
+          expected, `${rule.id}: published Worker`);
+        const mcpResult = mcp.handleMessage({
+          jsonrpc: '2.0', id: 9, method: 'tools/call',
+          params: { name: 'evaluate_program_decision', arguments: args },
+        });
+        assert.deepEqual(mcpResult.result.structuredContent, expected, `${rule.id}: MCP`);
+      }
+    }
     const http = await (await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('United States')}/evaluate`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts, on: input.on }),
     })).json();

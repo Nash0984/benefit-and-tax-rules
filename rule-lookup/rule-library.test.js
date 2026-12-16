@@ -47,7 +47,14 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
   const decisions = service.listProgramDecisions();
   assert.equal(decisions.length, service.listPrograms().length * service.listJurisdictions().length);
   assert.equal(new Set(decisions.map(({ program, jurisdiction }) => `${program}\u0000${jurisdiction}`)).size, decisions.length);
-  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 7);
+  const register = JSON.parse(readFileSync(join(ROOT, 'catalogs', 'decision-rules.json'), 'utf8'));
+  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, register.decisions.length);
+  assert.ok(register.decisions.length > 7);
+  for (const decision of register.decisions) {
+    const described = service.getProgramDecision(decision);
+    assert.equal(described.ruleId, decision.ruleId);
+    assert.deepEqual(described.limitations, decision.limitations);
+  }
   assert.ok(decisions.filter((entry) => entry.status === 'unsupported').every((entry) => entry.ruleId === null && entry.limitations.length === 0));
   assert.deepEqual(service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'uNiTeD sTaTeS' }), {
     program: 'child-care-assistance-ccdf',
@@ -97,6 +104,54 @@ test('program decisions: partial results carry missing facts, trace, release, so
     () => service.evaluateProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'CA', on: '2026-12-15', facts: [] }),
     { status: 400, code: 'bad_facts' },
   );
+});
+
+test('program decisions: every registered root has cited active versions and passing worked examples', () => {
+  for (const decision of service.listProgramDecisions().filter((entry) => entry.status === 'partial')) {
+    const { rule } = service.getRule({ id: decision.ruleId });
+    const active = rule.versions.filter((version) => version.status === 'active');
+    assert.ok(active.length, `${rule.id}: active version required`);
+    assert.ok(rule.tests?.length, `${rule.id}: worked examples required`);
+    assert.ok(active.every((version) => version.legal_basis?.every((source) => source.citation.trim()) && version.legal_basis.length),
+      `${rule.id}: active versions must cite authority`);
+    for (const example of rule.tests) {
+      const answer = service.evaluateProgramDecision({
+        program: decision.program, jurisdiction: decision.jurisdiction, facts: example.facts, on: example.on,
+      });
+      assert.equal(answer.status, 'resolved', `${rule.id}: ${example.name}`);
+      assert.deepEqual(answer.result, { value: example.expect, unit: rule.unit, period: rule.period });
+      assert.equal(answer.coverage, 'partial');
+      assert.deepEqual(answer.limitations, decision.limitations);
+      assert.equal(answer.trace.at(-1).id, rule.id);
+      assert.ok(answer.legalSources.length, `${rule.id}: trace must include legal sources`);
+    }
+  }
+});
+
+test('program decisions: state and multi-step roots expose missing facts and respect supported dates', () => {
+  for (const [program, jurisdiction] of [
+    ['chip', 'AL'], ['medicaid', 'AL'], ['tanf', 'PA'],
+    ['earned-income-tax-credit', 'PA'], ['national-school-lunch-program', 'US'], ['summer-ebt', 'US'],
+  ]) {
+    const answer = service.evaluateProgramDecision({ program, jurisdiction, on: '2026-12-16' });
+    assert.equal(answer.status, 'needs_facts');
+    assert.ok(answer.requiredFacts.length);
+    assert.equal(answer.result, null);
+    assert.ok(answer.legalSources.length);
+    assert.ok(answer.limitations.length);
+  }
+  assert.equal(service.getProgramDecision({ program: 'tanf', jurisdiction: 'Pennsylvania' }).ruleId,
+    'tanf.screen.income-under-limit.pa');
+  for (const [program, jurisdiction, on] of [
+    ['chip', 'AL', '2026-01-31'],
+    ['chip', 'AL', '2027-01-01'],
+    ['earned-income-tax-credit', 'PA', '2027-01-01'],
+    ['national-school-lunch-program', 'US', '2026-06-30'],
+    ['summer-ebt', 'US', '2026-06-30'],
+  ]) {
+    assert.throws(() => service.evaluateProgramDecision({ program, jurisdiction, on }),
+      { status: 404, code: 'no_version_in_force' });
+  }
 });
 
 test('rule library: bad ids, days, facts and missing facts are refused with a reason', () => {

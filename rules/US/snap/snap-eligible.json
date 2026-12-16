@@ -115,6 +115,28 @@
       "title": "Household is eligible"
     }
   ],
+  "tests": [
+    {
+      "name": "Four-person household passes the federal financial worksheet",
+      "on": "2026-03-01",
+      "facts": {
+        "hh": 4, "earned": 200000, "unearned": 0, "cat": false, "ed": false,
+        "depcare": 0, "child": 0, "medical": 0, "rent": 80000, "util": 0,
+        "homeless": false, "homeless_actual": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Four-person household above the gross income limit fails",
+      "on": "2026-03-01",
+      "facts": {
+        "hh": 4, "earned": 450000, "unearned": 0, "cat": false, "ed": false,
+        "depcare": 0, "child": 0, "medical": 0, "rent": 80000, "util": 0,
+        "homeless": false, "homeless_actual": false
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

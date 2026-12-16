@@ -46,7 +46,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
     decisionPairs.push(...pageResult.decisions);
   }
   assert.equal(decisionPairs.length, service.listPrograms().length * service.listJurisdictions().length);
-  assert.equal(decisionPairs.filter((entry) => entry.status === 'partial').length, 7);
+  assert.deepEqual(decisionPairs, service.listProgramDecisions());
   assert.equal(call('get_program_decision', { program: 'snap', jurisdiction: 'new york city' }).structuredContent.jurisdiction, 'NYC');
   const programDecision = call('evaluate_program_decision', {
     program: 'child-care-assistance-ccdf',

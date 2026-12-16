@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1503,
+  "count": 1541,
   "facts": [
     {
       "id": "a_allot",
@@ -282,11 +282,11 @@
     },
     {
       "id": "agi_cents",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "akAtapCountableMonths",
@@ -353,6 +353,14 @@
       "ruleCount": 1
     },
     {
+      "id": "ami50PctCents",
+      "unit": "cents",
+      "programs": [
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "ami_80_pct_cents",
       "unit": "unspecified",
       "programs": [
@@ -392,6 +400,14 @@
         "section-8-housing-choice-voucher"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "annualGrossIncomeCents",
+      "unit": "cents",
+      "programs": [
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "annualHouseholdIncome",
@@ -794,6 +810,15 @@
       "ruleCount": 6
     },
     {
+      "id": "child_age_years",
+      "unit": "count",
+      "programs": [
+        "child-care-assistance-ccdf",
+        "chip"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "child_certified_for_free_or_reduced_price_meals",
       "unit": "bool",
       "programs": [
@@ -824,6 +849,14 @@
         "medicaid"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "child_has_valid_ssn",
+      "unit": "bool",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "child_immunized",
@@ -985,11 +1018,11 @@
     },
     {
       "id": "childrenUnder19",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "cross-program-enrollment"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "chipEligible",
@@ -1009,11 +1042,11 @@
     },
     {
       "id": "chipFplThresholdPct",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "cross-program-enrollment"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "chip_children_from_age",
@@ -1036,6 +1069,14 @@
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "chip_fpl_ceiling_pct",
+      "unit": "count",
+      "programs": [
+        "chip"
       ],
       "ruleCount": 1
     },
@@ -1389,6 +1430,14 @@
       "ruleCount": 1
     },
     {
+      "id": "ctc_phaseout_threshold_cents",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "ctc_qualifying_child_met",
       "unit": "bool",
       "programs": [
@@ -1672,11 +1721,11 @@
     },
     {
       "id": "earned_income_cents",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "earned_income_deduction",
@@ -1693,6 +1742,14 @@
         "snap"
       ],
       "ruleCount": 6
+    },
+    {
+      "id": "eitc_agi_phaseout_cents",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "eitc_childless_eligible",
@@ -2027,7 +2084,7 @@
     },
     {
       "id": "federalPovertyLevel",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "chicago-emergency-aid",
         "chicago-utility-billing-relief",
@@ -2040,7 +2097,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 309
+      "ruleCount": 372
     },
     {
       "id": "federal_benefit_rate",
@@ -2154,11 +2211,12 @@
       "programs": [
         "child-tax-credit-and-credit-for-other-dependents",
         "earned-income-tax-credit",
+        "maryland-income-tax",
         "policy-parameters",
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 8
+      "ruleCount": 10
     },
     {
       "id": "fip_closure",
@@ -2229,6 +2287,14 @@
       "unit": "bool",
       "programs": [
         "lifeline"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "fpl150PctCents",
+      "unit": "cents",
+      "programs": [
+        "liheap"
       ],
       "ruleCount": 1
     },
@@ -2550,11 +2616,12 @@
     },
     {
       "id": "grossIncomeCents",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
+        "child-care-assistance-ccdf",
         "liheap"
       ],
-      "ruleCount": 15
+      "ruleCount": 17
     },
     {
       "id": "grossMonthlyIncome",
@@ -2776,6 +2843,14 @@
       "ruleCount": 3
     },
     {
+      "id": "has_energy_costs",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "has_heating_cooling_costs",
       "unit": "bool",
       "programs": [
@@ -2816,6 +2891,14 @@
       "ruleCount": 3
     },
     {
+      "id": "has_qualifying_activity",
+      "unit": "bool",
+      "programs": [
+        "child-care-assistance-ccdf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "has_shutoff_notice",
       "unit": "bool",
       "programs": [
@@ -2836,6 +2919,14 @@
       "unit": "bool",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "has_valid_ssn",
+      "unit": "bool",
+      "programs": [
+        "earned-income-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -3670,7 +3761,7 @@
     },
     {
       "id": "investmentIncome",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "earned-income-tax-credit"
       ],
@@ -3689,6 +3780,14 @@
       "unit": "unspecified",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "investment_income_cents",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -5015,11 +5114,12 @@
     },
     {
       "id": "magiIncome",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
+        "chip",
         "medicaid"
       ],
-      "ruleCount": 44
+      "ruleCount": 46
     },
     {
       "id": "magiMonthlyIncome",
@@ -5063,19 +5163,19 @@
     },
     {
       "id": "marketplaceMaxPct",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "cross-program-enrollment"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "marketplaceMinPct",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "cross-program-enrollment"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "married",
@@ -5277,6 +5377,14 @@
         "medicaid"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "medicaid_category_ok",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "medicaid_child_eligible",
@@ -5517,6 +5625,14 @@
         "medicaid"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "medicaid_income_ok",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "medicaid_infants_under_age",
@@ -5888,6 +6004,14 @@
     },
     {
       "id": "medicaid_presumptive_eligible",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "medicaid_residency_ok",
       "unit": "bool",
       "programs": [
         "medicaid"
@@ -6280,6 +6404,14 @@
       "ruleCount": 1
     },
     {
+      "id": "modified_agi_cents",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "monthlyEarnedIncome",
       "unit": "unspecified",
       "programs": [
@@ -6289,7 +6421,7 @@
     },
     {
       "id": "monthlyGrossIncome",
-      "unit": "unspecified",
+      "unit": "cents",
       "programs": [
         "chicago-emergency-aid",
         "chicago-utility-billing-relief",
@@ -6301,7 +6433,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 193
+      "ruleCount": 254
     },
     {
       "id": "monthlyNetIncome",
@@ -6393,6 +6525,14 @@
       "ruleCount": 2
     },
     {
+      "id": "no_other_creditable_coverage",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "non_recurrent",
       "unit": "bool",
       "programs": [
@@ -6413,6 +6553,14 @@
       "unit": "bool",
       "programs": [
         "eitc"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "not_medicaid_eligible",
+      "unit": "bool",
+      "programs": [
+        "chip"
       ],
       "ruleCount": 1
     },
@@ -6684,6 +6832,14 @@
       "ruleCount": 1
     },
     {
+      "id": "pa_taxable_income_cents",
+      "unit": "cents",
+      "programs": [
+        "tax-pa40"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "paid_over_half_cost_of_home",
       "unit": "bool",
       "programs": [
@@ -6789,11 +6945,11 @@
     },
     {
       "id": "percentOfFpl",
-      "unit": "unspecified",
+      "unit": "count",
       "programs": [
         "cross-program-enrollment"
       ],
-      "ruleCount": 5
+      "ruleCount": 7
     },
     {
       "id": "permanently_and_totally_disabled",
@@ -7021,6 +7177,14 @@
       "unit": "unspecified",
       "programs": [
         "child-and-dependent-care-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_child_count",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -7478,6 +7642,22 @@
       "ruleCount": 12
     },
     {
+      "id": "smi60PctCents",
+      "unit": "cents",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "smi85PctCents",
+      "unit": "cents",
+      "programs": [
+        "child-care-assistance-ccdf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "smiMonthlyCents",
       "unit": "unspecified",
       "programs": [
@@ -7586,6 +7766,14 @@
     },
     {
       "id": "snap_ca_work_exempt",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "snap_categorically_eligible",
       "unit": "bool",
       "programs": [
         "snap"
@@ -7714,6 +7902,14 @@
     },
     {
       "id": "snap_gross_income_exempt",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "snap_gross_income_ok",
       "unit": "bool",
       "programs": [
         "snap"
@@ -7993,6 +8189,14 @@
       "ruleCount": 1
     },
     {
+      "id": "snap_net_income_ok",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "snap_nh_gross_income_eligible",
       "unit": "bool",
       "programs": [
@@ -8122,6 +8326,14 @@
     },
     {
       "id": "snap_resource_eligible",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "snap_resource_ok",
       "unit": "bool",
       "programs": [
         "snap"
@@ -8417,6 +8629,14 @@
       "ruleCount": 1
     },
     {
+      "id": "ssi_categorical_ok",
+      "unit": "bool",
+      "programs": [
+        "ssi"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "ssi_category_eligible",
       "unit": "bool",
       "programs": [
@@ -8457,6 +8677,14 @@
       "ruleCount": 1
     },
     {
+      "id": "ssi_income_ok",
+      "unit": "bool",
+      "programs": [
+        "ssi"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "ssi_payee_requirement_met",
       "unit": "bool",
       "programs": [
@@ -8481,6 +8709,14 @@
       "ruleCount": 1
     },
     {
+      "id": "ssi_residency_ok",
+      "unit": "bool",
+      "programs": [
+        "ssi"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "ssi_resource_couple_eligible",
       "unit": "bool",
       "programs": [
@@ -8498,6 +8734,14 @@
     },
     {
       "id": "ssi_resource_individual_eligible",
+      "unit": "bool",
+      "programs": [
+        "ssi"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "ssi_resource_ok",
       "unit": "bool",
       "programs": [
         "ssi"
@@ -8939,6 +9183,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tanf_countable_months",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "tanf_dc_income_eligible",
       "unit": "bool",
       "programs": [
@@ -9075,6 +9327,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tanf_has_qualifying_child",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "tanf_hi_categorical_eligible",
       "unit": "bool",
       "programs": [
@@ -9188,6 +9448,14 @@
     },
     {
       "id": "tanf_in_work_requirement_met",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanf_income_ok",
       "unit": "bool",
       "programs": [
         "tanf"
@@ -9825,6 +10093,15 @@
         "tax-credits"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "taxable_income_cents",
+      "unit": "cents",
+      "programs": [
+        "maryland-income-tax",
+        "policy-parameters"
+      ],
+      "ruleCount": 10
     },
     {
       "id": "taxpayer_age",
@@ -11600,10 +11877,34 @@
       "programs": [
         "wic"
       ],
+      "ruleCount": 2
+    },
+    {
+      "id": "wic_category_ok",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "wic_income_ok",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
       "ruleCount": 1
     },
     {
       "id": "wic_income_test_passed",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "wic_nutritional_risk",
       "unit": "bool",
       "programs": [
         "wic"
@@ -12198,6 +12499,14 @@
       "unit": "unspecified",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "youngest_qualifying_child_age",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
       ],
       "ruleCount": 1
     }

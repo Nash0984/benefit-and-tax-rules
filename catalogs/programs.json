@@ -123,7 +123,7 @@
     },
     {
       "id": "child-care-assistance-ccdf",
-      "ruleCount": 207,
+      "ruleCount": 208,
       "jurisdictions": [
         "AK",
         "AL",
@@ -195,7 +195,7 @@
     },
     {
       "id": "child-tax-credit",
-      "ruleCount": 32,
+      "ruleCount": 34,
       "jurisdictions": [
         "CA",
         "US"
@@ -210,7 +210,7 @@
     },
     {
       "id": "chip",
-      "ruleCount": 109,
+      "ruleCount": 110,
       "jurisdictions": [
         "AK",
         "AL",
@@ -315,7 +315,7 @@
     },
     {
       "id": "cross-program-enrollment",
-      "ruleCount": 51,
+      "ruleCount": 53,
       "jurisdictions": [
         "AK",
         "CA",
@@ -344,7 +344,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 477,
+      "ruleCount": 478,
       "jurisdictions": [
         "CA",
         "CO",
@@ -385,7 +385,7 @@
     },
     {
       "id": "education-credit",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "US"
       ]
@@ -621,7 +621,7 @@
     },
     {
       "id": "liheap",
-      "ruleCount": 385,
+      "ruleCount": 409,
       "jurisdictions": [
         "AK",
         "AL",
@@ -689,14 +689,14 @@
     },
     {
       "id": "maryland-income-tax",
-      "ruleCount": 2,
+      "ruleCount": 5,
       "jurisdictions": [
         "MD"
       ]
     },
     {
       "id": "medicaid",
-      "ruleCount": 801,
+      "ruleCount": 803,
       "jurisdictions": [
         "AK",
         "AL",
@@ -872,18 +872,22 @@
     },
     {
       "id": "policy-parameters",
-      "ruleCount": 145,
+      "ruleCount": 169,
       "jurisdictions": [
         "CA",
         "DC",
+        "IN",
+        "MI",
         "NM",
         "NY",
         "NYC",
+        "OH",
         "PA",
         "PHL",
         "PR",
         "TX",
         "US",
+        "UT",
         "VA"
       ]
     },
@@ -931,9 +935,21 @@
     },
     {
       "id": "section-8-housing-choice-voucher",
-      "ruleCount": 20,
+      "ruleCount": 34,
       "jurisdictions": [
-        "US"
+        "CA",
+        "DC",
+        "DE",
+        "IN",
+        "MD",
+        "MI",
+        "NJ",
+        "NM",
+        "NY",
+        "PA",
+        "US",
+        "UT",
+        "VA"
       ]
     },
     {
@@ -952,7 +968,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2580,
+      "ruleCount": 2582,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1038,7 +1054,7 @@
     },
     {
       "id": "ssi",
-      "ruleCount": 109,
+      "ruleCount": 110,
       "jurisdictions": [
         "AL",
         "AR",
@@ -1133,7 +1149,7 @@
     },
     {
       "id": "summer-ebt",
-      "ruleCount": 36,
+      "ruleCount": 37,
       "jurisdictions": [
         "AK",
         "AS",
@@ -1154,7 +1170,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 859,
+      "ruleCount": 860,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1227,7 +1243,7 @@
     },
     {
       "id": "tax-pa40",
-      "ruleCount": 6,
+      "ruleCount": 12,
       "jurisdictions": [
         "PA",
         "PHL"
@@ -1323,16 +1339,69 @@
     },
     {
       "id": "wic",
-      "ruleCount": 53,
+      "ruleCount": 115,
       "jurisdictions": [
         "AK",
+        "AL",
+        "AR",
+        "AS",
+        "AZ",
+        "CA",
+        "CHI",
+        "CO",
+        "COOK",
+        "CT",
         "DC",
+        "DE",
+        "FL",
+        "GA",
+        "GU",
         "HI",
+        "IA",
+        "ID",
+        "IL",
+        "IN",
+        "KS",
+        "KY",
+        "LA",
+        "MA",
         "MD",
+        "ME",
+        "MI",
+        "MN",
+        "MO",
+        "MP",
+        "MS",
+        "MT",
+        "NC",
+        "ND",
+        "NE",
+        "NH",
+        "NJ",
         "NM",
+        "NV",
+        "NY",
+        "NYC",
+        "OH",
+        "OK",
+        "OR",
         "PA",
+        "PHL",
+        "PR",
+        "RI",
+        "SC",
+        "SD",
+        "TN",
+        "TX",
         "US",
-        "VA"
+        "UT",
+        "VA",
+        "VI",
+        "VT",
+        "WA",
+        "WI",
+        "WV",
+        "WY"
       ]
     }
   ]

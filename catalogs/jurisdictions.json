@@ -4,7 +4,7 @@
   "jurisdictions": [
     {
       "id": "AK",
-      "ruleCount": 61,
+      "ruleCount": 62,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -23,7 +23,7 @@
     },
     {
       "id": "AL",
-      "ruleCount": 60,
+      "ruleCount": 62,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -33,12 +33,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "AR",
-      "ruleCount": 47,
+      "ruleCount": 48,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -48,23 +49,25 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "AS",
-      "ruleCount": 11,
+      "ruleCount": 12,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
         "medicaid",
         "snap",
-        "summer-ebt"
+        "summer-ebt",
+        "wic"
       ]
     },
     {
       "id": "AZ",
-      "ruleCount": 95,
+      "ruleCount": 97,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -74,12 +77,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "CA",
-      "ruleCount": 182,
+      "ruleCount": 188,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -91,17 +95,19 @@
         "liheap",
         "medicaid",
         "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "state-median-income",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "CHI",
-      "ruleCount": 30,
+      "ruleCount": 31,
       "programs": [
         "chicago-citykey",
         "chicago-emergency-aid",
@@ -109,12 +115,13 @@
         "cook-county-disability-exemption",
         "cook-county-homeowner-exemption",
         "cook-county-senior-exemption",
-        "cook-county-senior-freeze"
+        "cook-county-senior-freeze",
+        "wic"
       ]
     },
     {
       "id": "CO",
-      "ruleCount": 81,
+      "ruleCount": 83,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -126,22 +133,24 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "COOK",
-      "ruleCount": 17,
+      "ruleCount": 18,
       "programs": [
         "cook-county-disability-exemption",
         "cook-county-homeowner-exemption",
         "cook-county-senior-exemption",
-        "cook-county-senior-freeze"
+        "cook-county-senior-freeze",
+        "wic"
       ]
     },
     {
       "id": "CT",
-      "ruleCount": 41,
+      "ruleCount": 42,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -152,12 +161,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "DC",
-      "ruleCount": 108,
+      "ruleCount": 113,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -168,6 +178,7 @@
         "liheap",
         "medicaid",
         "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -179,7 +190,7 @@
     },
     {
       "id": "DE",
-      "ruleCount": 94,
+      "ruleCount": 97,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -187,16 +198,18 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "FL",
-      "ruleCount": 77,
+      "ruleCount": 79,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -207,12 +220,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "GA",
-      "ruleCount": 76,
+      "ruleCount": 78,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -222,23 +236,25 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "GU",
-      "ruleCount": 22,
+      "ruleCount": 23,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
         "medicaid",
         "snap",
-        "summer-ebt"
+        "summer-ebt",
+        "wic"
       ]
     },
     {
       "id": "HI",
-      "ruleCount": 62,
+      "ruleCount": 63,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -258,7 +274,7 @@
     },
     {
       "id": "IA",
-      "ruleCount": 38,
+      "ruleCount": 39,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -269,12 +285,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "ID",
-      "ruleCount": 39,
+      "ruleCount": 40,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -283,12 +300,13 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "IL",
-      "ruleCount": 123,
+      "ruleCount": 125,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -302,12 +320,13 @@
         "state-and-local-refundable-tax-credits",
         "state-median-income",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "IN",
-      "ruleCount": 116,
+      "ruleCount": 122,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -316,16 +335,19 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "KS",
-      "ruleCount": 53,
+      "ruleCount": 54,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -336,12 +358,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "KY",
-      "ruleCount": 57,
+      "ruleCount": 58,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -352,54 +375,19 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "LA",
-      "ruleCount": 59,
+      "ruleCount": 60,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
-        "medicaid",
-        "snap",
-        "ssi",
-        "state-and-local-refundable-tax-credits",
-        "tanf",
-        "unemployment-insurance"
-      ]
-    },
-    {
-      "id": "MA",
-      "ruleCount": 85,
-      "programs": [
-        "child-care-assistance-ccdf",
-        "chip",
-        "earned-income-tax-credit",
-        "foster-care-and-adoption-assistance-iv-e",
-        "liheap",
-        "medicaid",
-        "snap",
-        "ssi",
-        "state-and-local-refundable-tax-credits",
-        "tanf",
-        "unemployment-insurance"
-      ]
-    },
-    {
-      "id": "MD",
-      "ruleCount": 172,
-      "programs": [
-        "child-care-assistance-ccdf",
-        "chip",
-        "earned-income-tax-credit",
-        "fair-hearings",
-        "foster-care-and-adoption-assistance-iv-e",
-        "liheap",
-        "maryland-income-tax",
         "medicaid",
         "snap",
         "ssi",
@@ -410,8 +398,47 @@
       ]
     },
     {
+      "id": "MA",
+      "ruleCount": 87,
+      "programs": [
+        "child-care-assistance-ccdf",
+        "chip",
+        "earned-income-tax-credit",
+        "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
+        "medicaid",
+        "snap",
+        "ssi",
+        "state-and-local-refundable-tax-credits",
+        "tanf",
+        "unemployment-insurance",
+        "wic"
+      ]
+    },
+    {
+      "id": "MD",
+      "ruleCount": 178,
+      "programs": [
+        "child-care-assistance-ccdf",
+        "chip",
+        "earned-income-tax-credit",
+        "fair-hearings",
+        "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
+        "maryland-income-tax",
+        "medicaid",
+        "section-8-housing-choice-voucher",
+        "snap",
+        "ssi",
+        "state-and-local-refundable-tax-credits",
+        "tanf",
+        "unemployment-insurance",
+        "wic"
+      ]
+    },
+    {
       "id": "ME",
-      "ruleCount": 80,
+      "ruleCount": 81,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -423,12 +450,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "MI",
-      "ruleCount": 130,
+      "ruleCount": 135,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -438,16 +466,19 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "MN",
-      "ruleCount": 86,
+      "ruleCount": 87,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -459,12 +490,13 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "MO",
-      "ruleCount": 72,
+      "ruleCount": 73,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -476,23 +508,25 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "MP",
-      "ruleCount": 11,
+      "ruleCount": 12,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
         "medicaid",
         "snap",
-        "summer-ebt"
+        "summer-ebt",
+        "wic"
       ]
     },
     {
       "id": "MS",
-      "ruleCount": 30,
+      "ruleCount": 31,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -501,12 +535,13 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "MT",
-      "ruleCount": 53,
+      "ruleCount": 54,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -517,12 +552,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NC",
-      "ruleCount": 77,
+      "ruleCount": 79,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -532,12 +568,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "ND",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -546,12 +583,13 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NE",
-      "ruleCount": 40,
+      "ruleCount": 41,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -562,12 +600,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NH",
-      "ruleCount": 48,
+      "ruleCount": 49,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -576,12 +615,13 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NJ",
-      "ruleCount": 112,
+      "ruleCount": 115,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -589,16 +629,18 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NM",
-      "ruleCount": 93,
+      "ruleCount": 98,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -608,6 +650,7 @@
         "liheap",
         "medicaid",
         "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -619,7 +662,7 @@
     },
     {
       "id": "NV",
-      "ruleCount": 31,
+      "ruleCount": 32,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -628,12 +671,13 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NY",
-      "ruleCount": 144,
+      "ruleCount": 150,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -643,29 +687,32 @@
         "liheap",
         "medicaid",
         "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "state-median-income",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "NYC",
-      "ruleCount": 36,
+      "ruleCount": 37,
       "programs": [
         "child-care-assistance-ccdf",
         "liheap",
         "medicaid",
         "policy-parameters",
         "snap",
-        "state-and-local-refundable-tax-credits"
+        "state-and-local-refundable-tax-credits",
+        "wic"
       ]
     },
     {
       "id": "OH",
-      "ruleCount": 86,
+      "ruleCount": 89,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -674,16 +721,18 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "OK",
-      "ruleCount": 40,
+      "ruleCount": 41,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -694,12 +743,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "OR",
-      "ruleCount": 64,
+      "ruleCount": 65,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -711,12 +761,13 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "PA",
-      "ruleCount": 204,
+      "ruleCount": 212,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -727,6 +778,7 @@
         "liheap",
         "medicaid",
         "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -740,7 +792,7 @@
     },
     {
       "id": "PHL",
-      "ruleCount": 73,
+      "ruleCount": 76,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -756,12 +808,13 @@
         "philadelphia-wage-tax-refund",
         "policy-parameters",
         "snap",
-        "tax-pa40"
+        "tax-pa40",
+        "wic"
       ]
     },
     {
       "id": "PR",
-      "ruleCount": 22,
+      "ruleCount": 23,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
@@ -771,12 +824,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "summer-ebt",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "RI",
-      "ruleCount": 53,
+      "ruleCount": 54,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -787,12 +841,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "SC",
-      "ruleCount": 59,
+      "ruleCount": 60,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -804,12 +859,13 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "SD",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -818,12 +874,13 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "TN",
-      "ruleCount": 72,
+      "ruleCount": 74,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -833,12 +890,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "TX",
-      "ruleCount": 120,
+      "ruleCount": 122,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -850,12 +908,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "US",
-      "ruleCount": 2509,
+      "ruleCount": 2531,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -947,26 +1006,7 @@
     },
     {
       "id": "UT",
-      "ruleCount": 130,
-      "programs": [
-        "child-care-assistance-ccdf",
-        "chip",
-        "cross-program-enrollment",
-        "earned-income-tax-credit",
-        "fair-hearings",
-        "foster-care-and-adoption-assistance-iv-e",
-        "liheap",
-        "medicaid",
-        "snap",
-        "ssi",
-        "state-and-local-refundable-tax-credits",
-        "tanf",
-        "unemployment-insurance"
-      ]
-    },
-    {
-      "id": "VA",
-      "ruleCount": 146,
+      "ruleCount": 135,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -977,6 +1017,29 @@
         "liheap",
         "medicaid",
         "policy-parameters",
+        "section-8-housing-choice-voucher",
+        "snap",
+        "ssi",
+        "state-and-local-refundable-tax-credits",
+        "tanf",
+        "unemployment-insurance",
+        "wic"
+      ]
+    },
+    {
+      "id": "VA",
+      "ruleCount": 151,
+      "programs": [
+        "child-care-assistance-ccdf",
+        "chip",
+        "cross-program-enrollment",
+        "earned-income-tax-credit",
+        "fair-hearings",
+        "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
+        "medicaid",
+        "policy-parameters",
+        "section-8-housing-choice-voucher",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -988,19 +1051,20 @@
     },
     {
       "id": "VI",
-      "ruleCount": 17,
+      "ruleCount": 18,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
         "medicaid",
         "snap",
         "summer-ebt",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "VT",
-      "ruleCount": 54,
+      "ruleCount": 55,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1011,12 +1075,13 @@
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "WA",
-      "ruleCount": 87,
+      "ruleCount": 89,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1028,12 +1093,13 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "WI",
-      "ruleCount": 63,
+      "ruleCount": 64,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1045,12 +1111,13 @@
         "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "WV",
-      "ruleCount": 54,
+      "ruleCount": 55,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1060,12 +1127,13 @@
         "snap",
         "ssi",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     },
     {
       "id": "WY",
-      "ruleCount": 44,
+      "ruleCount": 45,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1074,7 +1142,8 @@
         "medicaid",
         "snap",
         "tanf",
-        "unemployment-insurance"
+        "unemployment-insurance",
+        "wic"
       ]
     }
   ]
