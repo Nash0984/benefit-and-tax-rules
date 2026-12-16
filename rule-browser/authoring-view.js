@@ -18,10 +18,10 @@ function el(tag, attributes = {}, ...children) {
 }
 
 const ROLE_OPTIONS = [
-  ['policy_author', 'Level 1 — Policy Author / Analyst (Maker)'],
-  ['policy_reviewer', 'Level 2 — Policy & Legal Reviewer (QA)'],
-  ['program_admin', 'Level 3 — Program Director (Approving Authority)'],
-  ['platform_owner', 'Level 4 — Platform Owner (Shared Release Authority)'],
+  ['policy_author', 'Level 1 — Rule author (drafts changes)'],
+  ['policy_reviewer', 'Level 2 — Policy & legal reviewer (checks work)'],
+  ['program_admin', 'Level 3 — Program director (final approval)'],
+  ['platform_owner', 'Level 4 — Platform owner (shared release approval)'],
 ];
 
 const CHANGE_TYPE_LABELS = {
@@ -171,15 +171,15 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
     onchange: (e) => { actorState.role = e.target.value; },
   }, ROLE_OPTIONS.map(([val, label]) => el('option', { value: val, selected: val === actorState.role }, label)));
 
-  const staffBar = el('section', { class: 'auth-staff-bar', 'aria-label': 'Active staff member and approval level' },
+  const staffBar = el('section', { class: 'auth-staff-bar', 'aria-label': 'Who is making or approving this change' },
     el('div', { class: 'auth-staff-bar__header' },
-      el('strong', {}, 'Active staff identity (separation-of-duties context)'),
-      el('span', { class: 'font-body-2xs' }, 'The server enforces NIST SP 800-53 AC-5 separation of duties: an author cannot review or approve their own policy change.'),
+      el('strong', {}, 'Who is acting right now'),
+      el('span', { class: 'font-body-2xs' }, 'The server enforces two- and three-person checks: the person who drafts a rule change cannot review or approve it.'),
     ),
     el('div', { class: 'auth-grid-3' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-name' }, 'Staff name'), actorNameInput),
+      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-name' }, 'Name'), actorNameInput),
       el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-id' }, 'Staff ID'), actorIdInput),
-      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-role' }, 'Designated staff level'), actorRoleSelect),
+      el('div', {}, el('label', { class: 'usa-label', for: 'auth-actor-role' }, 'Role & approval level'), actorRoleSelect),
     ),
   );
 
@@ -260,7 +260,7 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
     paramValueInput,
   );
   const tableSection = el('div', { id: 'auth-table-section', hidden: true },
-    el('p', { class: 'font-body-2xs' }, 'DMN-style priority decision table: rows are evaluated from highest priority to lowest and compiled directly into rule-record/1 cases with legal citations.'),
+    el('p', { class: 'font-body-2xs' }, 'Condition & outcome table: rows are checked from highest priority to lowest so specific exceptions override the general rule, with each exception tied to its legal citation.'),
     el('div', { class: 'rule-table-wrap' },
       el('table', { class: 'usa-table usa-table--borderless width-full' },
         el('thead', {}, el('tr', {}, ['Priority', 'When fact', 'Operator', 'Value', 'Then outcome', 'Exception citation', ''].map((h) => el('th', { scope: 'col' }, h)))),
@@ -286,8 +286,8 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
       tableSection.hidden = logicMode !== 'decision_table';
     },
   },
-  el('option', { value: 'parameter', selected: true }, 'Parameter value (dollar limit, percentage, threshold, or schedule)'),
-  el('option', { value: 'decision_table' }, 'DMN Decision Table (conditions, ranked exceptions, and default outcome)'),
+  el('option', { value: 'parameter', selected: true }, 'Single figure or value (dollar limit, percentage, days, or yes/no)'),
+  el('option', { value: 'decision_table' }, 'Condition & outcome table (if/then rules and ranked exceptions)'),
   );
 
   // Worked examples builder
@@ -438,8 +438,8 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
         el('label', { class: 'usa-label', for: 'auth-basis-quote' }, 'Verbatim legal excerpt (optional)'), basisQuoteInput,
       ),
       el('fieldset', { class: 'usa-fieldset auth-fieldset' },
-        el('legend', { class: 'usa-legend' }, 'Rule value or DMN decision table'),
-        el('label', { class: 'usa-label', for: 'auth-logic-mode' }, 'Authoring format'), modeSelect,
+        el('legend', { class: 'usa-legend' }, 'Rule figure or condition table'),
+        el('label', { class: 'usa-label', for: 'auth-logic-mode' }, 'How this rule is written'), modeSelect,
         paramSection,
         tableSection,
       ),
@@ -620,11 +620,11 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
   }
 
   const tabsMeta = [
-    ['draft', 'Draft a policy change'],
-    ['queue', 'Review & approval queue'],
-    ['audit', 'Audit log'],
+    ['draft', 'Draft a rule change'],
+    ['queue', 'Review & approve'],
+    ['audit', 'Change log'],
   ];
-  const tabList = el('div', { class: 'auth-tablist', role: 'tablist', 'aria-label': 'Policy authoring sections' },
+  const tabList = el('div', { class: 'auth-tablist', role: 'tablist', 'aria-label': 'Change rules sections' },
     tabsMeta.map(([key, label]) => {
       const btn = el('button', {
         type: 'button',
@@ -645,8 +645,8 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
   void refreshAudit();
 
   return el('section', { class: 'auth-view' },
-    el('h1', {}, 'Policy authoring & governance'),
-    el('p', { class: 'usa-intro' }, 'Draft new rules, dated amendments, or retirements in plain language using parameter forms or DMN-style decision tables. Every change passes automated schema, worked-example, and Before/After impact checks before multi-level staff approval.'),
+    el('h1', {}, 'Change rules'),
+    el('p', { class: 'usa-intro' }, 'Add a new rule, update an existing rule with new effective dates, or retire a rule in plain language. Every change is checked against the rules engine and worked examples before independent review and final approval.'),
     staffBar,
     tabList,
     draftPanel,
