@@ -8,7 +8,7 @@
 // The connection string is read from the environment only, never from the command line, so it stays out of logs.
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { buildRelease } from './build-release.js';
+import { buildRelease, sha256 } from './build-release.js';
 
 const CHUNK = 500;
 
@@ -63,9 +63,18 @@ export async function publishRelease(client, release) {
  * by Postgres, and the manifest rebuilt from the stored rows. Throws on the first difference.
  */
 export async function checkPublishedRelease(client, release) {
-  const { rows: [stored] } = await client.query('SELECT manifest_sha256, rule_count, encode(sha256(convert_to(manifest, \'UTF8\')), \'hex\') AS manifest_hash FROM published.releases WHERE commit = $1', [release.commit]);
+  const { rows: [stored] } = await client.query(
+    `SELECT manifest_sha256, engine_sha256, rule_count,
+            encode(sha256(convert_to(manifest, 'UTF8')), 'hex') AS manifest_hash,
+            encode(sha256(convert_to(catalogs, 'UTF8')), 'hex') AS catalogs_hash,
+            encode(sha256(convert_to(engine, 'UTF8')), 'hex') AS engine_hash
+     FROM published.releases WHERE commit = $1`,
+    [release.commit],
+  );
   if (!stored) throw new Error(`Release ${release.commit} is not in the database.`);
   if (stored.manifest_sha256 !== release.manifestSha256 || stored.manifest_hash !== release.manifestSha256) throw new Error(`Release ${release.commit}: the stored manifest does not match.`);
+  if (stored.catalogs_hash !== sha256(release.catalogs)) throw new Error(`Release ${release.commit}: the stored catalogs do not match.`);
+  if (stored.engine_sha256 !== release.engineSha256 || stored.engine_hash !== release.engineSha256) throw new Error(`Release ${release.commit}: the stored engine does not match.`);
   const { rows: [check] } = await client.query(
     `SELECT count(*)::int AS rules,
             count(*) FILTER (WHERE encode(sha256(convert_to(rec.record, 'UTF8')), 'hex') <> rec.sha256
