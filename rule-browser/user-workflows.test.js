@@ -6,7 +6,8 @@ import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { RuleBook } from '../rule-engine/rule-book.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
-import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
+import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
+import { renderRuleVerification } from './verification-view.js';
 import { summarizeZ3Result } from './z3-verify-client.js';
 
 const service = loadRuleService();
@@ -37,11 +38,16 @@ function withDomHarness(fn) {
       if (name === 'class') this.className = String(value);
       else this.attrs.set(name, String(value));
     }
+    addEventListener() {}
     getAttribute(name) {
       return name === 'class' ? this.className : (this.attrs.get(name) ?? null);
     }
     append(...items) {
       for (const item of items) this.children.push(item);
+    }
+    replaceChildren(...items) {
+      this.children = [];
+      this.append(...items);
     }
     get textContent() {
       return this.children.map((child) => (child instanceof FakeNode ? child.textContent : String(child))).join('');
@@ -105,6 +111,8 @@ test('Workflow 1 (Public transparency): root dashboard loads live catalogs, char
     assert.match(fullText, /Transparency, not a personal decision\./);
     assert.match(fullText, /What this platform does/);
     assert.match(fullText, /Catalog totals are not proof of complete program coverage\./);
+    assert.match(fullText, /Catalog data date:/);
+    assert.doesNotMatch(fullText, /\bZ3\b|API snapshot/u, 'public dashboard avoids unexplained implementation terminology');
     assert.equal(tree.findAll((n) => n.tagName === 'form' || n.tagName === 'input').length, 0, 'public overview must not collect household facts');
 
     // Live metric cards reflect /v1 counts accurately.
@@ -114,7 +122,7 @@ test('Workflow 1 (Public transparency): root dashboard loads live catalogs, char
     assert.ok(metricValues.includes(snapshot.jurisdictions.toLocaleString('en-US')));
     assert.ok(metricValues.includes(snapshot.version));
 
-    // Horizontal bar charts render top 8 programs and top 8 jurisdictions with plain-language labels.
+    // Horizontal bar charts render top 8 programs and top 8 jurisdictions with plain-language drill-down links.
     const meters = tree.findAll((n) => n.tagName === 'meter');
     assert.equal(meters.length, 16, '8 program bars + 8 jurisdiction bars');
     const barLabels = tree.findAll((n) => n.className === 'bar-label').map((n) => n.textContent);
@@ -123,6 +131,10 @@ test('Workflow 1 (Public transparency): root dashboard loads live catalogs, char
     assert.ok(barLabels.includes('LIHEAP'));
     assert.ok(barLabels.includes('United States (US)'));
     assert.ok(barLabels.includes('Pennsylvania (PA)'));
+    const barLinks = tree.findAll((n) => n.className === 'bar-label').flatMap((n) => n.findAll((c) => c.tagName === 'a'));
+    assert.equal(barLinks.length, 16, 'every chart bar label links directly into the catalog');
+    assert.ok(barLinks.some((a) => a.getAttribute('href') === '#/search?program=snap'));
+    assert.ok(barLinks.some((a) => a.getAttribute('href') === '#/search?jurisdiction=US'));
 
     // Expandable full-list tables include every program and jurisdiction with valid drill-down search links.
     const details = tree.findAll((n) => n.tagName === 'details');
@@ -135,6 +147,34 @@ test('Workflow 1 (Public transparency): root dashboard loads live catalogs, char
     const snapLink = programLinks.find((a) => a.getAttribute('href') === '#/search?program=snap');
     assert.ok(snapLink, 'SNAP drill-down link exists in Programs full table');
     assert.equal(snapLink.textContent, 'SNAP');
+  });
+});
+
+test('visitor-facing rule checks and specialist tools explain technical terms in plain language', () => {
+  withDomHarness(() => {
+    const verification = renderRuleVerification({
+      status: 'resolved',
+      value: true,
+      jsAgreement: true,
+      solver: {
+        uniqueness: 'unsat',
+        proofVerified: true,
+        because: { facts: ['incomeBelowLimit'], rules: ['snap.income-test'] },
+        counterfactuals: [],
+        proofDigest: 'a'.repeat(64),
+        scriptSha256: 'b'.repeat(64),
+      },
+    }, 'boolean', (value) => value ? 'Yes' : 'No');
+    assert.match(verification.textContent, /Automated rule check/u);
+    assert.match(verification.textContent, /rule logic supports one clear result/u);
+    assert.match(verification.textContent, /Conditions behind this result/u);
+    assert.doesNotMatch(verification.textContent, /\bZ3\b|unsat-core|neurosymbolic|SMT-LIB/u);
+
+    const specialist = buildMicrosimulationView('2026-12-16');
+    assert.match(specialist.textContent, /Specialist policy analysis/u);
+    assert.match(specialist.textContent, /not an official agency decision/u);
+    assert.match(specialist.textContent, /Income field name \(must match a rule input\)/u);
+    assert.doesNotMatch(specialist.textContent, /\bEMTR\b|\bJSON\b|decile|Microsimulation/u);
   });
 });
 

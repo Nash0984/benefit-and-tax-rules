@@ -118,7 +118,8 @@ const csvValue = (value) => value === null || value === undefined
 
 async function downloadFrom(page, format, filename) {
   const downloadEvent = page.waitForEvent('download');
-  await page.getByRole('button', { name: `Download ${format.toUpperCase()}` }).click();
+  const label = format === 'csv' ? 'Download table (CSV)' : 'Download structured data (JSON)';
+  await page.getByRole('button', { name: label }).click();
   const download = await downloadEvent;
   assert.equal(download.suggestedFilename(), filename);
   return readFileSync(await download.path(), 'utf8');
@@ -435,8 +436,8 @@ test('http api: the rules jawn page is served from a fixed list of files with a 
       assert.equal(answer.headers.get('content-type'), 'font/woff2');
       assert.ok((await answer.arrayBuffer()).byteLength > 1000, `${font} has content`);
     }
-    // Nothing else is reachable: not licence files, not the rest of the repository, not a path out of the folder.
-    for (const path of ['/vendor/uswds/LICENSE.md', '/vendor/uswds/README.txt', '/rule-browser/vendor/uswds/LICENSE.md', '/rule-browser/../package.json', '/rule-browser/%2e%2e/package.json', '/package.json']) {
+    // Nothing else is reachable: not test files, not licence files, not the rest of the repository, not a path out of the folder.
+    for (const path of ['/rule-browser.test.js', '/user-workflows.test.js', '/rule-browser/rule-browser.test.js', '/rule-browser/user-workflows.test.js', '/vendor/uswds/LICENSE.md', '/vendor/uswds/README.txt', '/rule-browser/vendor/uswds/LICENSE.md', '/rule-browser/../package.json', '/rule-browser/%2e%2e/package.json', '/package.json']) {
       assert.equal((await fetch(`${base}${path}`)).status, 404, path);
     }
   });
@@ -514,8 +515,8 @@ test('caseload CSV keeps summary and deciles and exports each rule fiscal total 
 
 test('microsimulation result views provide CSV and JSON downloads without inline handlers', async () => {
   const script = readFileSync(new URL('../rule-browser/microsimulation-view.js', import.meta.url), 'utf8');
-  assert.equal((script.match(/'Download CSV'/gu) ?? []).length, 1);
-  assert.equal((script.match(/'Download JSON'/gu) ?? []).length, 1);
+  assert.equal((script.match(/'Download table \(CSV\)'/gu) ?? []).length, 1);
+  assert.equal((script.match(/'Download structured data \(JSON\)'/gu) ?? []).length, 1);
   assert.match(script, /row_type: 'step'/u);
   assert.match(script, /row_type: 'cliff'/u);
   assert.match(script, /row_type: 'fiscal_impact'/u);
@@ -532,12 +533,12 @@ test('browser downloads every Income Sweep step and cliff row and preserves the 
     await withMicrosimulationBrowser(base, async (page) => {
       const simulationResponse = page.waitForResponse((response) =>
         response.url() === `${base}/v1/microsimulation/income-sweep` && response.request().method() === 'POST');
-      await page.getByRole('button', { name: 'Run income sweep' }).click();
+      await page.getByRole('button', { name: 'Compare income levels' }).click();
       const response = await simulationResponse;
       assert.equal(response.status(), 200);
       const result = await response.json();
       assert.deepEqual(result.incomeFactPeriods, { monthlyGrossIncome: 'month' });
-      await page.getByRole('heading', { name: 'Income Sweep Results' }).waitFor();
+      await page.getByRole('heading', { name: 'Results across income levels' }).waitFor();
 
       const csv = parseCsv(await downloadFrom(page, 'csv', `income-sweep-${result.day}.csv`));
       const columns = [
@@ -586,14 +587,14 @@ test('browser downloads Caseload Impact summary, fiscal, per-rule, and decile ro
   }
   await withApi(async (base) => {
     await withMicrosimulationBrowser(base, async (page) => {
-      await page.getByRole('button', { name: 'Caseload Policy Impact' }).click();
+      await page.getByRole('button', { name: 'Compare a sample group' }).click();
       const simulationResponse = page.waitForResponse((response) =>
         response.url() === `${base}/v1/microsimulation/caseload` && response.request().method() === 'POST');
-      await page.getByRole('button', { name: 'Run caseload simulation' }).click();
+      await page.getByRole('button', { name: 'Compare sample group' }).click();
       const response = await simulationResponse;
       assert.equal(response.status(), 200);
       const result = await response.json();
-      await page.getByRole('heading', { name: 'Caseload Policy Impact' }).waitFor();
+      await page.getByRole('heading', { name: 'Sample-group comparison' }).waitFor();
 
       const csv = parseCsv(await downloadFrom(page, 'csv', `caseload-impact-${result.day}.csv`));
       const columns = [

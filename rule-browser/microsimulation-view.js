@@ -97,8 +97,8 @@ function downloadResult(result, mode, format, columns, rows) {
 
 function exportButtons(result, mode, columns, rows) {
   return el('div', { class: 'sim-exports', 'aria-label': 'Download simulation results' },
-    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => downloadResult(result, mode, 'csv', columns, rows) }, 'Download CSV'),
-    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => downloadResult(result, mode, 'json', columns, rows) }, 'Download JSON'));
+    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => downloadResult(result, mode, 'csv', columns, rows) }, 'Download table (CSV)'),
+    el('button', { class: 'usa-button usa-button--outline', type: 'button', onclick: () => downloadResult(result, mode, 'json', columns, rows) }, 'Download structured data (JSON)'));
 }
 
 async function postJson(path, payload) {
@@ -165,7 +165,7 @@ function renderSweepChart(result) {
 
   return el('div', { class: 'sim-chart-wrap' },
     svg,
-    el('p', { class: 'font-body-2xs margin-top-1' }, 'Solid blue line: net resources (income + benefits − taxes). Dashed gray line: gross income. Shaded vertical bands mark detected eligibility or EMTR cliffs.'));
+    el('p', { class: 'font-body-2xs margin-top-1' }, 'Solid blue line: income plus benefits minus taxes. Dashed gray line: income before benefits and taxes. Shaded bands mark income changes where eligibility or total resources drop sharply.'));
 }
 
 function renderDecileChart(deciles) {
@@ -178,7 +178,7 @@ function renderDecileChart(deciles) {
   const zeroY = pad.top + plotH / 2;
   const barW = plotW / 10 - 8;
 
-  const svg = svgEl('svg', { class: 'sim-chart', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Average monthly impact by income decile' },
+  const svg = svgEl('svg', { class: 'sim-chart', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Average monthly impact across ten income groups, from lowest to highest income' },
     svgEl('line', { x1: pad.left, y1: zeroY, x2: pad.left + plotW, y2: zeroY, class: 'sim-axis' }),
     deciles.map((d, idx) => {
       const x = pad.left + idx * (plotW / 10) + 4;
@@ -186,14 +186,16 @@ function renderDecileChart(deciles) {
       const y = d.avgDeltaMonthlyCents >= 0 ? zeroY - h : zeroY;
       return [
         svgEl('rect', { x: x.toFixed(1), y: y.toFixed(1), width: Math.max(8, barW).toFixed(1), height: Math.max(2, h).toFixed(1), class: d.avgDeltaMonthlyCents >= 0 ? 'sim-bar-pos' : 'sim-bar-neg' }),
-        svgEl('text', { x: (x + barW / 2).toFixed(1), y: H - 10, 'text-anchor': 'middle', class: 'sim-axis-label' }, `D${d.decile}`),
+        svgEl('text', { x: (x + barW / 2).toFixed(1), y: H - 10, 'text-anchor': 'middle', class: 'sim-axis-label' }, String(d.decile)),
       ];
     }),
     svgEl('text', { x: pad.left - 8, y: pad.top + 8, 'text-anchor': 'end', class: 'sim-axis-label' }, fmtSignedDollars(maxAbs)),
     svgEl('text', { x: pad.left - 8, y: zeroY + 4, 'text-anchor': 'end', class: 'sim-axis-label' }, '$0'),
     svgEl('text', { x: pad.left - 8, y: pad.top + plotH, 'text-anchor': 'end', class: 'sim-axis-label' }, fmtSignedDollars(-maxAbs)));
 
-  return el('div', { class: 'sim-chart-wrap' }, svg);
+  return el('div', { class: 'sim-chart-wrap' },
+    svg,
+    el('p', { class: 'font-body-2xs' }, 'Groups are ordered from lowest to highest income; each group represents one tenth of the sample.'));
 }
 
 const DEFAULT_SWEEP_RULE = 'fr-al-snap-gross-income-130fpl';
@@ -208,7 +210,7 @@ const DEFAULT_CASELOAD = JSON.stringify([
 
 export function buildMicrosimulationView(today) {
   let activeTab = 'sweep';
-  const body = el('div', { class: 'margin-top-3' });
+  const body = el('div', { class: 'margin-top-3', id: 'sim-tabpanel', role: 'tabpanel', 'aria-labelledby': 'sim-tab-sweep' });
 
   function renderSweepPane() {
     const out = el('div', { class: 'margin-top-3' });
@@ -269,18 +271,18 @@ export function buildMicrosimulationView(today) {
           })),
         ];
         out.replaceChildren(
-          el('h2', {}, 'Income Sweep Results'),
+          el('h2', {}, 'Results across income levels'),
           exportButtons(res, 'income-sweep', csvColumns, csvRows),
           el('div', { class: 'sim-cards' },
             metricCard('Steps Evaluated', String(res.points.length)),
-            metricCard('Peak EMTR', `${res.peakEmtrPercent}%`, res.peakEmtrPercent > 100 ? 'alert' : ''),
-            metricCard('Cliffs Detected', String(res.cliffs.length), res.cliffs.length > 0 ? 'warn' : ''),
-            metricCard('Benefit Deserts (>100% EMTR)', String(res.benefitDeserts.length), res.benefitDeserts.length > 0 ? 'alert' : '')),
+            metricCard('Added income offset by taxes or lower benefits', `${res.peakEmtrPercent}%`, res.peakEmtrPercent > 100 ? 'alert' : ''),
+            metricCard('Sharp drops in total resources', String(res.cliffs.length), res.cliffs.length > 0 ? 'warn' : ''),
+            metricCard('Steps where losses exceed added income', String(res.benefitDeserts.length), res.benefitDeserts.length > 0 ? 'alert' : '')),
           renderSweepChart(res),
           res.cliffs.length > 0 ? [
             el('h3', {}, 'Detected Cliffs'),
             el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
-              el('thead', {}, el('tr', {}, ['From Income', 'To Income', 'Net Change', 'EMTR', 'Rules Lost'].map((h) => el('th', { scope: 'col' }, h)))),
+              el('thead', {}, el('tr', {}, ['Income before', 'Income after', 'Change in resources', 'Added income offset', 'Benefits or rules lost'].map((h) => el('th', { scope: 'col' }, h)))),
               el('tbody', {}, res.cliffs.map((c) => el('tr', { class: 'sim-cliff-row' },
                 el('td', {}, fmtDollars(c.fromIncomeCents)),
                 el('td', {}, fmtDollars(c.toIncomeCents)),
@@ -288,9 +290,9 @@ export function buildMicrosimulationView(today) {
                 el('td', {}, `${c.emtrPercent}%`),
                 el('td', { class: 'rule-id' }, c.rulesLost.join(', ') || '—')))))),
           ] : '',
-          el('h3', {}, 'Per-Step Breakdown'),
+          el('h3', {}, 'Results at each income level'),
           el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
-            el('thead', {}, el('tr', {}, ['Monthly Income', 'Benefits', 'Taxes', 'Net Resources', 'EMTR', ...(res.areaMedianIncomeCents ? ['AMI Tier'] : [])].map((h) => el('th', { scope: 'col' }, h)))),
+            el('thead', {}, el('tr', {}, ['Monthly income', 'Benefits', 'Taxes', 'Income after benefits and taxes', 'Added income offset by taxes or lower benefits', ...(res.areaMedianIncomeCents ? ['Income group vs. local median'] : [])].map((h) => el('th', { scope: 'col' }, h)))),
             el('tbody', {}, res.points.map((p) => el('tr', { class: p.emtrPercent > 100 ? 'sim-cliff-row' : '' },
               el('td', {}, fmtDollars(p.incomeCents)),
               el('td', {}, fmtDollars(p.totalBenefitsCents)),
@@ -305,21 +307,21 @@ export function buildMicrosimulationView(today) {
       }
     } },
     el('div', { class: 'sim-grid' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-rules' }, 'Rule IDs (comma-separated)'), el('input', { class: 'usa-input', id: 'sw-rules', name: 'rules', value: DEFAULT_SWEEP_RULE, required: true })),
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-fact' }, 'Income fact to sweep'), el('input', { class: 'usa-input', id: 'sw-fact', name: 'incomeFact', value: 'monthlyGrossIncome', required: true })),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-rules' }, 'Rule IDs (technical identifiers, separated by commas)'), el('input', { class: 'usa-input', id: 'sw-rules', name: 'rules', value: DEFAULT_SWEEP_RULE, required: true })),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-fact' }, 'Income field name (must match a rule input)'), el('input', { class: 'usa-input', id: 'sw-fact', name: 'incomeFact', value: 'monthlyGrossIncome', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-on' }, 'Effective date'), el('input', { class: 'usa-input', id: 'sw-on', name: 'on', type: 'date', value: today, required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-min' }, 'Minimum monthly income ($)'), el('input', { class: 'usa-input', id: 'sw-min', name: 'minDollars', type: 'number', value: '1000', min: '0', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-max' }, 'Maximum monthly income ($)'), el('input', { class: 'usa-input', id: 'sw-max', name: 'maxDollars', type: 'number', value: '3000', min: '1', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-step' }, 'Monthly income step ($)'), el('input', { class: 'usa-input', id: 'sw-step', name: 'stepDollars', type: 'number', value: '250', min: '1', required: true })),
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-ami' }, 'Monthly AMI ($, optional)'), el('input', { class: 'usa-input', id: 'sw-ami', name: 'ami', type: 'number', value: '5000', min: '1' }))),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-ami' }, 'Monthly area median income ($, optional)'), el('input', { class: 'usa-input', id: 'sw-ami', name: 'ami', type: 'number', value: '5000', min: '1' }))),
     el('div', { class: 'sim-grid sim-grid--two margin-top-2' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-base' }, 'Base household facts (JSON, cents)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-base', name: 'baseFacts', rows: '3' }, '{"federalPovertyLevel": 150000}')),
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-ov' }, 'Optional rule overrides (JSON)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-ov', name: 'overrides', rows: '3', placeholder: '{}' }))),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-base' }, 'Other rule inputs (structured data; money in cents)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-base', name: 'baseFacts', rows: '3' }, '{"federalPovertyLevel": 150000}')),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-ov' }, 'Temporary rule changes (structured data)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-ov', name: 'overrides', rows: '3', placeholder: '{}' }))),
     el('div', { class: 'margin-top-2' },
-      el('label', { class: 'usa-label', for: 'sw-periods' }, 'Income fact periods (JSON)'),
+      el('label', { class: 'usa-label', for: 'sw-periods' }, 'Period for each income field (structured data)'),
       el('p', { class: 'usa-hint', id: 'sw-periods-hint' }, 'List every fact changed by the sweep, including the primary fact. Use month or year. Annual inputs receive 12 times the monthly cents; this does not convert between gross income, modified adjusted gross income, or taxable-income definitions.'),
       el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-periods', name: 'incomeFactPeriods', rows: '3', 'aria-describedby': 'sw-periods-hint' }, DEFAULT_INCOME_FACT_PERIODS)),
-    el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Run income sweep'));
+    el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Compare income levels'));
 
     body.replaceChildren(form, out);
   }
@@ -345,21 +347,22 @@ export function buildMicrosimulationView(today) {
         });
         const { columns: csvColumns, rows: csvRows } = buildCaseloadCsvData(res);
         out.replaceChildren(
-          el('h2', {}, 'Caseload Policy Impact'),
+          el('h2', {}, 'Sample-group comparison'),
           exportButtons(res, 'caseload-impact', csvColumns, csvRows),
           el('div', { class: 'sim-cards' },
-            metricCard('Weighted Households', String(res.weightedHouseholds)),
+            metricCard('Households represented in this sample', String(res.weightedHouseholds)),
             metricCard('Affected', String(res.summary.affected)),
             metricCard('Newly Eligible', String(res.summary.newlyEligible)),
             metricCard('Newly Ineligible', String(res.summary.newlyIneligible), res.summary.newlyIneligible > 0 ? 'warn' : ''),
             metricCard('Monthly Fiscal Delta', fmtSignedDollars(res.fiscalImpact.deltaMonthlyCents)),
             metricCard('Annual Fiscal Delta', fmtSignedDollars(res.fiscalImpact.deltaAnnualCents))),
-          el('h3', {}, 'Distributional Impact by Income Decile'),
+          el('h3', {}, 'Average change across ten income groups, from lowest to highest income'),
           renderDecileChart(res.deciles),
+          el('p', { class: 'font-body-2xs' }, 'Household counts use the represented count assigned to each example record; they do not count actual people.'),
           el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
-            el('thead', {}, el('tr', {}, ['Decile', 'Income Range', 'Weighted HH', 'Gainers', 'Losers', 'Avg Monthly Delta'].map((h) => el('th', { scope: 'col' }, h)))),
+            el('thead', {}, el('tr', {}, ['Income group', 'Monthly income range', 'Households represented', 'More resources', 'Fewer resources', 'Average monthly change'].map((h) => el('th', { scope: 'col' }, h)))),
             el('tbody', {}, res.deciles.map((d) => el('tr', {},
-              el('td', {}, `D${d.decile}`),
+              el('td', {}, `Group ${d.decile}`),
               el('td', {}, d.minIncomeCents === null ? '—' : `${fmtDollars(d.minIncomeCents)} – ${fmtDollars(d.maxIncomeCents)}`),
               el('td', {}, String(d.weightedHouseholds)),
               el('td', {}, String(d.gainers)),
@@ -372,34 +375,54 @@ export function buildMicrosimulationView(today) {
       }
     } },
     el('div', { class: 'sim-grid' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'cs-rules' }, 'Target rule IDs (comma-separated)'), el('input', { class: 'usa-input', id: 'cs-rules', name: 'rules', value: DEFAULT_SWEEP_RULE, required: true })),
-      el('div', {}, el('label', { class: 'usa-label', for: 'cs-fact' }, 'Income fact for deciles'), el('input', { class: 'usa-input', id: 'cs-fact', name: 'incomeFact', value: 'monthlyGrossIncome', required: true })),
+      el('div', {}, el('label', { class: 'usa-label', for: 'cs-rules' }, 'Rule IDs (technical identifiers, separated by commas)'), el('input', { class: 'usa-input', id: 'cs-rules', name: 'rules', value: DEFAULT_SWEEP_RULE, required: true })),
+      el('div', {}, el('label', { class: 'usa-label', for: 'cs-fact' }, 'Income field for grouping households'), el('input', { class: 'usa-input', id: 'cs-fact', name: 'incomeFact', value: 'monthlyGrossIncome', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'cs-on' }, 'Effective date'), el('input', { class: 'usa-input', id: 'cs-on', name: 'on', type: 'date', value: today, required: true }))),
     el('div', { class: 'sim-grid sim-grid--two margin-top-2' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'cs-hh' }, 'Weighted caseload (JSON)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'cs-hh', name: 'households', rows: '8' }, DEFAULT_CASELOAD)),
-      el('div', {}, el('label', { class: 'usa-label', for: 'cs-ov' }, 'Reform rule overrides (JSON)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'cs-ov', name: 'overrides', rows: '8' }, JSON.stringify({
+      el('div', {}, el('label', { class: 'usa-label', for: 'cs-hh' }, 'Example households and represented counts (structured data)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'cs-hh', name: 'households', rows: '8' }, DEFAULT_CASELOAD)),
+      el('div', {}, el('label', { class: 'usa-label', for: 'cs-ov' }, 'Temporary rule changes (structured data)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'cs-ov', name: 'overrides', rows: '8' }, JSON.stringify({
         'fr-al-snap-gross-income-130fpl': {
           logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { op: 'pct', of: { fact: 'federalPovertyLevel' }, rate: 165, mode: 'floor' }] } },
         },
       }, null, 2)))),
-    el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Run caseload simulation'));
+    el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Compare sample group'));
 
     body.replaceChildren(form, out);
   }
 
-  const sweepBtn = el('button', { type: 'button', class: 'usa-button', onclick: () => { activeTab = 'sweep'; updateTabs(); renderSweepPane(); } }, 'Income Sweep & Benefits Cliff');
-  const caseloadBtn = el('button', { type: 'button', class: 'usa-button usa-button--outline', onclick: () => { activeTab = 'caseload'; updateTabs(); renderCaseloadPane(); } }, 'Caseload Policy Impact');
+  const sweepBtn = el('button', {
+    id: 'sim-tab-sweep',
+    type: 'button',
+    role: 'tab',
+    'aria-selected': 'true',
+    'aria-controls': 'sim-tabpanel',
+    class: 'usa-button',
+    onclick: () => { activeTab = 'sweep'; updateTabs(); renderSweepPane(); },
+  }, 'Explore income changes');
+  const caseloadBtn = el('button', {
+    id: 'sim-tab-caseload',
+    type: 'button',
+    role: 'tab',
+    'aria-selected': 'false',
+    'aria-controls': 'sim-tabpanel',
+    class: 'usa-button usa-button--outline',
+    onclick: () => { activeTab = 'caseload'; updateTabs(); renderCaseloadPane(); },
+  }, 'Compare a sample group');
 
   function updateTabs() {
     sweepBtn.className = activeTab === 'sweep' ? 'usa-button' : 'usa-button usa-button--outline';
     caseloadBtn.className = activeTab === 'caseload' ? 'usa-button' : 'usa-button usa-button--outline';
+    sweepBtn.setAttribute('aria-selected', String(activeTab === 'sweep'));
+    caseloadBtn.setAttribute('aria-selected', String(activeTab === 'caseload'));
+    body.setAttribute('aria-labelledby', activeTab === 'sweep' ? 'sim-tab-sweep' : 'sim-tab-caseload');
   }
 
   renderSweepPane();
 
   return el('section', {},
-    el('h1', {}, 'Policy Microsimulation'),
-    el('p', { class: 'usa-intro' }, 'Simulate benefit cliffs, Effective Marginal Tax Rates, and caseload policy reforms deterministically against the live rule library without changing stored rules.'),
-    el('div', { class: 'sim-tabs', role: 'tablist', 'aria-label': 'Microsimulation mode' }, sweepBtn, caseloadBtn),
+    el('h1', {}, 'Specialist policy analysis'),
+    el('p', { class: 'usa-intro' }, 'Explore how selected rules may change benefits, taxes, or household resources across income levels, or compare a sample group under different rule settings. These are model-based estimates, not official decisions.'),
+    disclosureBox('Specialist policy-analysis workspace. This tool compares rule results at different income levels and lets specialists try temporary rule changes with sample households. It is not an official agency decision or an individual eligibility checker. Do not enter information that identifies a person.'),
+    el('div', { class: 'sim-tabs', role: 'tablist', 'aria-label': 'Analysis method' }, sweepBtn, caseloadBtn),
     body);
 }

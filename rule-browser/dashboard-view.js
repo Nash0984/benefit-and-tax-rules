@@ -62,8 +62,10 @@ function makeChart(title, description, rows, kind) {
   const bars = top.map((row) => {
     const value = Number.isFinite(Number(row.ruleCount)) ? Math.max(0, Number(row.ruleCount)) : 0;
     const label = catalogLabel(row, kind);
+    const id = String(row?.id ?? '');
     return el('li', { class: 'bar-row' },
-      el('span', { class: 'bar-label' }, label),
+      el('span', { class: 'bar-label' },
+        el('a', { href: searchHref(kind === 'program' ? 'program' : 'jurisdiction', id), class: 'usa-link' }, label)),
       el('meter', {
         class: kind === 'jurisdiction' ? 'bar-track bar-track--jurisdiction' : 'bar-track',
         min: '0',
@@ -128,19 +130,19 @@ export function buildDashboardView(snapshot, programs, jurisdictions) {
         el('strong', {}, 'Transparency, not a personal decision. '),
         'This overview does not ask about a household or determine anyone’s eligibility. Catalog totals are not proof of complete program coverage.')),
     el('p', { class: 'snapshot-line' },
-      el('strong', {}, 'API snapshot date: '),
+      el('strong', {}, 'Catalog data date: '),
       typeof snapshot.today === 'string' && snapshot.today ? snapshot.today : 'Not reported',
-      ' · This is the service’s data date, not a publication date.'),
+      ' · This is the date of the catalog data, not a publication date.'),
     el('section', { class: 'dashboard-section', 'aria-labelledby': 'snapshot-heading' },
       el('div', { class: 'section-heading' },
         el('h2', { id: 'snapshot-heading' }, 'A snapshot of this service'),
-        el('p', {}, 'A count of the records exposed by this API snapshot. Each figure describes the catalog as served—not the full universe of public benefits or tax rules.')),
+        el('p', {}, 'A count of the records in this catalog. Each figure describes what this service represents—not all public benefits or tax rules.')),
       el('div', { class: 'metric-strip' },
         metric('Cataloged rules', snapshot.rules, 'records in this snapshot'),
         metric('Programs', snapshot.programs, 'with catalog entries'),
         metric('Jurisdictions', snapshot.jurisdictions, 'with catalog entries'),
         metric('Recorded versions', snapshot.versions, 'dated rule versions'),
-        metric('Rule inputs', snapshot.facts, 'named fields used by rules'),
+        metric('Rule data fields', snapshot.facts, 'named fields used by rules'),
         metric('Catalog version', snapshot.version, 'service version'))),
     el('section', { class: 'dashboard-section', 'aria-labelledby': 'platform-role-heading' },
       el('div', { class: 'section-heading' },
@@ -168,7 +170,7 @@ export function buildDashboardView(snapshot, programs, jurisdictions) {
         el('div', {}, el('dt', {}, 'Source and authority'), el('dd', {}, 'Open a rule to inspect its cited legal basis and any source excerpt recorded with it.')),
         el('div', {}, el('dt', {}, 'Effective dates'), el('dd', {}, 'A rule can change over time. Its history lists dated versions; the date selector lets you inspect a particular day.')),
         el('div', {}, el('dt', {}, 'Scope'), el('dd', {}, 'Program, jurisdiction, and rule kind describe how this catalog classifies a record. They do not establish completeness.')),
-        el('div', {}, el('dt', {}, 'Release version'), el('dd', {}, 'The service version identifies the API snapshot. The API snapshot date above is not a release publication date.')))),
+        el('div', {}, el('dt', {}, 'Release version'), el('dd', {}, 'The service version identifies this catalog release. The catalog data date above is not a release publication date.')))),
     el('section', { class: 'dashboard-section', 'aria-labelledby': 'continue-heading' },
       el('div', { class: 'section-heading' }, el('h2', { id: 'continue-heading' }, 'Choose a way in')),
       el('div', { class: 'discovery-grid' },
@@ -184,7 +186,7 @@ export function buildDashboardView(snapshot, programs, jurisdictions) {
           el('a', { href: '#/search' }, 'Find a rule')),
         el('article', { class: 'discovery-card' },
           el('p', { class: 'eyebrow' }, 'For specialists'),
-          el('h3', {}, 'Microsimulation workspace'),
-          el('p', {}, 'A separate specialist tool for model-based policy analysis. It is not an individual eligibility checker.'),
-          el('a', { href: '#/microsimulation' }, 'Open microsimulation')))));
+          el('h3', {}, 'Policy analysis workspace'),
+          el('p', {}, 'A separate specialist tool for modeling rule changes across income levels or sample households. It is not an individual eligibility checker.'),
+          el('a', { href: '#/microsimulation' }, 'Open specialist analysis')))));
 }

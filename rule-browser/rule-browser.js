@@ -5,9 +5,10 @@
 import { RuleBook } from '/v1/engine.js';
 import { buildMicrosimulationView } from './microsimulation-view.js';
 import { buildDashboardView, catalogLabel, humanizeCatalogId } from './dashboard-view.js';
-import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
+import { verifyRuleWithServer } from './z3-verify-client.js';
+import { renderRuleVerification } from './verification-view.js';
 
-const app = document.getElementById('app');
+const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
 const PAGE_SIZE = 25;
 const MAX_RULES_READ = 200;
@@ -85,7 +86,7 @@ async function renderOverview(current) {
   setActiveNav('overview');
   show(el('section', { 'aria-label': 'Loading public catalog overview' },
     el('h1', {}, 'Loading the public catalog'),
-    el('p', { role: 'status' }, 'Getting the latest API snapshot…')));
+    el('p', { role: 'status' }, 'Getting the latest catalog data…')));
   const [snapshot, programs, jurisdictions] = await Promise.all([
     loadRelease(), getJson('/v1/programs'), getJson('/v1/jurisdictions'),
   ]);
@@ -119,7 +120,7 @@ async function renderSearch(params, current) {
   show(
     el('h1', {}, 'Find a rule'),
     el('p', { class: 'usa-intro' }, 'Search the records in this catalog by words, a benefit or tax program, a state or jurisdiction, or a rule type. The catalog count does not show every rule for a program or prove complete coverage.'),
-    el('p', { class: 'font-body-2xs' }, `API snapshot date: ${rel.today ?? 'Not reported'} — this is not a publication date.`),
+    el('p', { class: 'font-body-2xs' }, `Catalog data date: ${rel.today ?? 'Not reported'} — this is not a publication date.`),
     form,
     el('div', { id: 'results' }, el('p', {}, 'Searching...')),
   );
@@ -158,6 +159,8 @@ async function renderRelease(current) {
   if (!current()) return;
   const cards = [
     ['Release version', rel.version],
+    ...(rel.commit ? [['Release commit', String(rel.commit).slice(0, 12)]] : []),
+    ['Catalog data date', rel.today ?? 'Not reported'],
     ['Rules', rel.rules.toLocaleString('en-US')],
     ['Dated versions', rel.versions.toLocaleString('en-US')],
     ['Programs', rel.programs.toLocaleString('en-US')],
@@ -165,8 +168,8 @@ async function renderRelease(current) {
     ['Rule inputs', rel.facts.toLocaleString('en-US')],
   ];
   const integrationRows = [
-    ['Local HTTP API', 'GET /v1/*, POST /v1/rules/{id}/evaluate, /trace, /flip-point, /verify', 'RuleBook + native Python Z3 runtime over this checkout'],
-    ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and Z3 runtime exposed to AI assistants'],
+    ['Local HTTP API', 'GET /v1/*, POST /v1/rules/{id}/evaluate, /trace, /flip-point, /verify', 'RuleBook + Z3 automated rule-checking engine (a solver that checks whether rule logic supports a result)'],
+    ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and automated rule-checking engine exposed to AI assistants'],
     ['Published Cloudflare Worker', 'GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'SHA-256 verified rule packs for browser and edge consumers'],
     ['Pinned consumer releases', 'rules/ + rule-engine/rule-book.js + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
   ];
@@ -174,7 +177,7 @@ async function renderRelease(current) {
   const topJurisdictions = [...jurisdictions].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
   show(
     el('h1', {}, 'Data and release details'),
-    el('p', { class: 'usa-intro' }, 'Rules Jawn is shared infrastructure for benefit and tax products. This page shows which catalog version the service provides, how rules are dated and sourced, and how software can connect to it.'),
+    el('p', { class: 'usa-intro' }, 'Rules Jawn is shared infrastructure for benefit and tax products. This page shows which catalog version the service provides, how rules are dated and sourced, and how software can connect to it. Technical terms below are intended for implementers.'),
     el('div', { class: 'sim-cards' }, cards.map(([label, value]) => el('div', { class: 'sim-card' },
       el('div', { class: 'sim-card__label' }, label),
       el('div', { class: 'sim-card__value' }, value)))),
@@ -185,8 +188,8 @@ async function renderRelease(current) {
       el('thead', {}, el('tr', {}, ['Channel', 'Interface', 'Role'].map((h) => el('th', { scope: 'col' }, h)))),
       el('tbody', {}, integrationRows.map(([ch, iface, role]) => el('tr', {}, el('td', {}, ch), el('td', { class: 'rule-id' }, iface), el('td', {}, role)))))),
     el('div', { class: 'sim-grid sim-grid--two' },
-      el('section', {}, el('h2', {}, 'Largest programs'), el('ul', { class: 'usa-list' }, topPrograms.map((p) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?program=${encodeURIComponent(p.id)}` }, p.id), ` — ${p.ruleCount.toLocaleString('en-US')} rules`)))),
-      el('section', {}, el('h2', {}, 'Largest jurisdictions'), el('ul', { class: 'usa-list' }, topJurisdictions.map((j) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?jurisdiction=${encodeURIComponent(j.id)}` }, j.id), ` — ${j.ruleCount.toLocaleString('en-US')} rules`))))),
+      el('section', {}, el('h2', {}, 'Largest programs'), el('ul', { class: 'usa-list' }, topPrograms.map((p) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?program=${encodeURIComponent(p.id)}` }, catalogLabel(p, 'program')), ` — ${p.ruleCount.toLocaleString('en-US')} rules`)))),
+      el('section', {}, el('h2', {}, 'Largest jurisdictions'), el('ul', { class: 'usa-list' }, topJurisdictions.map((j) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?jurisdiction=${encodeURIComponent(j.id)}` }, catalogLabel(j, 'jurisdiction')), ` — ${j.ruleCount.toLocaleString('en-US')} rules`))))),
   );
 }
 
@@ -245,36 +248,6 @@ function renderTrace(trace) {
         el('td', {}, (step.sources ?? []).map((s) => s.citation).join('; ') || 'None')))))));
 }
 
-function renderZ3Result(result, unit) {
-  const summary = summarizeZ3Result(result);
-  if (!summary.resolved) {
-    return el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2' },
-      el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-        `Z3 status: ${summary.status} (${summary.reasonCode}). ${summary.message}`)));
-  }
-  const proofStatus = [
-    summary.uniquenessProven ? 'uniqueness proven (unsat)' : 'uniqueness not proven',
-    summary.jsAgreement ? 'agrees with JavaScript engine' : 'differs from JavaScript engine',
-  ].join('; ');
-  const denialFacts = summary.becauseFacts.length
-    ? el('p', {}, 'Denial unsat-core facts: ', summary.becauseFacts.join(', '))
-    : '';
-  const denialRules = summary.becauseRules.length
-    ? el('p', {}, 'Denial unsat-core rules: ', summary.becauseRules.join(', '))
-    : '';
-  const counterfactuals = summary.counterfactuals.length
-    ? el('ul', { class: 'usa-list' }, summary.counterfactuals.map((line) => el('li', {}, line)))
-    : '';
-  return el('div', { class: 'sim-card margin-top-2' },
-    el('div', { class: 'sim-card__label' }, 'Z3 neurosymbolic proof'),
-    el('p', {}, 'Result: ', el('strong', {}, formatValue(summary.value, unit)), ` — ${proofStatus}.`),
-    summary.proofDigest ? el('p', { class: 'font-body-2xs' }, 'Proof digest: ', el('span', { class: 'rule-id' }, summary.proofDigest)) : '',
-    summary.scriptSha256 ? el('p', { class: 'font-body-2xs' }, 'SMT-LIB SHA-256: ', el('span', { class: 'rule-id' }, summary.scriptSha256)) : '',
-    denialFacts,
-    denialRules,
-    counterfactuals ? el('div', {}, el('p', {}, 'Minimal counterfactuals:'), counterfactuals) : '');
-}
-
 function tryThisRule(rule, day, closure, factCatalog) {
   const out = el('div', { id: 'try-result', 'aria-live': 'polite' });
   const z3Out = el('div', { id: 'z3-result', 'aria-live': 'polite' });
@@ -289,17 +262,17 @@ function tryThisRule(rule, day, closure, factCatalog) {
     type: 'button',
     onclick: async () => {
       z3Button.disabled = true;
-      z3Out.replaceChildren(el('p', {}, 'Running Z3 verification on this service...'));
+      z3Out.replaceChildren(el('p', {}, 'Checking the rule with an automated verification service...'));
       try {
         const verified = await verifyRuleWithServer(rule.id, { facts: readFacts(), on: day });
-        z3Out.replaceChildren(renderZ3Result(verified, rule.unit));
+        z3Out.replaceChildren(renderRuleVerification(verified, rule.unit, formatValue));
       } catch (error) {
         z3Out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, error.message))));
       } finally {
         z3Button.disabled = false;
       }
     },
-  }, 'Verify with Z3 (sends facts to server)');
+  }, 'Check rule consistency (sends values to service)');
   const form = el('form', { class: 'usa-form rule-facts', onsubmit: (event) => {
     event.preventDefault();
     const facts = readFacts();
@@ -317,7 +290,7 @@ function tryThisRule(rule, day, closure, factCatalog) {
   } }, inputs, el('div', { class: 'sim-exports' }, el('button', { class: 'usa-button', type: 'submit' }, closure.facts.length > 0 ? 'Run in browser' : 'Show value'), z3Button));
   return el('section', { 'aria-labelledby': 'try-heading' }, el('h2', { id: 'try-heading' }, 'Try and verify this rule'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' },
-      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. "Run in browser" evaluates on this device and shows the rule trace. "Verify with Z3" sends the entered values to this service for verification. Money is in whole cents.'))),
+      'This tests one rule only; it is not a program eligibility decision. Do not enter information that identifies a person. "Run in browser" evaluates on this device and shows the rule trace. "Check rule consistency" sends the entered values to this service for an independent automated check. Money is in whole cents.'))),
     form, out, z3Out);
 }
 

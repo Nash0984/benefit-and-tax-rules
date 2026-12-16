@@ -23,6 +23,7 @@ function listPages(root) {
   const walk = (folder, url) => {
     for (const entry of readdirSync(join(root, folder), { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
       if (entry.isDirectory()) { walk(`${folder}/${entry.name}`, `${url}/${entry.name}`); continue; }
+      if (entry.name.endsWith('.test.js')) continue;
       const type = PAGE_TYPES[extname(entry.name)];
       if (type) {
         const path = entry.name === 'index.html' ? url : `${url}/${entry.name}`;
