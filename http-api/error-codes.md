@@ -72,6 +72,9 @@ Status 400. `view` must be `running` or `full` (published releases only).
 ## body_too_large
 Status 413. The body is over 65,536 bytes.
 
+## compute_backend_not_configured
+Status 503. The Cloudflare Worker does not have `COMPUTE_BACKEND_ORIGIN` configured for compute and authoring routes.
+
 ## insufficient_approval_level
 Status 403. The staff member's designated role level is below the authority level required for this review or approval step.
 

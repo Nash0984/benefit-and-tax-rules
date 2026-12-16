@@ -6,7 +6,7 @@ import { buildRelease } from '../rule-publishing/build-release.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { createWorkerApi, notModifiedFor } from './answer-requests.js';
 import { createZ3SolverApi } from './z3-solver-api.js';
-import worker, { forwardAuthoringRequest, workerAssetPath } from './worker.js';
+import worker, { forwardComputeBackendRequest, resolveComputeBackendOrigin, workerAssetPath } from './worker.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
 
@@ -59,12 +59,17 @@ test('published Worker serves the dashboard and its browser-prefixed assets with
   assert.equal(refused.headers.get('allow'), 'GET, HEAD');
 });
 
-test('published Worker forwards only configured authoring paths to Railway without caching or browser cookies', async (t) => {
-  let forwardedRequest;
-  let fetchOptions;
+test('published Worker forwards authoring, microsimulation, and explanation verification to the unified compute backend without caching or browser cookies', async (t) => {
+  const seen = [];
   t.mock.method(globalThis, 'fetch', async (request, options) => {
-    forwardedRequest = request;
-    fetchOptions = options;
+    seen.push({
+      url: request.url,
+      method: request.method,
+      authorization: request.headers.get('authorization'),
+      cookie: request.headers.get('cookie'),
+      body: await request.text(),
+      options,
+    });
     return new Response('{"ok":true}\n', {
       status: 201,
       headers: {
@@ -76,7 +81,9 @@ test('published Worker forwards only configured authoring paths to Railway witho
     });
   });
 
-  const request = new Request('https://rules.appliedpolicysystems.com/v1/authoring/proposals?status=draft', {
+  const env = { COMPUTE_BACKEND_ORIGIN: 'https://backend.example.com' };
+
+  const authoringRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/authoring/proposals?status=draft', {
     method: 'POST',
     headers: {
       authorization: 'Bearer staff-token',
@@ -84,34 +91,79 @@ test('published Worker forwards only configured authoring paths to Railway witho
       cookie: 'browser-session=ignored',
     },
     body: '{"title":"Draft"}',
-  });
-  const response = await worker.fetch(request, {
-    AUTHORING_API_ORIGIN: 'https://9nqok4ij.up.railway.app',
-  }, {});
+  }), env, {});
 
-  assert.equal(response.status, 201);
-  assert.equal(await response.text(), '{"ok":true}\n');
-  assert.equal(forwardedRequest.url, 'https://9nqok4ij.up.railway.app/v1/authoring/proposals?status=draft');
-  assert.equal(forwardedRequest.method, 'POST');
-  assert.equal(forwardedRequest.headers.get('authorization'), 'Bearer staff-token');
-  assert.equal(forwardedRequest.headers.get('cookie'), null);
-  assert.equal(await forwardedRequest.text(), '{"title":"Draft"}');
-  assert.deepEqual(fetchOptions, { cf: { cacheTtl: 0, cacheEverything: false } });
-  assert.equal(response.headers.get('cache-control'), 'no-store');
-  assert.equal(response.headers.get('etag'), null);
-  assert.equal(response.headers.get('access-control-allow-origin'), null);
+  assert.equal(authoringRes.status, 201);
+  assert.equal(await authoringRes.text(), '{"ok":true}\n');
+  assert.equal(seen[0].url, 'https://backend.example.com/v1/authoring/proposals?status=draft');
+  assert.equal(seen[0].authorization, 'Bearer staff-token');
+  assert.equal(seen[0].cookie, null);
+  assert.equal(seen[0].body, '{"title":"Draft"}');
+  assert.deepEqual(seen[0].options, { cf: { cacheTtl: 0, cacheEverything: false } });
+  assert.equal(authoringRes.headers.get('cache-control'), 'no-store');
+  assert.equal(authoringRes.headers.get('etag'), null);
+  assert.equal(authoringRes.headers.get('access-control-allow-origin'), null);
+
+  // Public compute routes forward to the same unified backend, stripping both Cookie and Authorization headers.
+  const simRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/microsimulation/caseload', {
+    method: 'POST',
+    headers: {
+      authorization: 'Bearer should-not-forward',
+      'content-type': 'application/json',
+      cookie: 'browser-session=ignored',
+    },
+    body: '{"rules":[],"households":[]}',
+  }), env, {});
+  assert.equal(simRes.status, 201);
+  assert.equal(seen[1].url, 'https://backend.example.com/v1/microsimulation/caseload');
+  assert.equal(seen[1].authorization, null);
+  assert.equal(seen[1].cookie, null);
+
+  const verifyRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/verify-explanation', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: '{"explanation":"ok","verification":{}}',
+  }), env, {});
+  assert.equal(verifyRes.status, 201);
+  assert.equal(seen[2].url, 'https://backend.example.com/v1/verify-explanation');
 });
 
-test('authoring proxy rejects non-Railway origins and never makes the outbound request', async () => {
+test('compute backend proxy rejects unsafe, private, non-HTTPS, and self-referencing origins without making outbound requests', async () => {
+  for (const badOrigin of [
+    'http://169.254.169.254/latest/meta-data',
+    'https://127.0.0.1',
+    'https://10.0.0.5',
+    'https://192.168.1.10',
+    'https://localhost',
+    'https://rules.appliedpolicysystems.com',
+    'https://backend.example.com/extra-path',
+  ]) {
+    assert.equal(resolveComputeBackendOrigin({ COMPUTE_BACKEND_ORIGIN: badOrigin }, 'https://rules.appliedpolicysystems.com'), null, badOrigin);
+  }
+  assert.equal(
+    resolveComputeBackendOrigin({ Z3_SOLVER_API_URL: 'https://solver.example.com' }, 'https://rules.appliedpolicysystems.com'),
+    'https://solver.example.com',
+    'falls back to Z3_SOLVER_API_URL when COMPUTE_BACKEND_ORIGIN is unset',
+  );
+
   let called = false;
-  const response = await forwardAuthoringRequest(
+  const authRes = await forwardComputeBackendRequest(
     new Request('https://rules.appliedpolicysystems.com/v1/authoring/audit'),
-    { AUTHORING_API_ORIGIN: 'http://169.254.169.254/latest/meta-data' },
+    { COMPUTE_BACKEND_ORIGIN: 'http://169.254.169.254/latest/meta-data' },
     async () => { called = true; return new Response('unexpected'); },
   );
-  assert.equal(response.status, 503);
-  assert.equal((await response.json()).error.code, 'authoring_not_configured');
-  assert.equal(response.headers.get('cache-control'), 'no-store');
+  assert.equal(authRes.status, 503);
+  assert.equal((await authRes.json()).error.code, 'authoring_not_configured');
+  assert.equal(authRes.headers.get('cache-control'), 'no-store');
+  assert.equal(called, false);
+
+  const simRes = await forwardComputeBackendRequest(
+    new Request('https://rules.appliedpolicysystems.com/v1/microsimulation/income-sweep', { method: 'POST' }),
+    {},
+    async () => { called = true; return new Response('unexpected'); },
+  );
+  assert.equal(simRes.status, 503);
+  assert.equal((await simRes.json()).error.code, 'compute_backend_not_configured');
   assert.equal(called, false);
 });
 
@@ -351,14 +403,17 @@ test('http api worker: the OpenAPI document lists exactly the routes the worker 
   assert.deepEqual((await read('/v1/openapi.json')).body, document);
 });
 
-test('published Worker documents and lists the authoring routes it proxies to Railway', async () => {
-  const proxiedApi = createWorkerApi(publishedRulesInMemory([built]), { proxiedAuthoring: true });
-  const document = buildOpenApiDocument({ version: built.version, publishedReleases: true, proxiedAuthoring: true });
+test('published Worker documents and lists the unified compute and authoring routes it proxies to Railway', async () => {
+  const proxiedApi = createWorkerApi(publishedRulesInMemory([built]), { computeBackend: true });
+  const document = buildOpenApiDocument({ version: built.version, publishedReleases: true, computeBackend: true });
   const listed = Object.entries(document.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`)).sort();
   assert.deepEqual([...proxiedApi.routes].sort(), listed);
   const index = await proxiedApi.answer(new Request('https://rules.example/v1'));
   const body = await index.json();
   assert.ok(body.endpoints.includes('POST /v1/authoring/proposals/{id}/decide'));
+  assert.ok(body.endpoints.includes('POST /v1/microsimulation/caseload'));
+  assert.ok(body.endpoints.includes('POST /v1/microsimulation/income-sweep'));
+  assert.ok(body.endpoints.includes('POST /v1/verify-explanation'));
   assert.deepEqual((await proxiedApi.answer(new Request('https://rules.example/v1/openapi.json')).then((response) => response.json())), document);
 });
 

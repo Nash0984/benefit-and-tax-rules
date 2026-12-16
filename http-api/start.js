@@ -4,6 +4,7 @@
 // and drains active connections cleanly on SIGTERM and SIGINT.
 import { fileURLToPath } from 'node:url';
 import { loadRuleService, watchRuleService } from '../rule-lookup/rule-library.js';
+import { createPostgresAuthoringStore } from '../rule-authoring/authoring-store.js';
 import { createApi } from './server.js';
 
 export function parsePort(raw = '8787') {
@@ -26,6 +27,7 @@ export function startServer({
   port = parsePort(process.env.PORT ?? '8787'),
   host = process.env.HOST ?? '127.0.0.1',
   watching = process.env.WATCH_RULES === '1',
+  authoringDatabaseUrl = process.env.AUTHORING_DATABASE_URL ?? null,
   log = (entry) => writeLog(entry),
   shutdownTimeoutMs = 10_000,
 } = {}) {
@@ -36,7 +38,10 @@ export function startServer({
       })
     : loadRuleService();
 
-  const server = createApi(service, { log });
+  const authoringStore = typeof authoringDatabaseUrl === 'string' && authoringDatabaseUrl.trim()
+    ? createPostgresAuthoringStore({ connectionString: authoringDatabaseUrl })
+    : null;
+  const server = createApi(service, { log, authoringStore });
   let shuttingDown = false;
 
   const shutdown = (signal) => {
@@ -52,14 +57,16 @@ export function startServer({
     server.close(() => {
       clearTimeout(forceTimer);
       if (watching) service.close();
-      log({ event: 'server_shutdown_complete', signal });
+      Promise.resolve(authoringStore?.close()).catch(() => {}).finally(() => {
+        log({ event: 'server_shutdown_complete', signal });
+      });
     });
     server.closeIdleConnections?.();
   };
 
   server.listen(port, host, () => {
     const { rules, versions, version } = service.release();
-    log({ event: 'server_started', host, port, version, rules, versions, watching });
+    log({ event: 'server_started', host, port, version, rules, versions, watching, authoringStorage: authoringStore?.kind ?? 'file' });
   });
   if (watching) server.on('close', () => service.close());
 

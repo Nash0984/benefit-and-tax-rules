@@ -12,29 +12,54 @@ let apiFor;
 const PAGE_POLICY = "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'";
 const isApiPath = (pathname) => pathname === '/healthz' || pathname === '/v1' || pathname.startsWith('/v1/');
 const isAuthoringPath = (pathname) => pathname === '/v1/authoring' || pathname.startsWith('/v1/authoring/');
+const isComputeBackendPath = (pathname) => (
+  isAuthoringPath(pathname)
+  || pathname === '/v1/verify-explanation'
+  || pathname === '/v1/microsimulation/caseload'
+  || pathname === '/v1/microsimulation/income-sweep'
+);
 
-function authoringApiOrigin(env) {
-  const raw = typeof env.AUTHORING_API_ORIGIN === 'string' ? env.AUTHORING_API_ORIGIN.trim() : '';
+function isDisallowedBackendHost(hostname) {
+  const host = hostname.toLowerCase().replace(/^\[|\]$/gu, '');
+  if (!host || host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') || host.endsWith('.internal')) return true;
+  if (host === '::1' || host === '::' || host.startsWith('fe80:') || host.startsWith('fc') || host.startsWith('fd')) return true;
+  const ipv4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/u.exec(host);
+  if (ipv4) {
+    const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
+    if (a === 0 || a === 10 || a === 127) return true;
+    if (a === 169 && b === 254) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 100 && b >= 64 && b <= 127) return true;
+  }
+  return false;
+}
+
+/** Validates the single HTTPS backend origin used for Z3 verification, microsimulation, and authoring. */
+export function resolveComputeBackendOrigin(env, requestOrigin = null) {
+  const raw = typeof env?.COMPUTE_BACKEND_ORIGIN === 'string' && env.COMPUTE_BACKEND_ORIGIN.trim()
+    ? env.COMPUTE_BACKEND_ORIGIN.trim()
+    : (typeof env?.Z3_SOLVER_API_URL === 'string' ? env.Z3_SOLVER_API_URL.trim() : '');
   if (!raw) return null;
   try {
-    const origin = new URL(raw);
+    const parsed = new URL(raw);
     if (
-      origin.protocol !== 'https:'
-      || !origin.hostname.endsWith('.up.railway.app')
-      || origin.username
-      || origin.password
-      || origin.port
-      || origin.pathname !== '/'
-      || origin.search
-      || origin.hash
+      parsed.protocol !== 'https:'
+      || parsed.username
+      || parsed.password
+      || parsed.pathname !== '/'
+      || parsed.search
+      || parsed.hash
+      || isDisallowedBackendHost(parsed.hostname)
+      || (requestOrigin && parsed.origin === requestOrigin)
     ) return null;
-    return origin.origin;
+    return parsed.origin;
   } catch {
     return null;
   }
 }
 
-function authoringProxyError(status, code, message) {
+function backendProxyError(status, code, message) {
   return new Response(`${JSON.stringify({ error: { code, message, docs_url: errorDocsUrl(code) } })}\n`, {
     status,
     headers: {
@@ -45,18 +70,24 @@ function authoringProxyError(status, code, message) {
   });
 }
 
-export async function forwardAuthoringRequest(request, env, fetcher = fetch) {
-  const origin = authoringApiOrigin(env);
+export async function forwardComputeBackendRequest(request, env, fetcher = fetch) {
+  const incoming = new URL(request.url);
+  const origin = resolveComputeBackendOrigin(env, incoming.origin);
   if (!origin) {
-    return authoringProxyError(503, 'authoring_not_configured', 'Policy authoring is not available through this service yet.');
+    const code = isAuthoringPath(incoming.pathname) ? 'authoring_not_configured' : 'compute_backend_not_configured';
+    const message = isAuthoringPath(incoming.pathname)
+      ? 'Policy authoring is not available until COMPUTE_BACKEND_ORIGIN is configured.'
+      : 'This compute route is not available until COMPUTE_BACKEND_ORIGIN is configured.';
+    return backendProxyError(503, code, message);
   }
 
-  const incoming = new URL(request.url);
   const upstreamUrl = new URL(`${incoming.pathname}${incoming.search}`, origin);
   const headers = new Headers(request.headers);
-  // Do not forward browser cookies or the incoming host. The staff Bearer token is forwarded to Railway.
+  // Never forward browser cookies or incoming host. Forward staff Bearer tokens only on /v1/authoring/*.
   headers.delete('cookie');
   headers.delete('host');
+  if (!isAuthoringPath(incoming.pathname)) headers.delete('authorization');
+
   let upstream;
   try {
     const init = {
@@ -71,12 +102,12 @@ export async function forwardAuthoringRequest(request, env, fetcher = fetch) {
     upstream = await fetcher(new Request(upstreamUrl, init), { cf: { cacheTtl: 0, cacheEverything: false } });
   } catch (error) {
     console.error(JSON.stringify({
-      event: 'authoring_proxy_error',
+      event: 'compute_backend_proxy_error',
       requestId: request.headers.get('cf-ray') ?? request.headers.get('x-request-id') ?? null,
       path: incoming.pathname,
       errorName: error?.name ?? 'Error',
     }));
-    return authoringProxyError(502, 'internal', 'The policy authoring service is temporarily unavailable.');
+    return backendProxyError(502, 'internal', 'The compute and authoring backend is temporarily unavailable.');
   }
 
   const responseHeaders = new Headers(upstream.headers);
@@ -106,21 +137,21 @@ export function workerAssetPath(pathname) {
   return pathname;
 }
 
-function apiOf(env) {
+function apiOf(env, requestOrigin = null) {
   const allowedOrigins = env.ALLOWED_ORIGINS ? env.ALLOWED_ORIGINS.split(',').map((o) => o.trim()).filter(Boolean) : DEFAULT_ALLOWED_ORIGINS;
+  const backendOrigin = resolveComputeBackendOrigin(env, requestOrigin);
   const config = {
     databaseUrl: env.RULES_READING_DATABASE_URL,
-    solverApiUrl: env.Z3_SOLVER_API_URL ?? '',
+    backendOrigin: backendOrigin ?? '',
     allowedOrigins,
-    proxiedAuthoring: true,
   };
   const key = JSON.stringify(config);
   if (!api || apiFor !== key) {
     const sql = neon(env.RULES_READING_DATABASE_URL);
     api = createWorkerApi(publishedRulesInPostgres((text, params) => sql.query(text, params)), {
       allowedOrigins,
-      solver: createZ3SolverApi({ url: env.Z3_SOLVER_API_URL }),
-      proxiedAuthoring: true,
+      solver: createZ3SolverApi({ url: backendOrigin }),
+      computeBackend: Boolean(backendOrigin),
     });
     apiFor = key;
   }
@@ -131,7 +162,7 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
     const normalizedPath = url.pathname.length > 1 ? url.pathname.replace(/\/+$/u, '') : url.pathname;
-    if (isAuthoringPath(normalizedPath)) return forwardAuthoringRequest(request, env);
+    if (isComputeBackendPath(normalizedPath)) return forwardComputeBackendRequest(request, env);
     if (!isApiPath(normalizedPath)) {
       if (!['GET', 'HEAD'].includes(request.method)) {
         return new Response('Method not allowed.\n', { status: 405, headers: { allow: 'GET, HEAD', 'cache-control': 'no-store' } });
@@ -158,7 +189,7 @@ export default {
       }
     }
     if (!env.RULES_READING_DATABASE_URL) return new Response('{"error":{"code":"not_configured","message":"The RULES_READING_DATABASE_URL secret is not set."}}\n', { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
-    const { answer } = apiOf(env);
+    const { answer } = apiOf(env, url.origin);
     if (request.method !== 'GET') return answer(request);
     // The cache is keyed by the address alone. CORS headers depend on the Origin header, so they are set after.
     const cache = caches.default;

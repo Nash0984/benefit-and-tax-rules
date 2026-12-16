@@ -223,11 +223,17 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
   }));
 }
 
-export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, onRuleActivated = null, authoringTokens = undefined } = {}) {
+export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, authoringStore = null, onRuleActivated = null, authoringTokens = undefined } = {}) {
   const z3Available = isZ3RuntimeAvailable();
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
-  const authoring = createAuthoringService({ ruleService: service, root, ...(authoringStorageDir ? { storageDir: authoringStorageDir } : {}), onRuleActivated });
+  const authoring = createAuthoringService({
+    ruleService: service,
+    root,
+    ...(authoringStorageDir ? { storageDir: authoringStorageDir } : {}),
+    ...(authoringStore ? { store: authoringStore, writeActivatedRuleToDisk: authoringStore.kind !== 'postgres' } : {}),
+    onRuleActivated,
+  });
   const authenticateAuthoring = authoringTokens === null ? null : createAuthoringAuthenticator(authoringTokens ?? process.env.RULES_AUTHORING_TOKENS);
   const requireAuthoringActor = (req) => {
     if (!authenticateAuthoring) {

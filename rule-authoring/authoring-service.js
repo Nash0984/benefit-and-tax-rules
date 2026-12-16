@@ -2,10 +2,11 @@
 // before/after impact analysis, multi-level maker-checker separation of duties (NIST SP 800-53 AC-5),
 // and SHA-256 hash-chained audit logging for Rules Jawn.
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
+import { createFileAuthoringStore, GENESIS_HASH } from './authoring-store.js';
 
 export const STAFF_ROLES = Object.freeze({
   policy_author: { id: 'policy_author', label: 'Policy Author / Analyst', level: 1 },
@@ -26,7 +27,6 @@ const RULE_ID_RE = /^[a-z0-9]+([.-][a-z0-9]+)*$/;
 const PATH_SEGMENT_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const HTTPS_RE = /^https:\/\/\S+$/;
-const GENESIS_HASH = '0'.repeat(64);
 
 const sha256 = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value), 'utf8').digest('hex');
 
@@ -253,11 +253,6 @@ function safeRuleSlug(ruleId) {
   return slug;
 }
 
-function loadJsonFile(filePath, fallback) {
-  if (!existsSync(filePath)) return fallback;
-  return JSON.parse(readFileSync(filePath, 'utf8'));
-}
-
 function writeJsonAtomic(filePath, data) {
   mkdirSync(dirname(filePath), { recursive: true });
   writeFileSync(filePath, `${JSON.stringify(data, null, 2)}\n`, 'utf8');
@@ -267,45 +262,14 @@ export function createAuthoringService({
   ruleService,
   root = ROOT,
   storageDir = join(root, '.authoring'),
+  store = null,
+  writeActivatedRuleToDisk = true,
   onRuleActivated = null,
 }) {
-  const proposalsPath = join(storageDir, 'change-requests.json');
-  const auditPath = join(storageDir, 'audit-log.jsonl');
+  const activeStore = store ?? createFileAuthoringStore({ storageDir });
 
-  const loadProposals = () => loadJsonFile(proposalsPath, []);
-  const saveProposals = (list) => writeJsonAtomic(proposalsPath, list);
-
-  function readAuditEntries() {
-    if (!existsSync(auditPath)) return [];
-    const lines = readFileSync(auditPath, 'utf8').split('\n').filter((line) => line.trim());
-    return lines.map((line) => JSON.parse(line));
-  }
-
-  function appendAudit({ proposalId, action, actor, rationale = '', proposalSnapshot }) {
-    mkdirSync(storageDir, { recursive: true });
-    const entries = readAuditEntries();
-    const previousSha256 = entries.length > 0 ? entries[entries.length - 1].entrySha256 : GENESIS_HASH;
-    const seq = entries.length + 1;
-    const timestamp = new Date().toISOString();
-    const proposalSha256 = sha256(proposalSnapshot);
-    const payload = {
-      seq,
-      timestamp,
-      proposalId,
-      action,
-      actor: { id: actor.id, name: actor.name, role: actor.role, level: actor.level },
-      rationale: String(rationale ?? '').trim(),
-      proposalSha256,
-      previousSha256,
-    };
-    const entrySha256 = sha256(payload);
-    const full = { ...payload, entrySha256 };
-    writeFileSync(auditPath, `${entries.map((e) => JSON.stringify(e)).concat(JSON.stringify(full)).join('\n')}\n`, 'utf8');
-    return full;
-  }
-
-  function verifyAuditChain() {
-    const entries = readAuditEntries();
+  async function verifyAuditChain() {
+    const entries = await activeStore.readAuditEntries();
     let prev = GENESIS_HASH;
     for (let i = 0; i < entries.length; i += 1) {
       const entry = entries[i];
@@ -657,7 +621,7 @@ export function createAuthoringService({
     return { passed, checks, workedExampleResults, impactDiff, candidateFile: candidate.file, candidateRecord: record };
   }
 
-  function createProposal(input) {
+  async function createProposal(input) {
     if (!input || typeof input !== 'object' || Array.isArray(input)) {
       throw new ServiceError(400, 'bad_proposal', 'Proposal payload must be a JSON object.');
     }
@@ -772,10 +736,8 @@ export function createAuthoringService({
     };
 
     const validation = validateProposalRecord(proposal);
-    const proposals = loadProposals();
-    proposals.unshift(proposal);
-    saveProposals(proposals);
-    const auditEntry = appendAudit({
+    await activeStore.saveProposal(proposal);
+    const auditEntry = await activeStore.appendAuditEntry({
       proposalId: proposal.id,
       action: 'created',
       actor: author,
@@ -786,37 +748,31 @@ export function createAuthoringService({
     return { proposal, validation, auditEntry };
   }
 
-  function findProposal(id) {
-    const proposals = loadProposals();
-    const index = proposals.findIndex((p) => p.id === id);
-    if (index < 0) throw new ServiceError(404, 'unknown_proposal', `No change request has the id ${id}.`);
-    return { proposals, index, proposal: proposals[index] };
+  async function findProposal(id) {
+    const proposal = await activeStore.getProposal(id);
+    if (!proposal) throw new ServiceError(404, 'unknown_proposal', `No change request has the id ${id}.`);
+    return { proposal };
   }
 
-  function listProposals({ status = null, changeType = null, program = null, jurisdiction = null } = {}) {
-    let proposals = loadProposals();
-    if (status) proposals = proposals.filter((p) => p.status === status);
-    if (changeType) proposals = proposals.filter((p) => p.changeType === changeType);
-    if (program) proposals = proposals.filter((p) => p.program === program);
-    if (jurisdiction) proposals = proposals.filter((p) => p.jurisdiction === jurisdiction);
-    return proposals;
+  async function listProposals({ status = null, changeType = null, program = null, jurisdiction = null } = {}) {
+    return activeStore.listProposals({ status, changeType, program, jurisdiction });
   }
 
-  function getProposal(id) {
-    const { proposal } = findProposal(id);
+  async function getProposal(id) {
+    const { proposal } = await findProposal(id);
     const validation = validateProposalRecord(proposal);
-    const history = readAuditEntries().filter((e) => e.proposalId === id);
+    const history = await activeStore.readAuditEntries({ proposalId: id });
     return { proposal, validation, history };
   }
 
-  function validateProposal(id) {
-    const { proposal } = findProposal(id);
+  async function validateProposal(id) {
+    const { proposal } = await findProposal(id);
     return validateProposalRecord(proposal);
   }
 
-  function submitProposal(id, { actor: rawActor, rationale = '' } = {}) {
+  async function submitProposal(id, { actor: rawActor, rationale = '' } = {}) {
     const actor = normalizeActor(rawActor, 'actor');
-    const { proposals, index, proposal } = findProposal(id);
+    const { proposal } = await findProposal(id);
     if (!['draft', 'changes_requested'].includes(proposal.status)) {
       throw new ServiceError(409, 'invalid_transition', `Proposal ${id} is ${proposal.status} and cannot be submitted for review.`);
     }
@@ -830,9 +786,8 @@ export function createAuthoringService({
     }
     proposal.status = 'in_review';
     proposal.updatedAt = new Date().toISOString();
-    proposals[index] = proposal;
-    saveProposals(proposals);
-    const auditEntry = appendAudit({
+    await activeStore.saveProposal(proposal);
+    const auditEntry = await activeStore.appendAuditEntry({
       proposalId: proposal.id,
       action: 'submitted',
       actor,
@@ -842,7 +797,7 @@ export function createAuthoringService({
     return { proposal, validation, auditEntry };
   }
 
-  function reviewProposal(id, { actor: rawActor, decision, rationale = '' } = {}) {
+  async function reviewProposal(id, { actor: rawActor, decision, rationale = '' } = {}) {
     const actor = normalizeActor(rawActor, 'actor');
     if (actor.level < 2) {
       throw new ServiceError(403, 'insufficient_approval_level', 'Policy review requires Level 2 (Policy & Legal Reviewer) or higher.');
@@ -850,7 +805,7 @@ export function createAuthoringService({
     if (!['approve_review', 'request_changes'].includes(decision)) {
       throw new ServiceError(400, 'bad_proposal', 'Review decision must be approve_review or request_changes.');
     }
-    const { proposals, index, proposal } = findProposal(id);
+    const { proposal } = await findProposal(id);
     if (proposal.status !== 'in_review') {
       throw new ServiceError(409, 'invalid_transition', `Proposal ${id} is ${proposal.status} and is not awaiting review.`);
     }
@@ -876,9 +831,8 @@ export function createAuthoringService({
       at: new Date().toISOString(),
     };
     proposal.updatedAt = proposal.review.at;
-    proposals[index] = proposal;
-    saveProposals(proposals);
-    const auditEntry = appendAudit({
+    await activeStore.saveProposal(proposal);
+    const auditEntry = await activeStore.appendAuditEntry({
       proposalId: proposal.id,
       action: decision === 'approve_review' ? 'reviewed' : 'changes_requested',
       actor,
@@ -888,7 +842,7 @@ export function createAuthoringService({
     return { proposal, validation, auditEntry };
   }
 
-  function decideProposal(id, { actor: rawActor, decision, rationale = '' } = {}) {
+  async function decideProposal(id, { actor: rawActor, decision, rationale = '' } = {}) {
     const actor = normalizeActor(rawActor, 'actor');
     if (actor.level < 3) {
       throw new ServiceError(403, 'insufficient_approval_level', 'Final approval requires Level 3 (Program Director) or Level 4 (Platform Owner).');
@@ -896,7 +850,7 @@ export function createAuthoringService({
     if (!['approve', 'reject'].includes(decision)) {
       throw new ServiceError(400, 'bad_proposal', 'Final decision must be approve or reject.');
     }
-    const { proposals, index, proposal } = findProposal(id);
+    const { proposal } = await findProposal(id);
 
     const allowedStates = proposal.approvalPolicy === 'two_level' ? ['in_review', 'reviewed'] : ['reviewed'];
     if (!allowedStates.includes(proposal.status)) {
@@ -927,12 +881,16 @@ export function createAuthoringService({
     }
 
     let writtenFile = null;
+    let approvedRule = null;
     if (decision === 'approve') {
       const { file, record } = buildCandidateRule(proposal, 'active');
-      const fullPath = resolveRulePath(root, file);
-      writeJsonAtomic(fullPath, record);
-      writtenFile = file;
-      if (typeof onRuleActivated === 'function') onRuleActivated({ file, record, proposal });
+      approvedRule = record;
+      if (writeActivatedRuleToDisk) {
+        const fullPath = resolveRulePath(root, file);
+        writeJsonAtomic(fullPath, record);
+        writtenFile = file;
+      }
+      if (typeof onRuleActivated === 'function') await onRuleActivated({ file, record, proposal });
     }
 
     proposal.status = decision === 'approve' ? 'approved' : 'rejected';
@@ -941,12 +899,12 @@ export function createAuthoringService({
       decision,
       rationale: note || 'Approved and activated into the rule corpus.',
       writtenFile,
+      approvedRule,
       at: new Date().toISOString(),
     };
     proposal.updatedAt = proposal.approval.at;
-    proposals[index] = proposal;
-    saveProposals(proposals);
-    const auditEntry = appendAudit({
+    await activeStore.saveProposal(proposal);
+    const auditEntry = await activeStore.appendAuditEntry({
       proposalId: proposal.id,
       action: decision === 'approve' ? 'approved' : 'rejected',
       actor,
@@ -956,14 +914,16 @@ export function createAuthoringService({
     return { proposal, validation, writtenFile, auditEntry };
   }
 
-  function getAuditLog() {
+  async function getAuditLog() {
+    const [integrity, entries] = await Promise.all([verifyAuditChain(), activeStore.readAuditEntries()]);
     return {
-      integrity: verifyAuditChain(),
-      entries: readAuditEntries().reverse(),
+      integrity,
+      entries: entries.reverse(),
     };
   }
 
   return {
+    storageKind: activeStore.kind,
     createProposal,
     listProposals,
     getProposal,

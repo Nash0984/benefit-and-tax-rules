@@ -34,8 +34,9 @@ const PUBLISHED_RELEASE_PATHS = {
   } },
 };
 
-/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds local-only routes; proxiedAuthoring documents authoring paths forwarded by the public Worker. */
-export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases, proxiedAuthoring = false }) {
+/** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds local-only routes; computeBackend documents the Railway compute and authoring paths forwarded by the public Worker. */
+export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases, computeBackend = false }) {
+  const includeComputeBackend = runtimeZ3 || computeBackend;
   const document = {
     openapi: '3.1.0',
     info: {
@@ -46,7 +47,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service. POST /v1/rules/{id}/evaluate calculates by default; set verify: true to request an independent Z3 check where available. The check evaluates encoded rule logic and supplied facts, not the rule\'s legal sources.',
     },
     servers: [{ url: '/' }],
-    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, ...(runtimeZ3 || proxiedAuthoring ? [{ name: 'Authoring' }] : []), { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
+    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, ...(includeComputeBackend ? [{ name: 'Authoring' }] : []), { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
     paths: {
       '/healthz': { get: { tags: ['Service'], summary: 'Liveness check', operationId: 'getHealth', responses: { 200: json({ type: 'object', required: ['ok'], properties: { ok: { type: 'boolean' } } }, 'The service is running.') } } },
       '/v1': { get: { tags: ['Service'], summary: 'Release version, counts and the routes', operationId: 'getRelease', responses: { 200: json(ref('Release'), 'The release this service reads.') } } },
@@ -139,12 +140,14 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             responses: { 200: json(ref('Z3RuntimeResult'), 'The Z3 symbolic proof result, including a reason when the check did not complete.'), ...errors(400, 404, 413, 415, 422) },
           },
         },
+      } : {}),
+      ...(includeComputeBackend ? {
         '/v1/verify-explanation': {
           post: {
             tags: ['Engine'], summary: 'Verify an AI explanation against a Z3 proof and attested legal quotes', operationId: 'verifyExplanation',
             description: 'Neurosymbolic AI grounding gate: checks that an explanation is backed by a verified Z3 proof digest and that every quoted excerpt matches an attested SHA-256 legal-basis quote hash.',
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['explanation', 'verification'], properties: { explanation: { type: 'string' }, verification: { type: 'object' }, quotedExcerpts: { type: 'array', items: { type: 'string' } } } } } } },
-            responses: { 200: json({ type: 'object' }, 'Whether the explanation passed symbolic grounding.'), ...errors(400, 413, 415) },
+            responses: { 200: json({ type: 'object' }, 'Whether the explanation passed symbolic grounding.'), ...errors(400, 413, 415, 502, 503) },
           },
         },
         '/v1/microsimulation/caseload': {
@@ -152,7 +155,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             tags: ['Engine'], summary: 'Run a caseload policy-impact microsimulation', operationId: 'simulateCaseload',
             description: 'Compares baseline rules against temporary rule overrides across a weighted or unweighted household caseload (up to 500 households). Reports transitions, gainers/losers, monthly and annual fiscal impact, income deciles, and research disclosure.',
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['rules', 'households'], properties: { rules: { type: 'array' }, households: { type: 'array' }, overrides: { type: 'object' }, on: { type: 'string', format: 'date' }, incomeFact: { type: 'string' } } } } } },
-            responses: { 200: json({ type: 'object' }, 'Caseload policy-impact simulation result.'), ...errors(400, 404, 413, 415, 422) },
+            responses: { 200: json({ type: 'object' }, 'Caseload policy-impact simulation result.'), ...errors(400, 404, 413, 415, 422, 502, 503) },
           },
         },
         '/v1/microsimulation/income-sweep': {
@@ -160,11 +163,9 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             tags: ['Engine'], summary: 'Run an income-sweep benefits-cliff and EMTR microsimulation', operationId: 'simulateIncomeSweep',
             description: 'Evaluates selected rules across an income range (up to 250 steps), computing net resources, Effective Marginal Tax Rates (EMTR), cliff points, benefit desert zones (EMTR > 100%), and optional Area Median Income (AMI) tiers.',
             requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['rules', 'maxIncome', 'step'], properties: { rules: { type: 'array' }, baseFacts: { type: 'object' }, incomeFact: { type: 'string', description: 'Primary fact that changes at each monthly income step.' }, incomeFactPeriods: { type: 'object', description: 'Periods for every fact changed by the monthly-cent sweep. When provided, include incomeFact. Annual facts receive 12 times the monthly cents.', minProperties: 1, additionalProperties: { type: 'string', enum: ['month', 'year'] } }, minIncome: { type: 'integer', description: 'Minimum monthly income in cents.' }, maxIncome: { type: 'integer', description: 'Maximum monthly income in cents.' }, step: { type: 'integer', description: 'Monthly income increment in cents.' }, on: { type: 'string', format: 'date' }, overrides: { type: 'object' }, areaMedianIncome: { type: 'integer' } } } } } },
-            responses: { 200: json({ type: 'object' }, 'Income-sweep cliff and EMTR simulation result.'), ...errors(400, 404, 413, 415, 422) },
+            responses: { 200: json({ type: 'object' }, 'Income-sweep cliff and EMTR simulation result.'), ...errors(400, 404, 413, 415, 422, 502, 503) },
           },
         },
-      } : {}),
-      ...(runtimeZ3 || proxiedAuthoring ? {
         '/v1/authoring/proposals': {
           get: {
             tags: ['Authoring'], summary: 'List policy change requests (create, amend, retire)', operationId: 'listAuthoringProposals',
@@ -393,4 +394,9 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
     get.responses[304] = { $ref: '#/components/responses/NotModified' };
   }
   return document;
+}
+
+/** Lists every `METHOD /path` route defined in an OpenAPI document, as a single source of truth. */
+export function listOpenApiRoutes(document) {
+  return Object.entries(document.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`));
 }

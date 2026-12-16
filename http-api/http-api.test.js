@@ -756,8 +756,8 @@ test('http api: error-codes.md has a heading for every error code the services c
   const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
   const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
     .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
-  const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+), '([a-z_]+)'/gu)].map((m) => m[1]));
-  for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'not_configured']) sent.add(code); // built from a template in the worker, or sent outside fail()
+  const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+|backendProxyError\(\d+), '([a-z_]+)'/gu)].map((m) => m[1]));
+  for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'not_configured', 'compute_backend_not_configured']) sent.add(code); // built from a template in the worker, or sent outside fail()
   assert.ok(sent.size >= 20, `found ${sent.size} codes`);
   for (const code of sent) assert.ok(documented.has(code), `${code} has a heading in error-codes.md`);
   for (const code of documented) assert.ok(sent.has(code), `${code} is sent by something`);

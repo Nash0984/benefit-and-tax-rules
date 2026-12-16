@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from '../http-api/server.js';
 import { compileDecisionTable, createAuthoringService, dayBefore } from './authoring-service.js';
+import { createPostgresAuthoringStore } from './authoring-store.js';
 
 const AUTHOR = { id: 'maya.patel', name: 'Maya Patel', role: 'policy_author' };
 const REVIEWER = { id: 'david.chen', name: 'David Chen', role: 'policy_reviewer' };
@@ -52,7 +53,7 @@ test('compileDecisionTable compiles plain-language rows into rule-record/1 cases
   assert.equal(dayBefore('2026-10-01'), '2026-09-30');
 });
 
-test('three-level authoring workflow creates a DMN decision-table rule, enforces NIST AC-5 separation of duties, activates cleanly, and verifies audit hash chain', () => {
+test('three-level authoring workflow creates a DMN decision-table rule, enforces NIST AC-5 separation of duties, activates cleanly, and verifies audit hash chain', async () => {
   const service = loadRuleService();
   const ws = makeTempWorkspace();
   try {
@@ -65,7 +66,7 @@ test('three-level authoring workflow creates a DMN decision-table rule, enforces
     });
 
     // 1. Author drafts a brand-new decision-table rule with verbatim quote (auto-hashed) and worked examples.
-    const created = authoring.createProposal({
+    const created = await authoring.createProposal({
       changeType: 'create',
       approvalPolicy: 'three_level',
       ruleId: 'snap.caregiver-work-exemption.demo',
@@ -114,29 +115,29 @@ test('three-level authoring workflow creates a DMN decision-table rule, enforces
     assert.match(created.proposal.legalBasis[0].quote_sha256, /^[0-9a-f]{64}$/);
 
     // 2. Author submits for independent review.
-    const submitted = authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+    const submitted = await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
     assert.equal(submitted.proposal.status, 'in_review');
 
     // 3. Separation of duties: author CANNOT review their own proposal.
-    assert.throws(
+    await assert.rejects(
       () => authoring.reviewProposal(created.proposal.id, { actor: { ...AUTHOR, role: 'policy_reviewer' }, decision: 'approve_review' }),
       (err) => err.code === 'separation_of_duties_violation' && err.status === 403,
     );
 
     // 4. Role level enforcement: Level 1 author CANNOT review.
-    assert.throws(
+    await assert.rejects(
       () => authoring.reviewProposal(created.proposal.id, { actor: { id: 'other.analyst', name: 'Other Analyst', role: 'policy_author' }, decision: 'approve_review' }),
       (err) => err.code === 'insufficient_approval_level' && err.status === 403,
     );
 
     // 5. Three-level order enforcement: Level 3 Director CANNOT skip Level 2 review.
-    assert.throws(
+    await assert.rejects(
       () => authoring.decideProposal(created.proposal.id, { actor: DIRECTOR, decision: 'approve' }),
       (err) => err.code === 'invalid_transition' && err.status === 409,
     );
 
     // 6. Level 2 Reviewer certifies review.
-    const reviewed = authoring.reviewProposal(created.proposal.id, {
+    const reviewed = await authoring.reviewProposal(created.proposal.id, {
       actor: REVIEWER,
       decision: 'approve_review',
       rationale: 'Verified citation and boundary cases.',
@@ -144,13 +145,13 @@ test('three-level authoring workflow creates a DMN decision-table rule, enforces
     assert.equal(reviewed.proposal.status, 'reviewed');
 
     // 7. Three-level separation of duties: Level 2 Reviewer CANNOT also act as Level 3 final approver.
-    assert.throws(
+    await assert.rejects(
       () => authoring.decideProposal(created.proposal.id, { actor: { ...REVIEWER, role: 'program_admin' }, decision: 'approve' }),
       (err) => err.code === 'separation_of_duties_violation' && err.status === 403,
     );
 
     // 8. Level 3 Program Director grants final approval -> writes active rule-record/1 JSON file.
-    const approved = authoring.decideProposal(created.proposal.id, {
+    const approved = await authoring.decideProposal(created.proposal.id, {
       actor: DIRECTOR,
       decision: 'approve',
       rationale: 'Approved for FY2027 release.',
@@ -165,7 +166,7 @@ test('three-level authoring workflow creates a DMN decision-table rule, enforces
     assert.equal(writtenRule.versions[0].logic.cases.length, 2);
 
     // 9. Audit log SHA-256 hash chain is intact across all 4 transitions.
-    const audit = authoring.getAuditLog();
+    const audit = await authoring.getAuditLog();
     assert.equal(audit.integrity.valid, true);
     assert.equal(audit.integrity.count, 4);
   } finally {
@@ -173,13 +174,13 @@ test('three-level authoring workflow creates a DMN decision-table rule, enforces
   }
 });
 
-test('amendment proposal auto-closes prior version effective.to, computes Before/After impact diff, and supports two-level approval', () => {
+test('amendment proposal auto-closes prior version effective.to, computes Before/After impact diff, and supports two-level approval', async () => {
   const service = loadRuleService();
   const ws = makeTempWorkspace();
   try {
     const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
 
-    const created = authoring.createProposal({
+    const created = await authoring.createProposal({
       changeType: 'amend',
       approvalPolicy: 'two_level',
       ruleId: 'snap.exp.issue-days',
@@ -200,8 +201,8 @@ test('amendment proposal auto-closes prior version effective.to, computes Before
     assert.equal(created.validation.impactDiff.rows[0].before, 7);
     assert.equal(created.validation.impactDiff.rows[0].after, 5);
 
-    authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
-    const approved = authoring.decideProposal(created.proposal.id, { actor: OWNER, decision: 'approve', rationale: 'Approved two-level parameter update.' });
+    await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+    const approved = await authoring.decideProposal(created.proposal.id, { actor: OWNER, decision: 'approve', rationale: 'Approved two-level parameter update.' });
     const written = JSON.parse(readFileSync(join(ws.dir, approved.writtenFile), 'utf8'));
     const prior = written.versions.find((v) => v.value === 7);
     const newer = written.versions.find((v) => v.value === 5);
@@ -213,7 +214,7 @@ test('amendment proposal auto-closes prior version effective.to, computes Before
   }
 });
 
-test('createProposal rejects path traversal in jurisdiction or program so writes stay inside rules/', () => {
+test('createProposal rejects path traversal in jurisdiction or program so writes stay inside rules/', async () => {
   const service = loadRuleService();
   const ws = makeTempWorkspace();
   try {
@@ -225,7 +226,7 @@ test('createProposal rejects path traversal in jurisdiction or program so writes
       ['US/sub', 'snap'],
       ['.hidden', 'snap'],
     ]) {
-      assert.throws(
+      await assert.rejects(
         () => authoring.createProposal({
           changeType: 'create',
           ruleId: 'rule-record.schema',
@@ -346,4 +347,101 @@ test('HTTP authoring fails closed when unconfigured and enforces server-verified
     server.close();
     ws.cleanup();
   }
+});
+
+test('Postgres authoring store persists proposals and serialized hash-chained audit logs without touching container disk', async () => {
+  const service = loadRuleService();
+  const proposalRows = new Map();
+  const auditRows = [];
+  const executedSql = [];
+
+  const handleQuery = async (text, params = []) => {
+    executedSql.push(text.trim().split('\n')[0]);
+    if (text.includes('INSERT INTO authoring.proposals')) {
+      const record = JSON.parse(params[6]);
+      proposalRows.set(params[0], {
+        id: params[0],
+        status: params[1],
+        change_type: params[2],
+        rule_id: params[3],
+        program: params[4],
+        jurisdiction: params[5],
+        record,
+        created_at: params[7],
+        updated_at: params[8],
+      });
+      return { rows: [] };
+    }
+    if (text.includes('FROM authoring.proposals WHERE id = $1')) {
+      const row = proposalRows.get(params[0]);
+      return { rows: row ? [{ record: row.record }] : [] };
+    }
+    if (text.includes('FROM authoring.proposals')) {
+      return { rows: [...proposalRows.values()].map((row) => ({ record: row.record })) };
+    }
+    if (text.includes('SELECT seq, entry_sha256 FROM authoring.audit_log')) {
+      const last = auditRows.at(-1);
+      return { rows: last ? [{ seq: last.seq, entry_sha256: last.entry_sha256 }] : [] };
+    }
+    if (text.includes('INSERT INTO authoring.audit_log')) {
+      auditRows.push({
+        seq: params[0],
+        proposal_id: params[1],
+        action: params[2],
+        timestamp: params[3],
+        entry: JSON.parse(params[4]),
+        previous_sha256: params[5],
+        entry_sha256: params[6],
+      });
+      return { rows: [] };
+    }
+    if (text.includes('FROM authoring.audit_log WHERE proposal_id = $1')) {
+      return { rows: auditRows.filter((row) => row.proposal_id === params[0]).map((row) => ({ entry: row.entry })) };
+    }
+    if (text.includes('FROM authoring.audit_log')) {
+      return { rows: auditRows.map((row) => ({ entry: row.entry })) };
+    }
+    return { rows: [] };
+  };
+
+  const fakePool = {
+    query: handleQuery,
+    async connect() {
+      return { query: handleQuery, release() {} };
+    },
+  };
+
+  const store = createPostgresAuthoringStore({ pool: fakePool });
+  const authoring = createAuthoringService({
+    ruleService: service,
+    store,
+    writeActivatedRuleToDisk: false,
+  });
+
+  const created = await authoring.createProposal({
+    changeType: 'amend',
+    approvalPolicy: 'two_level',
+    ruleId: 'snap.exp.issue-days',
+    effectiveFrom: '2027-01-01',
+    value: 5,
+    rationale: 'Persist proposal and approved rule durably in Neon PostgreSQL.',
+    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+    workedExamples: [{ name: 'Expedited issuance on 2027-01-15', on: '2027-01-15', facts: {}, expect: 5 }],
+    author: AUTHOR,
+  });
+  await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+  const approved = await authoring.decideProposal(created.proposal.id, {
+    actor: OWNER,
+    decision: 'approve',
+    rationale: 'Approved for Neon persistence.',
+  });
+
+  assert.equal(authoring.storageKind, 'postgres');
+  assert.equal(approved.writtenFile, null, 'does not write to ephemeral container disk in Postgres mode');
+  assert.equal(approved.proposal.approval.approvedRule.format, 'rule-record/1');
+  assert.ok(executedSql.includes('LOCK TABLE authoring.audit_log IN EXCLUSIVE MODE'));
+
+  const audit = await authoring.getAuditLog();
+  assert.equal(audit.integrity.valid, true);
+  assert.equal(audit.integrity.count, 3);
 });
