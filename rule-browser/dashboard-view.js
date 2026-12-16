@@ -17,9 +17,18 @@ const count = (value) => Number.isFinite(Number(value)) && Number(value) >= 0
   : 'Not reported';
 const searchHref = (key, value) => `#/search?${new URLSearchParams([[key, value]])}`;
 
+const ACRONYMS = new Set([
+  'aca', 'as', 'ccdf', 'chip', 'ctc', 'dc', 'ebt', 'eitc', 'fpl', 'gu', 'hud',
+  'irs', 'liheap', 'mp', 'nyc', 'phl', 'pr', 'snap', 'ssdi', 'ssi', 'tanf', 'us', 'va', 'vi', 'wic',
+]);
+
 export function humanizeCatalogId(value) {
   return String(value ?? '').split(/[._-]+/u).filter(Boolean)
-    .map((part) => part.length <= 4 ? part.toUpperCase() : `${part[0].toUpperCase()}${part.slice(1)}`)
+    .map((part) => {
+      const lower = part.toLowerCase();
+      if (ACRONYMS.has(lower)) return lower.toUpperCase();
+      return `${lower[0].toUpperCase()}${lower.slice(1)}`;
+    })
     .join(' ');
 }
 
@@ -68,7 +77,7 @@ function makeChart(title, description, rows, kind) {
     el('h3', { id: `${kind}-chart-heading` }, title),
     el('p', { class: 'chart-caption' }, description),
     el('ol', { class: 'bar-chart', 'aria-label': `${title}, ranked by catalog entry count` }, bars),
-    el('p', { class: 'chart-caption' }, `Showing ${top.length} highest counts of ${count(rows.length)} entries. The table below contains the full list.`));
+    el('p', { class: 'chart-caption chart-caption--footer' }, `Showing ${top.length} highest counts of ${count(rows.length)} entries. The table below contains the full list.`));
 }
 
 function dataTable(title, rows, kind) {

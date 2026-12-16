@@ -20,6 +20,9 @@ test('public dashboard ranks real catalog rows without mutating or inventing ent
 
 test('public catalog labels read naturally while retaining jurisdiction names and stable program IDs', () => {
   assert.equal(humanizeCatalogId('aca-marketplace'), 'ACA Marketplace');
+  assert.equal(humanizeCatalogId('earned-income-tax-credit'), 'Earned Income Tax Credit');
+  assert.equal(humanizeCatalogId('child-care-assistance-ccdf'), 'Child Care Assistance CCDF');
+  assert.equal(humanizeCatalogId('liheap'), 'LIHEAP');
   assert.equal(catalogLabel({ id: 'AK', aliases: ['Alaska'] }, 'jurisdiction'), 'Alaska (AK)');
   assert.equal(catalogLabel({ id: 'snap' }, 'program'), 'SNAP');
 });
