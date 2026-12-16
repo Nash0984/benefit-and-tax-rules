@@ -184,3 +184,91 @@ h2 { font-weight: 700; letter-spacing: -.015em; font-size: clamp(1.35rem, 2.5vw,
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
+
+/* ---- Policy Authoring & Governance Workbench ---- */
+.auth-staff-bar {
+  background: #f0f4f8;
+  border: 1px solid #c9d6e2;
+  border-left: 4px solid #005ea2;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.auth-staff-bar__header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.auth-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.auth-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.auth-tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  border-bottom: 2px solid #dfe1e2;
+  margin: 1.5rem 0 1.25rem;
+}
+.auth-tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  padding: 0.65rem 1rem;
+  font-weight: 700;
+  color: #3d4551;
+  cursor: pointer;
+}
+.auth-tab[aria-selected="true"] {
+  color: #005ea2;
+  border-bottom-color: #005ea2;
+}
+.auth-form {
+  max-width: 100%;
+}
+.auth-fieldset {
+  border: 1px solid #dfe1e2;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+}
+.auth-inline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+}
+.auth-panel,
+.auth-detail,
+.auth-actions-box {
+  border: 1px solid #dfe1e2;
+  border-radius: 4px;
+  padding: 1rem 1.25rem;
+  margin-top: 1.25rem;
+  background: #ffffff;
+}
+.auth-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.auth-badge--pass { background: #ecf3ec; color: #154c21; }
+.auth-badge--fail { background: #f4e3db; color: #9c1a1c; }
+.auth-badge--warn { background: #faf3d1; color: #6b4e00; }
+.auth-badge--neutral { background: #eff6fb; color: #162e51; }
+@media (max-width: 48rem) {
+  .auth-grid-2,
+  .auth-grid-3 {
+    grid-template-columns: 1fr;
+  }
+}

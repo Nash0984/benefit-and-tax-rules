@@ -1,0 +1,269 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { createApi } from '../http-api/server.js';
+import { compileDecisionTable, createAuthoringService, dayBefore } from './authoring-service.js';
+
+const AUTHOR = { id: 'maya.patel', name: 'Maya Patel', role: 'policy_author' };
+const REVIEWER = { id: 'david.chen', name: 'David Chen', role: 'policy_reviewer' };
+const DIRECTOR = { id: 'elena.torres', name: 'Elena Torres', role: 'program_admin' };
+const OWNER = { id: 'graham.oneill', name: 'Graham ONeill', role: 'platform_owner' };
+
+function makeTempWorkspace() {
+  const dir = mkdtempSync(join(tmpdir(), 'rules-jawn-authoring-'));
+  return {
+    dir,
+    storageDir: join(dir, '.authoring'),
+    cleanup: () => rmSync(dir, { recursive: true, force: true }),
+  };
+}
+
+test('compileDecisionTable compiles plain-language rows into rule-record/1 cases with citations and inputs', () => {
+  const compiled = compileDecisionTable({
+    defaultOutcome: false,
+    rows: [
+      {
+        priority: 30,
+        conditions: [{ fact: 'receivesDisabilityBenefits', op: 'eq', value: 'true' }],
+        outcome: 'true',
+        legalBasis: [{ citation: '7 CFR 273.24(c)(2)', role: 'excepts', url: 'https://www.ecfr.gov/current/title-7/section-273.24' }],
+      },
+      {
+        priority: 20,
+        conditions: [
+          { fact: 'applicantAgeYears', op: 'ge', value: '55' },
+          { fact: 'hasDependentChildUnder14', op: 'eq', value: 'false' },
+        ],
+        outcome: 'true',
+      },
+    ],
+  });
+
+  assert.equal(compiled.logic.default, false);
+  assert.equal(compiled.logic.cases.length, 2);
+  assert.equal(compiled.logic.cases[0].priority, 30);
+  assert.deepEqual(compiled.logic.cases[0].when, { op: 'eq', args: [{ fact: 'receivesDisabilityBenefits' }, true] });
+  assert.equal(compiled.logic.cases[0].legal_basis[0].citation, '7 CFR 273.24(c)(2)');
+  assert.equal(compiled.logic.cases[1].when.op, 'and');
+  assert.equal(compiled.inputs.length, 3);
+  assert.equal(dayBefore('2026-10-01'), '2026-09-30');
+});
+
+test('three-level authoring workflow creates a DMN decision-table rule, enforces NIST AC-5 separation of duties, activates cleanly, and verifies audit hash chain', () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const activated = [];
+    const authoring = createAuthoringService({
+      ruleService: service,
+      root: ws.dir,
+      storageDir: ws.storageDir,
+      onRuleActivated: (event) => activated.push(event),
+    });
+
+    // 1. Author drafts a brand-new decision-table rule with verbatim quote (auto-hashed) and worked examples.
+    const created = authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level',
+      ruleId: 'snap.caregiver-work-exemption.demo',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Caregiver work-requirement exemption (demo)',
+      statement: 'A household member caring for a child under 6 or receiving disability benefits is exempt.',
+      rationale: 'Codify caregiver and disability exemption under federal regulation.',
+      effectiveFrom: '2026-10-01',
+      legalBasis: [{
+        citation: '7 CFR 273.24(c)(2)',
+        role: 'sets',
+        url: 'https://www.ecfr.gov/current/title-7/section-273.24',
+        quote: 'Exemptions from the time limit include individuals physically or mentally unfit for employment.',
+      }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          {
+            priority: 20,
+            conditions: [{ fact: 'receivesDisabilityBenefits', op: 'eq', value: true }],
+            outcome: true,
+            legalBasis: [{ citation: '7 CFR 273.24(c)(2)', role: 'excepts' }],
+          },
+          {
+            priority: 10,
+            conditions: [{ fact: 'youngestChildAgeYears', op: 'lt', value: 6 }],
+            outcome: true,
+          },
+        ],
+      },
+      workedExamples: [
+        { name: 'Disabled applicant is exempt', on: '2026-10-15', facts: { receivesDisabilityBenefits: true, youngestChildAgeYears: 12 }, expect: true },
+        { name: 'Caregiver of 4-year-old is exempt', on: '2026-10-15', facts: { receivesDisabilityBenefits: false, youngestChildAgeYears: 4 }, expect: true },
+        { name: 'Non-exempt adult', on: '2026-10-15', facts: { receivesDisabilityBenefits: false, youngestChildAgeYears: 12 }, expect: false },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.proposal.status, 'draft');
+    assert.equal(created.validation.passed, true);
+    assert.equal(created.validation.workedExampleResults.length, 3);
+    assert.match(created.proposal.legalBasis[0].quote_sha256, /^[0-9a-f]{64}$/);
+
+    // 2. Author submits for independent review.
+    const submitted = authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+    assert.equal(submitted.proposal.status, 'in_review');
+
+    // 3. Separation of duties: author CANNOT review their own proposal.
+    assert.throws(
+      () => authoring.reviewProposal(created.proposal.id, { actor: { ...AUTHOR, role: 'policy_reviewer' }, decision: 'approve_review' }),
+      (err) => err.code === 'separation_of_duties_violation' && err.status === 403,
+    );
+
+    // 4. Role level enforcement: Level 1 author CANNOT review.
+    assert.throws(
+      () => authoring.reviewProposal(created.proposal.id, { actor: { id: 'other.analyst', name: 'Other Analyst', role: 'policy_author' }, decision: 'approve_review' }),
+      (err) => err.code === 'insufficient_approval_level' && err.status === 403,
+    );
+
+    // 5. Three-level order enforcement: Level 3 Director CANNOT skip Level 2 review.
+    assert.throws(
+      () => authoring.decideProposal(created.proposal.id, { actor: DIRECTOR, decision: 'approve' }),
+      (err) => err.code === 'invalid_transition' && err.status === 409,
+    );
+
+    // 6. Level 2 Reviewer certifies review.
+    const reviewed = authoring.reviewProposal(created.proposal.id, {
+      actor: REVIEWER,
+      decision: 'approve_review',
+      rationale: 'Verified citation and boundary cases.',
+    });
+    assert.equal(reviewed.proposal.status, 'reviewed');
+
+    // 7. Three-level separation of duties: Level 2 Reviewer CANNOT also act as Level 3 final approver.
+    assert.throws(
+      () => authoring.decideProposal(created.proposal.id, { actor: { ...REVIEWER, role: 'program_admin' }, decision: 'approve' }),
+      (err) => err.code === 'separation_of_duties_violation' && err.status === 403,
+    );
+
+    // 8. Level 3 Program Director grants final approval -> writes active rule-record/1 JSON file.
+    const approved = authoring.decideProposal(created.proposal.id, {
+      actor: DIRECTOR,
+      decision: 'approve',
+      rationale: 'Approved for FY2027 release.',
+    });
+    assert.equal(approved.proposal.status, 'approved');
+    assert.equal(activated.length, 1);
+    const writtenPath = join(ws.dir, approved.writtenFile);
+    assert.equal(existsSync(writtenPath), true);
+    const writtenRule = JSON.parse(readFileSync(writtenPath, 'utf8'));
+    assert.equal(writtenRule.format, 'rule-record/1');
+    assert.equal(writtenRule.versions[0].status, 'active');
+    assert.equal(writtenRule.versions[0].logic.cases.length, 2);
+
+    // 9. Audit log SHA-256 hash chain is intact across all 4 transitions.
+    const audit = authoring.getAuditLog();
+    assert.equal(audit.integrity.valid, true);
+    assert.equal(audit.integrity.count, 4);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('amendment proposal auto-closes prior version effective.to, computes Before/After impact diff, and supports two-level approval', () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    const created = authoring.createProposal({
+      changeType: 'amend',
+      approvalPolicy: 'two_level',
+      ruleId: 'snap.exp.issue-days',
+      effectiveFrom: '2027-01-01',
+      value: 5,
+      rationale: 'Simulate statutory reduction of expedited SNAP issuance deadline from 7 days to 5 days.',
+      legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i) (proposed amendment)', role: 'changes' }],
+      workedExamples: [
+        { name: 'Expedited issuance deadline on 2027-01-15', on: '2027-01-15', facts: {}, expect: 5 },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.validation.passed, true);
+    assert.ok(created.validation.impactDiff, 'amendment includes Before vs. After impact diff');
+    assert.ok(created.validation.impactDiff.changedCount >= 1);
+    assert.equal(created.validation.impactDiff.changedCount, created.validation.impactDiff.totalCases);
+    assert.equal(created.validation.impactDiff.rows[0].before, 7);
+    assert.equal(created.validation.impactDiff.rows[0].after, 5);
+
+    authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+    const approved = authoring.decideProposal(created.proposal.id, { actor: OWNER, decision: 'approve', rationale: 'Approved two-level parameter update.' });
+    const written = JSON.parse(readFileSync(join(ws.dir, approved.writtenFile), 'utf8'));
+    const prior = written.versions.find((v) => v.value === 7);
+    const newer = written.versions.find((v) => v.value === 5);
+    assert.equal(prior.effective.to, '2026-12-31', 'prior open-ended active version is closed on the day before the amendment');
+    assert.equal(newer.effective.from, '2027-01-01');
+    assert.equal(newer.status, 'active');
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('retirement proposal marks rule retired with legal citation and preserves history over HTTP API', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  const server = createApi(service, { authoringStorageDir: ws.storageDir });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const { port } = server.address();
+  const base = `http://127.0.0.1:${port}`;
+  try {
+    const createRes = await fetch(`${base}/v1/authoring/proposals`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        changeType: 'retire',
+        approvalPolicy: 'three_level',
+        ruleId: 'snap.exp.issue-days',
+        effectiveFrom: '2027-06-30',
+        effectiveTo: '2027-06-30',
+        rationale: 'Repeal superseded provision.',
+        legalBasis: [{ citation: 'P.L. 120-10 sec. 4', role: 'changes' }],
+        author: AUTHOR,
+      }),
+    });
+    assert.equal(createRes.status, 200);
+    const created = await createRes.json();
+    assert.equal(created.validation.passed, true);
+
+    // Submit via HTTP
+    const subRes = await fetch(`${base}/v1/authoring/proposals/${created.proposal.id}/submit`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ actor: AUTHOR }),
+    });
+    assert.equal(subRes.status, 200);
+
+    // Self-review via HTTP is rejected with 403 separation_of_duties_violation
+    const selfRev = await fetch(`${base}/v1/authoring/proposals/${created.proposal.id}/review`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ actor: { ...AUTHOR, role: 'policy_reviewer' }, decision: 'approve_review' }),
+    });
+    assert.equal(selfRev.status, 403);
+    assert.equal((await selfRev.json()).error.code, 'separation_of_duties_violation');
+
+    // Audit log endpoint verifies chain integrity
+    const auditRes = await fetch(`${base}/v1/authoring/audit`);
+    assert.equal(auditRes.status, 200);
+    const audit = await auditRes.json();
+    assert.equal(audit.integrity.valid, true);
+    assert.equal(audit.entries.length, 2);
+  } finally {
+    server.close();
+    ws.cleanup();
+  }
+});

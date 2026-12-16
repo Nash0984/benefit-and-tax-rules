@@ -5,6 +5,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
+import { createAuthoringService } from '../rule-authoring/authoring-service.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { entityTag, sameEntity } from './entity-tags.js';
 import { errorDocsUrl } from './error-links.js';
@@ -91,7 +92,7 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, engine, openApi, pages) {
+function routeTable(service, authoring, engine, openApi, pages) {
   return [
     { method: 'GET', path: '/healthz', run: () => {
       const rel = service.release();
@@ -153,6 +154,31 @@ function routeTable(service, engine, openApi, pages) {
         areaMedianIncome: body.areaMedianIncome ?? null,
       });
     } },
+    { method: 'GET', path: '/v1/authoring/proposals', run: (m, q) => authoring.listProposals({
+      status: q.get('status') || null,
+      changeType: q.get('changeType') || null,
+      program: q.get('program') || null,
+      jurisdiction: q.get('jurisdiction') || null,
+    }) },
+    { method: 'POST', path: '/v1/authoring/proposals', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return authoring.createProposal(body);
+    } },
+    { method: 'GET', path: '/v1/authoring/proposals/{id}', run: (m) => authoring.getProposal(m[1]) },
+    { method: 'POST', path: '/v1/authoring/proposals/{id}/validate', run: (m) => authoring.validateProposal(m[1]) },
+    { method: 'POST', path: '/v1/authoring/proposals/{id}/submit', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return authoring.submitProposal(m[1], body);
+    } },
+    { method: 'POST', path: '/v1/authoring/proposals/{id}/review', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return authoring.reviewProposal(m[1], body);
+    } },
+    { method: 'POST', path: '/v1/authoring/proposals/{id}/decide', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return authoring.decideProposal(m[1], body);
+    } },
+    { method: 'GET', path: '/v1/authoring/audit', run: () => authoring.getAuditLog() },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
     // Not part of the API description: the dashboard and its static files.
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
@@ -162,11 +188,12 @@ function routeTable(service, engine, openApi, pages) {
   }));
 }
 
-export function createApi(service, { root = ROOT, log = null } = {}) {
+export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, onRuleActivated = null } = {}) {
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
+  const authoring = createAuthoringService({ ruleService: service, root, ...(authoringStorageDir ? { storageDir: authoringStorageDir } : {}), onRuleActivated });
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
-  const routes = routeTable(service, engine, buildOpenApiDocument({ version }), pages);
+  const routes = routeTable(service, authoring, engine, buildOpenApiDocument({ version }), pages);
   const emitLog = typeof log === 'function' ? log : null;
   const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
   const server = createServer(async (req, res) => {

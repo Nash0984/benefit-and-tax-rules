@@ -6,6 +6,9 @@ Every error answer is JSON in this shape. Branch on `code`, never on `message`. 
 { "error": { "code": "bad_day", "message": "day must be a date written YYYY-MM-DD.", "docs_url": "https://github.com/Nash0984/benefit-and-tax-rules/blob/main/http-api/error-codes.md#bad_day" } }
 ```
 
+## bad_actor
+Status 400. `actor` or `author` must include a non-empty staff `id`, `name`, and designated `role`.
+
 ## bad_body
 Status 400. The body of an evaluate request must be a JSON object, not `null`, a list or a string.
 
@@ -14,6 +17,9 @@ Status 400. `jurisdiction` must be a non-empty ID or explicit alias; URL path al
 
 ## bad_program
 Status 400. `program` must be a non-empty program code.
+
+## bad_proposal
+Status 400. The policy authoring change request is missing required fields or has an invalid change type, decision table, or legal citation.
 
 ## bad_day
 Status 400. `on` must be a real date written YYYY-MM-DD.
@@ -54,11 +60,20 @@ Status 400. `view` must be `running` or `full` (published releases only).
 ## body_too_large
 Status 413. The body is over 65,536 bytes.
 
+## insufficient_approval_level
+Status 403. The staff member's designated role level is below the authority level required for this review or approval step.
+
 ## internal
 Status 500. Something broke inside the service. Retry later; the fault is not in the request.
 
+## invalid_transition
+Status 409. The change request is not in a lifecycle state that allows this transition.
+
 ## method_not_allowed
 Status 405. The route exists but not for this method. The `Allow` header lists the methods it takes.
+
+## no_active_version
+Status 409. The rule has no active version available to retire.
 
 ## no_release_published
 Status 503. No release of the rules has been published yet (published releases only).
@@ -78,8 +93,14 @@ Status 404. No such route. `GET /v1` lists the routes.
 ## not_ready
 Status 503. The rule library is not loaded yet.
 
+## rule_already_exists
+Status 409. A rule with that id already exists; submit an amendment change request instead of creating a duplicate.
+
 ## rule_refused
 Status 422. The rule could not run on those facts: a fact is missing or of the wrong type.
+
+## separation_of_duties_violation
+Status 403. Separation of duties (NIST SP 800-53 AC-5) prohibits the same person from authoring, reviewing, or granting final approval on the same policy change.
 
 ## too_many_prefixes
 Status 400. Send at most 20 `prefixes` (published releases only).
@@ -96,11 +117,17 @@ Status 404. No jurisdiction ID or explicit alias matches the supplied value.
 ## unknown_program
 Status 404. No program has the supplied ID.
 
+## unknown_proposal
+Status 404. No policy authoring change request has that id.
+
 ## unknown_rule
 Status 404. No rule has that id.
 
 ## unsupported_media_type
 Status 415. Send the body as `application/json`.
+
+## validation_failed
+Status 422. Automated pre-flight verification (schema, effective dates, governance, or worked examples) failed.
 
 # Conditional requests
 

@@ -46,7 +46,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service.',
     },
     servers: [{ url: '/' }],
-    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
+    tags: [{ name: 'Catalogs' }, { name: 'Rules' }, { name: 'Engine' }, ...(runtimeZ3 ? [{ name: 'Authoring' }] : []), { name: 'Service' }, ...(publishedReleases ? [{ name: 'Releases' }] : [])],
     paths: {
       '/healthz': { get: { tags: ['Service'], summary: 'Liveness check', operationId: 'getHealth', responses: { 200: json({ type: 'object', required: ['ok'], properties: { ok: { type: 'boolean' } } }, 'The service is running.') } } },
       '/v1': { get: { tags: ['Service'], summary: 'Release version, counts and the routes', operationId: 'getRelease', responses: { 200: json(ref('Release'), 'The release this service reads.') } } },
@@ -162,6 +162,67 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
             responses: { 200: json({ type: 'object' }, 'Income-sweep cliff and EMTR simulation result.'), ...errors(400, 404, 413, 415, 422) },
           },
         },
+        '/v1/authoring/proposals': {
+          get: {
+            tags: ['Authoring'], summary: 'List policy change requests (create, amend, retire)', operationId: 'listAuthoringProposals',
+            parameters: [
+              { name: 'status', in: 'query', schema: { type: 'string' } },
+              { name: 'changeType', in: 'query', schema: { type: 'string', enum: ['create', 'amend', 'retire'] } },
+              { name: 'program', in: 'query', schema: { type: 'string' } },
+              { name: 'jurisdiction', in: 'query', schema: { type: 'string' } },
+            ],
+            responses: { 200: json({ type: 'array', items: { type: 'object' } }, 'Policy change requests.') },
+          },
+          post: {
+            tags: ['Authoring'], summary: 'Create a governed policy change request (create, amend, or retire)', operationId: 'createAuthoringProposal',
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
+            responses: { 200: json({ type: 'object' }, 'The created proposal, pre-flight validation report, and audit entry.'), ...errors(400, 404, 409, 413, 415) },
+          },
+        },
+        '/v1/authoring/proposals/{id}': {
+          get: {
+            tags: ['Authoring'], summary: 'Inspect a single policy change request, validation report, impact diff, and history', operationId: 'getAuthoringProposal',
+            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            responses: { 200: json({ type: 'object' }, 'The proposal detail, validation report, impact diff, and audit trail.'), ...errors(404) },
+          },
+        },
+        '/v1/authoring/proposals/{id}/validate': {
+          post: {
+            tags: ['Authoring'], summary: 'Run pre-flight checks and Before/After impact analysis on a policy change request', operationId: 'validateAuthoringProposal',
+            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            responses: { 200: json({ type: 'object' }, 'Pre-flight validation and impact diff report.'), ...errors(404) },
+          },
+        },
+        '/v1/authoring/proposals/{id}/submit': {
+          post: {
+            tags: ['Authoring'], summary: 'Submit a validated draft policy change request for independent review', operationId: 'submitAuthoringProposal',
+            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
+            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 403, 404, 409, 413, 415, 422) },
+          },
+        },
+        '/v1/authoring/proposals/{id}/review': {
+          post: {
+            tags: ['Authoring'], summary: 'Record Level 2 Policy & Legal Reviewer sign-off or change request', operationId: 'reviewAuthoringProposal',
+            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
+            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 403, 404, 409, 413, 415, 422) },
+          },
+        },
+        '/v1/authoring/proposals/{id}/decide': {
+          post: {
+            tags: ['Authoring'], summary: 'Record Level 3+ Approving Authority final approval (activating the rule) or rejection', operationId: 'decideAuthoringProposal',
+            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
+            responses: { 200: json({ type: 'object' }, 'Updated proposal, written rule file path, and audit entry.'), ...errors(400, 403, 404, 409, 413, 415, 422) },
+          },
+        },
+        '/v1/authoring/audit': {
+          get: {
+            tags: ['Authoring'], summary: 'Read the tamper-evident SHA-256 hash-chained policy authoring audit log', operationId: 'getAuthoringAuditLog',
+            responses: { 200: json({ type: 'object' }, 'Chain integrity verification and audit entries.') },
+          },
+        },
       } : {}),
       '/v1/engine.js': {
         get: {
@@ -182,7 +243,9 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       responses: {
         NotModified: { description: 'The answer has not changed since the ETag in If-None-Match. No body.', headers: { ETag: { $ref: '#/components/headers/ETag' } } },
         Error400: { description: 'A parameter or the body is not valid. The code says which.', content: { 'application/json': { schema: ref('Error') } } },
-        Error404: { description: 'No such rule, or no version of it in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
+        Error403: { description: 'Forbidden by role level or separation-of-duties policy.', content: { 'application/json': { schema: ref('Error') } } },
+        Error404: { description: 'No such rule, proposal, or version in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
+        Error409: { description: 'Conflict with existing rule or proposal lifecycle state.', content: { 'application/json': { schema: ref('Error') } } },
         Error413: { description: 'The body is over 65,536 bytes.', content: { 'application/json': { schema: ref('Error') } } },
         Error415: { description: 'The body was not sent as application/json.', content: { 'application/json': { schema: ref('Error') } } },
         Error503: { description: 'No release has been published yet.', content: { 'application/json': { schema: ref('Error') } } },

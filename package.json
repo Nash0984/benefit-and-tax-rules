@@ -14,7 +14,7 @@
     "mcp-server": "node mcp-server/start.js",
     "publish-release": "node rule-publishing/publish-release-to-neon.js",
     "check-rules": "node rule-checks/run-all-checks.js",
-    "test": "node --test \"rule-engine/*.test.js\" \"rule-lookup/*.test.js\" \"http-api/*.test.js\" \"mcp-server/*.test.js\" \"rule-browser/*.test.js\" \"rule-publishing/*.test.js\" \"http-api-worker/*.test.js\" \"rule-checks/*.test.js\""
+    "test": "node --test \"rule-engine/*.test.js\" \"rule-lookup/*.test.js\" \"rule-authoring/*.test.js\" \"http-api/*.test.js\" \"mcp-server/*.test.js\" \"rule-browser/*.test.js\" \"rule-publishing/*.test.js\" \"http-api-worker/*.test.js\" \"rule-checks/*.test.js\""
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",

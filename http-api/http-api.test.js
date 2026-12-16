@@ -709,7 +709,7 @@ test('http api: every error carries a docs_url that leads to a paragraph for its
 test('http api: error-codes.md has a heading for every error code the services can send', () => {
   const page = readFileSync(new URL('./error-codes.md', import.meta.url), 'utf8');
   const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
-  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
+  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
     .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
   const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+), '([a-z_]+)'/gu)].map((m) => m[1]));
   for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'not_configured']) sent.add(code); // built from a template in the worker, or sent outside fail()
@@ -729,7 +729,7 @@ test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs
       assert.ok(item.get.responses[200].headers.ETag, `${path} sends ETag`);
       assert.deepEqual(item.get.responses[304], { $ref: '#/components/responses/NotModified' }, `${path} can answer 304`);
     }
-    assert.equal(reads, publishedReleases ? 18 : 12);
+    assert.equal(reads, publishedReleases ? 18 : 15);
     assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
     assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
   }
