@@ -1,0 +1,310 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import { createApi } from '../http-api/server.js';
+import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { RuleBook } from '../rule-engine/rule-book.js';
+import worker from '../http-api-worker/worker.js';
+import { buildDashboardView } from './dashboard-view.js';
+import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
+import { summarizeZ3Result } from './z3-verify-client.js';
+
+const service = loadRuleService();
+
+async function withLiveServer(fn) {
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    return await fn(base);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+}
+
+// Minimal DOM harness so buildDashboardView() runs unmodified against live API responses.
+function withDomHarness(fn) {
+  class FakeNode {
+    constructor(tag) {
+      this.tagName = tag;
+      this.attrs = new Map();
+      this.children = [];
+      this.className = '';
+    }
+    setAttribute(name, value) {
+      if (name === 'class') this.className = String(value);
+      else this.attrs.set(name, String(value));
+    }
+    getAttribute(name) {
+      return name === 'class' ? this.className : (this.attrs.get(name) ?? null);
+    }
+    append(...items) {
+      for (const item of items) this.children.push(item);
+    }
+    get textContent() {
+      return this.children.map((child) => (child instanceof FakeNode ? child.textContent : String(child))).join('');
+    }
+    findAll(predicate, acc = []) {
+      if (predicate(this)) acc.push(this);
+      for (const child of this.children) {
+        if (child instanceof FakeNode) child.findAll(predicate, acc);
+      }
+      return acc;
+    }
+  }
+  const prevDoc = globalThis.document;
+  const prevNode = globalThis.Node;
+  globalThis.Node = FakeNode;
+  globalThis.document = { createElement: (tag) => new FakeNode(tag.toLowerCase()) };
+  try {
+    return fn();
+  } finally {
+    globalThis.document = prevDoc;
+    globalThis.Node = prevNode;
+  }
+}
+
+async function getJson(base, path) {
+  const res = await fetch(`${base}${path}`);
+  assert.equal(res.status, 200, `GET ${path} should succeed`);
+  return res.json();
+}
+
+async function postJson(base, path, body) {
+  const res = await fetch(`${base}${path}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  assert.equal(res.status, 200, `POST ${path} should succeed`);
+  return res.json();
+}
+
+test('Workflow 1 (Public transparency): root dashboard loads live catalogs, charts, and full tables without household intake', async () => {
+  await withLiveServer(async (base) => {
+    const rootRes = await fetch(`${base}/`);
+    assert.equal(rootRes.status, 200);
+    const html = await rootRes.text();
+    assert.match(html, /Overview/);
+    assert.match(html, /Browse rules/);
+    assert.match(html, /Data &amp; sources/);
+    assert.match(html, /Specialist analysis/);
+
+    const [snapshot, programs, jurisdictions] = await Promise.all([
+      getJson(base, '/v1'),
+      getJson(base, '/v1/programs'),
+      getJson(base, '/v1/jurisdictions'),
+    ]);
+
+    const tree = withDomHarness(() => buildDashboardView(snapshot, programs, jurisdictions));
+    const fullText = tree.textContent;
+
+    // Transparency framing and zero personal/household intake forms on the public overview.
+    assert.match(fullText, /Transparency, not a personal decision\./);
+    assert.match(fullText, /What this platform does/);
+    assert.match(fullText, /Catalog totals are not proof of complete program coverage\./);
+    assert.equal(tree.findAll((n) => n.tagName === 'form' || n.tagName === 'input').length, 0, 'public overview must not collect household facts');
+
+    // Live metric cards reflect /v1 counts accurately.
+    const metricValues = tree.findAll((n) => n.className === 'metric__value').map((n) => n.textContent);
+    assert.ok(metricValues.includes(snapshot.rules.toLocaleString('en-US')));
+    assert.ok(metricValues.includes(snapshot.programs.toLocaleString('en-US')));
+    assert.ok(metricValues.includes(snapshot.jurisdictions.toLocaleString('en-US')));
+    assert.ok(metricValues.includes(snapshot.version));
+
+    // Horizontal bar charts render top 8 programs and top 8 jurisdictions with plain-language labels.
+    const meters = tree.findAll((n) => n.tagName === 'meter');
+    assert.equal(meters.length, 16, '8 program bars + 8 jurisdiction bars');
+    const barLabels = tree.findAll((n) => n.className === 'bar-label').map((n) => n.textContent);
+    assert.ok(barLabels.includes('SNAP'));
+    assert.ok(barLabels.includes('Earned Income Tax Credit'));
+    assert.ok(barLabels.includes('LIHEAP'));
+    assert.ok(barLabels.includes('United States (US)'));
+    assert.ok(barLabels.includes('Pennsylvania (PA)'));
+
+    // Expandable full-list tables include every program and jurisdiction with valid drill-down search links.
+    const details = tree.findAll((n) => n.tagName === 'details');
+    assert.equal(details.length, 2);
+    const programLinks = details[0].findAll((n) => n.tagName === 'a');
+    const jurisdictionLinks = details[1].findAll((n) => n.tagName === 'a');
+    assert.equal(programLinks.length, programs.length);
+    assert.equal(jurisdictionLinks.length, jurisdictions.length);
+
+    const snapLink = programLinks.find((a) => a.getAttribute('href') === '#/search?program=snap');
+    assert.ok(snapLink, 'SNAP drill-down link exists in Programs full table');
+    assert.equal(snapLink.textContent, 'SNAP');
+  });
+});
+
+test('Workflow 2 (Policy researcher / caseworker): drill down from dashboard into search, inspect legal sources, and switch effective dates', async () => {
+  await withLiveServer(async (base) => {
+    // Follow the dashboard's #/search?program=snap link and filter further by jurisdiction and words.
+    const search = await getJson(base, '/v1/rules?program=snap&jurisdiction=US&q=gross+income&limit=25&offset=0');
+    assert.ok(search.total > 0, 'SNAP gross income search returns matching rules');
+    const chosen = search.rules.find((r) => r.id.includes('gross-income')) ?? search.rules[0];
+    assert.ok(chosen?.id);
+
+    // Open the rule detail for a specific day and inspect its legal citations and history.
+    const detail2026 = await getJson(base, `/v1/rules/${encodeURIComponent(chosen.id)}?on=2026-10-15`);
+    assert.equal(detail2026.rule.id, chosen.id);
+    assert.ok(Array.isArray(detail2026.rule.versions) && detail2026.rule.versions.length > 0);
+    assert.ok(detail2026.inForceVersion !== null, 'rule has an in-force version on 2026-10-15');
+
+    const explain = await getJson(base, `/v1/rules/${encodeURIComponent(chosen.id)}/explain?on=2026-10-15`);
+    assert.equal(explain.id, chosen.id);
+    assert.ok(Array.isArray(explain.sources) && explain.sources.length > 0, 'explained rule includes legal basis sources');
+
+    // Change "Day the question is about" to an earlier date and confirm the endpoint answers cleanly.
+    const detailHistorical = await getJson(base, `/v1/rules/${encodeURIComponent(chosen.id)}?on=2024-10-15`);
+    assert.equal(detailHistorical.rule.id, chosen.id);
+    assert.ok(detailHistorical.inForceVersion === null || typeof detailHistorical.inForceVersion === 'number');
+  });
+});
+
+test('Workflow 3 (On-device browser evaluation & Z3 verification): run rule locally with zero facts sent, then verify with Z3', async () => {
+  await withLiveServer(async (base) => {
+    const ruleId = 'snap-abawd-medically-unfit-exception';
+    const day = '2026-10-15';
+
+    // Mirror rule-browser.js readClosure(): GET only, no household facts sent to the server.
+    const records = new Map();
+    const queue = [ruleId];
+    while (queue.length > 0) {
+      const id = queue.shift();
+      if (records.has(id)) continue;
+      const { rule } = await getJson(base, `/v1/rules/${encodeURIComponent(id)}?on=${day}`);
+      records.set(id, rule);
+      for (const next of rule.reads ?? []) {
+        if (!records.has(next)) queue.push(next);
+      }
+    }
+
+    // Run locally using the shared RuleBook engine (the same module served at /v1/engine.js).
+    const engineRes = await fetch(`${base}/v1/engine.js`);
+    assert.equal(engineRes.status, 200);
+    const book = new RuleBook([...records.values()]);
+
+    const approvedFacts = {
+      receivesDisabilityBenefits: true,
+      obviouslyUnfitPerStateAgency: false,
+      hasMedicalPersonnelStatementOfUnfitness: false,
+    };
+    const localApproved = book.trace(ruleId, approvedFacts, day);
+    assert.equal(localApproved.value, true);
+    assert.ok(localApproved.trace.length > 0);
+
+    // Explicit "Verify with Z3" action for both approved and denied cases.
+    const z3ApprovedRaw = await postJson(base, `/v1/rules/${encodeURIComponent(ruleId)}/verify`, { facts: approvedFacts, on: day });
+    const z3Approved = summarizeZ3Result(z3ApprovedRaw);
+    assert.equal(z3Approved.resolved, true);
+    assert.equal(z3Approved.value, true);
+    assert.equal(z3Approved.uniquenessProven, true);
+    assert.equal(z3Approved.jsAgreement, true);
+
+    const deniedFacts = {
+      receivesDisabilityBenefits: false,
+      obviouslyUnfitPerStateAgency: false,
+      hasMedicalPersonnelStatementOfUnfitness: false,
+    };
+    const z3DeniedRaw = await postJson(base, `/v1/rules/${encodeURIComponent(ruleId)}/verify`, { facts: deniedFacts, on: day });
+    const z3Denied = summarizeZ3Result(z3DeniedRaw);
+    assert.equal(z3Denied.resolved, true);
+    assert.equal(z3Denied.value, false);
+    assert.ok(z3Denied.becauseFacts.length > 0, 'denial includes unsat-core facts');
+    assert.ok(z3Denied.counterfactuals.length > 0, 'denial includes minimal counterfactuals');
+  });
+});
+
+test('Workflow 4 (Specialist policy analyst): run Income Sweep and Caseload Impact microsimulations and export CSV', async () => {
+  await withLiveServer(async (base) => {
+    const day = '2026-10-15';
+    const ruleId = 'fr-al-snap-gross-income-130fpl';
+    const sweep = await postJson(base, '/v1/microsimulation/income-sweep', {
+      on: day,
+      rules: [ruleId],
+      baseFacts: { federalPovertyLevel: 150000 },
+      incomeFact: 'monthlyGrossIncome',
+      incomeFactPeriods: { monthlyGrossIncome: 'month' },
+      minIncome: 100000,
+      maxIncome: 260000,
+      step: 20000,
+    });
+    assert.ok(Array.isArray(sweep.points) && sweep.points.length === 9);
+    assert.ok(
+      sweep.points.some((p) => p.rules?.[ruleId] === true) && sweep.points.some((p) => p.rules?.[ruleId] === false),
+      'sweep crosses eligibility threshold',
+    );
+
+    const caseload = await postJson(base, '/v1/microsimulation/caseload', {
+      on: day,
+      rules: [ruleId],
+      overrides: {},
+      incomeFact: 'monthlyGrossIncome',
+      households: [
+        { id: 'hh-1', weight: 10, facts: { monthlyGrossIncome: 140000, federalPovertyLevel: 150000 } },
+        { id: 'hh-2', weight: 15, facts: { monthlyGrossIncome: 185000, federalPovertyLevel: 150000 } },
+        { id: 'hh-3', weight: 20, facts: { monthlyGrossIncome: 210000, federalPovertyLevel: 150000 } },
+        { id: 'hh-4', weight: 12, facts: { monthlyGrossIncome: 245000, federalPovertyLevel: 150000 } },
+        { id: 'hh-5', weight: 8, facts: { monthlyGrossIncome: 300000, federalPovertyLevel: 150000 } },
+      ],
+    });
+    assert.equal(caseload.weightedHouseholds, 65);
+    assert.equal(caseload.sampleSize, 5);
+
+    const { columns, rows } = buildCaseloadCsvData(caseload);
+    const csv = serializeCsv(columns, rows);
+    assert.match(csv, /^"row_type",/);
+    assert.match(csv, /"summary"/);
+    assert.match(csv, /"fiscal_impact"/);
+  });
+});
+
+test('Workflow 5 (Developer / JAWN consumer & published Worker): Data & sources links, program decisions, and Worker root/API boundary', async () => {
+  await withLiveServer(async (base) => {
+    const [health, openapi, decisions] = await Promise.all([
+      getJson(base, '/healthz'),
+      getJson(base, '/v1/openapi.json'),
+      getJson(base, '/v1/decisions'),
+    ]);
+    assert.equal(health.ok, true);
+    assert.ok(health.rules > 0);
+    assert.equal(openapi.openapi, '3.1.0');
+    assert.ok(Array.isArray(decisions) && decisions.length > 0);
+
+    // Program decision evaluation returns explicit partial status, missing facts, and legal sources.
+    const decision = await postJson(base, '/v1/decisions/child-care-assistance-ccdf/US/evaluate', {
+      facts: {},
+      on: '2026-10-15',
+    });
+    assert.equal(decision.program, 'child-care-assistance-ccdf');
+    assert.equal(decision.jurisdiction, 'US');
+    assert.ok(Array.isArray(decision.requiredFacts));
+
+    // Published Worker routes root and /rule-browser/ to static assets with strict CSP, and keeps /v1/* on the API path.
+    const assetHits = [];
+    const env = {
+      ASSETS: {
+        async fetch(request) {
+          assetHits.push(new URL(request.url).pathname);
+          return new Response('<!doctype html><title>Rules Jawn</title>', {
+            headers: { 'content-type': 'text/html; charset=utf-8' },
+          });
+        },
+      },
+    };
+    const rootPage = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/'), env, {});
+    assert.equal(rootPage.status, 200);
+    assert.match(rootPage.headers.get('content-security-policy'), /default-src 'self'/);
+    assert.match(rootPage.headers.get('content-security-policy'), /object-src 'none'/);
+
+    const legacyPage = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/rule-browser/'), env, {});
+    assert.equal(legacyPage.status, 200);
+    assert.deepEqual(assetHits, ['/', '/']);
+
+    const apiPath = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/programs'), env, {});
+    assert.equal(apiPath.status, 503, 'API route bypasses static assets and reaches Worker API');
+    assert.deepEqual(assetHits, ['/', '/']);
+  });
+});
