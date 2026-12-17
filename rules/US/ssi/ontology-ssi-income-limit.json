@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "countable_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "federal_benefit_rate",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ssi_income_eligible",

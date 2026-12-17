@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "magiIncome",
-      "unit": "see facts.json"
+      "fact": "magi_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -37,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },

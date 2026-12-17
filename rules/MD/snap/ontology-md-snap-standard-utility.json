@@ -18,7 +18,7 @@
     },
     {
       "fact": "utility_allowance",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

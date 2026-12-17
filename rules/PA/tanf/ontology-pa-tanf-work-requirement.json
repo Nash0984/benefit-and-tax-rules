@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "combined_work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "single_parent",
@@ -30,7 +30,7 @@
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

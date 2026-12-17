@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "federal_poverty_level_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "is_phl_resident",
@@ -30,7 +30,7 @@
     },
     {
       "fact": "wage_tax_paid_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

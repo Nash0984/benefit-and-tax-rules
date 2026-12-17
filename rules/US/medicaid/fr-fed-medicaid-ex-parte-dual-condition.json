@@ -28,6 +28,18 @@
     {
       "fact": "unsupported_pathway_criteria_present",
       "unit": "bool"
+    },
+    {
+      "fact": "exParteRenewalApproved",
+      "unit": "bool"
+    },
+    {
+      "fact": "householdCompositionUnchanged",
+      "unit": "bool"
+    },
+    {
+      "fact": "incomeVerificationPassed",
+      "unit": "bool"
     }
   ],
   "versions": [

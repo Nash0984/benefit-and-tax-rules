@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ssi_countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

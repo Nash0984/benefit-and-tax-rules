@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "m.countable_months_in_window",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "m.meets_abawd_work_or_program",

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "documentAgeDays",
-      "unit": "see facts.json"
+      "unit": "days"
     }
   ],
   "versions": [

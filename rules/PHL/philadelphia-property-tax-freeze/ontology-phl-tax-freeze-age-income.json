@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "gross_annual_income_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "is_primary_residence",

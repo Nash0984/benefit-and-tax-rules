@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "application_state",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "liheap_residency_eligible",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "residency_state",
-      "unit": "see facts.json"
+      "unit": "code"
     }
   ],
   "versions": [

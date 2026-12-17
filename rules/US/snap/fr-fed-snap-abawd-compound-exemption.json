@@ -18,7 +18,7 @@
       "unit": "bool"
     },
     {
-      "fact": "disabilityVerified",
+      "fact": "disability_verified",
       "unit": "bool"
     },
     {
@@ -43,7 +43,7 @@
                   "op": "and",
                   "args": [
                     {
-                      "fact": "disabilityVerified"
+                      "fact": "disability_verified"
                     },
                     {
                       "fact": "inEtProgram"

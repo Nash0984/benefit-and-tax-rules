@@ -14,15 +14,15 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "fpl_217_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_mi_child_eligible",

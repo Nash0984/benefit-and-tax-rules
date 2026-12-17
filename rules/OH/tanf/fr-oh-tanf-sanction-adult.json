@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "owfAdultBenefitCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "owfSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

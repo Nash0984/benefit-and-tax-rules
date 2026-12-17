@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "caring_child_under_6",

@@ -18,7 +18,7 @@
     },
     {
       "fact": "months_since_enrollment",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

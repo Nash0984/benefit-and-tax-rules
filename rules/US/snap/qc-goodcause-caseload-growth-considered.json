@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "v.caseload_growth_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.growth_in_final_three_months",

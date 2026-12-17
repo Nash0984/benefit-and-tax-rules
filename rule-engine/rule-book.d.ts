@@ -23,6 +23,12 @@ export interface TraceEntry {
 export interface FlipPointStep { delta: number; value: number; from: RuleValue; to: RuleValue }
 export interface FlipPointResult { fact: string; start: number; base: RuleValue; up: FlipPointStep | null; down: FlipPointStep | null }
 export function isIsoDate(value: unknown): value is string;
+export const FACT_ALIASES: Readonly<Record<string, string>>;
+export function resolveFactEntry(
+  facts: Facts,
+  factName: string,
+  options?: { ruleId?: string | null },
+): { found: boolean; key: string; raw: unknown };
 export class RuleError extends Error {
   code?: string;
   missingFacts?: string[];

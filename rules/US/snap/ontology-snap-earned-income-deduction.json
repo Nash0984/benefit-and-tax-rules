@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

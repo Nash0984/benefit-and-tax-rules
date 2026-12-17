@@ -18,7 +18,7 @@
     },
     {
       "fact": "child_members",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanf_md_child_only_case",

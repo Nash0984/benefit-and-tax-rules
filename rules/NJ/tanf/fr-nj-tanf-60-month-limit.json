@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "workFirstNjCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

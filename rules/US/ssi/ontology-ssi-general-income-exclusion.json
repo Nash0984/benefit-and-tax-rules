@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "general_income_exclusion",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "total_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

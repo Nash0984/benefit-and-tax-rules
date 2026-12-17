@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "stateMedianIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

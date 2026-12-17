@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "guardianConsentPresent",
-      "unit": "see facts.json"
+      "fact": "guardian_consent_present",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -49,7 +49,7 @@
               "op": "eq",
               "args": [
                 {
-                  "fact": "guardianConsentPresent"
+                  "fact": "guardian_consent_present"
                 },
                 true
               ]

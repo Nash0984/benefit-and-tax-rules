@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "m.age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "m.california_indian",
@@ -43,7 +43,7 @@
     },
     {
       "fact": "m.youngest_dependent_child_age",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "child_support_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "child_support_paid",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "legal_obligation_child_support",

@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "fpl_100_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_mi_cost_sharing_required",

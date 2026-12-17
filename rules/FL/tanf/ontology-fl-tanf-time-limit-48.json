@@ -18,11 +18,11 @@
     },
     {
       "fact": "tca_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "total_tanf_months",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

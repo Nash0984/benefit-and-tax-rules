@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "ami100PctCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "grossAnnualIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income_cents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +36,7 @@
               "args": [
                 100,
                 {
-                  "fact": "grossAnnualIncomeCents"
+                  "fact": "gross_annual_income_cents"
                 }
               ]
             },

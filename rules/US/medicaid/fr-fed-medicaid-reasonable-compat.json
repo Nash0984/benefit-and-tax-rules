@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "compatThresholdPercent",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "incomeDiscrepancyPercent",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

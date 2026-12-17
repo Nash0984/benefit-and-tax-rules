@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "chip_review_path",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "days_since_prior_decision",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "written_request",

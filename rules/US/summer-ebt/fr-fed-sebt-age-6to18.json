@@ -14,8 +14,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "childAge",
-      "unit": "see facts.json"
+      "fact": "child_age",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -32,7 +32,7 @@
               "op": "ge",
               "args": [
                 {
-                  "fact": "childAge"
+                  "fact": "child_age"
                 },
                 6
               ]
@@ -41,7 +41,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "childAge"
+                  "fact": "child_age"
                 },
                 18
               ]

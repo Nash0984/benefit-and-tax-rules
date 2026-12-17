@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "countable_assets",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "elderly_disabled",

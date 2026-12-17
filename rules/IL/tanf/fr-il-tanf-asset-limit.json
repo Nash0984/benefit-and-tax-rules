@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "countableAssets",
-      "unit": "see facts.json"
+      "fact": "countable_assets",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "countableAssets"
+              "fact": "countable_assets"
             },
             250000
           ]

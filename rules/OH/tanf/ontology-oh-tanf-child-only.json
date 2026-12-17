@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "child_members",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "parent_included_in_unit",

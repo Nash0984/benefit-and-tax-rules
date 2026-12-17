@@ -14,19 +14,19 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "fpl_200_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "fpl_317_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_md_mchp_premium_required",

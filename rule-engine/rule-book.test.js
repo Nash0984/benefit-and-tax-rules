@@ -2,7 +2,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { RuleBook, RuleError, isIsoDate } from './rule-book.js';
+import { readFileSync } from 'node:fs';
+import { RuleBook, RuleError, FACT_ALIASES, isIsoDate } from './rule-book.js';
 import { compileRuleToSmtLib, solveRuleWithZ3, verifyProofAttestedExplanation } from './z3-neurosymbolic.js';
 import { readRuleFiles } from '../rule-lookup/rule-library.js';
 
@@ -309,4 +310,174 @@ test('neurosymbolic Z3 runtime verifies a real repository rule end-to-end', () =
   assert.equal(res.value, true);
   assert.equal(res.jsAgreement, true);
   assert.equal(res.solver.uniqueness, 'unsat');
+});
+
+test('typed { value, unit, period } facts succeed on real SNAP, Medicaid, WIC, LIHEAP, and tax rules and fail closed on conflicts', () => {
+  const book = new RuleBook(readRuleFiles().map((f) => f.rule));
+  const day = '2026-03-01';
+
+  // SNAP (unit validation on fr-al-snap-gross-income-130fpl + period validation on month-period ontology.ak-snap-net-income-100fpl)
+  const snapFacts = {
+    monthlyGrossIncome: { value: 190000, unit: 'cents', period: 'month' },
+    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+  };
+  assert.equal(book.value('fr-al-snap-gross-income-130fpl', snapFacts, day), true);
+  const snapZ3 = solveRuleWithZ3(book, 'fr-al-snap-gross-income-130fpl', { day, facts: snapFacts });
+  assert.equal(snapZ3.status, 'resolved');
+  assert.equal(snapZ3.value, true);
+  assert.throws(
+    () => book.value('fr-al-snap-gross-income-130fpl', {
+      monthlyGrossIncome: { value: 190000, unit: 'count', period: 'month' },
+      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
+  );
+  assert.equal(book.value('ontology.ak-snap-net-income-100fpl', {
+    netMonthlyIncome: { value: 140000, unit: 'cents', period: 'month' },
+    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    snap_ak_net_income_eligible: { value: true, unit: 'bool', period: 'none' },
+  }, day), true);
+  assert.throws(
+    () => book.value('ontology.ak-snap-net-income-100fpl', {
+      netMonthlyIncome: { value: 1680000, unit: 'cents', period: 'year' },
+      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+      snap_ak_net_income_eligible: { value: true, unit: 'bool', period: 'none' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
+  );
+
+  // Medicaid (period: month, reconciled magi_income)
+  const medicaidFacts = {
+    magi_income: { value: 200000, unit: 'cents', period: 'month' },
+    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+  };
+  assert.equal(book.value('fr-al-medicaid-children-146fpl', medicaidFacts, day), true);
+  assert.throws(
+    () => book.value('fr-al-medicaid-children-146fpl', {
+      magi_income: { value: 200000, unit: 'percent', period: 'month' },
+      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
+  );
+  assert.throws(
+    () => book.value('fr-al-medicaid-children-146fpl', {
+      magi_income: { value: 2400000, unit: 'cents', period: 'year' },
+      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
+  );
+
+  // WIC (period: month)
+  const wicFacts = {
+    monthlyGrossIncome: { value: 250000, unit: 'cents', period: 'month' },
+    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+  };
+  assert.equal(book.value('fr-ak-wic-income-185', wicFacts, day), true);
+  assert.throws(
+    () => book.value('fr-ak-wic-income-185', {
+      monthlyGrossIncome: { value: 250000, unit: 'cents', period: 'year' },
+      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
+  );
+
+  // LIHEAP (reconciled gross_income_cents)
+  const liheapFacts = {
+    gross_income_cents: { value: 300000, unit: 'cents' },
+    smiMonthlyCents: { value: 600000, unit: 'cents' },
+  };
+  assert.equal(book.value('fr-ca-liheap-60smi', liheapFacts, day), true);
+  assert.throws(
+    () => book.value('fr-ca-liheap-60smi', {
+      gross_income_cents: { value: 300000, unit: 'count' },
+      smiMonthlyCents: { value: 600000, unit: 'cents' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
+  );
+
+  // Tax (EITC earned_income + federal standard deduction with filing_status)
+  const taxFacts = {
+    earned_income: { value: 2500000, unit: 'cents' },
+  };
+  assert.equal(book.value('fr-state-ca-tax-eitc-earned-income', taxFacts, day), true);
+  assert.throws(
+    () => book.value('fr-state-ca-tax-eitc-earned-income', {
+      earned_income: { value: 2500000, unit: 'code' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
+  );
+});
+
+test('reconciled camelCase/snake_case fact aliases stay backwards-compatible and fail closed on conflicting duplicates', () => {
+  const book = new RuleBook(readRuleFiles().map((f) => f.rule));
+  const day = '2026-03-01';
+
+  // Legacy camelCase alias works for reconciled snake_case rules (plain and typed)
+  const legacyMedicaid = {
+    magiIncome: { value: 200000, unit: 'cents', period: 'month' },
+    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+  };
+  assert.equal(book.value('fr-al-medicaid-children-146fpl', legacyMedicaid, day), true);
+  assert.deepEqual(book.missingFacts('fr-al-medicaid-children-146fpl', legacyMedicaid, day), []);
+  const z3Alias = solveRuleWithZ3(book, 'fr-al-medicaid-children-146fpl', { day, facts: legacyMedicaid });
+  assert.equal(z3Alias.status, 'resolved');
+  assert.equal(z3Alias.value, true);
+
+  // flipPoint works with legacy alias key
+  const fp = book.flipPoint('fr-al-medicaid-children-146fpl', { magiIncome: 200000, federalPovertyLevel: 150000 }, day, 'magiIncome', { step: 100 });
+  assert.equal(fp.base, true);
+  assert.equal(fp.up.to, false);
+
+  // Legacy alias still fails closed on unit conflict
+  assert.throws(
+    () => book.value('fr-al-medicaid-children-146fpl', {
+      magiIncome: { value: 200000, unit: 'count', period: 'month' },
+      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
+  );
+
+  // Supplying both primary and alias with identical values succeeds
+  assert.equal(book.value('fr-al-medicaid-children-146fpl', {
+    magi_income: 200000,
+    magiIncome: 200000,
+    federalPovertyLevel: 150000,
+  }, day), true);
+
+  // Supplying both primary and alias with conflicting values fails closed
+  assert.throws(
+    () => book.value('fr-al-medicaid-children-146fpl', {
+      magi_income: 200000,
+      magiIncome: 300000,
+      federalPovertyLevel: 150000,
+    }, day),
+    (err) => err instanceof RuleError && err.code === 'fact_alias_conflict',
+  );
+  const z3Conflict = solveRuleWithZ3(book, 'fr-al-medicaid-children-146fpl', {
+    day,
+    facts: { magi_income: 200000, magiIncome: 300000, federalPovertyLevel: 150000 },
+  });
+  assert.equal(z3Conflict.status, 'unresolved');
+  assert.equal(z3Conflict.reasonCode, 'RULE_FACTS_INVALID');
+
+  assert.equal(Object.keys(FACT_ALIASES).length, 34);
+});
+
+test('corpus invariant: zero placeholder input units, zero unspecified catalog facts, and zero naming collisions', () => {
+  const validUnits = new Set(['cents', 'percent', 'count', 'days', 'months', 'bool', 'code', 'text', 'date', 'json']);
+  const rules = readRuleFiles().map((f) => f.rule);
+  for (const rule of rules) {
+    for (const input of rule.inputs ?? []) {
+      assert.notEqual(input.unit, 'see facts.json', `${rule.id} still has placeholder unit on ${input.fact}`);
+      assert.ok(validUnits.has(input.unit), `${rule.id} has invalid unit ${input.unit} on ${input.fact}`);
+    }
+  }
+  const factsCatalog = JSON.parse(readFileSync(new URL('../catalogs/facts.json', import.meta.url), 'utf8'));
+  const seenNormalized = new Map();
+  for (const fact of factsCatalog.facts) {
+    assert.ok(validUnits.has(fact.unit), `catalogs/facts.json fact ${fact.id} has invalid unit ${fact.unit}`);
+    const norm = fact.id.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase().replace(/_/g, '');
+    assert.equal(seenNormalized.has(norm), false, `catalogs/facts.json collision: ${fact.id} vs ${seenNormalized.get(norm)}`);
+    seenNormalized.set(norm, fact.id);
+  }
 });

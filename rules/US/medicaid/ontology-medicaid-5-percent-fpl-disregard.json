@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "fpl_5_percent_disregard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_magi_effective_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

@@ -15,19 +15,19 @@
   "inputs": [
     {
       "fact": "v.X1_state_full_sample_avg_overissued",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "v.b1_regression_coef",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.x1_state_rereview_avg_overissued",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "v.y1_fed_avg_overissued",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

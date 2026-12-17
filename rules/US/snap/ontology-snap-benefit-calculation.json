@@ -15,19 +15,19 @@
   "inputs": [
     {
       "fact": "max_allotment",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "minimum_benefit",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "net_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "snap_benefit_amount",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

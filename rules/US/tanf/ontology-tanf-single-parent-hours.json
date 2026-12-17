@@ -19,11 +19,11 @@
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "youngest_child_age",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

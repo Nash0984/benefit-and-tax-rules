@@ -19,11 +19,11 @@
     },
     {
       "fact": "days_from_notice_to_action",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "days_from_notice_to_deadline",
-      "unit": "see facts.json"
+      "unit": "days"
     }
   ],
   "versions": [

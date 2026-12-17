@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "adult_members",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "snap_ut_vehicle_excluded",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "vehicle_count",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

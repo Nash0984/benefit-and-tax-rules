@@ -18,11 +18,11 @@
     },
     {
       "fact": "fpl_138_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_in_hip_link_eligible",

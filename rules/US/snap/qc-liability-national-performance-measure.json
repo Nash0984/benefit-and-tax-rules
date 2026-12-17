@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "v.weighted_sum_state_rate_x_allotment_share",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

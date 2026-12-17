@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "eitc_earned_income_met",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "eitc_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

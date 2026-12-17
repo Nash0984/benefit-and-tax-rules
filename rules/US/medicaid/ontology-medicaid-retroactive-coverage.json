@@ -23,7 +23,7 @@
     },
     {
       "fact": "retroactive_period_months",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "tcaCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "controlled_substance_sale_findings",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "owfCountableAssets",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

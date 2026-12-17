@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "qualifiedEducationExpenses",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "fplCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "grossAnnualIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_annual_income_cents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -32,7 +32,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "grossAnnualIncomeCents"
+              "fact": "gross_annual_income_cents"
             },
             {
               "fact": "fplCents"

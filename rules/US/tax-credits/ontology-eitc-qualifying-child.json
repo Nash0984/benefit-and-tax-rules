@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "child_age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "child_residency_months",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "eitc_qualifying_child_met",

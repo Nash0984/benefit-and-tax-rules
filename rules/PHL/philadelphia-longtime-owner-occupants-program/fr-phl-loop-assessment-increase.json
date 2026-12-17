@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "assessedValueIncreasePct",
-      "unit": "see facts.json"
+      "fact": "assessed_value_increase_pct",
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "assessedValueIncreasePct"
+              "fact": "assessed_value_increase_pct"
             },
             100
           ]

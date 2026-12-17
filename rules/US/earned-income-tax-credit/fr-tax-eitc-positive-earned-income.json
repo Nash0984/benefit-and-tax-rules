@@ -14,8 +14,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "earnedIncome",
-      "unit": "see facts.json"
+      "fact": "earned_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,7 +29,7 @@
           "op": "gt",
           "args": [
             {
-              "fact": "earnedIncome"
+              "fact": "earned_income"
             },
             0
           ]

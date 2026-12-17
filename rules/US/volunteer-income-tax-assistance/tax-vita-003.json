@@ -19,7 +19,7 @@
     },
     {
       "fact": "cert_tier_level",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "has_hsa_contributions",

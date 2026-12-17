@@ -19,11 +19,11 @@
     },
     {
       "fact": "visual_acuity",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "visual_field_degrees",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

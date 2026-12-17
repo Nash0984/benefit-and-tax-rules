@@ -19,11 +19,11 @@
     },
     {
       "fact": "medical_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medical_expenses",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

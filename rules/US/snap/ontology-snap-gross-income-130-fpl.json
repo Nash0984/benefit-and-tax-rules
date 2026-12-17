@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "fpl_130_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "snap_gross_income_eligible",

@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "md_standard_of_need",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_md_income_eligible",

@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "ami_80_pct_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "is_primary_residence",
@@ -30,7 +30,7 @@
     },
     {
       "fact": "years_owned",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

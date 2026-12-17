@@ -20,7 +20,7 @@
     },
     {
       "fact": "tol",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tol_known",

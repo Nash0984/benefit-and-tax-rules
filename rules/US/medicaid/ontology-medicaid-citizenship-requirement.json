@@ -23,7 +23,7 @@
     },
     {
       "fact": "qualified_alien_years",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "us_citizen",

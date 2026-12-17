@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "hiFamCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

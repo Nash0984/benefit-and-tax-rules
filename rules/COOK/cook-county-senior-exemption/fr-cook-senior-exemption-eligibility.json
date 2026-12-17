@@ -14,10 +14,10 @@
   "inputs": [
     {
       "fact": "applicantAge",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "isPrimaryResidence",
+      "fact": "is_primary_residence",
       "unit": "bool"
     }
   ],
@@ -41,7 +41,7 @@
               ]
             },
             {
-              "fact": "isPrimaryResidence"
+              "fact": "is_primary_residence"
             }
           ]
         }

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "owf_months_in_window",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_oh_time_limit_eligible",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "total_tanf_months",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

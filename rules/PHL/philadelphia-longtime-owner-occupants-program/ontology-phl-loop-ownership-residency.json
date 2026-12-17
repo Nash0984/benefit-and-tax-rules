@@ -14,15 +14,15 @@
   "inputs": [
     {
       "fact": "assessed_value_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "assessed_value_increase_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "assessed_value_increase_pct_3yr",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "is_primary_residence",
@@ -34,7 +34,7 @@
     },
     {
       "fact": "years_owned",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "v.encumbrance",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "v.excluded",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "v.fair_market_value",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

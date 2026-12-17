@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "abawd_months_used",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "has_dependents",
@@ -34,7 +34,7 @@
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

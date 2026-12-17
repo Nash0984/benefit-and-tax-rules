@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "calworks_adult_months",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_ca_time_limit_eligible",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "total_tanf_months",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

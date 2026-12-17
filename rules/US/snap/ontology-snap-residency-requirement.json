@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "application_state",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "residency_state",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "snap_residency_eligible",

@@ -19,11 +19,11 @@
     },
     {
       "fact": "filing_status",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "married_filing_separately",
-      "unit": "see facts.json"
+      "unit": "code"
     }
   ],
   "versions": [

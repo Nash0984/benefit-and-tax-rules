@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "m.age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "m.fails_sec_2029_requirements",

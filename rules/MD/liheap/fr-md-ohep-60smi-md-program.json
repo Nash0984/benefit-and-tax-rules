@@ -13,12 +13,12 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "grossIncomeCents",
-      "unit": "see facts.json"
+      "fact": "gross_income_cents",
+      "unit": "cents"
     },
     {
       "fact": "smiMonthlyCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -36,7 +36,7 @@
               "args": [
                 100,
                 {
-                  "fact": "grossIncomeCents"
+                  "fact": "gross_income_cents"
                 }
               ]
             },

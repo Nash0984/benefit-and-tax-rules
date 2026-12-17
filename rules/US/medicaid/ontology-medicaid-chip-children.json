@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "chip_eligible",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "chip_upper_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "insured",
@@ -31,11 +31,11 @@
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_threshold",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

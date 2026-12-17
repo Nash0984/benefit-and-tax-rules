@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "nyFaAdultShareCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "nyFaSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

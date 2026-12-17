@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "azEmpowerCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_az_time_limit_met",

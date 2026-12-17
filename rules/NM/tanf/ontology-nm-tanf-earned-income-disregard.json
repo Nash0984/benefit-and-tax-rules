@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

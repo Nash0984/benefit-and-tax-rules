@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "monthly_income_dollars",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "investmentIncome",
+      "fact": "investment_income",
       "unit": "cents"
     }
   ],
@@ -30,7 +30,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "investmentIncome"
+              "fact": "investment_income"
             },
             {
               "ref": "register.eitc-investment-cap-cents.default.us"
@@ -66,7 +66,7 @@
       "name": "TY2025 investment limit includes $11,950",
       "on": "2025-01-01",
       "facts": {
-        "investmentIncome": 1195000
+        "investment_income": 1195000
       },
       "expect": true
     },
@@ -74,7 +74,7 @@
       "name": "TY2025 excludes one cent above $11,950",
       "on": "2025-12-31",
       "facts": {
-        "investmentIncome": 1195001
+        "investment_income": 1195001
       },
       "expect": false
     },
@@ -82,7 +82,7 @@
       "name": "TY2026 includes investment income between the old and new limits",
       "on": "2026-01-01",
       "facts": {
-        "investmentIncome": 1200000
+        "investment_income": 1200000
       },
       "expect": true
     },
@@ -90,7 +90,7 @@
       "name": "TY2026 investment limit includes $12,200",
       "on": "2026-12-31",
       "facts": {
-        "investmentIncome": 1220000
+        "investment_income": 1220000
       },
       "expect": true
     },
@@ -98,7 +98,7 @@
       "name": "TY2026 excludes one cent above $12,200",
       "on": "2026-12-31",
       "facts": {
-        "investmentIncome": 1220001
+        "investment_income": 1220001
       },
       "expect": false
     }

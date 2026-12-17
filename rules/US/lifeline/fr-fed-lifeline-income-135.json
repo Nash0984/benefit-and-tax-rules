@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "annualFederalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "annualHouseholdIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

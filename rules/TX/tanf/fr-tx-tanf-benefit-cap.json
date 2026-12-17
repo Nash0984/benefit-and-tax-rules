@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "tanfMaxBenefitCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanfMonthlyCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

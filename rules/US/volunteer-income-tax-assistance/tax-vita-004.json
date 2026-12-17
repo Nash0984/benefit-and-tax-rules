@@ -19,7 +19,7 @@
     },
     {
       "fact": "cert_tier_level",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "is_puerto_rico_return",

@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.allotments_issued_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "v.state_payment_error_rate_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

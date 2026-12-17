@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "hasCertifiedDisability",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

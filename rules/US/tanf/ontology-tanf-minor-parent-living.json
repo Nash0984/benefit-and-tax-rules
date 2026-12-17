@@ -23,7 +23,7 @@
     },
     {
       "fact": "parent_age",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

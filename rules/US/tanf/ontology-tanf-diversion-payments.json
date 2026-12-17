@@ -19,7 +19,7 @@
     },
     {
       "fact": "diversion_payment_amount",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "non_recurrent",

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "hh.single_game_cash_prize_share_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

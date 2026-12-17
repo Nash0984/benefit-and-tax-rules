@@ -18,11 +18,11 @@
     },
     {
       "fact": "percentOfFpl",
-      "unit": "count"
+      "unit": "percent"
     },
     {
       "fact": "chipFplThresholdPct",
-      "unit": "count"
+      "unit": "percent"
     }
   ],
   "versions": [

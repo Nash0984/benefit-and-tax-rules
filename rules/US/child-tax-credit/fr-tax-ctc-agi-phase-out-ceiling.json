@@ -14,8 +14,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "adjustedGrossIncome",
-      "unit": "see facts.json"
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,7 +29,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
             40000000
           ]

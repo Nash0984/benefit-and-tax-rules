@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "tanf_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_tx_time_limit_eligible",

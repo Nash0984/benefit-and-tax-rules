@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "eligibleMemberCount",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -54,18 +54,7 @@
       ]
     },
     "unit": {
-      "enum": [
-        "cents",
-        "percent",
-        "count",
-        "days",
-        "months",
-        "bool",
-        "code",
-        "text",
-        "date",
-        "json"
-      ]
+      "$ref": "#/$defs/unit"
     },
     "period": {
       "enum": [
@@ -86,10 +75,11 @@
         "additionalProperties": false,
         "properties": {
           "fact": {
-            "type": "string"
+            "type": "string",
+            "minLength": 1
           },
           "unit": {
-            "type": "string"
+            "$ref": "#/$defs/unit"
           }
         }
       }
@@ -182,6 +172,20 @@
     }
   },
   "$defs": {
+    "unit": {
+      "enum": [
+        "cents",
+        "percent",
+        "count",
+        "days",
+        "months",
+        "bool",
+        "code",
+        "text",
+        "date",
+        "json"
+      ]
+    },
     "date": {
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"

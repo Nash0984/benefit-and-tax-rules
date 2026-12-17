@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "federal_benefit_rate",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "lives_in_others_household",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "ssi_adjusted_benefit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

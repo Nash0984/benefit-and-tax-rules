@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "chip_review_path",
-      "unit": "see facts.json"
+      "unit": "code"
     }
   ],
   "authority": {

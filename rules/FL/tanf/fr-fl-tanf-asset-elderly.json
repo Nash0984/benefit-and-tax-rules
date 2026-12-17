@@ -13,12 +13,12 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "countableAssets",
-      "unit": "see facts.json"
+      "fact": "countable_assets",
+      "unit": "cents"
     },
     {
       "fact": "householdHasElderly",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -44,7 +44,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "countableAssets"
+                  "fact": "countable_assets"
                 },
                 300000
               ]

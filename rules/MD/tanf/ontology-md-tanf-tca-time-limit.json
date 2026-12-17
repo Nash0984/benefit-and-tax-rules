@@ -22,7 +22,7 @@
     },
     {
       "fact": "tca_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

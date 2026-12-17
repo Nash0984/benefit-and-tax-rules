@@ -18,7 +18,7 @@
     },
     {
       "fact": "processing_days",
-      "unit": "see facts.json"
+      "unit": "days"
     }
   ],
   "versions": [

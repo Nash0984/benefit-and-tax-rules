@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "certification_period",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "snap_certification_period_valid",

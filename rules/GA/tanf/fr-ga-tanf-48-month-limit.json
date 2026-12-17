@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "gaWorksCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

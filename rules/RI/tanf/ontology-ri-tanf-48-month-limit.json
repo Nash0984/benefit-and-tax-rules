@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "riFipCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_ri_time_limit_met",

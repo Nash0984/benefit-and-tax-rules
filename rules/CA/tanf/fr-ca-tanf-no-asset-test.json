@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "calWorksAssetTestApplies",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

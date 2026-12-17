@@ -23,7 +23,7 @@
     },
     {
       "fact": "years_since_entry",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

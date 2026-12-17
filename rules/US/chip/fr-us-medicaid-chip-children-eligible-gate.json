@@ -17,7 +17,7 @@
       "unit": "count"
     },
     {
-      "fact": "magiIncome",
+      "fact": "magi_income",
       "unit": "cents"
     },
     {
@@ -64,7 +64,7 @@
                   "args": [
                     100,
                     {
-                      "fact": "magiIncome"
+                      "fact": "magi_income"
                     }
                   ]
                 },
@@ -114,7 +114,7 @@
       "on": "2026-03-01",
       "facts": {
         "child_age_years": 10,
-        "magiIncome": 400000,
+        "magi_income": 400000,
         "federalPovertyLevel": 250000,
         "chip_fpl_ceiling_pct": 200,
         "not_medicaid_eligible": true,
@@ -127,7 +127,7 @@
       "on": "2026-03-01",
       "facts": {
         "child_age_years": 10,
-        "magiIncome": 400000,
+        "magi_income": 400000,
         "federalPovertyLevel": 250000,
         "chip_fpl_ceiling_pct": 200,
         "not_medicaid_eligible": true,
@@ -140,7 +140,7 @@
       "on": "2026-03-01",
       "facts": {
         "child_age_years": 19,
-        "magiIncome": 400000,
+        "magi_income": 400000,
         "federalPovertyLevel": 250000,
         "chip_fpl_ceiling_pct": 200,
         "not_medicaid_eligible": true,

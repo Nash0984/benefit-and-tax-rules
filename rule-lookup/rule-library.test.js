@@ -76,7 +76,7 @@ test('program decisions: partial results carry missing facts, trace, release, so
   assert.equal(missing.decisionStatus, 'partial');
   assert.equal(missing.coverage, 'partial');
   assert.equal(missing.result, null);
-  assert.deepEqual(missing.requiredFacts, ['child_age_years', 'grossIncomeCents', 'has_qualifying_activity', 'smi85PctCents']);
+  assert.deepEqual(missing.requiredFacts, ['child_age_years', 'gross_income_cents', 'has_qualifying_activity', 'smi85PctCents']);
   assert.deepEqual(missing.trace, []);
   assert.equal(missing.effectiveDate, '2025-10-01');
   assert.ok(missing.release.version);

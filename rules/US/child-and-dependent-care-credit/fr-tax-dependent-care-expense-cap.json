@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "qualifiedDependentCareExpenses",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

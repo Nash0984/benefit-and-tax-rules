@@ -17,7 +17,7 @@
       "unit": "count"
     },
     {
-      "fact": "grossIncomeCents",
+      "fact": "gross_income_cents",
       "unit": "cents"
     },
     {
@@ -52,7 +52,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "grossIncomeCents"
+                  "fact": "gross_income_cents"
                 },
                 {
                   "fact": "smi85PctCents"
@@ -87,7 +87,7 @@
       "on": "2026-03-01",
       "facts": {
         "child_age_years": 5,
-        "grossIncomeCents": 420000,
+        "gross_income_cents": 420000,
         "smi85PctCents": 500000,
         "has_qualifying_activity": true
       },
@@ -98,7 +98,7 @@
       "on": "2026-03-01",
       "facts": {
         "child_age_years": 13,
-        "grossIncomeCents": 420000,
+        "gross_income_cents": 420000,
         "smi85PctCents": 500000,
         "has_qualifying_activity": true
       },

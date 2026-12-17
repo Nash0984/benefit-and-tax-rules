@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "countable_resources_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ssi_age_eligible",

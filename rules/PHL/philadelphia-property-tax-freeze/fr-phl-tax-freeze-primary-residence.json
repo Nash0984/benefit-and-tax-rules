@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "isPrimaryResidence",
-      "unit": "see facts.json"
+      "fact": "is_primary_residence",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "eq",
           "args": [
             {
-              "fact": "isPrimaryResidence"
+              "fact": "is_primary_residence"
             },
             true
           ]

@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "fpl_165_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "snap_nm_bbce_eligible",

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "chipFplThresholdPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

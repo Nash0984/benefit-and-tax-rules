@@ -16,11 +16,11 @@
   "inputs": [
     {
       "fact": "a_allot",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "b_allot",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

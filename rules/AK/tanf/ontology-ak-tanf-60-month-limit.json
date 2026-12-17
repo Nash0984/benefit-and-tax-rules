@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "akAtapCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_ak_time_limit_met",

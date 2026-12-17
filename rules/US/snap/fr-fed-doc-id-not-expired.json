@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "expiryDate",
-      "unit": "see facts.json"
+      "unit": "date"
     },
     {
       "fact": "verificationDate",
-      "unit": "see facts.json"
+      "unit": "date"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "nhFamilyAssistCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_nh_time_limit_met",

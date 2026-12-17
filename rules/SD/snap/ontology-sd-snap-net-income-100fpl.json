@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "netMonthlyIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "snap_sd_net_income_eligible",

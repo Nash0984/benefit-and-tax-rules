@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "monthlyNetIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

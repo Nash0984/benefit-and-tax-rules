@@ -22,7 +22,7 @@
     },
     {
       "fact": "transitional_months",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "childrenUnder19",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -17,7 +17,7 @@
       "unit": "bool"
     },
     {
-      "fact": "isPrimaryResidence",
+      "fact": "is_primary_residence",
       "unit": "bool"
     }
   ],
@@ -35,7 +35,7 @@
               "fact": "hasQualifyingDisability"
             },
             {
-              "fact": "isPrimaryResidence"
+              "fact": "is_primary_residence"
             }
           ]
         }

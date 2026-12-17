@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "vtReachUpCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

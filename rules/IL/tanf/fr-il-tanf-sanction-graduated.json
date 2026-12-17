@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "tanfSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanfSanctionDurationMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

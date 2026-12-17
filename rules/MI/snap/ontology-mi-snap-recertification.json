@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "cert_period",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "elderly_disabled",

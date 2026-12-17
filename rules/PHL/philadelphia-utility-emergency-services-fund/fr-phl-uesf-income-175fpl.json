@@ -14,14 +14,14 @@
   "inputs": [
     {
       "fact": "fplMonthlyCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "grossMonthlyIncomeCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "receivesSnapTanfSsi",
+      "fact": "receives_snap_tanf_ssi",
       "unit": "bool"
     }
   ],
@@ -36,7 +36,7 @@
           "op": "or",
           "args": [
             {
-              "fact": "receivesSnapTanfSsi"
+              "fact": "receives_snap_tanf_ssi"
             },
             {
               "op": "le",

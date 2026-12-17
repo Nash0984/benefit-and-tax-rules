@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "monthly_income_dollars",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -104,25 +104,37 @@
     {
       "name": "Family of four at the Medicaid ceiling is outside the separate ALL Kids band",
       "on": "2026-02-01",
-      "facts": { "household_size": 4, "monthly_income_dollars": 4015 },
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 4015
+      },
       "expect": false
     },
     {
       "name": "Family of four one dollar above Medicaid enters the ALL Kids income band",
       "on": "2026-02-01",
-      "facts": { "household_size": 4, "monthly_income_dollars": 4016 },
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 4016
+      },
       "expect": true
     },
     {
       "name": "Family of four at the ALL Kids ceiling passes",
       "on": "2026-12-31",
-      "facts": { "household_size": 4, "monthly_income_dollars": 8718 },
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 8718
+      },
       "expect": true
     },
     {
       "name": "Family of four above the ALL Kids ceiling fails",
       "on": "2026-12-31",
-      "facts": { "household_size": 4, "monthly_income_dollars": 8719 },
+      "facts": {
+        "household_size": 4,
+        "monthly_income_dollars": 8719
+      },
       "expect": false
     }
   ],

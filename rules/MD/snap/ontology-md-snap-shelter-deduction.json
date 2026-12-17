@@ -14,15 +14,15 @@
   "inputs": [
     {
       "fact": "adjusted_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "shelter_costs",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "shelter_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

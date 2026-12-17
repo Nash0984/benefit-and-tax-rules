@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "impairment_duration",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "medically_determinable_impairment",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "sga_earnings",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ssi_disability_eligible",

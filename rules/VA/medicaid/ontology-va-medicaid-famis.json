@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "fpl_200_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "is_uninsured",
@@ -26,7 +26,7 @@
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_va_famis_eligible",

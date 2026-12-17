@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "annualHouseholdIncomeCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

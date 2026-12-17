@@ -8,6 +8,49 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 
+VALID_UNITS = frozenset({
+    "cents", "percent", "count", "days", "months",
+    "bool", "code", "text", "date", "json",
+})
+
+# Reconciled camelCase -> snake_case aliases retained for backwards-compatible consumers.
+FACT_ALIASES: dict[str, list[str]] = {
+    "adjusted_gross_income": ["adjustedGrossIncome"],
+    "assessed_value_cents": ["assessedValueCents"],
+    "assessed_value_increase_pct": ["assessedValueIncreasePct"],
+    "caretaker_child_under_6": ["caretakerChildUnder6"],
+    "child_age": ["childAge"],
+    "chip_eligible": ["chipEligible"],
+    "countable_assets": ["countableAssets"],
+    "countable_earned_income": ["countableEarnedIncome"],
+    "countable_income": ["countableIncome"],
+    "countable_resources": ["countableResources"],
+    "disability_verified": ["disabilityVerified"],
+    "earned_income": ["earnedIncome"],
+    "federal_benefit_rate": ["federalBenefitRate"],
+    "filer_age": ["filerAge"],
+    "filing_status": ["filingStatus"],
+    "fpl_150_pct_cents": ["fpl150PctCents"],
+    "full_time_student": ["fullTimeStudent"],
+    "gross_annual_income_cents": ["grossAnnualIncomeCents"],
+    "gross_income_cents": ["grossIncomeCents"],
+    "guardian_consent_present": ["guardianConsentPresent"],
+    "has_shutoff_notice": ["hasShutoffNotice"],
+    "household_size": ["householdSize"],
+    "investment_income": ["investmentIncome"],
+    "investment_income_cents": ["investmentIncomeCents"],
+    "is_pregnant": ["isPregnant"],
+    "is_primary_residence": ["isPrimaryResidence"],
+    "is_pwd_account_holder": ["isPwdAccountHolder"],
+    "magi_income": ["magiIncome"],
+    "medically_frail": ["medicallyFrail"],
+    "receives_snap_tanf_ssi": ["receivesSnapTanfSsi"],
+    "tanf_countable_months": ["tanfCountableMonths"],
+    "utility_service_terminated": ["utilityServiceTerminated"],
+    "wage_tax_paid_cents": ["wageTaxPaidCents"],
+    "years_owned": ["yearsOwned"],
+}
+
 
 def collect_facts(node, out: set[str]) -> None:
     if isinstance(node, list):
@@ -46,10 +89,10 @@ def main() -> None:
             f = inp.get("fact")
             u = inp.get("unit")
             if isinstance(f, str):
-                if isinstance(u, str) and u != "see facts.json":
+                if isinstance(u, str) and u in VALID_UNITS:
                     fact_units[f].add(u)
                 else:
-                    fact_units.setdefault(f, set())
+                    raise ValueError(f"{path}: input {f!r} has invalid unit {u!r}")
         for v in rec.get("versions") or []:
             used: set[str] = set()
             collect_facts(v.get("logic"), used)
@@ -71,15 +114,19 @@ def main() -> None:
         {"id": v["id"], "ruleCount": v["ruleCount"], "programs": sorted(v["programs"])}
         for _, v in sorted(jurisdictions.items())
     ]
-    fact_list = [
-        {
+    fact_list = []
+    for _, v in sorted(facts.items()):
+        if len(v["units"]) != 1:
+            raise ValueError(f"Fact {v['id']!r} must have exactly 1 valid unit, found {sorted(v['units'])!r}")
+        item = {
             "id": v["id"],
-            "unit": sorted(v["units"])[0] if len(v["units"]) == 1 else (sorted(v["units"]) if v["units"] else "unspecified"),
+            "unit": sorted(v["units"])[0],
             "programs": sorted(v["programs"]),
             "ruleCount": v["ruleCount"],
         }
-        for _, v in sorted(facts.items())
-    ]
+        if v["id"] in FACT_ALIASES:
+            item["aliases"] = FACT_ALIASES[v["id"]]
+        fact_list.append(item)
 
     (ROOT / "catalogs" / "programs.json").write_text(json.dumps({"format": "catalog/1", "count": len(prog_list), "programs": prog_list}, indent=2) + "\n", encoding="utf-8")
     (ROOT / "catalogs" / "jurisdictions.json").write_text(json.dumps({"format": "catalog/1", "count": len(juris_list), "jurisdictions": juris_list}, indent=2) + "\n", encoding="utf-8")

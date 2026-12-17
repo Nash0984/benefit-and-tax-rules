@@ -15,23 +15,23 @@
   "inputs": [
     {
       "fact": "additional_ctc",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "ctc_amount",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "number_qualifying_children",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tax_liability",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

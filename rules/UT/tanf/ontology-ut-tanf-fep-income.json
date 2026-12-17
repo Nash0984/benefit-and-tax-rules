@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_ut_income_eligible",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "ut_fep_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

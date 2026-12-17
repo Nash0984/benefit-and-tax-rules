@@ -14,15 +14,15 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_vt_children_eligible",

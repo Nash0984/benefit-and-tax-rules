@@ -19,7 +19,7 @@
     },
     {
       "fact": "state_exemption_rate",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "tanf_hardship_extension_eligible",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "tanf_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

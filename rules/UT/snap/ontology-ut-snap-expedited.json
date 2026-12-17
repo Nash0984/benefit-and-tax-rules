@@ -18,11 +18,11 @@
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "liquid_assets",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

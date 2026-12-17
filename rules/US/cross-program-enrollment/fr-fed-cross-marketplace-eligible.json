@@ -14,19 +14,19 @@
   "inputs": [
     {
       "fact": "marketplaceEligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "marketplaceMaxPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "marketplaceMinPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "percentOfFpl",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

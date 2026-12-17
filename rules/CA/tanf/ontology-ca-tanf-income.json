@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "fpl_130_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_ca_income_eligible",

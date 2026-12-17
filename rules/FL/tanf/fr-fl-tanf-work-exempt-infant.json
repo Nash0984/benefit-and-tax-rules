@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "infantAgeMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "workParticipationExempt",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

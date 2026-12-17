@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "paCaCountableResources",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "abawd_months_used",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "is_abawd",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

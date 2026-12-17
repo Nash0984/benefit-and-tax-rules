@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "tanfAdultSanctioned",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanfAdultShareCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

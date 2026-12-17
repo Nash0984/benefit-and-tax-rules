@@ -19,7 +19,7 @@
     },
     {
       "fact": "payment_to_supplier",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

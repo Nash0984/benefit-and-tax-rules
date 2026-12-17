@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "isPwdAccountHolder",
-      "unit": "see facts.json"
+      "fact": "is_pwd_account_holder",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "eq",
           "args": [
             {
-              "fact": "isPwdAccountHolder"
+              "fact": "is_pwd_account_holder"
             },
             true
           ]

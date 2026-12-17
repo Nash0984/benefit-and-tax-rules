@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "docCompletenessVerified",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

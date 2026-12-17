@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
@@ -29,12 +30,20 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def _normalize_fact_name(name: str) -> str:
+    return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name).lower().replace('_', '')
+
+
 def main() -> int:
-    validator = Draft202012Validator(json.loads((ROOT / 'rule-format' / 'rule-record.schema.json').read_text(encoding='utf-8')))
+    schema = json.loads((ROOT / 'rule-format' / 'rule-record.schema.json').read_text(encoding='utf-8'))
+    valid_units = set(schema.get('$defs', {}).get('unit', {}).get('enum', []))
+    validator = Draft202012Validator(schema)
     problems: list[str] = []
     counts = defaultdict(int)
     ids: dict[str, str] = {}
     former: dict[str, str] = {}
+    fact_units: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
+    fact_names_by_norm: dict[str, set[str]] = defaultdict(set)
     files = sorted(ROOT.glob('rules/*/*/*.json')) + sorted(ROOT.glob('example-rules/*.json'))
     if not files:
         print('No rule files found.', file=sys.stderr)
@@ -64,6 +73,13 @@ def main() -> int:
                 if fkey in former:
                     problems.append(f'{where}: former id {fkey} also belongs to {former[fkey]}')
                 former[fkey] = where
+            for inp in rule.get('inputs', []):
+                fact_name = inp.get('fact')
+                unit = inp.get('unit')
+                if isinstance(fact_name, str) and fact_name:
+                    fact_names_by_norm[_normalize_fact_name(fact_name)].add(fact_name)
+                    if isinstance(unit, str):
+                        fact_units[fact_name][unit].append(where)
         active = []
         for v in rule.get('versions', []):
             counts['versions'] += 1
@@ -86,6 +102,28 @@ def main() -> int:
         old = fkey.split(' in ')[0]
         if old in ids and ids[old] != where:
             problems.append(f'{where}: former id {old} is the id of {ids[old]}')
+    for fact_name, unit_map in sorted(fact_units.items()):
+        if len(unit_map) > 1:
+            detail = ', '.join(f'{u} ({len(paths)})' for u, paths in sorted(unit_map.items()))
+            problems.append(f'fact {fact_name}: conflicting input units across rules: {detail}')
+    for norm, names in sorted(fact_names_by_norm.items()):
+        if len(names) > 1:
+            problems.append(f'fact naming collision: {", ".join(sorted(names))} normalize to the same concept')
+    facts_catalog_path = ROOT / 'catalogs' / 'facts.json'
+    if facts_catalog_path.exists():
+        catalog_facts = {f['id']: f for f in json.loads(facts_catalog_path.read_text(encoding='utf-8')).get('facts', [])}
+        for fid, entry in sorted(catalog_facts.items()):
+            unit = entry.get('unit')
+            if not isinstance(unit, str) or unit not in valid_units:
+                problems.append(f'catalogs/facts.json: fact {fid} has invalid unit {unit!r}')
+        for fact_name, unit_map in sorted(fact_units.items()):
+            if len(unit_map) == 1:
+                declared = next(iter(unit_map))
+                cat_entry = catalog_facts.get(fact_name)
+                if cat_entry is None:
+                    problems.append(f'catalogs/facts.json: missing fact {fact_name}')
+                elif cat_entry.get('unit') != declared:
+                    problems.append(f'catalogs/facts.json: fact {fact_name} has unit {cat_entry.get("unit")!r} but rules declare {declared!r}')
     for key in sorted(counts):
         print(f'{key}: {counts[key]:,}')
     if problems:

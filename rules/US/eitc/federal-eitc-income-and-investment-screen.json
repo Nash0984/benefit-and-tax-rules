@@ -16,11 +16,11 @@
   "inputs": [
     {
       "fact": "adjustedGrossIncomeCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "investmentIncomeCents",
-      "unit": "see facts.json"
+      "fact": "investment_income_cents",
+      "unit": "cents"
     },
     {
       "fact": "marriedFilingJointly",
@@ -28,7 +28,7 @@
     },
     {
       "fact": "qualifyingChildrenCount",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [
@@ -87,7 +87,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investmentIncomeCents"
+                  "fact": "investment_income_cents"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -185,7 +185,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investmentIncomeCents"
+                  "fact": "investment_income_cents"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -283,7 +283,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investmentIncomeCents"
+                  "fact": "investment_income_cents"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -381,7 +381,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investmentIncomeCents"
+                  "fact": "investment_income_cents"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -479,7 +479,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investmentIncomeCents"
+                  "fact": "investment_income_cents"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"

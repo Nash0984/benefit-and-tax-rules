@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "workFirstCountableResources",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

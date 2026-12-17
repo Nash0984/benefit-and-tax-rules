@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "participating_families",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanf_state_participation_rate_met",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "total_tanf_families",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

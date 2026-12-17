@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "numberOfQualifyingChildren",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

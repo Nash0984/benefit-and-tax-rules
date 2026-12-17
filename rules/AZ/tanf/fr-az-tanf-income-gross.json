@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanfPaymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

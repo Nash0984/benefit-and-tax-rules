@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "waHhIsTwoParentFt",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "workFirstCountableResources",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

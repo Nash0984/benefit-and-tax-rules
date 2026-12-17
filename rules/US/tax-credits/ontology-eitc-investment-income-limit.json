@@ -19,7 +19,7 @@
     },
     {
       "fact": "investment_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

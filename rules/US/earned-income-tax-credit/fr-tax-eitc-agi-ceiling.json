@@ -14,8 +14,8 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "adjustedGrossIncome",
-      "unit": "see facts.json"
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -30,7 +30,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
             5989900
           ]
@@ -69,7 +69,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
             6155500
           ]
@@ -107,7 +107,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "adjustedGrossIncome"
+              "fact": "adjusted_gross_income"
             },
             6297400
           ]

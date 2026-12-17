@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "countable_income_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "eligible_couple",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "ssi_benefit",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

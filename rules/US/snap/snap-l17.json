@@ -16,7 +16,7 @@
   "inputs": [
     {
       "fact": "depcare",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

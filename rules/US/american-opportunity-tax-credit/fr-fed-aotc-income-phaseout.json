@@ -18,7 +18,7 @@
       "unit": "cents"
     },
     {
-      "fact": "filingStatus",
+      "fact": "filing_status",
       "unit": "code"
     }
   ],
@@ -78,7 +78,7 @@
                   "op": "eq",
                   "args": [
                     {
-                      "fact": "filingStatus"
+                      "fact": "filing_status"
                     },
                     "single"
                   ]
@@ -87,7 +87,7 @@
                   "op": "eq",
                   "args": [
                     {
-                      "fact": "filingStatus"
+                      "fact": "filing_status"
                     },
                     "head_of_household"
                   ]
@@ -96,7 +96,7 @@
                   "op": "eq",
                   "args": [
                     {
-                      "fact": "filingStatus"
+                      "fact": "filing_status"
                     },
                     "qualifying_surviving_spouse"
                   ]
@@ -105,7 +105,7 @@
                   "op": "eq",
                   "args": [
                     {
-                      "fact": "filingStatus"
+                      "fact": "filing_status"
                     },
                     "married_joint"
                   ]
@@ -125,7 +125,7 @@
                       "op": "eq",
                       "args": [
                         {
-                          "fact": "filingStatus"
+                          "fact": "filing_status"
                         },
                         "married_joint"
                       ]

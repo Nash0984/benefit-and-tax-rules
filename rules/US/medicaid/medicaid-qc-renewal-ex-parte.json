@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "could_renew_from_data",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "reliable_data_checked",
@@ -23,7 +23,7 @@
     },
     {
       "fact": "renewed_without_contact",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

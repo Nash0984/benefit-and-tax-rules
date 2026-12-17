@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "abawd_combined_work_and_program_hours_month",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "abawd_complying_with_workfare",

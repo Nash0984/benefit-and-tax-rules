@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "magiAnnualCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

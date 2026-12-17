@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "isOwnerOccupied",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

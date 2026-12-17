@@ -19,7 +19,7 @@
     },
     {
       "fact": "resources",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "snap_resource_eligible",

@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "householdSize",
-      "unit": "see facts.json"
+      "fact": "household_size",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "householdSize"
+              "fact": "household_size"
             },
             1
           ]

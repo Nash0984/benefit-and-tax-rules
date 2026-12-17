@@ -14,19 +14,19 @@
   "inputs": [
     {
       "fact": "childrenUnder18",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
+      "fact": "is_pregnant",
       "unit": "bool"
     },
     {
       "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_wy_adult_eligible",
@@ -76,7 +76,7 @@
                       "op": "or",
                       "args": [
                         {
-                          "fact": "isPregnant"
+                          "fact": "is_pregnant"
                         },
                         {
                           "op": "gt",

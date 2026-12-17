@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "annualGrossIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "areaMedianIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

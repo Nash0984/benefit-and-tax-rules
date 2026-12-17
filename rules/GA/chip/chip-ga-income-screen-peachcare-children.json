@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "countableIncomePercentOfFPL",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "verifiedCoverageGroupCode",
-      "unit": "see facts.json"
+      "unit": "code"
     }
   ],
   "versions": [

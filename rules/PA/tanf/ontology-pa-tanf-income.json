@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "pa_tanf_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_pa_income_eligible",

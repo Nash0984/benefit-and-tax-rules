@@ -19,7 +19,7 @@
     },
     {
       "fact": "required_work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "tanf_work_requirement_met",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

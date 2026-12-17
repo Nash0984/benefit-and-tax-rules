@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "yearsOwned",
-      "unit": "see facts.json"
+      "fact": "years_owned",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "yearsOwned"
+              "fact": "years_owned"
             },
             10
           ]

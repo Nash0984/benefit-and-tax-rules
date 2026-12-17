@@ -16,7 +16,7 @@
   "inputs": [
     {
       "fact": "earned",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

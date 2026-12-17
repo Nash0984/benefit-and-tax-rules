@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "countable_resources",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "filing_status",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "individual",
-      "unit": "see facts.json"
+      "unit": "code"
     },
     {
       "fact": "ssi_resource_individual_eligible",

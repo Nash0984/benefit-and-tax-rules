@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "discrepancyCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "discrepancyPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

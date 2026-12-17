@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "liquid_resources",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "snap_expedited_eligible",

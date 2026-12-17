@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "marketplaceMaxPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

@@ -14,19 +14,19 @@
   "inputs": [
     {
       "fact": "childrenUnder19",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
-      "fact": "chipEligible",
-      "unit": "see facts.json"
+      "fact": "chip_eligible",
+      "unit": "bool"
     },
     {
       "fact": "chipFplThresholdPct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "percentOfFpl",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [
@@ -40,7 +40,7 @@
           "op": "eq",
           "args": [
             {
-              "fact": "chipEligible"
+              "fact": "chip_eligible"
             },
             {
               "op": "and",

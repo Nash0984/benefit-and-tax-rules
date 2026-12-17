@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "dependent_care_costs",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "dependent_care_deduction",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "employed",

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "fip_months_in_window",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_mi_time_limit_eligible",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "total_months",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

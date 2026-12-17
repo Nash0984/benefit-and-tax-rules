@@ -19,7 +19,7 @@
     },
     {
       "fact": "hh.countable_resources",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

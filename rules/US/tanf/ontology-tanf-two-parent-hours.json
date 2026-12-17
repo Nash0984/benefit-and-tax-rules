@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "combined_work_hours",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "two_parent_family",

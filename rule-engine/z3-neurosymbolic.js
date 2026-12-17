@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { RuleError, isIsoDate } from './rule-book.js';
+import { RuleError, isIsoDate, resolveFactEntry } from './rule-book.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const WORKER_SCRIPT = join(HERE, 'z3-runtime.py');
@@ -154,11 +154,22 @@ class SmtCompiler {
     const symbol = identifier('fact', name);
     const unit = this.factUnits.get(name);
     const declaredSort = expectedFactSort(unit);
-    if (!Object.hasOwn(this.facts, name) || this.facts[name] === undefined || this.facts[name] === null) {
+    let resolved;
+    try {
+      resolved = resolveFactEntry(this.facts, name);
+    } catch (error) {
+      if (error instanceof RuleError) {
+        if (error.code === 'fact_type_conflict') throw new SmtCompileError('FACT_TYPE_CONFLICT', error.message);
+        if (error.code === 'fact_period_conflict') throw new SmtCompileError('FACT_PERIOD_CONFLICT', error.message);
+        throw new SmtCompileError('RULE_FACTS_INVALID', error.message);
+      }
+      throw error;
+    }
+    if (!resolved.found || resolved.raw === undefined || resolved.raw === null) {
       this.missingFacts.add(name);
       return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
     }
-    let raw = this.facts[name];
+    let raw = resolved.raw;
     if (raw !== null && typeof raw === 'object' && !Array.isArray(raw) && Object.hasOwn(raw, 'value') && (Object.hasOwn(raw, 'unit') || Object.hasOwn(raw, 'period'))) {
       if (raw.value === undefined || raw.value === null) {
         this.missingFacts.add(name);

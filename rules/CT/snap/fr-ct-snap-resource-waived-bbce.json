@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "resourceCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

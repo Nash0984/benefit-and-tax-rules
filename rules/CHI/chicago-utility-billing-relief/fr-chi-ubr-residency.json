@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "isChicagoResident",
-      "unit": "see facts.json"
+      "unit": "bool"
     }
   ],
   "versions": [

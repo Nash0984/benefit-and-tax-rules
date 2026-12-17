@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "mi_fip_income_limit",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_mi_income_eligible",

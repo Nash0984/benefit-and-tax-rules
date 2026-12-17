@@ -15,19 +15,19 @@
   "inputs": [
     {
       "fact": "v.C_completion_decimal",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.S2_underpayment_std_error",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.r2_regressed_underpayment_rate",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.sample_completion_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

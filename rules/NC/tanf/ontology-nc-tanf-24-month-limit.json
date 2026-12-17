@@ -18,7 +18,7 @@
     },
     {
       "fact": "workFirstNcCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

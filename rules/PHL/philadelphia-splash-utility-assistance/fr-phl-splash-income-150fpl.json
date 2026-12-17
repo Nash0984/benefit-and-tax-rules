@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "fplMonthlyCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "grossMonthlyIncomeCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

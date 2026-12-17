@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "wageTaxPaidCents",
-      "unit": "see facts.json"
+      "fact": "wage_tax_paid_cents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "gt",
           "args": [
             {
-              "fact": "wageTaxPaidCents"
+              "fact": "wage_tax_paid_cents"
             },
             0
           ]

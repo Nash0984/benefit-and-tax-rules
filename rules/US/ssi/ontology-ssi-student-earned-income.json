@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "regularly_attending_school",
@@ -27,7 +27,7 @@
     },
     {
       "fact": "student_exclusion",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

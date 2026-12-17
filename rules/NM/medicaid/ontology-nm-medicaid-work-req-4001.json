@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "medicaid_nm_work_req_exempt",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "work_hours_monthly",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

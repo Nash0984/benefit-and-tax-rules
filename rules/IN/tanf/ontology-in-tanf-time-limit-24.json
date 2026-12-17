@@ -22,7 +22,7 @@
     },
     {
       "fact": "tanf_months_in_window",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

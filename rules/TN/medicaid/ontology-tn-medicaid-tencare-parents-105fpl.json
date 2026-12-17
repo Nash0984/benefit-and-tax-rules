@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "isParent",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_tn_parents_eligible",

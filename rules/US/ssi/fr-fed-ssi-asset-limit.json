@@ -14,8 +14,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "countableResources",
-      "unit": "see facts.json"
+      "fact": "countable_resources",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -29,7 +29,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "countableResources"
+              "fact": "countable_resources"
             },
             200000
           ]

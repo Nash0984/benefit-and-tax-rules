@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "hasShutoffNotice",
+      "fact": "has_shutoff_notice",
       "unit": "bool"
     },
     {
-      "fact": "utilityServiceTerminated",
+      "fact": "utility_service_terminated",
       "unit": "bool"
     }
   ],
@@ -32,10 +32,10 @@
           "op": "or",
           "args": [
             {
-              "fact": "hasShutoffNotice"
+              "fact": "has_shutoff_notice"
             },
             {
-              "fact": "utilityServiceTerminated"
+              "fact": "utility_service_terminated"
             }
           ]
         }

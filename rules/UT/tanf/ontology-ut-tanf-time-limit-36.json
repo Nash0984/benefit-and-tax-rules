@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "fep_months_received",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "hardship_extension_approved",

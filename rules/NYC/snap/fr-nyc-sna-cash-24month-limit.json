@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "snaCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

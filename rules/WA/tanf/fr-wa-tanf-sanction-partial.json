@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "workFirstAdultShareCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "workFirstSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

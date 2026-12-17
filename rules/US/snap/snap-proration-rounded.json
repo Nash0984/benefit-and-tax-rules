@@ -16,11 +16,11 @@
   "inputs": [
     {
       "fact": "days_in_month",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "full_allotment_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

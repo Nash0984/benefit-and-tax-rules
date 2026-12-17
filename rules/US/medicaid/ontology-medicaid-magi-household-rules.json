@@ -19,11 +19,11 @@
     },
     {
       "fact": "magi_household_size",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "number_of_dependents",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "v.sample_completion_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

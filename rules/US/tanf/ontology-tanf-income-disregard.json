@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "state_disregard_amount",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanf_countable_earned_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

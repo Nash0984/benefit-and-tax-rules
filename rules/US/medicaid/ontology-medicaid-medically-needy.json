@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "fpl_threshold",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "gross_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_medically_needy_eligible",
@@ -27,11 +27,11 @@
     },
     {
       "fact": "medical_expenses",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medically_needy_income_level",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

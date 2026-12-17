@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "mtTanfCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

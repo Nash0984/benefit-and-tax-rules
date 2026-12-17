@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "v.affected_county_issuance_share",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.duration_fraction",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.liability_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "fpl_208_percent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "is_pregnant",
@@ -22,7 +22,7 @@
     },
     {
       "fact": "magi_income",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_in_pregnant_eligible",

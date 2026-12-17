@@ -15,23 +15,23 @@
   "inputs": [
     {
       "fact": "agi_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "childless_agi_phaseout_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "earned_income_cents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "eitc_childless_eligible",
-      "unit": "see facts.json"
+      "unit": "bool"
     },
     {
       "fact": "taxpayer_age",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

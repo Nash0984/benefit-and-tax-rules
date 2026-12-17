@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "coWorksCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_co_time_limit_met",

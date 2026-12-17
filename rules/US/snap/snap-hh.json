@@ -16,7 +16,7 @@
   "inputs": [
     {
       "fact": "hh",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

@@ -15,7 +15,7 @@
   "inputs": [
     {
       "fact": "m.age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "m.employed_20_hours_or_work_study",

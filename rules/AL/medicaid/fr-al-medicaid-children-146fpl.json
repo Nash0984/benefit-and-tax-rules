@@ -14,7 +14,7 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "magiIncome",
+      "fact": "magi_income",
       "unit": "cents"
     },
     {
@@ -37,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "magiIncome"
+                  "fact": "magi_income"
                 }
               ]
             },
@@ -90,7 +90,7 @@
       "name": "Family of 4 at $4,015/mo meets 146% of $2,750/mo 2026 FPL",
       "on": "2026-03-01",
       "facts": {
-        "magiIncome": 401500,
+        "magi_income": 401500,
         "federalPovertyLevel": 275000
       },
       "expect": true
@@ -99,7 +99,7 @@
       "name": "Family of 4 at $4,016/mo exceeds 146% of $2,750/mo 2026 FPL",
       "on": "2026-03-01",
       "facts": {
-        "magiIncome": 401600,
+        "magi_income": 401600,
         "federalPovertyLevel": 275000
       },
       "expect": false

@@ -24,11 +24,11 @@
     },
     {
       "fact": "rent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "util",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

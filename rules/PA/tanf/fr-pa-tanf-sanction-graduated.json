@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "paCaSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "paCaSanctionDurationMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

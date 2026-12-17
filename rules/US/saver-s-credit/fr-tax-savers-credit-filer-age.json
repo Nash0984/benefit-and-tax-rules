@@ -13,8 +13,8 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "filerAge",
-      "unit": "see facts.json"
+      "fact": "filer_age",
+      "unit": "count"
     }
   ],
   "versions": [
@@ -28,7 +28,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "filerAge"
+              "fact": "filer_age"
             },
             18
           ]

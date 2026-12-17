@@ -13,16 +13,16 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncome",
-      "unit": "see facts.json"
+      "fact": "countable_income",
+      "unit": "cents"
     },
     {
       "fact": "monthlyEarnedIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "monthlyGrossIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -43,7 +43,7 @@
                   "args": [
                     2,
                     {
-                      "fact": "countableIncome"
+                      "fact": "countable_income"
                     }
                   ]
                 },

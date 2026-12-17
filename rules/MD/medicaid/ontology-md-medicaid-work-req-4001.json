@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "age",
-      "unit": "see facts.json"
+      "unit": "count"
     },
     {
       "fact": "medicaidWorkRequirementEnabled",
@@ -26,7 +26,7 @@
     },
     {
       "fact": "work_hours_monthly",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

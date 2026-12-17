@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "countable_income_fpl_percent",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

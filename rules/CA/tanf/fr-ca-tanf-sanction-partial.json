@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "calWorksAdultShareCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "calWorksSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

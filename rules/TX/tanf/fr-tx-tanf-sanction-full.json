@@ -14,11 +14,11 @@
   "inputs": [
     {
       "fact": "tanfGrantCents",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "tanfSanctionApplied",
-      "unit": "see facts.json"
+      "unit": "count"
     }
   ],
   "versions": [

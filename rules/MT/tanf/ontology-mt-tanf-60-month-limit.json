@@ -14,7 +14,7 @@
   "inputs": [
     {
       "fact": "mtTanfCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     },
     {
       "fact": "tanf_mt_time_limit_met",

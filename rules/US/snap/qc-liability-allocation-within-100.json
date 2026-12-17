@@ -15,11 +15,11 @@
   "inputs": [
     {
       "fact": "v.at_risk_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     },
     {
       "fact": "v.new_investment_pct",
-      "unit": "see facts.json"
+      "unit": "percent"
     }
   ],
   "versions": [

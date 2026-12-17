@@ -14,15 +14,15 @@
   "inputs": [
     {
       "fact": "federalPovertyLevel",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
-      "fact": "isPregnant",
+      "fact": "is_pregnant",
       "unit": "bool"
     },
     {
       "fact": "magiMonthlyIncome",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "medicaid_wa_pregnant_eligible",
@@ -69,7 +69,7 @@
                       ]
                     },
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     }
                   ]
                 }

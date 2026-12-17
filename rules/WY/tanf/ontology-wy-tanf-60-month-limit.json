@@ -18,7 +18,7 @@
     },
     {
       "fact": "wyTanfCountableMonths",
-      "unit": "see facts.json"
+      "unit": "months"
     }
   ],
   "versions": [

@@ -15,15 +15,15 @@
   "inputs": [
     {
       "fact": "actualRent",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "paymentStandard",
-      "unit": "see facts.json"
+      "unit": "cents"
     },
     {
       "fact": "voucher",
-      "unit": "see facts.json"
+      "unit": "cents"
     }
   ],
   "versions": [

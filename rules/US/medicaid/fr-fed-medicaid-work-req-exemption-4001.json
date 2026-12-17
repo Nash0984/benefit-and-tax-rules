@@ -14,19 +14,19 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "caretakerChildUnder6",
+      "fact": "caretaker_child_under_6",
       "unit": "bool"
     },
     {
-      "fact": "disabilityVerified",
+      "fact": "disability_verified",
       "unit": "bool"
     },
     {
-      "fact": "fullTimeStudent",
+      "fact": "full_time_student",
       "unit": "bool"
     },
     {
-      "fact": "isPregnant",
+      "fact": "is_pregnant",
       "unit": "bool"
     },
     {
@@ -34,7 +34,7 @@
       "unit": "bool"
     },
     {
-      "fact": "medicallyFrail",
+      "fact": "medically_frail",
       "unit": "bool"
     }
   ],
@@ -55,19 +55,19 @@
                   "op": "or",
                   "args": [
                     {
-                      "fact": "isPregnant"
+                      "fact": "is_pregnant"
                     },
                     {
-                      "fact": "disabilityVerified"
+                      "fact": "disability_verified"
                     },
                     {
-                      "fact": "fullTimeStudent"
+                      "fact": "full_time_student"
                     },
                     {
-                      "fact": "caretakerChildUnder6"
+                      "fact": "caretaker_child_under_6"
                     },
                     {
-                      "fact": "medicallyFrail"
+                      "fact": "medically_frail"
                     }
                   ]
                 }

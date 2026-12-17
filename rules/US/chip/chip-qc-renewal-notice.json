@@ -19,7 +19,7 @@
     },
     {
       "fact": "notice_days",
-      "unit": "see facts.json"
+      "unit": "days"
     },
     {
       "fact": "notice_rights",
