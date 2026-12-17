@@ -98,13 +98,15 @@ Microsimulation uses `POST` endpoints and sends household facts to this service 
 
 ## Published releases in Neon and the HTTP API worker
 
-Every commit of `main` that passes the checks is published as a release into the Neon project `benefit-and-tax-rules` (Free plan, AWS US East 1, project id `broad-bar-70648853`), and the HTTP API runs as a Cloudflare Worker (Workers Free plan) that reads those releases. Both cost $0 a month. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
+When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published as a release into the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`), and the HTTP API Worker will serve those releases. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
 
-How a release is published (the `publish` job of `.github/workflows/checks.yml`, after every other check passes on a push to `main`):
+Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Until Cloudflare authorizes this repository and saves those settings, no CI pipeline runs from this repository.
+
+How a release will be published after all checks pass on `main`:
 
 1. `rule-publishing/build-release.js` reads the checkout: each rule record, the SHA-256 of `JSON.stringify(record)`, its running view (the record without legal quotes, worked examples and change notes) and that view's SHA-256, the rules it reads, the catalogs and the engine. The manifest lists every rule as `<sha256> <running sha256> <id>`, one line each in id order; the release's manifest SHA-256 is the SHA-256 of that text.
 2. `rule-publishing/publish-release-to-neon.js` inserts the release in one transaction with the `rules_publishing_workflow` login (insert only), stores each distinct record once, then reads the release back and has Postgres recompute every hash. Publishing the same commit again changes nothing.
-3. The workflow records the manifest in a GitHub release named `published-<first 12 characters of the commit>`, deploys the worker, and calls the grahamoneill.com Cloudflare Pages deploy hook so the site rebuilds and tests the new release before it goes live.
+3. The Worker deploys with Wrangler. The build verifies that `/v1` serves the expected commit and that `/v1/releases/{commit}/manifest` matches the generated manifest. That immutable API endpoint is the release record; the pipeline no longer creates GitHub Releases. If configured, the build also asks Cloudflare Pages to rebuild grahamoneill.com.
 
 Tables (`rule-publishing/neon-schema.sql`, schema `published`): `releases` (commit, version, manifest and its SHA-256, counts, catalogs, engine), `rule_records` (one row per distinct record, keyed by SHA-256, with its running view, the rules it reads and its search summary) and `release_rules` (which record each rule id has in each release). Roles (`rule-publishing/neon-roles.sql`): `rules_publisher` may select and insert, `rules_reader` may only select; their logins `rules_publishing_workflow` and `rules_api_worker` stay NOLOGIN until a password is set.
 
@@ -123,18 +125,18 @@ Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `
 
 Setup that needs the owner (once):
 
-1. Set passwords on the two logins in the Neon Console (project `benefit-and-tax-rules`, Roles), or with `ALTER ROLE rules_publishing_workflow WITH LOGIN PASSWORD '...'` and the same for `rules_api_worker`.
-2. Add the GitHub Actions secrets `RULES_PUBLISHING_DATABASE_URL` (the `rules_publishing_workflow` connection string), `CLOUDFLARE_API_TOKEN` (a token with Workers Scripts: Edit) and `SITE_DEPLOY_HOOK_URL` (a Pages deploy hook on `graham-oneill-website`, branch `main`).
+1. Confirm the production `rules_publishing_workflow` and `rules_api_worker` logins have credentials in the Neon project.
+2. Connect the Worker to this private GitHub repository through Cloudflare Workers Builds and authorize the Cloudflare Workers & Pages GitHub App for the repository. Configure the build and deploy settings in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md).
 3. After the first deploy, add the Worker secret `RULES_READING_DATABASE_URL` (the `rules_api_worker` pooled connection string) under Workers & Pages, `benefit-and-tax-rules-api`, Settings, Variables and Secrets.
 4. To offer independent checks on the published Worker, add `Z3_SOLVER_API_URL` as a Worker secret containing the HTTPS origin of the matching local HTTP API. The Worker leaves the option unavailable when this secret is absent, the service is unavailable, or its release fingerprint differs.
 
-`npm test` runs the worker on releases built in memory. With `PUBLISHING_TEST_DATABASE_URL` set to a throwaway Postgres database named `neondb`, it also publishes into it and checks that the worker gives the same answers from Postgres; CI does this on every pull request.
+`npm test` runs the worker on releases built in memory. With `PUBLISHING_TEST_DATABASE_URL` set to the isolated Neon branch's empty `rules_ci_sandbox` database as `rules_ci_test`, it also checks the publishing and Worker read paths. The test verifies the database and role before it changes any schema.
 
 ## How to change a rule
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `npm run check-rules`. That runs all four checks in order (`python3 rule-checks/validate-rule-files.py`, `python3 rule-checks/check-worked-examples.py`, `node rule-checks/check-worked-examples.mjs`, and `python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json`) locally without publishing or deploying anything. All four must pass with zero errors. The two worked-example checks run every rule's worked examples through a Python copy of the engine and through the engine apps copy, so the two must agree. GitHub Actions (`.github/workflows/checks.yml`) runs the same four checks on every pull request and every push to `main`.
+3. Run `python3 -m pip install -r requirements.txt` once, then `npm run check-rules`. That runs all four checks in order (`python3 rule-checks/validate-rule-files.py`, `python3 rule-checks/check-worked-examples.py`, `node rule-checks/check-worked-examples.mjs`, and `python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json`) locally without publishing or deploying anything. All four must pass with zero errors. The two worked-example checks run every rule's worked examples through a Python copy of the engine and through the engine apps copy, so the two must agree. Cloudflare Workers Builds runs the same checks before previews and before a release.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it

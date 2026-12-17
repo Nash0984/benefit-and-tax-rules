@@ -1,4 +1,4 @@
-// Runs the four rule validation checks from .github/workflows/checks.yml locally without publishing or deploying.
+// Runs the four rule validation checks used by Cloudflare Workers Builds without publishing or deploying.
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -1,0 +1,46 @@
+# Cloudflare Workers Builds
+
+Workers Builds replaces the former GitHub Actions workflow for this repository. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. The repository scripts are prepared, but CI is not active until the Worker is connected to GitHub and these settings are saved.
+
+## Worker and Git settings
+
+- Connect the existing `benefit-and-tax-rules-api` Worker to `Nash0984/benefit-and-tax-rules`.
+- Install and authorize the Cloudflare Workers & Pages GitHub App for this private repository.
+- Set the production branch to `main`.
+- Enable preview builds so Cloudflare reports test results for pull requests.
+- Do not deploy previews. The preview command only confirms that checks passed; it does not publish a release or deploy a Worker.
+- Set the build command to `bash scripts/ci/cloudflare-build.sh`.
+- Set the production deploy command to `bash scripts/ci/cloudflare-deploy.sh`.
+- Set the preview command to `bash scripts/ci/cloudflare-preview.sh`.
+- Disable automatic dependency installation by setting `SKIP_DEPENDENCY_INSTALL` to `1`. The build script performs a locked `npm ci` and installs Python dependencies in a temporary virtual environment.
+- Use Node.js 22 and Python 3.13. The repository pins these through `.nvmrc` and `.python-version`.
+- For the Cloudflare API connection that manages Builds settings, use a user-owned API token scoped to the Worker account with **Workers Builds Configuration: Edit** and **Workers Scripts: Read**. Cloudflare's separate build token authorizes Wrangler deployment; Cloudflare can generate it from the Worker settings.
+
+## Build variables and secrets
+
+Set these in both production and preview build environments:
+
+| Name | Type | Value |
+|---|---|---|
+| `SKIP_DEPENDENCY_INSTALL` | Variable | `1` |
+| `PUBLISHING_TEST_DATABASE_URL` | Secret | Connection string for the dedicated `rules_ci_sandbox` database as `rules_ci_test` on the isolated Neon branch |
+
+Set these in the production build environment only:
+
+| Name | Type | Value |
+|---|---|---|
+| `RULES_PUBLISHING_DATABASE_URL` | Secret | Production Neon connection string for the insert-only `rules_publishing_workflow` login |
+| `RULES_API_ORIGIN` | Variable | HTTPS origin of the public Rules API |
+| `SITE_DEPLOY_HOOK_URL` | Secret, optional | Cloudflare Pages deploy hook for the portfolio site |
+
+The production Neon publisher credential is never used by preview builds. The test credential belongs to a separate, empty database on the isolated CI branch. The database integration test also checks the expected database and login before it changes any schema.
+
+Workers Builds supplies `WORKERS_CI`, `WORKERS_CI_BRANCH`, and `WORKERS_CI_COMMIT_SHA`. The build script checks that the commit supplied by Cloudflare matches the checked-out commit. The deploy script additionally refuses to run unless the branch is `main`.
+
+## GitHub merge behavior
+
+Cloudflare reports preview-build results on pull requests. This private repository's current GitHub plan does not allow required branch-protection checks, so GitHub cannot block a merge when a preview build fails. The `main` build still runs all checks before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
+
+## Release record
+
+The immutable release manifest is served from `GET /v1/releases/{commit}/manifest`. After deploying, the build verifies the live API commit and compares the served manifest with the one generated from the checked-out source. GitHub Releases are not used as a second copy of the release record.

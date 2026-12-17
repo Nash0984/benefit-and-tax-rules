@@ -1,5 +1,5 @@
 // Cloudflare Workers settings for the HTTP API worker. Deploy with `npx wrangler deploy --config http-api-worker/wrangler.jsonc`
-// from the repository root after `npm ci`, or let the publish job of .github/workflows/checks.yml do it on every merge to main.
+// from the repository root after `npm ci`, or let Cloudflare Workers Builds deploy it after the main-branch checks pass.
 // The local HTTP API can provide native Z3 checks through the same evaluate route.
 // Set the HTTPS origin with `npx wrangler secret put Z3_SOLVER_API_URL`; leave it unset to report the check unavailable.
 // The read-only Neon login is a Worker secret, never a value here:

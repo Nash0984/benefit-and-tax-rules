@@ -1,6 +1,5 @@
-// Publishes this checkout into a throwaway Postgres and reads it back through the HTTP API worker. It runs only when
-// PUBLISHING_TEST_DATABASE_URL names a database called neondb that may be wiped (CI starts one; see
-// .github/workflows/checks.yml). It never runs against Neon.
+// Publishes this checkout into the isolated CI database and reads it back through the HTTP API worker. The test
+// refuses any target other than the branch-only rules_ci_sandbox database and rules_ci_test login before it writes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -13,6 +12,9 @@ import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-me
 import { publishedRulesInPostgres } from '../http-api-worker/published-rules-in-postgres.js';
 
 const url = process.env.PUBLISHING_TEST_DATABASE_URL;
+if (process.env.WORKERS_CI === '1' && !url) {
+  throw new Error('PUBLISHING_TEST_DATABASE_URL is required in Cloudflare Workers Builds.');
+}
 const OLDER = 'a'.repeat(40);
 const NEWER = 'b'.repeat(40);
 const sql = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
@@ -34,6 +36,12 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
   const client = new pg.Client({ connectionString: url });
   await client.connect();
   try {
+    const { rows: [{ database, role }] } = await client.query(
+      'SELECT current_database() AS database, current_user AS role',
+    );
+    assert.equal(database, 'rules_ci_sandbox', 'refusing to wipe a database other than the isolated CI database');
+    assert.equal(role, 'rules_ci_test', 'refusing to run with a role other than the isolated CI role');
+
     await client.query('DROP SCHEMA IF EXISTS published CASCADE');
     for (let i = 0; i < 2; i += 1) { await client.query(sql('neon-schema.sql')); await client.query(sql('neon-roles.sql')); }
 

@@ -9,27 +9,30 @@ import {
   runAllChecks,
 } from './run-all-checks.js';
 
-test('rule checks match the four rule-validation commands in .github/workflows/checks.yml', () => {
-  const workflow = readFileSync(join(REPO_ROOT, '.github/workflows/checks.yml'), 'utf8');
+test('Cloudflare build runs all rule checks, service tests, and a non-deploying Worker bundle', () => {
+  const build = readFileSync(join(REPO_ROOT, 'scripts/ci/cloudflare-build.sh'), 'utf8');
   const commands = RULE_CHECKS.map((c) => `${c.displayCommand ?? c.command} ${c.args.join(' ')}`);
 
   assert.equal(commands.length, 4);
-  for (const cmd of commands) {
-    assert.ok(workflow.includes(`run: ${cmd}`), `Expected CI workflow to include: ${cmd}`);
-    assert.doesNotMatch(cmd, /publish|deploy|wrangler|neon/i);
-  }
+  assert.match(build, /npm run check-rules/u);
+  assert.match(build, /npm test/u);
+  assert.match(build, /--dry-run/u);
+  assert.doesNotMatch(build, /publish-release-to-neon|wrangler deploy --config/u);
+  for (const cmd of commands) assert.doesNotMatch(cmd, /publish|deploy|wrangler|neon/i);
 });
 
-test('publish workflow requires deployment secrets and verifies the deployed dashboard and API', () => {
-  const workflow = readFileSync(join(REPO_ROOT, '.github/workflows/checks.yml'), 'utf8');
+test('Cloudflare release deploy is main-only and verifies its immutable Neon manifest', () => {
+  const deploy = readFileSync(join(REPO_ROOT, 'scripts/ci/cloudflare-deploy.sh'), 'utf8');
+  const preview = readFileSync(join(REPO_ROOT, 'scripts/ci/cloudflare-preview.sh'), 'utf8');
 
-  assert.match(workflow, /Require release and deployment credentials/u);
-  assert.match(workflow, /RULES_PUBLISHING_DATABASE_URL/u);
-  assert.match(workflow, /CLOUDFLARE_API_TOKEN/u);
-  assert.match(workflow, /Verify the public dashboard and API/u);
-  assert.match(workflow, /rules\.appliedpolicysystems\.com/u);
-  assert.doesNotMatch(workflow, /if: env\.RULES_PUBLISHING_DATABASE_URL != ''/u);
-  assert.doesNotMatch(workflow, /HAS_CLOUDFLARE_TOKEN/u);
+  assert.match(deploy, /RULES_PUBLISHING_DATABASE_URL/u);
+  assert.match(deploy, /WORKERS_CI_BRANCH" != "main"/u);
+  assert.match(deploy, /publish-release-to-neon\.js/u);
+  assert.match(deploy, /wrangler deploy --config/u);
+  assert.match(deploy, /v1\/releases\/\$WORKERS_CI_COMMIT_SHA\/manifest/u);
+  assert.match(deploy, /SITE_DEPLOY_HOOK_URL/u);
+  assert.match(preview, /not deployed/u);
+  assert.doesNotMatch(preview, /wrangler deploy/u);
 });
 
 test('checkPythonDependencies reports missing python3 clearly', () => {
