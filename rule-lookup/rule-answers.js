@@ -2,7 +2,23 @@
 // worker (http-api-worker/) runs where there is no file system, so it imports these from here, and rule-library.js
 // re-exports them, so both services give the same answers.
 export const FACTS_NOTICE = 'The facts you send reach this service and, when an independent check is requested, its configured solver service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
-const UNSUPPORTED_VERIFICATION = /(?:UNSUPPORTED|COMPILATION|INVALID)/u;
+const UNSUPPORTED_VERIFICATION = new Set([
+  'RULE_UNSUPPORTED',
+  'RULE_LOGIC_UNSUPPORTED',
+  'RULE_VALUE_UNSUPPORTED',
+  'RULE_PERCENT_UNSUPPORTED',
+  'RULE_BRACKETS_UNSUPPORTED',
+  'RULE_EXPRESSION_UNSUPPORTED',
+  'RULE_COMPILATION_FAILED',
+  'RULE_VERSION_INVALID',
+  'RULE_EXPRESSION_INVALID',
+  'RULE_EXPRESSION_TYPE_INVALID',
+  'RULE_LOOKUP_INVALID',
+  'RULE_NUMBER_INVALID',
+  'RULE_PERCENT_INVALID',
+  'RULE_BRACKETS_INVALID',
+  'RULE_TABLE_INVALID',
+]);
 
 /** The explicit status attached when a caller requests an independent symbolic check. */
 export function verificationOutcome(result, calculatedValue) {
@@ -15,8 +31,8 @@ export function verificationOutcome(result, calculatedValue) {
   const status = resolved
     ? enginesAgree === false ? 'disagreement' : uniquenessProven && enginesAgree === true ? 'verified' : 'unresolved'
     : ['SOLVER_TIMEOUT', 'Z3_RUNTIME_TIMEOUT'].includes(reasonCode) ? 'timeout'
-      : ['SOLVER_UNAVAILABLE', 'Z3_RUNTIME_UNAVAILABLE', 'Z3_NOT_CONFIGURED', 'VERIFICATION_DISABLED', 'Z3_RELEASE_MISMATCH', 'RELEASE_MISMATCH'].includes(reasonCode) ? 'unavailable'
-        : UNSUPPORTED_VERIFICATION.test(reasonCode) && !reasonCode.includes('MISSING') ? 'unsupported'
+      : ['SOLVER_UNAVAILABLE', 'SOLVER_BAD_OUTPUT', 'Z3_RUNTIME_UNAVAILABLE', 'Z3_NOT_CONFIGURED', 'VERIFICATION_DISABLED', 'Z3_RELEASE_MISMATCH', 'RELEASE_MISMATCH'].includes(reasonCode) ? 'unavailable'
+        : UNSUPPORTED_VERIFICATION.has(reasonCode) ? 'unsupported'
           : 'unresolved';
   return {
     requested: true,

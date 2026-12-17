@@ -408,10 +408,18 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
     assert.equal(spec.paths['/v1/rules/{id}/evaluate'].post.responses[200].content['application/json'].schema.$ref, '#/components/schemas/EvaluationResult');
     assert.equal(spec.paths['/v1/rules/{id}/verify'].post.responses[200].content['application/json'].schema.$ref, '#/components/schemas/Z3RuntimeResult');
     assert.equal(spec.components.schemas.VerificationResult.properties.reasonCode.$ref, '#/components/schemas/VerificationOutcomeReasonCode');
-    const outcomeReasons = spec.components.schemas.VerificationOutcomeReasonCode.anyOf[1].oneOf;
-    for (const code of ['Z3_NOT_CONFIGURED', 'Z3_RELEASE_MISMATCH', 'Z3_RUNTIME_UNAVAILABLE', 'SOLVER_UNAVAILABLE', 'SOLVER_TIMEOUT']) {
+    const outcomeSchema = spec.components.schemas.VerificationOutcomeReasonCode;
+    const outcomeReasons = outcomeSchema.oneOf;
+    for (const code of [
+      'Z3_NOT_CONFIGURED', 'Z3_RELEASE_MISMATCH', 'Z3_RUNTIME_UNAVAILABLE', 'SOLVER_UNAVAILABLE', 'SOLVER_TIMEOUT',
+      'RULE_EXPRESSION_UNSUPPORTED', 'REQUIRED_FACTS_MISSING_OR_INVALID', 'FACT_TYPE_CONFLICT', 'FACT_PERIOD_CONFLICT',
+      'RULE_RESULT_UNPROVEN', 'RULE_SOLVER_NO_RESULT',
+    ]) {
       assert.ok(outcomeReasons.some((reason) => reason.const === code), `${code} is documented for evaluation outcomes`);
     }
+    assert.match(outcomeSchema.description, /do not mean the rule is unsupported/u);
+    assert.match(outcomeReasons.find((reason) => reason.const === 'RULE_EXPRESSION_UNSUPPORTED').description, /Rule limitation/u);
+    assert.match(outcomeReasons.find((reason) => reason.const === 'Z3_RUNTIME_UNAVAILABLE').description, /Checker availability/u);
     const documented = Object.entries(spec.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`));
     assert.deepEqual(documented.sort(), [...server.routes].sort());
     const ids = Object.values(spec.paths).flatMap((item) => Object.values(item).map((operation) => operation.operationId));

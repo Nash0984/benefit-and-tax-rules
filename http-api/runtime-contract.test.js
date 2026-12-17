@@ -12,6 +12,7 @@ import { buildRelease, runningView } from '../rule-publishing/build-release.js';
 import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-memory.js';
 import { createWorkerApi } from '../http-api-worker/answer-requests.js';
 import { verificationOutcome } from '../rule-lookup/rule-answers.js';
+import { buildOpenApiDocument } from './openapi.js';
 
 const service = loadRuleService();
 const DAY = '2026-10-15';
@@ -48,6 +49,74 @@ test('runtime contract: optional verification is absent by default and reports u
   assert.equal(timeout.uniqueness, 'not_checked');
   assert.equal(timeout.enginesAgree, null);
   assert.notEqual(timeout.status, 'verified');
+
+  assert.equal(verificationOutcome({ status: 'unresolved', reasonCode: 'SOLVER_BAD_OUTPUT' }, true).status, 'unavailable');
+  for (const reasonCode of ['RULE_FACTS_INVALID', 'REQUIRED_FACTS_MISSING_OR_INVALID', 'FACT_TYPE_CONFLICT', 'FACT_PERIOD_CONFLICT', 'INVALID_EFFECTIVE_DATE']) {
+    assert.equal(verificationOutcome({ status: 'unresolved', reasonCode }, true).status, 'unresolved', `${reasonCode} is not a checker outage or unsupported rule`);
+  }
+});
+
+test('runtime contract: documented reason codes cover actual HTTP API and Worker verification responses', async () => {
+  const release = buildRelease({ commit: 'c'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]), {
+    solver: {
+      availability: async () => ({ available: true }),
+      verifyRule: async ({ id, facts, on, overrides, calculatedValue }) => service.evaluateRule({
+        id, facts, on, overrides, verify: true,
+      }).verification,
+    },
+  });
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const document = buildOpenApiDocument({ version: release.version });
+  const documentedCodes = new Set(document.components.schemas.VerificationOutcomeReasonCode.oneOf.map(({ const: code }) => code));
+  const cases = [
+    {
+      name: 'unsupported encoded operation',
+      expected: 'RULE_EXPRESSION_UNSUPPORTED',
+      body: {
+        facts: { birthDate: '2006-10-16' },
+        overrides: { [RULE_ID]: { logic: { expr: { op: 'eq', args: [{ op: 'ageYears', args: [{ fact: 'birthDate' }] }, 19] } } } },
+      },
+    },
+    {
+      name: 'missing checker fact',
+      expected: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+      body: {
+        facts: {},
+        overrides: { [RULE_ID]: { logic: { expr: { op: 'or', args: [true, { op: 'eq', args: [{ fact: 'unusedMissingFact' }, 0] }] } } } },
+      },
+    },
+  ];
+  try {
+    const workerContractResponse = await worker.answer(new Request('https://worker.test/v1/openapi.json'));
+    const workerContract = await workerContractResponse.json();
+    assert.deepEqual(workerContract.components.schemas.VerificationOutcomeReasonCode, document.components.schemas.VerificationOutcomeReasonCode);
+    for (const scenario of cases) {
+      const requestBody = JSON.stringify({ ...scenario.body, on: DAY, verify: true });
+      const httpResponse = await fetch(`${base}/v1/rules/${RULE_ID}/evaluate`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: requestBody,
+      });
+      const httpBody = await httpResponse.json();
+      const workerResponse = await worker.answer(new Request(`https://worker.test/v1/rules/${RULE_ID}/evaluate`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: requestBody,
+      }));
+      const workerBody = await workerResponse.json();
+      assert.equal(httpResponse.status, 200, scenario.name);
+      assert.equal(workerResponse.status, 200, scenario.name);
+      for (const [source, body] of [['HTTP API', httpBody], ['Worker', workerBody]]) {
+        const outcome = body.verification;
+        assert.equal(outcome.reasonCode, scenario.expected, `${source}: ${scenario.name}`);
+        assert.ok(documentedCodes.has(outcome.reasonCode), `${source}: ${outcome.reasonCode} is documented`);
+      }
+      assert.deepEqual(workerBody.verification, httpBody.verification, `${scenario.name}: HTTP API and Worker outcomes agree`);
+    }
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
 });
 
 test('runtime contract: an unsupported encoded operation is reported with the calculated result intact', () => {
