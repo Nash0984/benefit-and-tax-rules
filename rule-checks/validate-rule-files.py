@@ -18,6 +18,7 @@ The solver checks of section 4 run in a separate step once the SMT-LIB compiler 
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
@@ -57,8 +58,12 @@ def _normalize_fact_name(name: str) -> str:
     return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name).lower().replace('_', '')
 
 
-def main() -> int:
-    schema = json.loads((ROOT / 'rule-format' / 'rule-record.schema.json').read_text(encoding='utf-8'))
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description='Validate rule-record/1 files against schema and repository rules.')
+    parser.add_argument('--root', type=Path, default=ROOT, help='Repository root containing rules/, catalogs/, and rule-format/')
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
+    schema = json.loads((root / 'rule-format' / 'rule-record.schema.json').read_text(encoding='utf-8'))
     valid_units = set(schema.get('$defs', {}).get('unit', {}).get('enum', []))
     validator = Draft202012Validator(schema)
     problems: list[str] = []
@@ -67,12 +72,12 @@ def main() -> int:
     former: dict[str, str] = {}
     fact_units: dict[str, dict[str, list[str]]] = defaultdict(lambda: defaultdict(list))
     fact_names_by_norm: dict[str, set[str]] = defaultdict(set)
-    files = sorted(ROOT.glob('rules/*/*/*.json')) + sorted(ROOT.glob('example-rules/*.json'))
+    files = sorted(root.glob('rules/*/*/*.json')) + sorted(root.glob('example-rules/*.json'))
     if not files:
         print('No rule files found.', file=sys.stderr)
         return 1
     for path in files:
-        where = path.relative_to(ROOT).as_posix()
+        where = path.relative_to(root).as_posix()
         try:
             rule = json.loads(path.read_text(encoding='utf-8'))
         except json.JSONDecodeError as error:
@@ -147,7 +152,7 @@ def main() -> int:
     for norm, names in sorted(fact_names_by_norm.items()):
         if len(names) > 1:
             problems.append(f'fact naming collision: {", ".join(sorted(names))} normalize to the same concept')
-    facts_catalog_path = ROOT / 'catalogs' / 'facts.json'
+    facts_catalog_path = root / 'catalogs' / 'facts.json'
     if facts_catalog_path.exists():
         catalog_facts = {f['id']: f for f in json.loads(facts_catalog_path.read_text(encoding='utf-8')).get('facts', [])}
         for fid, entry in sorted(catalog_facts.items()):

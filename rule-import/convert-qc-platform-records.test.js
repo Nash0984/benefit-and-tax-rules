@@ -1,0 +1,290 @@
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+const REPO_ROOT = fileURLToPath(new URL('..', import.meta.url));
+const IMPORTER = join(REPO_ROOT, 'rule-import', 'convert-qc-platform-records.py');
+const VALIDATOR = join(REPO_ROOT, 'rule-checks', 'validate-rule-files.py');
+const REAL_SCHEMA = join(REPO_ROOT, 'rule-format', 'rule-record.schema.json');
+const REAL_FACTS = join(REPO_ROOT, 'catalogs', 'facts.json');
+
+function makeWorkspace(t, { factsCatalog } = {}) {
+  const dir = mkdtempSync(join(tmpdir(), 'rule-import-test-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+
+  mkdirSync(join(dir, 'rule-format'), { recursive: true });
+  mkdirSync(join(dir, 'catalogs'), { recursive: true });
+  mkdirSync(join(dir, 'source'), { recursive: true });
+
+  copyFileSync(REAL_SCHEMA, join(dir, 'rule-format', 'rule-record.schema.json'));
+  if (factsCatalog === undefined) {
+    copyFileSync(REAL_FACTS, join(dir, 'catalogs', 'facts.json'));
+  } else if (factsCatalog !== null) {
+    writeFileSync(join(dir, 'catalogs', 'facts.json'), JSON.stringify(factsCatalog, null, 2));
+  }
+
+  return dir;
+}
+
+function runImporter(workspaceDir, sourceDir = join(workspaceDir, 'source')) {
+  return spawnSync(
+    'python3',
+    [
+      IMPORTER,
+      sourceDir,
+      'example/qc-platform',
+      '0123456789abcdef0123456789abcdef01234567',
+      'rules/snap',
+      '--root',
+      workspaceDir,
+    ],
+    { cwd: REPO_ROOT, encoding: 'utf8' },
+  );
+}
+
+function runValidator(workspaceDir) {
+  return spawnSync('python3', [VALIDATOR, '--root', workspaceDir], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+  });
+}
+
+function sampleRecord(overrides = {}) {
+  return {
+    id: 'snap.gross_income_test',
+    jurisdiction: 'US',
+    program: 'SNAP',
+    title: 'SNAP monthly gross income test',
+    description: 'Monthly gross income must not exceed the gross income limit.',
+    kind: 'test',
+    unit: 'bool',
+    status: 'active',
+    effective: { from: '2026-10-01' },
+    inputs: ['fact:gross_income', 'fact:household_size', 'rule:snap.gross-income-limit'],
+    expr: { op: 'le', args: [{ fact: 'gross_income' }, 200000] },
+    source: {
+      citation: '7 CFR 273.9(a)(1)',
+      url: 'https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.9',
+      verifiedBy: 'Policy Reviewer',
+      verifiedAt: '2026-12-06',
+    },
+    ...overrides,
+  };
+}
+
+test('resolves fact units from catalogs/facts.json and imported rules pass validate-rule-files.py', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'snap.json'),
+    JSON.stringify({ rules: [sampleRecord()] }, null, 2),
+  );
+
+  const importResult = runImporter(dir);
+  assert.equal(importResult.status, 0, importResult.stderr);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-gross-income-test.json');
+  assert.equal(existsSync(outPath), true);
+  const rule = JSON.parse(readFileSync(outPath, 'utf8'));
+
+  assert.deepEqual(rule.inputs, [
+    { fact: 'gross_income', unit: 'cents' },
+    { fact: 'household_size', unit: 'count' },
+  ]);
+  for (const inp of rule.inputs) {
+    assert.notEqual(inp.unit, 'see facts.json');
+  }
+
+  const validateResult = runValidator(dir);
+  assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
+  assert.match(validateResult.stdout, /All checks pass\./);
+});
+
+test('resolves explicit unit metadata from input objects, record maps, and file maps', (t) => {
+  const customCatalog = {
+    format: 'catalog/1',
+    count: 3,
+    facts: [
+      { id: 'custom_income', unit: 'cents', programs: ['snap'], ruleCount: 1 },
+      { id: 'custom_wait_days', unit: 'days', programs: ['snap'], ruleCount: 1 },
+      { id: 'custom_flag', unit: 'bool', programs: ['snap'], ruleCount: 1 },
+    ],
+  };
+  const dir = makeWorkspace(t, { factsCatalog: customCatalog });
+
+  // Remove custom_income and custom_wait_days from facts.json during import to prove explicit metadata works on its own,
+  // then validate with customCatalog afterward.
+  writeFileSync(
+    join(dir, 'catalogs', 'facts.json'),
+    JSON.stringify({ format: 'catalog/1', count: 0, facts: [] }, null, 2),
+  );
+
+  writeFileSync(
+    join(dir, 'source', 'explicit.json'),
+    JSON.stringify(
+      {
+        fact_units: { custom_flag: 'bool' },
+        rules: [
+          sampleRecord({
+            id: 'snap.explicit_units_test',
+            inputs: [
+              { fact: 'custom_income', unit: 'cents' },
+              'fact:custom_wait_days',
+              'fact:custom_flag',
+            ],
+            inputUnits: { 'fact:custom_wait_days': 'days' },
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const importResult = runImporter(dir);
+  assert.equal(importResult.status, 0, importResult.stderr);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-explicit-units-test.json');
+  const rule = JSON.parse(readFileSync(outPath, 'utf8'));
+  assert.deepEqual(rule.inputs, [
+    { fact: 'custom_flag', unit: 'bool' },
+    { fact: 'custom_income', unit: 'cents' },
+    { fact: 'custom_wait_days', unit: 'days' },
+  ]);
+
+  writeFileSync(join(dir, 'catalogs', 'facts.json'), JSON.stringify(customCatalog, null, 2));
+  const validateResult = runValidator(dir);
+  assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
+});
+
+test('fails loudly without writing files when a fact unit is missing from catalogs/facts.json', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'missing.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.unknown_fact_test',
+            inputs: ['fact:gross_income', 'fact:totally_unknown_fact_xyz'],
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const importResult = runImporter(dir);
+  assert.notEqual(importResult.status, 0);
+  assert.match(importResult.stderr, /totally_unknown_fact_xyz/);
+  assert.match(importResult.stderr, /missing unit/i);
+  assert.equal(existsSync(join(dir, 'rules')), false);
+});
+
+test('fails loudly when explicit unit metadata uses placeholder or invalid schema unit', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'placeholder.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.placeholder_unit_test',
+            inputs: [{ fact: 'custom_fact', unit: 'see facts.json' }],
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const importResult = runImporter(dir);
+  assert.notEqual(importResult.status, 0);
+  assert.match(importResult.stderr, /invalid unit 'see facts\.json'/i);
+  assert.equal(existsSync(join(dir, 'rules')), false);
+});
+
+test('fails loudly when explicit unit metadata conflicts with catalogs/facts.json', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'conflict.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.conflict_unit_test',
+            inputs: [{ fact: 'gross_income', unit: 'count' }],
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const importResult = runImporter(dir);
+  assert.notEqual(importResult.status, 0);
+  assert.match(importResult.stderr, /conflicts with catalogs\/facts\.json/i);
+  assert.equal(existsSync(join(dir, 'rules')), false);
+});
+
+test('merges new versions and inputs into an existing rule file while preserving key order and validation', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'v1.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.merge_test',
+            effective: { from: '2025-10-01', to: '2026-09-30' },
+            inputs: ['fact:gross_income'],
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const firstImport = runImporter(dir);
+  assert.equal(firstImport.status, 0, firstImport.stderr);
+
+  const v2Dir = join(dir, 'source-v2');
+  mkdirSync(v2Dir, { recursive: true });
+  writeFileSync(
+    join(v2Dir, 'v2.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.merge_test',
+            effective: { from: '2026-10-01' },
+            inputs: ['fact:household_size'],
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const secondImport = runImporter(dir, v2Dir);
+  assert.equal(secondImport.status, 0, secondImport.stderr);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-merge-test.json');
+  const rule = JSON.parse(readFileSync(outPath, 'utf8'));
+  assert.equal(rule.versions.length, 2);
+  assert.deepEqual(rule.inputs, [
+    { fact: 'gross_income', unit: 'cents' },
+    { fact: 'household_size', unit: 'count' },
+  ]);
+
+  const validateResult = runValidator(dir);
+  assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
+});
