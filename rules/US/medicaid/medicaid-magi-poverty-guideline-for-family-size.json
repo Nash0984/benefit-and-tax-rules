@@ -31,44 +31,6 @@
       "unit": "bool"
     }
   ],
-  "tests": [
-    {
-      "name": "One person who is not pregnant",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 1,
-        "x_is_pregnant": false,
-        "x_children_expected_to_deliver": 0,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": 1596000
-    },
-    {
-      "name": "A pregnant woman living alone, one baby expected: the guideline for 2",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 1,
-        "x_is_pregnant": true,
-        "x_children_expected_to_deliver": 1,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": 2164000
-    },
-    {
-      "name": "A pregnant woman in Alaska with one child, twins expected: the guideline for 4",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 2,
-        "x_is_pregnant": true,
-        "x_children_expected_to_deliver": 2,
-        "lives_in_alaska": true,
-        "lives_in_hawaii": false
-      },
-      "expect": 4125000
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -189,7 +151,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -203,6 +164,44 @@
         }
       },
       "notes": "Starts on 2026-01-13, the first day the 2026 poverty guideline figures it reads exist in this repo. It reads the same figures as fpl.annual.guideline-for-household, but counts people by medicaid.magi.family-size, the way 42 CFR 435.603 applies the guideline to \"the applicable family size\"."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One person who is not pregnant",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 1596000
+    },
+    {
+      "name": "A pregnant woman living alone, one baby expected: the guideline for 2",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 1,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 2164000
+    },
+    {
+      "name": "A pregnant woman in Alaska with one child, twins expected: the guideline for 4",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 2,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 4125000
     }
   ],
   "origin": [

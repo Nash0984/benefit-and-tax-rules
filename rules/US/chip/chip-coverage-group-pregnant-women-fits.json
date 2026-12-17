@@ -39,120 +39,6 @@
       "unit": "bool"
     }
   ],
-  "tests": [
-    {
-      "name": "A pregnant woman in Virginia, whose record gives a CHIP standard of 200%",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": true,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": false,
-        "x_was_eligible_for_and_received_chip_while_pregnant": false,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": true
-    },
-    {
-      "name": "A woman in West Virginia 30 days after giving birth",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_in_postpartum_period": true,
-        "x_is_in_12_month_postpartum_period": true,
-        "x_was_eligible_for_and_received_chip_while_pregnant": false,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": true
-    },
-    {
-      "name": "A woman in Virginia who is not pregnant and not postpartum",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": false,
-        "x_was_eligible_for_and_received_chip_while_pregnant": false,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": false
-    },
-    {
-      "name": "A pregnant woman in Virginia found eligible for Medicaid",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": true,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": false,
-        "x_was_eligible_for_and_received_chip_while_pregnant": false,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": true,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": false
-    },
-    {
-      "name": "A woman 5 months after giving birth who had CHIP while pregnant, where the jurisdiction elected 12 months",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": true,
-        "x_was_eligible_for_and_received_chip_while_pregnant": true,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": true
-    },
-    {
-      "name": "The same woman where the jurisdiction did not elect 12 months",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": true,
-        "x_was_eligible_for_and_received_chip_while_pregnant": true,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": false,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": false
-    },
-    {
-      "name": "A woman 5 months after giving birth who did not have CHIP while pregnant",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": true,
-        "x_was_eligible_for_and_received_chip_while_pregnant": false,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": true
-      },
-      "expect": false
-    },
-    {
-      "name": "A pregnant woman in Pennsylvania, whose record gives no CHIP standard for pregnant women",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": true,
-        "x_is_in_postpartum_period": false,
-        "x_is_in_12_month_postpartum_period": false,
-        "x_was_eligible_for_and_received_chip_while_pregnant": false,
-        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
-        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
-        "jurisdiction_covers_chip_pregnant_women": false
-      },
-      "expect": false
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -295,7 +181,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary text read 2026-12-12 in DingDuff's copy of the eCFR and U.S. Code and on govinfo.gov (CFR revised as of October 1, 2025; U.S. Code, 2024 edition); active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -309,6 +194,120 @@
         }
       },
       "notes": "x_is_in_postpartum_period is the 60-day period of 42 CFR 435.4: from the day the pregnancy ends through the last day of the month in which the 60th day falls. x_is_in_12_month_postpartum_period runs from the day the pregnancy ends through the last day of the month in which the 12-month period ends. It counts only for a person who, while pregnant, was eligible for and received CHIP, and only where the jurisdiction elected the 12-month period (section 1902(e)(16) of the Social Security Act, applied to CHIP by section 2107(e)(1)(J)). x_found_eligible_or_potentially_eligible_for_medicaid is the same fact chip.coverage-group.children.fits reads: 1397ll(d)(2)(C) applies 1397jj(b)(1)(C), which leaves out a woman found eligible for Medicaid. CMS's chip_pregnant_women column counts both this State plan option and coverage of unborn children from conception under the definition of child in 42 CFR 457.10. jurisdiction_covers_chip_pregnant_women is true when the chip_pregnant_women field of the jurisdiction's medicaid.magi-income-standards record gives a whole-number standard, and false when it gives none (CMS lists N/A or No). Starts on 2026-01-01 for the 2026 screening year; the quoted text has been in force since before then. "
+    }
+  ],
+  "tests": [
+    {
+      "name": "A pregnant woman in Virginia, whose record gives a CHIP standard of 200%",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": true,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A woman in West Virginia 30 days after giving birth",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": true,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": true
+    },
+    {
+      "name": "A woman in Virginia who is not pregnant and not postpartum",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A pregnant woman in Virginia found eligible for Medicaid",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": true,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": true,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A woman 5 months after giving birth who had CHIP while pregnant, where the jurisdiction elected 12 months",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": true,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": true
+    },
+    {
+      "name": "The same woman where the jurisdiction did not elect 12 months",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": true,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": false,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A woman 5 months after giving birth who did not have CHIP while pregnant",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": true,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": true
+      },
+      "expect": false
+    },
+    {
+      "name": "A pregnant woman in Pennsylvania, whose record gives no CHIP standard for pregnant women",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": true,
+        "x_is_in_postpartum_period": false,
+        "x_is_in_12_month_postpartum_period": false,
+        "x_was_eligible_for_and_received_chip_while_pregnant": false,
+        "jurisdiction_elected_chip_12_month_postpartum_coverage": true,
+        "x_found_eligible_or_potentially_eligible_for_medicaid": false,
+        "jurisdiction_covers_chip_pregnant_women": false
+      },
+      "expect": false
     }
   ],
   "origin": [

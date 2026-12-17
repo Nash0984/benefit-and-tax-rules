@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l15",
-  "former_ids": [
-    "snap.l15"
-  ],
   "title": "Line 15: medical deduction",
   "description": "Medical expenses over the threshold, elderly or disabled members only",
   "statement": "Medical expenses over the threshold, elderly or disabled members only",
@@ -74,7 +71,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -84,14 +80,6 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Line 15: medical deduction"
-    }
-  ],
-  "origin": [
-    {
-      "repository": "Nash0984/qc_platform",
-      "commit": "e2b2e7e7",
-      "path": "settings/rules/snap.json",
-      "locator": "record 37, id snap.l15"
     }
   ],
   "tests": [
@@ -121,6 +109,14 @@
         "medical": 12000
       },
       "expect": 0
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap.json",
+      "locator": "record 37, id snap.l15"
     }
   ]
 }

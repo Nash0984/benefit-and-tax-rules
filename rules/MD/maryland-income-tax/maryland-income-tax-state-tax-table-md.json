@@ -10050,7 +10050,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Read from 2024 Maryland Resident Booklet, Maryland Tax Table (printed pages 26–32), including the owner-approved upper-bound correction at taxable income $35,950 (jawnarch policy-parameters)",
         "verified_at": "2026-10-21"
       },
@@ -20097,7 +20096,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Read from 2025 Maryland Resident Booklet, Maryland Tax Table (printed pages 26–32), including the owner-approved upper-bound correction at taxable income $35,950 (jawnarch policy-parameters)",
         "verified_at": "2026-10-21"
       },

@@ -23,9 +23,6 @@
           "role": "sets"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo benefit import",
         "at": "2026-12-13",

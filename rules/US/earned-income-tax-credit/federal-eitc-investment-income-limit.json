@@ -1,17 +1,17 @@
 {
   "format": "rule-record/1",
-  "id": "federal.eitc.agi-limit.joint",
+  "id": "federal.eitc.investment-income-limit",
   "former_ids": [
-    "federal.eitc.agi_limit.joint"
+    "federal.eitc.investment_income_limit"
   ],
-  "title": "EITC maximum AGI for joint filers, tax year 2027",
-  "description": "Maximum annual adjusted gross income by qualifying-child count for married filing jointly, in cents.",
-  "statement": "Maximum annual adjusted gross income by qualifying-child count for married filing jointly, in cents.",
-  "program": "eitc",
+  "title": "EITC investment income limit, tax year 2027",
+  "description": "Maximum investment income for the federal EITC, in cents.",
+  "statement": "Maximum investment income for the federal EITC, in cents.",
+  "program": "earned-income-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
-  "unit": "json",
+  "unit": "cents",
   "period": "year",
   "versions": [
     {
@@ -20,12 +20,7 @@
         "to": "2023-12-31"
       },
       "status": "active",
-      "value": {
-        "0": 2421000,
-        "1": 5312000,
-        "2": 5947800,
-        "3": 6339800
-      },
+      "value": 1100000,
       "legal_basis": [
         {
           "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2023",
@@ -47,7 +42,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -56,7 +50,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum AGI for joint filers, tax year 2023",
+      "title": "EITC investment income limit, tax year 2023",
       "notes": "Applies only to tax year 2023. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -65,12 +59,7 @@
         "to": "2024-12-31"
       },
       "status": "active",
-      "value": {
-        "0": 2551100,
-        "1": 5600400,
-        "2": 6268800,
-        "3": 6681900
-      },
+      "value": 1160000,
       "legal_basis": [
         {
           "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2024",
@@ -92,7 +81,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -101,7 +89,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum AGI for joint filers, tax year 2024",
+      "title": "EITC investment income limit, tax year 2024",
       "notes": "Applies only to tax year 2024. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -110,12 +98,7 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": {
-        "0": 2621400,
-        "1": 5755400,
-        "2": 6443000,
-        "3": 6867500
-      },
+      "value": 1195000,
       "legal_basis": [
         {
           "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2025",
@@ -137,7 +120,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -146,7 +128,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum AGI for joint filers, tax year 2025",
+      "title": "EITC investment income limit, tax year 2025",
       "notes": "Applies only to tax year 2025. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -155,12 +137,7 @@
         "to": "2026-12-31"
       },
       "status": "active",
-      "value": {
-        "0": 2682000,
-        "1": 5886300,
-        "2": 6589900,
-        "3": 7024400
-      },
+      "value": 1220000,
       "legal_basis": [
         {
           "citation": "Internal Revenue Service, Earned Income and Earned Income Tax Credit (EITC) Tables, tax year 2026",
@@ -182,7 +159,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -191,7 +167,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum AGI for joint filers, tax year 2026",
+      "title": "EITC investment income limit, tax year 2026",
       "notes": "Applies only to tax year 2026. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -200,12 +176,7 @@
         "to": "2027-12-31"
       },
       "status": "active",
-      "value": {
-        "0": 2768400,
-        "1": 6078700,
-        "2": 6802900,
-        "3": 7251200
-      },
+      "value": 1260000,
       "legal_basis": [
         {
           "citation": "Internal Revenue Service, Revenue Procedure 2026-35, section 3.06 (Earned Income Credit), tax year 2027",
@@ -227,7 +198,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-05"
       },
@@ -236,7 +206,7 @@
         "at": "2026-12-05",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum AGI for joint filers, tax year 2027",
+      "title": "EITC investment income limit, tax year 2027",
       "notes": "Applies only to tax year 2027. This source version is kept separate from any dataset compilation or rule year."
     }
   ],
@@ -245,31 +215,31 @@
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 1, id federal.eitc.agi_limit.joint"
+      "locator": "record 2, id federal.eitc.investment_income_limit"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 6, id federal.eitc.agi_limit.joint"
+      "locator": "record 7, id federal.eitc.investment_income_limit"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 11, id federal.eitc.agi_limit.joint"
+      "locator": "record 12, id federal.eitc.investment_income_limit"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 16, id federal.eitc.agi_limit.joint"
+      "locator": "record 17, id federal.eitc.investment_income_limit"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 21, id federal.eitc.agi_limit.joint"
+      "locator": "record 22, id federal.eitc.investment_income_limit"
     },
     {
       "repository": "Internal Revenue Service",

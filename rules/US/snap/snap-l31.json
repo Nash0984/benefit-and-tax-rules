@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l31",
-  "former_ids": [
-    "snap.l31"
-  ],
   "title": "Line 31: net income limit",
   "description": "Net limit for the household size",
   "statement": "Net limit for the household size",
@@ -51,7 +48,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

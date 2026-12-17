@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l33",
-  "former_ids": [
-    "snap.l33"
-  ],
   "title": "Line 33: household contribution",
   "description": "Share of net income, rounded up to the next whole dollar",
   "statement": "Share of net income, rounded up to the next whole dollar",
@@ -53,7 +50,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

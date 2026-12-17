@@ -27,41 +27,6 @@
       "unit": "bool"
     }
   ],
-  "tests": [
-    {
-      "name": "Pennsylvania, 3 people, $30,051.99 is under 110 percent of $27,320 ($30,052)",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 3005199,
-        "household_size": 3,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": true
-    },
-    {
-      "name": "Pennsylvania, 3 people, $30,052 is not less than 110 percent",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 3005200,
-        "household_size": 3,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": false
-    },
-    {
-      "name": "Alaska, 1 person, $21,944 is under 110 percent of $19,950 ($21,945)",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 2194400,
-        "household_size": 1,
-        "lives_in_alaska": true,
-        "lives_in_hawaii": false
-      },
-      "expect": true
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -123,7 +88,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -137,6 +101,41 @@
         }
       },
       "notes": "Income is yearly household income; the statute does not define income, and most grant recipients count gross income (IM 2026-01). lives_in_alaska and lives_in_hawaii choose the HHS poverty guideline table (fpl.annual.guideline-for-household). Income exactly at 110 percent is not \"less than\" it. The floor is in the statute since 1994 (Pub. L. 103-252); this version starts with the 2026 guidelines' mandatory LIHEAP use. Passing the floor does not decide eligibility: a State may add other conditions and may give priority by energy costs."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, 3 people, $30,051.99 is under 110 percent of $27,320 ($30,052)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 3005199,
+        "household_size": 3,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania, 3 people, $30,052 is not less than 110 percent",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 3005200,
+        "household_size": 3,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Alaska, 1 person, $21,944 is under 110 percent of $19,950 ($21,945)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 2194400,
+        "household_size": 1,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": true
     }
   ],
   "origin": [

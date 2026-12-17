@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l14",
-  "former_ids": [
-    "snap.l14"
-  ],
   "title": "Reported medical expenses (input to line 15)",
   "description": "Reported medical expenses, before the threshold is subtracted; the FNS-380 shows the amount over the limit on line 15",
   "statement": "Reported medical expenses, before the threshold is subtracted; the FNS-380 shows the amount over the limit on line 15",
@@ -51,7 +48,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

@@ -15,48 +15,6 @@
       "unit": "code"
     }
   ],
-  "tests": [
-    {
-      "name": "Pennsylvania has figures",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PA"
-      },
-      "expect": true
-    },
-    {
-      "name": "Puerto Rico has figures",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PR"
-      },
-      "expect": true
-    },
-    {
-      "name": "District of Columbia has figures",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "DC"
-      },
-      "expect": true
-    },
-    {
-      "name": "Guam has no figures",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "GU"
-      },
-      "expect": false
-    },
-    {
-      "name": "A mistyped code has no figures",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PX"
-      },
-      "expect": false
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -559,7 +517,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -573,6 +530,48 @@
         }
       },
       "notes": "jurisdiction_code is a two-letter code from jurisdictions.json. The rule lists the 52 jurisdictions with a row in both tables of Attachment 4. It exists because the rule language has no error value: a code with no figures must be caught here, not read as a limit of 0."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania has figures",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PA"
+      },
+      "expect": true
+    },
+    {
+      "name": "Puerto Rico has figures",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PR"
+      },
+      "expect": true
+    },
+    {
+      "name": "District of Columbia has figures",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "DC"
+      },
+      "expect": true
+    },
+    {
+      "name": "Guam has no figures",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "GU"
+      },
+      "expect": false
+    },
+    {
+      "name": "A mistyped code has no figures",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PX"
+      },
+      "expect": false
     }
   ],
   "origin": [

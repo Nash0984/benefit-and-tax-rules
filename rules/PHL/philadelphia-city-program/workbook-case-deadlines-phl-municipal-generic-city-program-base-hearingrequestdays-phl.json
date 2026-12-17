@@ -1,13 +1,14 @@
 {
   "format": "rule-record/1",
-  "id": "workbook.case-deadlines.phl-municipal-generic-city-program-base.determinationdays.us",
+  "id": "workbook.case-deadlines.phl-municipal-generic-city-program-base.hearingrequestdays.phl",
   "former_ids": [
-    "workbook.case_deadlines.phl_municipal_generic_city_program_base.determinationdays.us"
+    "workbook.case_deadlines.phl_municipal_generic_city_program_base.hearingrequestdays.us",
+    "workbook.case-deadlines.phl-municipal-generic-city-program-base.hearingrequestdays.us"
   ],
-  "title": "Philadelphia City Program: determinationDays",
-  "statement": "Philadelphia City Program: determinationDays",
+  "title": "Philadelphia City Program: hearingRequestDays",
+  "statement": "Philadelphia City Program: hearingRequestDays",
   "program": "philadelphia-city-program",
-  "jurisdiction": "US",
+  "jurisdiction": "PHL",
   "kind": "parameter",
   "unit": "days",
   "period": "none",
@@ -20,12 +21,11 @@
       "value": 30,
       "legal_basis": [
         {
-          "citation": "Philadelphia Code",
+          "citation": "Philadelphia Board of Revision of Taxes / City admin procedures",
           "role": "sets"
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
       },
       "change": {
@@ -33,8 +33,8 @@
         "at": "2026-12-06",
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
-      "title": "Philadelphia City Program: determinationDays",
-      "notes": "The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Philadelphia City Program: hearingRequestDays",
+      "notes": "Hearing timeframe: 30 days from date of notice of denial (Philadelphia admin procedures). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
     }
   ],
   "origin": [
@@ -42,12 +42,12 @@
       "repository": "Nash0984/graham-oneill-website",
       "commit": "896bff6",
       "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/philadelphia-city-program.json",
-      "locator": "record 0, id workbook.case_deadlines.phl_municipal_generic_city_program_base.determinationdays.us"
+      "locator": "record 4, id workbook.case_deadlines.phl_municipal_generic_city_program_base.hearingrequestdays.us"
     },
     {
       "repository": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Program Case Config Deadlines",
       "path": "jawn_rules_and_methods_structured_2026_09_16_379sheets_xlsx_tab_program_case_config_deadlines",
-      "locator": "row 18, column determinationDays"
+      "locator": "row 18, column hearingRequestDays"
     }
   ]
 }

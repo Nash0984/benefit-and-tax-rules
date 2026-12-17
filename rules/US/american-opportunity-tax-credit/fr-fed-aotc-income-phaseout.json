@@ -50,7 +50,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },
@@ -149,7 +148,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Verified against IRS Form 8863 (2024) Instructions, Part I (qc_platform tax-rule-corrections.json)",
         "verified_at": "2026-12-11"
       },

@@ -45,9 +45,6 @@
           "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

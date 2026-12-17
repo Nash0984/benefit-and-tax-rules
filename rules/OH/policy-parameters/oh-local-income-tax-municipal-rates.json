@@ -33,9 +33,6 @@
           "role": "sets"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

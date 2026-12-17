@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l22",
-  "former_ids": [
-    "snap.l22"
-  ],
   "title": "Line 22: income after other deductions",
   "description": "Line 12 minus lines 13, 15, 17, 19 and 21, not below zero",
   "statement": "Line 12 minus lines 13, 15, 17, 19 and 21, not below zero",
@@ -71,7 +68,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

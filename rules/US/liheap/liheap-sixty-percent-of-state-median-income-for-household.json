@@ -19,107 +19,6 @@
       "unit": "count"
     }
   ],
-  "tests": [
-    {
-      "name": "Pennsylvania, 4 people: $77,809",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PA",
-        "household_size": 4
-      },
-      "expect": 7780900
-    },
-    {
-      "name": "Pennsylvania, 1 person: $40,460",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PA",
-        "household_size": 1
-      },
-      "expect": 4046000
-    },
-    {
-      "name": "Pennsylvania, 12 people: $116,713",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PA",
-        "household_size": 12
-      },
-      "expect": 11671300
-    },
-    {
-      "name": "Pennsylvania, 13 people: 153 percent of $77,809 rounded down, $119,047",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PA",
-        "household_size": 13
-      },
-      "expect": 11904700
-    },
-    {
-      "name": "Pennsylvania, 15 people: 159 percent of $77,809 rounded down, $123,716",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PA",
-        "household_size": 15
-      },
-      "expect": 12371600
-    },
-    {
-      "name": "Alaska, 2 people: $56,811",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "AK",
-        "household_size": 2
-      },
-      "expect": 5681100
-    },
-    {
-      "name": "District of Columbia, 7 people: $163,620",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "DC",
-        "household_size": 7
-      },
-      "expect": 16362000
-    },
-    {
-      "name": "Mississippi, 7 people: $72,920",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "MS",
-        "household_size": 7
-      },
-      "expect": 7292000
-    },
-    {
-      "name": "Wyoming, 6 people: $91,025",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "WY",
-        "household_size": 6
-      },
-      "expect": 9102500
-    },
-    {
-      "name": "Puerto Rico, 3 people: $22,529",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "PR",
-        "household_size": 3
-      },
-      "expect": 2252900
-    },
-    {
-      "name": "Guam has no ACF figure: 0",
-      "on": "2026-12-31",
-      "facts": {
-        "jurisdiction_code": "GU",
-        "household_size": 4
-      },
-      "expect": 0
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -4233,7 +4132,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -4247,6 +4145,107 @@
         }
       },
       "notes": "jurisdiction_code is a two-letter code from jurisdictions.json. ACF publishes figures for the 50 States, DC and Puerto Rico; any other code gives 0, so an app first reads liheap.state-median-income-figures-published and says it cannot tell when that is false. OCS does not calculate sizes over 12; this rule rounds down to the dollar, the way every published figure is rounded. household_size is the LIHEAP household: people living together as one economic unit who buy residential energy in common or pay for it in rent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, 4 people: $77,809",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "household_size": 4
+      },
+      "expect": 7780900
+    },
+    {
+      "name": "Pennsylvania, 1 person: $40,460",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "household_size": 1
+      },
+      "expect": 4046000
+    },
+    {
+      "name": "Pennsylvania, 12 people: $116,713",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "household_size": 12
+      },
+      "expect": 11671300
+    },
+    {
+      "name": "Pennsylvania, 13 people: 153 percent of $77,809 rounded down, $119,047",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "household_size": 13
+      },
+      "expect": 11904700
+    },
+    {
+      "name": "Pennsylvania, 15 people: 159 percent of $77,809 rounded down, $123,716",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PA",
+        "household_size": 15
+      },
+      "expect": 12371600
+    },
+    {
+      "name": "Alaska, 2 people: $56,811",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "household_size": 2
+      },
+      "expect": 5681100
+    },
+    {
+      "name": "District of Columbia, 7 people: $163,620",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "DC",
+        "household_size": 7
+      },
+      "expect": 16362000
+    },
+    {
+      "name": "Mississippi, 7 people: $72,920",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "MS",
+        "household_size": 7
+      },
+      "expect": 7292000
+    },
+    {
+      "name": "Wyoming, 6 people: $91,025",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "WY",
+        "household_size": 6
+      },
+      "expect": 9102500
+    },
+    {
+      "name": "Puerto Rico, 3 people: $22,529",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "PR",
+        "household_size": 3
+      },
+      "expect": 2252900
+    },
+    {
+      "name": "Guam has no ACF figure: 0",
+      "on": "2026-12-31",
+      "facts": {
+        "jurisdiction_code": "GU",
+        "household_size": 4
+      },
+      "expect": 0
     }
   ],
   "origin": [

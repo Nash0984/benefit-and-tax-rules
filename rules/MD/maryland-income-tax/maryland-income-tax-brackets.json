@@ -165,9 +165,6 @@
           "url": "https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2024/Resident-Booklet.pdf"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",
@@ -357,9 +354,6 @@
           "url": "https://www.marylandtaxes.gov/individual/income/tax-info/tax-rates.php"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

@@ -27,52 +27,6 @@
       "unit": "bool"
     }
   ],
-  "tests": [
-    {
-      "name": "Pennsylvania household of 4 on $5,088 a month, the guideline: eligible",
-      "on": "2026-12-31",
-      "facts": {
-        "family_monthly_gross_income_cents": 508800,
-        "household_size": 4,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": true
-    },
-    {
-      "name": "Pennsylvania household of 4 on $5,088.01 a month: not eligible",
-      "on": "2026-12-31",
-      "facts": {
-        "family_monthly_gross_income_cents": 508801,
-        "household_size": 4,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": false
-    },
-    {
-      "name": "Alaska household of 4 on $6,360 a month: eligible",
-      "on": "2026-12-31",
-      "facts": {
-        "family_monthly_gross_income_cents": 636000,
-        "household_size": 4,
-        "lives_in_alaska": true,
-        "lives_in_hawaii": false
-      },
-      "expect": true
-    },
-    {
-      "name": "Hawaii household of 2 on $3,839 a month: not eligible ($3,838)",
-      "on": "2026-12-31",
-      "facts": {
-        "family_monthly_gross_income_cents": 383900,
-        "household_size": 2,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": true
-      },
-      "expect": false
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -122,7 +76,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -136,6 +89,52 @@
         }
       },
       "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01, the day the 2026/2027 Income Eligibility Guidelines take effect (91 FR 17932). The regulation text is older; its eCFR history was not read, so no earlier version is claimed. family_monthly_gross_income_cents is the household's total current income for a month before deductions such as taxes (the notice's definition of income); current income is income received in the month before the application, or the projected yearly rate when that month does not reflect it (245.2, Current income). For yearly income, compare it with the annual guideline rule. Older records on the same subject: fr-fed-nslp-reduced-185."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania household of 4 on $5,088 a month, the guideline: eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "family_monthly_gross_income_cents": 508800,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania household of 4 on $5,088.01 a month: not eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "family_monthly_gross_income_cents": 508801,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Alaska household of 4 on $6,360 a month: eligible",
+      "on": "2026-12-31",
+      "facts": {
+        "family_monthly_gross_income_cents": 636000,
+        "household_size": 4,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Hawaii household of 2 on $3,839 a month: not eligible ($3,838)",
+      "on": "2026-12-31",
+      "facts": {
+        "family_monthly_gross_income_cents": 383900,
+        "household_size": 2,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": false
     }
   ],
   "origin": [

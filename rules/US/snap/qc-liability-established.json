@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.liability.established",
-  "former_ids": [
-    "qc.liability.established"
-  ],
   "title": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
   "statement": "Liability established: rate exceeds 105 percent of the national performance measure with 95 percent probability for the second or subsequent consecutive year",
   "program": "snap",
@@ -78,7 +75,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

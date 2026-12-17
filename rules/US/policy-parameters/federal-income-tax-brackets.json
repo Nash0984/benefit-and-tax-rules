@@ -150,9 +150,6 @@
           "url": "https://www.irs.gov/newsroom/irs-provides-tax-inflation-adjustments-for-tax-year-2024"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",
@@ -294,9 +291,6 @@
           "url": "https://www.irs.gov/filing/federal-income-tax-rates-and-brackets"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",
@@ -438,9 +432,6 @@
           "url": "https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

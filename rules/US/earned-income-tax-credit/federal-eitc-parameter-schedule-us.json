@@ -98,7 +98,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Read from IRS Revenue Procedure 2024-40, section 2.06 (jawnarch policy-parameters)",
         "verified_at": "2026-10-25"
       },

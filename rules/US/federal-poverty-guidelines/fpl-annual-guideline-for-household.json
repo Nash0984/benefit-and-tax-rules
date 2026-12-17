@@ -23,68 +23,6 @@
       "unit": "bool"
     }
   ],
-  "tests": [
-    {
-      "name": "One person in Pennsylvania",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 1,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": 1596000
-    },
-    {
-      "name": "Three people in Pennsylvania",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 3,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": 2732000
-    },
-    {
-      "name": "Eight people, the last row of the table",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 8,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": 5572000
-    },
-    {
-      "name": "Nine people adds $5,680 to the row for 8",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 9,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false
-      },
-      "expect": 6140000
-    },
-    {
-      "name": "Two people in Alaska",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 2,
-        "lives_in_alaska": true,
-        "lives_in_hawaii": false
-      },
-      "expect": 2705000
-    },
-    {
-      "name": "Four people in Hawaii",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 4,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": true
-      },
-      "expect": 3795000
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -214,7 +152,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -228,6 +165,68 @@
         }
       },
       "notes": "The HHS notice lists sizes 1 to 8; each size equals the first person plus the additional amount for each person after the first, which the guideline-for-household rule computes. The Alaska and Hawaii JSON records (fpl.annual.household-guideline.ak and .hi) hold the same 2026 figures. HHS publishes the 2027 update in January 2027. The guidelines are not defined for Puerto Rico or the other territories (same notice)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "One person in Pennsylvania",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 1596000
+    },
+    {
+      "name": "Three people in Pennsylvania",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 3,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 2732000
+    },
+    {
+      "name": "Eight people, the last row of the table",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 8,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 5572000
+    },
+    {
+      "name": "Nine people adds $5,680 to the row for 8",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 9,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false
+      },
+      "expect": 6140000
+    },
+    {
+      "name": "Two people in Alaska",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false
+      },
+      "expect": 2705000
+    },
+    {
+      "name": "Four people in Hawaii",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true
+      },
+      "expect": 3795000
     }
   ],
   "origin": [

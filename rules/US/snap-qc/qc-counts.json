@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.counts",
-  "former_ids": [
-    "qc.counts"
-  ],
   "title": "Variance counts toward the error rate",
   "description": "Ineligible always counts; otherwise only when strictly above the tolerance threshold",
   "statement": "Ineligible always counts; otherwise only when strictly above the tolerance threshold",
@@ -76,7 +73,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

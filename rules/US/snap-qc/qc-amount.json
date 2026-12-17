@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.amount",
-  "former_ids": [
-    "qc.amount"
-  ],
   "title": "Variance amount",
   "description": "Absolute difference, or the full allotment when one side is ineligible",
   "statement": "Absolute difference, or the full allotment when one side is ineligible",
@@ -135,7 +132,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

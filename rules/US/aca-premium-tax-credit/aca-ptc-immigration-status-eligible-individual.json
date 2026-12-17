@@ -4,7 +4,7 @@
   "title": "Premium tax credit: citizens, nationals and, from 2027, only listed aliens count as eligible",
   "description": "The premium tax credit counts a person who is a citizen or national, or an alien lawfully present for the whole enrollment period. From taxable year 2027 an alien must also be a lawful permanent resident, a Cuban and Haitian entrant, or a Compact of Free Association resident.",
   "statement": "For the premium tax credit, a person counts only if the person is, and is reasonably expected to be for the whole enrollment period, a citizen or national or an alien lawfully present in the United States. From taxable year 2027, an alien counts only if also a lawful permanent resident, a Cuban and Haitian entrant, or a person lawfully residing under a Compact of Free Association.",
-  "program": "aca-ptc",
+  "program": "aca-premium-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
@@ -90,7 +90,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
         "verified_at": "2026-12-11"
       },
@@ -202,7 +201,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
         "verified_at": "2026-12-11"
       },

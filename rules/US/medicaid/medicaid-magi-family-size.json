@@ -23,38 +23,6 @@
       "unit": "count"
     }
   ],
-  "tests": [
-    {
-      "name": "A parent with two children",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 3,
-        "x_is_pregnant": false,
-        "x_children_expected_to_deliver": 0
-      },
-      "expect": 3
-    },
-    {
-      "name": "A pregnant woman living alone, one baby expected",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 1,
-        "x_is_pregnant": true,
-        "x_children_expected_to_deliver": 1
-      },
-      "expect": 2
-    },
-    {
-      "name": "A pregnant woman with one child, twins expected",
-      "on": "2026-12-31",
-      "facts": {
-        "household_size": 2,
-        "x_is_pregnant": true,
-        "x_children_expected_to_deliver": 2
-      },
-      "expect": 4
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -95,7 +63,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -109,6 +76,38 @@
         }
       },
       "notes": "Starts on 2017-01-20, the last amendment of 42 CFR 435.603 in the eCFR history, as the MAGI household rules do. How others in her household count a pregnant woman (1, 2, or herself plus expected children) is a State option the same paragraph leaves to each jurisdiction; this rule covers her own family size. CHIP uses the same rule through 42 CFR 457.315."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A parent with two children",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 3,
+        "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0
+      },
+      "expect": 3
+    },
+    {
+      "name": "A pregnant woman living alone, one baby expected",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 1,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 1
+      },
+      "expect": 2
+    },
+    {
+      "name": "A pregnant woman with one child, twins expected",
+      "on": "2026-12-31",
+      "facts": {
+        "household_size": 2,
+        "x_is_pregnant": true,
+        "x_children_expected_to_deliver": 2
+      },
+      "expect": 4
     }
   ],
   "origin": [

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l25",
-  "former_ids": [
-    "snap.l25"
-  ],
   "title": "Line 25: shelter threshold carried",
   "description": "Same as line 23",
   "statement": "Same as line 23",
@@ -45,7 +42,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

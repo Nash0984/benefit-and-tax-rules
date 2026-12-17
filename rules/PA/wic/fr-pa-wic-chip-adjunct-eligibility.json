@@ -7,8 +7,8 @@
   "title": "Pennsylvania WIC CHIP Non-Adjunct Eligibility - CHIP Does Not Establish Income Eligibility",
   "statement": "CHIP enrollment alone does not make a participant or family adjunctively income eligible for Pennsylvania WIC.",
   "program": "wic",
-  "jurisdiction": "PA",
   "agency": "Pennsylvania Department of Health",
+  "jurisdiction": "PA",
   "kind": "test",
   "unit": "bool",
   "period": "none",
@@ -56,9 +56,6 @@
           "quote_sha256": "bf8217b4fa3289079d39181868fe3f31779b06905b73929bcdb8a62151a25d8e"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Replit Agent",
         "at": "2026-12-09",

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l34",
-  "former_ids": [
-    "snap.l34"
-  ],
   "title": "Line 34: allotment",
   "description": "Line 34 after the minimum benefit for 1- and 2-person households (not in an initial month) and the initial-month rule (no benefits when the allotment would be under $10)",
   "statement": "Line 34 after the minimum benefit for 1- and 2-person households (not in an initial month) and the initial-month rule (no benefits when the allotment would be under $10)",
@@ -135,7 +132,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

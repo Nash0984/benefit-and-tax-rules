@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l21",
-  "former_ids": [
-    "snap.l21"
-  ],
   "title": "Line 21: homeless shelter deduction",
   "description": "7 CFR 273.9(d)(6)(i): standard homeless shelter deduction, subtracted from net income; excludes excess shelter",
   "statement": "7 CFR 273.9(d)(6)(i): standard homeless shelter deduction, subtracted from net income; excludes excess shelter",
@@ -77,7 +74,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

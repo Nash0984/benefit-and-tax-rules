@@ -1,13 +1,13 @@
 {
   "format": "rule-record/1",
-  "id": "federal.eitc.maximum-credit",
+  "id": "federal.eitc.agi-limit.nonjoint",
   "former_ids": [
-    "federal.eitc.maximum_credit"
+    "federal.eitc.agi_limit.nonjoint"
   ],
-  "title": "EITC maximum credit by child count, tax year 2027",
-  "description": "Maximum federal EITC by qualifying-child count, in cents.",
-  "statement": "Maximum federal EITC by qualifying-child count, in cents.",
-  "program": "eitc",
+  "title": "EITC maximum AGI for nonjoint filers, tax year 2027",
+  "description": "Maximum annual adjusted gross income by qualifying-child count, in cents.",
+  "statement": "Maximum annual adjusted gross income by qualifying-child count, in cents.",
+  "program": "earned-income-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
@@ -21,10 +21,10 @@
       },
       "status": "active",
       "value": {
-        "0": 60000,
-        "1": 399500,
-        "2": 660400,
-        "3": 743000
+        "0": 1764000,
+        "1": 4656000,
+        "2": 5291800,
+        "3": 5683800
       },
       "legal_basis": [
         {
@@ -47,7 +47,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -56,7 +55,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum credit by child count, tax year 2023",
+      "title": "EITC maximum AGI for nonjoint filers, tax year 2023",
       "notes": "Applies only to tax year 2023. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -66,10 +65,10 @@
       },
       "status": "active",
       "value": {
-        "0": 63200,
-        "1": 421300,
-        "2": 696000,
-        "3": 783000
+        "0": 1859100,
+        "1": 4908400,
+        "2": 5576800,
+        "3": 5989900
       },
       "legal_basis": [
         {
@@ -92,7 +91,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -101,7 +99,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum credit by child count, tax year 2024",
+      "title": "EITC maximum AGI for nonjoint filers, tax year 2024",
       "notes": "Applies only to tax year 2024. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -111,10 +109,10 @@
       },
       "status": "active",
       "value": {
-        "0": 64900,
-        "1": 432800,
-        "2": 715200,
-        "3": 804600
+        "0": 1910400,
+        "1": 5043400,
+        "2": 5731000,
+        "3": 6155500
       },
       "legal_basis": [
         {
@@ -137,7 +135,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -146,7 +143,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum credit by child count, tax year 2025",
+      "title": "EITC maximum AGI for nonjoint filers, tax year 2025",
       "notes": "Applies only to tax year 2025. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -156,10 +153,10 @@
       },
       "status": "active",
       "value": {
-        "0": 66400,
-        "1": 442700,
-        "2": 731600,
-        "3": 823100
+        "0": 1954000,
+        "1": 5159300,
+        "2": 5862900,
+        "3": 6297400
       },
       "legal_basis": [
         {
@@ -182,7 +179,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -191,7 +187,7 @@
         "at": "2026-12-04",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum credit by child count, tax year 2026",
+      "title": "EITC maximum AGI for nonjoint filers, tax year 2026",
       "notes": "Applies only to tax year 2026. This source version is kept separate from any dataset compilation or rule year."
     },
     {
@@ -201,10 +197,10 @@
       },
       "status": "active",
       "value": {
-        "0": 68500,
-        "1": 457300,
-        "2": 755200,
-        "3": 849600
+        "0": 2016400,
+        "1": 5327700,
+        "2": 6051900,
+        "3": 6500200
       },
       "legal_basis": [
         {
@@ -227,7 +223,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-05"
       },
@@ -236,7 +231,7 @@
         "at": "2026-12-05",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "EITC maximum credit by child count, tax year 2027",
+      "title": "EITC maximum AGI for nonjoint filers, tax year 2027",
       "notes": "Applies only to tax year 2027. This source version is kept separate from any dataset compilation or rule year."
     }
   ],
@@ -245,31 +240,31 @@
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 3, id federal.eitc.maximum_credit"
+      "locator": "record 0, id federal.eitc.agi_limit.nonjoint"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 8, id federal.eitc.maximum_credit"
+      "locator": "record 5, id federal.eitc.agi_limit.nonjoint"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 13, id federal.eitc.maximum_credit"
+      "locator": "record 10, id federal.eitc.agi_limit.nonjoint"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 18, id federal.eitc.maximum_credit"
+      "locator": "record 15, id federal.eitc.agi_limit.nonjoint"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/federal-eitc.json",
-      "locator": "record 23, id federal.eitc.maximum_credit"
+      "locator": "record 20, id federal.eitc.agi_limit.nonjoint"
     },
     {
       "repository": "Internal Revenue Service",

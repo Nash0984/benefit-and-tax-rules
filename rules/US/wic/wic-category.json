@@ -31,140 +31,6 @@
       "unit": "count"
     }
   ],
-  "tests": [
-    {
-      "name": "A pregnant woman",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": true,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": false,
-        "x_months_since_pregnancy_ended": 0,
-        "x_age_in_months": 360
-      },
-      "expect": "pregnant"
-    },
-    {
-      "name": "A woman breastfeeding 8 months after giving birth",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": true,
-        "x_pregnancy_ended": true,
-        "x_months_since_pregnancy_ended": 8,
-        "x_age_in_months": 360
-      },
-      "expect": "breastfeeding"
-    },
-    {
-      "name": "A woman breastfeeding 2 months after giving birth counts as breastfeeding",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": true,
-        "x_pregnancy_ended": true,
-        "x_months_since_pregnancy_ended": 2,
-        "x_age_in_months": 360
-      },
-      "expect": "breastfeeding"
-    },
-    {
-      "name": "A woman still breastfeeding 12 months after giving birth is past one year",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": true,
-        "x_pregnancy_ended": true,
-        "x_months_since_pregnancy_ended": 12,
-        "x_age_in_months": 360
-      },
-      "expect": "none"
-    },
-    {
-      "name": "A woman not breastfeeding 5 months after the pregnancy ended",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": true,
-        "x_months_since_pregnancy_ended": 5,
-        "x_age_in_months": 360
-      },
-      "expect": "postpartum"
-    },
-    {
-      "name": "A woman not breastfeeding 6 months after the pregnancy ended",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": true,
-        "x_months_since_pregnancy_ended": 6,
-        "x_age_in_months": 360
-      },
-      "expect": "none"
-    },
-    {
-      "name": "A baby 11 months old",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": false,
-        "x_months_since_pregnancy_ended": 0,
-        "x_age_in_months": 11
-      },
-      "expect": "infant"
-    },
-    {
-      "name": "A child who just turned 1",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": false,
-        "x_months_since_pregnancy_ended": 0,
-        "x_age_in_months": 12
-      },
-      "expect": "child"
-    },
-    {
-      "name": "A child 4 years and 11 months old",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": false,
-        "x_months_since_pregnancy_ended": 0,
-        "x_age_in_months": 59
-      },
-      "expect": "child"
-    },
-    {
-      "name": "A child who just turned 5",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": false,
-        "x_months_since_pregnancy_ended": 0,
-        "x_age_in_months": 60
-      },
-      "expect": "none"
-    },
-    {
-      "name": "An adult who is not pregnant and was not pregnant recently",
-      "on": "2026-12-31",
-      "facts": {
-        "x_is_pregnant": false,
-        "x_is_breastfeeding": false,
-        "x_pregnancy_ended": false,
-        "x_months_since_pregnancy_ended": 0,
-        "x_age_in_months": 360
-      },
-      "expect": "none"
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -337,7 +203,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -351,6 +216,140 @@
         }
       },
       "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-07-01, the day the 2026/2027 WIC income eligibility guidelines take effect (91 FR 23050). The regulation text is older; its eCFR history was not read, so no earlier version is claimed. Months are whole months: x_months_since_pregnancy_ended counts full months since the baby was born or the pregnancy ended, and x_age_in_months counts full months since birth. \"Up to one year postpartum\" is read as under 12 full months and \"up to six months after termination of pregnancy\" as under 6 full months; a postpartum woman's certification still runs to the last day of the sixth month (246.7(g)(1)(ii)). A woman breastfeeding in her first 6 months is both breastfeeding and postpartum; this rule names breastfeeding. Being in a category is one of three tests in 246.7(c)(1): residence, income (wic.income-eligibility) and nutritional risk (246.7(e)), which a WIC competent professional authority decides. Older records on the same subject: workbook.policy-snapshot.wic-category.us."
+    }
+  ],
+  "tests": [
+    {
+      "name": "A pregnant woman",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": true,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 360
+      },
+      "expect": "pregnant"
+    },
+    {
+      "name": "A woman breastfeeding 8 months after giving birth",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": true,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 8,
+        "x_age_in_months": 360
+      },
+      "expect": "breastfeeding"
+    },
+    {
+      "name": "A woman breastfeeding 2 months after giving birth counts as breastfeeding",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": true,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 2,
+        "x_age_in_months": 360
+      },
+      "expect": "breastfeeding"
+    },
+    {
+      "name": "A woman still breastfeeding 12 months after giving birth is past one year",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": true,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 12,
+        "x_age_in_months": 360
+      },
+      "expect": "none"
+    },
+    {
+      "name": "A woman not breastfeeding 5 months after the pregnancy ended",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 5,
+        "x_age_in_months": 360
+      },
+      "expect": "postpartum"
+    },
+    {
+      "name": "A woman not breastfeeding 6 months after the pregnancy ended",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": true,
+        "x_months_since_pregnancy_ended": 6,
+        "x_age_in_months": 360
+      },
+      "expect": "none"
+    },
+    {
+      "name": "A baby 11 months old",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 11
+      },
+      "expect": "infant"
+    },
+    {
+      "name": "A child who just turned 1",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 12
+      },
+      "expect": "child"
+    },
+    {
+      "name": "A child 4 years and 11 months old",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 59
+      },
+      "expect": "child"
+    },
+    {
+      "name": "A child who just turned 5",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 60
+      },
+      "expect": "none"
+    },
+    {
+      "name": "An adult who is not pregnant and was not pregnant recently",
+      "on": "2026-12-31",
+      "facts": {
+        "x_is_pregnant": false,
+        "x_is_breastfeeding": false,
+        "x_pregnancy_ended": false,
+        "x_months_since_pregnancy_ended": 0,
+        "x_age_in_months": 360
+      },
+      "expect": "none"
     }
   ],
   "origin": [

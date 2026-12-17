@@ -19,7 +19,6 @@ const makeRule = (id, version, extra = {}) => ({
     effective: { from: '2025-01-01' },
     status: 'active',
     legal_basis: [{ citation: 'Test Cite', role: 'sets', url: 'https://example.gov/cite' }],
-    evidence: { tier: 2 },
     change: { by: 'test', at: '2025-01-01', reason: 'test' },
     ...version,
   }],

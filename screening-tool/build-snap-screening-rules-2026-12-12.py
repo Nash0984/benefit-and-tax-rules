@@ -61,7 +61,7 @@ def basis(citation, url, locator, quote, role='sets'):
 def change(reason=REASON): return {'by': BY, 'at': TODAY, 'reason': reason, 'ai_drafted': AI}
 
 
-EVID = {'tier': 0, 'verified_by': ACTIVE, 'verified_at': TODAY}
+EVID = {'verified_by': ACTIVE, 'verified_at': TODAY}
 
 
 def f(x): return {'fact': x}

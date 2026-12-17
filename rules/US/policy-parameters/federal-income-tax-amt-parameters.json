@@ -48,9 +48,6 @@
           "url": "https://www.irs.gov/pub/irs-drop/rp-24-40.pdf"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

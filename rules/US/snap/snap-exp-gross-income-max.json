@@ -37,7 +37,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -54,20 +53,20 @@
       "notes": "Start date: the earliest date proven by a stored source; see the citation. "
     }
   ],
-  "origin": [
-    {
-      "repository": "Nash0984/qc_platform",
-      "commit": "e2b2e7e7",
-      "path": "settings/rules/snap-eligibility.json",
-      "locator": "record 36, id snap.exp.gross_income_max"
-    }
-  ],
   "tests": [
     {
       "name": "$150",
       "on": "2026-12-12",
       "facts": {},
       "expect": 15000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 36, id snap.exp.gross_income_max"
     }
   ]
 }

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l27",
-  "former_ids": [
-    "snap.l27"
-  ],
   "title": "Line 27: shelter cap",
   "description": "Maximum excess shelter deduction",
   "statement": "Maximum excess shelter deduction",
@@ -45,7 +42,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

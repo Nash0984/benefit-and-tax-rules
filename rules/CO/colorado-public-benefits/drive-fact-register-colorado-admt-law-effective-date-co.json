@@ -1,13 +1,14 @@
 {
   "format": "rule-record/1",
-  "id": "drive.fact-register.colorado-admt-law-effective-date.us",
+  "id": "drive.fact-register.colorado-admt-law-effective-date.co",
   "former_ids": [
-    "drive.fact_register.colorado_admt_law_effective_date.us"
+    "drive.fact_register.colorado_admt_law_effective_date.us",
+    "drive.fact-register.colorado-admt-law-effective-date.us"
   ],
   "title": "Colorado ADMT law effective date",
   "statement": "Colorado ADMT law effective date",
   "program": "colorado-public-benefits",
-  "jurisdiction": "US",
+  "jurisdiction": "CO",
   "kind": "parameter",
   "unit": "text",
   "period": "none",
@@ -29,7 +30,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
         "verified_at": "2026-12-06"
       },

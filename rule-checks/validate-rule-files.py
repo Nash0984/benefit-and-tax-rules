@@ -29,6 +29,29 @@ from jsonschema import Draft202012Validator
 
 ROOT = Path(__file__).resolve().parent.parent
 
+TOP_LEVEL_KEY_ORDER = (
+    'format',
+    'id',
+    'former_ids',
+    'title',
+    'description',
+    'statement',
+    'program',
+    'agency',
+    'jurisdiction',
+    'kind',
+    'unit',
+    'period',
+    'inputs',
+    'authority',
+    'bounded_by',
+    'limit',
+    'versions',
+    'tests',
+    'origin',
+)
+TOP_LEVEL_KEY_RANK = {key: idx for idx, key in enumerate(TOP_LEVEL_KEY_ORDER)}
+
 
 def _normalize_fact_name(name: str) -> str:
     return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name).lower().replace('_', '')
@@ -58,6 +81,15 @@ def main() -> int:
         counts['rules'] += 1
         for error in validator.iter_errors(rule):
             problems.append(f'{where}: {"/".join(map(str, error.path)) or "(top)"}: {error.message}')
+        actual_keys = list(rule.keys())
+        expected_keys = sorted(actual_keys, key=lambda k: TOP_LEVEL_KEY_RANK.get(k, len(TOP_LEVEL_KEY_ORDER)))
+        if actual_keys != expected_keys:
+            problems.append(f'{where}: top-level keys are out of standard order ({actual_keys} != {expected_keys})')
+        if 'former_ids' in rule:
+            if not rule['former_ids']:
+                problems.append(f'{where}: former_ids must be omitted when empty')
+            if rule.get('id') in rule['former_ids']:
+                problems.append(f'{where}: former_ids must not include the rule\'s own id ({rule.get("id")})')
         if where.startswith('rules/'):
             _, juris, program, _ = where.split('/')
             if rule.get('jurisdiction') != juris or rule.get('program') != program:
@@ -83,6 +115,12 @@ def main() -> int:
         active = []
         for v in rule.get('versions', []):
             counts['versions'] += 1
+            ev = v.get('evidence')
+            if isinstance(ev, dict):
+                if 'tier' in ev:
+                    problems.append(f'{where}: deprecated evidence.tier is not allowed')
+                if not ev:
+                    problems.append(f'{where}: evidence must be omitted when empty')
             basis = v.get('legal_basis', [])
             has_citation = any(isinstance(b.get('citation'), str) and b['citation'].strip() for b in basis)
             if v.get('status') == 'active' and not has_citation:

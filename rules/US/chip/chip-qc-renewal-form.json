@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "chip.qc.renewal.form",
-  "former_ids": [
-    "chip.qc.renewal.form"
-  ],
   "title": "Separate CHIP renewal form and response window",
   "statement": "Separate CHIP renewal form and response window",
   "program": "chip",
@@ -93,7 +90,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

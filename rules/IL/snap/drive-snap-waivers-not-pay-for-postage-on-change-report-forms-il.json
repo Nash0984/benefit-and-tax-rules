@@ -26,9 +26,6 @@
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/SNAP-CertificationWaivers-Oct2026.xlsx"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Imported",
         "at": "2026-12-06",

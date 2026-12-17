@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l13",
-  "former_ids": [
-    "snap.l13"
-  ],
   "title": "Line 13: standard deduction",
   "description": "Standard deduction for the household size (6 or more share one amount)",
   "statement": "Standard deduction for the household size (6 or more share one amount)",
@@ -50,7 +47,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

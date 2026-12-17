@@ -15,56 +15,6 @@
       "unit": "code"
     }
   ],
-  "tests": [
-    {
-      "name": "48 States, DC and Indian Tribal Organizations in the contiguous States: $120",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_benefit_area": "contiguous"
-      },
-      "expect": 12000
-    },
-    {
-      "name": "Urban Alaska: $162",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_benefit_area": "alaska-urban"
-      },
-      "expect": 16200
-    },
-    {
-      "name": "Rural 1 Alaska: $207",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_benefit_area": "alaska-rural-1"
-      },
-      "expect": 20700
-    },
-    {
-      "name": "Rural 2 Alaska: $252",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_benefit_area": "alaska-rural-2"
-      },
-      "expect": 25200
-    },
-    {
-      "name": "Hawaii: $189",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_benefit_area": "hawaii"
-      },
-      "expect": 18900
-    },
-    {
-      "name": "Guam, American Samoa, Puerto Rico, the U.S. Virgin Islands and the Northern Mariana Islands: $180",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_benefit_area": "territories"
-      },
-      "expect": 18000
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -140,7 +90,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -154,6 +103,56 @@
         }
       },
       "notes": "summer_ebt_benefit_area is one of: contiguous (the 48 States, DC and Indian Tribal Organizations in the contiguous States), alaska-urban, alaska-rural-1, alaska-rural-2, hawaii, territories (Guam, American Samoa, Puerto Rico, the U.S. Virgin Islands and the Northern Mariana Islands). The notice does not say which places in Alaska are urban, rural 1 or rural 2. Any other code gives 0. In effect for calendar year 2026, so for summer 2026; FNS had not published the 2027 levels when read. Older records with the same figures: drive.fact-register.summer-ebt-benefit-48-states-dc-and-itos.us and the drive fact register records for AK, HI, GU, AS, PR, VI and MP. The notice's summer totals equal three times the monthly levels, and every agency must issue the full three months (292.15(e)(4)). Older records on the same subject: workbook.qc-policy-thresholds.sebt.standard-benefit-cents.us."
+    }
+  ],
+  "tests": [
+    {
+      "name": "48 States, DC and Indian Tribal Organizations in the contiguous States: $120",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_benefit_area": "contiguous"
+      },
+      "expect": 12000
+    },
+    {
+      "name": "Urban Alaska: $162",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_benefit_area": "alaska-urban"
+      },
+      "expect": 16200
+    },
+    {
+      "name": "Rural 1 Alaska: $207",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_benefit_area": "alaska-rural-1"
+      },
+      "expect": 20700
+    },
+    {
+      "name": "Rural 2 Alaska: $252",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_benefit_area": "alaska-rural-2"
+      },
+      "expect": 25200
+    },
+    {
+      "name": "Hawaii: $189",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_benefit_area": "hawaii"
+      },
+      "expect": 18900
+    },
+    {
+      "name": "Guam, American Samoa, Puerto Rico, the U.S. Virgin Islands and the Northern Mariana Islands: $180",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_benefit_area": "territories"
+      },
+      "expect": 18000
     }
   ],
   "origin": [

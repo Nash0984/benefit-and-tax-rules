@@ -12,7 +12,7 @@ A rule lives under the jurisdiction that issues it, then its program: `rules/<ju
 |---|---|
 | `format` | Always `"rule-record/1"`, so a reader knows which version of this spec the file follows |
 | `id` | The rule's permanent name, such as `snap.gross-income-limit.household-of-1`. An id is never reused for another purpose, and one file holds it across every jurisdiction folder, because the engine finds a rule by its id alone. A jurisdiction's copy of a rule ends in its code in lower case, such as `snap.state.sua.ca` |
-| `former_ids` | Ids the rule had before, kept so old references can be traced. A former id is never another rule's id |
+| `former_ids` | Ids the rule had before, kept so old references can be traced. A former id is never another rule's id, never repeats the rule's own `id`, and the field is omitted when empty |
 | `title`, `description` | Plain-language name and one or two sentences on what the rule does |
 | `statement` | The rule in plain words, as a person would say it: the plain-language form of section 3 |
 | `program` | A code from `catalogs/programs.json`, named with the words the regulations use |
@@ -26,6 +26,8 @@ A rule lives under the jurisdiction that issues it, then its program: `rules/<ju
 | `versions` | The dated history (section 2) |
 | `tests` | Worked examples (section 5) |
 | `origin` | Every place this rule was found before it moved here: repository, commit, file and row |
+
+Top-level keys appear in the standard order listed above (`format`, `id`, `former_ids`, `title`, `description`, `statement`, `program`, `agency`, `jurisdiction`, `kind`, `unit`, `period`, `inputs`, `authority`, `bounded_by`, `limit`, `versions`, `tests`, `origin`), with optional fields omitted when unused. `rule-checks/validate-rule-files.py` enforces this key order, rejects self-referential or empty `former_ids`, and rejects legacy `evidence.tier` fields.
 
 ## 2. Each version carries its own law
 

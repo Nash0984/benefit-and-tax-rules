@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "chip.qc.renewal.income.fcep",
-  "former_ids": [
-    "chip.qc.renewal.income.fcep"
-  ],
   "title": "From conception to end of pregnancy — published CHIP income screen",
   "statement": "From conception to end of pregnancy — published CHIP income screen",
   "program": "chip",
@@ -69,7 +66,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

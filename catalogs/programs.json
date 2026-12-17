@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 104,
+  "count": 100,
   "programs": [
     {
       "id": "aca-marketplace",
@@ -11,14 +11,7 @@
     },
     {
       "id": "aca-premium-tax-credit",
-      "ruleCount": 12,
-      "jurisdictions": [
-        "US"
-      ]
-    },
-    {
-      "id": "aca-ptc",
-      "ruleCount": 10,
+      "ruleCount": 22,
       "jurisdictions": [
         "US"
       ]
@@ -60,14 +53,7 @@
     },
     {
       "id": "american-opportunity-tax-credit",
-      "ruleCount": 13,
-      "jurisdictions": [
-        "US"
-      ]
-    },
-    {
-      "id": "aotc",
-      "ruleCount": 2,
+      "ruleCount": 15,
       "jurisdictions": [
         "US"
       ]
@@ -271,7 +257,7 @@
       "id": "colorado-public-benefits",
       "ruleCount": 1,
       "jurisdictions": [
-        "US"
+        "CO"
       ]
     },
     {
@@ -344,7 +330,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 478,
+      "ruleCount": 485,
       "jurisdictions": [
         "CA",
         "CO",
@@ -386,13 +372,6 @@
     {
       "id": "education-credit",
       "ruleCount": 5,
-      "jurisdictions": [
-        "US"
-      ]
-    },
-    {
-      "id": "eitc",
-      "ruleCount": 7,
       "jurisdictions": [
         "US"
       ]
@@ -614,7 +593,7 @@
     },
     {
       "id": "lifetime-learning-credit",
-      "ruleCount": 9,
+      "ruleCount": 11,
       "jurisdictions": [
         "US"
       ]
@@ -678,13 +657,6 @@
         "WI",
         "WV",
         "WY"
-      ]
-    },
-    {
-      "id": "llc",
-      "ruleCount": 2,
-      "jurisdictions": [
-        "US"
       ]
     },
     {
@@ -825,7 +797,7 @@
       "id": "philadelphia-city-program",
       "ruleCount": 5,
       "jurisdictions": [
-        "US"
+        "PHL"
       ]
     },
     {

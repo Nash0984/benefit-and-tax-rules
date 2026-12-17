@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "chip.qc.renewal.continuation",
-  "former_ids": [
-    "chip.qc.renewal.continuation"
-  ],
   "title": "Separate CHIP option to continue enrollment while termination review is pending",
   "statement": "Separate CHIP option to continue enrollment while termination review is pending",
   "program": "chip",
@@ -63,7 +60,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

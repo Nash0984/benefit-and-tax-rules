@@ -79,9 +79,6 @@
           "document_sha256": "5653ce7d467b115b01a13f0868b01495b42e656afc1ec9a4148bf94127ada88c"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Imported",
         "at": "2026-12-06",

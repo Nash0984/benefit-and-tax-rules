@@ -31,104 +31,6 @@
       "unit": "code"
     }
   ],
-  "tests": [
-    {
-      "name": "Pennsylvania, 4 people, $77,809: at 60 percent of SMI",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 7780900,
-        "household_size": 4,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "PA"
-      },
-      "expect": true
-    },
-    {
-      "name": "Pennsylvania, 4 people, $77,809.01 fails",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 7780901,
-        "household_size": 4,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "PA"
-      },
-      "expect": false
-    },
-    {
-      "name": "Mississippi, 7 people, $75,060: 150 percent of the guideline ($50,040) is above 60 percent of SMI ($72,920)",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 7506000,
-        "household_size": 7,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "MS"
-      },
-      "expect": true
-    },
-    {
-      "name": "Mississippi, 7 people, $75,060.01 fails",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 7506001,
-        "household_size": 7,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "MS"
-      },
-      "expect": false
-    },
-    {
-      "name": "Alaska, 1 person, $43,444 passes at 60 percent of SMI",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 4344400,
-        "household_size": 1,
-        "lives_in_alaska": true,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "AK"
-      },
-      "expect": true
-    },
-    {
-      "name": "Hawaii, 2 people, $56,493 fails ($56,492)",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 5649300,
-        "household_size": 2,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": true,
-        "jurisdiction_code": "HI"
-      },
-      "expect": false
-    },
-    {
-      "name": "Ohio, 13 people, $126,180: 150 percent of the guideline ($84,120) is above 60 percent of SMI for 13 ($108,149)",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 12618000,
-        "household_size": 13,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "OH"
-      },
-      "expect": true
-    },
-    {
-      "name": "Ohio, 13 people, $126,180.01 fails",
-      "on": "2026-12-31",
-      "facts": {
-        "household_yearly_income_cents": 12618001,
-        "household_size": 13,
-        "lives_in_alaska": false,
-        "lives_in_hawaii": false,
-        "jurisdiction_code": "OH"
-      },
-      "expect": false
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -242,7 +144,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -256,6 +157,104 @@
         }
       },
       "notes": "Income is yearly household income; the statute does not define income, and most grant recipients count gross income (IM 2026-01). For monthly income, multiply by 12 or use the period the State's plan names. lives_in_alaska and lives_in_hawaii must agree with jurisdiction_code; they choose the HHS poverty guideline table (fpl.annual.guideline-for-household). Covers the 50 States and DC: HHS issues no poverty guidelines for the territories, and the poverty guideline side here uses the 48 States figures, so a territory result is not reliable. Starts on 2026-10-01, when the FY2027 State median income figures and the 2026 poverty guidelines became mandatory for LIHEAP. Income at the limit passes (\"do not exceed\"). Most States use a limit under this maximum; their own limits are separate rules. Older records on the same subject: fr-fed-liheap-income-150, ontology.liheap-income-limit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, 4 people, $77,809: at 60 percent of SMI",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 7780900,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "PA"
+      },
+      "expect": true
+    },
+    {
+      "name": "Pennsylvania, 4 people, $77,809.01 fails",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 7780901,
+        "household_size": 4,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "PA"
+      },
+      "expect": false
+    },
+    {
+      "name": "Mississippi, 7 people, $75,060: 150 percent of the guideline ($50,040) is above 60 percent of SMI ($72,920)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 7506000,
+        "household_size": 7,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "MS"
+      },
+      "expect": true
+    },
+    {
+      "name": "Mississippi, 7 people, $75,060.01 fails",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 7506001,
+        "household_size": 7,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "MS"
+      },
+      "expect": false
+    },
+    {
+      "name": "Alaska, 1 person, $43,444 passes at 60 percent of SMI",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 4344400,
+        "household_size": 1,
+        "lives_in_alaska": true,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "AK"
+      },
+      "expect": true
+    },
+    {
+      "name": "Hawaii, 2 people, $56,493 fails ($56,492)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 5649300,
+        "household_size": 2,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": true,
+        "jurisdiction_code": "HI"
+      },
+      "expect": false
+    },
+    {
+      "name": "Ohio, 13 people, $126,180: 150 percent of the guideline ($84,120) is above 60 percent of SMI for 13 ($108,149)",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 12618000,
+        "household_size": 13,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "OH"
+      },
+      "expect": true
+    },
+    {
+      "name": "Ohio, 13 people, $126,180.01 fails",
+      "on": "2026-12-31",
+      "facts": {
+        "household_yearly_income_cents": 12618001,
+        "household_size": 13,
+        "lives_in_alaska": false,
+        "lives_in_hawaii": false,
+        "jurisdiction_code": "OH"
+      },
+      "expect": false
     }
   ],
   "origin": [

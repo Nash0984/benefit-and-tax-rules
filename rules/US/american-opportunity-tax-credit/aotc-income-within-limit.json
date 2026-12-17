@@ -1,13 +1,13 @@
 {
   "format": "rule-record/1",
-  "id": "llc.income-within-limit",
+  "id": "aotc.income-within-limit",
   "former_ids": [
-    "llc.income_within_limit"
+    "aotc.income_within_limit"
   ],
-  "title": "Lifetime Learning Credit filing status and income limit",
-  "description": "Checks permitted filing status and the tax-year-specific upper income boundary; does not decide full credit eligibility or calculate credit amount.",
-  "statement": "Checks permitted filing status and the tax-year-specific upper income boundary; does not decide full credit eligibility or calculate credit amount.",
-  "program": "llc",
+  "title": "AOTC filing status and income limit",
+  "description": "Checks permitted filing status and the tax-year-specific upper income boundary; does not decide full AOTC eligibility or calculate credit amount.",
+  "statement": "Checks permitted filing status and the tax-year-specific upper income boundary; does not decide full AOTC eligibility or calculate credit amount.",
+  "program": "american-opportunity-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
@@ -127,7 +127,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
         "verified_at": "2026-12-05"
       },
@@ -136,7 +135,7 @@
         "at": "2026-12-05",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "Lifetime Learning Credit filing status and income limit",
+      "title": "AOTC filing status and income limit",
       "notes": "Applies only to the income-limit element. Married filing separately is excluded; single, head of household, and qualifying surviving spouse use the non-joint threshold. The upper boundary is exclusive."
     },
     {
@@ -242,7 +241,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05 (owner's instruction in session); text read from irs.gov 2026-12-05",
         "verified_at": "2026-12-05"
       },
@@ -251,7 +249,7 @@
         "at": "2026-12-05",
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
-      "title": "Lifetime Learning Credit filing status and income limit",
+      "title": "AOTC filing status and income limit",
       "notes": "Applies only to the income-limit element. Married filing separately is excluded; single, head of household, and qualifying surviving spouse use the non-joint threshold. The upper boundary is exclusive."
     }
   ],
@@ -260,18 +258,18 @@
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/education-credits.json",
-      "locator": "record 12, id llc.income_within_limit"
+      "locator": "record 8, id aotc.income_within_limit"
     },
     {
       "repository": "Nash0984/qc_platform",
       "commit": "e2b2e7e7",
       "path": "settings/rules/education-credits.json",
-      "locator": "record 14, id llc.income_within_limit"
+      "locator": "record 10, id aotc.income_within_limit"
     },
     {
       "repository": "Nash0984/jawnarch",
       "path": "seedEducationCreditConfig",
-      "locator": "artifacts/jawn-iee/source/api/db/seeds/seedEducationCreditConfig.ts#ROWS[TY2024]"
+      "locator": "artifacts/jawn-iee/source/api/db/seeds/seedEducationCreditConfig.ts#ROWS[TY2024]; IRS Form 8863 Instructions (2024), Part I"
     },
     {
       "repository": "Nash0984/jawnarch",

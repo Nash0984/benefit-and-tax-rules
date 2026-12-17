@@ -97,9 +97,6 @@
           "url": "https://www.ecfr.gov/current/title-42/part-457/section-457.310"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo axiom import",
         "at": "2026-12-13",

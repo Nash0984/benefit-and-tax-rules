@@ -4,7 +4,7 @@
   "title": "Earned income tax credit: no nonresident alien filer, and a Social Security number for the filer and spouse",
   "description": "A nonresident alien for any part of the year is not an eligible individual unless treated as a resident by election, and the filer and any spouse must include a qualifying Social Security number on the return.",
   "statement": "The earned income tax credit is not allowed to a person who was a nonresident alien for any part of the year unless an election under section 6013(g) or (h) treats the person as a resident. The filer, and the spouse if married, must include on the return a Social Security number issued by the Social Security Administration on or before the due date and not issued for non-work purposes.",
-  "program": "eitc",
+  "program": "earned-income-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
@@ -150,7 +150,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
         "verified_at": "2026-12-11"
       },

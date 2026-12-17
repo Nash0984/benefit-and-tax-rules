@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "medicaid.qc.renewal.notice",
-  "former_ids": [
-    "medicaid.qc.renewal.notice"
-  ],
   "title": "Standard Medicaid termination notice",
   "statement": "Standard Medicaid termination notice",
   "program": "medicaid",
@@ -102,7 +99,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

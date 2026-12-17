@@ -29,7 +29,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Primary-source figure verification (tax-benefits-policy-system migration 016)",
         "verified_at": "2026-12-12"
       },
@@ -58,7 +57,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Primary-source figure verification (tax-benefits-policy-system migration 016)",
         "verified_at": "2026-12-12"
       },
@@ -69,6 +67,20 @@
       },
       "title": "TX medicaid_parent_caretaker_limit_cents (two_parent_hh:8)",
       "notes": "Corrected 2026-12-12 to Two Parents column of Texas Works Handbook C-131.2 ($447/mo)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "FY2026 TX TP 08 two-parent limit for family of 8 is $447",
+      "on": "2026-03-01",
+      "facts": {},
+      "expect": 44700
+    },
+    {
+      "name": "FY2027 TX TP 08 two-parent limit for family of 8 is $447",
+      "on": "2026-11-01",
+      "facts": {},
+      "expect": 44700
     }
   ],
   "origin": [
@@ -98,20 +110,6 @@
       "repository": "Nash0984/tax-benefits-policy-system",
       "path": "migrations/016_engine_figure_corrections.sql",
       "locator": "TX TP 08 two_parent_hh:8 $447 (FY2026 & FY2027)"
-    }
-  ],
-  "tests": [
-    {
-      "name": "FY2026 TX TP 08 two-parent limit for family of 8 is $447",
-      "on": "2026-03-01",
-      "facts": {},
-      "expect": 44700
-    },
-    {
-      "name": "FY2027 TX TP 08 two-parent limit for family of 8 is $447",
-      "on": "2026-11-01",
-      "facts": {},
-      "expect": 44700
     }
   ]
 }

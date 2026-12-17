@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.eligible",
-  "former_ids": [
-    "snap.eligible"
-  ],
   "title": "Household is eligible",
   "description": "Passes the gross and net tests, and a household of 3 or more has an allotment above zero",
   "statement": "Passes the gross and net tests, and a household of 3 or more has an allotment above zero",
@@ -103,7 +100,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },
@@ -120,9 +116,18 @@
       "name": "Four-person household passes the federal financial worksheet",
       "on": "2026-03-01",
       "facts": {
-        "hh": 4, "earned": 200000, "unearned": 0, "cat": false, "ed": false,
-        "depcare": 0, "child": 0, "medical": 0, "rent": 80000, "util": 0,
-        "homeless": false, "homeless_actual": false
+        "hh": 4,
+        "earned": 200000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 80000,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false
       },
       "expect": true
     },
@@ -130,9 +135,18 @@
       "name": "Four-person household above the gross income limit fails",
       "on": "2026-03-01",
       "facts": {
-        "hh": 4, "earned": 450000, "unearned": 0, "cat": false, "ed": false,
-        "depcare": 0, "child": 0, "medical": 0, "rent": 80000, "util": 0,
-        "homeless": false, "homeless_actual": false
+        "hh": 4,
+        "earned": 450000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 80000,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false
       },
       "expect": false
     }

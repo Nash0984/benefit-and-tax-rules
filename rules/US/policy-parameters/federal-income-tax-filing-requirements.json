@@ -38,9 +38,6 @@
           "url": "https://www.irs.gov/publications/p501#en_US_2025_publink1000270109"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

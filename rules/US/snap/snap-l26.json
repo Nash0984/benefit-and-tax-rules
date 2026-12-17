@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l26",
-  "former_ids": [
-    "snap.l26"
-  ],
   "title": "Line 26: excess shelter costs",
   "description": "Line 24 minus line 25, not below zero",
   "statement": "Line 24 minus line 25, not below zero",
@@ -59,7 +56,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

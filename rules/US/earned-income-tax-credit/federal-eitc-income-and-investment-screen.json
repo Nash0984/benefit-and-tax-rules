@@ -7,7 +7,7 @@
   "title": "EITC income and investment limits, tax year 2027",
   "description": "Checks only the IRS adjusted-gross-income and investment-income limits. It does not decide full EITC eligibility or calculate the credit.",
   "statement": "Checks only the IRS adjusted-gross-income and investment-income limits. It does not decide full EITC eligibility or calculate the credit.",
-  "program": "eitc",
+  "program": "earned-income-tax-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "test",
@@ -118,7 +118,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -216,7 +215,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -314,7 +312,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -412,7 +409,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-04"
       },
@@ -510,7 +506,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-12-05",
         "verified_at": "2026-12-05"
       },

@@ -15,24 +15,6 @@
       "unit": "bool"
     }
   ],
-  "tests": [
-    {
-      "name": "An agency with an approved plan for summer 2026: takes part",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_agency_has_approved_plan_for_the_summer": true
-      },
-      "expect": true
-    },
-    {
-      "name": "An agency with no approved plan for summer 2026: does not take part",
-      "on": "2026-07-01",
-      "facts": {
-        "summer_ebt_agency_has_approved_plan_for_the_summer": false
-      },
-      "expect": false
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -74,7 +56,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -88,6 +69,24 @@
         }
       },
       "notes": "eCFR text \"up to date as of 12/09/2026\", read 2026-12-12. Starts on 2026-01-01, the first summer whose participating agencies FNS's page lists; the regulation is older and its eCFR history was not read. FNS shows which States, territories and Tribal Nations take part only as a colored map, with no list in the page text; the only names in the text are the five Oklahoma Tribal Nations that issue benefits on Tribal land (Cherokee Nation, Chickasaw Nation, Choctaw Nation of Oklahoma, Muscogee (Creek) Nation and Otoe-Missouria Tribe). So no rule lists the participating jurisdictions for 2026 or 2027, and the person running the screen sets the fact. FNS had published nothing for summer 2027 when read. Older records read from the map: drive.fact-register.summer-ebt-jurisdictions-participating-in-summer-2026.us and the 2027 record."
+    }
+  ],
+  "tests": [
+    {
+      "name": "An agency with an approved plan for summer 2026: takes part",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_agency_has_approved_plan_for_the_summer": true
+      },
+      "expect": true
+    },
+    {
+      "name": "An agency with no approved plan for summer 2026: does not take part",
+      "on": "2026-07-01",
+      "facts": {
+        "summer_ebt_agency_has_approved_plan_for_the_summer": false
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l24",
-  "former_ids": [
-    "snap.l24"
-  ],
   "title": "Line 24: total shelter costs",
   "description": "Rent plus utilities; none for a household receiving the standard homeless deduction",
   "statement": "Rent plus utilities; none for a household receiving the standard homeless deduction",
@@ -93,7 +90,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

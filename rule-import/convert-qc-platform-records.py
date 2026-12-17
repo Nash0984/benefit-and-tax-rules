@@ -97,12 +97,13 @@ def version(r: dict, source_label: str) -> dict:
     else:
         v['value'] = r.get('value')
     v['legal_basis'] = basis(src)
-    ev = {'tier': src['tier']}
+    ev = {}
     if src.get('verifiedBy'):
         ev['verified_by'] = src['verifiedBy']
     if re.fullmatch(r'\d{4}-\d{2}-\d{2}', str(src.get('verifiedAt', ''))):
         ev['verified_at'] = src['verifiedAt']
-    v['evidence'] = ev
+    if ev:
+        v['evidence'] = ev
     at = r.get('changedAt') or ev.get('verified_at') or '2026-12-06'
     v['change'] = {'by': r.get('changedBy') or src.get('verifiedBy') or 'Imported', 'at': at,
                    'reason': r.get('reason') or f'Imported from {source_label}.'}
@@ -135,13 +136,21 @@ def convert(folder: Path, repository: str, commit: str, path_in_repo: str) -> di
                 origin.append({'repository': o['repository'], 'path': o.get('sourceId', ''), 'locator': o.get('locator', '')})
         if target.exists():
             rule = json.loads(target.read_text(encoding='utf-8'))
-            if old_id not in rule.get('former_ids', []):
-                raise SystemExit(f'{target} already holds a different rule; refusing to merge {old_id} into it')
+            if rule.get('id') != new_id:
+                raise SystemExit(f'{target} already holds a different rule ({rule.get("id")}); refusing to merge {new_id} into it')
+            if old_id != new_id:
+                fids = list(rule.get('former_ids') or [])
+                if old_id not in fids:
+                    fids.append(old_id)
+                rule['former_ids'] = fids
             rule['versions'] += versions
             rule['versions'].sort(key=lambda v: v['effective']['from'])
             rule['origin'] += origin
         else:
-            rule = {'format': 'rule-record/1', 'id': new_id, 'former_ids': [old_id], 'title': latest['title']}
+            rule = {'format': 'rule-record/1', 'id': new_id}
+            if old_id != new_id:
+                rule['former_ids'] = [old_id]
+            rule['title'] = latest['title']
             if latest.get('description'):
                 rule['description'] = latest['description']
             # The plain-language form: the source's own description, else its title, until a person writes it.

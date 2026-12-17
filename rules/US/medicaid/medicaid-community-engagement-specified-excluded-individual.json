@@ -254,7 +254,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude Code (claude-sonnet-5-5) read each quote on its official page on 2026-12-11; Graham O'Neill reviews it when he merges the pull request",
         "verified_at": "2026-12-11"
       },

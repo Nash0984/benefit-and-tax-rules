@@ -1,13 +1,14 @@
 {
   "format": "rule-record/1",
-  "id": "workbook.case-deadlines.phl-municipal-generic-city-program-base.certificationperiodmonths.us",
+  "id": "workbook.case-deadlines.phl-municipal-generic-city-program-base.certificationperiodmonths.phl",
   "former_ids": [
-    "workbook.case_deadlines.phl_municipal_generic_city_program_base.certificationperiodmonths.us"
+    "workbook.case_deadlines.phl_municipal_generic_city_program_base.certificationperiodmonths.us",
+    "workbook.case-deadlines.phl-municipal-generic-city-program-base.certificationperiodmonths.us"
   ],
   "title": "Philadelphia City Program: certificationPeriodMonths",
   "statement": "Philadelphia City Program: certificationPeriodMonths",
   "program": "philadelphia-city-program",
-  "jurisdiction": "US",
+  "jurisdiction": "PHL",
   "kind": "parameter",
   "unit": "months",
   "period": "none",
@@ -25,7 +26,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
       },
       "change": {

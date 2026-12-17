@@ -28,9 +28,6 @@
           "url": "https://www.phila.gov/services/business-self-employment/business-taxes/wage-tax-employers/"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",
@@ -51,9 +48,6 @@
           "url": "https://www.phila.gov/services/business-self-employment/business-taxes/wage-tax-employers/"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

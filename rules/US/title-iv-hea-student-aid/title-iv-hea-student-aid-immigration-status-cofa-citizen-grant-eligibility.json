@@ -77,7 +77,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude Sonnet 5.5 (AI), each quote read on the official page fetched on 2026-12-11; not yet approved by a named person",
         "verified_at": "2026-12-11"
       },

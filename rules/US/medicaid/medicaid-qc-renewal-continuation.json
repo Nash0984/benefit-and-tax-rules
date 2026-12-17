@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "medicaid.qc.renewal.continuation",
-  "former_ids": [
-    "medicaid.qc.renewal.continuation"
-  ],
   "title": "Medicaid coverage while a pre-action hearing is pending",
   "statement": "Medicaid coverage while a pre-action hearing is pending",
   "program": "medicaid",
@@ -51,7 +48,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "qc.item71",
-  "former_ids": [
-    "qc.item71"
-  ],
   "title": "Item 71 allotment test code",
   "description": "1 Comparison I recorded, II not needed; 2 did II, recorded I; 3 did II, recorded II; 4 I equaled II; 5 ineligible. 0 means it cannot be determined from the facts given (threshold not published, or Comparison II required but not supplied or ineligible); it is never guessed.",
   "statement": "1 Comparison I recorded, II not needed; 2 did II, recorded I; 3 did II, recorded II; 4 I equaled II; 5 ineligible. 0 means it cannot be determined from the facts given (threshold not published, or Comparison II required but not supplied or ineligible); it is never guessed.",
@@ -165,7 +162,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },

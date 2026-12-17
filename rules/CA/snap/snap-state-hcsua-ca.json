@@ -41,7 +41,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },
@@ -82,7 +81,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },
@@ -123,7 +121,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12 of the stored CDSS original; signed off by Graham O'Neill 2026-10-12 (earlier sign-off was on the UC Merced copy)",
         "verified_at": "2026-10-12"
       },
@@ -164,7 +161,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-10-12; signed off by Graham O'Neill 2026-10-12",
         "verified_at": "2026-10-12"
       },

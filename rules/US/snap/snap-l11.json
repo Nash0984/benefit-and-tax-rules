@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l11",
-  "former_ids": [
-    "snap.l11"
-  ],
   "title": "Line 11: earned income deduction",
   "description": "Earned income deduction: rounded half up to a whole dollar under 7 CFR 273.10(e)(1)(ii)(A), or to the cent when the State keeps cents under (B)",
   "statement": "Earned income deduction: rounded half up to a whole dollar under 7 CFR 273.10(e)(1)(ii)(A), or to the cent when the State keeps cents under (B)",
@@ -72,7 +69,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

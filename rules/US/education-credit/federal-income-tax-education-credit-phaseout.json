@@ -38,9 +38,6 @@
           "url": "https://www.irs.gov/pub/irs-prior/p970--2024.pdf"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",
@@ -70,9 +67,6 @@
           "url": "https://www.irs.gov/publications/p970"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",
@@ -102,9 +96,6 @@
           "url": "https://uscode.house.gov/us/usc/119-118/t26/s25A"
         }
       ],
-      "evidence": {
-        "tier": 0
-      },
       "change": {
         "by": "Cross-repo tax import",
         "at": "2026-12-13",

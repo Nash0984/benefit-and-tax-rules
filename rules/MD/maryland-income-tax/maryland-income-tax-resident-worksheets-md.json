@@ -219,7 +219,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Read from 2024 Maryland Resident Booklet: Instructions 10A, 16A, 18A, 18A.1, 19A, 19B, 21A (jawnarch policy-parameters)",
         "verified_at": "2026-10-21"
       },
@@ -444,7 +443,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Read from 2025 Maryland Resident Booklet: Instructions 10A, 16, 18A, 18A.1, 19A, 19B, 21A (jawnarch policy-parameters)",
         "verified_at": "2026-10-21"
       },

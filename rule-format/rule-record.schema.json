@@ -235,17 +235,9 @@
         },
         "evidence": {
           "type": "object",
-          "description": "Optional legacy verification metadata retained for existing records. Runtime inclusion is governed by status, effective dates, and legal_basis.",
+          "description": "Optional verification metadata retained for existing records. Runtime inclusion is governed by status, effective dates, and legal_basis.",
+          "additionalProperties": false,
           "properties": {
-            "tier": {
-              "deprecated": true,
-              "enum": [
-                0,
-                1,
-                2,
-                3
-              ]
-            },
             "verified_by": {
               "type": "string"
             },

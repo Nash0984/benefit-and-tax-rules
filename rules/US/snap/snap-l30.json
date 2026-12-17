@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.l30",
-  "former_ids": [
-    "snap.l30"
-  ],
   "title": "Line 30: net income",
   "description": "Line 22 minus line 29, not below zero",
   "statement": "Line 22 minus line 29, not below zero",
@@ -102,7 +99,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

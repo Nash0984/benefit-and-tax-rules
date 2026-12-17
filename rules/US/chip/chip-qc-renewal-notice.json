@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "chip.qc.renewal.notice",
-  "former_ids": [
-    "chip.qc.renewal.notice"
-  ],
   "title": "Separate CHIP termination notice content",
   "statement": "Separate CHIP termination notice content",
   "program": "chip",
@@ -88,7 +85,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, approved 2026-11-29",
         "verified_at": "2026-11-29"
       },

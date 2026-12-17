@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.exp.entitled",
-  "former_ids": [
-    "snap.exp.entitled"
-  ],
   "title": "Household is entitled to expedited service",
   "statement": "A household is entitled to expedited service (benefits within 7 days) when any one of three tests holds: (i) monthly gross income under $150 and liquid resources of $100 or less; (ii) a destitute migrant or seasonal farmworker household with liquid resources of $100 or less; or (iii) monthly gross income plus liquid resources less than the monthly rent or mortgage plus utilities. For test (iii) the utilities are the standard utility allowance the household is entitled to where the State uses one (snap.standard-utility-allowance), and its actual utility costs otherwise. Amounts are in cents.",
   "program": "snap",
@@ -153,7 +150,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Claude, primary-text read 2026-12-12; active under Graham O'Neill's message of 2026-12-12: \"They don't need to be draft or even considered draft\"",
         "verified_at": "2026-12-12"
       },
@@ -168,14 +164,6 @@
       },
       "title": "Household is entitled to expedited service",
       "notes": "Test (ii) reads hh.migrant_or_seasonal_farmworker_destitute, which an app sets from 7 CFR 273.10(e)(3) (snap.msfw.destitute-terminated-source covers its terminated-source part). For test (iii), hh.monthly_rent_or_mortgage_and_utilities is the rent or mortgage plus snap.standard-utility-allowance for the kind of utilities the household pays, or its actual utility costs where the State has no standard for them. The eCFR quotes are the text in force on 2026-12-09; the day the SUA words of (iii) entered the text was not checked, and the logic is the same either way."
-    }
-  ],
-  "origin": [
-    {
-      "repository": "Nash0984/qc_platform",
-      "commit": "e2b2e7e7",
-      "path": "settings/rules/snap-eligibility.json",
-      "locator": "record 38, id snap.exp.entitled"
     }
   ],
   "tests": [
@@ -255,6 +243,14 @@
         "hh.monthly_rent_or_mortgage_and_utilities": 158600
       },
       "expect": false
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/qc_platform",
+      "commit": "e2b2e7e7",
+      "path": "settings/rules/snap-eligibility.json",
+      "locator": "record 38, id snap.exp.entitled"
     }
   ]
 }

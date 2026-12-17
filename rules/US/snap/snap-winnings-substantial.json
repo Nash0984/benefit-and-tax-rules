@@ -1,9 +1,6 @@
 {
   "format": "rule-record/1",
   "id": "snap.winnings.substantial",
-  "former_ids": [
-    "snap.winnings.substantial"
-  ],
   "title": "A single-game cash prize share at or above the elderly/disabled resource limit is substantial lottery or gambling winnings",
   "statement": "A single-game cash prize share at or above the elderly/disabled resource limit is substantial lottery or gambling winnings",
   "program": "snap",
@@ -67,7 +64,6 @@
         }
       ],
       "evidence": {
-        "tier": 0,
         "verified_by": "Graham O'Neill, signed off 2026-10-12 on the primary-text read",
         "verified_at": "2026-10-12"
       },

@@ -23,7 +23,6 @@ const makeRule = (id, version, extra = {}) => ({
     effective: { from: '2025-01-01' },
     status: 'active',
     legal_basis: [{ citation: 'Test Cite', role: 'sets', url: 'https://example.gov/cite' }],
-    evidence: { tier: 2 },
     change: { by: 'test', at: '2025-01-01', reason: 'test' },
     ...version,
   }],
@@ -209,7 +208,6 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
     makeRule('demo.snap.gross', {
       unit: 'bool',
       legal_basis: [{ citation: '7 CFR 273.9(a)(1)', role: 'sets', url: 'https://example.gov/cfr', quote, quote_sha256: quoteHash }],
-      evidence: { tier: 0 },
       logic: {
         expr: {
           op: 'le',
