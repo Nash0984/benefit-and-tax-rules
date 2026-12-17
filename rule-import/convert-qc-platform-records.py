@@ -1,16 +1,18 @@
-"""Converts records in qc_platform's rule record format into this repository's format (rule-format/rule-format.md).
+"""Converts new qc_platform records into this repository's rule format.
 
 Run from the repository root:
     python3 rule-import/convert-qc-platform-records.py <source folder> <repository> <commit> <path in that repository>
 
-Every record in every JSON file in the source folder is read. Records that share an id and a jurisdiction become one
-rule file with one version per record, written to rules/<jurisdiction>/<program>/<rule>.json. A rule file that already
-exists gains the new versions. Nothing is dropped: fields the new format names elsewhere move there, and the record's
-notes stay with its version.
+This is a migration/import tool, not a repair or synchronization command for rules that already live here. Records that
+share an id and jurisdiction become one rule file with dated versions. Existing targets are refused unless
+--merge-existing is explicitly supplied. In merge mode, a repeated import is a no-op; a genuinely new, non-overlapping
+effective period can be added, while conflicting content for an existing effective date is rejected. Edit an existing
+rule directly when correcting its content.
 """
 from __future__ import annotations
 
 import argparse
+import datetime
 import hashlib
 import json
 import re
@@ -129,6 +131,22 @@ def canonicalize_fact_names(value, fact_ids: dict[str, str]):
     return value
 
 
+def find_catalog_fact_aliases(value, fact_ids: dict[str, str]) -> set[str]:
+    if isinstance(value, list):
+        return set().union(*(find_catalog_fact_aliases(item, fact_ids) for item in value))
+    if isinstance(value, dict):
+        found = set()
+        for key, item in value.items():
+            if key == 'fact' and isinstance(item, str):
+                fact_name = item.removeprefix('fact:').strip()
+                if fact_ids.get(fact_name, fact_name) != fact_name:
+                    found.add(fact_name)
+            else:
+                found.update(find_catalog_fact_aliases(item, fact_ids))
+        return found
+    return set()
+
+
 def version(r: dict, source_label: str, fact_ids: dict[str, str]) -> dict:
     src = r['source']
     v = {'effective': {k: r['effective'][k] for k in ('from', 'to') if r['effective'].get(k)}, 'status': r['status']}
@@ -159,6 +177,19 @@ def load_valid_units(schema_path: Path) -> set[str]:
     if not units or not all(isinstance(u, str) and u for u in units):
         raise ValueError(f'{schema_path}: missing valid $defs.unit.enum')
     return set(units)
+
+
+def load_catalog_jurisdictions(jurisdictions_path: Path) -> set[str]:
+    data = json.loads(jurisdictions_path.read_text(encoding='utf-8'))
+    jurisdictions = data.get('jurisdictions', [])
+    ids = {
+        entry.get('id')
+        for entry in jurisdictions
+        if isinstance(entry, dict) and isinstance(entry.get('id'), str) and entry['id']
+    }
+    if not ids:
+        raise ValueError(f'{jurisdictions_path}: missing jurisdiction IDs')
+    return ids
 
 
 def load_catalog_facts(facts_path: Path, valid_units: set[str]) -> tuple[dict[str, str], dict[str, str]]:
@@ -282,6 +313,92 @@ def resolve_inputs(
     return [{'fact': fact, 'unit': resolved[fact]} for fact in sorted(resolved)]
 
 
+def validate_effective_period(effective: object, context: str) -> tuple[str, str | None]:
+    if not isinstance(effective, dict):
+        raise ValueError(f'{context}: effective must be an object')
+    start = effective.get('from')
+    if not isinstance(start, str):
+        raise ValueError(f'{context}: effective.from must be an ISO date')
+    try:
+        parsed_start = datetime.date.fromisoformat(start)
+    except ValueError as error:
+        raise ValueError(f'{context}: invalid effective.from date {start!r}') from error
+    if parsed_start.isoformat() != start:
+        raise ValueError(f'{context}: effective.from must use YYYY-MM-DD, got {start!r}')
+
+    end = effective.get('to')
+    if end is not None:
+        if not isinstance(end, str):
+            raise ValueError(f'{context}: effective.to must be an ISO date or null')
+        try:
+            parsed_end = datetime.date.fromisoformat(end)
+        except ValueError as error:
+            raise ValueError(f'{context}: invalid effective.to date {end!r}') from error
+        if parsed_end.isoformat() != end:
+            raise ValueError(f'{context}: effective.to must use YYYY-MM-DD, got {end!r}')
+        if parsed_end < parsed_start:
+            raise ValueError(f'{context}: effective.to precedes effective.from')
+    return start, end
+
+
+def import_version_content(version_record: dict) -> dict:
+    """Exclude converter-generated change metadata when comparing source versions."""
+    return {key: value for key, value in version_record.items() if key != 'change'}
+
+
+def merge_versions(target: Path, existing_versions: object, incoming_versions: list[dict]) -> tuple[list[dict], int]:
+    if not isinstance(existing_versions, list):
+        raise ValueError(f'{target}: existing versions must be an array')
+
+    by_start: dict[str, dict] = {}
+    for index, existing in enumerate(existing_versions):
+        if not isinstance(existing, dict):
+            raise ValueError(f'{target}: existing version {index} must be an object')
+        start, _ = validate_effective_period(existing.get('effective'), f'{target}: existing version {index}')
+        if start in by_start:
+            raise ValueError(f'{target}: multiple existing versions start on {start}; resolve this directly before importing')
+        by_start[start] = existing
+
+    incoming_by_start: dict[str, dict] = {}
+    for incoming in incoming_versions:
+        start, _ = validate_effective_period(incoming.get('effective'), f'{target}: imported version')
+        previous = incoming_by_start.get(start)
+        if previous is not None:
+            if import_version_content(previous) != import_version_content(incoming):
+                raise ValueError(f'{target}: imported records conflict for effective.from {start}')
+            continue
+        incoming_by_start[start] = incoming
+
+    merged = list(existing_versions)
+    added = 0
+    for start, incoming in sorted(incoming_by_start.items()):
+        existing = by_start.get(start)
+        if existing is not None:
+            if import_version_content(existing) != import_version_content(incoming):
+                raise ValueError(
+                    f'{target}: imported content conflicts with the existing version starting {start}; '
+                    'review and update the native rule file directly'
+                )
+            continue
+        merged.append(incoming)
+        added += 1
+
+    active = []
+    for version_record in merged:
+        if version_record.get('status') != 'active':
+            continue
+        start, end = validate_effective_period(version_record.get('effective'), f'{target}: active version')
+        active.append((start, end))
+    active.sort()
+    for (first_start, first_end), (second_start, _) in zip(active, active[1:]):
+        if first_end is None or first_end >= second_start:
+            raise ValueError(
+                f'{target}: active versions starting {first_start} and {second_start} overlap; '
+                'review the effective dates directly before importing'
+            )
+    return sorted(merged, key=lambda item: item['effective']['from']), added
+
+
 def order_rule_keys(rule: dict) -> dict:
     return dict(sorted(rule.items(), key=lambda kv: TOP_LEVEL_KEY_RANK.get(kv[0], len(TOP_LEVEL_KEY_ORDER))))
 
@@ -295,24 +412,58 @@ def convert(
     root: Path = ROOT,
     facts_path: Path | None = None,
     schema_path: Path | None = None,
+    jurisdictions_path: Path | None = None,
+    merge_existing: bool = False,
 ) -> dict:
     valid_units = load_valid_units(schema_path or (root / 'rule-format' / 'rule-record.schema.json'))
     catalog_units, fact_ids = load_catalog_facts(facts_path or (root / 'catalogs' / 'facts.json'), valid_units)
+    jurisdiction_ids = load_catalog_jurisdictions(
+        jurisdictions_path or (root / 'catalogs' / 'jurisdictions.json')
+    )
+    source_folder = folder.resolve()
+    if not source_folder.is_dir():
+        raise ValueError(f'{folder}: source folder does not exist or is not a directory')
+    source_files = sorted(source_folder.glob('*.json'))
+    if not source_files:
+        raise ValueError(f'{folder}: no JSON source files found')
 
     groups = defaultdict(list)
-    for f in sorted(folder.glob('*.json')):
+    for f in source_files:
+        if f.is_symlink() or not f.is_file():
+            raise ValueError(f'{f}: source entries must be regular JSON files, not symlinks')
         body = json.loads(f.read_text(encoding='utf-8'))
+        if not isinstance(body, dict) or not isinstance(body.get('rules'), list):
+            raise ValueError(f'{f}: expected an object with a rules array')
         file_unit_map = _extract_explicit_unit_map(body, f.name)
         for n, r in enumerate(body['rules']):
+            context = f'{f.name} record {n}'
+            if not isinstance(r, dict):
+                raise ValueError(f'{context}: rule record must be an object')
+            old_id = r.get('id')
+            juris = r.get('jurisdiction')
+            if not isinstance(old_id, str) or not old_id.strip():
+                raise ValueError(f'{context}: id must be a non-empty string')
+            if not isinstance(juris, str) or juris not in jurisdiction_ids:
+                raise ValueError(f'{context}: unknown jurisdiction {juris!r}; refusing to construct an output path')
+            if not isinstance(r.get('program'), str) or not r['program'].strip():
+                raise ValueError(f'{context}: program must be a non-empty string')
+            validate_effective_period(r.get('effective'), context)
             groups[(r['id'], r['jurisdiction'])].append((f.name, n, r, file_unit_map))
 
-    planned_writes: list[tuple[Path, dict, int]] = []
+    planned_writes: list[tuple[Path, dict | None, int]] = []
+    planned_targets: set[Path] = set()
     for (old_id, juris), items in groups.items():
         items.sort(key=lambda x: x[2]['effective']['from'])
         latest = items[-1][2]
         program = slug(latest['program'])
         new_id = rule_id(old_id)
         target = root / 'rules' / juris / program / f'{new_id.replace(".", "-")}.json'
+        rules_root = (root / 'rules').resolve()
+        if not target.resolve().is_relative_to(rules_root):
+            raise ValueError(f'{target}: resolved output path escapes the rules directory')
+        if target in planned_targets:
+            raise ValueError(f'{target}: multiple source groups resolve to the same output file')
+        planned_targets.add(target)
         label = f'{repository} {path_in_repo} at {commit}'
         versions = [version(r, label, fact_ids) for _, _, r, _ in items]
         resolved_inputs = resolve_inputs(items, old_id, catalog_units, fact_ids, valid_units)
@@ -323,47 +474,89 @@ def convert(
             if o and o.get('repository'):
                 origin.append({'repository': o['repository'], 'path': o.get('sourceId', ''), 'locator': o.get('locator', '')})
         if target.exists():
+            if not merge_existing:
+                raise ValueError(
+                    f'{target} already exists; this importer is for new rule files. '
+                    'Use --merge-existing only to add a genuinely new source period; '
+                    'edit an existing rule directly to correct its content'
+                )
             rule = json.loads(target.read_text(encoding='utf-8'))
             if rule.get('id') != new_id:
-                raise SystemExit(f'{target} already holds a different rule ({rule.get("id")}); refusing to merge {new_id} into it')
+                raise ValueError(
+                    f'{target} already holds a different rule ({rule.get("id")}); refusing to merge {new_id}'
+                )
+            changed = False
             if old_id != new_id:
-                fids = list(rule.get('former_ids') or [])
+                fids = rule.get('former_ids', [])
+                if not isinstance(fids, list):
+                    raise ValueError(f'{target}: existing former_ids must be an array')
                 if old_id not in fids:
-                    fids.append(old_id)
-                rule['former_ids'] = fids
+                    rule['former_ids'] = [*fids, old_id]
+                    changed = True
+
+            existing_input_records = rule.get('inputs', [])
+            if not isinstance(existing_input_records, list):
+                raise ValueError(f'{target}: existing inputs must be an array')
             existing_inputs: dict[str, str] = {}
-            for inp in rule.get('inputs', []):
+            for inp in existing_input_records:
+                if not isinstance(inp, dict):
+                    raise ValueError(f'{target}: existing input must be an object: {inp!r}')
                 fact_name = inp.get('fact')
                 unit = inp.get('unit')
                 if not isinstance(fact_name, str) or not isinstance(unit, str) or unit not in valid_units:
                     raise ValueError(f'{target}: existing input has invalid fact/unit: {inp!r}')
-                fact_name = fact_ids.get(fact_name, fact_name)
-                if fact_name in existing_inputs and existing_inputs[fact_name] != unit:
+                if fact_ids.get(fact_name, fact_name) != fact_name:
                     raise ValueError(
-                        f'{target}: existing facts resolve to {fact_name!r} with conflicting units '
-                        f'{existing_inputs[fact_name]!r} and {unit!r}'
+                        f'{target}: existing input {fact_name!r} is a catalog alias; '
+                        'normalize the native rule directly before merging new source history'
                     )
+                if fact_name in existing_inputs:
+                    raise ValueError(f'{target}: existing rule repeats input fact {fact_name!r}; resolve it directly')
                 existing_inputs[fact_name] = unit
-            for existing_version in rule.get('versions', []):
-                logic = existing_version.get('logic')
-                if isinstance(logic, dict) and 'expr' in logic:
-                    logic['expr'] = canonicalize_fact_names(logic['expr'], fact_ids)
-            if existing_inputs or resolved_inputs:
+            existing_aliases = find_catalog_fact_aliases(rule.get('versions', []), fact_ids)
+            if existing_aliases:
+                names = ', '.join(sorted(existing_aliases))
+                raise ValueError(
+                    f'{target}: existing logic uses catalog fact alias(es) {names}; '
+                    'correct the native rule directly before merging new source history'
+                )
+            if resolved_inputs:
+                merged_input_records = list(existing_input_records)
                 for inp in resolved_inputs:
                     fact_name = inp['fact']
                     unit = inp['unit']
-                    if fact_name in existing_inputs and existing_inputs[fact_name] != unit:
-                        raise ValueError(
-                            f'{target}: imported unit {unit!r} for fact {fact_name!r} '
-                            f'conflicts with existing rule unit {existing_inputs[fact_name]!r}'
-                        )
+                    existing_unit = existing_inputs.get(fact_name)
+                    if existing_unit is not None:
+                        if existing_unit != unit:
+                            raise ValueError(
+                                f'{target}: imported unit {unit!r} for fact {fact_name!r} '
+                                f'conflicts with existing rule unit {existing_unit!r}'
+                            )
+                        continue
+                    merged_input_records.append(inp)
                     existing_inputs[fact_name] = unit
-                rule['inputs'] = [{'fact': fact, 'unit': existing_inputs[fact]} for fact in sorted(existing_inputs)]
-            rule['versions'] += versions
-            rule['versions'].sort(key=lambda v: v['effective']['from'])
-            rule['origin'] += origin
-            rule = order_rule_keys(rule)
+                    changed = True
+                if changed and merged_input_records != existing_input_records:
+                    rule['inputs'] = merged_input_records
+
+            merged_versions, added_versions = merge_versions(target, rule.get('versions', []), versions)
+            if added_versions:
+                rule['versions'] = merged_versions
+                changed = True
+
+            existing_origins = rule.get('origin', [])
+            if not isinstance(existing_origins, list):
+                raise ValueError(f'{target}: existing origin must be an array')
+            merged_origins = list(existing_origins)
+            for item in origin:
+                if item not in merged_origins:
+                    merged_origins.append(item)
+            if merged_origins != existing_origins:
+                rule['origin'] = merged_origins
+                changed = True
+            planned_writes.append((target, rule if changed else None, added_versions))
         else:
+            versions, version_count = merge_versions(target, [], versions)
             rule = {'format': 'rule-record/1', 'id': new_id}
             if old_id != new_id:
                 rule['former_ids'] = [old_id]
@@ -391,10 +584,13 @@ def convert(
             rule['versions'] = versions
             rule['origin'] = origin
             rule = order_rule_keys(rule)
-        planned_writes.append((target, rule, len(versions)))
+            planned_writes.append((target, rule, version_count))
 
     counts = defaultdict(int)
     for target, rule, version_count in planned_writes:
+        if rule is None:
+            counts['unchanged'] += 1
+            continue
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(json.dumps(rule, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
         counts['rules'] += 1
@@ -411,6 +607,11 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument('--root', type=Path, default=ROOT, help='Repository root containing rules/, catalogs/, and rule-format/')
     parser.add_argument('--facts-catalog', type=Path, default=None, help='Path to catalogs/facts.json')
     parser.add_argument('--schema', type=Path, default=None, help='Path to rule-format/rule-record.schema.json')
+    parser.add_argument(
+        '--merge-existing',
+        action='store_true',
+        help='allow idempotent re-imports or new non-conflicting effective periods into existing rules',
+    )
     args = parser.parse_args(argv)
     try:
         result = convert(
@@ -421,6 +622,7 @@ def main(argv: list[str] | None = None) -> int:
             root=args.root,
             facts_path=args.facts_catalog,
             schema_path=args.schema,
+            merge_existing=args.merge_existing,
         )
     except ValueError as error:
         print(f'Error: {error}', file=sys.stderr)

@@ -18,7 +18,7 @@ Each folder is named for what it does.
 | `rule-engine/` | The engine that runs a rule on facts for a day (`rule-book.js`) |
 | `catalogs/` | The lists of programs, jurisdictions and facts, and the script that generates them |
 | `rule-checks/` | The checks every change must pass: file validation, quotes and solver, worked examples |
-| `rule-import/` | The converter that brings rule records from qc_platform into this format |
+| `rule-import/` | A guarded converter for bringing new qc_platform rule records into this format |
 | `rule-lookup/` | The library that finds, reads, explains and evaluates rules; the API and MCP server call it |
 | `http-api/` | The read-only HTTP API |
 | `mcp-server/` | The read-only MCP server |
@@ -26,6 +26,8 @@ Each folder is named for what it does.
 | `rule-publishing/` | Builds a release (records, hashes, manifest) and publishes it into Neon; the Neon schema and roles |
 | `http-api-worker/` | The HTTP API as a Cloudflare Worker that reads published releases from Neon, with packs of rules for browsers |
 | `screening-tool/` | The script that writes the screening tool's SNAP expedited service, medical and utility allowance rules from their primary texts, with its copy of FNS's FY 2026 utility allowance table. Run it again after a change; it gives the same files on a second run |
+
+The qc_platform converter is for records that have not yet been brought into `rules/`; it is not the normal way to correct an existing rule. It refuses an existing output file unless `--merge-existing` is explicitly supplied. That mode adds only new, non-overlapping effective periods, treats a repeated import as unchanged, and rejects different content for an already-used effective date. Correct an imported rule in its native rule file, with its citation and worked examples, then run the rule checks.
 
 ## Where rules live
 

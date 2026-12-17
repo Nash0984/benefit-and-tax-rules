@@ -11,6 +11,7 @@ const IMPORTER = join(REPO_ROOT, 'rule-import', 'convert-qc-platform-records.py'
 const VALIDATOR = join(REPO_ROOT, 'rule-checks', 'validate-rule-files.py');
 const REAL_SCHEMA = join(REPO_ROOT, 'rule-format', 'rule-record.schema.json');
 const REAL_FACTS = join(REPO_ROOT, 'catalogs', 'facts.json');
+const REAL_JURISDICTIONS = join(REPO_ROOT, 'catalogs', 'jurisdictions.json');
 
 function makeWorkspace(t, { factsCatalog } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'rule-import-test-'));
@@ -21,6 +22,7 @@ function makeWorkspace(t, { factsCatalog } = {}) {
   mkdirSync(join(dir, 'source'), { recursive: true });
 
   copyFileSync(REAL_SCHEMA, join(dir, 'rule-format', 'rule-record.schema.json'));
+  copyFileSync(REAL_JURISDICTIONS, join(dir, 'catalogs', 'jurisdictions.json'));
   if (factsCatalog === undefined) {
     copyFileSync(REAL_FACTS, join(dir, 'catalogs', 'facts.json'));
   } else if (factsCatalog !== null) {
@@ -30,18 +32,20 @@ function makeWorkspace(t, { factsCatalog } = {}) {
   return dir;
 }
 
-function runImporter(workspaceDir, sourceDir = join(workspaceDir, 'source')) {
+function runImporter(workspaceDir, sourceDir = join(workspaceDir, 'source'), { mergeExisting = false } = {}) {
+  const args = [
+    IMPORTER,
+    sourceDir,
+    'example/qc-platform',
+    '0123456789abcdef0123456789abcdef01234567',
+    'rules/snap',
+    '--root',
+    workspaceDir,
+  ];
+  if (mergeExisting) args.push('--merge-existing');
   return spawnSync(
     'python3',
-    [
-      IMPORTER,
-      sourceDir,
-      'example/qc-platform',
-      '0123456789abcdef0123456789abcdef01234567',
-      'rules/snap',
-      '--root',
-      workspaceDir,
-    ],
+    args,
     { cwd: REPO_ROOT, encoding: 'utf8' },
   );
 }
@@ -198,6 +202,103 @@ test('resolves explicit unit metadata from input objects, record maps, and file 
   assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
 });
 
+test('rejects changed content for an imported effective date without rewriting the file', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'v1.json'),
+    JSON.stringify({ rules: [sampleRecord({ id: 'snap.conflict_existing' })] }, null, 2),
+  );
+  assert.equal(runImporter(dir).status, 0);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-conflict-existing.json');
+  const original = readFileSync(outPath, 'utf8');
+  const changedSourceDir = join(dir, 'source-changed');
+  mkdirSync(changedSourceDir, { recursive: true });
+  writeFileSync(
+    join(changedSourceDir, 'v1.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.conflict_existing',
+            expr: { op: 'le', args: [{ fact: 'gross_income' }, 250000] },
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+  writeFileSync(
+    join(changedSourceDir, 'a-new.json'),
+    JSON.stringify(
+      { rules: [sampleRecord({ id: 'snap.must_not_partially_write' })] },
+      null,
+      2,
+    ),
+  );
+
+  const result = runImporter(dir, changedSourceDir, { mergeExisting: true });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /conflicts with the existing version/i);
+  assert.equal(readFileSync(outPath, 'utf8'), original);
+  assert.equal(
+    existsSync(join(dir, 'rules', 'US', 'snap', 'snap-must-not-partially-write.json')),
+    false,
+  );
+});
+
+test('does not repair aliases in an existing rule as a side effect of importing new history', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'v1.json'),
+    JSON.stringify({ rules: [sampleRecord({ id: 'snap.native_correction' })] }, null, 2),
+  );
+  assert.equal(runImporter(dir).status, 0);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-native-correction.json');
+  const existingRule = JSON.parse(readFileSync(outPath, 'utf8'));
+  existingRule.versions[0].logic.expr.args[0].fact = 'adjustedGrossIncome';
+  writeFileSync(outPath, JSON.stringify(existingRule, null, 2) + '\n');
+  const original = readFileSync(outPath, 'utf8');
+
+  const newSourceDir = join(dir, 'source-new');
+  mkdirSync(newSourceDir, { recursive: true });
+  writeFileSync(
+    join(newSourceDir, 'v2.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.native_correction',
+            effective: { from: '2027-10-01' },
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const result = runImporter(dir, newSourceDir, { mergeExisting: true });
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /correct the native rule directly/i);
+  assert.equal(readFileSync(outPath, 'utf8'), original);
+});
+
+test('rejects an unknown jurisdiction instead of writing outside rules/', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'escape.json'),
+    JSON.stringify({ rules: [sampleRecord({ jurisdiction: '../../outside' })] }, null, 2),
+  );
+
+  const result = runImporter(dir);
+  assert.notEqual(result.status, 0);
+  assert.match(result.stderr, /unknown jurisdiction/i);
+  assert.equal(existsSync(join(dir, 'rules')), false);
+});
+
 test('fails loudly without writing files when a fact unit is missing from catalogs/facts.json', (t) => {
   const dir = makeWorkspace(t);
   writeFileSync(
@@ -271,7 +372,23 @@ test('fails loudly when explicit unit metadata conflicts with catalogs/facts.jso
   assert.equal(existsSync(join(dir, 'rules')), false);
 });
 
-test('merges new versions and inputs into an existing rule file while preserving key order and validation', (t) => {
+test('refuses an existing target by default and leaves the imported rule unchanged', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'v1.json'),
+    JSON.stringify({ rules: [sampleRecord({ id: 'snap.refuse_existing' })] }, null, 2),
+  );
+  assert.equal(runImporter(dir).status, 0);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-refuse-existing.json');
+  const original = readFileSync(outPath, 'utf8');
+  const repeated = runImporter(dir);
+  assert.notEqual(repeated.status, 0);
+  assert.match(repeated.stderr, /use --merge-existing/i);
+  assert.equal(readFileSync(outPath, 'utf8'), original);
+});
+
+test('merges only new versions and is byte-idempotent when the same source is repeated', (t) => {
   const dir = makeWorkspace(t);
   writeFileSync(
     join(dir, 'source', 'v1.json'),
@@ -312,7 +429,7 @@ test('merges new versions and inputs into an existing rule file while preserving
     ),
   );
 
-  const secondImport = runImporter(dir, v2Dir);
+  const secondImport = runImporter(dir, v2Dir, { mergeExisting: true });
   assert.equal(secondImport.status, 0, secondImport.stderr);
 
   const outPath = join(dir, 'rules', 'US', 'snap', 'snap-merge-test.json');
@@ -322,6 +439,12 @@ test('merges new versions and inputs into an existing rule file while preserving
     { fact: 'gross_income', unit: 'cents' },
     { fact: 'household_size', unit: 'count' },
   ]);
+  const afterMerge = readFileSync(outPath, 'utf8');
+
+  const repeatedImport = runImporter(dir, v2Dir, { mergeExisting: true });
+  assert.equal(repeatedImport.status, 0, repeatedImport.stderr);
+  assert.match(repeatedImport.stdout, /unchanged.*1/);
+  assert.equal(readFileSync(outPath, 'utf8'), afterMerge);
 
   const validateResult = runValidator(dir);
   assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
