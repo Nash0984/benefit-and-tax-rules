@@ -113,11 +113,27 @@ def basis(src: dict) -> list[dict]:
 OTHER_PROJECT_SENTENCE = re.compile(r'\s*Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', re.I)
 
 
-def version(r: dict, source_label: str) -> dict:
+def canonicalize_fact_names(value, fact_ids: dict[str, str]):
+    """Rewrite catalog aliases wherever an expression identifies a fact."""
+    if isinstance(value, list):
+        return [canonicalize_fact_names(item, fact_ids) for item in value]
+    if isinstance(value, dict):
+        rewritten = {}
+        for key, item in value.items():
+            if key == 'fact' and isinstance(item, str):
+                fact_name = item.removeprefix('fact:').strip()
+                rewritten[key] = fact_ids.get(fact_name, fact_name)
+            else:
+                rewritten[key] = canonicalize_fact_names(item, fact_ids)
+        return rewritten
+    return value
+
+
+def version(r: dict, source_label: str, fact_ids: dict[str, str]) -> dict:
     src = r['source']
     v = {'effective': {k: r['effective'][k] for k in ('from', 'to') if r['effective'].get(k)}, 'status': r['status']}
     if 'expr' in r:
-        v['logic'] = {'expr': r['expr']}
+        v['logic'] = {'expr': canonicalize_fact_names(r['expr'], fact_ids)}
     else:
         v['value'] = r.get('value')
     v['legal_basis'] = basis(src)
@@ -145,11 +161,11 @@ def load_valid_units(schema_path: Path) -> set[str]:
     return set(units)
 
 
-def load_catalog_fact_units(facts_path: Path, valid_units: set[str]) -> dict[str, str]:
+def load_catalog_facts(facts_path: Path, valid_units: set[str]) -> tuple[dict[str, str], dict[str, str]]:
     data = json.loads(facts_path.read_text(encoding='utf-8'))
     by_id: dict[str, str] = {}
-    by_alias: dict[str, str] = {}
-    for entry in data.get('facts', []):
+    entries = data.get('facts', [])
+    for entry in entries:
         fid = entry.get('id')
         unit = entry.get('unit')
         if not isinstance(fid, str) or not fid:
@@ -157,10 +173,23 @@ def load_catalog_fact_units(facts_path: Path, valid_units: set[str]) -> dict[str
         if not isinstance(unit, str) or unit not in valid_units:
             raise ValueError(f'{facts_path}: fact {fid!r} has invalid unit {unit!r}')
         by_id[fid] = unit
+
+    by_alias: dict[str, str] = {}
+    alias_to_id: dict[str, str] = {}
+    for entry in entries:
+        fid = entry['id']
+        unit = entry['unit']
         for alias in entry.get('aliases') or []:
-            if isinstance(alias, str) and alias and alias not in by_id:
-                by_alias[alias] = unit
-    return {**by_alias, **by_id}
+            if not isinstance(alias, str) or not alias or alias in by_id:
+                continue
+            if alias in alias_to_id and alias_to_id[alias] != fid:
+                raise ValueError(
+                    f'{facts_path}: alias {alias!r} maps to multiple facts '
+                    f'({alias_to_id[alias]!r} and {fid!r})'
+                )
+            by_alias[alias] = unit
+            alias_to_id[alias] = fid
+    return {**by_alias, **by_id}, alias_to_id
 
 
 def _extract_explicit_unit_map(container: dict, context: str) -> dict[str, object]:
@@ -187,6 +216,7 @@ def resolve_inputs(
     items: list[tuple[str, int, dict, dict[str, object]]],
     old_id: str,
     catalog_units: dict[str, str],
+    fact_ids: dict[str, str],
     valid_units: set[str],
 ) -> list[dict[str, str]]:
     resolved: dict[str, str] = {}
@@ -197,10 +227,13 @@ def resolve_inputs(
             if isinstance(raw_input, str):
                 if not raw_input.startswith('fact:'):
                     continue
-                fact_name = raw_input.removeprefix('fact:').strip()
-                if not fact_name:
+                source_fact_name = raw_input.removeprefix('fact:').strip()
+                if not source_fact_name:
                     raise ValueError(f'{context}: empty fact name in input {raw_input!r}')
-                explicit_unit = rec_unit_map.get(fact_name, file_unit_map.get(fact_name))
+                fact_name = fact_ids.get(source_fact_name, source_fact_name)
+                explicit_unit = rec_unit_map.get(source_fact_name, file_unit_map.get(source_fact_name))
+                if explicit_unit is None:
+                    explicit_unit = rec_unit_map.get(fact_name, file_unit_map.get(fact_name))
             elif isinstance(raw_input, dict):
                 if 'fact' not in raw_input:
                     if 'rule' in raw_input:
@@ -209,11 +242,14 @@ def resolve_inputs(
                 raw_fact = raw_input.get('fact')
                 if not isinstance(raw_fact, str) or not raw_fact.removeprefix('fact:').strip():
                     raise ValueError(f'{context}: invalid fact name in input {raw_input!r}')
-                fact_name = raw_fact.removeprefix('fact:').strip()
+                source_fact_name = raw_fact.removeprefix('fact:').strip()
+                fact_name = fact_ids.get(source_fact_name, source_fact_name)
                 if 'unit' in raw_input and raw_input['unit'] is not None:
                     explicit_unit = raw_input['unit']
                 else:
-                    explicit_unit = rec_unit_map.get(fact_name, file_unit_map.get(fact_name))
+                    explicit_unit = rec_unit_map.get(source_fact_name, file_unit_map.get(source_fact_name))
+                    if explicit_unit is None:
+                        explicit_unit = rec_unit_map.get(fact_name, file_unit_map.get(fact_name))
             else:
                 raise ValueError(f'{context}: unsupported input entry {raw_input!r}')
 
@@ -261,7 +297,7 @@ def convert(
     schema_path: Path | None = None,
 ) -> dict:
     valid_units = load_valid_units(schema_path or (root / 'rule-format' / 'rule-record.schema.json'))
-    catalog_units = load_catalog_fact_units(facts_path or (root / 'catalogs' / 'facts.json'), valid_units)
+    catalog_units, fact_ids = load_catalog_facts(facts_path or (root / 'catalogs' / 'facts.json'), valid_units)
 
     groups = defaultdict(list)
     for f in sorted(folder.glob('*.json')):
@@ -278,8 +314,8 @@ def convert(
         new_id = rule_id(old_id)
         target = root / 'rules' / juris / program / f'{new_id.replace(".", "-")}.json'
         label = f'{repository} {path_in_repo} at {commit}'
-        versions = [version(r, label) for _, _, r, _ in items]
-        resolved_inputs = resolve_inputs(items, old_id, catalog_units, valid_units)
+        versions = [version(r, label, fact_ids) for _, _, r, _ in items]
+        resolved_inputs = resolve_inputs(items, old_id, catalog_units, fact_ids, valid_units)
         origin = [{'repository': repository, 'commit': commit, 'path': f'{path_in_repo}/{fname}', 'locator': f'record {n}, id {old_id}'}
                   for fname, n, _, _ in items]
         for _, _, r, _ in items:
@@ -295,14 +331,24 @@ def convert(
                 if old_id not in fids:
                     fids.append(old_id)
                 rule['former_ids'] = fids
-            if resolved_inputs:
-                existing_inputs: dict[str, str] = {}
-                for inp in rule.get('inputs', []):
-                    fact_name = inp.get('fact')
-                    unit = inp.get('unit')
-                    if not isinstance(fact_name, str) or not isinstance(unit, str) or unit not in valid_units:
-                        raise ValueError(f'{target}: existing input has invalid fact/unit: {inp!r}')
-                    existing_inputs[fact_name] = unit
+            existing_inputs: dict[str, str] = {}
+            for inp in rule.get('inputs', []):
+                fact_name = inp.get('fact')
+                unit = inp.get('unit')
+                if not isinstance(fact_name, str) or not isinstance(unit, str) or unit not in valid_units:
+                    raise ValueError(f'{target}: existing input has invalid fact/unit: {inp!r}')
+                fact_name = fact_ids.get(fact_name, fact_name)
+                if fact_name in existing_inputs and existing_inputs[fact_name] != unit:
+                    raise ValueError(
+                        f'{target}: existing facts resolve to {fact_name!r} with conflicting units '
+                        f'{existing_inputs[fact_name]!r} and {unit!r}'
+                    )
+                existing_inputs[fact_name] = unit
+            for existing_version in rule.get('versions', []):
+                logic = existing_version.get('logic')
+                if isinstance(logic, dict) and 'expr' in logic:
+                    logic['expr'] = canonicalize_fact_names(logic['expr'], fact_ids)
+            if existing_inputs or resolved_inputs:
                 for inp in resolved_inputs:
                     fact_name = inp['fact']
                     unit = inp['unit']

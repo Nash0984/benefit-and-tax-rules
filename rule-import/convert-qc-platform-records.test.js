@@ -103,6 +103,44 @@ test('resolves fact units from catalogs/facts.json and imported rules pass valid
   assert.match(validateResult.stdout, /All checks pass\./);
 });
 
+test('rewrites catalog aliases in inputs and logic before rule validation', (t) => {
+  const dir = makeWorkspace(t);
+  writeFileSync(
+    join(dir, 'source', 'alias.json'),
+    JSON.stringify(
+      {
+        rules: [
+          sampleRecord({
+            id: 'snap.alias_fact_test',
+            inputs: ['fact:adjustedGrossIncome'],
+            expr: {
+              op: 'le',
+              args: [{ fact: 'adjustedGrossIncome' }, 200000],
+            },
+          }),
+        ],
+      },
+      null,
+      2,
+    ),
+  );
+
+  const importResult = runImporter(dir);
+  assert.equal(importResult.status, 0, importResult.stderr);
+
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-alias-fact-test.json');
+  const rule = JSON.parse(readFileSync(outPath, 'utf8'));
+  assert.deepEqual(rule.inputs, [{ fact: 'adjusted_gross_income', unit: 'cents' }]);
+  assert.deepEqual(rule.versions[0].logic.expr, {
+    op: 'le',
+    args: [{ fact: 'adjusted_gross_income' }, 200000],
+  });
+
+  const validateResult = runValidator(dir);
+  assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
+  assert.match(validateResult.stdout, /All checks pass\./);
+});
+
 test('resolves explicit unit metadata from input objects, record maps, and file maps', (t) => {
   const customCatalog = {
     format: 'catalog/1',
