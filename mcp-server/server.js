@@ -1,6 +1,7 @@
 // MCP server core: newline-delimited JSON-RPC 2.0 for stdio, with no dependencies and no I/O of its own.
 // Every tool is read-only and calls rule-lookup/rule-library.js, the same core the HTTP API uses.
 import { FACTS_NOTICE, ServiceError, page } from '../rule-lookup/rule-library.js';
+import { verificationReasonCodeSchema } from '../rule-lookup/verification-reasons.js';
 
 export const PROTOCOL_VERSION = '2025-06-18';
 export const MAX_LINE_BYTES = 64 * 1024;
@@ -9,7 +10,6 @@ const reply = (id, result) => ({ jsonrpc: '2.0', id, result });
 const failure = (id, code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
 const str = (description) => ({ type: 'string', description });
 const ON = str('The day the question is about, YYYY-MM-DD. Defaults to today.');
-const CHECK_REASON_CODES_DESCRIPTION = 'Known availability reasons include Z3_NOT_CONFIGURED (no checker is configured), Z3_RELEASE_MISMATCH or RELEASE_MISMATCH (the checker uses a different rules release), Z3_RUNTIME_UNAVAILABLE or SOLVER_UNAVAILABLE (the checker could not be reached or complete the request), SOLVER_TIMEOUT or Z3_RUNTIME_TIMEOUT (the check exceeded its time limit), and VERIFICATION_DISABLED (checking is disabled). Other codes may identify rule-specific unsupported or unresolved outcomes.';
 const EVALUATION_OUTPUT_SCHEMA = {
   type: 'object',
   properties: {
@@ -21,8 +21,12 @@ const EVALUATION_OUTPUT_SCHEMA = {
       type: 'object',
       properties: {
         requested: { const: true },
-        status: { type: 'string', enum: ['verified', 'disagreement', 'unsupported', 'timeout', 'unavailable', 'unresolved'] },
-        reasonCode: { type: ['string', 'null'], description: CHECK_REASON_CODES_DESCRIPTION },
+        status: {
+          type: 'string',
+          enum: ['verified', 'disagreement', 'unsupported', 'timeout', 'unavailable', 'unresolved'],
+          description: 'Separates a proven result or disagreement from unsupported rule logic, unresolved fact or proof outcomes, and checker timeouts or outages.',
+        },
+        reasonCode: verificationReasonCodeSchema({ nullable: true }),
         message: { type: 'string' },
       },
     },
@@ -33,7 +37,7 @@ const Z3_OUTPUT_SCHEMA = {
   required: ['status'],
   properties: {
     status: { type: 'string', enum: ['resolved', 'unresolved'] },
-    reasonCode: { type: 'string', description: `SOLVER_TIMEOUT means the check exceeded its time limit; SOLVER_UNAVAILABLE means the checker could not complete the request. ${CHECK_REASON_CODES_DESCRIPTION}` },
+    reasonCode: verificationReasonCodeSchema(),
     message: { type: 'string' },
   },
 };

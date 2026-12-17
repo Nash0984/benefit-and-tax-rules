@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { unavailableVerification } from '../rule-lookup/rule-answers.js';
 import { createHandler, createLineSplitter, MAX_LINE_BYTES } from './server.js';
+import { buildOpenApiDocument } from '../http-api/openapi.js';
 
 const service = loadRuleService();
 const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
@@ -30,13 +31,29 @@ test('mcp server: initialize, ping and the tool list', () => {
     'simulate_caseload', 'simulate_income_sweep',
   ]);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
+  const apiReasonCodes = buildOpenApiDocument({ version: service.release().version })
+    .components.schemas.VerificationOutcomeReasonCode.oneOf;
   const evaluatedTool = tools.find((tool) => tool.name === 'evaluate_rule');
   const verifiedTool = tools.find((tool) => tool.name === 'verify_rule_z3');
-  assert.ok(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description.includes('Z3_NOT_CONFIGURED'));
-  assert.ok(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description.includes('Z3_RELEASE_MISMATCH'));
-  assert.ok(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description.includes('Z3_RUNTIME_UNAVAILABLE'));
-  assert.ok(verifiedTool.outputSchema.properties.reasonCode.description.includes('SOLVER_TIMEOUT'));
-  assert.ok(verifiedTool.outputSchema.properties.reasonCode.description.includes('Z3_RUNTIME_TIMEOUT'));
+  const mcpEvaluationReasons = evaluatedTool.outputSchema.properties.verification.properties.reasonCode.oneOf;
+  const mcpVerificationReasons = verifiedTool.outputSchema.properties.reasonCode.oneOf;
+  assert.deepEqual(
+    mcpEvaluationReasons.map(({ const: code }) => code),
+    apiReasonCodes.map(({ const: code }) => code),
+    'evaluate_rule documents the same reason codes as the HTTP API',
+  );
+  assert.deepEqual(
+    mcpVerificationReasons.map(({ const: code }) => code),
+    apiReasonCodes.filter(({ const: code }) => code !== null).map(({ const: code }) => code),
+    'verify_rule_z3 documents the same non-null reason codes as the HTTP API',
+  );
+  assert.match(evaluatedTool.outputSchema.properties.verification.properties.status.description, /unsupported rule logic.*fact or proof outcomes.*checker timeouts or outages/u);
+  assert.match(evaluatedTool.outputSchema.properties.verification.properties.reasonCode.description, /do not mean the rule is unsupported/u);
+  for (const reason of mcpEvaluationReasons) {
+    if (typeof reason.const !== 'string') continue;
+    const apiReason = apiReasonCodes.find(({ const: code }) => code === reason.const);
+    assert.equal(reason.description, apiReason.description, `${reason.const} explanation matches the HTTP API`);
+  }
   assert.equal(handler.handleMessage({ jsonrpc: '2.0', method: 'notifications/initialized' }), null);
 });
 
@@ -65,6 +82,43 @@ test('mcp server exposes availability reasons in structured verification outputs
   assert.equal(evaluated.structuredContent.verification.reasonCode, 'Z3_NOT_CONFIGURED');
   const raw = call('verify_rule_z3');
   assert.equal(raw.structuredContent.reasonCode, 'SOLVER_TIMEOUT');
+});
+
+test('mcp server contract: documented reasons cover actual unsupported-rule and fact outcomes', () => {
+  const scenarios = [
+    {
+      name: 'unsupported rule expression',
+      expected: 'RULE_EXPRESSION_UNSUPPORTED',
+      args: {
+        id: TEST,
+        facts: { birthDate: '2006-10-16' },
+        on: '2026-12-11',
+        overrides: { [TEST]: { logic: { expr: { op: 'eq', args: [{ op: 'ageYears', args: [{ fact: 'birthDate' }] }, 19] } } } },
+      },
+    },
+    {
+      name: 'fact required only by the checker',
+      expected: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+      args: {
+        id: TEST,
+        facts: {},
+        on: '2026-12-11',
+        overrides: { [TEST]: { logic: { expr: { op: 'or', args: [true, { op: 'eq', args: [{ fact: 'unusedMissingFact' }, 0] }] } } } },
+      },
+    },
+  ];
+  const tools = request('tools/list').result.tools;
+  const documentedCodes = new Set(
+    tools.find((tool) => tool.name === 'evaluate_rule').outputSchema
+      .properties.verification.properties.reasonCode.oneOf.map(({ const: code }) => code),
+  );
+  for (const scenario of scenarios) {
+    const evaluated = call('evaluate_rule', { ...scenario.args, verify: true }).structuredContent.verification;
+    const verified = call('verify_rule_z3', scenario.args).structuredContent;
+    assert.equal(evaluated.reasonCode, scenario.expected, `evaluate_rule: ${scenario.name}`);
+    assert.equal(verified.reasonCode, scenario.expected, `verify_rule_z3: ${scenario.name}`);
+    assert.ok(documentedCodes.has(evaluated.reasonCode), `${scenario.expected} is documented`);
+  }
 });
 
 test('mcp server: tools return text and structured content, and refuse with a reason', () => {
