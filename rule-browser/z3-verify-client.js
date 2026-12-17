@@ -48,6 +48,11 @@ export async function verifyRuleWithServer(ruleId, { facts, on }) {
     body: JSON.stringify({ facts, on, verify: true, trace: true }),
   });
   const body = await response.json().catch(() => ({}));
-  if (!response.ok) throw new Error(body.error?.message ?? `The service answered ${response.status}.`);
+  if (!response.ok) {
+    const error = new Error(body.error?.message ?? `The service answered ${response.status}.`);
+    error.status = response.status;
+    error.body = body;
+    throw error;
+  }
   return body;
 }

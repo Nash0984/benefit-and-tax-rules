@@ -7,7 +7,7 @@ import { buildMicrosimulationView } from './microsimulation-view.js';
 import { buildDashboardView, catalogLabel, humanizeCatalogId } from './dashboard-view.js';
 import { buildAuthoringView } from './authoring-view.js';
 import { verifyRuleWithServer } from './z3-verify-client.js';
-import { renderRuleVerification, verificationAvailabilityMessage } from './verification-view.js';
+import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
 
 const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
 const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
@@ -275,8 +275,8 @@ function tryThisRule(rule, day, closure, factCatalog, verificationCapability) {
           renderTrace(answer.trace),
         );
         checkOut.replaceChildren(renderRuleVerification(answer, rule.unit, formatValue));
-      }).catch(() => {
-        out.replaceChildren(el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim' }, el('div', { class: 'usa-alert__body' }, el('p', { class: 'usa-alert__text' }, 'The rule could not be checked right now. Please try again.'))));
+      }).catch((error) => {
+        checkOut.replaceChildren(renderVerificationRequestError(error));
       }).finally(() => { calculateButton.disabled = false; });
       return;
     }

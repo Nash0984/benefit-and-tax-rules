@@ -11,7 +11,54 @@ const VERIFICATION_MESSAGES = new Map([
   ['SOLVER_UNAVAILABLE', 'The independent rule check is temporarily unavailable. You can still calculate the rule here; try again later.'],
 ]);
 
+const RULE_LIMITATION_CODES = new Set([
+  'RULE_UNSUPPORTED',
+  'RULE_LOGIC_UNSUPPORTED',
+  'RULE_VALUE_UNSUPPORTED',
+  'RULE_PERCENT_UNSUPPORTED',
+  'RULE_BRACKETS_UNSUPPORTED',
+  'RULE_EXPRESSION_UNSUPPORTED',
+  'RULE_COMPILATION_FAILED',
+  'RULE_VERSION_INVALID',
+  'RULE_EXPRESSION_INVALID',
+  'RULE_EXPRESSION_TYPE_INVALID',
+  'RULE_LOOKUP_INVALID',
+  'RULE_NUMBER_INVALID',
+  'RULE_PERCENT_INVALID',
+  'RULE_BRACKETS_INVALID',
+  'RULE_TABLE_INVALID',
+  'RULE_REFERENCE_CYCLE',
+]);
+const FACT_ISSUE_CODES = new Set([
+  'REQUIRED_FACTS_MISSING_OR_INVALID',
+  'RULE_FACTS_INVALID',
+  'FACT_TYPE_CONFLICT',
+  'FACT_PERIOD_CONFLICT',
+  'INVALID_EFFECTIVE_DATE',
+]);
+const PROOF_ISSUE_CODES = new Set([
+  'RULE_RESULT_UNPROVEN',
+  'RULE_SOLVER_NO_RESULT',
+  'VERIFICATION_UNRESOLVED',
+]);
+const RETRYABLE_CHECKER_CODES = new Set([
+  'SOLVER_TIMEOUT',
+  'Z3_RUNTIME_TIMEOUT',
+  'Z3_RUNTIME_UNAVAILABLE',
+  'SOLVER_UNAVAILABLE',
+  'SOLVER_BAD_OUTPUT',
+]);
+
 function verificationMessage(reasonCode, status) {
+  if (RULE_LIMITATION_CODES.has(reasonCode)) return 'Rule limitation: the independent checker does not support this rule logic. The rule calculation is still shown separately.';
+  if (FACT_ISSUE_CODES.has(reasonCode)) return 'Fact problem: review or correct the supplied values before relying on this check.';
+  if (PROOF_ISSUE_CODES.has(reasonCode)) return 'Result not proven: the independent check did not establish one clear result. This does not mean the checker is unavailable.';
+  if (RETRYABLE_CHECKER_CODES.has(reasonCode)) {
+    if (reasonCode === 'SOLVER_TIMEOUT' || reasonCode === 'Z3_RUNTIME_TIMEOUT') {
+      return 'The independent check took too long to respond. You can still calculate the rule here; try the check again later.';
+    }
+    return 'The independent checker is temporarily unavailable and could not complete this check. You can still calculate the rule here; try again later.';
+  }
   if (VERIFICATION_MESSAGES.has(reasonCode)) return VERIFICATION_MESSAGES.get(reasonCode);
   if (status === 'verified') return 'The independent check confirmed the calculated result.';
   if (status === 'disagreement') return 'The independent check found a different result from the rule calculation.';
@@ -19,6 +66,24 @@ function verificationMessage(reasonCode, status) {
   if (status === 'timeout') return VERIFICATION_MESSAGES.get('SOLVER_TIMEOUT');
   if (status === 'unavailable') return 'The independent rule check is unavailable right now. You can still calculate the rule here.';
   return 'The independent check could not confirm this result.';
+}
+
+export function renderVerificationRequestError(error) {
+  const apiError = error?.body?.error;
+  const missingFacts = Array.isArray(apiError?.missingFacts)
+    ? apiError.missingFacts.filter((fact) => typeof fact === 'string')
+    : [];
+  const factProblem = error?.status === 422
+    || ['rule_refused', 'bad_facts', 'bad_day'].includes(apiError?.code);
+  if (factProblem) {
+    return el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2', role: 'status' },
+      el('div', { class: 'usa-alert__body' },
+        el('p', { class: 'usa-alert__text' }, 'Fact problem: the rule could not be calculated with the supplied values. Correct or supply the facts, then calculate again.'),
+        missingFacts.length ? el('p', {}, 'Facts to supply or review: ', missingFacts.join(', ')) : ''));
+  }
+  return el('div', { class: 'usa-alert usa-alert--warning usa-alert--slim margin-top-2', role: 'status' },
+    el('div', { class: 'usa-alert__body' },
+      el('p', { class: 'usa-alert__text' }, 'The independent checker could not complete this check. You can still calculate the rule here; try again later.')));
 }
 
 function verificationStatusLabel(status) {
@@ -56,12 +121,16 @@ export function renderRuleVerification(result, unit, formatValue) {
   if (result?.verification?.requested === true) {
     const verification = result.verification;
     const successful = verification.status === 'verified';
+    const missingFacts = Array.isArray(verification.result?.missingFacts)
+      ? verification.result.missingFacts.filter((fact) => typeof fact === 'string')
+      : [];
     const z3Result = verification.z3Value === null || verification.z3Value === undefined
       ? 'Not confirmed'
       : formatValue(verification.z3Value, unit);
     return el('div', { class: `usa-alert usa-alert--${successful ? 'success' : 'warning'} usa-alert--slim margin-top-2`, role: 'status' },
       el('div', { class: 'usa-alert__body' },
         el('p', { class: 'usa-alert__text' }, verificationMessage(verification.reasonCode, verification.status)),
+        missingFacts.length ? el('p', {}, 'Facts to supply or review: ', missingFacts.join(', ')) : '',
         el('p', {}, 'Check status: ', verificationStatusLabel(verification.status)),
         el('dl', { class: 'definition-list' },
           el('div', {}, el('dt', {}, 'Calculated result'), el('dd', {}, formatValue(verification.calculatedValue, unit))),

@@ -15,7 +15,7 @@ import { createZ3SolverApi } from '../http-api-worker/z3-solver-api.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
-import { renderRuleVerification, verificationAvailabilityMessage } from './verification-view.js';
+import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
 import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
 const service = loadRuleService();
@@ -275,10 +275,10 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
     assert.match(disagreement.textContent, /No/u);
 
     for (const [reasonCode, status, message] of [
-      ['RULE_LOGIC_UNSUPPORTED', 'Rule not supported', /cannot evaluate this rule/u],
+      ['RULE_LOGIC_UNSUPPORTED', 'Rule not supported', /Rule limitation:.*does not support this rule logic/u],
       ['Z3_NOT_CONFIGURED', 'Unavailable', /not configured for this service/u],
       ['Z3_RELEASE_MISMATCH', 'Unavailable', /different rules release/u],
-      ['SOLVER_TIMEOUT', 'Timed out', /too long to respond/u],
+      ['SOLVER_TIMEOUT', 'Timed out', /too long to respond.*try the check again later/u],
     ]) {
       const unavailable = renderRuleVerification({
         verification: verificationOutcome({
@@ -303,6 +303,88 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
     assert.match(specialist.textContent, /not an official agency decision/u);
     assert.match(specialist.textContent, /Income field name \(must match a rule input\)/u);
     assert.doesNotMatch(specialist.textContent, /\bEMTR\b|\bJSON\b|decile|Microsimulation/u);
+  });
+});
+
+test('browser verification results distinguish rule limits, fact problems, unproven results, and checker outages', async () => {
+  withDomHarness(() => {
+    const categories = [
+      {
+        name: 'rule limitation',
+        reasonCode: 'RULE_LOGIC_UNSUPPORTED',
+        status: 'unsupported',
+        text: /Rule limitation:.*does not support this rule logic/u,
+        notText: /try again later/u,
+      },
+      {
+        name: 'fact problem',
+        reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+        status: 'unresolved',
+        result: { missingFacts: ['monthlyGrossIncome'] },
+        text: /Fact problem:.*review or correct/u,
+        notText: /try again later/u,
+      },
+      {
+        name: 'result not proven',
+        reasonCode: 'RULE_RESULT_UNPROVEN',
+        status: 'unresolved',
+        text: /Result not proven:.*did not establish one clear result/u,
+        notText: /try again later/u,
+      },
+      {
+        name: 'retryable checker failure',
+        reasonCode: 'SOLVER_UNAVAILABLE',
+        status: 'unavailable',
+        text: /checker is temporarily unavailable.*try again later/u,
+        notText: /Rule limitation|Fact problem|Result not proven/u,
+      },
+    ];
+    for (const category of categories) {
+      const view = renderRuleVerification({
+        verification: verificationOutcome({
+          status: category.reasonCode === 'RULE_RESULT_UNPROVEN' ? 'resolved' : 'unresolved',
+          reasonCode: category.reasonCode,
+          ...category.result,
+        }, true),
+      }, 'boolean', (value) => value ? 'Yes' : 'No');
+      assert.match(view.textContent, category.text, `${category.name} has its own explanation`);
+      assert.doesNotMatch(view.textContent, category.notText, `${category.name} is not mislabeled`);
+      if (category.result?.missingFacts) assert.match(view.textContent, /monthlyGrossIncome/u);
+    }
+
+    const factRequestError = renderVerificationRequestError({
+      status: 422,
+      body: { error: { code: 'rule_refused', missingFacts: ['monthlyGrossIncome'] } },
+    });
+    assert.match(factRequestError.textContent, /Fact problem/u);
+    assert.match(factRequestError.textContent, /Facts to supply or review: monthlyGrossIncome/u);
+    assert.doesNotMatch(factRequestError.textContent, /checker.*unavailable|try again later/u);
+
+    const checkerRequestError = renderVerificationRequestError(new TypeError('network issue'));
+    assert.match(checkerRequestError.textContent, /checker could not complete.*try again later/u);
+  });
+
+  await withLiveServer(async (base) => {
+    const previousLocation = globalThis.location;
+    const previousFetch = globalThis.fetch;
+    globalThis.location = { origin: base };
+    try {
+      await assert.rejects(
+        verifyRuleWithServer('snap-abawd-medically-unfit-exception', { facts: {}, on: '2026-10-15' }),
+        (error) => {
+          assert.equal(error.status, 422);
+          assert.deepEqual(error.body.error.missingFacts, [
+            'hasMedicalPersonnelStatementOfUnfitness',
+            'obviouslyUnfitPerStateAgency',
+            'receivesDisabilityBenefits',
+          ]);
+          return true;
+        },
+      );
+    } finally {
+      globalThis.fetch = previousFetch;
+      globalThis.location = previousLocation;
+    }
   });
 });
 
