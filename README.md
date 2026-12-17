@@ -1,10 +1,10 @@
 # Rules Jawn (`benefit-and-tax-rules`)
 
-Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds 6,978 rule files across 104 programs, 61 jurisdictions, and 1,503 facts, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
+Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds 6,978 rule files across 104 programs, 61 jurisdictions, and 1,541 facts, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
-`npm run check-rules` runs corpus validation and worked-example checks; those checks verify the records and engine, and do not perform a user's eligibility workflow. Runtime evaluation goes through `RuleBook`, the HTTP API, MCP tools, the published Worker, or pinned consumer releases.
+`npm run check-rules` runs corpus validation and worked-example checks; those checks verify the records and engine, and do not perform a user's eligibility workflow. Runtime evaluation goes through `RuleBook`, the HTTP API, MCP tools, the published Worker, or release packs fetched from the API.
 
 ## Repository layout
 
@@ -33,14 +33,18 @@ Each folder is named for what it does.
 
 ## How an app uses these rules
 
-1. Copy the rule files and the `rule-engine/` folder from a tagged release into the app, and record the tag. Do not edit the copies.
-2. Run every rule through the engine: `new RuleBook(records).value(id, facts, day)` gives a rule's answer for the facts on a day, and `explain(id, day)` gives its title, the start of the version in force and its sources. Only active versions decide outcomes. App code turns its own screens into facts and shows the answers; it does not decide eligibility or figures itself.
-3. Load the app's database tables from that same tag.
-4. An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`).
+Apps can use the shared rules in either of two supported ways:
+
+1. **Call the live API.** The unversioned routes answer from the newest published release. Published responses identify the release used. This avoids copying a rule set into the app, but each request depends on the API being reachable.
+2. **Run rules locally from release packs.** Resolve `GET /v1/releases/latest`, then fetch the pack and engine under that exact release's commit. Verify the pack's rule hashes against its manifest before evaluating. A consumer that needs updates must refresh its selected release; this repository does not currently provide a general client updater or a staging channel.
+
+Use an exact-release route when a test, replay, or audit needs a fixed historical release. That is different from requiring every app to hard-code a commit for routine policy updates. In either mode, `RuleBook.value(id, facts, day)` evaluates a rule and `explain(id, day)` returns its title, effective version, and sources. App code maps its own screens to facts and presents the results; it does not decide eligibility or figures independently.
+
+An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`). The current published Worker does not provide named staging and production channels or approval-gated release promotion. See [Rule distribution and architecture comparison](docs/rule-distribution-and-comparison.md) for the documented reference patterns and the current limits.
 
 ## Reading the rules from other things: the API and the MCP server
 
-`http-api/` and `mcp-server/` are a read-only HTTP API and an MCP server over the same rules and the same engine. Both call one library (`rule-lookup/rule-library.js`), so they give the same answers. They need Node 22 and nothing else (`npm test` runs their tests; there is nothing to install). They read the rule files in this checkout once at start, so a tagged release and its service always agree.
+`http-api/` and `mcp-server/` are a read-only HTTP API and an MCP server over the same rules and the same engine. Both call one library (`rule-lookup/rule-library.js`), so they give the same answers. They need Node 22 and nothing else (`npm test` runs their tests; there is nothing to install). They read the rule files in this checkout once at start, so the service answers from the code version it started with.
 
 | Run | Command |
 |---|---|
@@ -135,13 +139,13 @@ Setup that needs the owner (once):
 ## How to change a rule
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
-2. Give the version its `legal_basis` (citation, link, exact quote and its SHA-256), its `evidence` and its `change` (who, when, why).
+2. Give the version its `legal_basis` (citation and role, with a source link and locator when available; quotes are optional, and a supplied `quote_sha256` must match the quote) and its `change` (who, when, why).
 3. Run `python3 -m pip install -r requirements.txt` once, then `npm run check-rules`. That runs all four checks in order (`python3 rule-checks/validate-rule-files.py`, `python3 rule-checks/check-worked-examples.py`, `node rule-checks/check-worked-examples.mjs`, and `python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json`) locally without publishing or deploying anything. All four must pass with zero errors. The two worked-example checks run every rule's worked examples through a Python copy of the engine and through the engine apps copy, so the two must agree. Cloudflare Workers Builds runs the same checks before previews and before a release.
 4. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
 
-On 2026-12-15 (`v1.2.0-pre`): **6,978 rules** under `rules/` with **7,650 dated versions** (7,612 active, 28 draft, 10 retired), across **104 programs**, **61 jurisdictions**, **1,503 cataloged facts**, and **6,482 `former_ids`**, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+On 2026-12-17 (`v1.2.0-pre`): **6,978 rules** under `rules/` with **7,650 dated versions** (7,612 active, 28 draft, 10 retired), across **104 programs**, **61 jurisdictions**, **1,541 cataloged facts**, and **6,836 `former_ids`**, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|

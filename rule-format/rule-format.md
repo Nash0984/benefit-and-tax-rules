@@ -76,7 +76,9 @@ Each rule carries `tests`: a name, a date, the facts, and the expected result, s
 
 ## 7. Releases
 
-Every merged change is checked by `rule-checks/validate-rule-files.py`. Releases are tagged with Semantic Versioning: a major release when a field changes meaning, a minor release when rules are added or changed, and a patch release for a fixed typo or broken link. Each app copies one tagged release and loads its database from that same tag.
+Every merged change is checked by `rule-checks/validate-rule-files.py`. Releases are tagged with Semantic Versioning: a major release when a field changes meaning, a minor release when rules are added or changed, and a patch release for a fixed typo or broken link. Downstream apps should not need a manually copied or hard-coded Git commit to receive routine rule updates. They can call the live API or retrieve an exact immutable release pack and refresh it through their own supported update mechanism. A fixed release remains appropriate for reproducible tests, historical replay, and audit records.
+
+Staging and production promotion are separate from rule-record versioning. Established policy platforms model each environment as serving one immutable release, verify a candidate in staging, then promote that same release to production; rollback selects an earlier release. The Rules Jawn Worker currently exposes newest-release and exact-release routes, but does not provide named environments, an approval-gated promotion flow, or a production channel pointer. Do not assume those controls exist merely because releases are immutable. See [the distribution comparison](../docs/rule-distribution-and-comparison.md) and the [GoRules release](https://docs.gorules.io/brms/deploy/releases) and [environment](https://docs.gorules.io/brms/deploy/environments) documentation for this established pattern.
 
 ## 8. Shared lists
 
