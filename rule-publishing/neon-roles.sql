@@ -2,8 +2,8 @@
 -- it again changes nothing. Roles made with SQL, unlike roles made in the Neon Console, are not members of
 -- neon_superuser, so each has only the grants below.
 --
--- rules_publisher: inserts releases. Its login, rules_publishing_workflow, is used only by the GitHub Actions
---   workflow the publish job of .github/workflows/checks.yml, through the RULES_PUBLISHING_DATABASE_URL secret.
+-- rules_publisher: inserts releases. Its login, rules_publishing_workflow, is used only by the Cloudflare Workers
+--   Builds production deploy command, through the RULES_PUBLISHING_DATABASE_URL secret.
 -- rules_reader: reads releases. Its login, rules_api_worker, is used only by the HTTP API worker, through the
 --   Cloudflare Worker secret RULES_READING_DATABASE_URL. Give each other reading app a login of its own.
 -- Neither may update or delete: a published release never changes.
