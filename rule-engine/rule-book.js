@@ -148,7 +148,14 @@ function summarizeGroup(entity, unitId, groupMembers, basis, extraFacts = {}) {
     has_elderly_or_disabled: hasElderlyOrDisabled,
     has_minor_child: hasMinorChild,
     ...(entity === 'medicaid_household' ? { magi_household_size: size } : {}),
-    ...(entity === 'tax_unit' ? { tax_unit_size: size, filing_status: filingStatus, qualifying_children_count: qualifyingChildren } : {}),
+    ...(entity === 'snap_unit' ? { hh: size, earned, unearned, ed: hasElderlyOrDisabled } : {}),
+    ...(entity === 'tax_unit' ? {
+      tax_unit_size: size,
+      filing_status: filingStatus,
+      qualifying_children_count: qualifyingChildren,
+      earned_income: earned * 12,
+      eitc_qualifying_children: qualifyingChildren,
+    } : {}),
     ...(entity === 'person' ? {
       age: head.age,
       is_disabled: head.is_disabled,

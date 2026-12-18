@@ -274,3 +274,96 @@ h2 { font-weight: 700; letter-spacing: -.015em; font-size: clamp(1.35rem, 2.5vw,
     grid-template-columns: 1fr;
   }
 }
+
+/* ---- Household Roster Multi-Program Screening ---- */
+.roster-members-list {
+  display: grid;
+  gap: 1rem;
+}
+.roster-member-card {
+  margin: 0;
+  background: var(--surface);
+}
+.roster-member-legend {
+  font-weight: 700;
+  color: var(--navy);
+  padding: 0 .35rem;
+}
+.roster-member-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin-bottom: .5rem;
+}
+.roster-checkbox-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: .85rem;
+}
+.roster-inline-check {
+  margin-top: 0;
+}
+.roster-programs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: .35rem 1.25rem;
+}
+.roster-units-grid,
+.roster-decisions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  gap: 1rem;
+  margin-top: .75rem;
+}
+.roster-unit-card,
+.roster-decision-card {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--primary);
+  border-radius: .25rem;
+  background: var(--bg);
+}
+.roster-unit-card__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .5rem;
+}
+.roster-unit-list {
+  list-style: none;
+  margin: .75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .65rem;
+}
+.roster-unit-item {
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--surface);
+}
+.roster-unit-item--focus {
+  border-color: var(--primary);
+  background: var(--primary-pale);
+}
+.roster-unit-item__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem .75rem;
+}
+.roster-decision-unit {
+  margin-top: .75rem;
+  padding: .65rem .75rem;
+  border-left: 3px solid var(--navy);
+  background: var(--surface);
+  border-radius: 0 .25rem .25rem 0;
+}
+.roster-citation {
+  font-family: var(--serif);
+  color: var(--navy);
+}

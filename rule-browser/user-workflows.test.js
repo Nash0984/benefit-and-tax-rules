@@ -15,6 +15,7 @@ import { createZ3SolverApi } from '../http-api-worker/z3-solver-api.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
+import { buildRosterPayload, buildRosterView, MIXED_HOUSEHOLD_EXAMPLE, renderRosterResults, submitRosterEvaluation } from './roster-view.js';
 import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
 import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
@@ -91,6 +92,7 @@ async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
       this.children = [];
       this.className = '';
       this.disabled = false;
+      this.listeners = new Map();
     }
     setAttribute(name, value) {
       if (name === 'class') this.className = String(value);
@@ -100,7 +102,15 @@ async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
     getAttribute(name) {
       return name === 'class' ? this.className : (this.attrs.get(name) ?? null);
     }
-    addEventListener() {}
+    addEventListener(type, listener) {
+      if (!this.listeners.has(type)) this.listeners.set(type, []);
+      this.listeners.get(type).push(listener);
+    }
+    dispatchEvent(type, event = {}) {
+      for (const listener of this.listeners.get(type) ?? []) {
+        listener({ target: this, preventDefault() {}, ...event });
+      }
+    }
     append(...items) { this.children.push(...items); }
     replaceChildren(...items) { this.children = []; this.append(...items); }
     focus() {}
@@ -677,5 +687,106 @@ test('Workflow 5 (Developer / JAWN consumer & published Worker): Data & sources 
     const apiPath = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/programs'), env, {});
     assert.equal(apiPath.status, 503, 'API route bypasses static assets and reaches Worker API');
     assert.deepEqual(assetHits, ['/', '/']);
+  });
+});
+
+test('Workflow 6 (Multi-program household roster screening): add members, submit POST /v1/roster/evaluate, and display derived units with legal citations', async () => {
+  // Unit validation on buildRosterPayload
+  assert.throws(() => buildRosterPayload({ members: [] }), /at least one household member/u);
+  assert.throws(() => buildRosterPayload({
+    members: [{ id: 'p1', age: 200, relationship: 'self', monthlyEarnedDollars: '0', monthlyUnearnedDollars: '0' }],
+  }), /valid age/u);
+  assert.throws(() => buildRosterPayload({
+    members: [{ id: 'p1', age: 30, relationship: 'self', monthlyEarnedDollars: '-10', monthlyUnearnedDollars: '0' }],
+  }), /non-negative dollar amount/u);
+
+  const built = buildRosterPayload({
+    members: MIXED_HOUSEHOLD_EXAMPLE,
+    programs: ['snap', 'medicaid', 'tanf', 'earned-income-tax-credit'],
+    jurisdiction: 'US',
+    memberId: 'p1',
+    on: '2026-06-01',
+  });
+  assert.equal(built.roster.members.length, 4);
+  assert.equal(built.roster.members[0].monthly_earned_income, 200000);
+  assert.equal(built.roster.members[2].purchases_and_prepares_meals_together, false);
+  assert.equal(built.roster.members[1].claimed_as_dependent_by, 'p1');
+
+  await withLiveServer(async (base, requests) => {
+    // HTML navigation includes Household roster link and /roster-view.js is served
+    const html = await (await fetch(`${base}/`)).text();
+    assert.match(html, /Household roster/u);
+    assert.match(html, /href="#\/roster"/u);
+    const assetRes = await fetch(`${base}/roster-view.js`);
+    assert.equal(assetRes.status, 200);
+
+    // Load #/roster directly through rule-browser.js against live API
+    const nativeFetch = globalThis.fetch;
+    const { app, cleanup } = await loadRuleBrowserInDom({
+      origin: base,
+      fetcher: (input, init) => nativeFetch(input, init),
+      hash: '#/roster',
+    });
+    const waitFor = async (predicate, label) => {
+      for (let attempt = 0; attempt < 150; attempt += 1) {
+        if (predicate()) return;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      assert.fail(`Timed out waiting for ${label}: ${app.textContent.slice(0, 400)}`);
+    };
+    try {
+      await waitFor(() => app.textContent.includes('Household roster screening'), 'roster heading');
+
+      // Initially renders 1 member; clicking "Add household member" adds a second member card
+      assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 1);
+      const addButton = app.findAll((n) => n.getAttribute('id') === 'add-roster-member')[0];
+      assert.ok(addButton, 'Add household member button exists');
+      addButton.dispatchEvent('click');
+      assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 2);
+
+      // Clicking "Load mixed-household example" populates all 4 distinct members (p1..p4)
+      const exampleButton = app.findAll((n) => n.getAttribute('id') === 'load-roster-example')[0];
+      assert.ok(exampleButton, 'Load mixed-household example button exists');
+      exampleButton.dispatchEvent('click');
+      assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 4);
+
+      // Submitting the form calls POST /v1/roster/evaluate and renders derived units + citations + program results
+      const form = app.findAll((n) => n.getAttribute('id') === 'roster-screening-form')[0];
+      assert.ok(form, 'Roster screening form exists');
+      form.dispatchEvent('submit');
+
+      await waitFor(() => app.textContent.includes('Derived assistance units and legal citations'), 'roster evaluation results');
+
+      assert.ok(
+        requests.some(({ method, path }) => method === 'POST' && path === '/v1/roster/evaluate'),
+        'submitting the roster form calls POST /v1/roster/evaluate',
+      );
+
+      const text = app.textContent;
+      // Derived assistance units and their statutory/regulatory citations
+      assert.match(text, /26 U\.S\.C\. §§ 1, 152/u, 'displays Tax unit legal citation');
+      assert.match(text, /7 CFR § 273\.1\(a\)-\(b\)/u, 'displays SNAP unit legal citation');
+      assert.match(text, /42 CFR § 435\.603\(f\)\(1\)/u, 'displays Medicaid MAGI household legal citation');
+      assert.match(text, /42 U\.S\.C\. § 608; 45 CFR § 260\.31/u, 'displays TANF unit legal citation');
+      assert.match(text, /Supplemental Poverty Measure \(SPM\)/u, 'displays SPM unit legal citation');
+
+      // Distinct derived unit sizes for the mixed household
+      assert.match(text, /snap_unit:1/u);
+      assert.match(text, /medicaid_household:1/u);
+      assert.match(text, /tax_unit:1/u);
+      assert.match(text, /tanf_unit:1/u);
+      assert.match(text, /spm_unit:1/u);
+
+      // Program screening results rendered alongside derived units
+      assert.equal(app.findAll((n) => n.getAttribute('data-program') === 'snap').length, 1);
+      assert.equal(app.findAll((n) => n.getAttribute('data-program') === 'medicaid').length, 1);
+      assert.equal(app.findAll((n) => n.getAttribute('data-program') === 'tanf').length, 1);
+      assert.equal(app.findAll((n) => n.getAttribute('data-program') === 'earned-income-tax-credit').length, 1);
+
+      // Federal EITC resolves directly from the derived tax_unit facts
+      assert.match(text, /\$4,405\.00 \/ year/u, 'federal EITC resolves directly from derived tax unit');
+    } finally {
+      cleanup();
+    }
   });
 });

@@ -6,6 +6,7 @@ import { RuleBook } from '/v1/engine.js';
 import { buildMicrosimulationView } from './microsimulation-view.js';
 import { buildDashboardView, catalogLabel, humanizeCatalogId } from './dashboard-view.js';
 import { buildAuthoringView } from './authoring-view.js';
+import { buildRosterView } from './roster-view.js';
 import { verifyRuleWithServer } from './z3-verify-client.js';
 import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
 
@@ -418,6 +419,11 @@ async function route() {
       setActiveNav('authoring');
       const [{ programs, jurisdictions }, rel] = await Promise.all([loadCatalogs(), loadRelease()]);
       if (current()) show(buildAuthoringView({ programs, jurisdictions, today: rel.today ?? today() }));
+    }
+    else if (path === '/roster') {
+      setActiveNav('roster');
+      const [{ jurisdictions }, rel] = await Promise.all([loadCatalogs(), loadRelease()]);
+      if (current()) show(buildRosterView({ jurisdictions, today: rel.today ?? today() }));
     }
     else if (path === '/' || path === '') await renderOverview(current);
     else if (path === '/search') await renderSearch(params, current);
