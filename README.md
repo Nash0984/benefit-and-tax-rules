@@ -109,9 +109,11 @@ The same repository deploys to two hosts. Each host takes the part it fits.
 | Part | Host | Why |
 |---|---|---|
 | Public read API: catalogs, rules, decisions, release packs, `engine.js` | Cloudflare Worker (`http-api-worker/`) | It serves immutable published releases from Neon, caches answers at the edge, and needs no server. Browsers fetch packs and evaluate on the device, so household facts stay local. |
-| Independent Z3 check, and the proposal authoring workflow | Railway (`Dockerfile`, `npm run http-api`) | Z3 needs Python and `z3-solver`, which a Worker cannot run. Authoring needs a long-lived Node server with a database. The Worker reaches the Z3 service through the `Z3_SOLVER_API_URL` secret. |
+| Independent Z3 check, and the proposal authoring workflow | Railway (`Dockerfile`, `npm run http-api`) | Z3 needs Python and `z3-solver`, which a Worker cannot run. Authoring needs a long-lived Node server with a database. The Worker reaches the Z3 service through the `Z3_SOLVER_API_URL` secret, with no credential. |
 
-Do not run the full API on both hosts for public traffic. That duplicates every route, and the API has no sign-in and no rate limit, so every exposed copy needs the host's own access controls. Put the Railway service behind those controls and leave the public address on the Worker.
+Do not run the full API on both hosts for public traffic. That duplicates every route, and the API has no sign-in and no rate limit, so every exposed copy needs the host's own access controls.
+
+Access to the Railway service has two limits today. The authoring routes check their own Bearer credential. The Z3 verify route takes no credential, and the Worker sends none (`http-api-worker/z3-solver-api.js` sets only `accept` and `content-type`). A generic gate on the Railway origin, such as an IP rule or a login page, would make the Worker's check report "unavailable". Gating the Z3 route needs code on both sides: the Worker sends a shared-secret header and the service rejects requests without it. That code is not written.
 
 Current state on 2026-12-18: the Railway project `benefit-and-tax-rules` (service `rules-jawn-api`) deploys on each merge to `main` and still runs the full HTTP API. Narrowing it to Z3 and authoring is a decision for the owner and is not done.
 
