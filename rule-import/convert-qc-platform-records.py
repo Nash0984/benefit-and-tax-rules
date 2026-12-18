@@ -114,7 +114,7 @@ def basis(src: dict) -> list[dict]:
 
 # Sentences in source notes that tie a rule to another project's variable names. The rules name no other
 # project (Graham, 2026-12-06).
-OTHER_PROJECT_SENTENCE = re.compile(r'\s*Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', re.I)
+OTHER_PROJECT_SENTENCE = re.compile(r' ?Closes Direction A coverage gap for [a-z-]+ variable [a-z_]+\.', re.I)
 
 
 def canonicalize_fact_names(value, fact_ids: dict[str, str]):
@@ -173,8 +173,17 @@ def version(r: dict, source_label: str, fact_ids: dict[str, str]) -> dict:
     return v
 
 
+def _safe_read_json(path: Path, allowed_root: Path | None = None) -> dict:
+    resolved = path.resolve()
+    if resolved.suffix != '.json' or not resolved.is_file():
+        raise ValueError(f'{path}: must be an existing .json file')
+    if allowed_root is not None and not resolved.is_relative_to(allowed_root.resolve()):
+        raise ValueError(f'{path}: path escapes allowed root {allowed_root}')
+    return json.loads(resolved.read_text(encoding='utf-8'))
+
+
 def load_valid_units(schema_path: Path) -> set[str]:
-    schema = json.loads(schema_path.read_text(encoding='utf-8'))
+    schema = _safe_read_json(schema_path)
     units = schema.get('$defs', {}).get('unit', {}).get('enum', [])
     if not units or not all(isinstance(u, str) and u for u in units):
         raise ValueError(f'{schema_path}: missing valid $defs.unit.enum')
@@ -182,7 +191,7 @@ def load_valid_units(schema_path: Path) -> set[str]:
 
 
 def load_catalog_jurisdictions(jurisdictions_path: Path) -> set[str]:
-    data = json.loads(jurisdictions_path.read_text(encoding='utf-8'))
+    data = _safe_read_json(jurisdictions_path)
     jurisdictions = data.get('jurisdictions', [])
     ids = {
         entry.get('id')
@@ -195,7 +204,7 @@ def load_catalog_jurisdictions(jurisdictions_path: Path) -> set[str]:
 
 
 def load_catalog_facts(facts_path: Path, valid_units: set[str]) -> tuple[dict[str, str], dict[str, str]]:
-    data = json.loads(facts_path.read_text(encoding='utf-8'))
+    data = _safe_read_json(facts_path)
     by_id: dict[str, str] = {}
     entries = data.get('facts', [])
     for entry in entries:

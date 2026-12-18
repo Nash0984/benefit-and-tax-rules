@@ -9,7 +9,7 @@ import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep a
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
-import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
+import { describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 
@@ -121,11 +121,10 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       if (!Array.isArray(programs) || !Array.isArray(ruleIds)) {
         throw new ServiceError(400, 'bad_roster', 'programs and ruleIds must be arrays.');
       }
-      const decisions = [];
-      for (const spec of programs) {
+      const decisions = programs.map((spec) => {
         const prog = typeof spec === 'string' ? spec : spec?.program;
         const juris = typeof spec === 'string' ? jurisdiction : (spec?.jurisdiction ?? jurisdiction);
-        const res = evaluateProgramDecision({
+        return summarizeRosterDecision(evaluateProgramDecision({
           program: prog,
           jurisdiction: juris,
           facts,
@@ -137,68 +136,11 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
           decisionIndex,
           book,
           release: { version },
-        });
-        decisions.push({
-          program: res.program,
-          jurisdiction: res.jurisdiction,
-          ruleId: res.ruleId,
-          entity: res.entity ?? null,
-          status: res.status,
-          derivedUnit: res.derivedUnit ?? null,
-          result: res.result,
-          requiredFacts: res.requiredFacts,
-          legalSources: res.legalSources,
-        });
-      }
-      const ruleResults = [];
-      for (const rid of ruleIds) {
-        const rule = find(rid);
-        const entity = rule.entity ?? 'household';
-        let scoped;
-        try {
-          scoped = factsForEntity(derived, entity, { memberId, baseFacts: facts });
-        } catch (error) {
-          if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
-          throw error;
-        }
-        let missing;
-        try {
-          missing = book.missingFacts(rid, scoped.facts, d);
-        } catch (error) {
-          if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
-          throw error;
-        }
-        if (missing.length > 0) {
-          ruleResults.push({
-            id: rid,
-            entity,
-            status: 'needs_facts',
-            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
-            value: null,
-            requiredFacts: missing,
-          });
-        } else {
-          let traced;
-          try {
-            traced = book.trace(rid, scoped.facts, d);
-          } catch (error) {
-            if (error instanceof RuleError) {
-              throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
-            }
-            throw error;
-          }
-          ruleResults.push({
-            id: rid,
-            entity,
-            status: 'resolved',
-            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
-            value: traced.value,
-            unit: rule.unit,
-            period: rule.period,
-            trace: traced.trace,
-          });
-        }
-      }
+        }));
+      });
+      const ruleResults = ruleIds.map((rid) => evaluateRosterRule({
+        ruleId: rid, rule: find(rid), book, derived, evaluatedOn: d, memberId, facts,
+      }));
       return {
         day: d,
         release: { name: 'benefit-and-tax-rules', version },

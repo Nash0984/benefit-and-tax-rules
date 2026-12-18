@@ -1077,7 +1077,7 @@ export class RuleBook {
       }
     };
     walkRule(id, []);
-    return [...missing].sort();
+    return [...missing].sort((a, b) => a.localeCompare(b));
   }
 
   /** Smallest change to one numeric fact (in whole multiples of `step`) that changes the rule's output, searching up and down. */
@@ -1086,7 +1086,7 @@ export class RuleBook {
     if (typeof factKey !== 'string' || !factKey) throw new RuleError('factKey must be a non-empty string');
     if (!Number.isInteger(step) || step < 1) throw new RuleError('step must be a positive whole number');
     if (!Number.isInteger(limit) || limit < step) throw new RuleError('limit must be a whole number >= step');
-    const resolved = resolveFactEntry(facts, factKey, { ruleId: id });
+    const resolved = resolveFactEntry(facts, factKey);
     const rawStart = resolved.found ? resolved.raw : undefined;
     const start = number(unwrapFactValue(rawStart), `fact ${factKey}`);
     const targetKey = resolved.found ? resolved.key : factKey;
@@ -1166,7 +1166,7 @@ export class RuleBook {
   }
 
   _readFact(factName, env) {
-    const resolved = resolveFactEntry(env.facts, factName, { ruleId: env.rule?.id ?? null });
+    const resolved = resolveFactEntry(env.facts, factName);
     if (!resolved.found) {
       throw new RuleError(`no fact ${factName} was given`, { code: 'missing_fact', missingFacts: [factName] });
     }

@@ -8,7 +8,7 @@
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
-import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
+import { describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
@@ -202,67 +202,14 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
           book: rules,
           release: r,
         });
-        decisions.push({
-          program: res.program,
-          jurisdiction: res.jurisdiction,
-          ruleId: res.ruleId,
-          entity: res.entity ?? null,
-          status: res.status,
-          derivedUnit: res.derivedUnit ?? null,
-          result: res.result,
-          requiredFacts: res.requiredFacts,
-          legalSources: res.legalSources,
-        });
+        decisions.push(summarizeRosterDecision(res));
       }
       const ruleResults = [];
       for (const rid of ruleIds) {
         const rules = await book(r.commit, rid);
-        const rule = rules.rule(rid);
-        const entity = rule.entity ?? 'household';
-        let scoped;
-        try {
-          scoped = factsForEntity(derived, entity, { memberId: body.memberId ?? null, baseFacts: facts });
-        } catch (error) {
-          if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
-          throw error;
-        }
-        let missing;
-        try {
-          missing = rules.missingFacts(rid, scoped.facts, d);
-        } catch (error) {
-          if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
-          throw error;
-        }
-        if (missing.length > 0) {
-          ruleResults.push({
-            id: rid,
-            entity,
-            status: 'needs_facts',
-            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
-            value: null,
-            requiredFacts: missing,
-          });
-        } else {
-          let traced;
-          try {
-            traced = rules.trace(rid, scoped.facts, d);
-          } catch (error) {
-            if (error instanceof RuleError) {
-              throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
-            }
-            throw error;
-          }
-          ruleResults.push({
-            id: rid,
-            entity,
-            status: 'resolved',
-            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
-            value: traced.value,
-            unit: rule.unit,
-            period: rule.period,
-            trace: traced.trace,
-          });
-        }
+        ruleResults.push(evaluateRosterRule({
+          ruleId: rid, rule: rules.rule(rid), book: rules, derived, evaluatedOn: d, memberId: body.memberId ?? null, facts,
+        }));
       }
       return json({
         day: d,

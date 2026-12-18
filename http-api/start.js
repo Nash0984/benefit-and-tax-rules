@@ -58,7 +58,7 @@ export function startServer({
     server.close(() => {
       clearTimeout(forceTimer);
       if (watching) service.close();
-      Promise.allSettled([
+      void Promise.allSettled([
         Promise.resolve(authoringStore?.close()),
         shutdownDefaultZ3Pool(),
       ]).finally(() => {

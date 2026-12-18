@@ -161,7 +161,10 @@ function apiOf(env, requestOrigin = null) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const normalizedPath = url.pathname.length > 1 ? url.pathname.replace(/\/+$/u, '') : url.pathname;
+    let normalizedPath = url.pathname;
+    while (normalizedPath.length > 1 && normalizedPath.endsWith('/')) {
+      normalizedPath = normalizedPath.slice(0, -1);
+    }
     if (isComputeBackendPath(normalizedPath)) return forwardComputeBackendRequest(request, env);
     if (!isApiPath(normalizedPath)) {
       if (!['GET', 'HEAD'].includes(request.method)) {

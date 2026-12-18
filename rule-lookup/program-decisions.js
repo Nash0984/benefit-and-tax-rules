@@ -96,7 +96,7 @@ function reachableRules(book, rootId) {
     for (const version of rule.versions) inspect(version.logic);
   };
   visit(rootId);
-  return [...reached].sort();
+  return [...reached].sort((a, b) => a.localeCompare(b));
 }
 
 function possibleLegalSources(book, rootId, on) {
@@ -241,5 +241,68 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     legalSources,
     ...(derived ? { derivedUnit, derivedUnits: derived.units, unitTrace: derived.trace } : {}),
     notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
+  };
+}
+
+/** Shared summary shape for a program decision inside a multi-program roster evaluation response. */
+export function summarizeRosterDecision(res) {
+  return {
+    program: res.program,
+    jurisdiction: res.jurisdiction,
+    ruleId: res.ruleId,
+    entity: res.entity ?? null,
+    status: res.status,
+    derivedUnit: res.derivedUnit ?? null,
+    result: res.result,
+    requiredFacts: res.requiredFacts,
+    legalSources: res.legalSources,
+  };
+}
+
+/** Shared single-rule evaluation helper for multi-program roster evaluation across Node API and Cloudflare Worker. */
+export function evaluateRosterRule({ ruleId, rule, book, derived, evaluatedOn, memberId = null, facts = {} }) {
+  const entity = rule.entity ?? 'household';
+  let scoped;
+  try {
+    scoped = factsForEntity(derived, entity, { memberId, baseFacts: facts });
+  } catch (error) {
+    if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+    throw error;
+  }
+  const derivedUnit = {
+    id: scoped.unit.id,
+    entity: scoped.unit.entity,
+    memberIds: scoped.unit.memberIds,
+    size: scoped.unit.size,
+    basis: scoped.unit.basis,
+  };
+  let missing;
+  try {
+    missing = book.missingFacts(ruleId, scoped.facts, evaluatedOn);
+  } catch (error) {
+    if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
+    throw error;
+  }
+  if (missing.length > 0) {
+    return { id: ruleId, entity, status: 'needs_facts', derivedUnit, value: null, requiredFacts: missing };
+  }
+  let traced;
+  try {
+    traced = book.trace(ruleId, scoped.facts, evaluatedOn);
+  } catch (error) {
+    if (error instanceof RuleError) {
+      throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
+    }
+    throw error;
+  }
+  return {
+    id: ruleId,
+    entity,
+    status: 'resolved',
+    derivedUnit,
+    value: traced.value,
+    unit: rule.unit,
+    period: rule.period,
+    trace: traced.trace,
   };
 }

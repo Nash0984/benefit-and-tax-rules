@@ -405,8 +405,10 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
     problems: list[str] = []
     warnings: list[str] = []
     validator = None
-    if schema_path and schema_path.exists():
-        validator = Draft202012Validator(json.loads(schema_path.read_text(encoding="utf-8")))
+    if schema_path:
+        resolved_schema = schema_path.resolve()
+        if resolved_schema.suffix == ".json" and resolved_schema.is_file():
+            validator = Draft202012Validator(json.loads(resolved_schema.read_text(encoding="utf-8")))
 
     files = sorted(rules_dir.rglob("*.json"))
     records: list[tuple[str, dict[str, Any]]] = []

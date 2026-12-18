@@ -484,7 +484,7 @@ class SmtCompiler {
       throw new SmtCompileError('UNSUPPORTED_OPERATION', 'COLLECT decision table with list aggregation cannot be compiled to scalar SMT-LIB.');
     }
     const sorted = [...logic.cases].sort((a, b) => a.priority - b.priority);
-    const compiled = sorted.map((c) => ({ priority: c.priority, when: this.expression(c.when), then: this.expression(c.then) }));
+    const compiled = sorted.map((c) => ({ priority: c.priority, when: this.expression(c.when), outcome: this.expression(c.then) }));
     const fallback = this.expression(logic.default);
 
     if (hitPolicy === 'COLLECT') {
@@ -498,22 +498,22 @@ class SmtCompiler {
           : `(+ ${compiled.map((c) => `(ite ${c.when.term} 1 0)`).join(' ')})`;
         return { sort: 'Int', smtSort: 'Int', kind: 'int', term: `(ite ${anyMatched} ${countSum} ${fallback.term})` };
       }
-      const outSort = compiled.some((c) => c.then.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : 'Int';
+      const outSort = compiled.some((c) => c.outcome.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : 'Int';
       const promote = (t) => (outSort === 'Real' && t.sort === 'Int' ? { ...t, sort: 'Real', smtSort: 'Real', term: `(to_real ${t.term})` } : t);
       const fb = promote(fallback);
       if (agg === 'sum') {
         const zero = outSort === 'Real' ? '0.0' : '0';
         const sumExpr = compiled.length === 1
-          ? `(ite ${compiled[0].when.term} ${promote(compiled[0].then).term} ${zero})`
-          : `(+ ${compiled.map((c) => `(ite ${c.when.term} ${promote(c.then).term} ${zero})`).join(' ')})`;
+          ? `(ite ${compiled[0].when.term} ${promote(compiled[0].outcome).term} ${zero})`
+          : `(+ ${compiled.map((c) => `(ite ${c.when.term} ${promote(c.outcome).term} ${zero})`).join(' ')})`;
         return { ...fb, term: `(ite ${anyMatched} ${sumExpr} ${fb.term})` };
       }
       // min or max
       let hasMatch = compiled[0].when.term;
-      let best = promote(compiled[0].then).term;
+      let best = promote(compiled[0].outcome).term;
       for (let i = 1; i < compiled.length; i += 1) {
         const c = compiled[i];
-        const th = promote(c.then).term;
+        const th = promote(c.outcome).term;
         const cmp = agg === 'min' ? `(<= ${th} ${best})` : `(>= ${th} ${best})`;
         best = `(ite ${c.when.term} (ite ${hasMatch} (ite ${cmp} ${th} ${best}) ${th}) ${best})`;
         hasMatch = `(or ${hasMatch} ${c.when.term})`;
@@ -521,11 +521,11 @@ class SmtCompiler {
       return { ...fb, term: `(ite ${hasMatch} ${best} ${fb.term})` };
     }
 
-    const outSort = compiled.some((c) => c.then.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : fallback.sort;
+    const outSort = compiled.some((c) => c.outcome.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : fallback.sort;
     const promote = (t) => (outSort === 'Real' && t.sort === 'Int' ? { ...t, sort: 'Real', smtSort: 'Real', term: `(to_real ${t.term})` } : t);
     let acc = promote(fallback);
     for (const c of compiled) {
-      const th = promote(c.then);
+      const th = promote(c.outcome);
       acc = { ...th, term: `(ite ${c.when.term} ${th.term} ${acc.term})` };
     }
     return acc;
@@ -662,7 +662,7 @@ export function compileRuleClosure(book, id, day) {
     ruleAssertions: compiler.ruleAssertions,
     factSpecs: [...compiler.factSpecs.values()],
     quoteHashes: compiler.quoteHashes,
-    rulesUsed: [...compiler.rulesUsed].sort(),
+    rulesUsed: [...compiler.rulesUsed].sort((a, b) => a.localeCompare(b)),
     axiomScript,
     axiomSha256: sha256Hex(axiomScript),
   };
@@ -761,7 +761,7 @@ function bindFactsToClosure(closure, facts) {
     return {
       status: 'unresolved',
       reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
-      missingFacts: missingFacts.sort(),
+      missingFacts: missingFacts.sort((a, b) => a.localeCompare(b)),
     };
   }
 
@@ -934,7 +934,7 @@ export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
     return {
       status: 'unresolved',
       reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
-      missingFacts: [...compiler.missingFacts].sort(),
+      missingFacts: [...compiler.missingFacts].sort((a, b) => a.localeCompare(b)),
     };
   }
 
@@ -961,7 +961,7 @@ export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
     ruleAssertions: compiler.ruleAssertions,
     factAssertions: compiler.factAssertions,
     quoteHashes: compiler.quoteHashes,
-    rulesUsed: [...compiler.rulesUsed].sort(),
+    rulesUsed: [...compiler.rulesUsed].sort((a, b) => a.localeCompare(b)),
     script,
     scriptSha256: sha256Hex(script),
   };
@@ -1142,9 +1142,9 @@ export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null
 
 function factSignature(record, book, day) {
   const inputs = (record.inputs ?? []).map((i) => i.fact).filter(Boolean);
-  if (inputs.length > 0) return [...new Set(inputs)].sort().join('\u0000');
+  if (inputs.length > 0) return [...new Set(inputs)].sort((a, b) => a.localeCompare(b)).join('\u0000');
   try {
-    return book.missingFacts(record.id, {}, day).sort().join('\u0000');
+    return book.missingFacts(record.id, {}, day).sort((a, b) => a.localeCompare(b)).join('\u0000');
   } catch {
     return '';
   }
@@ -1269,7 +1269,7 @@ export function compileProgramToSmtLib(book, {
       jurisdiction,
       day,
       unverifiedAxioms: selected.unverified,
-      missingFacts: [...new Set(selected.unverified.flatMap((u) => u.missingFacts))].sort(),
+      missingFacts: [...new Set(selected.unverified.flatMap((u) => u.missingFacts))].sort((a, b) => a.localeCompare(b)),
     };
   }
 
@@ -1348,7 +1348,7 @@ export function compileProgramToSmtLib(book, {
     ruleAssertions: compiler.ruleAssertions,
     factAssertions: compiler.factAssertions,
     quoteHashes: compiler.quoteHashes,
-    rulesUsed: [...compiler.rulesUsed].sort(),
+    rulesUsed: [...compiler.rulesUsed].sort((a, b) => a.localeCompare(b)),
     script,
     scriptSha256: sha256Hex(script),
   };
