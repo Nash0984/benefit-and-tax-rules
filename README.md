@@ -102,6 +102,21 @@ Household facts stay on the person's device when the browser reads rules with `G
 
 Microsimulation uses `POST` endpoints and sends household facts to this service for calculation; it is not an on-device calculation. The current service does not persist those request facts, but it has no sign-in, so do not send identifiable household records to an exposed instance.
 
+## Where each part runs
+
+The same repository deploys to two hosts. Each host takes the part it fits.
+
+| Part | Host | Why |
+|---|---|---|
+| Public read API: catalogs, rules, decisions, release packs, `engine.js` | Cloudflare Worker (`http-api-worker/`) | It serves immutable published releases from Neon, caches answers at the edge, and needs no server. Browsers fetch packs and evaluate on the device, so household facts stay local. |
+| Independent Z3 check, and the proposal authoring workflow | Railway (`Dockerfile`, `npm run http-api`) | Z3 needs Python and `z3-solver`, which a Worker cannot run. Authoring needs a long-lived Node server with a database. The Worker reaches the Z3 service through the `Z3_SOLVER_API_URL` secret, with no credential. |
+
+Do not run the full API on both hosts for public traffic. That duplicates every route, and the API has no sign-in and no rate limit, so every exposed copy needs the host's own access controls.
+
+Access to the Railway service has two limits today. The authoring routes check their own Bearer credential. The Z3 verify route takes no credential, and the Worker sends none (`http-api-worker/z3-solver-api.js` sets only `accept` and `content-type`). A generic gate on the Railway origin, such as an IP rule or a login page, would make the Worker's check report "unavailable". Gating the Z3 route needs code on both sides: the Worker sends a shared-secret header and the service rejects requests without it. That code is not written.
+
+Current state on 2026-12-18: the Railway project `benefit-and-tax-rules` (service `rules-jawn-api`) deploys on each merge to `main` and still runs the full HTTP API. Narrowing it to Z3 and authoring is a decision for the owner and is not done.
+
 ## Published releases in Neon and the HTTP API worker
 
 When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published as a release into the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`), and the HTTP API Worker will serve those releases. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
