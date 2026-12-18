@@ -1,9 +1,9 @@
 {
-  "name": "benefit-and-tax-rules",
+  "name": "rules-jawn",
   "version": "1.2.0-pre",
   "private": true,
   "license": "UNLICENSED",
-  "repository": "github:Nash0984/benefit-and-tax-rules",
+  "repository": "github:Nash0984/rules-jawn",
   "description": "Benefit and tax rules with their dated history and sources, the engine that runs them, and a read-only HTTP API and MCP server over both.",
   "type": "module",
   "engines": {

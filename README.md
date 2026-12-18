@@ -1,10 +1,22 @@
-# Rules Jawn (`benefit-and-tax-rules`)
+# Rules Jawn (`rules-jawn`)
 
 Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds <!-- counts:summary -->6,992 rule files across 100 programs, 61 jurisdictions, and 1,486 facts<!-- /counts:summary -->, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
 `npm run check-rules` runs corpus validation and worked-example checks; those checks verify the records and engine, and do not perform a user's eligibility workflow. Runtime evaluation goes through `RuleBook`, the HTTP API, MCP tools, the published Worker, or release packs fetched from the API.
+
+## Name
+
+The repository is `Nash0984/rules-jawn`, formerly `Nash0984/benefit-and-tax-rules`. GitHub redirects the old address. Some names outside the repository stay as they were, because changing them moves a live resource or breaks a link that records history:
+
+| Still named `benefit-and-tax-rules` | Where | Why it stays |
+|---|---|---|
+| Worker `benefit-and-tax-rules-api` | Cloudflare, and the screener's default API address `benefit-and-tax-rules-api.graham-oneill.workers.dev` | A Worker cannot be renamed in place. A new name makes a new Worker with a new address, no secrets and no Workers Builds link. |
+| Neon project `benefit-and-tax-rules` (id `broad-bar-70648853`) | Neon | Only a display name. Rename it in the Neon console when convenient. |
+| Railway project `benefit-and-tax-rules` | Railway | Only a display name. The service is already `rules-jawn-api`. |
+| SonarCloud project key `Nash0984_benefit-and-tax-rules` | `.replit`, `scripts/read-sonar-report.mjs` | A project key does not follow a repository rename. |
+| `origin.repository` in rule files and `screening-tool/` | `rules/` (70 files) | Provenance written when the rule was made. Rewriting it changes the record hashes in every release. |
 
 ## Repository layout
 
@@ -53,7 +65,7 @@ An agency's own changes are saved as its own versions in its deployment (see "Ed
 | HTTP API on `http://127.0.0.1:8787` (`PORT` and `HOST` change it) | `npm run http-api` |
 | MCP server on stdio | `npm run mcp-server` |
 
-MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", "args": ["mcp-server/start.js"], "cwd": "/path/to/this/repo"}}}`.
+MCP client setup: `{"mcpServers": {"rules-jawn": {"command": "node", "args": ["mcp-server/start.js"], "cwd": "/path/to/this/repo"}}}`.
 
 | HTTP | MCP tool | What it gives |
 |---|---|---|

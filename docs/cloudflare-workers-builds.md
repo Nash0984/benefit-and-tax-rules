@@ -4,7 +4,7 @@ Workers Builds replaces the former GitHub Actions workflow for this repository. 
 
 ## Worker and Git settings
 
-- Connect the existing `benefit-and-tax-rules-api` Worker to `Nash0984/benefit-and-tax-rules`.
+- Connect the existing `benefit-and-tax-rules-api` Worker to `Nash0984/rules-jawn`. The Worker keeps its name `benefit-and-tax-rules-api`: a Worker cannot be renamed in place, and its name carries the `workers.dev` address, the custom domain and the secrets.
 - Install and authorize the Cloudflare Workers & Pages GitHub App for this private repository.
 - Set the production branch to `main`.
 - Enable preview builds so Cloudflare reports test results for pull requests.

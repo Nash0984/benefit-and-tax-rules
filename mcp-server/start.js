@@ -12,4 +12,4 @@ const splitter = createLineSplitter({
 process.stdin.on('data', (chunk) => splitter.push(chunk));
 process.stdin.on('end', () => splitter.end());
 const { rules, versions } = service.release();
-process.stderr.write(`benefit-and-tax-rules MCP server ready on stdio (${rules} rules, ${versions} versions)\n`);
+process.stderr.write(`rules-jawn MCP server ready on stdio (${rules} rules, ${versions} versions)\n`);

@@ -1,5 +1,5 @@
 """Writes the SNAP rules the screening needs for expedited service, medical costs and utility allowances into
-benefit-and-tax-rules (rule-record/1), each piece quoted from its primary text read on 2026-12-12:
+rules-jawn (rule-record/1), each piece quoted from its primary text read on 2026-12-12:
 
 1. Expedited service. snap.exp.entitled already holds all three tests of 7 CFR 273.2(i)(1); this adds the eCFR text of
    (i), (ii) and (iii) (eCFR up to date as of 2026-12-09) to its legal basis, says in its statement that the utilities

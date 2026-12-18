@@ -132,7 +132,7 @@ export function createHandler(service) {
     switch (method) {
       case 'initialize':
         if (!isObject(params) || typeof params.protocolVersion !== 'string') return failure(id, -32602, 'initialize needs params.protocolVersion.');
-        return reply(id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: {} }, serverInfo: { name: 'benefit-and-tax-rules', title: 'Benefit and tax rules', version: service.release().version },
+        return reply(id, { protocolVersion: PROTOCOL_VERSION, capabilities: { tools: {} }, serverInfo: { name: 'rules-jawn', title: 'Benefit and tax rules', version: service.release().version },
           instructions: 'Read-only access to dated benefit and tax rules with the exact legal quotes behind each version. Use get_program_decision and evaluate_program_decision for a program/jurisdiction decision; partial coverage and required facts are explicit, and results are not official agency determinations. Use search_rules, get_rule, explain_rule, and evaluate_rule for individual rules. Only active versions decide outcomes.' });
       case 'ping': return reply(id, {});
       case 'tools/list': return reply(id, { tools: listing });

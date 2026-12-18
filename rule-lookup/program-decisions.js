@@ -149,7 +149,7 @@ function traceLegalSources(trace) {
 export function evaluateProgramDecision({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, catalogs, decisionIndex, book, release }) {
   const description = describeProgramDecision({ program, jurisdiction, programs: catalogs.programs, jurisdictions: catalogs.jurisdictions, decisionIndex });
   const evaluatedOn = day(on);
-  const releaseInfo = { name: 'benefit-and-tax-rules', version: release.version };
+  const releaseInfo = { name: 'rules-jawn', version: release.version };
   if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) {
     throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
   }

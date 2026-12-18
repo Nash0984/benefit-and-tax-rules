@@ -3,7 +3,7 @@
 Every error answer is JSON in this shape. Branch on `code`, never on `message`. `docs_url` links to the paragraph below.
 
 ```json
-{ "error": { "code": "bad_day", "message": "day must be a date written YYYY-MM-DD.", "docs_url": "https://github.com/Nash0984/benefit-and-tax-rules/blob/main/http-api/error-codes.md#bad_day" } }
+{ "error": { "code": "bad_day", "message": "day must be a date written YYYY-MM-DD.", "docs_url": "https://github.com/Nash0984/rules-jawn/blob/main/http-api/error-codes.md#bad_day" } }
 ```
 
 ## authentication_required
