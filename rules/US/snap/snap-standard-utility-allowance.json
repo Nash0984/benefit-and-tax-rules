@@ -39,6 +39,7 @@
       },
       "status": "active",
       "logic": {
+        "hitPolicy": "UNIQUE",
         "cases": [
           {
             "priority": 1,
@@ -15814,6 +15815,7 @@
       },
       "status": "active",
       "logic": {
+        "hitPolicy": "UNIQUE",
         "cases": [
           {
             "priority": 1,

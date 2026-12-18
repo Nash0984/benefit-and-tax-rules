@@ -136,6 +136,8 @@ def main(argv: list[str] | None = None) -> int:
                     problems.append(f'{where}: deprecated evidence.tier is not allowed')
                 if not ev:
                     problems.append(f'{where}: evidence must be omitted when empty')
+            if 'uprating' in v and 'value' not in v:
+                problems.append(f'{where}: uprating is only allowed on parameter versions with a value')
             basis = v.get('legal_basis', [])
             has_citation = any(isinstance(b.get('citation'), str) and b['citation'].strip() for b in basis)
             if v.get('status') == 'active' and not has_citation:

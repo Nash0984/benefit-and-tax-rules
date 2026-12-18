@@ -38,6 +38,7 @@ A rule changes over time. Each change is a new entry in `versions`, and old entr
 | `effective.from`, `effective.to` | The days the version applies. Versions of one rule never overlap. The newest has no `to` until a newer one is added |
 | `status` | `draft`, `active` or `retired`. Only `active` versions decide outcomes |
 | `value` or `logic` | The figure, or the formula (section 4) |
+| `uprating` | Optional on parameter versions with `value`: `{ index, base_date, rounding_step?, rounding_mode? }`. Projects the parameter forward by `index(day) / index(base_date)` for dates after `effective.to` when no official dated version covers `day`. Any official published version always overrides an uprated projection |
 | `legal_basis` | One entry per legal authority that sets, implements, changes, explains or makes an exception to it: `citation`, `role`, `url`, and optional `locator`, `quote`, and `quote_sha256` |
 | `change` | Who made the change, when, and why. If AI drafted it: `ai_drafted` with the model and a hash of the instructions it was given |
 
@@ -56,7 +57,11 @@ The engine is neurosymbolic in the same way. The neural side (AI) reads document
 
 A rule's logic is an expression tree in JSON: facts, numbers, comparisons (`lt`, `le`, `eq`), arithmetic, `and`, `or`, `not`, percentages with stated rounding, and table lookups. This is the format qc_platform's engine already runs, and `rule-engine/rule-book.js` runs it for every app.
 
-Law often states a general rule, then exceptions. The logic says so directly: `cases`, each with a `priority`, a `when`, a `then` and its own `legal_basis`, then a `default`. The highest-priority case whose `when` holds decides. That keeps each exception tied to the paragraph of law that creates it, the way Catala and LegalRuleML handle exceptions.
+Law often states a general rule, then exceptions or stacked deductions. Decision tables declare an explicit OMG DMN `hitPolicy` alongside `cases` (each with `priority`, `when`, `then`, and optional `legal_basis`) and `default`:
+
+- `FIRST` — the highest-priority case whose `when` holds decides (falling back to `default`).
+- `UNIQUE` — at most one case may match; both evaluators fail closed if multiple rows match at runtime, and Z3 proves pairwise mutual exclusion across all rows before release.
+- `COLLECT` — every matching case fires and its `then` values are combined using `aggregation` (`sum`, `min`, `max`, `count`, or `list`, defaulting to `list`), falling back to `default` when no row matches.
 
 Every formula compiles to SMT-LIB, the standard input language for solvers such as Z3. Before any release, the solver proves:
 

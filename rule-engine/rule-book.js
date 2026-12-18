@@ -201,6 +201,48 @@ function evaluateBrackets(amount, rawSchedule, { filingStatus = null, mode = 'ha
   return total;
 }
 
+const VALID_HIT_POLICIES = new Set(['FIRST', 'UNIQUE', 'COLLECT']);
+const VALID_COLLECT_AGGREGATIONS = new Set(['sum', 'min', 'max', 'count', 'list']);
+
+function applyUpratingValue(value, { baseIndex, targetIndex, roundingStep = 1, roundingMode = 'half-up' }) {
+  const b = number(baseIndex, 'uprating base index');
+  const t = number(targetIndex, 'uprating target index');
+  if (b <= 0 || t <= 0) throw new RuleError('uprating index values must be positive numbers', { code: 'invalid_uprating' });
+  const step = whole(roundingStep, 'uprating rounding_step');
+  if (step < 1) throw new RuleError('uprating rounding_step must be a positive whole number', { code: 'invalid_uprating' });
+  const baseScaled = Math.round(b * 10_000);
+  const targetScaled = Math.round(t * 10_000);
+  if (Math.abs(baseScaled / 10_000 - b) > 1e-9 || Math.abs(targetScaled / 10_000 - t) > 1e-9) {
+    throw new RuleError('uprating index values may have at most 4 decimal places', { code: 'invalid_uprating' });
+  }
+  const scaleNum = (raw) => {
+    const amt = whole(raw, 'uprated parameter value');
+    return divRound(BigInt(amt) * BigInt(targetScaled), BigInt(baseScaled) * BigInt(step), roundingMode) * step;
+  };
+  if (isNumber(value)) return scaleNum(value);
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    const out = {};
+    for (const [k, v] of Object.entries(value)) {
+      out[k] = isNumber(v) ? scaleNum(v) : v;
+    }
+    return out;
+  }
+  throw new RuleError('uprating is only supported for numeric or numeric-map parameter values', { code: 'invalid_uprating' });
+}
+
+function aggregateCollectedValues(values, aggregation, ruleId) {
+  const agg = aggregation ?? 'list';
+  if (!VALID_COLLECT_AGGREGATIONS.has(agg)) {
+    throw new RuleError(`unknown COLLECT aggregation ${JSON.stringify(agg)}`, { code: 'invalid_hit_policy', ruleId });
+  }
+  if (agg === 'list') return values;
+  if (agg === 'count') return values.length;
+  const nums = values.map((v) => number(v, `COLLECT ${agg} value`));
+  if (agg === 'sum') return nums.reduce((acc, x) => acc + x, 0);
+  if (agg === 'min') return Math.min(...nums);
+  return Math.max(...nums);
+}
+
 const same = (a, b) => (typeof a === 'boolean' || typeof b === 'boolean' ? typeof a === 'boolean' && typeof b === 'boolean' && a === b : a === b);
 
 function normalizeOverrides(overrides) {
@@ -256,17 +298,28 @@ export class RuleBook {
     return rule;
   }
 
-  /** The version of a rule in force on a day (YYYY-MM-DD): the active one, or a draft only when includeDrafts is set and no active one covers the day. Fails closed if multiple active versions overlap. */
+  /** The version of a rule in force on a day (YYYY-MM-DD): official active version first (or draft when includeDrafts is set), falling back to opt-in parameter uprating only when no official version covers the day. Fails closed if multiple active versions overlap. */
   versionOn(id, day) {
     assertIsoDate(day, 'day');
-    const covering = this.rule(id).versions.filter((v) => v.effective.from <= day && day <= (v.effective.to ?? '9999-12-31'));
+    const versions = this.rule(id).versions;
+    const covering = versions.filter((v) => v.effective.from <= day && day <= (v.effective.to ?? '9999-12-31'));
     const activeCovering = covering.filter((v) => v.status === 'active');
     if (activeCovering.length > 1) {
       throw new RuleError(`${id} has ${activeCovering.length} overlapping active versions on ${day}`, { code: 'ambiguous_version', ruleId: id });
     }
     const found = activeCovering[0] ?? (this.includeDrafts ? covering.find((v) => v.status === 'draft') : undefined);
-    if (!found) throw new RuleError(`${id} has no version in force on ${day}`, { code: 'no_version_in_force', ruleId: id });
-    return found;
+    if (found) return found;
+
+    // Opt-in parameter uprating: only when no official version covers `day`, pick the latest prior version declaring `uprating`.
+    const prior = versions
+      .filter((v) => 'value' in v && v.uprating && v.effective.to && v.effective.to < day
+        && (v.status === 'active' || (this.includeDrafts && v.status === 'draft')))
+      .sort((a, b) => (a.effective.from < b.effective.from ? 1 : a.effective.from > b.effective.from ? -1 : 0));
+    const priorActive = prior.find((v) => v.status === 'active');
+    const baseVersion = priorActive ?? (this.includeDrafts ? prior[0] : undefined);
+    if (baseVersion) return { ...baseVersion, uprated: true };
+
+    throw new RuleError(`${id} has no version in force on ${day}`, { code: 'no_version_in_force', ruleId: id });
   }
 
   /** Evaluates a rule and returns `{ value, trace }` with every rule and fact read along the decision path. */
@@ -291,31 +344,89 @@ export class RuleBook {
     const version = this.versionOn(id, day);
     const reads = trace ? {} : null;
     let matchedCase = null;
+    let matchedCases = null;
+    let upratingInfo = null;
     let out;
 
     if ('value' in version) {
-      out = version.value;
+      if (version.uprated && version.uprating) {
+        const { index, base_date: baseDate, rounding_step: roundingStep = 1, rounding_mode: roundingMode = 'half-up' } = version.uprating;
+        const nextStack = [...stack, id];
+        const baseIndex = this._resolveValue(index, facts, baseDate, nextStack, null, null);
+        const targetIndex = this._resolveValue(index, facts, day, nextStack, trace, cache);
+        out = applyUpratingValue(version.value, { baseIndex, targetIndex, roundingStep, roundingMode });
+        upratingInfo = { index, baseDate, baseIndex, targetIndex, roundingStep, roundingMode };
+        if (reads) reads[`ref:${index}`] = targetIndex;
+      } else {
+        out = version.value;
+      }
     } else {
       const env = { facts, day, stack: [...stack, id], trace, cache, reads, item: undefined, rule };
       const { logic } = version;
       if ('expr' in logic) {
         out = this.evaluate(logic.expr, env);
       } else {
+        const hitPolicy = logic.hitPolicy;
+        if (!VALID_HIT_POLICIES.has(hitPolicy)) {
+          throw new RuleError(`${id}: decision table must declare hitPolicy FIRST, UNIQUE, or COLLECT`, { code: 'invalid_hit_policy', ruleId: id });
+        }
         const sorted = logic.cases.map((item, index) => ({ item, index })).sort((a, b) => b.item.priority - a.item.priority);
-        let hit = false;
-        for (const { item, index } of sorted) {
-          if (boolean(this.evaluate(item.when, env), 'case condition')) {
-            out = this.evaluate(item.then, env);
-            matchedCase = {
-              index,
-              priority: item.priority,
-              legalBasis: (item.legal_basis ?? []).map((b) => ({ citation: b.citation, url: b.url ?? null, role: b.role, quoteSha256: b.quote_sha256 ?? null })),
-            };
-            hit = true;
-            break;
+        const toTraceCase = (item, index) => ({
+          index,
+          priority: item.priority,
+          legalBasis: (item.legal_basis ?? []).map((b) => ({ citation: b.citation, url: b.url ?? null, role: b.role, quoteSha256: b.quote_sha256 ?? null })),
+        });
+
+        if (hitPolicy === 'FIRST') {
+          let hit = false;
+          for (const { item, index } of sorted) {
+            if (boolean(this.evaluate(item.when, env), 'case condition')) {
+              out = this.evaluate(item.then, env);
+              matchedCase = toTraceCase(item, index);
+              matchedCases = [matchedCase];
+              hit = true;
+              break;
+            }
+          }
+          if (!hit) out = this.evaluate(logic.default, env);
+        } else if (hitPolicy === 'UNIQUE') {
+          const hits = [];
+          for (const { item, index } of sorted) {
+            if (boolean(this.evaluate(item.when, env), 'case condition')) {
+              hits.push({ item, index });
+            }
+          }
+          if (hits.length > 1) {
+            throw new RuleError(
+              `${id}: UNIQUE decision table matched multiple rows (${hits.map((h) => h.index).join(', ')})`,
+              { code: 'dmn_unique_overlap', ruleId: id },
+            );
+          }
+          if (hits.length === 1) {
+            out = this.evaluate(hits[0].item.then, env);
+            matchedCase = toTraceCase(hits[0].item, hits[0].index);
+            matchedCases = [matchedCase];
+          } else {
+            out = this.evaluate(logic.default, env);
+          }
+        } else {
+          // COLLECT
+          const hits = [];
+          const collected = [];
+          for (const { item, index } of sorted) {
+            if (boolean(this.evaluate(item.when, env), 'case condition')) {
+              collected.push(this.evaluate(item.then, env));
+              hits.push(toTraceCase(item, index));
+            }
+          }
+          if (hits.length === 0) {
+            out = this.evaluate(logic.default, env);
+          } else {
+            out = aggregateCollectedValues(collected, logic.aggregation, id);
+            matchedCase = hits[0];
+            matchedCases = hits;
           }
         }
-        if (!hit) out = this.evaluate(logic.default, env);
       }
     }
 
@@ -332,9 +443,11 @@ export class RuleBook {
         effectiveTo: version.effective.to ?? null,
         status: version.status,
         overridden: Boolean(version.overridden),
+        uprated: upratingInfo,
         value: out,
         reads,
         matchedCase,
+        ...(matchedCases ? { matchedCases } : {}),
         sources: (version.legal_basis ?? []).map((b) => ({ citation: b.citation, url: b.url ?? null, role: b.role, quoteSha256: b.quote_sha256 ?? null })),
       });
     }
@@ -368,14 +481,18 @@ export class RuleBook {
         walkExpr(logic.expr, nextStack, rule);
         return;
       }
+      const shortCircuit = logic.hitPolicy === 'FIRST';
+      let anyMatched = false;
       for (const item of [...logic.cases].sort((a, b) => b.priority - a.priority)) {
         const before = missing.size;
         walkExpr(item.when, nextStack, rule);
         if (missing.size === before) {
           try {
             if (boolean(this.evaluate(item.when, { facts, day, stack: nextStack, rule }), 'case condition')) {
+              anyMatched = true;
               walkExpr(item.then, nextStack, rule);
-              return;
+              if (shortCircuit) return;
+              continue;
             }
             continue;
           } catch {
@@ -384,7 +501,7 @@ export class RuleBook {
         }
         walkExpr(item.then, nextStack, rule);
       }
-      walkExpr(logic.default, nextStack, rule);
+      if (!anyMatched || missing.size > 0) walkExpr(logic.default, nextStack, rule);
     };
     const walkExpr = (node, stack, rule) => {
       if (node === null || typeof node !== 'object') return;
@@ -717,6 +834,7 @@ export class RuleBook {
       }
     };
     walk(version.logic);
+    if (version.uprated && typeof version.uprating?.index === 'string') refs.add(version.uprating.index);
     return [...refs].reduce((latest, ref) => {
       const from = this.inForceFrom(ref, day, [...stack, id]);
       return from > latest ? from : latest;

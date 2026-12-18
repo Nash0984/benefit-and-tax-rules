@@ -2,7 +2,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { RuleBook, RuleError, isIsoDate } from './rule-book.js';
 import {
   compileRuleClosure,
@@ -13,6 +16,7 @@ import {
   solveRuleWithZ3,
   solveRuleWithZ3Async,
   verifyProofAttestedExplanation,
+  verifyUniqueDecisionTableWithZ3,
 } from './z3-neurosymbolic.js';
 import { Z3WorkerPool } from './z3-worker-pool.js';
 import { readRuleFiles } from '../rule-lookup/rule-library.js';
@@ -676,5 +680,480 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
     assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'gross_monthly_income')?.to, 240000);
   } finally {
     await pool.shutdown();
+  }
+});
+
+test('DMN hit policies: FIRST, UNIQUE (runtime fail-closed + Z3 overlap proof), and COLLECT (sum, min, max, count, list)', () => {
+  const quote = 'Deductions stack according to statutory category.';
+  const quoteHash = sha256(quote);
+  const basis = [{ citation: '7 CFR 273.9(d)', role: 'sets', url: 'https://example.gov/cfr', quote, quote_sha256: quoteHash }];
+
+  const book = new RuleBook([
+    makeRule('dmn.missing_policy', {
+      logic: {
+        cases: [{ priority: 10, when: { op: 'gt', args: [{ fact: 'age' }, 18] }, then: 100 }],
+        default: 0,
+      },
+    }),
+    makeRule('dmn.first', {
+      inputs: [{ fact: 'age', unit: 'count' }, { fact: 'is_disabled', unit: 'bool' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'FIRST',
+        cases: [
+          { priority: 20, when: { op: 'ge', args: [{ fact: 'age' }, 60] }, then: 50000 },
+          { priority: 10, when: { op: 'eq', args: [{ fact: 'is_disabled' }, true] }, then: 30000 },
+        ],
+        default: 10000,
+      },
+    }),
+    makeRule('dmn.unique_clean', {
+      inputs: [{ fact: 'age', unit: 'count' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'UNIQUE',
+        cases: [
+          { priority: 1, when: { op: 'lt', args: [{ fact: 'age' }, 18] }, then: 10000 },
+          { priority: 1, when: { op: 'and', args: [{ op: 'ge', args: [{ fact: 'age' }, 18] }, { op: 'lt', args: [{ fact: 'age' }, 65] }] }, then: 20000 },
+          { priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 65] }, then: 30000 },
+        ],
+        default: 0,
+      },
+    }),
+    makeRule('dmn.unique_overlap', {
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'UNIQUE',
+        cases: [
+          { priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 60] }, then: 50000 },
+          { priority: 1, when: { op: 'eq', args: [{ fact: 'is_disabled' }, true] }, then: 40000 },
+        ],
+        default: 0,
+      },
+    }, { inputs: [{ fact: 'age', unit: 'count' }, { fact: 'is_disabled', unit: 'bool' }] }),
+    makeRule('dmn.collect_sum', {
+      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }, { fact: 'has_medical', unit: 'bool' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'COLLECT',
+        aggregation: 'sum',
+        cases: [
+          { priority: 30, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
+          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
+          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_medical' }, true] }, then: 15000 },
+        ],
+        default: 0,
+      },
+    }),
+    makeRule('dmn.collect_min', {
+      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'COLLECT',
+        aggregation: 'min',
+        cases: [
+          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
+          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
+        ],
+        default: 0,
+      },
+    }),
+    makeRule('dmn.collect_max', {
+      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'COLLECT',
+        aggregation: 'max',
+        cases: [
+          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
+          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
+        ],
+        default: 0,
+      },
+    }),
+    makeRule('dmn.collect_count', {
+      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'COLLECT',
+        aggregation: 'count',
+        cases: [
+          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
+          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
+        ],
+        default: 0,
+      },
+    }),
+    makeRule('dmn.collect_list', {
+      unit: 'json',
+      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
+      legal_basis: basis,
+      logic: {
+        hitPolicy: 'COLLECT',
+        cases: [
+          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
+          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
+        ],
+        default: [],
+      },
+    }),
+  ]);
+  const day = '2026-03-01';
+
+  // Missing hitPolicy fails closed
+  assert.throws(
+    () => book.value('dmn.missing_policy', { age: 30 }, day),
+    (e) => e instanceof RuleError && e.code === 'invalid_hit_policy',
+  );
+
+  // FIRST short-circuits by priority and in missingFacts
+  assert.equal(book.value('dmn.first', { age: 65, is_disabled: true }, day), 50000);
+  assert.deepEqual(book.missingFacts('dmn.first', { age: 65 }, day), []);
+
+  // UNIQUE evaluates cleanly when disjoint, and Z3 proves mutual exclusion
+  assert.equal(book.value('dmn.unique_clean', { age: 40 }, day), 20000);
+  const cleanProof = verifyUniqueDecisionTableWithZ3(book, 'dmn.unique_clean', { day });
+  assert.equal(cleanProof.ok, true);
+  assert.equal(cleanProof.status, 'proven_unique');
+
+  // UNIQUE fails closed at runtime on overlap, does NOT short-circuit missingFacts, and Z3 surfaces a concrete witness
+  assert.deepEqual(book.missingFacts('dmn.unique_overlap', { age: 65 }, day), ['is_disabled']);
+  assert.throws(
+    () => book.value('dmn.unique_overlap', { age: 65, is_disabled: true }, day),
+    (e) => e instanceof RuleError && e.code === 'dmn_unique_overlap',
+  );
+  const overlapProof = verifyUniqueDecisionTableWithZ3(book, 'dmn.unique_overlap', { day });
+  assert.equal(overlapProof.ok, false);
+  assert.equal(overlapProof.status, 'overlap_detected');
+  assert.deepEqual(overlapProof.overlappingRows, [0, 1]);
+  assert.ok(overlapProof.witness.age >= 60);
+  assert.equal(overlapProof.witness.is_disabled, true);
+
+  // COLLECT sum, min, max, count agree across RuleBook and Z3; list works in JS and reports UNSUPPORTED_OPERATION in Z3
+  const dedFacts = { has_elderly: true, has_child_care: true, has_medical: false };
+  const sumTrace = book.trace('dmn.collect_sum', dedFacts, day);
+  assert.equal(sumTrace.value, 55000);
+  assert.equal(sumTrace.trace[0].matchedCases.length, 2);
+  assert.equal(book.value('dmn.collect_sum', { has_elderly: false, has_child_care: false, has_medical: false }, day), 0);
+  assert.deepEqual(book.missingFacts('dmn.collect_sum', { has_elderly: true }, day), ['has_child_care', 'has_medical']);
+
+  for (const [id, expected] of [
+    ['dmn.collect_sum', 55000],
+    ['dmn.collect_min', 20000],
+    ['dmn.collect_max', 35000],
+    ['dmn.collect_count', 2],
+  ]) {
+    assert.equal(book.value(id, dedFacts, day), expected);
+    const z3Res = solveRuleWithZ3(book, id, { day, facts: dedFacts });
+    assert.equal(z3Res.status, 'resolved', `${id} should resolve in Z3`);
+    assert.equal(z3Res.value, expected);
+    assert.equal(z3Res.jsAgreement, true);
+  }
+  assert.deepEqual(book.value('dmn.collect_list', dedFacts, day), [20000, 35000]);
+  const z3List = solveRuleWithZ3(book, 'dmn.collect_list', { day, facts: dedFacts });
+  assert.equal(z3List.status, 'unresolved');
+  assert.equal(z3List.reasonCode, 'UNSUPPORTED_OPERATION');
+});
+
+test('opt-in parameter uprating projects future dates deterministically, agrees with Z3, and yields to official published versions', () => {
+  const quote = 'Annual inflation adjustment uses CPI-U rounded to the nearest $5.';
+  const quoteHash = sha256(quote);
+  const basis = [{ citation: '7 U.S.C. 2014(e)', role: 'sets', url: 'https://example.gov/usc', quote, quote_sha256: quoteHash }];
+
+  const cpiRule = {
+    format: 'rule-record/1',
+    id: 'index.cpi_u',
+    title: 'CPI-U annual index',
+    program: 'snap',
+    agency: 'BLS',
+    jurisdiction: 'US',
+    kind: 'parameter',
+    unit: 'count',
+    period: 'year',
+    versions: [
+      { effective: { from: '2026-01-01', to: '2026-12-31' }, status: 'active', value: 300, legal_basis: basis, change: { by: 'test', at: '2026-01-01', reason: '2026 CPI-U' } },
+      { effective: { from: '2027-01-01', to: '2027-12-31' }, status: 'active', value: 315, legal_basis: basis, change: { by: 'test', at: '2027-01-01', reason: '2027 CPI-U (+5%)' } },
+    ],
+  };
+
+  const deductionRule = {
+    format: 'rule-record/1',
+    id: 'snap.demo_std_deduction',
+    title: 'Demo SNAP standard deduction',
+    program: 'snap',
+    agency: 'USDA FNS',
+    jurisdiction: 'US',
+    kind: 'parameter',
+    unit: 'cents',
+    period: 'month',
+    versions: [
+      {
+        effective: { from: '2026-01-01', to: '2026-12-31' },
+        status: 'active',
+        value: 20400, // $204.00
+        uprating: { index: 'index.cpi_u', base_date: '2026-01-01', rounding_step: 500, rounding_mode: 'half-up' },
+        legal_basis: basis,
+        change: { by: 'test', at: '2026-01-01', reason: 'FY2026 statutory deduction' },
+      },
+    ],
+  };
+
+  const fplTableRule = {
+    format: 'rule-record/1',
+    id: 'snap.demo_fpl_table',
+    title: 'Demo SNAP FPL table',
+    program: 'snap',
+    agency: 'USDA FNS',
+    jurisdiction: 'US',
+    kind: 'parameter',
+    unit: 'json',
+    period: 'month',
+    versions: [
+      {
+        effective: { from: '2026-01-01', to: '2026-12-31' },
+        status: 'active',
+        value: { '1': 125500, '2': 170400 },
+        uprating: { index: 'index.cpi_u', base_date: '2026-01-01', rounding_step: 100, rounding_mode: 'half-up' },
+        legal_basis: basis,
+        change: { by: 'test', at: '2026-01-01', reason: 'FY2026 FPL table' },
+      },
+    ],
+  };
+
+  const lookupRule = makeRule('snap.demo_fpl_lookup', {
+    legal_basis: basis,
+    logic: { expr: { op: 'lookup', table: 'snap.demo_fpl_table', key: { fact: 'household_size' } } },
+  }, { inputs: [{ fact: 'household_size', unit: 'count' }] });
+
+  const testRule = makeRule('snap.demo_after_deduction', {
+    legal_basis: basis,
+    logic: { expr: { op: 'sub', args: [{ fact: 'gross_monthly_income' }, { ref: 'snap.demo_std_deduction' }] } },
+  }, { inputs: [{ fact: 'gross_monthly_income', unit: 'cents' }] });
+
+  const book = new RuleBook([cpiRule, deductionRule, fplTableRule, lookupRule, testRule]);
+
+  // 1. Inside 2026 statutory window: exact official value, no uprating
+  const t2026 = book.trace('snap.demo_std_deduction', {}, '2026-06-01');
+  assert.equal(t2026.value, 20400);
+  assert.equal(t2026.trace[0].uprated, null);
+
+  // 2. Future date 2027-06-01 with no official 2027 version: 20400 * (315/300) = 21420 -> rounded to nearest 500 = 21500
+  const t2027 = book.trace('snap.demo_std_deduction', {}, '2027-06-01');
+  assert.equal(t2027.value, 21500);
+  assert.deepEqual(t2027.trace.at(-1).uprated, {
+    index: 'index.cpi_u',
+    baseDate: '2026-01-01',
+    baseIndex: 300,
+    targetIndex: 315,
+    roundingStep: 500,
+    roundingMode: 'half-up',
+  });
+
+  // Z3 agrees with uprated parameter inside a formula rule AND inside a lookup table parameter!
+  const z3Uprated = solveRuleWithZ3(book, 'snap.demo_after_deduction', {
+    day: '2027-06-01',
+    facts: { gross_monthly_income: 100000 },
+  });
+  assert.equal(z3Uprated.status, 'resolved');
+  assert.equal(z3Uprated.value, 78500);
+  assert.equal(z3Uprated.jsAgreement, true);
+
+  // Table lookup on uprated map: 170400 * (315/300) = 178920 -> rounded to nearest 100 = 178900
+  assert.equal(book.value('snap.demo_fpl_lookup', { household_size: 2 }, '2027-06-01'), 178900);
+  const z3TableUprated = solveRuleWithZ3(book, 'snap.demo_fpl_lookup', {
+    day: '2027-06-01',
+    facts: { household_size: 2 },
+  });
+  assert.equal(z3TableUprated.status, 'resolved');
+  assert.equal(z3TableUprated.value, 178900);
+  assert.equal(z3TableUprated.jsAgreement, true);
+
+  // 3. Once an official 2027 statutory version is published, it ALWAYS overrides the uprated projection
+  const withOfficial2027 = {
+    ...deductionRule,
+    versions: [
+      ...deductionRule.versions,
+      {
+        effective: { from: '2027-01-01', to: '2027-12-31' },
+        status: 'active',
+        value: 22100, // Official statutory value differs from uprated 21500
+        legal_basis: basis,
+        change: { by: 'test', at: '2027-01-01', reason: 'Official FY2027 statutory value' },
+      },
+    ],
+  };
+  const officialBook = new RuleBook([cpiRule, withOfficial2027, testRule]);
+  const officialTrace = officialBook.trace('snap.demo_std_deduction', {}, '2027-06-01');
+  assert.equal(officialTrace.value, 22100);
+  assert.equal(officialTrace.trace[0].uprated, null);
+});
+
+test('Python evaluator, JSON schema, and publish-time Z3 checker enforce hitPolicy, UNIQUE overlap, COLLECT, and uprating in lockstep', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'dmn-uprating-check-'));
+  try {
+    const basis = [{ citation: '7 CFR 273.9', role: 'sets' }];
+    const change = { by: 'test', at: '2026-01-01', reason: 'test' };
+
+    // 1. Overlapping UNIQUE table caught by check-quotes-and-solver.py
+    writeFileSync(join(dir, 'overlap.json'), JSON.stringify({
+      format: 'rule-record/1',
+      id: 'tmp.unique_overlap',
+      title: 'Overlapping UNIQUE test',
+      program: 'snap',
+      agency: 'Test',
+      jurisdiction: 'US',
+      kind: 'computation',
+      unit: 'cents',
+      period: 'month',
+      inputs: [{ fact: 'age', unit: 'count' }, { fact: 'is_disabled', unit: 'bool' }],
+      versions: [{
+        effective: { from: '2026-01-01' },
+        status: 'active',
+        logic: {
+          hitPolicy: 'UNIQUE',
+          cases: [
+            { priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 60] }, then: 500 },
+            { priority: 1, when: { op: 'eq', args: [{ fact: 'is_disabled' }, true] }, then: 400 },
+          ],
+          default: 0,
+        },
+        legal_basis: basis,
+        change,
+      }],
+    }));
+
+    // 2. Decision table missing hitPolicy rejected by schema validation in check-quotes-and-solver.py
+    writeFileSync(join(dir, 'missing-policy.json'), JSON.stringify({
+      format: 'rule-record/1',
+      id: 'tmp.missing_policy',
+      title: 'Missing hitPolicy test',
+      program: 'snap',
+      agency: 'Test',
+      jurisdiction: 'US',
+      kind: 'computation',
+      unit: 'cents',
+      period: 'month',
+      inputs: [{ fact: 'age', unit: 'count' }],
+      versions: [{
+        effective: { from: '2026-01-01' },
+        status: 'active',
+        logic: {
+          cases: [{ priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 18] }, then: 100 }],
+          default: 0,
+        },
+        legal_basis: basis,
+        change,
+      }],
+    }));
+
+    // 3. Rule referencing a COLLECT sum decision table must compile with COLLECT semantics (not FIRST) in check-quotes-and-solver.py
+    writeFileSync(join(dir, 'collect-sum.json'), JSON.stringify({
+      format: 'rule-record/1',
+      id: 'tmp.collect-sum',
+      title: 'COLLECT sum test',
+      statement: 'Sums matching deductions.',
+      program: 'snap',
+      agency: 'Test',
+      jurisdiction: 'US',
+      kind: 'computation',
+      unit: 'cents',
+      period: 'month',
+      inputs: [{ fact: 'a', unit: 'bool' }, { fact: 'b', unit: 'bool' }],
+      versions: [{
+        effective: { from: '2026-01-01' },
+        status: 'active',
+        logic: {
+          hitPolicy: 'COLLECT',
+          aggregation: 'sum',
+          cases: [
+            { priority: 2, when: { op: 'eq', args: [{ fact: 'a' }, true] }, then: 20000 },
+            { priority: 1, when: { op: 'eq', args: [{ fact: 'b' }, true] }, then: 35000 },
+          ],
+          default: 0,
+        },
+        legal_basis: basis,
+        change,
+      }],
+      origin: [{ repository: 'test', path: 'collect-sum.json' }],
+    }));
+    // Under FIRST, ref(tmp.collect-sum) can only be 0, 20000, or 35000, so == 55000 would be flagged as contradictory (unsat)!
+    // Under COLLECT sum, a=true & b=true gives 55000, so this boolean rule is satisfiable (no contradiction error).
+    writeFileSync(join(dir, 'ref-collect.json'), JSON.stringify({
+      format: 'rule-record/1',
+      id: 'tmp.ref-collect',
+      title: 'References COLLECT sum table',
+      statement: 'Checks whether stacked deductions equal $550.',
+      program: 'snap',
+      agency: 'Test',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      inputs: [{ fact: 'a', unit: 'bool' }, { fact: 'b', unit: 'bool' }],
+      versions: [{
+        effective: { from: '2026-01-01' },
+        status: 'active',
+        logic: { expr: { op: 'eq', args: [{ ref: 'tmp.collect-sum' }, 55000] } },
+        legal_basis: basis,
+        change,
+      }],
+      origin: [{ repository: 'test', path: 'ref-collect.json' }],
+    }));
+
+    const py = execFileSync('python3', [
+      '-c',
+      `
+import json, sys
+from pathlib import Path
+sys.path.insert(0, 'rule-checks')
+from importlib.machinery import SourceFileLoader
+checker = SourceFileLoader('checker', 'rule-checks/check-quotes-and-solver.py').load_module()
+worked = SourceFileLoader('worked', 'rule-checks/check-worked-examples.py').load_module()
+
+report = checker.check_directory(Path(sys.argv[1]), Path('rule-format/rule-record.schema.json'))
+
+# Verify Python evaluator lockstep on COLLECT sum + uprating + official override
+rules = {
+  'idx': {'id': 'idx', 'versions': [
+    {'effective': {'from': '2026-01-01', 'to': '2026-12-31'}, 'status': 'active', 'value': 300},
+    {'effective': {'from': '2027-01-01', 'to': '2027-12-31'}, 'status': 'active', 'value': 315},
+  ]},
+  'param': {'id': 'param', 'versions': [
+    {'effective': {'from': '2026-01-01', 'to': '2026-12-31'}, 'status': 'active', 'value': 20400,
+     'uprating': {'index': 'idx', 'base_date': '2026-01-01', 'rounding_step': 500, 'rounding_mode': 'half-up'}},
+  ]},
+  'collect': {'id': 'collect', 'versions': [
+    {'effective': {'from': '2026-01-01'}, 'status': 'active', 'logic': {
+      'hitPolicy': 'COLLECT', 'aggregation': 'sum',
+      'cases': [
+        {'priority': 2, 'when': {'op': 'eq', 'args': [{'fact': 'a'}, True]}, 'then': 20000},
+        {'priority': 1, 'when': {'op': 'eq', 'args': [{'fact': 'b'}, True]}, 'then': 35000},
+      ],
+      'default': 0,
+    }},
+  ]},
+}
+eng = worked.Rules(rules)
+print(json.dumps({
+  'ok': report['ok'],
+  'problems': report['problems'],
+  'py2026': eng.value('param', {}, '2026-06-01'),
+  'py2027': eng.value('param', {}, '2027-06-01'),
+  'pyCollect': eng.value('collect', {'a': True, 'b': True}, '2026-06-01'),
+}))
+`,
+      dir,
+    ], { encoding: 'utf8' });
+
+    const out = JSON.parse(py);
+    assert.equal(out.ok, false);
+    assert.ok(out.problems.some((p) => p.includes('Z3 detected UNIQUE decision-table overlap across cases [0, 1]')));
+    assert.ok(out.problems.some((p) => p.includes('missing valid hitPolicy') || p.includes('hitPolicy')));
+    assert.equal(out.problems.some((p) => p.includes('ref-collect.json')), false, 'COLLECT sum reference must not be miscompiled as FIRST');
+    assert.equal(out.py2026, 20400);
+    assert.equal(out.py2027, 21500);
+    assert.equal(out.pyCollect, 55000);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
   }
 });

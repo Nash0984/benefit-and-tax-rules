@@ -219,12 +219,29 @@ export function compileDecisionTable(table, factCatalog = new Map()) {
     return compiledCase;
   });
 
+  const hitPolicy = table.hitPolicy === undefined ? 'FIRST' : String(table.hitPolicy).trim().toUpperCase();
+  if (!['FIRST', 'UNIQUE', 'COLLECT'].includes(hitPolicy)) {
+    throw new ServiceError(400, 'bad_proposal', 'decisionTable.hitPolicy must be FIRST, UNIQUE, or COLLECT.');
+  }
+  const aggregation = table.aggregation === undefined || table.aggregation === null ? undefined : String(table.aggregation).trim().toLowerCase();
+  if (aggregation !== undefined) {
+    if (hitPolicy !== 'COLLECT') {
+      throw new ServiceError(400, 'bad_proposal', 'decisionTable.aggregation is only allowed when hitPolicy is COLLECT.');
+    }
+    if (!['sum', 'min', 'max', 'count', 'list'].includes(aggregation)) {
+      throw new ServiceError(400, 'bad_proposal', 'decisionTable.aggregation must be sum, min, max, count, or list.');
+    }
+  }
+
   const inputs = [...discoveredFacts.entries()].map(([fact, unit]) => ({ fact, unit }));
+  const logic = {
+    hitPolicy,
+    ...(aggregation !== undefined ? { aggregation } : {}),
+    cases,
+    default: coerceTypedLiteral(table.defaultOutcome),
+  };
   return {
-    logic: {
-      cases,
-      default: coerceTypedLiteral(table.defaultOutcome),
-    },
+    logic,
     inputs,
   };
 }

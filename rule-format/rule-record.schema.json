@@ -226,6 +226,9 @@
         "logic": {
           "$ref": "#/$defs/logic"
         },
+        "uprating": {
+          "$ref": "#/$defs/uprating"
+        },
         "legal_basis": {
           "type": "array",
           "minItems": 1,
@@ -384,11 +387,30 @@
         {
           "type": "object",
           "required": [
+            "hitPolicy",
             "cases",
             "default"
           ],
           "additionalProperties": false,
           "properties": {
+            "hitPolicy": {
+              "enum": [
+                "FIRST",
+                "UNIQUE",
+                "COLLECT"
+              ],
+              "description": "OMG DMN decision-table hit policy: FIRST (highest-priority match), UNIQUE (at most one row may match; Z3 proves mutual exclusion), or COLLECT (combine all matching rows)."
+            },
+            "aggregation": {
+              "enum": [
+                "sum",
+                "min",
+                "max",
+                "count",
+                "list"
+              ],
+              "description": "Aggregation for COLLECT hit policy (defaults to list). Forbidden for FIRST and UNIQUE."
+            },
             "cases": {
               "type": "array",
               "minItems": 1,
@@ -421,9 +443,54 @@
             "default": {
               "$ref": "#/$defs/expr"
             }
+          },
+          "if": {
+            "properties": {
+              "hitPolicy": {
+                "const": "COLLECT"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "aggregation"
+              ]
+            }
           }
         }
       ]
+    },
+    "uprating": {
+      "type": "object",
+      "required": [
+        "index",
+        "base_date"
+      ],
+      "additionalProperties": false,
+      "description": "Opt-in PolicyEngine-style parameter uprating for dates after this version's effective.to when no official statutory version covers the requested date.",
+      "properties": {
+        "index": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "base_date": {
+          "$ref": "#/$defs/date"
+        },
+        "rounding_step": {
+          "type": "integer",
+          "minimum": 1,
+          "default": 1
+        },
+        "rounding_mode": {
+          "enum": [
+            "half-up",
+            "floor",
+            "ceil"
+          ],
+          "default": "half-up"
+        }
+      }
     },
     "expr": {
       "description": "Expression tree: a number, boolean, string, {fact}, {ref}, {field, key}, {item}, or {op, ...} with ops add, sub, mul, div, min, max, and, or, not, eq, ne, lt, le, gt, ge, if, pct, lookup, lookupAddl, brackets, convertPeriod, lookback, addDays, addMonths, daysBetween, ageYears, sum, count, any, all, filter, map.",

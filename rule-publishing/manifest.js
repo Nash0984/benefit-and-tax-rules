@@ -9,7 +9,7 @@ export function runningView(rule) {
   return {
     ...pick(rule, ['id', 'former_ids', 'title', 'statement', 'jurisdiction', 'program', 'kind', 'unit', 'period', 'inputs']),
     versions: rule.versions.map((version) => ({
-      ...pick(version, ['effective', 'status', 'value', 'logic']),
+      ...pick(version, ['effective', 'status', 'value', 'logic', 'uprating']),
       legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),
     })),
   };

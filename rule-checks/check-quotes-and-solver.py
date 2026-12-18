@@ -104,7 +104,20 @@ class Z3RuleBuilder:
         self.facts[name] = var
         return var
 
-    def _active_version(self, record: dict[str, Any]) -> dict[str, Any] | None:
+    def _div_round(self, n: int, d: int, mode: str) -> int:
+        q, r = divmod(abs(n), abs(d))
+        negative = (n < 0) != (d < 0)
+        if r:
+            if mode == "floor":
+                q += 1 if negative else 0
+            elif mode == "ceil":
+                q += 0 if negative else 1
+            elif r * 2 >= abs(d):
+                q += 1
+        return -q if negative else q
+
+    def _active_version(self, record: dict[str, Any], on_day: str | None = None) -> dict[str, Any] | None:
+        day = on_day or self.effective_on
         matches = []
         for v in record.get("versions", []):
             if v.get("status") != "active":
@@ -112,11 +125,53 @@ class Z3RuleBuilder:
             eff = v.get("effective") or {}
             start = eff.get("from")
             end = eff.get("to")
-            if is_valid_date(start) and start <= self.effective_on and (end is None or (is_valid_date(end) and end >= self.effective_on)):
+            if is_valid_date(start) and start <= day and (end is None or (is_valid_date(end) and end >= day)):
                 matches.append(v)
         if len(matches) > 1:
-            raise ValueError(f"{record.get('id')} has {len(matches)} overlapping active versions on {self.effective_on}")
-        return matches[0] if matches else None
+            raise ValueError(f"{record.get('id')} has {len(matches)} overlapping active versions on {day}")
+        if matches:
+            return matches[0]
+        prior = sorted(
+            [
+                v for v in record.get("versions", [])
+                if v.get("status") == "active"
+                and "value" in v
+                and v.get("uprating")
+                and is_valid_date((v.get("effective") or {}).get("to"))
+                and v["effective"]["to"] < day
+            ],
+            key=lambda item: item["effective"]["from"],
+            reverse=True,
+        )
+        if prior:
+            return {**prior[0], "_uprated": True}
+        return None
+
+    def _resolve_uprated_value(self, version: dict[str, Any], on_day: str | None = None) -> Any:
+        if not version.get("_uprated") or not version.get("uprating"):
+            return version["value"]
+        day = on_day or self.effective_on
+        up = version["uprating"]
+        idx_rule = self._resolve(up["index"])
+        if not idx_rule:
+            raise ValueError(f"Unresolved uprating index rule {up['index']}")
+        base_ver = self._active_version(idx_rule, up["base_date"])
+        target_ver = self._active_version(idx_rule, day)
+        if not base_ver or "value" not in base_ver or not target_ver or "value" not in target_ver:
+            raise ValueError(f"Uprating index rule {up['index']} missing active value")
+        base_scaled = round(float(base_ver["value"]) * 10_000)
+        target_scaled = round(float(target_ver["value"]) * 10_000)
+        step = int(up.get("rounding_step", 1))
+        mode = up.get("rounding_mode", "half-up")
+        val = version["value"]
+        if isinstance(val, (int, float)) and not isinstance(val, bool):
+            return self._div_round(int(val) * target_scaled, base_scaled * step, mode) * step
+        if isinstance(val, dict):
+            return {
+                k: (self._div_round(int(v) * target_scaled, base_scaled * step, mode) * step if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
+                for k, v in val.items()
+            }
+        raise ValueError("Uprating requires numeric or numeric-map value")
 
     def _resolve(self, rule_id: str) -> dict[str, Any] | None:
         return self.rules_by_id.get(rule_id)
@@ -164,12 +219,46 @@ class Z3RuleBuilder:
             self.active_stack.add(rid)
             try:
                 if "value" in ver and not isinstance(ver["value"], dict):
-                    return self.expr(ver["value"])
+                    return self.expr(self._resolve_uprated_value(ver))
                 if "logic" in ver and "expr" in ver["logic"]:
                     return self.expr(ver["logic"]["expr"])
                 if "logic" in ver and "cases" in ver["logic"] and "default" in ver["logic"]:
-                    acc = self.expr(ver["logic"]["default"])
-                    for c in sorted(ver["logic"]["cases"], key=lambda item: int(item["priority"])):
+                    logic_obj = ver["logic"]
+                    hit_policy = logic_obj.get("hitPolicy")
+                    if hit_policy not in {"FIRST", "UNIQUE", "COLLECT"}:
+                        raise ValueError(f"Referenced decision table {rid} missing valid hitPolicy")
+                    ordered = sorted(logic_obj["cases"], key=lambda item: int(item["priority"]))
+                    if hit_policy == "COLLECT":
+                        agg = logic_obj.get("aggregation") or "list"
+                        if agg == "list":
+                            raise ValueError(f"Referenced COLLECT list rule {rid} is not supported in scalar Z3")
+                        compiled = [(self.expr(c["when"], "bool"), self.expr(c["then"])) for c in ordered]
+                        fallback = self.expr(logic_obj["default"])
+                        any_matched = compiled[0][0] if len(compiled) == 1 else z3.Or(*[w for w, _ in compiled])
+                        if agg == "count":
+                            total = z3.Sum([z3.If(w, 1, 0) for w, _ in compiled])
+                            total, fallback = self._to_numeric_pair(total, fallback)
+                            return z3.If(any_matched, total, fallback)
+                        if agg == "sum":
+                            total: Any = z3.IntVal(0)
+                            for w, t in compiled:
+                                zero: Any = z3.RealVal("0.0") if z3.is_real(t) else z3.IntVal(0)
+                                term = z3.If(w, t, zero)
+                                total, term = self._to_numeric_pair(total, term)
+                                total = total + term
+                            total, fallback = self._to_numeric_pair(total, fallback)
+                            return z3.If(any_matched, total, fallback)
+                        # min or max
+                        has_match, best = compiled[0]
+                        for w, t in compiled[1:]:
+                            t_n, best_n = self._to_numeric_pair(t, best)
+                            cond_cmp = t_n <= best_n if agg == "min" else t_n >= best_n
+                            best = z3.If(w, z3.If(has_match, z3.If(cond_cmp, t_n, best_n), t_n), best_n)
+                            has_match = z3.Or(has_match, w)
+                        best, fallback = self._to_numeric_pair(best, fallback)
+                        return z3.If(has_match, best, fallback)
+                    acc = self.expr(logic_obj["default"])
+                    for c in ordered:
                         w = self.expr(c["when"], "bool")
                         t = self.expr(c["then"])
                         t, acc = self._to_numeric_pair(t, acc)
@@ -183,9 +272,12 @@ class Z3RuleBuilder:
             if not target:
                 raise ValueError(f"Unresolved rule reference {node['field']['ref']}")
             ver = self._active_version(target)
-            if not ver or not isinstance(ver.get("value"), dict) or node["key"] not in ver["value"]:
+            if not ver or not isinstance(ver.get("value"), dict):
                 raise ValueError(f"Rule {node['field']['ref']} has no field {node['key']!r}")
-            return self.expr(ver["value"][node["key"]])
+            resolved_map = self._resolve_uprated_value(ver)
+            if node["key"] not in resolved_map:
+                raise ValueError(f"Rule {node['field']['ref']} has no field {node['key']!r}")
+            return self.expr(resolved_map[node["key"]])
 
         op = node.get("op")
         if op in {"and", "or"}:
@@ -244,11 +336,12 @@ class Z3RuleBuilder:
             ver = self._active_version(target)
             if not ver or not isinstance(ver.get("value"), dict):
                 raise ValueError(f"Table {node['table']} has no active map value")
+            table_map = self._resolve_uprated_value(ver)
             key = self.expr(node["key"], "int")
             if "clamp" in node:
                 clamp = int(node["clamp"])
                 key = z3.If(key <= clamp, key, clamp)
-            return self._table_chain(ver["value"], key)
+            return self._table_chain(table_map, key)
         if op == "lookupAddl":
             target = self._resolve(node["table"])
             if not target:
@@ -256,11 +349,12 @@ class Z3RuleBuilder:
             ver = self._active_version(target)
             if not ver or not isinstance(ver.get("value"), dict):
                 raise ValueError(f"Table {node['table']} has no active map value")
+            table_map = self._resolve_uprated_value(ver)
             key = self.expr(node["key"], "int")
             base_from = int(node["from"])
-            base_val = int(ver["value"][str(base_from)])
+            base_val = int(table_map[str(base_from)])
             addl = self.expr({"ref": node["addl"]}, "int")
-            return z3.If(key <= base_from, self._table_chain(ver["value"], key), base_val + (key - base_from) * addl)
+            return z3.If(key <= base_from, self._table_chain(table_map, key), base_val + (key - base_from) * addl)
         raise ValueError(f"Unsupported op {op!r} in publish checker")
 
 
@@ -337,6 +431,8 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
             logic = version.get("logic") or {}
             refs: set[str] = set()
             collect_refs(logic, refs)
+            if isinstance((version.get("uprating") or {}).get("index"), str):
+                refs.add(version["uprating"]["index"])
             for ref_id in sorted(refs):
                 if ref_id not in rules_by_id:
                     if normalize_id(ref_id) in normalized_map:
@@ -352,28 +448,46 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                 builder = Z3RuleBuilder(rules_by_id, normalized_map, eff_date)
                 builder.register_inputs(record)
                 if "cases" in logic and isinstance(logic["cases"], list):
-                    try:
-                        compiled_cases = [
-                            (int(c["priority"]), builder.expr(c["when"], "bool"), builder.expr(c["then"]))
-                            for c in logic["cases"]
-                        ]
-                        z3_checked += 1
-                        for i in range(len(compiled_cases)):
-                            for j in range(i + 1, len(compiled_cases)):
-                                p1, w1, t1 = compiled_cases[i]
-                                p2, w2, t2 = compiled_cases[j]
-                                if p1 != p2:
-                                    continue
+                    hit_policy = logic.get("hitPolicy")
+                    if hit_policy not in {"FIRST", "UNIQUE", "COLLECT"}:
+                        problems.append(f"{rel} version[{idx}]: decision table missing valid hitPolicy (expected FIRST, UNIQUE, or COLLECT)")
+                    else:
+                        try:
+                            compiled_cases = [
+                                (int(c["priority"]), builder.expr(c["when"], "bool"), builder.expr(c["then"]))
+                                for c in logic["cases"]
+                            ]
+                            z3_checked += 1
+                            if hit_policy == "UNIQUE" and len(compiled_cases) >= 2:
                                 s = z3.Solver()
-                                s.set("timeout", 2000)
-                                t1_n, t2_n = builder._to_numeric_pair(t1, t2)
-                                s.add(w1, w2, t1_n != t2_n)
+                                s.set("timeout", 5000)
+                                s.add(z3.Sum([z3.If(w, 1, 0) for _, w, _ in compiled_cases]) >= 2)
                                 if s.check() == z3.sat:
+                                    model = s.model()
+                                    matched_rows = [
+                                        i for i, (_, w, _) in enumerate(compiled_cases)
+                                        if z3.is_true(model.evaluate(w, model_completion=True))
+                                    ]
                                     problems.append(
-                                        f"{rel} version[{idx}]: Z3 detected same-priority ({p1}) contradiction between cases[{i}] and cases[{j}] (counterexample: {s.model()})"
+                                        f"{rel} version[{idx}]: Z3 detected UNIQUE decision-table overlap across cases {matched_rows} (counterexample: {model})"
                                     )
-                    except Exception as exc:
-                        warnings.append(f"{rel} version[{idx}]: skipped Z3 cases check ({exc})")
+                            elif hit_policy == "FIRST":
+                                for i in range(len(compiled_cases)):
+                                    for j in range(i + 1, len(compiled_cases)):
+                                        p1, w1, t1 = compiled_cases[i]
+                                        p2, w2, t2 = compiled_cases[j]
+                                        if p1 != p2:
+                                            continue
+                                        s = z3.Solver()
+                                        s.set("timeout", 2000)
+                                        t1_n, t2_n = builder._to_numeric_pair(t1, t2)
+                                        s.add(w1, w2, t1_n != t2_n)
+                                        if s.check() == z3.sat:
+                                            problems.append(
+                                                f"{rel} version[{idx}]: Z3 detected same-priority ({p1}) contradiction between cases[{i}] and cases[{j}] (counterexample: {s.model()})"
+                                            )
+                        except Exception as exc:
+                            warnings.append(f"{rel} version[{idx}]: skipped Z3 cases check ({exc})")
                 elif "expr" in logic and record.get("unit") == "bool":
                     try:
                         expr_z3 = builder.expr(logic["expr"], "bool")

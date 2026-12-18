@@ -42,6 +42,7 @@
       },
       "status": "active",
       "logic": {
+        "hitPolicy": "UNIQUE",
         "cases": [
           {
             "priority": 1,

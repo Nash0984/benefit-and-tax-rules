@@ -15,9 +15,11 @@ export interface TraceEntry {
   effectiveTo: string | null;
   status: string;
   overridden: boolean;
+  uprated?: { index: string; baseDate: string; baseIndex: number; targetIndex: number; roundingStep: number; roundingMode: string } | null;
   value: RuleValue;
   reads: Record<string, unknown>;
   matchedCase: { index: number; priority: number; legalBasis: TraceSource[] } | null;
+  matchedCases?: Array<{ index: number; priority: number; legalBasis: TraceSource[] }>;
   sources: TraceSource[];
 }
 export interface FlipPointStep { delta: number; value: number; from: RuleValue; to: RuleValue }

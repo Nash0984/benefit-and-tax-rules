@@ -91,6 +91,50 @@ def same(a, b) -> bool:
     return a == b
 
 
+VALID_HIT_POLICIES = frozenset({'FIRST', 'UNIQUE', 'COLLECT'})
+VALID_COLLECT_AGGREGATIONS = frozenset({'sum', 'min', 'max', 'count', 'list'})
+
+
+def apply_uprating_value(value, base_index, target_index, rounding_step=1, rounding_mode='half-up'):
+    b = number(base_index, 'uprating base index')
+    t = number(target_index, 'uprating target index')
+    if b <= 0 or t <= 0:
+        raise RuleError('uprating index values must be positive numbers')
+    step = whole(rounding_step, 'uprating rounding_step')
+    if step < 1:
+        raise RuleError('uprating rounding_step must be a positive whole number')
+    base_scaled = round(b * 10_000)
+    target_scaled = round(t * 10_000)
+    if abs(base_scaled / 10_000 - b) > 1e-9 or abs(target_scaled / 10_000 - t) > 1e-9:
+        raise RuleError('uprating index values may have at most 4 decimal places')
+
+    def scale_num(raw):
+        amt = whole(raw, 'uprated parameter value')
+        return div_round(amt * target_scaled, base_scaled * step, rounding_mode) * step
+
+    if not isinstance(value, bool) and isinstance(value, (int, float)):
+        return scale_num(value)
+    if isinstance(value, dict):
+        return {k: (scale_num(v) if not isinstance(v, bool) and isinstance(v, (int, float)) else v) for k, v in value.items()}
+    raise RuleError('uprating is only supported for numeric or numeric-map parameter values')
+
+
+def aggregate_collected(values: list, aggregation: str | None):
+    agg = aggregation or 'list'
+    if agg not in VALID_COLLECT_AGGREGATIONS:
+        raise RuleError(f'unknown COLLECT aggregation {agg!r}')
+    if agg == 'list':
+        return values
+    if agg == 'count':
+        return len(values)
+    nums = [number(v, f'COLLECT {agg} value') for v in values]
+    if agg == 'sum':
+        return sum(nums)
+    if agg == 'min':
+        return min(nums)
+    return max(nums)
+
+
 class Rules:
     def __init__(self, rules: dict[str, dict]):
         self.rules = rules
@@ -107,6 +151,16 @@ class Rules:
         for v in covering:
             if v['status'] == 'draft':
                 return v
+        prior = sorted(
+            [v for v in rule['versions']
+             if 'value' in v and v.get('uprating') and v['effective'].get('to') and v['effective']['to'] < day and v['status'] in ('active', 'draft')],
+            key=lambda v: v['effective']['from'],
+            reverse=True,
+        )
+        prior_active = next((v for v in prior if v['status'] == 'active'), None)
+        base_ver = prior_active or (prior[0] if prior else None)
+        if base_ver:
+            return {**base_ver, '_uprated': True}
         raise RuleError(f'{rule["id"]} has no version in force on {day}')
 
     def value(self, rule_id: str, facts: dict, day: str, stack: tuple = ()):
@@ -115,16 +169,41 @@ class Rules:
         if rule_id not in self.rules:
             raise RuleError(f'no rule with id {rule_id}')
         v = self.version_on(self.rules[rule_id], day)
+        next_stack = stack + (rule_id,)
         if 'value' in v:
+            if v.get('_uprated') and v.get('uprating'):
+                up = v['uprating']
+                base_idx = self.value(up['index'], facts, up['base_date'], next_stack)
+                target_idx = self.value(up['index'], facts, day, next_stack)
+                return apply_uprating_value(
+                    v['value'], base_idx, target_idx, up.get('rounding_step', 1), up.get('rounding_mode', 'half-up'),
+                )
             return v['value']
-        env = (facts, day, stack + (rule_id,), None)
+        env = (facts, day, next_stack, None)
         logic = v['logic']
         if 'expr' in logic:
             return self.evaluate(logic['expr'], env)
-        for case in sorted(logic['cases'], key=lambda c: -c['priority']):
-            if boolean(self.evaluate(case['when'], env), 'case condition'):
-                return self.evaluate(case['then'], env)
-        return self.evaluate(logic['default'], env)
+        hit_policy = logic.get('hitPolicy')
+        if hit_policy not in VALID_HIT_POLICIES:
+            raise RuleError(f'{rule_id}: decision table must declare hitPolicy FIRST, UNIQUE, or COLLECT')
+        ordered = sorted(enumerate(logic['cases']), key=lambda pair: -pair[1]['priority'])
+        if hit_policy == 'FIRST':
+            for _idx, case in ordered:
+                if boolean(self.evaluate(case['when'], env), 'case condition'):
+                    return self.evaluate(case['then'], env)
+            return self.evaluate(logic['default'], env)
+        if hit_policy == 'UNIQUE':
+            hits = [(idx, case) for idx, case in ordered if boolean(self.evaluate(case['when'], env), 'case condition')]
+            if len(hits) > 1:
+                indices = ', '.join(str(idx) for idx, _ in hits)
+                raise RuleError(f'{rule_id}: UNIQUE decision table matched multiple rows ({indices})')
+            if len(hits) == 1:
+                return self.evaluate(hits[0][1]['then'], env)
+            return self.evaluate(logic['default'], env)
+        collected = [self.evaluate(case['then'], env) for _idx, case in ordered if boolean(self.evaluate(case['when'], env), 'case condition')]
+        if not collected:
+            return self.evaluate(logic['default'], env)
+        return aggregate_collected(collected, logic.get('aggregation'))
 
     def evaluate(self, e, env):
         facts, day, stack, current_item = env

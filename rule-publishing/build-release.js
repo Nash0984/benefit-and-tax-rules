@@ -29,7 +29,10 @@ export function rulesRead(rule) {
       else walk(child);
     }
   };
-  for (const version of rule.versions) walk(version.logic);
+  for (const version of rule.versions) {
+    walk(version.logic);
+    if (typeof version.uprating?.index === 'string') found.add(version.uprating.index);
+  }
   return [...found].sort(byCodeUnit);
 }
 

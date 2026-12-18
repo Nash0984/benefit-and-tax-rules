@@ -236,6 +236,21 @@ class SmtCompiler {
     return `(ite (>= ${numeratorExpr} 0) (div (+ (* 2 ${numeratorExpr}) ${d}) ${2n * denomBigInt}) (- (div (+ (* (- 2) ${numeratorExpr}) ${d}) ${2n * denomBigInt})))`;
   }
 
+  resolveVersionValue(record, version) {
+    if (version.uprated && version.uprating) {
+      const indexId = version.uprating.index;
+      for (const idxDay of [version.uprating.base_date, this.day]) {
+        const idxVer = this.book.versionOn(indexId, idxDay);
+        const idxQc = verifyVersionQuotes(idxVer);
+        if (!idxQc.ok) throw new SmtCompileError(idxQc.reasonCode, `Uprating index rule "${indexId}" has invalid quote evidence on ${idxDay}.`);
+        this.quoteHashes.push(...idxQc.quoteHashes);
+      }
+      this.rulesUsed.add(indexId);
+      return this.book.value(record.id, {}, this.day);
+    }
+    return version.value;
+  }
+
   lookupTableEntries(id) {
     const record = this.book.rule(id);
     this.collectFactUnits(record);
@@ -244,10 +259,11 @@ class SmtCompiler {
     if (!qc.ok) throw new SmtCompileError(qc.reasonCode, `Rule table "${id}" has invalid quote evidence.`);
     this.quoteHashes.push(...qc.quoteHashes);
     this.rulesUsed.add(id);
-    if (!version.value || typeof version.value !== 'object' || Array.isArray(version.value)) {
+    const resolved = this.resolveVersionValue(record, version);
+    if (!resolved || typeof resolved !== 'object' || Array.isArray(resolved)) {
       throw new SmtCompileError('RULE_TABLE_INVALID', `Rule "${id}" is not a table.`);
     }
-    return version.value;
+    return resolved;
   }
 
   lookupTerm(id, node) {
@@ -409,9 +425,51 @@ class SmtCompiler {
   }
 
   casesTerm(logic) {
+    const hitPolicy = logic.hitPolicy;
+    if (!['FIRST', 'UNIQUE', 'COLLECT'].includes(hitPolicy)) {
+      throw new SmtCompileError('RULE_VERSION_INVALID', `Decision table must declare hitPolicy FIRST, UNIQUE, or COLLECT, got ${JSON.stringify(hitPolicy)}.`);
+    }
+    if (hitPolicy === 'COLLECT' && (logic.aggregation ?? 'list') === 'list') {
+      throw new SmtCompileError('UNSUPPORTED_OPERATION', 'COLLECT decision table with list aggregation cannot be compiled to scalar SMT-LIB.');
+    }
     const sorted = [...logic.cases].sort((a, b) => a.priority - b.priority);
     const compiled = sorted.map((c) => ({ priority: c.priority, when: this.expression(c.when), then: this.expression(c.then) }));
     const fallback = this.expression(logic.default);
+
+    if (hitPolicy === 'COLLECT') {
+      const agg = logic.aggregation ?? 'list';
+      const anyMatched = compiled.length === 1
+        ? compiled[0].when.term
+        : `(or ${compiled.map((c) => c.when.term).join(' ')})`;
+      if (agg === 'count') {
+        const countSum = compiled.length === 1
+          ? `(ite ${compiled[0].when.term} 1 0)`
+          : `(+ ${compiled.map((c) => `(ite ${c.when.term} 1 0)`).join(' ')})`;
+        return { sort: 'Int', smtSort: 'Int', kind: 'int', term: `(ite ${anyMatched} ${countSum} ${fallback.term})` };
+      }
+      const outSort = compiled.some((c) => c.then.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : 'Int';
+      const promote = (t) => (outSort === 'Real' && t.sort === 'Int' ? { ...t, sort: 'Real', smtSort: 'Real', term: `(to_real ${t.term})` } : t);
+      const fb = promote(fallback);
+      if (agg === 'sum') {
+        const zero = outSort === 'Real' ? '0.0' : '0';
+        const sumExpr = compiled.length === 1
+          ? `(ite ${compiled[0].when.term} ${promote(compiled[0].then).term} ${zero})`
+          : `(+ ${compiled.map((c) => `(ite ${c.when.term} ${promote(c.then).term} ${zero})`).join(' ')})`;
+        return { ...fb, term: `(ite ${anyMatched} ${sumExpr} ${fb.term})` };
+      }
+      // min or max
+      let hasMatch = compiled[0].when.term;
+      let best = promote(compiled[0].then).term;
+      for (let i = 1; i < compiled.length; i += 1) {
+        const c = compiled[i];
+        const th = promote(c.then).term;
+        const cmp = agg === 'min' ? `(<= ${th} ${best})` : `(>= ${th} ${best})`;
+        best = `(ite ${c.when.term} (ite ${hasMatch} (ite ${cmp} ${th} ${best}) ${th}) ${best})`;
+        hasMatch = `(or ${hasMatch} ${c.when.term})`;
+      }
+      return { ...fb, term: `(ite ${hasMatch} ${best} ${fb.term})` };
+    }
+
     const outSort = compiled.some((c) => c.then.sort === 'Real') || fallback.sort === 'Real' ? 'Real' : fallback.sort;
     const promote = (t) => (outSort === 'Real' && t.sort === 'Int' ? { ...t, sort: 'Real', smtSort: 'Real', term: `(to_real ${t.term})` } : t);
     let acc = promote(fallback);
@@ -451,7 +509,9 @@ class SmtCompiler {
     const previousPeriod = this.rulePeriod;
     this.rulePeriod = record.period;
     try {
-      if ('value' in version) return this.valueTerm(version.value);
+      if ('value' in version) {
+        return this.valueTerm(this.resolveVersionValue(record, version));
+      }
       if (version.logic?.expr !== undefined) return this.expression(version.logic.expr);
       if (version.logic?.cases && version.logic.default !== undefined) return this.casesTerm(version.logic);
       throw new SmtCompileError('RULE_VERSION_INVALID', `Rule "${record.id}" has no value or supported logic.`);
@@ -679,6 +739,107 @@ function bindFactsToClosure(closure, facts) {
     script,
     scriptSha256: sha256Hex(script),
   };
+}
+
+/**
+ * Proves pairwise mutual exclusion across every row of a UNIQUE decision table using Z3.
+ * Returns { ok: true, status: 'proven_unique', ... } when no household can match >= 2 rows,
+ * or { ok: false, status: 'overlap_detected', overlappingRows, witness } with a concrete counterexample.
+ */
+export function verifyUniqueDecisionTableWithZ3(book, id, { day, timeoutMs = 4000 } = {}) {
+  if (!isIsoDate(day)) return { ok: false, status: 'unresolved', reasonCode: 'INVALID_EFFECTIVE_DATE' };
+  const python = findZ3Python();
+  if (!python) return { ok: false, status: 'unresolved', reasonCode: 'Z3_SOLVER_UNAVAILABLE' };
+
+  let record;
+  let version;
+  try {
+    record = book.rule(id);
+    version = book.versionOn(id, day);
+  } catch (error) {
+    return { ok: false, status: 'unresolved', reasonCode: error?.code === 'unknown_rule' ? 'UNKNOWN_RULE' : 'RULE_VERSION_UNAVAILABLE', message: error.message };
+  }
+  const logic = version.logic;
+  if (!logic || !Array.isArray(logic.cases) || logic.hitPolicy !== 'UNIQUE') {
+    return { ok: false, status: 'unresolved', reasonCode: 'NOT_UNIQUE_DECISION_TABLE', message: `Rule "${id}" is not a UNIQUE decision table.` };
+  }
+  if (logic.cases.length < 2) {
+    return { ok: true, status: 'proven_unique', ruleId: id, day, caseCount: logic.cases.length };
+  }
+
+  const compiler = new SmtCompiler(book, id, {}, day, { symbolicOnly: true });
+  compiler.collectFactUnits(record);
+  compiler.activeRules.add(id);
+  let whenTerms;
+  try {
+    whenTerms = logic.cases.map((c, index) => ({ index, term: compiler.expression(c.when).term }));
+  } catch (error) {
+    return { ok: false, status: 'unresolved', reasonCode: error?.code || 'RULE_COMPILATION_FAILED', message: error.message };
+  } finally {
+    compiler.activeRules.delete(id);
+  }
+
+  const rowDecls = whenTerms.map((w) => `(declare-const row_${w.index} Bool)`);
+  const rowAsserts = whenTerms.map((w) => `(assert (= row_${w.index} ${w.term}))`);
+  const overlapSum = `(+ ${whenTerms.map((w) => `(ite row_${w.index} 1 0)`).join(' ')})`;
+  const smt = [
+    ...compiler.declarations,
+    ...rowDecls,
+    ...compiler.ruleAssertions.map((r) => `(assert ${r.expr})`),
+    ...rowAsserts,
+    `(assert (>= ${overlapSum} 2))`,
+  ].join('\n');
+
+  const symbolToFact = {};
+  const factKinds = {};
+  for (const [factName, spec] of compiler.factSpecs.entries()) {
+    symbolToFact[spec.symbol] = factName;
+    factKinds[factName] = spec.sort === 'Code' ? 'string' : spec.sort.toLowerCase();
+  }
+  const codeToString = {};
+  for (const [strVal, code] of compiler.stringCodes.entries()) {
+    codeToString[String(code)] = strVal;
+  }
+
+  const pyScript = `
+import json, sys, z3
+payload = json.loads(sys.stdin.read())
+s = z3.Solver()
+s.set("timeout", int(payload["timeoutMs"]))
+s.from_string(payload["smt"])
+res = s.check()
+if res == z3.unsat:
+    print(json.dumps({"ok": True, "status": "proven_unique"}))
+elif res == z3.sat:
+    m = s.model()
+    rows = []
+    witness = {}
+    for d in m.decls():
+        name = d.name()
+        val = m[d]
+        if name.startswith("row_") and z3.is_true(val):
+            rows.append(int(name.split("_", 1)[1]))
+        elif name in payload["symbolToFact"]:
+            fact = payload["symbolToFact"][name]
+            if z3.is_true(val):
+                witness[fact] = True
+            elif z3.is_false(val):
+                witness[fact] = False
+            elif z3.is_int_value(val):
+                iv = val.as_long()
+                witness[fact] = payload["codeToString"].get(str(iv), iv) if payload["factKinds"].get(fact) == "string" else iv
+            else:
+                witness[fact] = str(val)
+    print(json.dumps({"ok": False, "status": "overlap_detected", "overlappingRows": sorted(rows), "witness": witness}))
+else:
+    print(json.dumps({"ok": False, "status": "unresolved", "reasonCode": "Z3_UNKNOWN"}))
+`;
+  const raw = execFileSync(python, ['-c', pyScript], {
+    input: JSON.stringify({ smt, timeoutMs, symbolToFact, codeToString, factKinds }),
+    encoding: 'utf8',
+    timeout: timeoutMs + 3000,
+  });
+  return { ...JSON.parse(raw), ruleId: id, day, caseCount: logic.cases.length };
 }
 
 export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
