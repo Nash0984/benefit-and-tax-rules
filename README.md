@@ -1,6 +1,6 @@
 # Rules Jawn (`benefit-and-tax-rules`)
 
-Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds 6,978 rule files across 100 programs, 61 jurisdictions, and 1,507 facts, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
+Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds 6,992 rule files across 100 programs, 61 jurisdictions, and 1,486 facts, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
@@ -152,7 +152,7 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 
 ## What is in it
 
-On 2026-12-17 (`v1.2.0-pre`): **6,978 rules** under `rules/` with **7,650 dated versions** (7,612 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,507 cataloged facts**, and **6,783 `former_ids`**, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+On 2026-12-18 (`v1.2.0-pre`): **6,992 rules** under `rules/` with **7,664 dated versions** (7,626 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,486 cataloged facts**, and **6,789 `former_ids`**, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|
