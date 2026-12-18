@@ -1,6 +1,6 @@
 # Handoff: benefit-and-tax-rules (shared rules repo, API and MCP server)
 
-**Handoff #3** · 2026-12-18 · Replaces #2 (2026-12-12). Every fact below was read from the code or measured on 2026-12-18 at `main` = `fca24a94`, package `1.2.0-pre`. If this file and the repo disagree, the repo wins.
+**Handoff #3** · 2026-12-18 · Replaces #2 (2026-12-12). Facts below were read from the code or measured on 2026-12-18 after PR #43, package `1.2.0-pre`. If this file and the repo disagree, the repo wins. A fresh chat reads, in order: this file, `.agents/memory/MEMORY.md` with the `rules-jawn-*` notes, then the code.
 
 ## 1. Mission
 
@@ -26,6 +26,50 @@
 5. Design across programs, never one benefit. Keep website copy tied to a tool updated with it.
 
 The notes in `.agents/memory/` (read `MEMORY.md` first) hold the longer decisions: the Z3 runtime role, lifecycle status instead of evidence tiers, plain-language public labels, reason-code standards, distribution patterns and the caseload count basis.
+
+## 3a. Decisions and rejected approaches
+
+Decisions still in force:
+
+| Decision | Why |
+|---|---|
+| The API is rule level: a value by rule id, facts and day. The caller composes any screening. | The screener promises that household answers never leave the browser. |
+| Browsers fetch rules with GET (or a release pack checked against its manifest) and run `rule-engine/rule-book.js` themselves. | Same promise. `GET /v1/engine.js` serves the engine. |
+| The HTTP API and the MCP server live in this repo and call one library, `rule-lookup/rule-library.js`. | Both give the same answers. The owner asked for both inside this repo. |
+| The MCP server is Node, newline-delimited JSON-RPC over stdio, protocol `2025-06-18`, and imports only repo modules. | Modeled on the `src/mcp` server in `jawn_the_younger`; same language as the engine. |
+| Folders are named for what they do (screaming architecture). Existing names are not protected. | Owner instruction. |
+| Runtime inclusion follows lifecycle `status`, `effective` dates and `legal_basis` citations. No 0 to 3 evidence tiers. | Standard Rules-as-Code practice. Note `no-bespoke-evidence-tiers.md`. |
+| Z3 is a runtime verifier, not only a publish-time linter. | Note `neurosymbolic-z3-role.md`. |
+| Downstream apps are not required to pin commits. They use the live API or release packs. | Note `rules-jawn-distribution-patterns.md`. |
+| Successful responses use documented reason-code enums. RFC 9457 Problem Details is for HTTP errors. | Note `api-reason-code-standards.md`. |
+| Public screens use everyday labels. Technical terms are expanded or marked as implementation detail. | Note `plain-language-public-interface.md`. |
+| An imported rule is corrected in its own rule file with its citation and worked examples. The qc_platform converter is only for records not yet in `rules/`. | `README.md`, "Repository layout". |
+| Cloudflare Worker serves the public API and Railway runs Z3 and authoring. | Section 6a. |
+| Graham merges every PR. Claude subscribes to each PR it opens and fixes CI and bot findings. | Standing rule. |
+
+Rejected or replaced:
+
+- **Server-side evaluation as the screener's route** (as OpenFisca and PolicyEngine do): rejected, because facts must not leave the device. `evaluate` stays for non-browser callers and states that facts reach the service.
+- **Holding the API and MCP build until similar services were compared:** the comparison (OpenFisca, PolicyEngine, Juriset, uk-tax-mcp, recht-mcp) is done and both shipped.
+- **A static bundle as the first next step:** replaced by research first. Per-release packs exist at `/v1/releases/{commit}/pack`. A static bundle per release is not built.
+- **Old names:** `engine/`, `schema/`, `service/`, `examples/` and the root catalogs became the current layout. `npm run api` and `npm run mcp` became `npm run http-api` and `npm run mcp-server`.
+- **GitHub Actions for the rule checks:** replaced by Cloudflare Workers Builds (`scripts/ci/`).
+- **A generic access gate on the Railway Z3 service:** rejected, because the Worker sends no credential (section 6a).
+- **Deleting merged branches from a session:** earlier sessions got HTTP 403 from the proxy, so the owner deletes them. Not retried on 2026-12-18.
+
+Corrections the owner made that still apply:
+
+1. Do not frame the repo around the screening tool.
+2. Do not ask about things already settled, such as whether caseworkers use it (they do not; it is new).
+3. Do not narrow the scope to one small step.
+4. Do not wait to build the API and MCP server because they are not built.
+5. Research similar services before proposing a structure. Do not propose a static bundle without evidence.
+6. Clone sibling repos with full history, never shallow.
+7. Use the assigned branch.
+8. CORS does not stop a cross-site post of facts, because a `text/plain` POST needs no preflight. The service answers `415` and sends no CORS header on POST. That does not authenticate anyone.
+9. A "ready" claim lists the changed files, the check names with results, the review state and the next step.
+10. Run a script and a pyflakes check before pushing a script edit.
+11. Read the repo, and the previous session when one exists, before acting on this file. It can lag.
 
 ## 4. Layout (verified)
 
@@ -66,7 +110,7 @@ The README lists an `example-rules/` folder that does not exist.
 - The ETag, `304` and `docs_url` item is done.
 - The GitHub Actions workflow `.github/workflows/checks.yml` no longer exists. CI is Cloudflare Workers Builds through `scripts/ci/`, which also runs the checks. The Sonar pip findings on `checks.yml` no longer apply.
 - Added since: `trace` and `flip-point` routes, decisions catalog, authoring proposals, Z3 verification, microsimulation, household roster screening (PRs up to #40).
-- README counts were corrected in PR #40 and are still hand-written.
+- README counts are generated: `npm run readme-counts` checks them, `-- --write` rewrites them, and the unit tests fail on drift (PR #43).
 
 ## 6a. Where each part runs (decision, 2026-12-18)
 
@@ -79,16 +123,15 @@ The README lists an `example-rules/` folder that does not exist.
 
 ## 7. Next steps
 
-1. Generate the README counts from the rule files and catalogs, and fail a check when they drift.
-2. Remove the `example-rules/` row from the README, or add the folder.
-3. Tag `v1.2.0` after review (package is `1.2.0-pre`).
-4. Run `npm run test:db` against the Neon sandbox.
-5. Static bundle per release for the screener, coverage and changes tools, immutable version ids from the quote hashes.
-6. Rewire the other repos to read from this service: `jawn_the_younger`, `tax-benefits-policy-system`, `JAWNmono1`, `jawnarch`, and the screener. Each needs its own design.
-7. Raise the share of rules checked by Z3 above 1,345 of 6,992.
-8. Narrow the Railway service to Z3 and authoring, point `Z3_SOLVER_API_URL` at it, add the shared-secret check for the Z3 route, and check the Vercel projects in the dashboard and disconnect any that remain.
+1. Remove the `example-rules/` row from the README, or add the folder.
+2. Tag `v1.2.0` after review (package is `1.2.0-pre`).
+3. Run `npm run test:db` against the Neon sandbox.
+4. Static bundle per release for the screener, coverage and changes tools, immutable version ids from the quote hashes.
+5. Rewire the other repos to read from this service: `jawn_the_younger`, `tax-benefits-policy-system`, `JAWNmono1`, `jawnarch`, and the screener. Each needs its own design.
+6. Raise the share of rules checked by Z3 above 1,345 of 6,992.
+7. Narrow the Railway service to Z3 and authoring, point `Z3_SOLVER_API_URL` at it, add the shared-secret check for the Z3 route, and check the Vercel projects in the dashboard and disconnect any that remain.
 
 ## 8. Open questions
 
-- Which of the next steps should go first? (Asked 2026-12-18, README count generation recommended.)
+- Which of the next steps should go first? (Not yet decided.)
 - Rename or delete this file once the lineage no longer helps.
