@@ -4,7 +4,16 @@ import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { RuleBook, RuleError, FACT_ALIASES, isIsoDate } from './rule-book.js';
-import { compileRuleToSmtLib, solveRuleWithZ3, verifyProofAttestedExplanation } from './z3-neurosymbolic.js';
+import {
+  compileRuleClosure,
+  compileRuleToSmtLib,
+  getSmtCacheStats,
+  precompileSmtLibClosures,
+  solveRuleWithZ3,
+  solveRuleWithZ3Async,
+  verifyProofAttestedExplanation,
+} from './z3-neurosymbolic.js';
+import { Z3WorkerPool } from './z3-worker-pool.js';
 import { readRuleFiles } from '../rule-lookup/rule-library.js';
 
 const sha256 = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
@@ -526,4 +535,77 @@ test('rule-book engine hardening: prototype-safe lookups/facts, typed flipPoint 
 
   // Lookup rejects missing key cleanly
   assert.throws(() => book.value('test.lookup', { size: 99 }, day), RuleError);
+});
+
+test('pre-compiled SMT-LIB 2 closure cache and non-blocking out-of-process Z3WorkerPool', async () => {
+  const quote = 'Gross monthly income shall not exceed 130 percent of the federal poverty level.';
+  const quoteHash = sha256(quote);
+  const book = new RuleBook([
+    makeRule('demo.snap.cached', {
+      unit: 'bool',
+      inputs: [
+        { fact: 'monthlyGrossIncome', unit: 'cents' },
+        { fact: 'federalPovertyLevel', unit: 'cents' },
+      ],
+      legal_basis: [{ citation: '7 CFR 273.9(a)(1)', role: 'sets', url: 'https://example.gov/cfr', quote, quote_sha256: quoteHash }],
+      logic: {
+        expr: {
+          op: 'le',
+          args: [
+            { fact: 'monthlyGrossIncome' },
+            { op: 'pct', of: { fact: 'federalPovertyLevel' }, rate: 130, mode: 'floor' },
+          ],
+        },
+      },
+    }),
+  ]);
+  const day = '2026-03-01';
+
+  // Pre-compile static SMT-LIB 2 closures once for the book/day
+  const pre = precompileSmtLibClosures(book, day);
+  assert.equal(pre.compiled, 1);
+  assert.equal(pre.cache.cachedClosures, 1);
+  const closure = compileRuleClosure(book, 'demo.snap.cached', day);
+  assert.equal(closure.status, 'ready');
+  assert.match(closure.axiomScript, /\(declare-const fact_[0-9a-f]{12} Int\)/);
+
+  // Binding two different applicants reuses the cached closure without recompiling
+  const c1 = compileRuleToSmtLib(book, 'demo.snap.cached', { day, facts: { monthlyGrossIncome: 150000, federalPovertyLevel: 150000 } });
+  const c2 = compileRuleToSmtLib(book, 'demo.snap.cached', { day, facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 } });
+  assert.equal(c1.cachedClosure, true);
+  assert.equal(c2.cachedClosure, true);
+  assert.equal(c1.axiomSha256, c2.axiomSha256);
+  assert.ok(getSmtCacheStats(book).cacheHits >= 3);
+
+  // Out-of-process Z3WorkerPool executes concurrent proofs non-blocking and reports health stats
+  const pool = new Z3WorkerPool({ poolSize: 2, maxQueueSize: 4 });
+  try {
+    const [eligible, denied] = await Promise.all([
+      solveRuleWithZ3Async(book, 'demo.snap.cached', {
+        day,
+        facts: { monthlyGrossIncome: 150000, federalPovertyLevel: 150000 },
+        pool,
+      }),
+      solveRuleWithZ3Async(book, 'demo.snap.cached', {
+        day,
+        facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+        pool,
+      }),
+    ]);
+    assert.equal(eligible.status, 'resolved');
+    assert.equal(eligible.value, true);
+    assert.equal(eligible.jsAgreement, true);
+    assert.equal(denied.status, 'resolved');
+    assert.equal(denied.value, false);
+    assert.equal(denied.jsAgreement, true);
+    assert.equal(denied.solver.uniqueness, 'unsat');
+    assert.equal(denied.solver.counterfactuals.find((c) => c.fact === 'monthlyGrossIncome')?.to, 195000);
+
+    const stats = pool.getHealthStats();
+    assert.equal(stats.poolSize, 2);
+    assert.equal(stats.totalProofsRun, 2);
+    assert.equal(stats.queueDepth, 0);
+  } finally {
+    await pool.shutdown();
+  }
 });

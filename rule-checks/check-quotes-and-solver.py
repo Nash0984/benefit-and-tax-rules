@@ -119,7 +119,7 @@ class Z3RuleBuilder:
         return matches[0] if matches else None
 
     def _resolve(self, rule_id: str) -> dict[str, Any] | None:
-        return self.rules_by_id.get(rule_id) or self.normalized_map.get(normalize_id(rule_id))
+        return self.rules_by_id.get(rule_id)
 
     def _to_numeric_pair(self, a: Any, b: Any) -> tuple[Any, Any]:
         if z3.is_real(a) and z3.is_int(b):

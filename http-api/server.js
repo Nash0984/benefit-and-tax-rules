@@ -132,7 +132,10 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
           throw new ServiceError(409, 'rules_release_mismatch', 'The service is running a different rules release than the requested calculation.');
         }
       }
-      return service.evaluateRule({
+      const evaluateFn = (body.verify === true && typeof service.evaluateRuleAsync === 'function')
+        ? service.evaluateRuleAsync
+        : service.evaluateRule;
+      return evaluateFn({
         id: m[1], facts: body.facts, on: body.on, trace: body.trace === true,
         overrides: body.overrides ?? null, verify: body.verify === undefined ? false : body.verify,
         explainDenial: body.explainDenial !== false, findCounterfactuals: body.findCounterfactuals !== false,
@@ -148,7 +151,8 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     } },
     { method: 'POST', path: '/v1/rules/{id}/verify', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
-      return service.verifyRule({ id: m[1], facts: body.facts, on: body.on, overrides: body.overrides ?? null, explainDenial: body.explainDenial !== false, findCounterfactuals: body.findCounterfactuals !== false });
+      const verifyFn = typeof service.verifyRuleAsync === 'function' ? service.verifyRuleAsync : service.verifyRule;
+      return verifyFn({ id: m[1], facts: body.facts, on: body.on, overrides: body.overrides ?? null, explainDenial: body.explainDenial !== false, findCounterfactuals: body.findCounterfactuals !== false });
     } },
     { method: 'POST', path: '/v1/verify-explanation', run: async (m, q, req, res) => {
       const body = await readBody(req, res);

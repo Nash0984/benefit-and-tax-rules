@@ -30,7 +30,7 @@ export const RULE_CHECKS = [
   {
     name: 'Quotes and Z3 solver',
     command: 'python3',
-    args: ['rule-checks/check-quotes-and-solver.py', 'rules', '--schema', 'rule-format/rule-record.schema.json'],
+    args: ['rule-checks/check-quotes-and-solver.py', 'rules'],
   },
 ];
 

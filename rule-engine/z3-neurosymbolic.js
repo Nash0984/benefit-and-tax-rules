@@ -10,10 +10,12 @@ import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { PERIOD_PER_YEAR, RuleError, isIsoDate, isTypedFact, resolveFactEntry } from './rule-book.js';
+import { findZ3Python, getDefaultZ3Pool } from './z3-worker-pool.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const WORKER_SCRIPT = join(HERE, 'z3-runtime.py');
 const SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
+const BOOK_CLOSURE_CACHE = new WeakMap();
 
 export class SmtCompileError extends Error {
   constructor(code, message) {
@@ -87,13 +89,15 @@ function expectedFactSort(unit) {
 }
 
 class SmtCompiler {
-  constructor(book, rootId, facts, day) {
+  constructor(book, rootId, facts, day, { symbolicOnly = false } = {}) {
     this.book = book;
     this.rootId = rootId;
     this.facts = facts;
     this.day = day;
+    this.symbolicOnly = symbolicOnly;
     this.rulePeriod = undefined;
     this.factUnits = new Map();
+    this.factSpecs = new Map();
     this.declarations = [];
     this.declaredSet = new Set();
     this.ruleAssertions = [];
@@ -153,6 +157,16 @@ class SmtCompiler {
     const symbol = identifier('fact', name);
     const unit = this.factUnits.get(name);
     const declaredSort = expectedFactSort(unit);
+    if (this.symbolicOnly) {
+      const sort = declaredSort ?? 'Int';
+      const smtSort = sort === 'Code' ? 'Int' : sort;
+      if (!this.factSpecs.has(name)) {
+        this.factSpecs.set(name, { name, symbol, unit: unit ?? null, rulePeriod: this.rulePeriod ?? null, sort, smtSort });
+        this.declare(`(declare-const ${symbol} ${smtSort})`);
+      }
+      const spec = this.factSpecs.get(name);
+      return { sort: spec.sort, smtSort: spec.smtSort, term: symbol };
+    }
     let resolved;
     try {
       resolved = resolveFactEntry(this.facts, name);
@@ -269,6 +283,7 @@ class SmtCompiler {
     else throw new SmtCompileError('RULE_BRACKETS_UNSUPPORTED', 'brackets schedule in SMT-LIB must reference a rule id.');
     let tiers = rawSchedule;
     if (!Array.isArray(tiers)) {
+      if (this.symbolicOnly) throw new SmtCompileError('RULE_DYNAMIC_BRACKETS', 'brackets schedule depends on runtime filingStatus.');
       const fs = node.filingStatus !== undefined ? this.book.evaluate(node.filingStatus, { facts: this.facts, day: this.day, stack: [] }) : null;
       if (typeof fs !== 'string' || !Object.hasOwn(tiers, fs)) {
         throw new SmtCompileError('RULE_BRACKETS_INVALID', `brackets schedule has no filingStatus "${fs}".`);
@@ -446,9 +461,237 @@ class SmtCompiler {
   }
 }
 
+function getCacheBucket(book) {
+  let bucket = BOOK_CLOSURE_CACHE.get(book);
+  if (!bucket) {
+    bucket = { entries: new Map(), cacheHits: 0, cacheMisses: 0 };
+    BOOK_CLOSURE_CACHE.set(book, bucket);
+  }
+  return bucket;
+}
+
+/** Returns SMT-LIB 2 closure cache statistics for a RuleBook instance. */
+export function getSmtCacheStats(book) {
+  const bucket = BOOK_CLOSURE_CACHE.get(book);
+  if (!bucket) return { cachedClosures: 0, cacheHits: 0, cacheMisses: 0 };
+  return {
+    cachedClosures: bucket.entries.size,
+    cacheHits: bucket.cacheHits,
+    cacheMisses: bucket.cacheMisses,
+  };
+}
+
+/** Compiles and caches the static SMT-LIB 2 axiom closure for `(book, id, day)` without applicant facts. */
+export function compileRuleClosure(book, id, day) {
+  if (!isIsoDate(day)) return { status: 'unresolved', reasonCode: 'INVALID_EFFECTIVE_DATE' };
+  const bucket = getCacheBucket(book);
+  const cacheKey = `${id}@${day}`;
+  if (bucket.entries.has(cacheKey)) {
+    bucket.cacheHits += 1;
+    return bucket.entries.get(cacheKey);
+  }
+  bucket.cacheMisses += 1;
+
+  let record;
+  let version;
+  try {
+    record = book.rule(id);
+    version = book.versionOn(id, day);
+  } catch (error) {
+    const miss = { status: 'unresolved', reasonCode: error?.code === 'unknown_rule' ? 'UNKNOWN_RULE' : 'RULE_VERSION_UNAVAILABLE', message: error.message };
+    bucket.entries.set(cacheKey, miss);
+    return miss;
+  }
+  const qc = verifyVersionQuotes(version);
+  if (!qc.ok) {
+    const badQuote = { status: 'unresolved', reasonCode: qc.reasonCode };
+    bucket.entries.set(cacheKey, badQuote);
+    return badQuote;
+  }
+
+  const compiler = new SmtCompiler(book, id, {}, day, { symbolicOnly: true });
+  compiler.collectFactUnits(record);
+  compiler.quoteHashes.push(...qc.quoteHashes);
+  compiler.rulesUsed.add(id);
+  compiler.activeRules.add(id);
+  let result;
+  try {
+    result = compiler.versionTerm(record, version);
+  } catch (error) {
+    if (error?.code === 'RULE_DYNAMIC_BRACKETS' || error?.code === 'RULE_EXPRESSION_TYPE_INVALID') {
+      const dyn = { status: 'dynamic', ruleId: id, day };
+      bucket.entries.set(cacheKey, dyn);
+      return dyn;
+    }
+    const fail = { status: 'unresolved', reasonCode: error?.code || 'RULE_COMPILATION_FAILED', message: error.message };
+    bucket.entries.set(cacheKey, fail);
+    return fail;
+  } finally {
+    compiler.activeRules.delete(id);
+  }
+
+  compiler.declare(`(declare-const rule_result ${result.smtSort})`);
+  compiler.ruleAssertions.push({ label: `rule:${id}`, expr: `(= rule_result ${result.term})` });
+
+  const axiomScript = [
+    '(set-logic ALL)',
+    ...compiler.declarations,
+    ...compiler.ruleAssertions.map((r) => `(assert ${r.expr})`),
+  ].join('\n');
+
+  const closure = {
+    status: 'ready',
+    ruleId: id,
+    day,
+    resultSymbol: 'rule_result',
+    resultSort: result.smtSort,
+    resultKind: result.sort,
+    stringCodes: Object.fromEntries(compiler.stringCodes),
+    declarations: compiler.declarations,
+    ruleAssertions: compiler.ruleAssertions,
+    factSpecs: [...compiler.factSpecs.values()],
+    quoteHashes: compiler.quoteHashes,
+    rulesUsed: [...compiler.rulesUsed].sort(),
+    axiomScript,
+    axiomSha256: sha256Hex(axiomScript),
+  };
+  bucket.entries.set(cacheKey, closure);
+  return closure;
+}
+
+/** Pre-compiles and caches static SMT-LIB 2 closures for all Z3-compatible rules in `book` on `day`. */
+export function precompileSmtLibClosures(book, day) {
+  if (!isIsoDate(day)) throw new SmtCompileError('INVALID_EFFECTIVE_DATE', 'day must be a valid YYYY-MM-DD date.');
+  let compiled = 0;
+  let dynamic = 0;
+  let unsupported = 0;
+  for (const id of book.rules.keys()) {
+    const res = compileRuleClosure(book, id, day);
+    if (res.status === 'ready') compiled += 1;
+    else if (res.status === 'dynamic') dynamic += 1;
+    else unsupported += 1;
+  }
+  return {
+    day,
+    totalRules: book.rules.size,
+    compiled,
+    dynamic,
+    unsupported,
+    cache: getSmtCacheStats(book),
+  };
+}
+
+function bindFactsToClosure(closure, facts) {
+  const missingFacts = [];
+  const factAssertions = [];
+  const stringCodes = new Map(Object.entries(closure.stringCodes));
+
+  for (const spec of closure.factSpecs) {
+    let resolved;
+    try {
+      resolved = resolveFactEntry(facts, spec.name);
+    } catch (error) {
+      if (error instanceof RuleError) {
+        if (error.code === 'fact_type_conflict') return { status: 'unresolved', reasonCode: 'FACT_TYPE_CONFLICT', message: error.message };
+        if (error.code === 'fact_period_conflict') return { status: 'unresolved', reasonCode: 'FACT_PERIOD_CONFLICT', message: error.message };
+        return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
+      }
+      throw error;
+    }
+    if (!resolved.found || resolved.raw === undefined || resolved.raw === null) {
+      missingFacts.push(spec.name);
+      continue;
+    }
+    let raw = resolved.raw;
+    if (isTypedFact(raw)) {
+      if (raw.value === undefined || raw.value === null) {
+        missingFacts.push(spec.name);
+        continue;
+      }
+      if (raw.unit !== undefined && spec.unit && spec.unit !== 'unspecified' && raw.unit !== spec.unit) {
+        return { status: 'unresolved', reasonCode: 'FACT_TYPE_CONFLICT', message: `Fact "${spec.name}" unit "${raw.unit}" does not match expected unit "${spec.unit}".` };
+      }
+      if (raw.period !== undefined && spec.rulePeriod && spec.rulePeriod !== 'none' && raw.period !== 'none' && raw.period !== spec.rulePeriod) {
+        return { status: 'unresolved', reasonCode: 'FACT_PERIOD_CONFLICT', message: `Fact "${spec.name}" period "${raw.period}" does not match rule period "${spec.rulePeriod}".` };
+      }
+      raw = raw.value;
+    }
+
+    let term;
+    if (typeof raw === 'boolean') {
+      term = { sort: 'Bool', smtSort: 'Bool', term: String(raw) };
+    } else if (typeof raw === 'number') {
+      if (Number.isSafeInteger(raw)) term = { sort: 'Int', smtSort: 'Int', term: integerLiteral(raw) };
+      else if (Number.isFinite(raw)) term = { sort: 'Real', smtSort: 'Real', term: decimalLiteral(raw) };
+      else return { status: 'unresolved', reasonCode: 'RULE_NUMBER_INVALID', message: 'Rule numbers must be finite.' };
+    } else if (typeof raw === 'string') {
+      if (!stringCodes.has(raw)) stringCodes.set(raw, stringCodes.size + 1);
+      term = { sort: 'Code', smtSort: 'Int', term: String(stringCodes.get(raw)) };
+    } else {
+      return { status: 'unresolved', reasonCode: 'RULE_VALUE_UNSUPPORTED', message: `Unsupported value type ${typeof raw} for SMT-LIB compilation.` };
+    }
+
+    if (term.smtSort !== spec.smtSort || (term.sort === 'Code') !== (spec.sort === 'Code')) {
+      return { status: 'needs_dynamic' };
+    }
+
+    factAssertions.push({
+      label: `fact:${spec.name}`,
+      name: spec.name,
+      symbol: spec.symbol,
+      sort: term.smtSort,
+      kind: term.sort,
+      value: term.sort === 'Code' ? Number(term.term) : raw,
+      expr: `(= ${spec.symbol} ${term.term})`,
+    });
+  }
+
+  if (missingFacts.length > 0) {
+    return {
+      status: 'unresolved',
+      reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+      missingFacts: missingFacts.sort(),
+    };
+  }
+
+  const script = [
+    '(set-logic ALL)',
+    ...closure.declarations,
+    ...factAssertions.map((f) => `(assert ${f.expr})`),
+    ...closure.ruleAssertions.map((r) => `(assert ${r.expr})`),
+  ].join('\n');
+
+  return {
+    status: 'ready',
+    cachedClosure: true,
+    ruleId: closure.ruleId,
+    day: closure.day,
+    resultSymbol: closure.resultSymbol,
+    resultSort: closure.resultSort,
+    resultKind: closure.resultKind,
+    stringCodes: Object.fromEntries(stringCodes),
+    declarations: closure.declarations,
+    ruleAssertions: closure.ruleAssertions,
+    factAssertions,
+    quoteHashes: closure.quoteHashes,
+    rulesUsed: closure.rulesUsed,
+    axiomSha256: closure.axiomSha256,
+    script,
+    scriptSha256: sha256Hex(script),
+  };
+}
+
 export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
   if (!isIsoDate(day)) return { status: 'unresolved', reasonCode: 'INVALID_EFFECTIVE_DATE' };
   if (!facts || typeof facts !== 'object' || Array.isArray(facts)) return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID' };
+
+  const closure = compileRuleClosure(book, id, day);
+  if (closure.status === 'ready') {
+    const bound = bindFactsToClosure(closure, facts);
+    if (bound.status !== 'needs_dynamic') return bound;
+  } else if (closure.status === 'unresolved') {
+    return closure;
+  }
 
   let record;
   let version;
@@ -495,6 +738,7 @@ export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
 
   return {
     status: 'ready',
+    cachedClosure: false,
     ruleId: id,
     day,
     resultSymbol: 'rule_result',
@@ -511,16 +755,11 @@ export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
   };
 }
 
-function findPython() {
-  const local = join(HERE, '..', '.pythonlibs', 'bin', 'python');
-  return existsSync(local) ? local : 'python3';
-}
-
 let runtimeAvailable;
 export function isZ3RuntimeAvailable() {
   if (runtimeAvailable !== undefined) return runtimeAvailable;
   try {
-    execFileSync(findPython(), ['-c', 'import z3'], { encoding: 'utf8', timeout: 1500, stdio: 'ignore' });
+    execFileSync(findZ3Python(), ['-c', 'import z3'], { encoding: 'utf8', timeout: 1500, stdio: 'ignore' });
     runtimeAvailable = true;
   } catch {
     runtimeAvailable = false;
@@ -528,37 +767,20 @@ export function isZ3RuntimeAvailable() {
   return runtimeAvailable;
 }
 
-export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
-  const compiled = compileRuleToSmtLib(book, id, { facts, day });
-  if (compiled.status !== 'ready') return compiled;
+function buildWorkerPayload(compiled, { explainDenial, findCounterfactuals, timeoutMs }) {
+  return {
+    declarations: compiled.declarations,
+    ruleAssertions: compiled.ruleAssertions,
+    factAssertions: compiled.factAssertions,
+    resultSymbol: compiled.resultSymbol,
+    resultSort: compiled.resultSort,
+    explainDenial,
+    findCounterfactuals,
+    timeoutMs,
+  };
+}
 
-  let raw;
-  try {
-    raw = execFileSync(findPython(), [WORKER_SCRIPT], {
-      input: JSON.stringify({
-        declarations: compiled.declarations,
-        ruleAssertions: compiled.ruleAssertions,
-        factAssertions: compiled.factAssertions,
-        resultSymbol: compiled.resultSymbol,
-        resultSort: compiled.resultSort,
-        explainDenial,
-        findCounterfactuals,
-        timeoutMs,
-      }),
-      encoding: 'utf8',
-      timeout: timeoutMs + 5000,
-      maxBuffer: 4 * 1024 * 1024,
-    });
-  } catch (error) {
-    if (error?.code === 'ETIMEDOUT' || error?.signal === 'SIGTERM') {
-      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The independent rule check exceeded its time limit.' };
-    }
-    if (error?.code === 'ENOENT') {
-      return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime is not available in this service.' };
-    }
-    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
-  }
-
+function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
   let solved;
   try { solved = JSON.parse(raw); } catch {
     return { status: 'unresolved', reasonCode: 'SOLVER_BAD_OUTPUT' };
@@ -620,6 +842,56 @@ export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = tru
       counterfactuals: solved.counterfactuals ?? [],
     },
   };
+}
+
+export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
+  const compiled = compileRuleToSmtLib(book, id, { facts, day });
+  if (compiled.status !== 'ready') return compiled;
+
+  let raw;
+  try {
+    raw = execFileSync(findZ3Python(), [WORKER_SCRIPT], {
+      input: JSON.stringify(buildWorkerPayload(compiled, { explainDenial, findCounterfactuals, timeoutMs })),
+      encoding: 'utf8',
+      timeout: timeoutMs + 5000,
+      maxBuffer: 4 * 1024 * 1024,
+    });
+  } catch (error) {
+    if (error?.code === 'ETIMEDOUT' || error?.signal === 'SIGTERM') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The independent rule check exceeded its time limit.' };
+    }
+    if (error?.code === 'ENOENT') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime is not available in this service.' };
+    }
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
+  }
+
+  return finalizeSolvedResult(book, id, facts, day, compiled, raw);
+}
+
+/** Non-blocking out-of-process Z3 verification using cached SMT-LIB 2 closures and a persistent worker pool. */
+export async function solveRuleWithZ3Async(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000, pool = null } = {}) {
+  const compiled = compileRuleToSmtLib(book, id, { facts, day });
+  if (compiled.status !== 'ready') return compiled;
+
+  const activePool = pool ?? getDefaultZ3Pool();
+  let raw;
+  try {
+    raw = await activePool.execute(
+      buildWorkerPayload(compiled, { explainDenial, findCounterfactuals, timeoutMs }),
+      { timeoutMs: timeoutMs + 5000 },
+    );
+  } catch (error) {
+    if (error?.code === 'Z3_POOL_EXHAUSTED') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 worker pool is currently busy; please retry shortly.' };
+    }
+    if (error?.code === 'ETIMEDOUT') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The independent rule check exceeded its time limit.' };
+    }
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
+  }
+
+  return finalizeSolvedResult(book, id, facts, day, compiled, raw);
 }
 
 /** Neurosymbolic AI grounding gate: an AI explanation is allowed only when backed by a verified Z3 proof and attested legal quote hashes. */

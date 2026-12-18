@@ -5,6 +5,7 @@
 import { fileURLToPath } from 'node:url';
 import { loadRuleService, watchRuleService } from '../rule-lookup/rule-library.js';
 import { createPostgresAuthoringStore } from '../rule-authoring/authoring-store.js';
+import { shutdownDefaultZ3Pool } from '../rule-engine/z3-worker-pool.js';
 import { createApi } from './server.js';
 
 export function parsePort(raw = '8787') {
@@ -57,7 +58,10 @@ export function startServer({
     server.close(() => {
       clearTimeout(forceTimer);
       if (watching) service.close();
-      Promise.resolve(authoringStore?.close()).catch(() => {}).finally(() => {
+      Promise.allSettled([
+        Promise.resolve(authoringStore?.close()),
+        shutdownDefaultZ3Pool(),
+      ]).finally(() => {
         log({ event: 'server_shutdown_complete', signal });
       });
     });

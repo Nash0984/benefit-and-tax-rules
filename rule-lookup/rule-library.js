@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
-import { solveRuleWithZ3, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
+import { solveRuleWithZ3, solveRuleWithZ3Async, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
@@ -173,6 +173,17 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
       return answer;
     },
+    /** Non-blocking version of evaluateRule that runs optional Z3 verification in the out-of-process worker pool. */
+    async evaluateRuleAsync({ id, facts = {}, on, trace = false, overrides = null, verify = false, explainDenial = true, findCounterfactuals = true } = {}) {
+      if (typeof verify !== 'boolean') throw new ServiceError(400, 'bad_verification', 'verify must be true or false.');
+      const answer = operations.evaluateRule({ id, facts, on, trace, overrides, verify: false });
+      if (!verify) return answer;
+      const runBook = overrides ? book.withOverrides(overrides) : book;
+      const z3Result = await solveRuleWithZ3Async(runBook, id, { facts, day: answer.day, explainDenial, findCounterfactuals });
+      answer.calculatedValue = answer.value;
+      answer.verification = verificationOutcome(z3Result, answer.value);
+      return answer;
+    },
     /** Runs a rule and returns the full decision trace of every rule and fact read. */
     traceRule({ id, facts = {}, on, overrides = null } = {}) {
       return operations.evaluateRule({ id, facts, on, trace: true, overrides });
@@ -205,6 +216,18 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
       const runBook = overrides ? book.withOverrides(overrides) : book;
       const result = solveRuleWithZ3(runBook, id, { facts, day: d, explainDenial, findCounterfactuals });
+      return { ...result, notice: FACTS_NOTICE };
+    },
+    /** Non-blocking out-of-process Z3 verification using cached SMT-LIB 2 closures and the persistent worker pool. */
+    async verifyRuleAsync({ id, facts = {}, on, overrides = null, explainDenial = true, findCounterfactuals = true } = {}) {
+      find(id);
+      const d = day(on);
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      if (overrides !== null && overrides !== undefined && (typeof overrides !== 'object' || Array.isArray(overrides))) {
+        throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+      }
+      const runBook = overrides ? book.withOverrides(overrides) : book;
+      const result = await solveRuleWithZ3Async(runBook, id, { facts, day: d, explainDenial, findCounterfactuals });
       return { ...result, notice: FACTS_NOTICE };
     },
     /** Neurosymbolic AI grounding gate: checks that an explanation is backed by a verified Z3 proof and attested legal quotes. */
@@ -279,9 +302,11 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     getRule: (args) => current.getRule(args),
     explainRule: (args) => current.explainRule(args),
     evaluateRule: (args) => current.evaluateRule(args),
+    evaluateRuleAsync: (args) => current.evaluateRuleAsync(args),
     traceRule: (args) => current.traceRule(args),
     flipPointRule: (args) => current.flipPointRule(args),
     verifyRule: (args) => current.verifyRule(args),
+    verifyRuleAsync: (args) => current.verifyRuleAsync(args),
     verifyExplanation: (args) => current.verifyExplanation(args),
     simulateCaseload: (args) => current.simulateCaseload(args),
     simulateIncomeSweep: (args) => current.simulateIncomeSweep(args),

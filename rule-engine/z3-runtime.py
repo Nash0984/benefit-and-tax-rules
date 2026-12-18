@@ -184,6 +184,19 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
 
 
 def main() -> int:
+    if "--serve" in sys.argv[1:]:
+        for line in sys.stdin:
+            text = line.strip()
+            if not text:
+                continue
+            try:
+                req = json.loads(text)
+                out = run_request(req)
+            except Exception as exc:
+                out = {"status": "error", "error": str(exc)}
+            sys.stdout.write(json.dumps(out) + "\n")
+            sys.stdout.flush()
+        return 0
     try:
         req = json.loads(sys.stdin.read() or "{}")
         out = run_request(req)
