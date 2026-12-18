@@ -17,7 +17,7 @@
       "unit": "cents"
     },
     {
-      "fact": "gross_income_cents",
+      "fact": "gross_income",
       "unit": "cents"
     },
     {
@@ -53,7 +53,7 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "gross_income_cents"
+                          "fact": "gross_income"
                         },
                         {
                           "fact": "ami_80_pct_cents"

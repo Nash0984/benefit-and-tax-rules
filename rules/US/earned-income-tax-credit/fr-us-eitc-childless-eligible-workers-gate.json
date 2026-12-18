@@ -14,7 +14,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "agi_cents",
+      "fact": "adjusted_gross_income",
       "unit": "cents"
     },
     {
@@ -22,7 +22,7 @@
       "unit": "cents"
     },
     {
-      "fact": "earned_income_cents",
+      "fact": "earned_income",
       "unit": "cents"
     },
     {
@@ -72,7 +72,7 @@
                   "op": "gt",
                   "args": [
                     {
-                      "fact": "earned_income_cents"
+                      "fact": "earned_income"
                     },
                     0
                   ]
@@ -81,7 +81,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "agi_cents"
+                      "fact": "adjusted_gross_income"
                     },
                     {
                       "fact": "childless_agi_phaseout_cents"

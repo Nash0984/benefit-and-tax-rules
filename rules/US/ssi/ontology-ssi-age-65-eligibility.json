@@ -18,7 +18,7 @@
       "unit": "count"
     },
     {
-      "fact": "countable_resources_cents",
+      "fact": "countable_resources",
       "unit": "cents"
     },
     {
@@ -55,7 +55,7 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "countable_resources_cents"
+                          "fact": "countable_resources"
                         },
                         200000
                       ]

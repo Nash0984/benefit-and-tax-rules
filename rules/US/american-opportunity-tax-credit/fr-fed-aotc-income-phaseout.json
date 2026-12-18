@@ -14,7 +14,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "annualMAGI",
+      "fact": "annual_magi",
       "unit": "cents"
     },
     {
@@ -34,7 +34,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "annualMAGI"
+              "fact": "annual_magi"
             },
             9000000
           ]
@@ -115,7 +115,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "annualMAGI"
+                  "fact": "annual_magi"
                 },
                 {
                   "op": "if",

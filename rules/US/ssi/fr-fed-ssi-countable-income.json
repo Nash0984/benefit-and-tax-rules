@@ -14,7 +14,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "countableMonthlyIncome",
+      "fact": "countable_monthly_income",
       "unit": "cents"
     },
     {
@@ -33,7 +33,7 @@
           "op": "lt",
           "args": [
             {
-              "fact": "countableMonthlyIncome"
+              "fact": "countable_monthly_income"
             },
             {
               "fact": "federal_benefit_rate"

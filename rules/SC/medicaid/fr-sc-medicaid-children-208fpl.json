@@ -13,7 +13,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
@@ -45,7 +45,7 @@
               "args": [
                 208,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }

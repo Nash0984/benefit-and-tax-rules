@@ -13,7 +13,7 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "magiAnnualCents",
+      "fact": "annual_magi",
       "unit": "cents"
     }
   ],
@@ -28,7 +28,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "magiAnnualCents"
+              "fact": "annual_magi"
             },
             0
           ]

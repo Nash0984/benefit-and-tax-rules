@@ -13,7 +13,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "resourceCents",
+      "fact": "countable_resources",
       "unit": "cents"
     }
   ],
@@ -28,7 +28,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "resourceCents"
+              "fact": "countable_resources"
             },
             999999999
           ]

@@ -14,12 +14,12 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "ed",
-      "unit": "bool"
+      "fact": "countable_resources",
+      "unit": "cents"
     },
     {
-      "fact": "hh.countable_resources",
-      "unit": "cents"
+      "fact": "ed",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -46,7 +46,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "hh.countable_resources"
+                      "fact": "countable_resources"
                     },
                     {
                       "ref": "snap.param.resource-limit-ed"
@@ -57,7 +57,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "hh.countable_resources"
+                      "fact": "countable_resources"
                     },
                     {
                       "ref": "snap.param.resource-limit"

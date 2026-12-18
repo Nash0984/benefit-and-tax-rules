@@ -17,11 +17,11 @@
       "unit": "cents"
     },
     {
-      "fact": "monthlyEarnedIncome",
+      "fact": "gross_monthly_income",
       "unit": "cents"
     },
     {
-      "fact": "monthlyGrossIncome",
+      "fact": "monthlyEarnedIncome",
       "unit": "cents"
     },
     {
@@ -68,7 +68,7 @@
                       "args": [
                         2,
                         {
-                          "fact": "monthlyGrossIncome"
+                          "fact": "gross_monthly_income"
                         }
                       ]
                     },

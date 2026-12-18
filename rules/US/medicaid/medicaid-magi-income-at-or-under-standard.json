@@ -11,14 +11,6 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "household_monthly_magi_cents",
-      "unit": "cents"
-    },
-    {
-      "fact": "income_standard_percent_fpl",
-      "unit": "percent"
-    },
-    {
       "fact": "group_has_highest_income_standard",
       "unit": "bool"
     },
@@ -27,12 +19,8 @@
       "unit": "count"
     },
     {
-      "fact": "x_is_pregnant",
-      "unit": "bool"
-    },
-    {
-      "fact": "x_children_expected_to_deliver",
-      "unit": "count"
+      "fact": "income_standard_percent_fpl",
+      "unit": "percent"
     },
     {
       "fact": "lives_in_alaska",
@@ -40,6 +28,18 @@
     },
     {
       "fact": "lives_in_hawaii",
+      "unit": "bool"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "x_children_expected_to_deliver",
+      "unit": "count"
+    },
+    {
+      "fact": "x_is_pregnant",
       "unit": "bool"
     }
   ],
@@ -57,7 +57,7 @@
               "op": "mul",
               "args": [
                 {
-                  "fact": "household_monthly_magi_cents"
+                  "fact": "magi_income"
                 },
                 1200
               ]
@@ -141,7 +141,7 @@
       "name": "Parent and two children on $1,850 a month, children 1 to 5 standard 157%",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 185000,
+        "magi_income": 185000,
         "income_standard_percent_fpl": 157,
         "group_has_highest_income_standard": true,
         "household_size": 3,
@@ -156,7 +156,7 @@
       "name": "Adult group 133% for 3: $3,141.80 a month is exactly 138% of $27,320 / 12",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 314180,
+        "magi_income": 314180,
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": true,
         "household_size": 3,
@@ -171,7 +171,7 @@
       "name": "One cent over 138% fails",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 314181,
+        "magi_income": 314181,
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": true,
         "household_size": 3,
@@ -186,7 +186,7 @@
       "name": "Without the disregard, 133% for 3 is $3,027.96 a month or less",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 302796,
+        "magi_income": 302796,
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": false,
         "household_size": 3,
@@ -201,7 +201,7 @@
       "name": "Without the disregard, $3,027.97 a month fails 133% for 3",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 302797,
+        "magi_income": 302797,
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": false,
         "household_size": 3,
@@ -216,7 +216,7 @@
       "name": "One person in Alaska at 138% of $19,950",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 229425,
+        "magi_income": 229425,
         "income_standard_percent_fpl": 133,
         "group_has_highest_income_standard": true,
         "household_size": 1,
@@ -231,7 +231,7 @@
       "name": "A pregnant woman alone on $3,500 a month passes 220% of the guideline for 2 ($3,967.33)",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 350000,
+        "magi_income": 350000,
         "income_standard_percent_fpl": 215,
         "group_has_highest_income_standard": true,
         "household_size": 1,
@@ -246,7 +246,7 @@
       "name": "The same woman not counted as pregnant fails 220% of the guideline for 1 ($2,926.00)",
       "on": "2026-12-31",
       "facts": {
-        "household_monthly_magi_cents": 350000,
+        "magi_income": 350000,
         "income_standard_percent_fpl": 215,
         "group_has_highest_income_standard": true,
         "household_size": 1,

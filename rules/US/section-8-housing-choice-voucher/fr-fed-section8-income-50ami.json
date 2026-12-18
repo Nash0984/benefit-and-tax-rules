@@ -14,11 +14,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "annualGrossIncome",
+      "fact": "areaMedianIncome",
       "unit": "cents"
     },
     {
-      "fact": "areaMedianIncome",
+      "fact": "gross_annual_income",
       "unit": "cents"
     }
   ],
@@ -37,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "annualGrossIncome"
+                  "fact": "gross_annual_income"
                 }
               ]
             },

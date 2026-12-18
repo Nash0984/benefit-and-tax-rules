@@ -11,35 +11,11 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "family_monthly_gross_income_cents",
-      "unit": "cents"
-    },
-    {
-      "fact": "household_size",
-      "unit": "count"
-    },
-    {
-      "fact": "lives_in_alaska",
-      "unit": "bool"
-    },
-    {
-      "fact": "lives_in_hawaii",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_snap",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_fdpir",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_tanf_assistance",
-      "unit": "bool"
-    },
-    {
       "fact": "child_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_head_start_child",
       "unit": "bool"
     },
     {
@@ -55,7 +31,31 @@
       "unit": "bool"
     },
     {
-      "fact": "child_is_head_start_child",
+      "fact": "gross_monthly_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "household_member_receives_fdpir",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
+      "fact": "lives_in_alaska",
+      "unit": "bool"
+    },
+    {
+      "fact": "lives_in_hawaii",
       "unit": "bool"
     }
   ],
@@ -153,7 +153,7 @@
       "name": "Pennsylvania household of 4 on $3,575 a month: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 357500,
+        "gross_monthly_income": 357500,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -172,7 +172,7 @@
       "name": "Pennsylvania household of 4 on $3,576 a month: reduced price",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 357600,
+        "gross_monthly_income": 357600,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -191,7 +191,7 @@
       "name": "Pennsylvania household of 4 on $5,088 a month: reduced price",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 508800,
+        "gross_monthly_income": 508800,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -210,7 +210,7 @@
       "name": "Pennsylvania household of 4 on $5,089 a month: not income eligible",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 508900,
+        "gross_monthly_income": 508900,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -229,7 +229,7 @@
       "name": "Pennsylvania household of 4 on $9,000 a month that gets SNAP: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 900000,
+        "gross_monthly_income": 900000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -248,7 +248,7 @@
       "name": "Pennsylvania household of 4 on $9,000 a month, child in Head Start: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 900000,
+        "gross_monthly_income": 900000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -267,7 +267,7 @@
       "name": "Alaska household of 4 on $4,469 a month: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 446900,
+        "gross_monthly_income": 446900,
         "household_size": 4,
         "lives_in_alaska": true,
         "lives_in_hawaii": false,
@@ -286,7 +286,7 @@
       "name": "Alaska household of 4 on $4,470 a month: reduced price",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 447000,
+        "gross_monthly_income": 447000,
         "household_size": 4,
         "lives_in_alaska": true,
         "lives_in_hawaii": false,
@@ -305,7 +305,7 @@
       "name": "Hawaii household of 4 on $5,851 a month: reduced price",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 585100,
+        "gross_monthly_income": 585100,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": true,
@@ -324,7 +324,7 @@
       "name": "Hawaii household of 4 on $5,852 a month: not income eligible",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 585200,
+        "gross_monthly_income": 585200,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": true,

@@ -11,7 +11,7 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "household_yearly_income_cents",
+      "fact": "annual_household_income",
       "unit": "cents"
     },
     {
@@ -41,7 +41,7 @@
               "op": "mul",
               "args": [
                 {
-                  "fact": "household_yearly_income_cents"
+                  "fact": "annual_household_income"
                 },
                 100
               ]
@@ -108,7 +108,7 @@
       "name": "Pennsylvania, 3 people, $30,051.99 is under 110 percent of $27,320 ($30,052)",
       "on": "2026-12-31",
       "facts": {
-        "household_yearly_income_cents": 3005199,
+        "annual_household_income": 3005199,
         "household_size": 3,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -119,7 +119,7 @@
       "name": "Pennsylvania, 3 people, $30,052 is not less than 110 percent",
       "on": "2026-12-31",
       "facts": {
-        "household_yearly_income_cents": 3005200,
+        "annual_household_income": 3005200,
         "household_size": 3,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -130,7 +130,7 @@
       "name": "Alaska, 1 person, $21,944 is under 110 percent of $19,950 ($21,945)",
       "on": "2026-12-31",
       "facts": {
-        "household_yearly_income_cents": 2194400,
+        "annual_household_income": 2194400,
         "household_size": 1,
         "lives_in_alaska": true,
         "lives_in_hawaii": false

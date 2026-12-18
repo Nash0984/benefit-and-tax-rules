@@ -13,27 +13,27 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "child_age_years",
+      "fact": "child_age",
       "unit": "count"
-    },
-    {
-      "fact": "magi_income",
-      "unit": "cents"
-    },
-    {
-      "fact": "federalPovertyLevel",
-      "unit": "cents"
     },
     {
       "fact": "chip_fpl_ceiling_pct",
       "unit": "count"
     },
     {
-      "fact": "not_medicaid_eligible",
-      "unit": "bool"
+      "fact": "federal_poverty_level",
+      "unit": "cents"
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents"
     },
     {
       "fact": "no_other_creditable_coverage",
+      "unit": "bool"
+    },
+    {
+      "fact": "not_medicaid_eligible",
       "unit": "bool"
     }
   ],
@@ -51,7 +51,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "child_age_years"
+                  "fact": "child_age"
                 },
                 19
               ]
@@ -75,7 +75,7 @@
                       "fact": "chip_fpl_ceiling_pct"
                     },
                     {
-                      "fact": "federalPovertyLevel"
+                      "fact": "federal_poverty_level"
                     }
                   ]
                 }
@@ -110,9 +110,9 @@
       "name": "Child under 19 within CHIP income ceiling with no Medicaid or other creditable coverage passes",
       "on": "2026-03-01",
       "facts": {
-        "child_age_years": 10,
+        "child_age": 10,
         "magi_income": 400000,
-        "federalPovertyLevel": 250000,
+        "federal_poverty_level": 250000,
         "chip_fpl_ceiling_pct": 200,
         "not_medicaid_eligible": true,
         "no_other_creditable_coverage": true
@@ -123,9 +123,9 @@
       "name": "Child already covered by creditable group health insurance fails CHIP gate",
       "on": "2026-03-01",
       "facts": {
-        "child_age_years": 10,
+        "child_age": 10,
         "magi_income": 400000,
-        "federalPovertyLevel": 250000,
+        "federal_poverty_level": 250000,
         "chip_fpl_ceiling_pct": 200,
         "not_medicaid_eligible": true,
         "no_other_creditable_coverage": false
@@ -136,9 +136,9 @@
       "name": "Individual aged 19 fails CHIP age limit",
       "on": "2026-03-01",
       "facts": {
-        "child_age_years": 19,
+        "child_age": 19,
         "magi_income": 400000,
-        "federalPovertyLevel": 250000,
+        "federal_poverty_level": 250000,
         "chip_fpl_ceiling_pct": 200,
         "not_medicaid_eligible": true,
         "no_other_creditable_coverage": true

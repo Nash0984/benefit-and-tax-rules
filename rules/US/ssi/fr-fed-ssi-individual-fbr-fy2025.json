@@ -14,7 +14,7 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "countableMonthlyIncomeCents",
+      "fact": "countable_monthly_income",
       "unit": "cents"
     }
   ],
@@ -29,7 +29,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "countableMonthlyIncomeCents"
+              "fact": "countable_monthly_income"
             },
             96700
           ]

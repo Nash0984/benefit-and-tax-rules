@@ -127,7 +127,7 @@ export function simulateCaseload(book, {
   households,
   overrides = {},
   day,
-  incomeFact = 'monthlyGrossIncome',
+  incomeFact = 'gross_monthly_income',
 } = {}) {
   if (!isIsoDate(day)) throw new SimulationError('day must be a valid YYYY-MM-DD date.');
   if (!Array.isArray(rules) || rules.length === 0) throw new SimulationError('rules must be a non-empty array of rule ids or specs.');
@@ -305,7 +305,7 @@ export function simulateCaseload(book, {
 export function simulateIncomeSweep(book, {
   rules,
   baseFacts = {},
-  incomeFact = 'monthlyGrossIncome',
+  incomeFact = 'gross_monthly_income',
   incomeFactPeriods,
   minIncome = 0,
   maxIncome,

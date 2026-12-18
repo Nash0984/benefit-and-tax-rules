@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "fpl_175_pct_cents",
+      "fact": "fpl_175_percent",
       "unit": "cents"
     },
     {
-      "fact": "gross_income_cents",
+      "fact": "gross_income",
       "unit": "cents"
     },
     {
@@ -60,10 +60,10 @@
                           "op": "le",
                           "args": [
                             {
-                              "fact": "gross_income_cents"
+                              "fact": "gross_income"
                             },
                             {
-                              "fact": "fpl_175_pct_cents"
+                              "fact": "fpl_175_percent"
                             }
                           ]
                         },

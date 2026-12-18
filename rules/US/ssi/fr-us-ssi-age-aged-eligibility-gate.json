@@ -14,7 +14,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "ageYears",
+      "fact": "age",
       "unit": "count"
     }
   ],
@@ -29,7 +29,7 @@
           "op": "ge",
           "args": [
             {
-              "fact": "ageYears"
+              "fact": "age"
             },
             65
           ]

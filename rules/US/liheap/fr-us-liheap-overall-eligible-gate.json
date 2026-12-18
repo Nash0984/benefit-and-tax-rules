@@ -13,20 +13,20 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "gross_income_cents",
+      "fact": "fpl_150_percent",
       "unit": "cents"
     },
     {
-      "fact": "smi60PctCents",
-      "unit": "cents"
-    },
-    {
-      "fact": "fpl_150_pct_cents",
+      "fact": "gross_income",
       "unit": "cents"
     },
     {
       "fact": "has_energy_costs",
       "unit": "bool"
+    },
+    {
+      "fact": "smi_60_percent",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -49,10 +49,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "gross_income_cents"
+                      "fact": "gross_income"
                     },
                     {
-                      "fact": "smi60PctCents"
+                      "fact": "smi_60_percent"
                     }
                   ]
                 },
@@ -60,10 +60,10 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "gross_income_cents"
+                      "fact": "gross_income"
                     },
                     {
-                      "fact": "fpl_150_pct_cents"
+                      "fact": "fpl_150_percent"
                     }
                   ]
                 }
@@ -90,9 +90,9 @@
       "name": "fr_us_liheap_overall_eligible_gate passes when requirements are met",
       "on": "2026-03-01",
       "facts": {
-        "gross_income_cents": 300000,
-        "smi60PctCents": 350000,
-        "fpl_150_pct_cents": 280000,
+        "gross_income": 300000,
+        "smi_60_percent": 350000,
+        "fpl_150_percent": 280000,
         "has_energy_costs": true
       },
       "expect": true
@@ -101,9 +101,9 @@
       "name": "fr_us_liheap_overall_eligible_gate fails when a requirement is violated",
       "on": "2026-03-01",
       "facts": {
-        "gross_income_cents": 400000,
-        "smi60PctCents": 350000,
-        "fpl_150_pct_cents": 280000,
+        "gross_income": 400000,
+        "smi_60_percent": 350000,
+        "fpl_150_percent": 280000,
         "has_energy_costs": true
       },
       "expect": false

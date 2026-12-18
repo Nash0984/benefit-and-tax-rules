@@ -14,11 +14,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "federalPovertyLevel",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "monthlyNetIncome",
+      "fact": "net_monthly_income",
       "unit": "cents"
     }
   ],
@@ -33,10 +33,10 @@
           "op": "le",
           "args": [
             {
-              "fact": "monthlyNetIncome"
+              "fact": "net_monthly_income"
             },
             {
-              "fact": "federalPovertyLevel"
+              "fact": "federal_poverty_level"
             }
           ]
         }

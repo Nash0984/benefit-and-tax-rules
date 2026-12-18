@@ -11,7 +11,7 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "family_monthly_gross_income_cents",
+      "fact": "gross_monthly_income",
       "unit": "cents"
     },
     {
@@ -38,7 +38,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "family_monthly_gross_income_cents"
+              "fact": "gross_monthly_income"
             },
             {
               "ref": "free-and-reduced-price-meals.reduced-price-meals-income-eligibility-guideline-for-household-size.monthly"
@@ -96,7 +96,7 @@
       "name": "Pennsylvania household of 4 on $5,088 a month, the guideline: eligible",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 508800,
+        "gross_monthly_income": 508800,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -107,7 +107,7 @@
       "name": "Pennsylvania household of 4 on $5,088.01 a month: not eligible",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 508801,
+        "gross_monthly_income": 508801,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -118,7 +118,7 @@
       "name": "Alaska household of 4 on $6,360 a month: eligible",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 636000,
+        "gross_monthly_income": 636000,
         "household_size": 4,
         "lives_in_alaska": true,
         "lives_in_hawaii": false
@@ -129,7 +129,7 @@
       "name": "Hawaii household of 2 on $3,839 a month: not eligible ($3,838)",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 383900,
+        "gross_monthly_income": 383900,
         "household_size": 2,
         "lives_in_alaska": false,
         "lives_in_hawaii": true

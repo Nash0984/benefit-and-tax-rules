@@ -14,15 +14,15 @@
   "period": "month",
   "inputs": [
     {
+      "fact": "hh_has_earned_income",
+      "unit": "bool"
+    },
+    {
       "fact": "hh.all_adults_elderly_or_disabled",
       "unit": "bool"
     },
     {
       "fact": "hh.all_members_homeless",
-      "unit": "bool"
-    },
-    {
-      "fact": "hh.has_earned_income",
       "unit": "bool"
     },
     {
@@ -53,7 +53,7 @@
                   "op": "not",
                   "args": [
                     {
-                      "fact": "hh.has_earned_income"
+                      "fact": "hh_has_earned_income"
                     }
                   ]
                 },

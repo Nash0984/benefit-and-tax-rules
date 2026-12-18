@@ -17,7 +17,7 @@
       "unit": "cents"
     },
     {
-      "fact": "gross_annual_income_cents",
+      "fact": "gross_annual_income",
       "unit": "cents"
     }
   ],
@@ -36,7 +36,7 @@
               "args": [
                 100,
                 {
-                  "fact": "gross_annual_income_cents"
+                  "fact": "gross_annual_income"
                 }
               ]
             },

@@ -175,14 +175,14 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     } },
     { method: 'POST', path: '/v1/microsimulation/caseload', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
-      return service.simulateCaseload({ rules: body.rules, households: body.households, overrides: body.overrides ?? {}, on: body.on, incomeFact: body.incomeFact ?? 'monthlyGrossIncome' });
+      return service.simulateCaseload({ rules: body.rules, households: body.households, overrides: body.overrides ?? {}, on: body.on, incomeFact: body.incomeFact ?? 'gross_monthly_income' });
     } },
     { method: 'POST', path: '/v1/microsimulation/income-sweep', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
       return service.simulateIncomeSweep({
         rules: body.rules,
         baseFacts: body.baseFacts ?? {},
-        incomeFact: body.incomeFact ?? 'monthlyGrossIncome',
+        incomeFact: body.incomeFact ?? 'gross_monthly_income',
         incomeFactPeriods: body.incomeFactPeriods ?? null,
         minIncome: body.minIncome ?? 0,
         maxIncome: body.maxIncome,

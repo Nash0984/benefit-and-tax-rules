@@ -17,7 +17,7 @@
       "unit": "count"
     },
     {
-      "fact": "gross_annual_income_cents",
+      "fact": "gross_annual_income",
       "unit": "cents"
     },
     {
@@ -61,7 +61,7 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "gross_annual_income_cents"
+                          "fact": "gross_annual_income"
                         },
                         335000000
                       ]

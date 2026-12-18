@@ -55,8 +55,17 @@ TOP_LEVEL_KEY_ORDER = (
 TOP_LEVEL_KEY_RANK = {key: idx for idx, key in enumerate(TOP_LEVEL_KEY_ORDER)}
 
 
+REDUNDANT_FACT_TOKENS = frozenset({'cents', 'amount', 'years', 'pct', 'percent', 'flag'})
+
+
 def _normalize_fact_name(name: str) -> str:
     return re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name).lower().replace('_', '')
+
+
+def _semantic_fact_key(name: str) -> str:
+    snake = re.sub(r'([a-z0-9])([A-Z])', r'\1_\2', name).lower()
+    tokens = [t for t in re.split(r'[._]+', snake) if t and t not in REDUNDANT_FACT_TOKENS]
+    return '_'.join(sorted(set(tokens)))
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -161,6 +170,16 @@ def main(argv: list[str] | None = None) -> int:
     for norm, names in sorted(fact_names_by_norm.items()):
         if len(names) > 1:
             problems.append(f'fact naming collision: {", ".join(sorted(names))} normalize to the same concept')
+    semantic_by_unit: dict[tuple[str, str], set[str]] = defaultdict(set)
+    for fact_name, unit_map in sorted(fact_units.items()):
+        if len(unit_map) == 1:
+            unit = next(iter(unit_map))
+            skey = _semantic_fact_key(fact_name)
+            if skey:
+                semantic_by_unit[(unit, skey)].add(fact_name)
+    for (unit, _skey), names in sorted(semantic_by_unit.items()):
+        if len(names) > 1:
+            problems.append(f'semantic fact duplicate ({unit}): {", ".join(sorted(names))} share the same concept and unit')
     facts_catalog_path = root / 'catalogs' / 'facts.json'
     if facts_catalog_path.exists():
         catalog_facts = {f['id']: f for f in json.loads(facts_catalog_path.read_text(encoding='utf-8')).get('facts', [])}
@@ -168,6 +187,8 @@ def main(argv: list[str] | None = None) -> int:
             unit = entry.get('unit')
             if not isinstance(unit, str) or unit not in valid_units:
                 problems.append(f'catalogs/facts.json: fact {fid} has invalid unit {unit!r}')
+            if entry.get('aliases'):
+                problems.append(f'catalogs/facts.json: fact {fid} still declares legacy aliases {entry["aliases"]!r}')
         for fact_name, unit_map in sorted(fact_units.items()):
             if len(unit_map) == 1:
                 declared = next(iter(unit_map))

@@ -11,7 +11,7 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "family_monthly_gross_income_cents",
+      "fact": "gross_monthly_income",
       "unit": "cents"
     },
     {
@@ -38,7 +38,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "family_monthly_gross_income_cents"
+              "fact": "gross_monthly_income"
             },
             {
               "ref": "free-and-reduced-price-meals.free-meals-income-eligibility-guideline-for-household-size.monthly"
@@ -96,7 +96,7 @@
       "name": "Pennsylvania household of 4 on $3,575 a month, the guideline: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 357500,
+        "gross_monthly_income": 357500,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -107,7 +107,7 @@
       "name": "Pennsylvania household of 4 on $3,575.01 a month: not free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 357501,
+        "gross_monthly_income": 357501,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -118,7 +118,7 @@
       "name": "Pennsylvania household of 9 on $6,653 a month ($6,037 plus $616): free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 665300,
+        "gross_monthly_income": 665300,
         "household_size": 9,
         "lives_in_alaska": false,
         "lives_in_hawaii": false
@@ -129,7 +129,7 @@
       "name": "Alaska household of 3 on $3,700 a month: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 370000,
+        "gross_monthly_income": 370000,
         "household_size": 3,
         "lives_in_alaska": true,
         "lives_in_hawaii": false
@@ -140,7 +140,7 @@
       "name": "Alaska household of 3 on $3,701 a month: not free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 370100,
+        "gross_monthly_income": 370100,
         "household_size": 3,
         "lives_in_alaska": true,
         "lives_in_hawaii": false
@@ -151,7 +151,7 @@
       "name": "Hawaii household of 2 on $2,697 a month: free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 269700,
+        "gross_monthly_income": 269700,
         "household_size": 2,
         "lives_in_alaska": false,
         "lives_in_hawaii": true
@@ -162,7 +162,7 @@
       "name": "Hawaii household of 2 on $2,698 a month: not free",
       "on": "2026-12-31",
       "facts": {
-        "family_monthly_gross_income_cents": 269800,
+        "gross_monthly_income": 269800,
         "household_size": 2,
         "lives_in_alaska": false,
         "lives_in_hawaii": true

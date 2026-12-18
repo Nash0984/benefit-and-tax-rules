@@ -199,13 +199,13 @@ function renderDecileChart(deciles) {
 }
 
 const DEFAULT_SWEEP_RULE = 'fr-al-snap-gross-income-130fpl';
-const DEFAULT_INCOME_FACT_PERIODS = JSON.stringify({ monthlyGrossIncome: 'month' }, null, 2);
+const DEFAULT_INCOME_FACT_PERIODS = JSON.stringify({ gross_monthly_income: 'month' }, null, 2);
 const DEFAULT_CASELOAD = JSON.stringify([
-  { id: 'hh-1', weight: 10, facts: { monthlyGrossIncome: 140000, federalPovertyLevel: 150000 } },
-  { id: 'hh-2', weight: 15, facts: { monthlyGrossIncome: 185000, federalPovertyLevel: 150000 } },
-  { id: 'hh-3', weight: 20, facts: { monthlyGrossIncome: 210000, federalPovertyLevel: 150000 } },
-  { id: 'hh-4', weight: 12, facts: { monthlyGrossIncome: 245000, federalPovertyLevel: 150000 } },
-  { id: 'hh-5', weight: 8, facts: { monthlyGrossIncome: 300000, federalPovertyLevel: 150000 } },
+  { id: 'hh-1', weight: 10, facts: { gross_monthly_income: 140000, federal_poverty_level: 150000 } },
+  { id: 'hh-2', weight: 15, facts: { gross_monthly_income: 185000, federal_poverty_level: 150000 } },
+  { id: 'hh-3', weight: 20, facts: { gross_monthly_income: 210000, federal_poverty_level: 150000 } },
+  { id: 'hh-4', weight: 12, facts: { gross_monthly_income: 245000, federal_poverty_level: 150000 } },
+  { id: 'hh-5', weight: 8, facts: { gross_monthly_income: 300000, federal_poverty_level: 150000 } },
 ], null, 2);
 
 export function buildMicrosimulationView(today) {
@@ -233,7 +233,7 @@ export function buildMicrosimulationView(today) {
         const res = await postJson('/v1/microsimulation/income-sweep', {
           rules,
           baseFacts,
-          incomeFact: String(data.get('incomeFact') || 'monthlyGrossIncome').trim(),
+          incomeFact: String(data.get('incomeFact') || 'gross_monthly_income').trim(),
           incomeFactPeriods,
           minIncome: Math.round(Number(data.get('minDollars')) * 100),
           maxIncome: Math.round(Number(data.get('maxDollars')) * 100),
@@ -308,14 +308,14 @@ export function buildMicrosimulationView(today) {
     } },
     el('div', { class: 'sim-grid' },
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-rules' }, 'Rule IDs (technical identifiers, separated by commas)'), el('input', { class: 'usa-input', id: 'sw-rules', name: 'rules', value: DEFAULT_SWEEP_RULE, required: true })),
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-fact' }, 'Income field name (must match a rule input)'), el('input', { class: 'usa-input', id: 'sw-fact', name: 'incomeFact', value: 'monthlyGrossIncome', required: true })),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-fact' }, 'Income field name (must match a rule input)'), el('input', { class: 'usa-input', id: 'sw-fact', name: 'incomeFact', value: 'gross_monthly_income', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-on' }, 'Effective date'), el('input', { class: 'usa-input', id: 'sw-on', name: 'on', type: 'date', value: today, required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-min' }, 'Minimum monthly income ($)'), el('input', { class: 'usa-input', id: 'sw-min', name: 'minDollars', type: 'number', value: '1000', min: '0', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-max' }, 'Maximum monthly income ($)'), el('input', { class: 'usa-input', id: 'sw-max', name: 'maxDollars', type: 'number', value: '3000', min: '1', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-step' }, 'Monthly income step ($)'), el('input', { class: 'usa-input', id: 'sw-step', name: 'stepDollars', type: 'number', value: '250', min: '1', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-ami' }, 'Monthly area median income ($, optional)'), el('input', { class: 'usa-input', id: 'sw-ami', name: 'ami', type: 'number', value: '5000', min: '1' }))),
     el('div', { class: 'sim-grid sim-grid--two margin-top-2' },
-      el('div', {}, el('label', { class: 'usa-label', for: 'sw-base' }, 'Other rule inputs (structured data; money in cents)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-base', name: 'baseFacts', rows: '3' }, '{"federalPovertyLevel": 150000}')),
+      el('div', {}, el('label', { class: 'usa-label', for: 'sw-base' }, 'Other rule inputs (structured data; money in cents)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-base', name: 'baseFacts', rows: '3' }, '{"federal_poverty_level": 150000}')),
       el('div', {}, el('label', { class: 'usa-label', for: 'sw-ov' }, 'Temporary rule changes (structured data)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-ov', name: 'overrides', rows: '3', placeholder: '{}' }))),
     el('div', { class: 'margin-top-2' },
       el('label', { class: 'usa-label', for: 'sw-periods' }, 'Period for each income field (structured data)'),
@@ -343,7 +343,7 @@ export function buildMicrosimulationView(today) {
           households,
           overrides,
           on: String(data.get('on') || today),
-          incomeFact: String(data.get('incomeFact') || 'monthlyGrossIncome').trim(),
+          incomeFact: String(data.get('incomeFact') || 'gross_monthly_income').trim(),
         });
         const { columns: csvColumns, rows: csvRows } = buildCaseloadCsvData(res);
         out.replaceChildren(
@@ -376,13 +376,13 @@ export function buildMicrosimulationView(today) {
     } },
     el('div', { class: 'sim-grid' },
       el('div', {}, el('label', { class: 'usa-label', for: 'cs-rules' }, 'Rule IDs (technical identifiers, separated by commas)'), el('input', { class: 'usa-input', id: 'cs-rules', name: 'rules', value: DEFAULT_SWEEP_RULE, required: true })),
-      el('div', {}, el('label', { class: 'usa-label', for: 'cs-fact' }, 'Income field for grouping households'), el('input', { class: 'usa-input', id: 'cs-fact', name: 'incomeFact', value: 'monthlyGrossIncome', required: true })),
+      el('div', {}, el('label', { class: 'usa-label', for: 'cs-fact' }, 'Income field for grouping households'), el('input', { class: 'usa-input', id: 'cs-fact', name: 'incomeFact', value: 'gross_monthly_income', required: true })),
       el('div', {}, el('label', { class: 'usa-label', for: 'cs-on' }, 'Effective date'), el('input', { class: 'usa-input', id: 'cs-on', name: 'on', type: 'date', value: today, required: true }))),
     el('div', { class: 'sim-grid sim-grid--two margin-top-2' },
       el('div', {}, el('label', { class: 'usa-label', for: 'cs-hh' }, 'Example households and represented counts (structured data)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'cs-hh', name: 'households', rows: '8' }, DEFAULT_CASELOAD)),
       el('div', {}, el('label', { class: 'usa-label', for: 'cs-ov' }, 'Temporary rule changes (structured data)'), el('textarea', { class: 'usa-textarea sim-mono', id: 'cs-ov', name: 'overrides', rows: '8' }, JSON.stringify({
         'fr-al-snap-gross-income-130fpl': {
-          logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { op: 'pct', of: { fact: 'federalPovertyLevel' }, rate: 165, mode: 'floor' }] } },
+          logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, { op: 'pct', of: { fact: 'federal_poverty_level' }, rate: 165, mode: 'floor' }] } },
         },
       }, null, 2)))),
     el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Compare sample group'));

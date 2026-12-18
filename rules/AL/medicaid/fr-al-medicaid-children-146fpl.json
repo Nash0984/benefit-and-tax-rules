@@ -14,11 +14,11 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "magi_income",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "federalPovertyLevel",
+      "fact": "magi_income",
       "unit": "cents"
     }
   ],
@@ -46,7 +46,7 @@
               "args": [
                 146,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -90,7 +90,7 @@
       "on": "2026-03-01",
       "facts": {
         "magi_income": 401500,
-        "federalPovertyLevel": 275000
+        "federal_poverty_level": 275000
       },
       "expect": true
     },
@@ -99,7 +99,7 @@
       "on": "2026-03-01",
       "facts": {
         "magi_income": 401600,
-        "federalPovertyLevel": 275000
+        "federal_poverty_level": 275000
       },
       "expect": false
     }

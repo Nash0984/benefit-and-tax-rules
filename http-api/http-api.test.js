@@ -66,7 +66,7 @@ test('http api: program decisions include every pair and accept case-insensitive
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({
         on: '2026-12-15',
-        facts: { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
+        facts: { child_age: 10, gross_income: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
       }),
     }));
     assert.equal(decision.status, 200);
@@ -154,11 +154,11 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     // Missing facts returns 422 with sorted missingFacts array
     const missing = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', { facts: {}, on: '2026-03-01', verify: true });
     assert.equal(missing.status, 422);
-    assert.deepEqual(missing.body.error.missingFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
+    assert.deepEqual(missing.body.error.missingFacts, ['federal_poverty_level', 'gross_monthly_income']);
 
     // Trace endpoint returns structured decision trace
     const traced = await post('/v1/rules/fr-al-snap-gross-income-130fpl/trace', {
-      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 },
       on: '2026-03-01',
     });
     assert.equal(traced.status, 200);
@@ -167,8 +167,8 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
 
     // Flip-point finds exact downward cliff to 195000
     const fp = await post('/v1/rules/fr-al-snap-gross-income-130fpl/flip-point', {
-      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
-      fact: 'monthlyGrossIncome',
+      facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 },
+      fact: 'gross_monthly_income',
       step: 100,
       on: '2026-03-01',
     });
@@ -178,7 +178,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
 
     // One calculation route returns both the ordinary result and optional Z3 outcome.
     const unified = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
-      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 },
       on: '2026-03-01',
       verify: true,
     });
@@ -190,18 +190,18 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(unified.body.verification.uniqueness, 'proven');
     assert.equal(unified.body.verification.enginesAgree, true);
     assert.equal(unified.body.verification.result.solver.uniqueness, 'unsat');
-    assert.ok(unified.body.verification.result.solver.because.facts.includes('monthlyGrossIncome'));
+    assert.ok(unified.body.verification.result.solver.because.facts.includes('gross_monthly_income'));
 
     const releaseIndex = await fetch(`${base}/v1`).then((response) => response.json());
     assert.equal(releaseIndex.manifestSha256, service.release().manifestSha256);
     const pinned = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
-      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 },
       on: '2026-03-01',
       expectedManifestSha256: releaseIndex.manifestSha256,
     });
     assert.equal(pinned.status, 200);
     const stale = await post('/v1/rules/fr-al-snap-gross-income-130fpl/evaluate', {
-      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 },
       on: '2026-03-01',
       expectedManifestSha256: '0'.repeat(64),
     });
@@ -215,7 +215,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
 
     // Existing callers can continue to use the documented compatibility route.
     const verified = await post('/v1/rules/fr-al-snap-gross-income-130fpl/verify', {
-      facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 },
+      facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 },
       on: '2026-03-01',
     });
     assert.equal(verified.status, 200);
@@ -233,12 +233,12 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     const caseload = await post('/v1/microsimulation/caseload', {
       rules: ['fr-al-snap-gross-income-130fpl'],
       households: [
-        { id: 'h1', weight: 10, facts: { monthlyGrossIncome: 180000, federalPovertyLevel: 150000 } },
-        { id: 'h2', weight: 20, facts: { monthlyGrossIncome: 220000, federalPovertyLevel: 150000 } },
+        { id: 'h1', weight: 10, facts: { gross_monthly_income: 180000, federal_poverty_level: 150000 } },
+        { id: 'h2', weight: 20, facts: { gross_monthly_income: 220000, federal_poverty_level: 150000 } },
       ],
       overrides: {
         'fr-al-snap-gross-income-130fpl': {
-          logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { op: 'pct', of: { fact: 'federalPovertyLevel' }, rate: 165, mode: 'floor' }] } },
+          logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, { op: 'pct', of: { fact: 'federal_poverty_level' }, rate: 165, mode: 'floor' }] } },
         },
       },
       on: '2026-03-01',
@@ -252,9 +252,9 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     // Income-sweep benefits-cliff microsimulation
     const sweep = await post('/v1/microsimulation/income-sweep', {
       rules: ['fr-al-snap-gross-income-130fpl'],
-      baseFacts: { federalPovertyLevel: 150000 },
-      incomeFact: 'monthlyGrossIncome',
-      incomeFactPeriods: { monthlyGrossIncome: 'month' },
+      baseFacts: { federal_poverty_level: 150000 },
+      incomeFact: 'gross_monthly_income',
+      incomeFactPeriods: { gross_monthly_income: 'month' },
       minIncome: 150000,
       maxIncome: 250000,
       step: 25000,
@@ -264,7 +264,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(sweep.status, 200);
     assert.equal(sweep.body.points.length, 5);
     assert.equal(sweep.body.cliffs.length, 1);
-    assert.deepEqual(sweep.body.incomeFactPeriods, { monthlyGrossIncome: 'month' });
+    assert.deepEqual(sweep.body.incomeFactPeriods, { gross_monthly_income: 'month' });
     assert.deepEqual(sweep.body.cliffs[0].rulesLost, ['fr-al-snap-gross-income-130fpl']);
 
     // Invalid microsimulation input returns 400 bad_simulation
@@ -280,7 +280,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
 
     const badIncomePeriod = await post('/v1/microsimulation/income-sweep', {
       rules: ['fr-al-snap-gross-income-130fpl'],
-      incomeFactPeriods: { monthlyGrossIncome: 'week' },
+      incomeFactPeriods: { gross_monthly_income: 'week' },
       minIncome: 0,
       maxIncome: 100000,
       step: 10000,

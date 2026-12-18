@@ -13,16 +13,16 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "grossMonthlyIncome",
-      "unit": "cents"
-    },
-    {
-      "fact": "tanfPaymentStandard",
+      "fact": "gross_monthly_income",
       "unit": "cents"
     },
     {
       "fact": "tanf_nd_income_eligible",
       "unit": "bool"
+    },
+    {
+      "fact": "tanfPaymentStandard",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -42,7 +42,7 @@
                   "op": "le",
                   "args": [
                     {
-                      "fact": "grossMonthlyIncome"
+                      "fact": "gross_monthly_income"
                     },
                     {
                       "fact": "tanfPaymentStandard"

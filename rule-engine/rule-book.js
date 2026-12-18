@@ -19,55 +19,6 @@ export class RuleError extends Error {
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
-/** Reconciled camelCase -> snake_case aliases so existing consumers remain compatible. */
-export const FACT_ALIASES = Object.freeze({
-  adjustedGrossIncome: 'adjusted_gross_income',
-  assessedValueCents: 'assessed_value_cents',
-  assessedValueIncreasePct: 'assessed_value_increase_pct',
-  caretakerChildUnder6: 'caretaker_child_under_6',
-  childAge: 'child_age',
-  chipEligible: 'chip_eligible',
-  countableAssets: 'countable_assets',
-  countableEarnedIncome: 'countable_earned_income',
-  countableIncome: 'countable_income',
-  countableResources: 'countable_resources',
-  disabilityVerified: 'disability_verified',
-  earnedIncome: 'earned_income',
-  federalBenefitRate: 'federal_benefit_rate',
-  filerAge: 'filer_age',
-  filingStatus: 'filing_status',
-  fpl150PctCents: 'fpl_150_pct_cents',
-  fullTimeStudent: 'full_time_student',
-  grossAnnualIncomeCents: 'gross_annual_income_cents',
-  grossIncomeCents: 'gross_income_cents',
-  guardianConsentPresent: 'guardian_consent_present',
-  hasShutoffNotice: 'has_shutoff_notice',
-  householdSize: 'household_size',
-  investmentIncome: 'investment_income',
-  investmentIncomeCents: 'investment_income_cents',
-  isPregnant: 'is_pregnant',
-  isPrimaryResidence: 'is_primary_residence',
-  isPwdAccountHolder: 'is_pwd_account_holder',
-  magiIncome: 'magi_income',
-  medicallyFrail: 'medically_frail',
-  receivesSnapTanfSsi: 'receives_snap_tanf_ssi',
-  tanfCountableMonths: 'tanf_countable_months',
-  utilityServiceTerminated: 'utility_service_terminated',
-  wageTaxPaidCents: 'wage_tax_paid_cents',
-  yearsOwned: 'years_owned',
-});
-
-const FACT_ALIAS_GROUPS = (() => {
-  const groups = new Map();
-  for (const [alias, primary] of Object.entries(FACT_ALIASES)) {
-    if (!groups.has(primary)) groups.set(primary, []);
-    groups.get(primary).push(alias);
-    if (!groups.has(alias)) groups.set(alias, []);
-    groups.get(alias).push(primary);
-  }
-  return groups;
-})();
-
 export function isTypedFact(raw) {
   return raw !== null && typeof raw === 'object' && !Array.isArray(raw)
     && Object.hasOwn(raw, 'value')
@@ -78,46 +29,12 @@ function unwrapFactValue(raw) {
   return isTypedFact(raw) ? raw.value : raw;
 }
 
-/** Resolves a fact from `facts` by its primary name or reconciled alias, failing closed if both are supplied with conflicting values. */
-export function resolveFactEntry(facts, factName, { ruleId = null } = {}) {
+/** Resolves a fact from `facts` directly by its unified primary name. */
+export function resolveFactEntry(facts, factName) {
   if (!facts || typeof facts !== 'object') return { found: false, key: factName, raw: undefined };
-  const hasPrimary = Object.hasOwn(facts, factName) && facts[factName] !== undefined;
-  const aliases = FACT_ALIAS_GROUPS.get(factName) ?? [];
-  const matchedAliases = aliases.filter((a) => Object.hasOwn(facts, a) && facts[a] !== undefined);
-  if (hasPrimary && matchedAliases.length > 0) {
-    const primaryRaw = facts[factName];
-    const primaryVal = unwrapFactValue(primaryRaw);
-    for (const alias of matchedAliases) {
-      const aliasRaw = facts[alias];
-      const aliasVal = unwrapFactValue(aliasRaw);
-      const sameVal = (typeof primaryVal === 'object' && primaryVal !== null) || (typeof aliasVal === 'object' && aliasVal !== null)
-        ? JSON.stringify(primaryVal) === JSON.stringify(aliasVal)
-        : same(primaryVal, aliasVal);
-      if (!sameVal) {
-        throw new RuleError(
-          `fact ${factName} (${JSON.stringify(primaryVal)}) conflicts with alias ${alias} (${JSON.stringify(aliasVal)})`,
-          { code: 'fact_alias_conflict', ruleId },
-        );
-      }
-      if (isTypedFact(primaryRaw) && isTypedFact(aliasRaw)) {
-        if (primaryRaw.unit !== undefined && aliasRaw.unit !== undefined && primaryRaw.unit !== aliasRaw.unit) {
-          throw new RuleError(
-            `fact ${factName} unit ${JSON.stringify(primaryRaw.unit)} conflicts with alias ${alias} unit ${JSON.stringify(aliasRaw.unit)}`,
-            { code: 'fact_type_conflict', ruleId },
-          );
-        }
-        if (primaryRaw.period !== undefined && aliasRaw.period !== undefined && primaryRaw.period !== aliasRaw.period) {
-          throw new RuleError(
-            `fact ${factName} period ${JSON.stringify(primaryRaw.period)} conflicts with alias ${alias} period ${JSON.stringify(aliasRaw.period)}`,
-            { code: 'fact_period_conflict', ruleId },
-          );
-        }
-      }
-    }
-    return { found: true, key: factName, raw: primaryRaw };
+  if (Object.hasOwn(facts, factName) && facts[factName] !== undefined) {
+    return { found: true, key: factName, raw: facts[factName] };
   }
-  if (hasPrimary) return { found: true, key: factName, raw: facts[factName] };
-  if (matchedAliases.length > 0) return { found: true, key: matchedAliases[0], raw: facts[matchedAliases[0]] };
   return { found: false, key: factName, raw: undefined };
 }
 
@@ -547,9 +464,6 @@ export class RuleBook {
     const sameResult = (a, b) => (typeof a === 'object' && a !== null ? JSON.stringify(a) === JSON.stringify(b) : same(a, b));
     const evalAt = (v) => {
       const nextFacts = { ...facts, [targetKey]: wrapValue(v) };
-      for (const alias of FACT_ALIAS_GROUPS.get(targetKey) ?? []) {
-        if (Object.hasOwn(nextFacts, alias)) nextFacts[alias] = isTypedFact(nextFacts[alias]) ? { ...nextFacts[alias], value: v } : v;
-      }
       return this.value(id, nextFacts, day);
     };
     const changed = (delta) => {

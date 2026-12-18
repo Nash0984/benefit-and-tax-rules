@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1513,
+  "count": 1480,
   "facts": [
     {
       "id": "a_allot",
@@ -17,6 +17,30 @@
         "snap-qc"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "abawdCountableMonths",
+      "unit": "months",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "abawdExempt",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "abawdTimeExempt",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "abawd_absence_temporary",
@@ -155,30 +179,6 @@
       "ruleCount": 1
     },
     {
-      "id": "abawdCountableMonths",
-      "unit": "months",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "abawdExempt",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "abawdTimeExempt",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "actualRent",
       "unit": "cents",
       "programs": [
@@ -205,10 +205,7 @@
         "policy-parameters",
         "saver-s-credit"
       ],
-      "ruleCount": 17,
-      "aliases": [
-        "adjustedGrossIncome"
-      ]
+      "ruleCount": 20
     },
     {
       "id": "adjusted_income",
@@ -217,14 +214,6 @@
         "snap"
       ],
       "ruleCount": 6
-    },
-    {
-      "id": "adjustedGrossIncomeCents",
-      "unit": "cents",
-      "programs": [
-        "earned-income-tax-credit"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "admitted_refugee_or_granted_asylum_not_terminated",
@@ -257,7 +246,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 108
+      "ruleCount": 111
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -266,22 +255,6 @@
         "medicaid"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "ageYears",
-      "unit": "count",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "agi_cents",
-      "unit": "cents",
-      "programs": [
-        "earned-income-tax-credit"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "akAtapCountableMonths",
@@ -340,14 +313,6 @@
       "ruleCount": 1
     },
     {
-      "id": "ami_80_pct_cents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-basic-systems-repair-program"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "ami100PctCents",
       "unit": "cents",
       "programs": [
@@ -364,6 +329,14 @@
       "ruleCount": 1
     },
     {
+      "id": "ami_80_pct_cents",
+      "unit": "cents",
+      "programs": [
+        "philadelphia-basic-systems-repair-program"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "amount_withheld_to_repay_prior_overpayment_same_source",
       "unit": "bool",
       "programs": [
@@ -372,73 +345,36 @@
       "ruleCount": 1
     },
     {
-      "id": "annualFederalPovertyLevel",
+      "id": "annual_federal_poverty_level",
       "unit": "cents",
       "programs": [
+        "cross-program-enrollment",
         "lifeline",
         "national-school-lunch-program"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
-      "id": "annualFplCents",
-      "unit": "cents",
-      "programs": [
-        "cross-program-enrollment"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "annualGrossIncome",
-      "unit": "cents",
-      "programs": [
-        "section-8-housing-choice-voucher"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "annualGrossIncomeCents",
-      "unit": "cents",
-      "programs": [
-        "section-8-housing-choice-voucher"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "annualHouseholdIncome",
-      "unit": "cents",
-      "programs": [
-        "lifeline",
-        "national-school-lunch-program"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "annualHouseholdIncomeCents",
+      "id": "annual_household_income",
       "unit": "cents",
       "programs": [
         "cook-county-senior-exemption",
-        "cook-county-senior-freeze"
+        "cook-county-senior-freeze",
+        "lifeline",
+        "liheap",
+        "national-school-lunch-program"
       ],
-      "ruleCount": 2
+      "ruleCount": 8
     },
     {
-      "id": "annualMAGI",
+      "id": "annual_magi",
       "unit": "cents",
       "programs": [
         "american-opportunity-tax-credit",
+        "cross-program-enrollment",
         "lifetime-learning-credit"
       ],
-      "ruleCount": 5
-    },
-    {
-      "id": "applicantAge",
-      "unit": "count",
-      "programs": [
-        "cook-county-senior-exemption",
-        "cook-county-senior-freeze"
-      ],
-      "ruleCount": 2
+      "ruleCount": 7
     },
     {
       "id": "application_day",
@@ -474,6 +410,14 @@
       "ruleCount": 1
     },
     {
+      "id": "arTeaMonthlyCountableIncomeCents",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "areaMedianIncome",
       "unit": "cents",
       "programs": [
@@ -490,23 +434,12 @@
       "ruleCount": 1
     },
     {
-      "id": "arTeaMonthlyCountableIncomeCents",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "assessed_value_cents",
       "unit": "cents",
       "programs": [
         "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "assessedValueCents"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "assessed_value_increase_pct",
@@ -514,10 +447,7 @@
       "programs": [
         "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "assessedValueIncreasePct"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "assessed_value_increase_pct_3yr",
@@ -616,7 +546,7 @@
       "ruleCount": 1
     },
     {
-      "id": "calworks_adult_months",
+      "id": "caWorksCountableMonths",
       "unit": "months",
       "programs": [
         "tanf"
@@ -648,6 +578,14 @@
       "ruleCount": 1
     },
     {
+      "id": "calworks_adult_months",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "capable_of_managing_benefits",
       "unit": "bool",
       "programs": [
@@ -669,10 +607,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 10,
-      "aliases": [
-        "caretakerChildUnder6"
-      ]
+      "ruleCount": 10
     },
     {
       "id": "caretaker_included_in_unit",
@@ -697,14 +632,6 @@
         "snap"
       ],
       "ruleCount": 2
-    },
-    {
-      "id": "caWorksCountableMonths",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "center_acts_as_authorized_representative",
@@ -771,27 +698,26 @@
       "ruleCount": 1
     },
     {
+      "id": "childSupportCooperationExempt",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "child_age",
       "unit": "count",
       "programs": [
+        "child-care-assistance-ccdf",
+        "chip",
         "medicaid",
         "summer-ebt",
         "tanf",
-        "tax-credits"
+        "tax-credits",
+        "wic"
       ],
-      "ruleCount": 7,
-      "aliases": [
-        "childAge"
-      ]
-    },
-    {
-      "id": "child_age_years",
-      "unit": "count",
-      "programs": [
-        "child-care-assistance-ccdf",
-        "chip"
-      ],
-      "ruleCount": 2
+      "ruleCount": 10
     },
     {
       "id": "child_certified_for_free_or_reduced_price_meals",
@@ -995,17 +921,26 @@
       "id": "childrenUnder19",
       "unit": "count",
       "programs": [
+        "chip",
         "cross-program-enrollment"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
-      "id": "childSupportCooperationExempt",
+      "id": "chipEnrolled",
       "unit": "bool",
       "programs": [
-        "tanf"
+        "wic"
       ],
-      "ruleCount": 1
+      "ruleCount": 6
+    },
+    {
+      "id": "chipFplThresholdPct",
+      "unit": "percent",
+      "programs": [
+        "cross-program-enrollment"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "chip_children_from_age",
@@ -1030,10 +965,7 @@
         "cross-program-enrollment",
         "medicaid"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "chipEligible"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "chip_fpl_ceiling_pct",
@@ -1060,22 +992,6 @@
       "ruleCount": 1
     },
     {
-      "id": "chipEnrolled",
-      "unit": "bool",
-      "programs": [
-        "wic"
-      ],
-      "ruleCount": 6
-    },
-    {
-      "id": "chipFplThresholdPct",
-      "unit": "percent",
-      "programs": [
-        "cross-program-enrollment"
-      ],
-      "ruleCount": 3
-    },
-    {
       "id": "citizen_national_or_resident_of_us_canada_or_mexico",
       "unit": "bool",
       "programs": [
@@ -1089,6 +1005,14 @@
       "programs": [
         "chip",
         "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "coWorksCountableMonths",
+      "unit": "months",
+      "programs": [
+        "tanf"
       ],
       "ruleCount": 2
     },
@@ -1215,16 +1139,21 @@
       "ruleCount": 2
     },
     {
+      "id": "countableMonthlyIncomeCouple",
+      "unit": "cents",
+      "programs": [
+        "ssi"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "countable_assets",
       "unit": "cents",
       "programs": [
         "snap",
         "tanf"
       ],
-      "ruleCount": 5,
-      "aliases": [
-        "countableAssets"
-      ]
+      "ruleCount": 5
     },
     {
       "id": "countable_earned_income",
@@ -1233,10 +1162,7 @@
         "ssi",
         "tanf"
       ],
-      "ruleCount": 14,
-      "aliases": [
-        "countableEarnedIncome"
-      ]
+      "ruleCount": 14
     },
     {
       "id": "countable_income",
@@ -1245,18 +1171,7 @@
         "ssi",
         "tanf"
       ],
-      "ruleCount": 6,
-      "aliases": [
-        "countableIncome"
-      ]
-    },
-    {
-      "id": "countable_income_cents",
-      "unit": "cents",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 1
+      "ruleCount": 7
     },
     {
       "id": "countable_income_fpl_percent",
@@ -1265,21 +1180,10 @@
         "chip",
         "medicaid"
       ],
-      "ruleCount": 8
+      "ruleCount": 16
     },
     {
-      "id": "countable_resources",
-      "unit": "cents",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 3,
-      "aliases": [
-        "countableResources"
-      ]
-    },
-    {
-      "id": "countable_resources_cents",
+      "id": "countable_monthly_income",
       "unit": "cents",
       "programs": [
         "ssi"
@@ -1287,37 +1191,13 @@
       "ruleCount": 2
     },
     {
-      "id": "countableIncomePercentOfFPL",
-      "unit": "percent",
-      "programs": [
-        "chip",
-        "medicaid"
-      ],
-      "ruleCount": 8
-    },
-    {
-      "id": "countableMonthlyIncome",
+      "id": "countable_resources",
       "unit": "cents",
       "programs": [
+        "snap",
         "ssi"
       ],
-      "ruleCount": 1
-    },
-    {
-      "id": "countableMonthlyIncomeCents",
-      "unit": "cents",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "countableMonthlyIncomeCouple",
-      "unit": "cents",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 1
+      "ruleCount": 39
     },
     {
       "id": "county_abawd_waived",
@@ -1366,14 +1246,6 @@
         "medicaid"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "coWorksCountableMonths",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "crisis_situation",
@@ -1497,6 +1369,14 @@
       "ruleCount": 3
     },
     {
+      "id": "deTanfCountableMonths",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "delay_is_state_fault",
       "unit": "bool",
       "programs": [
@@ -1561,12 +1441,12 @@
       "ruleCount": 1
     },
     {
-      "id": "deTanfCountableMonths",
-      "unit": "months",
+      "id": "disabilityDeterminationMet",
+      "unit": "bool",
       "programs": [
-        "tanf"
+        "ssi"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "disability_verified",
@@ -1575,18 +1455,7 @@
         "medicaid",
         "snap"
       ],
-      "ruleCount": 11,
-      "aliases": [
-        "disabilityVerified"
-      ]
-    },
-    {
-      "id": "disabilityDeterminationMet",
-      "unit": "bool",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 1
+      "ruleCount": 11
     },
     {
       "id": "discrepancyCents",
@@ -1665,18 +1534,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 32,
-      "aliases": [
-        "earnedIncome"
-      ]
-    },
-    {
-      "id": "earned_income_cents",
-      "unit": "cents",
-      "programs": [
-        "earned-income-tax-credit"
-      ],
-      "ruleCount": 2
+      "ruleCount": 34
     },
     {
       "id": "earned_income_deduction",
@@ -1775,6 +1633,14 @@
       "ruleCount": 4
     },
     {
+      "id": "eligibleMemberCount",
+      "unit": "count",
+      "programs": [
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "eligible_couple",
       "unit": "bool",
       "programs": [
@@ -1798,14 +1664,6 @@
         "school-breakfast-program"
       ],
       "ruleCount": 2
-    },
-    {
-      "id": "eligibleMemberCount",
-      "unit": "count",
-      "programs": [
-        "section-8-housing-choice-voucher"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "embryos_or_fetuses_in_utero_in_family",
@@ -1888,6 +1746,14 @@
       "ruleCount": 1
     },
     {
+      "id": "exParteRenewalApproved",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "exceptionStatusQuestionable",
       "unit": "bool",
       "programs": [
@@ -1952,10 +1818,10 @@
       "ruleCount": 1
     },
     {
-      "id": "exParteRenewalApproved",
+      "id": "expeditedServiceGranted",
       "unit": "bool",
       "programs": [
-        "medicaid"
+        "snap"
       ],
       "ruleCount": 1
     },
@@ -1966,14 +1832,6 @@
         "snap"
       ],
       "ruleCount": 3
-    },
-    {
-      "id": "expeditedServiceGranted",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "expiryDate",
@@ -2008,16 +1866,6 @@
       "ruleCount": 1
     },
     {
-      "id": "family_monthly_gross_income_cents",
-      "unit": "cents",
-      "programs": [
-        "national-school-lunch-program",
-        "summer-ebt",
-        "wic"
-      ],
-      "ruleCount": 5
-    },
-    {
       "id": "fdpirEnrolled",
       "unit": "bool",
       "programs": [
@@ -2031,10 +1879,7 @@
       "programs": [
         "ssi"
       ],
-      "ruleCount": 3,
-      "aliases": [
-        "federalBenefitRate"
-      ]
+      "ruleCount": 3
     },
     {
       "id": "federal_eitc",
@@ -2045,23 +1890,7 @@
       "ruleCount": 28
     },
     {
-      "id": "federal_poverty_level_cents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "federally_funded",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "federalPovertyLevel",
+      "id": "federal_poverty_level",
       "unit": "cents",
       "programs": [
         "chicago-emergency-aid",
@@ -2070,12 +1899,23 @@
         "chip",
         "liheap",
         "medicaid",
+        "philadelphia-splash-utility-assistance",
+        "philadelphia-utility-emergency-services-fund",
+        "philadelphia-wage-tax-refund",
         "snap",
         "summer-ebt",
         "tanf",
         "wic"
       ],
-      "ruleCount": 372
+      "ruleCount": 375
+    },
+    {
+      "id": "federally_funded",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "fep_months_received",
@@ -2116,10 +1956,7 @@
         "saver-s-credit",
         "tax-credits"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "filerAge"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "filer_provided_over_half_support",
@@ -2150,10 +1987,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 15,
-      "aliases": [
-        "filingStatus"
-      ]
+      "ruleCount": 15
     },
     {
       "id": "fip_closure",
@@ -2196,6 +2030,14 @@
       "ruleCount": 1
     },
     {
+      "id": "formerFosterCareGroup",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "former_foster_care",
       "unit": "bool",
       "programs": [
@@ -2212,18 +2054,18 @@
       "ruleCount": 1
     },
     {
-      "id": "formerFosterCareGroup",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fphaEnrolled",
       "unit": "bool",
       "programs": [
         "lifeline"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "fplCents",
+      "unit": "cents",
+      "programs": [
+        "philadelphia-wage-tax-refund"
       ],
       "ruleCount": 1
     },
@@ -2264,24 +2106,13 @@
       "ruleCount": 1
     },
     {
-      "id": "fpl_150_pct_cents",
+      "id": "fpl_150_percent",
       "unit": "cents",
       "programs": [
         "liheap",
         "philadelphia-splash-utility-assistance"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "fpl150PctCents"
-      ]
-    },
-    {
-      "id": "fpl_150_percent",
-      "unit": "cents",
-      "programs": [
-        "liheap"
-      ],
-      "ruleCount": 10
+      "ruleCount": 12
     },
     {
       "id": "fpl_165_percent",
@@ -2292,20 +2123,13 @@
       "ruleCount": 1
     },
     {
-      "id": "fpl_175_pct_cents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-utility-emergency-services-fund"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fpl_175_percent",
       "unit": "cents",
       "programs": [
-        "liheap"
+        "liheap",
+        "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "fpl_195_percent",
@@ -2438,23 +2262,6 @@
       "ruleCount": 1
     },
     {
-      "id": "fplCents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "fplMonthlyCents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-splash-utility-assistance",
-        "philadelphia-utility-emergency-services-fund"
-      ],
-      "ruleCount": 2
-    },
-    {
       "id": "fuel_shortage",
       "unit": "bool",
       "programs": [
@@ -2477,10 +2284,7 @@
         "medicaid",
         "tax-credits"
       ],
-      "ruleCount": 12,
-      "aliases": [
-        "fullTimeStudent"
-      ]
+      "ruleCount": 12
     },
     {
       "id": "fvoWaiverActive",
@@ -2523,50 +2327,6 @@
       "ruleCount": 1
     },
     {
-      "id": "gross_annual_income_cents",
-      "unit": "cents",
-      "programs": [
-        "cook-county-senior-exemption",
-        "cook-county-senior-freeze",
-        "philadelphia-basic-systems-repair-program",
-        "philadelphia-property-tax-freeze",
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 6,
-      "aliases": [
-        "grossAnnualIncomeCents"
-      ]
-    },
-    {
-      "id": "gross_income",
-      "unit": "cents",
-      "programs": [
-        "liheap",
-        "medicaid",
-        "snap",
-        "ssi",
-        "tanf",
-        "tax-credits"
-      ],
-      "ruleCount": 46
-    },
-    {
-      "id": "gross_income_cents",
-      "unit": "cents",
-      "programs": [
-        "child-care-assistance-ccdf",
-        "liheap",
-        "philadelphia-basic-systems-repair-program",
-        "philadelphia-splash-utility-assistance",
-        "philadelphia-utility-emergency-services-fund",
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 21,
-      "aliases": [
-        "grossIncomeCents"
-      ]
-    },
-    {
       "id": "grossIncomeBelowExpedited",
       "unit": "bool",
       "programs": [
@@ -2575,22 +2335,54 @@
       "ruleCount": 1
     },
     {
-      "id": "grossMonthlyIncome",
+      "id": "gross_annual_income",
       "unit": "cents",
       "programs": [
-        "snap",
-        "tanf"
+        "cook-county-senior-exemption",
+        "cook-county-senior-freeze",
+        "philadelphia-basic-systems-repair-program",
+        "philadelphia-property-tax-freeze",
+        "philadelphia-wage-tax-refund",
+        "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 40
+      "ruleCount": 9
     },
     {
-      "id": "grossMonthlyIncomeCents",
+      "id": "gross_income",
       "unit": "cents",
       "programs": [
+        "child-care-assistance-ccdf",
+        "liheap",
+        "medicaid",
+        "philadelphia-basic-systems-repair-program",
         "philadelphia-splash-utility-assistance",
-        "philadelphia-utility-emergency-services-fund"
+        "philadelphia-utility-emergency-services-fund",
+        "philadelphia-wage-tax-refund",
+        "snap",
+        "ssi",
+        "tanf",
+        "tax-credits"
       ],
-      "ruleCount": 2
+      "ruleCount": 67
+    },
+    {
+      "id": "gross_monthly_income",
+      "unit": "cents",
+      "programs": [
+        "chicago-emergency-aid",
+        "chicago-utility-billing-relief",
+        "child-care-assistance-ccdf",
+        "chip",
+        "liheap",
+        "national-school-lunch-program",
+        "philadelphia-splash-utility-assistance",
+        "philadelphia-utility-emergency-services-fund",
+        "snap",
+        "summer-ebt",
+        "tanf",
+        "wic"
+      ],
+      "ruleCount": 301
     },
     {
       "id": "group_has_highest_income_standard",
@@ -2607,10 +2399,15 @@
         "chicago-citykey",
         "philadelphia-city-id"
       ],
-      "ruleCount": 3,
-      "aliases": [
-        "guardianConsentPresent"
-      ]
+      "ruleCount": 3
+    },
+    {
+      "id": "hardshipExemptionActive",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "hardship_determination",
@@ -2629,10 +2426,74 @@
       "ruleCount": 4
     },
     {
-      "id": "hardshipExemptionActive",
+      "id": "hasAdlImpairingDisability",
       "unit": "bool",
       "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "hasCertifiedDisability",
+      "unit": "count",
+      "programs": [
         "tanf"
+      ],
+      "ruleCount": 9
+    },
+    {
+      "id": "hasDisablingMentalDisorder",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "hasInfant",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "hasMedicalPersonnelStatementOfUnfitness",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "hasQualifyingDisability",
+      "unit": "bool",
+      "programs": [
+        "cook-county-disability-exemption"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "hasSeriousOrComplexMedicalCondition",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "hasSubstanceUseDisorder",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "hasWaterSewerAccount",
+      "unit": "bool",
+      "programs": [
+        "chicago-utility-billing-relief"
       ],
       "ruleCount": 1
     },
@@ -2746,10 +2607,7 @@
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "hasShutoffNotice"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "has_student_exemption",
@@ -2784,78 +2642,6 @@
       "ruleCount": 1
     },
     {
-      "id": "hasAdlImpairingDisability",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "hasCertifiedDisability",
-      "unit": "count",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 9
-    },
-    {
-      "id": "hasDisablingMentalDisorder",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "hasInfant",
-      "unit": "bool",
-      "programs": [
-        "wic"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hasMedicalPersonnelStatementOfUnfitness",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hasQualifyingDisability",
-      "unit": "bool",
-      "programs": [
-        "cook-county-disability-exemption"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hasSeriousOrComplexMedicalCondition",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "hasSubstanceUseDisorder",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "hasWaterSewerAccount",
-      "unit": "bool",
-      "programs": [
-        "chicago-utility-billing-relief"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "heat_termination_risk",
       "unit": "bool",
       "programs": [
@@ -2870,38 +2656,6 @@
         "snap"
       ],
       "ruleCount": 3
-    },
-    {
-      "id": "hh_has_adult",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hh_has_earned_income",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hh_has_elderly_or_disabled",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hh_has_member_subject_to_work_requirement",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "hh.all_adults_elderly_or_disabled",
@@ -2952,14 +2706,6 @@
       "ruleCount": 2
     },
     {
-      "id": "hh.countable_resources",
-      "unit": "cents",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "hh.entire_household_institutionalized_or_disqualified",
       "unit": "bool",
       "programs": [
@@ -3000,24 +2746,8 @@
       "ruleCount": 1
     },
     {
-      "id": "hh.has_earned_income",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "hh.in_asset_transfer_period",
       "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "hh.liquid_resources",
-      "unit": "cents",
       "programs": [
         "snap"
       ],
@@ -3096,6 +2826,38 @@
       "ruleCount": 1
     },
     {
+      "id": "hh_has_adult",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "hh_has_earned_income",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "hh_has_elderly_or_disabled",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "hh_has_member_subject_to_work_requirement",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "hiFamCountableMonths",
       "unit": "months",
       "programs": [
@@ -3150,6 +2912,22 @@
         "medicaid"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "householdCompositionUnchanged",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "householdHasElderly",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "household_has_sponsored_alien",
@@ -3221,14 +2999,6 @@
       "ruleCount": 8
     },
     {
-      "id": "household_monthly_magi_cents",
-      "unit": "cents",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "household_size",
       "unit": "count",
       "programs": [
@@ -3242,10 +3012,7 @@
         "summer-ebt",
         "wic"
       ],
-      "ruleCount": 25,
-      "aliases": [
-        "householdSize"
-      ]
+      "ruleCount": 25
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -3256,28 +3023,12 @@
       "ruleCount": 2
     },
     {
-      "id": "household_yearly_income_cents",
-      "unit": "cents",
-      "programs": [
-        "liheap"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "householdCompositionUnchanged",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "householdHasElderly",
-      "unit": "count",
+      "id": "idTanfCountableMonths",
+      "unit": "months",
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "identity_verified",
@@ -3286,14 +3037,6 @@
         "snap"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "idTanfCountableMonths",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "ievs_wage_match",
@@ -3318,6 +3061,38 @@
         "ssi"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "inDrugOrAlcoholTreatmentProgram",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "inEtProgram",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "inSnapHouseholdNotExemptFromWorkRequirement",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "inStableRecoveryFiveYearsOrMore",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "in_approved_training",
@@ -3520,6 +3295,22 @@
       "ruleCount": 1
     },
     {
+      "id": "incomeDiscrepancyPercent",
+      "unit": "percent",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "incomeVerificationPassed",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "income_eligible",
       "unit": "bool",
       "programs": [
@@ -3544,22 +3335,6 @@
       "ruleCount": 1
     },
     {
-      "id": "incomeDiscrepancyPercent",
-      "unit": "percent",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "incomeVerificationPassed",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "independent_reviewer",
       "unit": "bool",
       "programs": [
@@ -3578,22 +3353,6 @@
     },
     {
       "id": "individual_facts_disputed",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "inDrugOrAlcoholTreatmentProgram",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "inEtProgram",
       "unit": "bool",
       "programs": [
         "snap"
@@ -3641,22 +3400,6 @@
       "ruleCount": 1
     },
     {
-      "id": "inSnapHouseholdNotExemptFromWorkRequirement",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "inStableRecoveryFiveYearsOrMore",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
       "id": "insured",
       "unit": "bool",
       "programs": [
@@ -3679,153 +3422,7 @@
         "earned-income-tax-credit",
         "tax-credits"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "investmentIncome"
-      ]
-    },
-    {
-      "id": "investment_income_cents",
-      "unit": "cents",
-      "programs": [
-        "earned-income-tax-credit"
-      ],
-      "ruleCount": 2,
-      "aliases": [
-        "investmentIncomeCents"
-      ]
-    },
-    {
-      "id": "is_abawd",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_blind",
-      "unit": "bool",
-      "programs": [
-        "ssi"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_disabled",
-      "unit": "bool",
-      "programs": [
-        "snap",
-        "ssi"
-      ],
-      "ruleCount": 10
-    },
-    {
-      "id": "is_foreign_student",
-      "unit": "bool",
-      "programs": [
-        "volunteer-income-tax-assistance"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_migrant_farmworker",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_ojt_earnings",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_phl_resident",
-      "unit": "bool",
-      "programs": [
-        "philadelphia-city-id",
-        "philadelphia-splash-utility-assistance",
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "is_pregnant",
-      "unit": "bool",
-      "programs": [
-        "medicaid",
-        "snap",
-        "tanf"
-      ],
-      "ruleCount": 73,
-      "aliases": [
-        "isPregnant"
-      ]
-    },
-    {
-      "id": "is_primary_residence",
-      "unit": "bool",
-      "programs": [
-        "cook-county-disability-exemption",
-        "cook-county-homeowner-exemption",
-        "cook-county-senior-exemption",
-        "cook-county-senior-freeze",
-        "philadelphia-basic-systems-repair-program",
-        "philadelphia-longtime-owner-occupants-program",
-        "philadelphia-property-tax-freeze"
-      ],
-      "ruleCount": 13,
-      "aliases": [
-        "isPrimaryResidence"
-      ]
-    },
-    {
-      "id": "is_public_assistance_payment",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_puerto_rico_return",
-      "unit": "bool",
-      "programs": [
-        "volunteer-income-tax-assistance"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_pwd_account_holder",
-      "unit": "bool",
-      "programs": [
-        "philadelphia-splash-utility-assistance"
-      ],
-      "ruleCount": 2,
-      "aliases": [
-        "isPwdAccountHolder"
-      ]
-    },
-    {
-      "id": "is_quality_reviewer",
-      "unit": "bool",
-      "programs": [
-        "volunteer-income-tax-assistance"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "is_uninsured",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
+      "ruleCount": 4
     },
     {
       "id": "isBlindOrDisabled",
@@ -3931,6 +3528,130 @@
     },
     {
       "id": "isVeteranRated100PercentTotal",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_abawd",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_blind",
+      "unit": "bool",
+      "programs": [
+        "ssi"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_disabled",
+      "unit": "bool",
+      "programs": [
+        "snap",
+        "ssi"
+      ],
+      "ruleCount": 10
+    },
+    {
+      "id": "is_foreign_student",
+      "unit": "bool",
+      "programs": [
+        "volunteer-income-tax-assistance"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_migrant_farmworker",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_ojt_earnings",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_phl_resident",
+      "unit": "bool",
+      "programs": [
+        "philadelphia-city-id",
+        "philadelphia-splash-utility-assistance",
+        "philadelphia-wage-tax-refund"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "is_pregnant",
+      "unit": "bool",
+      "programs": [
+        "medicaid",
+        "snap",
+        "tanf",
+        "wic"
+      ],
+      "ruleCount": 74
+    },
+    {
+      "id": "is_primary_residence",
+      "unit": "bool",
+      "programs": [
+        "cook-county-disability-exemption",
+        "cook-county-homeowner-exemption",
+        "cook-county-senior-exemption",
+        "cook-county-senior-freeze",
+        "philadelphia-basic-systems-repair-program",
+        "philadelphia-longtime-owner-occupants-program",
+        "philadelphia-property-tax-freeze"
+      ],
+      "ruleCount": 13
+    },
+    {
+      "id": "is_public_assistance_payment",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_puerto_rico_return",
+      "unit": "bool",
+      "programs": [
+        "volunteer-income-tax-assistance"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_pwd_account_holder",
+      "unit": "bool",
+      "programs": [
+        "philadelphia-splash-utility-assistance"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "is_quality_reviewer",
+      "unit": "bool",
+      "programs": [
+        "volunteer-income-tax-assistance"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "is_uninsured",
       "unit": "bool",
       "programs": [
         "medicaid"
@@ -4317,6 +4038,14 @@
       "ruleCount": 1
     },
     {
+      "id": "liquidResourcesBelowExpedited",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "liquid_assets",
       "unit": "cents",
       "programs": [
@@ -4330,15 +4059,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
-    },
-    {
-      "id": "liquidResourcesBelowExpedited",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "lives_in_alaska",
@@ -5037,26 +4758,7 @@
         "chip",
         "medicaid"
       ],
-      "ruleCount": 82,
-      "aliases": [
-        "magiIncome"
-      ]
-    },
-    {
-      "id": "magiAnnualCents",
-      "unit": "cents",
-      "programs": [
-        "cross-program-enrollment"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "magiMonthlyIncome",
-      "unit": "cents",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 60
+      "ruleCount": 143
     },
     {
       "id": "marketplaceEligible",
@@ -5091,6 +4793,14 @@
       "ruleCount": 1
     },
     {
+      "id": "marriedFilingJointly",
+      "unit": "bool",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "married_at_year_end",
       "unit": "bool",
       "programs": [
@@ -5103,14 +4813,6 @@
       "unit": "code",
       "programs": [
         "tax-credits"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "marriedFilingJointly",
-      "unit": "bool",
-      "programs": [
-        "earned-income-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -5137,6 +4839,40 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "medicaidEnrolled",
+      "unit": "bool",
+      "programs": [
+        "chip",
+        "lifeline",
+        "wic"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "medicaidWorkHoursCurrentMonth",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "medicaidWorkRequirementEnabled",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "medicaidWorkRequirementExempt",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "medicaid_adult_expansion_eligible",
@@ -6139,39 +5875,6 @@
       "ruleCount": 1
     },
     {
-      "id": "medicaidEnrolled",
-      "unit": "bool",
-      "programs": [
-        "lifeline",
-        "wic"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "medicaidWorkHoursCurrentMonth",
-      "unit": "count",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "medicaidWorkRequirementEnabled",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "medicaidWorkRequirementExempt",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "medical",
       "unit": "cents",
       "programs": [
@@ -6210,10 +5913,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 10,
-      "aliases": [
-        "medicallyFrail"
-      ]
+      "ruleCount": 10
     },
     {
       "id": "medically_needy_income_level",
@@ -6232,14 +5932,6 @@
       "ruleCount": 8
     },
     {
-      "id": "meets_relationship_test",
-      "unit": "bool",
-      "programs": [
-        "tax-credits"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "meetsAbawdDefinition",
       "unit": "bool",
       "programs": [
@@ -6252,6 +5944,14 @@
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "meets_relationship_test",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -6312,15 +6012,6 @@
       "ruleCount": 1
     },
     {
-      "id": "monthly_income_dollars",
-      "unit": "count",
-      "programs": [
-        "chip",
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
       "id": "monthlyEarnedIncome",
       "unit": "cents",
       "programs": [
@@ -6329,28 +6020,13 @@
       "ruleCount": 5
     },
     {
-      "id": "monthlyGrossIncome",
-      "unit": "cents",
+      "id": "monthly_income_dollars",
+      "unit": "count",
       "programs": [
-        "chicago-emergency-aid",
-        "chicago-utility-billing-relief",
-        "child-care-assistance-ccdf",
         "chip",
-        "liheap",
-        "snap",
-        "summer-ebt",
-        "tanf",
-        "wic"
+        "medicaid"
       ],
-      "ruleCount": 254
-    },
-    {
-      "id": "monthlyNetIncome",
-      "unit": "cents",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 27
+      "ruleCount": 2
     },
     {
       "id": "months_alive",
@@ -6409,12 +6085,12 @@
       "ruleCount": 5
     },
     {
-      "id": "netMonthlyIncome",
+      "id": "net_monthly_income",
       "unit": "cents",
       "programs": [
         "snap"
       ],
-      "ruleCount": 20
+      "ruleCount": 47
     },
     {
       "id": "nhFamilyAssistCountableMonths",
@@ -6524,6 +6200,14 @@
       "ruleCount": 1
     },
     {
+      "id": "numberOfQualifyingChildren",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "number_of_dependents",
       "unit": "count",
       "programs": [
@@ -6538,14 +6222,6 @@
         "tax-credits"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "numberOfQualifyingChildren",
-      "unit": "count",
-      "programs": [
-        "child-tax-credit"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "nutritionalRiskVerified",
@@ -6588,18 +6264,18 @@
       "ruleCount": 1
     },
     {
-      "id": "oh_tanf_income_limit",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "ohSnapAssetTestApplies",
       "unit": "count",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "oh_tanf_income_limit",
+      "unit": "cents",
+      "programs": [
+        "tanf"
       ],
       "ruleCount": 1
     },
@@ -6652,14 +6328,6 @@
       "ruleCount": 1
     },
     {
-      "id": "owf_months_in_window",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "owfAdultBenefitCents",
       "unit": "cents",
       "programs": [
@@ -6708,18 +6376,10 @@
       "ruleCount": 1
     },
     {
-      "id": "pa_tanf_income_limit",
-      "unit": "cents",
+      "id": "owf_months_in_window",
+      "unit": "months",
       "programs": [
         "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "pa_taxable_income_cents",
-      "unit": "cents",
-      "programs": [
-        "tax-pa40"
       ],
       "ruleCount": 1
     },
@@ -6744,6 +6404,22 @@
       "unit": "months",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "pa_tanf_income_limit",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "pa_taxable_income_cents",
+      "unit": "cents",
+      "programs": [
+        "tax-pa40"
       ],
       "ruleCount": 1
     },
@@ -6820,18 +6496,18 @@
       "ruleCount": 1
     },
     {
-      "id": "payment_to_supplier",
-      "unit": "bool",
-      "programs": [
-        "liheap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "paymentStandard",
       "unit": "cents",
       "programs": [
         "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "payment_to_supplier",
+      "unit": "bool",
+      "programs": [
+        "liheap"
       ],
       "ruleCount": 1
     },
@@ -7037,6 +6713,23 @@
       "ruleCount": 2
     },
     {
+      "id": "qualifiedDependentCareExpenses",
+      "unit": "cents",
+      "programs": [
+        "child-and-dependent-care-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifiedEducationExpenses",
+      "unit": "cents",
+      "programs": [
+        "american-opportunity-tax-credit",
+        "lifetime-learning-credit"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "qualified_alien",
       "unit": "bool",
       "programs": [
@@ -7056,21 +6749,20 @@
       "ruleCount": 1
     },
     {
-      "id": "qualifiedDependentCareExpenses",
+      "id": "qualifyingChildrenCount",
+      "unit": "count",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifyingExpenses",
       "unit": "cents",
       "programs": [
         "child-and-dependent-care-credit"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "qualifiedEducationExpenses",
-      "unit": "cents",
-      "programs": [
-        "american-opportunity-tax-credit",
-        "lifetime-learning-credit"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "qualifying_child_count",
@@ -7113,18 +6805,10 @@
       "ruleCount": 1
     },
     {
-      "id": "qualifyingChildrenCount",
-      "unit": "count",
+      "id": "receivesDisabilityBenefits",
+      "unit": "bool",
       "programs": [
-        "earned-income-tax-credit"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "qualifyingExpenses",
-      "unit": "cents",
-      "programs": [
-        "child-and-dependent-care-credit"
+        "snap"
       ],
       "ruleCount": 1
     },
@@ -7166,10 +6850,7 @@
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "receivesSnapTanfSsi"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "receives_tanf",
@@ -7178,14 +6859,6 @@
         "wic"
       ],
       "ruleCount": 2
-    },
-    {
-      "id": "receivesDisabilityBenefits",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "receivingSsiInNonPassThroughState",
@@ -7423,15 +7096,6 @@
       "ruleCount": 1
     },
     {
-      "id": "resourceCents",
-      "unit": "cents",
-      "programs": [
-        "snap",
-        "ssi"
-      ],
-      "ruleCount": 33
-    },
-    {
       "id": "resources",
       "unit": "cents",
       "programs": [
@@ -7465,18 +7129,18 @@
       "ruleCount": 2
     },
     {
-      "id": "school_attendance",
-      "unit": "bool",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "schoolAgeChildrenCount",
       "unit": "bool",
       "programs": [
         "national-school-lunch-program"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "school_attendance",
+      "unit": "bool",
+      "programs": [
+        "tanf"
       ],
       "ruleCount": 1
     },
@@ -7545,22 +7209,6 @@
       "ruleCount": 12
     },
     {
-      "id": "smi_60_percent",
-      "unit": "cents",
-      "programs": [
-        "liheap"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "smi60PctCents",
-      "unit": "cents",
-      "programs": [
-        "liheap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "smi85PctCents",
       "unit": "cents",
       "programs": [
@@ -7569,7 +7217,15 @@
       "ruleCount": 1
     },
     {
-      "id": "smiMonthlyCents",
+      "id": "smi_60_percent",
+      "unit": "cents",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "smi_monthly",
       "unit": "cents",
       "programs": [
         "liheap"
@@ -7583,6 +7239,18 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "snapEnrolled",
+      "unit": "bool",
+      "programs": [
+        "chip",
+        "lifeline",
+        "national-school-lunch-program",
+        "summer-ebt",
+        "wic"
+      ],
+      "ruleCount": 5
     },
     {
       "id": "snap_abawd_eligible",
@@ -8457,17 +8125,6 @@
       "ruleCount": 1
     },
     {
-      "id": "snapEnrolled",
-      "unit": "bool",
-      "programs": [
-        "lifeline",
-        "national-school-lunch-program",
-        "summer-ebt",
-        "wic"
-      ],
-      "ruleCount": 4
-    },
-    {
       "id": "spouse_has_ssn_meeting_section_32_m_on_return",
       "unit": "bool",
       "programs": [
@@ -8482,6 +8139,15 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "ssiEnrolled",
+      "unit": "bool",
+      "programs": [
+        "chip",
+        "lifeline"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "ssi_adjusted_benefit",
@@ -8652,66 +8318,10 @@
       "ruleCount": 1
     },
     {
-      "id": "ssiEnrolled",
-      "unit": "bool",
-      "programs": [
-        "lifeline"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "stable_income",
       "unit": "bool",
       "programs": [
         "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "state_disregard_amount",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "state_drug_felony_opt_out",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "state_elects_age_21_for_full_time_students",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "state_exemption_rate",
-      "unit": "percent",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "state_medicaid_agency",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "state_requires_immunization",
-      "unit": "bool",
-      "programs": [
-        "tanf"
       ],
       "ruleCount": 1
     },
@@ -8764,16 +8374,56 @@
       "ruleCount": 1
     },
     {
-      "id": "statutoryBlindnessMet",
-      "unit": "bool",
+      "id": "state_disregard_amount",
+      "unit": "cents",
       "programs": [
-        "ssi"
+        "tanf"
       ],
       "ruleCount": 1
     },
     {
-      "id": "student_exclusion",
-      "unit": "cents",
+      "id": "state_drug_felony_opt_out",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "state_elects_age_21_for_full_time_students",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "state_exemption_rate",
+      "unit": "percent",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "state_medicaid_agency",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "state_requires_immunization",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "statutoryBlindnessMet",
+      "unit": "bool",
       "programs": [
         "ssi"
       ],
@@ -8784,6 +8434,14 @@
       "unit": "bool",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "student_exclusion",
+      "unit": "cents",
+      "programs": [
+        "ssi"
       ],
       "ruleCount": 1
     },
@@ -8866,6 +8524,88 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "tanfAdultSanctioned",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanfAdultShareCents",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanfAssetTestApplies",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanfEnrolled",
+      "unit": "bool",
+      "programs": [
+        "national-school-lunch-program",
+        "summer-ebt",
+        "wic"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "tanfGrantCents",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanfMaxBenefitCents",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "tanfMonthlyCents",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "tanfPaymentStandard",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 46
+    },
+    {
+      "id": "tanfSanctionApplied",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "tanfSanctionDurationMonths",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "tanf_ak_categorical_eligible",
@@ -9001,10 +8741,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 35,
-      "aliases": [
-        "tanfCountableMonths"
-      ]
+      "ruleCount": 35
     },
     {
       "id": "tanf_dc_income_eligible",
@@ -9903,88 +9640,6 @@
       "ruleCount": 1
     },
     {
-      "id": "tanfAdultSanctioned",
-      "unit": "count",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "tanfAdultShareCents",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "tanfAssetTestApplies",
-      "unit": "count",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "tanfEnrolled",
-      "unit": "bool",
-      "programs": [
-        "national-school-lunch-program",
-        "summer-ebt",
-        "wic"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "tanfGrantCents",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "tanfMaxBenefitCents",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "tanfMonthlyCents",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "tanfPaymentStandard",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 46
-    },
-    {
-      "id": "tanfSanctionApplied",
-      "unit": "count",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 2
-    },
-    {
-      "id": "tanfSanctionDurationMonths",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "tax_liability",
       "unit": "cents",
       "programs": [
@@ -10018,6 +9673,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tcaCountableMonths",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "tca_months_received",
       "unit": "months",
       "programs": [
@@ -10030,14 +9693,6 @@
       "unit": "bool",
       "programs": [
         "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "tcaCountableMonths",
-      "unit": "months",
-      "programs": [
-        "tanf"
       ],
       "ruleCount": 1
     },
@@ -10090,6 +9745,14 @@
       "ruleCount": 2
     },
     {
+      "id": "totalTanfMonthsReceived",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "total_income",
       "unit": "cents",
       "programs": [
@@ -10120,14 +9783,6 @@
         "tanf"
       ],
       "ruleCount": 6
-    },
-    {
-      "id": "totalTanfMonthsReceived",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "training_allowance_under_wia",
@@ -10186,20 +9841,20 @@
       "ruleCount": 1
     },
     {
-      "id": "tx_tanf_income_limit",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "txEidPhase",
       "unit": "count",
       "programs": [
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "tx_tanf_income_limit",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "under_19_under_parental_control",
@@ -10294,10 +9949,7 @@
       "programs": [
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 2,
-      "aliases": [
-        "utilityServiceTerminated"
-      ]
+      "ruleCount": 2
     },
     {
       "id": "utility_shutoff_pending",
@@ -10312,6 +9964,46 @@
       "unit": "bool",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "v.C_completion_decimal",
+      "unit": "percent",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "v.S1_overpayment_std_error",
+      "unit": "percent",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "v.S2_underpayment_std_error",
+      "unit": "percent",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "v.X1_state_full_sample_avg_overissued",
+      "unit": "cents",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "v.X2_state_full_sample_avg_underissued",
+      "unit": "cents",
+      "programs": [
+        "snap"
       ],
       "ruleCount": 1
     },
@@ -10442,14 +10134,6 @@
         "snap"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "v.C_completion_decimal",
-      "unit": "percent",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "v.cap_causes",
@@ -11268,22 +10952,6 @@
       "ruleCount": 1
     },
     {
-      "id": "v.S1_overpayment_std_error",
-      "unit": "percent",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "v.S2_underpayment_std_error",
-      "unit": "percent",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "v.sample_completion_pct",
       "unit": "percent",
       "programs": [
@@ -11484,23 +11152,7 @@
       "ruleCount": 1
     },
     {
-      "id": "v.X1_state_full_sample_avg_overissued",
-      "unit": "cents",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "v.x1_state_rereview_avg_overissued",
-      "unit": "cents",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "v.X2_state_full_sample_avg_underissued",
       "unit": "cents",
       "programs": [
         "snap"
@@ -11709,23 +11361,20 @@
       "ruleCount": 2
     },
     {
-      "id": "wage_tax_paid_cents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 2,
-      "aliases": [
-        "wageTaxPaidCents"
-      ]
-    },
-    {
       "id": "waHhIsTwoParentFt",
       "unit": "count",
       "programs": [
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "wage_tax_paid_cents",
+      "unit": "cents",
+      "programs": [
+        "philadelphia-wage-tax-refund"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "was_spouse_during_year",
@@ -11742,6 +11391,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "wicIncomeEligible",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 6
     },
     {
       "id": "wic_adjunct_eligible",
@@ -11792,14 +11449,6 @@
       "ruleCount": 1
     },
     {
-      "id": "wicIncomeEligible",
-      "unit": "bool",
-      "programs": [
-        "wic"
-      ],
-      "ruleCount": 6
-    },
-    {
       "id": "wics_wage_match",
       "unit": "bool",
       "programs": [
@@ -11817,39 +11466,6 @@
     },
     {
       "id": "withheld_under_273_11_k",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "work_hours",
-      "unit": "count",
-      "programs": [
-        "snap",
-        "tanf"
-      ],
-      "ruleCount": 24
-    },
-    {
-      "id": "work_hours_monthly",
-      "unit": "count",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 9
-    },
-    {
-      "id": "work_registered",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 3
-    },
-    {
-      "id": "work_study_funded_under_heas",
       "unit": "bool",
       "programs": [
         "snap"
@@ -11927,6 +11543,39 @@
         "tanf"
       ],
       "ruleCount": 18
+    },
+    {
+      "id": "work_hours",
+      "unit": "count",
+      "programs": [
+        "snap",
+        "tanf"
+      ],
+      "ruleCount": 24
+    },
+    {
+      "id": "work_hours_monthly",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 9
+    },
+    {
+      "id": "work_registered",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "work_study_funded_under_heas",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "written_request",
@@ -12317,30 +11966,27 @@
       "ruleCount": 1
     },
     {
+      "id": "yearsAtResidence",
+      "unit": "count",
+      "programs": [
+        "cook-county-senior-freeze"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "years_owned",
       "unit": "count",
       "programs": [
         "philadelphia-basic-systems-repair-program",
         "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 4,
-      "aliases": [
-        "yearsOwned"
-      ]
+      "ruleCount": 4
     },
     {
       "id": "years_since_entry",
       "unit": "count",
       "programs": [
         "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "yearsAtResidence",
-      "unit": "count",
-      "programs": [
-        "cook-county-senior-freeze"
       ],
       "ruleCount": 1
     },

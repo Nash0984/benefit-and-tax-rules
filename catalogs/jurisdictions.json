@@ -39,7 +39,7 @@
     },
     {
       "id": "AR",
-      "ruleCount": 48,
+      "ruleCount": 49,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -916,7 +916,7 @@
     },
     {
       "id": "US",
-      "ruleCount": 2525,
+      "ruleCount": 2530,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",

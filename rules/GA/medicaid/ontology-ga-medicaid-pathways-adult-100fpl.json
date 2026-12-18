@@ -17,11 +17,11 @@
       "unit": "count"
     },
     {
-      "fact": "federalPovertyLevel",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "magiMonthlyIncome",
+      "fact": "magi_income",
       "unit": "cents"
     },
     {
@@ -56,7 +56,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "magiMonthlyIncome"
+                              "fact": "magi_income"
                             },
                             100
                           ]
@@ -65,7 +65,7 @@
                           "op": "mul",
                           "args": [
                             {
-                              "fact": "federalPovertyLevel"
+                              "fact": "federal_poverty_level"
                             },
                             100
                           ]

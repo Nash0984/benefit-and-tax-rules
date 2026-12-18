@@ -11,39 +11,15 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "child_is_school_aged",
-      "unit": "bool"
-    },
-    {
       "fact": "child_enrolled_in_nslp_or_sbp_participating_school",
       "unit": "bool"
     },
     {
-      "fact": "household_member_receives_snap",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_fdpir",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_tanf_assistance",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_medicaid",
-      "unit": "bool"
-    },
-    {
-      "fact": "summer_ebt_agency_approved_to_use_medicaid",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_another_means_tested_program_approved_by_the_secretary",
-      "unit": "bool"
-    },
-    {
       "fact": "child_is_foster_child",
+      "unit": "bool"
+    },
+    {
+      "fact": "child_is_head_start_child",
       "unit": "bool"
     },
     {
@@ -59,12 +35,32 @@
       "unit": "bool"
     },
     {
-      "fact": "child_is_head_start_child",
+      "fact": "child_is_school_aged",
       "unit": "bool"
     },
     {
-      "fact": "family_monthly_gross_income_cents",
+      "fact": "gross_monthly_income",
       "unit": "cents"
+    },
+    {
+      "fact": "household_member_receives_another_means_tested_program_approved_by_the_secretary",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_fdpir",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_snap",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
     },
     {
       "fact": "household_size",
@@ -76,6 +72,10 @@
     },
     {
       "fact": "lives_in_hawaii",
+      "unit": "bool"
+    },
+    {
+      "fact": "summer_ebt_agency_approved_to_use_medicaid",
       "unit": "bool"
     }
   ],
@@ -261,7 +261,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 900000,
+        "gross_monthly_income": 900000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -285,7 +285,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 900000,
+        "gross_monthly_income": 900000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -309,7 +309,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 508800,
+        "gross_monthly_income": 508800,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -333,7 +333,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 508900,
+        "gross_monthly_income": 508900,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -357,7 +357,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 508800,
+        "gross_monthly_income": 508800,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -381,7 +381,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 636000,
+        "gross_monthly_income": 636000,
         "household_size": 4,
         "lives_in_alaska": true,
         "lives_in_hawaii": false,
@@ -405,7 +405,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 585200,
+        "gross_monthly_income": 585200,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": true,
@@ -429,7 +429,7 @@
         "child_is_migrant_child": false,
         "child_is_runaway_child": false,
         "child_is_head_start_child": false,
-        "family_monthly_gross_income_cents": 900000,
+        "gross_monthly_income": 900000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": true,

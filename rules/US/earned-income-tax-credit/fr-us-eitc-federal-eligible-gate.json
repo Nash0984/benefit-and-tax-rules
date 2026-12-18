@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "earned_income_cents",
+      "fact": "adjusted_gross_income",
       "unit": "cents"
     },
     {
-      "fact": "agi_cents",
+      "fact": "earned_income",
       "unit": "cents"
     },
     {
@@ -29,7 +29,7 @@
       "unit": "bool"
     },
     {
-      "fact": "investment_income_cents",
+      "fact": "investment_income",
       "unit": "cents"
     }
   ],
@@ -48,7 +48,7 @@
               "op": "gt",
               "args": [
                 {
-                  "fact": "earned_income_cents"
+                  "fact": "earned_income"
                 },
                 0
               ]
@@ -57,7 +57,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "agi_cents"
+                  "fact": "adjusted_gross_income"
                 },
                 {
                   "fact": "eitc_agi_phaseout_cents"
@@ -71,7 +71,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investment_income_cents"
+                  "fact": "investment_income"
                 },
                 {
                   "ref": "register.eitc-investment-cap-cents.default.us"
@@ -100,11 +100,11 @@
       "name": "fr_us_eitc_federal_eligible_gate passes when requirements are met",
       "on": "2026-03-01",
       "facts": {
-        "earned_income_cents": 2500000,
-        "agi_cents": 2500000,
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
         "eitc_agi_phaseout_cents": 5600000,
         "has_valid_ssn": true,
-        "investment_income_cents": 100000
+        "investment_income": 100000
       },
       "expect": true
     },
@@ -112,11 +112,11 @@
       "name": "Investment income above the TY2026 limit fails the imported gate",
       "on": "2026-03-01",
       "facts": {
-        "earned_income_cents": 2500000,
-        "agi_cents": 2500000,
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
         "eitc_agi_phaseout_cents": 5600000,
         "has_valid_ssn": true,
-        "investment_income_cents": 1220001
+        "investment_income": 1220001
       },
       "expect": false
     },
@@ -124,11 +124,11 @@
       "name": "$12,000 investment income fails on the last day of TY2025",
       "on": "2025-12-31",
       "facts": {
-        "earned_income_cents": 2500000,
-        "agi_cents": 2500000,
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
         "eitc_agi_phaseout_cents": 5600000,
         "has_valid_ssn": true,
-        "investment_income_cents": 1200000
+        "investment_income": 1200000
       },
       "expect": false
     },
@@ -136,11 +136,11 @@
       "name": "$12,000 investment income passes the investment condition on the first day of TY2026",
       "on": "2026-01-01",
       "facts": {
-        "earned_income_cents": 2500000,
-        "agi_cents": 2500000,
+        "earned_income": 2500000,
+        "adjusted_gross_income": 2500000,
         "eitc_agi_phaseout_cents": 5600000,
         "has_valid_ssn": true,
-        "investment_income_cents": 1200000
+        "investment_income": 1200000
       },
       "expect": true
     }

@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "annualGrossIncomeCents",
+      "fact": "ami50PctCents",
       "unit": "cents"
     },
     {
-      "fact": "ami50PctCents",
+      "fact": "gross_annual_income",
       "unit": "cents"
     }
   ],
@@ -32,7 +32,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "annualGrossIncomeCents"
+              "fact": "gross_annual_income"
             },
             {
               "fact": "ami50PctCents"
@@ -58,7 +58,7 @@
       "name": "fr_us_hcv_housing_voucher_eligible_gate passes when requirements are met",
       "on": "2026-03-01",
       "facts": {
-        "annualGrossIncomeCents": 4200000,
+        "gross_annual_income": 4200000,
         "ami50PctCents": 4500000
       },
       "expect": true
@@ -67,7 +67,7 @@
       "name": "fr_us_hcv_housing_voucher_eligible_gate fails when a requirement is violated",
       "on": "2026-03-01",
       "facts": {
-        "annualGrossIncomeCents": 4600000,
+        "gross_annual_income": 4600000,
         "ami50PctCents": 4500000
       },
       "expect": false

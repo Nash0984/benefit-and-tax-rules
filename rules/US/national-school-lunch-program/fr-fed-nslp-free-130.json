@@ -14,11 +14,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "annualFederalPovertyLevel",
+      "fact": "annual_federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "annualHouseholdIncome",
+      "fact": "annual_household_income",
       "unit": "cents"
     }
   ],
@@ -37,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "annualHouseholdIncome"
+                  "fact": "annual_household_income"
                 }
               ]
             },
@@ -46,7 +46,7 @@
               "args": [
                 130,
                 {
-                  "fact": "annualFederalPovertyLevel"
+                  "fact": "annual_federal_poverty_level"
                 }
               ]
             }

@@ -14,11 +14,11 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "monthlyGrossIncome",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "federalPovertyLevel",
+      "fact": "gross_monthly_income",
       "unit": "cents"
     }
   ],
@@ -37,7 +37,7 @@
               "args": [
                 100,
                 {
-                  "fact": "monthlyGrossIncome"
+                  "fact": "gross_monthly_income"
                 }
               ]
             },
@@ -46,7 +46,7 @@
               "args": [
                 185,
                 {
-                  "fact": "federalPovertyLevel"
+                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -71,8 +71,8 @@
       "name": "PR WIC passes at 185% FPL",
       "on": "2026-03-01",
       "facts": {
-        "monthlyGrossIncome": 370000,
-        "federalPovertyLevel": 200000
+        "gross_monthly_income": 370000,
+        "federal_poverty_level": 200000
       },
       "expect": true
     },
@@ -80,8 +80,8 @@
       "name": "PR WIC fails above 185% FPL",
       "on": "2026-03-01",
       "facts": {
-        "monthlyGrossIncome": 370100,
-        "federalPovertyLevel": 200000
+        "gross_monthly_income": 370100,
+        "federal_poverty_level": 200000
       },
       "expect": false
     }

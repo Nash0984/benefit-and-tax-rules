@@ -15,11 +15,11 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "adjustedGrossIncomeCents",
+      "fact": "adjusted_gross_income",
       "unit": "cents"
     },
     {
-      "fact": "investment_income_cents",
+      "fact": "investment_income",
       "unit": "cents"
     },
     {
@@ -55,7 +55,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "adjustedGrossIncomeCents"
+                  "fact": "adjusted_gross_income"
                 },
                 {
                   "op": "if",
@@ -87,7 +87,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investment_income_cents"
+                  "fact": "investment_income"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -152,7 +152,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "adjustedGrossIncomeCents"
+                  "fact": "adjusted_gross_income"
                 },
                 {
                   "op": "if",
@@ -184,7 +184,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investment_income_cents"
+                  "fact": "investment_income"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -249,7 +249,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "adjustedGrossIncomeCents"
+                  "fact": "adjusted_gross_income"
                 },
                 {
                   "op": "if",
@@ -281,7 +281,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investment_income_cents"
+                  "fact": "investment_income"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -346,7 +346,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "adjustedGrossIncomeCents"
+                  "fact": "adjusted_gross_income"
                 },
                 {
                   "op": "if",
@@ -378,7 +378,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investment_income_cents"
+                  "fact": "investment_income"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"
@@ -443,7 +443,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "adjustedGrossIncomeCents"
+                  "fact": "adjusted_gross_income"
                 },
                 {
                   "op": "if",
@@ -475,7 +475,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "investment_income_cents"
+                  "fact": "investment_income"
                 },
                 {
                   "ref": "federal.eitc.investment-income-limit"

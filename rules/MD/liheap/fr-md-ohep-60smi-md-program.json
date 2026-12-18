@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "gross_income_cents",
+      "fact": "gross_income",
       "unit": "cents"
     },
     {
-      "fact": "smiMonthlyCents",
+      "fact": "smi_monthly",
       "unit": "cents"
     }
   ],
@@ -36,7 +36,7 @@
               "args": [
                 100,
                 {
-                  "fact": "gross_income_cents"
+                  "fact": "gross_income"
                 }
               ]
             },
@@ -45,7 +45,7 @@
               "args": [
                 60,
                 {
-                  "fact": "smiMonthlyCents"
+                  "fact": "smi_monthly"
                 }
               ]
             }

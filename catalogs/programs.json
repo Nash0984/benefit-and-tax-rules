@@ -196,7 +196,7 @@
     },
     {
       "id": "chip",
-      "ruleCount": 110,
+      "ruleCount": 112,
       "jurisdictions": [
         "AK",
         "AL",
@@ -586,7 +586,7 @@
     },
     {
       "id": "lifeline",
-      "ruleCount": 22,
+      "ruleCount": 23,
       "jurisdictions": [
         "US"
       ]
@@ -1142,7 +1142,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 860,
+      "ruleCount": 861,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1311,7 +1311,7 @@
     },
     {
       "id": "wic",
-      "ruleCount": 115,
+      "ruleCount": 117,
       "jurisdictions": [
         "AK",
         "AL",

@@ -260,7 +260,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       return verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts });
     },
     /** Caseload policy-impact microsimulation comparing baseline rules against temporary overrides. */
-    simulateCaseload({ rules, households, overrides = {}, on, incomeFact = 'monthlyGrossIncome' } = {}) {
+    simulateCaseload({ rules, households, overrides = {}, on, incomeFact = 'gross_monthly_income' } = {}) {
       const d = day(on);
       try {
         return { ...runCaseload(book, { rules, households, overrides, day: d, incomeFact }), notice: FACTS_NOTICE };
@@ -274,7 +274,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
     },
     /** Income-sweep benefits-cliff and Effective Marginal Tax Rate (EMTR) microsimulation. */
-    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'monthlyGrossIncome', incomeFactPeriods, minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null } = {}) {
+    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'gross_monthly_income', incomeFactPeriods, minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null } = {}) {
       const d = day(on);
       try {
         return { ...runIncomeSweep(book, { rules, baseFacts, incomeFact, incomeFactPeriods, minIncome, maxIncome, step, day: d, overrides, areaMedianIncome }), notice: FACTS_NOTICE };

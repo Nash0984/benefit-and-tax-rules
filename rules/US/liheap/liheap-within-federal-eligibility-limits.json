@@ -11,31 +11,11 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "household_yearly_income_cents",
+      "fact": "annual_household_income",
       "unit": "cents"
     },
     {
-      "fact": "household_size",
-      "unit": "count"
-    },
-    {
-      "fact": "lives_in_alaska",
-      "unit": "bool"
-    },
-    {
-      "fact": "lives_in_hawaii",
-      "unit": "bool"
-    },
-    {
-      "fact": "jurisdiction_code",
-      "unit": "code"
-    },
-    {
-      "fact": "household_member_receives_tanf_assistance",
-      "unit": "bool"
-    },
-    {
-      "fact": "household_member_receives_ssi",
+      "fact": "household_member_receives_needs_based_veterans_payment",
       "unit": "bool"
     },
     {
@@ -43,11 +23,31 @@
       "unit": "bool"
     },
     {
-      "fact": "household_member_receives_needs_based_veterans_payment",
+      "fact": "household_member_receives_ssi",
       "unit": "bool"
     },
     {
+      "fact": "household_member_receives_tanf_assistance",
+      "unit": "bool"
+    },
+    {
+      "fact": "household_size",
+      "unit": "count"
+    },
+    {
       "fact": "household_ssi_link_excluded_by_8624_i",
+      "unit": "bool"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    },
+    {
+      "fact": "lives_in_alaska",
+      "unit": "bool"
+    },
+    {
+      "fact": "lives_in_hawaii",
       "unit": "bool"
     }
   ],
@@ -111,7 +111,7 @@
       "name": "Pennsylvania, 4 people, $77,809, no benefits: within",
       "on": "2026-12-31",
       "facts": {
-        "household_yearly_income_cents": 7780900,
+        "annual_household_income": 7780900,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -128,7 +128,7 @@
       "name": "Pennsylvania, 4 people, $90,000, no benefits: outside",
       "on": "2026-12-31",
       "facts": {
-        "household_yearly_income_cents": 9000000,
+        "annual_household_income": 9000000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,
@@ -145,7 +145,7 @@
       "name": "Pennsylvania, 4 people, $90,000 with a member on SSI: within",
       "on": "2026-12-31",
       "facts": {
-        "household_yearly_income_cents": 9000000,
+        "annual_household_income": 9000000,
         "household_size": 4,
         "lives_in_alaska": false,
         "lives_in_hawaii": false,

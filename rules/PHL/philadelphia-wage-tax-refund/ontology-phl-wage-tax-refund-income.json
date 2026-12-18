@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "federal_poverty_level_cents",
+      "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "gross_income_cents",
+      "fact": "gross_income",
       "unit": "cents"
     },
     {
@@ -56,10 +56,10 @@
                       "op": "le",
                       "args": [
                         {
-                          "fact": "gross_income_cents"
+                          "fact": "gross_income"
                         },
                         {
-                          "fact": "federal_poverty_level_cents"
+                          "fact": "federal_poverty_level"
                         }
                       ]
                     },

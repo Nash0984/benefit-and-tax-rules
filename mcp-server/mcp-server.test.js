@@ -141,7 +141,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
     program: 'child-care-assistance-ccdf',
     jurisdiction: 'United States',
     on: '2026-12-15',
-    facts: { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
+    facts: { child_age: 10, gross_income: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
   });
   assert.equal(programDecision.isError, false);
   assert.equal(programDecision.structuredContent.status, 'resolved');
@@ -154,7 +154,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
   const traced = call('trace_rule', { id: TEST, facts: FACTS, on: '2026-12-11' });
   assert.equal(traced.isError, false);
   assert.ok(Array.isArray(traced.structuredContent.trace));
-  const verified = call('verify_rule_z3', { id: 'fr-al-snap-gross-income-130fpl', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 }, on: '2026-03-01' });
+  const verified = call('verify_rule_z3', { id: 'fr-al-snap-gross-income-130fpl', facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 }, on: '2026-03-01' });
   assert.equal(verified.isError, false);
   assert.equal(verified.structuredContent.solver.uniqueness, 'unsat');
   const gated = call('verify_explanation', { explanation: 'Denied under 130% FPL.', verification: verified.structuredContent });
@@ -162,7 +162,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
   assert.equal(gated.structuredContent.allowed, true);
   const simCase = call('simulate_caseload', {
     rules: ['fr-al-snap-gross-income-130fpl'],
-    households: [{ weight: 5, facts: { monthlyGrossIncome: 200000, federalPovertyLevel: 150000 } }],
+    households: [{ weight: 5, facts: { gross_monthly_income: 200000, federal_poverty_level: 150000 } }],
     overrides: { 'fr-al-snap-gross-income-130fpl': { value: true } },
     on: '2026-03-01',
   });
@@ -170,8 +170,8 @@ test('mcp server: tools return text and structured content, and refuse with a re
   assert.equal(simCase.structuredContent.summary.newlyEligible, 5);
   const simSweep = call('simulate_income_sweep', {
     rules: ['fr-al-snap-gross-income-130fpl'],
-    baseFacts: { federalPovertyLevel: 150000 },
-    incomeFactPeriods: { monthlyGrossIncome: 'month' },
+    baseFacts: { federal_poverty_level: 150000 },
+    incomeFactPeriods: { gross_monthly_income: 'month' },
     minIncome: 150000,
     maxIncome: 250000,
     step: 50000,
@@ -179,7 +179,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
   });
   assert.equal(simSweep.isError, false);
   assert.equal(simSweep.structuredContent.cliffs.length, 1);
-  assert.deepEqual(simSweep.structuredContent.incomeFactPeriods, { monthlyGrossIncome: 'month' });
+  assert.deepEqual(simSweep.structuredContent.incomeFactPeriods, { gross_monthly_income: 'month' });
   const refused = call('get_rule', { id: 'no.such.rule' });
   assert.equal(refused.isError, true);
   assert.match(refused.content[0].text, /unknown_rule/);

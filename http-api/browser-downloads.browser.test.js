@@ -132,7 +132,7 @@ test('browser downloads every Income Sweep step and cliff row and preserves the 
       const response = await simulationResponse;
       assert.equal(response.status(), 200);
       const result = await response.json();
-      assert.deepEqual(result.incomeFactPeriods, { monthlyGrossIncome: 'month' });
+      assert.deepEqual(result.incomeFactPeriods, { gross_monthly_income: 'month' });
       await page.getByRole('heading', { name: 'Results across income levels' }).waitFor();
 
       const csv = parseCsv(await downloadFrom(page, 'csv', `income-sweep-${result.day}.csv`));

@@ -11,28 +11,16 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "family_monthly_gross_income_cents",
+      "fact": "embryos_or_fetuses_in_utero_in_family",
+      "unit": "count"
+    },
+    {
+      "fact": "gross_monthly_income",
       "unit": "cents"
     },
     {
       "fact": "household_size",
       "unit": "count"
-    },
-    {
-      "fact": "embryos_or_fetuses_in_utero_in_family",
-      "unit": "count"
-    },
-    {
-      "fact": "x_is_pregnant",
-      "unit": "bool"
-    },
-    {
-      "fact": "x_is_family_member_of_pregnant_woman_and_increase_used",
-      "unit": "bool"
-    },
-    {
-      "fact": "x_waives_family_size_increase",
-      "unit": "bool"
     },
     {
       "fact": "lives_in_alaska",
@@ -47,11 +35,11 @@
       "unit": "bool"
     },
     {
-      "fact": "x_certified_or_presumptively_eligible_for_tanf",
+      "fact": "x_certified_or_presumptively_eligible_for_medicaid",
       "unit": "bool"
     },
     {
-      "fact": "x_certified_or_presumptively_eligible_for_medicaid",
+      "fact": "x_certified_or_presumptively_eligible_for_tanf",
       "unit": "bool"
     },
     {
@@ -60,6 +48,18 @@
     },
     {
       "fact": "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_is_family_member_of_pregnant_woman_and_increase_used",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_is_pregnant",
+      "unit": "bool"
+    },
+    {
+      "fact": "x_waives_family_size_increase",
       "unit": "bool"
     }
   ],
@@ -80,7 +80,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "family_monthly_gross_income_cents"
+                  "fact": "gross_monthly_income"
                 },
                 {
                   "ref": "wic.monthly-income-eligibility-guideline-for-family-size"
@@ -161,7 +161,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": false,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 421200
+        "gross_monthly_income": 421200
       },
       "expect": true
     },
@@ -181,7 +181,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": false,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 421201
+        "gross_monthly_income": 421201
       },
       "expect": false
     },
@@ -201,7 +201,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": true,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 600000
+        "gross_monthly_income": 600000
       },
       "expect": true
     },
@@ -221,7 +221,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": false,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 400000
+        "gross_monthly_income": 400000
       },
       "expect": true
     },
@@ -241,7 +241,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": false,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 400000
+        "gross_monthly_income": 400000
       },
       "expect": false
     },
@@ -261,7 +261,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": false,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 636000
+        "gross_monthly_income": 636000
       },
       "expect": true
     },
@@ -281,7 +281,7 @@
         "x_certified_or_presumptively_eligible_for_medicaid": false,
         "x_family_certified_eligible_for_tanf": false,
         "x_family_pregnant_woman_or_infant_certified_eligible_for_medicaid": false,
-        "family_monthly_gross_income_cents": 383900
+        "gross_monthly_income": 383900
       },
       "expect": false
     }

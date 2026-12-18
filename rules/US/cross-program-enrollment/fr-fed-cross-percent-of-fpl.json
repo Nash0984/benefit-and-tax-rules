@@ -13,11 +13,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "annualFplCents",
+      "fact": "annual_federal_poverty_level",
       "unit": "cents"
     },
     {
-      "fact": "magiAnnualCents",
+      "fact": "annual_magi",
       "unit": "cents"
     },
     {
@@ -46,12 +46,12 @@
                   "args": [
                     100,
                     {
-                      "fact": "magiAnnualCents"
+                      "fact": "annual_magi"
                     }
                   ]
                 },
                 {
-                  "fact": "annualFplCents"
+                  "fact": "annual_federal_poverty_level"
                 }
               ]
             }

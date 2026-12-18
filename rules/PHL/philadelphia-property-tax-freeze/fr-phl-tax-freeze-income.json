@@ -13,7 +13,7 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "gross_annual_income_cents",
+      "fact": "gross_annual_income",
       "unit": "cents"
     }
   ],
@@ -28,7 +28,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "gross_annual_income_cents"
+              "fact": "gross_annual_income"
             },
             3350000
           ]

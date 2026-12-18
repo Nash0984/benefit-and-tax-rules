@@ -14,7 +14,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "countableIncomePercentOfFPL",
+      "fact": "countable_income_fpl_percent",
       "unit": "percent"
     },
     {
@@ -46,7 +46,7 @@
               "op": "le",
               "args": [
                 {
-                  "fact": "countableIncomePercentOfFPL"
+                  "fact": "countable_income_fpl_percent"
                 },
                 {
                   "ref": "chip.ga.income-limit-percent.peachcare-children"

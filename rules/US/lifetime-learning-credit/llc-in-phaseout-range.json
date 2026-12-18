@@ -15,7 +15,7 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "annualMAGI",
+      "fact": "annual_magi",
       "unit": "cents"
     },
     {
@@ -79,7 +79,7 @@
               "op": "gt",
               "args": [
                 {
-                  "fact": "annualMAGI"
+                  "fact": "annual_magi"
                 },
                 {
                   "op": "if",
@@ -107,7 +107,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "annualMAGI"
+                  "fact": "annual_magi"
                 },
                 {
                   "op": "if",
@@ -221,7 +221,7 @@
               "op": "gt",
               "args": [
                 {
-                  "fact": "annualMAGI"
+                  "fact": "annual_magi"
                 },
                 {
                   "op": "if",
@@ -249,7 +249,7 @@
               "op": "lt",
               "args": [
                 {
-                  "fact": "annualMAGI"
+                  "fact": "annual_magi"
                 },
                 {
                   "op": "if",

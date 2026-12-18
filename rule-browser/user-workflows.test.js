@@ -320,7 +320,7 @@ test('browser verification results distinguish rule limits, fact problems, unpro
         name: 'fact problem',
         reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
         status: 'unresolved',
-        result: { missingFacts: ['monthlyGrossIncome'] },
+        result: { missingFacts: ['gross_monthly_income'] },
         text: /Fact problem:.*review or correct/u,
         notText: /try again later/u,
       },
@@ -349,15 +349,15 @@ test('browser verification results distinguish rule limits, fact problems, unpro
       }, 'boolean', (value) => value ? 'Yes' : 'No');
       assert.match(view.textContent, category.text, `${category.name} has its own explanation`);
       assert.doesNotMatch(view.textContent, category.notText, `${category.name} is not mislabeled`);
-      if (category.result?.missingFacts) assert.match(view.textContent, /monthlyGrossIncome/u);
+      if (category.result?.missingFacts) assert.match(view.textContent, /gross_monthly_income/u);
     }
 
     const factRequestError = renderVerificationRequestError({
       status: 422,
-      body: { error: { code: 'rule_refused', missingFacts: ['monthlyGrossIncome'] } },
+      body: { error: { code: 'rule_refused', missingFacts: ['gross_monthly_income'] } },
     });
     assert.match(factRequestError.textContent, /Fact problem/u);
-    assert.match(factRequestError.textContent, /Facts to supply or review: monthlyGrossIncome/u);
+    assert.match(factRequestError.textContent, /Facts to supply or review: gross_monthly_income/u);
     assert.doesNotMatch(factRequestError.textContent, /checker.*unavailable|try again later/u);
 
     const checkerRequestError = renderVerificationRequestError(new TypeError('network issue'));
@@ -595,9 +595,9 @@ test('Workflow 4 (Specialist policy analyst): run Income Sweep and Caseload Impa
     const sweep = await postJson(base, '/v1/microsimulation/income-sweep', {
       on: day,
       rules: [ruleId],
-      baseFacts: { federalPovertyLevel: 150000 },
-      incomeFact: 'monthlyGrossIncome',
-      incomeFactPeriods: { monthlyGrossIncome: 'month' },
+      baseFacts: { federal_poverty_level: 150000 },
+      incomeFact: 'gross_monthly_income',
+      incomeFactPeriods: { gross_monthly_income: 'month' },
       minIncome: 100000,
       maxIncome: 260000,
       step: 20000,
@@ -612,13 +612,13 @@ test('Workflow 4 (Specialist policy analyst): run Income Sweep and Caseload Impa
       on: day,
       rules: [ruleId],
       overrides: {},
-      incomeFact: 'monthlyGrossIncome',
+      incomeFact: 'gross_monthly_income',
       households: [
-        { id: 'hh-1', weight: 10, facts: { monthlyGrossIncome: 140000, federalPovertyLevel: 150000 } },
-        { id: 'hh-2', weight: 15, facts: { monthlyGrossIncome: 185000, federalPovertyLevel: 150000 } },
-        { id: 'hh-3', weight: 20, facts: { monthlyGrossIncome: 210000, federalPovertyLevel: 150000 } },
-        { id: 'hh-4', weight: 12, facts: { monthlyGrossIncome: 245000, federalPovertyLevel: 150000 } },
-        { id: 'hh-5', weight: 8, facts: { monthlyGrossIncome: 300000, federalPovertyLevel: 150000 } },
+        { id: 'hh-1', weight: 10, facts: { gross_monthly_income: 140000, federal_poverty_level: 150000 } },
+        { id: 'hh-2', weight: 15, facts: { gross_monthly_income: 185000, federal_poverty_level: 150000 } },
+        { id: 'hh-3', weight: 20, facts: { gross_monthly_income: 210000, federal_poverty_level: 150000 } },
+        { id: 'hh-4', weight: 12, facts: { gross_monthly_income: 245000, federal_poverty_level: 150000 } },
+        { id: 'hh-5', weight: 8, facts: { gross_monthly_income: 300000, federal_poverty_level: 150000 } },
       ],
     });
     assert.equal(caseload.weightedHouseholds, 65);

@@ -30,12 +30,12 @@ function buildDemoBook() {
   return new RuleBook([
     makeRule('demo.cap', { value: 200000 }),
     makeRule('demo.benefit', {
-      // $500/mo benefit if monthlyGrossIncome <= demo.cap, else $0 (hard cliff!)
+      // $500/mo benefit if gross_monthly_income <= demo.cap, else $0 (hard cliff!)
       logic: {
         expr: {
           op: 'if',
           args: [
-            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] },
+            { op: 'le', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.cap' }] },
             50000,
             0,
           ],
@@ -43,11 +43,11 @@ function buildDemoBook() {
       },
     }),
     makeRule('demo.tax', {
-      logic: { expr: { op: 'pct', of: { fact: 'monthlyGrossIncome' }, rate: 10, mode: 'floor' } },
+      logic: { expr: { op: 'pct', of: { fact: 'gross_monthly_income' }, rate: 10, mode: 'floor' } },
     }, { program: 'income_tax' }),
     makeRule('demo.eligible', {
       unit: 'bool',
-      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] } },
+      logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.cap' }] } },
     }),
   ]);
 }
@@ -55,9 +55,9 @@ function buildDemoBook() {
 test('simulateCaseload computes weighted transitions, fiscal impact, deciles, and disclosure without mutating rules', () => {
   const book = buildDemoBook();
   const households = [
-    { id: 'hh1', weight: 10, facts: { monthlyGrossIncome: 150000 } }, // eligible before & after
-    { id: 'hh2', weight: 20, facts: { monthlyGrossIncome: 220000 } }, // newly eligible under reform (cap 250000)
-    { id: 'hh3', weight: 5, facts: { monthlyGrossIncome: 300000 } },  // ineligible before & after
+    { id: 'hh1', weight: 10, facts: { gross_monthly_income: 150000 } }, // eligible before & after
+    { id: 'hh2', weight: 20, facts: { gross_monthly_income: 220000 } }, // newly eligible under reform (cap 250000)
+    { id: 'hh3', weight: 5, facts: { gross_monthly_income: 300000 } },  // ineligible before & after
   ];
   const res = simulateCaseload(book, {
     rules: ['demo.benefit'],
@@ -94,7 +94,7 @@ test('simulateCaseload counts a household once when multiple selected rules make
   const res = simulateCaseload(buildDemoBook(), {
     rules: ['demo.benefit', 'demo.eligible'],
     households: [
-      { id: 'hh1', weight: 7, facts: { monthlyGrossIncome: 220000 } },
+      { id: 'hh1', weight: 7, facts: { gross_monthly_income: 220000 } },
     ],
     overrides: { 'demo.cap': 250000 },
     day: '2026-03-01',
@@ -119,7 +119,7 @@ test('simulateCaseload keeps aggregate eligibility stable when one selected rule
         expr: {
           op: 'if',
           args: [
-            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] },
+            { op: 'le', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.cap' }] },
             50000,
             0,
           ],
@@ -127,14 +127,14 @@ test('simulateCaseload keeps aggregate eligibility stable when one selected rule
       },
     }),
     makeRule('demo.transitional', {
-      logic: { expr: { op: 'gt', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.cap' }] } },
+      logic: { expr: { op: 'gt', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.cap' }] } },
     }, { unit: 'bool' }),
   ]);
 
   const res = simulateCaseload(book, {
     rules: ['demo.benefit', { id: 'demo.transitional', role: 'eligibility' }],
     households: [
-      { id: 'hh1', weight: 9, facts: { monthlyGrossIncome: 150000 } },
+      { id: 'hh1', weight: 9, facts: { gross_monthly_income: 150000 } },
     ],
     overrides: { 'demo.cap': 100000 },
     day: '2026-03-01',
@@ -155,8 +155,8 @@ test('simulateCaseload returns distinct fiscal totals for multiple benefit and t
   const res = simulateCaseload(buildDemoBook(), {
     rules: ['demo.benefit', { id: 'demo.tax', role: 'tax' }],
     households: [
-      { id: 'hh1', weight: 1, facts: { monthlyGrossIncome: 150000 } },
-      { id: 'hh2', weight: 1, facts: { monthlyGrossIncome: 180000 } },
+      { id: 'hh1', weight: 1, facts: { gross_monthly_income: 150000 } },
+      { id: 'hh2', weight: 1, facts: { gross_monthly_income: 180000 } },
     ],
     overrides: { 'demo.cap': 210000 },
     day: '2026-03-01',
@@ -174,8 +174,8 @@ test('simulateCaseload counts nonzero tax outcomes while preserving signed fisca
   const res = simulateCaseload(buildDemoBook(), {
     rules: ['demo.benefit', { id: 'demo.tax', role: 'tax' }, { id: 'demo.eligible', role: 'eligibility' }],
     households: [
-      { id: 'benefit-eligible', facts: { monthlyGrossIncome: 150000 } },
-      { id: 'tax-only-eligible', facts: { monthlyGrossIncome: 300000 } },
+      { id: 'benefit-eligible', facts: { gross_monthly_income: 150000 } },
+      { id: 'tax-only-eligible', facts: { gross_monthly_income: 300000 } },
     ],
     overrides: { 'demo.tax': 0 },
     day: '2026-03-01',
@@ -206,7 +206,7 @@ test('simulateCaseload rounds fractional household weights to three decimals in 
         expr: {
           op: 'if',
           args: [
-            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.lowCap' }] },
+            { op: 'le', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.lowCap' }] },
             50000,
             0,
           ],
@@ -218,7 +218,7 @@ test('simulateCaseload rounds fractional household weights to three decimals in 
         expr: {
           op: 'if',
           args: [
-            { op: 'ge', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.highFloor' }] },
+            { op: 'ge', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.highFloor' }] },
             40000,
             0,
           ],
@@ -230,12 +230,12 @@ test('simulateCaseload rounds fractional household weights to three decimals in 
   const res = simulateCaseload(book, {
     rules: ['demo.lowBenefit', 'demo.highBenefit'],
     households: [
-      { id: 'gain1', weight: 0.1, facts: { monthlyGrossIncome: 180000 } },
-      { id: 'gain2', weight: 0.2, facts: { monthlyGrossIncome: 190000 } },
-      { id: 'lose1', weight: 0.1, facts: { monthlyGrossIncome: 320000 } },
-      { id: 'lose2', weight: 0.2, facts: { monthlyGrossIncome: 350000 } },
-      { id: 'same1', weight: 0.1, facts: { monthlyGrossIncome: 250000 } },
-      { id: 'same2', weight: 0.2, facts: { monthlyGrossIncome: 260000 } },
+      { id: 'gain1', weight: 0.1, facts: { gross_monthly_income: 180000 } },
+      { id: 'gain2', weight: 0.2, facts: { gross_monthly_income: 190000 } },
+      { id: 'lose1', weight: 0.1, facts: { gross_monthly_income: 320000 } },
+      { id: 'lose2', weight: 0.2, facts: { gross_monthly_income: 350000 } },
+      { id: 'same1', weight: 0.1, facts: { gross_monthly_income: 250000 } },
+      { id: 'same2', weight: 0.2, facts: { gross_monthly_income: 260000 } },
     ],
     overrides: { 'demo.lowCap': 200000, 'demo.highFloor': 400000 },
     day: '2026-03-01',
@@ -294,7 +294,7 @@ test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual
   ];
   const incomeFactPeriods = {
     earned: 'month',
-    monthlyGrossIncome: 'month',
+    gross_monthly_income: 'month',
     pa_taxable_income_cents: 'year',
   };
   const baseFacts = {
@@ -302,7 +302,7 @@ test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual
     child: 0,
     depcare: 0,
     ed: false,
-    federalPovertyLevel: 200000,
+    federal_poverty_level: 200000,
     hh: 2,
     homeless: false,
     homeless_actual: 0,
@@ -316,7 +316,7 @@ test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual
   const sweepArgs = {
     rules,
     baseFacts,
-    incomeFact: 'monthlyGrossIncome',
+    incomeFact: 'gross_monthly_income',
     incomeFactPeriods,
     minIncome: 0,
     maxIncome: 400000,
@@ -356,7 +356,7 @@ test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual
     facts: {
       ...baseFacts,
       earned: income,
-      monthlyGrossIncome: income,
+      gross_monthly_income: income,
       pa_taxable_income_cents: income * 12,
     },
   }));
@@ -365,7 +365,7 @@ test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual
     households,
     overrides: { 'pa.income-tax.flat-rate': 4.07 },
     day,
-    incomeFact: 'monthlyGrossIncome',
+    incomeFact: 'gross_monthly_income',
   });
   assert.equal(caseload.fiscalImpact.baselineMonthlyCents, 37280);
   assert.equal(caseload.fiscalImpact.reformMonthlyCents, 31280);
@@ -385,12 +385,12 @@ test('simulateCaseload converts annual benefit and tax rules into monthly and an
   const book = new RuleBook([
     makeRule('demo.annual_cap', { value: 200000 }),
     makeRule('demo.annual_benefit', {
-      // $1,200/yr ($100/mo) benefit if monthlyGrossIncome <= demo.annual_cap, else $0
+      // $1,200/yr ($100/mo) benefit if gross_monthly_income <= demo.annual_cap, else $0
       logic: {
         expr: {
           op: 'if',
           args: [
-            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.annual_cap' }] },
+            { op: 'le', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.annual_cap' }] },
             120000,
             0,
           ],
@@ -406,9 +406,9 @@ test('simulateCaseload converts annual benefit and tax rules into monthly and an
   const res = simulateCaseload(book, {
     rules: ['demo.annual_benefit', 'demo.annual_tax'],
     households: [
-      { id: 'hh1', weight: 10, facts: { monthlyGrossIncome: 150000 } }, // benefit + tax before & after
-      { id: 'hh2', weight: 5, facts: { monthlyGrossIncome: 220000 } },  // gains annual benefit under reform
-      { id: 'hh3', weight: 2, facts: { monthlyGrossIncome: 300000 } },  // tax only before & after
+      { id: 'hh1', weight: 10, facts: { gross_monthly_income: 150000 } }, // benefit + tax before & after
+      { id: 'hh2', weight: 5, facts: { gross_monthly_income: 220000 } },  // gains annual benefit under reform
+      { id: 'hh3', weight: 2, facts: { gross_monthly_income: 300000 } },  // tax only before & after
     ],
     overrides: { 'demo.annual_cap': 250000, 'demo.annual_tax': 36000 }, // tax rises to $360/yr ($30/mo)
     day: '2026-03-01',
@@ -472,7 +472,7 @@ test('simulateCaseload rounds non-divisible annual rule amounts to whole monthly
       { id: 'demo.monthly_as_annual', period: 'year' },
     ],
     households: [
-      { id: 'hh1', weight: 3, facts: { monthlyGrossIncome: 150000 } },
+      { id: 'hh1', weight: 3, facts: { gross_monthly_income: 150000 } },
     ],
     overrides: { 'demo.annual_credit': 100006 }, // $1,000.06/yr -> 8334c/mo
     day: '2026-03-01',
@@ -507,7 +507,7 @@ test('simulateCaseload keeps per-rule deltaMonthlyCents aligned with baseline an
   const res = simulateCaseload(book, {
     rules: ['demo.fractional_benefit'],
     households: [
-      { id: 'hh1', weight: 1.5, facts: { monthlyGrossIncome: 100000 } },
+      { id: 'hh1', weight: 1.5, facts: { gross_monthly_income: 100000 } },
     ],
     overrides: { 'demo.fractional_benefit': 2 },
     day: '2026-03-01',
@@ -525,12 +525,12 @@ test('simulateIncomeSweep converts annual benefit and tax rules to monthly cents
   const book = new RuleBook([
     makeRule('demo.annual_cap', { value: 200000 }),
     makeRule('demo.annual_benefit', {
-      // $6,000/yr ($500/mo) benefit if monthlyGrossIncome <= demo.annual_cap, else $0
+      // $6,000/yr ($500/mo) benefit if gross_monthly_income <= demo.annual_cap, else $0
       logic: {
         expr: {
           op: 'if',
           args: [
-            { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, { ref: 'demo.annual_cap' }] },
+            { op: 'le', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.annual_cap' }] },
             600000,
             0,
           ],
@@ -593,10 +593,10 @@ test('microsimulation rejects unsupported record periods instead of coercing the
     makeRule('demo.tax_quarter', { value: 5000 }, { program: 'income_tax', period: 'quarter' }),
     makeRule('demo.benefit_missing_period', { value: 10000 }, { period: undefined }),
     makeRule('demo.elig_week', {
-      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, 200000] } },
+      logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, 200000] } },
     }, { unit: 'bool', period: 'week' }),
     makeRule('demo.elig_none', {
-      logic: { expr: { op: 'le', args: [{ fact: 'monthlyGrossIncome' }, 200000] } },
+      logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, 200000] } },
     }, { unit: 'bool', period: 'none' }),
   ];
   const book = new RuleBook(rules);
@@ -604,7 +604,7 @@ test('microsimulation rejects unsupported record periods instead of coercing the
   for (const period of unsupportedPeriods) {
     const id = `demo.benefit_${period}`;
     assert.throws(
-      () => simulateCaseload(book, { rules: [id], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+      () => simulateCaseload(book, { rules: [id], households: [{ facts: { gross_monthly_income: 150000 } }], day: '2026-03-01' }),
       (err) => err instanceof SimulationError && err.message.includes(`unsupported period ${JSON.stringify(period)}`),
     );
     assert.throws(
@@ -614,30 +614,30 @@ test('microsimulation rejects unsupported record periods instead of coercing the
   }
 
   assert.throws(
-    () => simulateCaseload(book, { rules: ['demo.tax_quarter'], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    () => simulateCaseload(book, { rules: ['demo.tax_quarter'], households: [{ facts: { gross_monthly_income: 150000 } }], day: '2026-03-01' }),
     (err) => err instanceof SimulationError && err.message.includes('unsupported period "quarter"'),
   );
   assert.throws(
-    () => simulateCaseload(book, { rules: ['demo.benefit_missing_period'], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    () => simulateCaseload(book, { rules: ['demo.benefit_missing_period'], households: [{ facts: { gross_monthly_income: 150000 } }], day: '2026-03-01' }),
     (err) => err instanceof SimulationError && err.message.includes('unsupported period undefined'),
   );
   assert.throws(
-    () => simulateCaseload(book, { rules: ['demo.elig_week'], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    () => simulateCaseload(book, { rules: ['demo.elig_week'], households: [{ facts: { gross_monthly_income: 150000 } }], day: '2026-03-01' }),
     (err) => err instanceof SimulationError && err.message.includes('unsupported period "week"'),
   );
   assert.throws(
-    () => simulateCaseload(book, { rules: [{ id: 'demo.benefit_none', period: 'none' }], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    () => simulateCaseload(book, { rules: [{ id: 'demo.benefit_none', period: 'none' }], households: [{ facts: { gross_monthly_income: 150000 } }], day: '2026-03-01' }),
     SimulationError,
   );
   assert.throws(
-    () => simulateCaseload(book, { rules: [{ id: 'demo.benefit_none', period: null }], households: [{ facts: { monthlyGrossIncome: 150000 } }], day: '2026-03-01' }),
+    () => simulateCaseload(book, { rules: [{ id: 'demo.benefit_none', period: null }], households: [{ facts: { gross_monthly_income: 150000 } }], day: '2026-03-01' }),
     SimulationError,
   );
 
   // Explicit month/year override still allows simulating a monetary rule whose record has period: 'none'.
   const overridden = simulateCaseload(book, {
     rules: [{ id: 'demo.benefit_none', period: 'month' }],
-    households: [{ facts: { monthlyGrossIncome: 150000 } }],
+    households: [{ facts: { gross_monthly_income: 150000 } }],
     day: '2026-03-01',
   });
   assert.equal(overridden.byRule[0].period, 'month');
@@ -646,7 +646,7 @@ test('microsimulation rejects unsupported record periods instead of coercing the
   // Eligibility rules with period: 'none' remain supported and keep period: 'none' without coercing to 'month'.
   const eligCaseload = simulateCaseload(book, {
     rules: ['demo.elig_none'],
-    households: [{ facts: { monthlyGrossIncome: 150000 } }],
+    households: [{ facts: { gross_monthly_income: 150000 } }],
     day: '2026-03-01',
   });
   assert.equal(eligCaseload.byRule[0].period, 'none');
@@ -670,6 +670,6 @@ test('microsimulation rejects invalid inputs cleanly', () => {
   assert.throws(() => simulateCaseload(book, { rules: ['demo.benefit'], households: [{ weight: -1, facts: {} }], day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 100, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 0, maxIncome: 100000, step: 1, day: '2026-03-01' }), SimulationError);
-  assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { monthlyGrossIncome: 'week' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
+  assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { gross_monthly_income: 'week' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { anotherFact: 'month' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
 });

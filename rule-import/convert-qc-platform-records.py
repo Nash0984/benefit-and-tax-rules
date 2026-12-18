@@ -210,7 +210,14 @@ def load_catalog_facts(facts_path: Path, valid_units: set[str]) -> tuple[dict[st
     for entry in entries:
         fid = entry['id']
         unit = entry['unit']
-        for alias in entry.get('aliases') or []:
+        candidates = list(entry.get('aliases') or [])
+        if '_' in fid:
+            parts = [p for p in fid.split('_') if p]
+            if len(parts) > 1:
+                camel = parts[0] + ''.join(p[:1].upper() + p[1:] for p in parts[1:])
+                if camel != fid:
+                    candidates.append(camel)
+        for alias in candidates:
             if not isinstance(alias, str) or not alias or alias in by_id:
                 continue
             if alias in alias_to_id and alias_to_id[alias] != fid:

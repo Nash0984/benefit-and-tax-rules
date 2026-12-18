@@ -14,7 +14,7 @@
   "period": "month",
   "inputs": [
     {
-      "fact": "countable_income_cents",
+      "fact": "countable_income",
       "unit": "cents"
     },
     {
@@ -55,7 +55,7 @@
                       "args": [
                         141500,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -70,7 +70,7 @@
                       "args": [
                         94300,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -130,7 +130,7 @@
                       "args": [
                         145000,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -145,7 +145,7 @@
                       "args": [
                         96700,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -204,7 +204,7 @@
                       "args": [
                         149100,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }
@@ -219,7 +219,7 @@
                       "args": [
                         99400,
                         {
-                          "fact": "countable_income_cents"
+                          "fact": "countable_income"
                         }
                       ]
                     }

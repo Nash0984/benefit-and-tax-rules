@@ -76,7 +76,7 @@ test('program decisions: partial results carry missing facts, trace, release, so
   assert.equal(missing.decisionStatus, 'partial');
   assert.equal(missing.coverage, 'partial');
   assert.equal(missing.result, null);
-  assert.deepEqual(missing.requiredFacts, ['child_age_years', 'gross_income_cents', 'has_qualifying_activity', 'smi85PctCents']);
+  assert.deepEqual(missing.requiredFacts, ['child_age', 'gross_income', 'has_qualifying_activity', 'smi85PctCents']);
   assert.deepEqual(missing.trace, []);
   assert.equal(missing.effectiveDate, '2025-10-01');
   assert.ok(missing.release.version);
@@ -87,7 +87,7 @@ test('program decisions: partial results carry missing facts, trace, release, so
     program: 'child-care-assistance-ccdf',
     jurisdiction: 'united states',
     on: '2026-12-15',
-    facts: { child_age_years: 10, grossIncomeCents: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
+    facts: { child_age: 10, gross_income: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
   });
   assert.equal(resolved.status, 'resolved');
   assert.deepEqual(resolved.result, { value: true, unit: 'bool', period: 'none' });

@@ -13,7 +13,7 @@
   "period": "year",
   "inputs": [
     {
-      "fact": "annualHouseholdIncomeCents",
+      "fact": "annual_household_income",
       "unit": "cents"
     }
   ],
@@ -28,7 +28,7 @@
           "op": "le",
           "args": [
             {
-              "fact": "annualHouseholdIncomeCents"
+              "fact": "annual_household_income"
             },
             6500000
           ]

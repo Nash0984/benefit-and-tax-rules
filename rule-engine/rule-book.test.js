@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { RuleBook, RuleError, FACT_ALIASES, isIsoDate } from './rule-book.js';
+import { RuleBook, RuleError, isIsoDate } from './rule-book.js';
 import {
   compileRuleClosure,
   compileRuleToSmtLib,
@@ -312,7 +312,7 @@ test('neurosymbolic Z3 runtime verifies a real repository rule end-to-end', () =
   const book = new RuleBook(readRuleFiles().map((f) => f.rule));
   const res = solveRuleWithZ3(book, 'fr-al-snap-gross-income-130fpl', {
     day: '2026-03-01',
-    facts: { monthlyGrossIncome: 190000, federalPovertyLevel: 150000 },
+    facts: { gross_monthly_income: 190000, federal_poverty_level: 150000 },
   });
   assert.equal(res.status, 'resolved');
   assert.equal(res.value, true);
@@ -326,8 +326,8 @@ test('typed { value, unit, period } facts succeed on real SNAP, Medicaid, WIC, L
 
   // SNAP (unit validation on fr-al-snap-gross-income-130fpl + period validation on month-period ontology.ak-snap-net-income-100fpl)
   const snapFacts = {
-    monthlyGrossIncome: { value: 190000, unit: 'cents', period: 'month' },
-    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    gross_monthly_income: { value: 190000, unit: 'cents', period: 'month' },
+    federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
   };
   assert.equal(book.value('fr-al-snap-gross-income-130fpl', snapFacts, day), true);
   const snapZ3 = solveRuleWithZ3(book, 'fr-al-snap-gross-income-130fpl', { day, facts: snapFacts });
@@ -335,75 +335,75 @@ test('typed { value, unit, period } facts succeed on real SNAP, Medicaid, WIC, L
   assert.equal(snapZ3.value, true);
   assert.throws(
     () => book.value('fr-al-snap-gross-income-130fpl', {
-      monthlyGrossIncome: { value: 190000, unit: 'count', period: 'month' },
-      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+      gross_monthly_income: { value: 190000, unit: 'count', period: 'month' },
+      federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
   );
   assert.equal(book.value('ontology.ak-snap-net-income-100fpl', {
-    netMonthlyIncome: { value: 140000, unit: 'cents', period: 'month' },
-    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    net_monthly_income: { value: 140000, unit: 'cents', period: 'month' },
+    federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
     snap_ak_net_income_eligible: { value: true, unit: 'bool', period: 'none' },
   }, day), true);
   assert.throws(
     () => book.value('ontology.ak-snap-net-income-100fpl', {
-      netMonthlyIncome: { value: 1680000, unit: 'cents', period: 'year' },
-      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+      net_monthly_income: { value: 1680000, unit: 'cents', period: 'year' },
+      federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
       snap_ak_net_income_eligible: { value: true, unit: 'bool', period: 'none' },
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
   );
 
-  // Medicaid (period: month, reconciled magi_income)
+  // Medicaid (period: month, unified magi_income)
   const medicaidFacts = {
     magi_income: { value: 200000, unit: 'cents', period: 'month' },
-    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
   };
   assert.equal(book.value('fr-al-medicaid-children-146fpl', medicaidFacts, day), true);
   assert.throws(
     () => book.value('fr-al-medicaid-children-146fpl', {
       magi_income: { value: 200000, unit: 'percent', period: 'month' },
-      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+      federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
   );
   assert.throws(
     () => book.value('fr-al-medicaid-children-146fpl', {
       magi_income: { value: 2400000, unit: 'cents', period: 'year' },
-      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+      federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
   );
 
   // WIC (period: month)
   const wicFacts = {
-    monthlyGrossIncome: { value: 250000, unit: 'cents', period: 'month' },
-    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+    gross_monthly_income: { value: 250000, unit: 'cents', period: 'month' },
+    federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
   };
   assert.equal(book.value('fr-ak-wic-income-185', wicFacts, day), true);
   assert.throws(
     () => book.value('fr-ak-wic-income-185', {
-      monthlyGrossIncome: { value: 250000, unit: 'cents', period: 'year' },
-      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+      gross_monthly_income: { value: 250000, unit: 'cents', period: 'year' },
+      federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_period_conflict',
   );
 
-  // LIHEAP (reconciled gross_income_cents)
+  // LIHEAP (unified gross_income and smi_monthly)
   const liheapFacts = {
-    gross_income_cents: { value: 300000, unit: 'cents' },
-    smiMonthlyCents: { value: 600000, unit: 'cents' },
+    gross_income: { value: 300000, unit: 'cents' },
+    smi_monthly: { value: 600000, unit: 'cents' },
   };
   assert.equal(book.value('fr-ca-liheap-60smi', liheapFacts, day), true);
   assert.throws(
     () => book.value('fr-ca-liheap-60smi', {
-      gross_income_cents: { value: 300000, unit: 'count' },
-      smiMonthlyCents: { value: 600000, unit: 'cents' },
+      gross_income: { value: 300000, unit: 'count' },
+      smi_monthly: { value: 600000, unit: 'cents' },
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
   );
 
-  // Tax (EITC earned_income + federal standard deduction with filing_status)
+  // Tax (EITC earned_income)
   const taxFacts = {
     earned_income: { value: 2500000, unit: 'cents' },
   };
@@ -416,63 +416,52 @@ test('typed { value, unit, period } facts succeed on real SNAP, Medicaid, WIC, L
   );
 });
 
-test('reconciled camelCase/snake_case fact aliases stay backwards-compatible and fail closed on conflicting duplicates', () => {
+test('unified fact vocabulary evaluates one household across SNAP, Medicaid, CHIP, TANF, WIC, LIHEAP, and EITC and rejects legacy aliases', () => {
   const book = new RuleBook(readRuleFiles().map((f) => f.rule));
   const day = '2026-03-01';
 
-  // Legacy camelCase alias works for reconciled snake_case rules (plain and typed)
-  const legacyMedicaid = {
-    magiIncome: { value: 200000, unit: 'cents', period: 'month' },
-    federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
+  // Legacy camelCase aliases are no longer resolved silently
+  assert.throws(
+    () => book.value('fr-al-medicaid-children-146fpl', { magiIncome: 200000, federalPovertyLevel: 150000 }, day),
+    (err) => err instanceof RuleError && err.code === 'missing_fact',
+  );
+
+  // One unified household payload evaluates cleanly across all 7 major safety-net programs
+  const household = {
+    gross_monthly_income: 190000,
+    net_monthly_income: 140000,
+    magi_income: 190000,
+    gross_income: 190000,
+    earned_income: 2280000,
+    federal_poverty_level: 150000,
+    smi_monthly: 600000,
+    countable_resources: 200000,
+    tanf_countable_months: 6,
+    age: 34,
+    child_age: 4,
+    childrenUnder19: 1,
+    is_pregnant: false,
+    isPostpartum: false,
+    isBreastfeeding: false,
+    hasInfant: false,
+    nutritionalRiskVerified: true,
   };
-  assert.equal(book.value('fr-al-medicaid-children-146fpl', legacyMedicaid, day), true);
-  assert.deepEqual(book.missingFacts('fr-al-medicaid-children-146fpl', legacyMedicaid, day), []);
-  const z3Alias = solveRuleWithZ3(book, 'fr-al-medicaid-children-146fpl', { day, facts: legacyMedicaid });
-  assert.equal(z3Alias.status, 'resolved');
-  assert.equal(z3Alias.value, true);
 
-  // flipPoint works with legacy alias key
-  const fp = book.flipPoint('fr-al-medicaid-children-146fpl', { magiIncome: 200000, federalPovertyLevel: 150000 }, day, 'magiIncome', { step: 100 });
-  assert.equal(fp.base, true);
-  assert.equal(fp.up.to, false);
-
-  // Legacy alias still fails closed on unit conflict
-  assert.throws(
-    () => book.value('fr-al-medicaid-children-146fpl', {
-      magiIncome: { value: 200000, unit: 'count', period: 'month' },
-      federalPovertyLevel: { value: 150000, unit: 'cents', period: 'month' },
-    }, day),
-    (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
-  );
-
-  // Supplying both primary and alias with identical values succeeds
-  assert.equal(book.value('fr-al-medicaid-children-146fpl', {
-    magi_income: 200000,
-    magiIncome: 200000,
-    federalPovertyLevel: 150000,
-  }, day), true);
-
-  // Supplying both primary and alias with conflicting values fails closed
-  assert.throws(
-    () => book.value('fr-al-medicaid-children-146fpl', {
-      magi_income: 200000,
-      magiIncome: 300000,
-      federalPovertyLevel: 150000,
-    }, day),
-    (err) => err instanceof RuleError && err.code === 'fact_alias_conflict',
-  );
-  const z3Conflict = solveRuleWithZ3(book, 'fr-al-medicaid-children-146fpl', {
-    day,
-    facts: { magi_income: 200000, magiIncome: 300000, federalPovertyLevel: 150000 },
-  });
-  assert.equal(z3Conflict.status, 'unresolved');
-  assert.equal(z3Conflict.reasonCode, 'RULE_FACTS_INVALID');
-
-  assert.equal(Object.keys(FACT_ALIASES).length, 34);
+  assert.equal(book.value('fr-al-snap-gross-income-130fpl', household, day), true);
+  assert.equal(book.value('fr-pa-snap-resource-limit', household, day), true);
+  assert.equal(book.value('fr-al-medicaid-children-146fpl', household, day), true);
+  assert.equal(book.value('fr-fed-chip-income-200', household, day), true);
+  assert.equal(book.value('fr-fed-chip-age-under19', household, day), true);
+  assert.equal(book.value('fr-ar-tanf-state-time-limit', household, day), true);
+  assert.equal(book.value('fr-ak-wic-income-185', household, day), true);
+  assert.equal(book.value('fr-fed-wic-participant-category', household, day), true);
+  assert.equal(book.value('fr-ca-liheap-60smi', household, day), true);
+  assert.equal(book.value('fr-state-ca-tax-eitc-earned-income', household, day), true);
 });
 
-test('corpus invariant: zero placeholder input units, zero unspecified catalog facts, and zero naming collisions', () => {
+test('corpus invariant: zero placeholder input units, zero legacy aliases, and zero semantic naming collisions', () => {
   const validUnits = new Set(['cents', 'percent', 'count', 'days', 'months', 'bool', 'code', 'text', 'date', 'json']);
+  const redundant = new Set(['cents', 'amount', 'years', 'pct', 'percent', 'flag']);
   const rules = readRuleFiles().map((f) => f.rule);
   for (const rule of rules) {
     for (const input of rule.inputs ?? []) {
@@ -482,11 +471,17 @@ test('corpus invariant: zero placeholder input units, zero unspecified catalog f
   }
   const factsCatalog = JSON.parse(readFileSync(new URL('../catalogs/facts.json', import.meta.url), 'utf8'));
   const seenNormalized = new Map();
+  const seenSemantic = new Map();
   for (const fact of factsCatalog.facts) {
     assert.ok(validUnits.has(fact.unit), `catalogs/facts.json fact ${fact.id} has invalid unit ${fact.unit}`);
+    assert.equal(fact.aliases, undefined, `catalogs/facts.json fact ${fact.id} must not declare legacy aliases`);
     const norm = fact.id.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase().replace(/_/g, '');
     assert.equal(seenNormalized.has(norm), false, `catalogs/facts.json collision: ${fact.id} vs ${seenNormalized.get(norm)}`);
     seenNormalized.set(norm, fact.id);
+    const tokens = fact.id.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase().split(/[._]+/).filter((t) => t && !redundant.has(t));
+    const skey = `${fact.unit}:${[...new Set(tokens)].sort().join('_')}`;
+    assert.equal(seenSemantic.has(skey), false, `catalogs/facts.json semantic duplicate: ${fact.id} vs ${seenSemantic.get(skey)}`);
+    seenSemantic.set(skey, fact.id);
   }
 });
 
@@ -515,8 +510,8 @@ test('rule-book engine hardening: prototype-safe lookups/facts, typed flipPoint 
   // Typed null/undefined facts count as missing in missingFacts (matching _readFact)
   assert.deepEqual(book.missingFacts('test.typedFlip', { magi_income: { value: null, unit: 'cents', period: 'month' } }, day), ['magi_income']);
 
-  // flipPoint supports typed facts and reconciled camelCase/snake_case aliases
-  const flipTyped = book.flipPoint('test.typedFlip', { magiIncome: { value: 199000, unit: 'cents', period: 'month' } }, day, 'magi_income', { step: 500 });
+  // flipPoint supports typed facts
+  const flipTyped = book.flipPoint('test.typedFlip', { magi_income: { value: 199000, unit: 'cents', period: 'month' } }, day, 'magi_income', { step: 500 });
   assert.equal(flipTyped.start, 199000);
   assert.equal(flipTyped.base, true);
   assert.equal(flipTyped.up.value, 200500);
@@ -623,10 +618,10 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
       jurisdiction: 'PA',
       day,
       facts: {
-        monthlyGrossIncome: 225000,   // 150% of $1,500 FPL -> passes PA BBCE 160%, would fail federal 130%
-        monthlyNetIncome: 140000,     // 93% of $1,500 FPL -> passes federal 100% net floor
-        federalPovertyLevel: 150000,
-        resourceCents: 200000,        // $2,000 -> passes PA $3,000 resource limit
+        gross_monthly_income: 225000,   // 150% of $1,500 FPL -> passes PA BBCE 160%, would fail federal 130%
+        net_monthly_income: 140000,     // 93% of $1,500 FPL -> passes federal 100% net floor
+        federal_poverty_level: 150000,
+        countable_resources: 200000,    // $2,000 -> passes PA $3,000 resource limit
       },
       pool,
     });
@@ -648,10 +643,10 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
       jurisdiction: 'PA',
       day,
       facts: {
-        monthlyGrossIncome: 300000,   // $3,000 > $2,400 (160% of $1,500)
-        monthlyNetIncome: 140000,
-        federalPovertyLevel: 150000,
-        resourceCents: 400000,        // $4,000 > $3,000 limit
+        gross_monthly_income: 300000,   // $3,000 > $2,400 (160% of $1,500)
+        net_monthly_income: 140000,
+        federal_poverty_level: 150000,
+        countable_resources: 400000,    // $4,000 > $3,000 limit
       },
       pool,
     });
@@ -664,21 +659,21 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
     assert.ok(violatedIds.includes('fr-pa-snap-resource-limit'));
     assert.ok(denied.unsatCore.rules.length >= 1);
 
-    // 3. Single-fact denial on gross income produces an exact joint-TBox counterfactual (monthlyGrossIncome -> 240000)
+    // 3. Single-fact denial on gross income produces an exact joint-TBox counterfactual (gross_monthly_income -> 240000)
     const incomeDenied = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
       facts: {
-        monthlyGrossIncome: 260000,   // $2,600 > $2,400
-        monthlyNetIncome: 140000,
-        federalPovertyLevel: 150000,
-        resourceCents: 200000,
+        gross_monthly_income: 260000,   // $2,600 > $2,400
+        net_monthly_income: 140000,
+        federal_poverty_level: 150000,
+        countable_resources: 200000,
       },
       pool,
     });
     assert.equal(incomeDenied.decision, 'ineligible');
-    assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'monthlyGrossIncome')?.to, 240000);
+    assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'gross_monthly_income')?.to, 240000);
   } finally {
     await pool.shutdown();
   }
