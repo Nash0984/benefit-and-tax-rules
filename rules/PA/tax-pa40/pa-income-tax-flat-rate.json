@@ -11,6 +11,7 @@
   "agency": "Pennsylvania Department of Revenue",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [

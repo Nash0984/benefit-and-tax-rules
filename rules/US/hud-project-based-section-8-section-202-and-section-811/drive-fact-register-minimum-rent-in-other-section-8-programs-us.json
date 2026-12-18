@@ -10,6 +10,7 @@
   "agency": "Department of Housing and Urban Development",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [

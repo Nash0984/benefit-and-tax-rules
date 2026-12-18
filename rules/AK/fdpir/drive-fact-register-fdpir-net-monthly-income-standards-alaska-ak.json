@@ -9,6 +9,7 @@
   "program": "fdpir",
   "jurisdiction": "AK",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "month",
   "versions": [

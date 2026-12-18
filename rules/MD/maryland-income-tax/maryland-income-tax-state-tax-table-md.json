@@ -11,6 +11,7 @@
   "agency": "Comptroller of Maryland",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "json",
   "period": "year",
   "versions": [

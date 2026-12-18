@@ -7,6 +7,7 @@
   "agency": "U.S. Department of Housing and Urban Development",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

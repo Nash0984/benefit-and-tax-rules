@@ -12,6 +12,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "json",
   "period": "year",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "year",
   "inputs": [

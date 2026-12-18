@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "month",
   "versions": [

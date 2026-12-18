@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "DE",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

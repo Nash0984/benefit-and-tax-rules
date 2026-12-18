@@ -10,6 +10,7 @@
   "agency": "U.S. Department of Health and Human Services",
   "jurisdiction": "AK",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

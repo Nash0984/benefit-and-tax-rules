@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [

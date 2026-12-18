@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "VA",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

@@ -9,6 +9,7 @@
   "program": "policy-parameters",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "versions": [

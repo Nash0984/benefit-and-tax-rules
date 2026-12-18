@@ -628,3 +628,66 @@ test('http api: watched rules reflect edits without restarting and invalidate ol
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('POST /v1/roster/evaluate derives legally distinct units and evaluates multi-program rules in one call', async () => {
+  await withApi(async (url) => {
+    const roster = {
+      members: [
+        { id: 'p1', age: 42, relationship: 'self', monthly_earned_income: 200000, tax_filing_status: 'head_of_household', purchases_and_prepares_meals_together: true },
+        { id: 'p2', age: 10, relationship: 'child', parent_ids: ['p1'], monthly_earned_income: 0, claimed_as_dependent_by: 'p1', purchases_and_prepares_meals_together: true },
+        { id: 'p3', age: 20, relationship: 'child', parent_ids: ['p1'], monthly_earned_income: 150000, tax_filing_status: 'single', purchases_and_prepares_meals_together: false },
+        { id: 'p4', age: 30, relationship: 'roommate', monthly_earned_income: 250000, tax_filing_status: 'single', purchases_and_prepares_meals_together: false },
+      ],
+    };
+    const res = await json(await fetch(`${url}/v1/roster/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({
+        roster,
+        programs: ['snap', 'medicaid'],
+        jurisdiction: 'US',
+        memberId: 'p1',
+        on: '2026-06-01',
+      }),
+    }));
+    assert.equal(res.status, 200);
+    assert.deepEqual(res.body.derivedUnits.snap_unit[0].memberIds, ['p1', 'p2', 'p3']);
+    assert.deepEqual(res.body.derivedUnits.medicaid_household[0].memberIds, ['p1', 'p2']);
+    assert.deepEqual(res.body.derivedUnits.tax_unit[0].memberIds, ['p1', 'p2']);
+    assert.deepEqual(res.body.derivedUnits.household[0].memberIds, ['p1', 'p2', 'p3', 'p4']);
+    assert.equal(res.body.decisions.length, 2);
+    assert.equal(res.body.decisions[0].program, 'snap');
+    assert.equal(res.body.decisions[0].entity, 'snap_unit');
+    assert.deepEqual(res.body.decisions[0].derivedUnit.memberIds, ['p1', 'p2', 'p3']);
+    assert.equal(res.body.decisions[1].program, 'medicaid');
+    assert.equal(res.body.decisions[1].entity, 'medicaid_household');
+    assert.deepEqual(res.body.decisions[1].derivedUnit.memberIds, ['p1', 'p2']);
+
+    // Invalid roster returns structured 400 bad_roster
+    const bad = await json(await fetch(`${url}/v1/roster/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ roster: { members: [] } }),
+    }));
+    assert.equal(bad.status, 400);
+    assert.equal(bad.body.error.code, 'bad_roster');
+
+    // Unknown memberId inside ruleIds loop returns structured 400 bad_roster (not 500)
+    const badMember = await json(await fetch(`${url}/v1/roster/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ roster, ruleIds: [CONST], memberId: 'nonexistent', on: '2026-06-01' }),
+    }));
+    assert.equal(badMember.status, 400);
+    assert.equal(badMember.body.error.code, 'bad_roster');
+
+    // Rule with no active version on the requested day inside ruleIds loop returns 422 rule_refused (not 500)
+    const outOfRange = await json(await fetch(`${url}/v1/roster/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ roster, ruleIds: [CONST], memberId: 'p1', on: '1900-01-01' }),
+    }));
+    assert.equal(outOfRange.status, 422);
+    assert.equal(outOfRange.body.error.code, 'rule_refused');
+  });
+});

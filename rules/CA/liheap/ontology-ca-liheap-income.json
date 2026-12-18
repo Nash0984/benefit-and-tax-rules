@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

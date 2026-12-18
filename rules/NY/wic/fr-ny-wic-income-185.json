@@ -10,6 +10,7 @@
   "program": "wic",
   "jurisdiction": "NY",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "month",
   "inputs": [

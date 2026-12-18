@@ -9,6 +9,7 @@
   "program": "tax-credits",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

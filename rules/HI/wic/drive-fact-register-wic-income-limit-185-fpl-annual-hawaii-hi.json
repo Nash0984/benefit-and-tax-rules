@@ -9,6 +9,7 @@
   "program": "wic",
   "jurisdiction": "HI",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "year",
   "versions": [

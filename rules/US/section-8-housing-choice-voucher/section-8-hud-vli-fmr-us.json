@@ -7,6 +7,7 @@
   "agency": "U.S. Department of Housing and Urban Development",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

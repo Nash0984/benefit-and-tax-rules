@@ -9,6 +9,7 @@
   "program": "philadelphia-splash-utility-assistance",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

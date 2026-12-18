@@ -6,6 +6,412 @@
 // multi-period lookbacks (`lookback`), full decision traces (`trace`), sorted `missingFacts`, binary-search
 // `flipPoint` cliff analysis, non-mutating reform overrides (`withOverrides`), and governance checks.
 // Only active versions decide outcomes unless `includeDrafts` is set.
+// Deterministic federal assistance-unit derivation from a single person-level household roster.
+// Zero external dependencies so it runs identically in Node, Cloudflare Workers, and browsers.
+//
+// Legal authorities for baseline federal unit composition:
+// - tax_unit: 26 U.S.C. §§ 1, 152 (tax filer, joint spouse, and claimed tax dependents)
+// - snap_unit: 7 CFR § 273.1(a)-(b) (spouses, parents + children under 22 mandatory; plus shared meal purchase/prep)
+// - medicaid_household: 42 CFR § 435.603(f) (tax-filer MAGI household vs non-filer rule; unborn children +1 per 435.603(b))
+// - tanf_unit: 45 CFR § 260 / 42 U.S.C. § 608 (minor children under 18 with custodial parents and spouse)
+// - spm_unit: U.S. Census Supplemental Poverty Measure (related family + cohabiting partners & their children)
+// - household: all individuals sharing the residence
+// - person: each individual member
+
+export const VALID_ENTITIES = Object.freeze([
+  'person',
+  'tax_unit',
+  'snap_unit',
+  'medicaid_household',
+  'tanf_unit',
+  'spm_unit',
+  'household',
+]);
+
+const VALID_ENTITY_SET = new Set(VALID_ENTITIES);
+
+export class RosterError extends Error {
+  constructor(message, { code = 'bad_roster' } = {}) {
+    super(message);
+    this.name = 'RosterError';
+    this.code = code;
+  }
+}
+
+function numCents(v, fallback = 0) {
+  if (v === undefined || v === null) return fallback;
+  if (typeof v !== 'number' || !Number.isFinite(v)) {
+    throw new RosterError(`member income must be a finite number of cents, not ${JSON.stringify(v)}`);
+  }
+  return Math.trunc(v);
+}
+
+/** Validates and normalizes a person-level household roster. */
+export function normalizeRoster(roster) {
+  if (!isPlainObject(roster) || !Array.isArray(roster.members) || roster.members.length === 0) {
+    throw new RosterError('roster must be an object with a non-empty members array.');
+  }
+  const seenIds = new Set();
+  const members = roster.members.map((raw, idx) => {
+    if (!isPlainObject(raw)) throw new RosterError(`roster.members[${idx}] must be an object.`);
+    const id = typeof raw.id === 'string' && raw.id.trim() ? raw.id.trim() : `p${idx + 1}`;
+    if (seenIds.has(id)) throw new RosterError(`duplicate roster member id ${JSON.stringify(id)}.`);
+    seenIds.add(id);
+    if (typeof raw.age !== 'number' || !Number.isFinite(raw.age) || raw.age < 0 || raw.age > 130) {
+      throw new RosterError(`roster member ${id} must have a valid numeric age (0-130).`);
+    }
+    const monthlyEarned = numCents(raw.monthly_earned_income ?? raw.earned_monthly_income, 0);
+    const monthlyUnearned = numCents(raw.monthly_unearned_income ?? raw.unearned_monthly_income, 0);
+    const monthlyTotal = raw.gross_monthly_income !== undefined ? numCents(raw.gross_monthly_income, 0) : monthlyEarned + monthlyUnearned;
+    const annualMagi = raw.annual_magi !== undefined ? numCents(raw.annual_magi, 0) : monthlyTotal * 12;
+    const annualIncome = raw.annual_income !== undefined ? numCents(raw.annual_income, 0) : monthlyTotal * 12;
+    return {
+      id,
+      age: Math.trunc(raw.age),
+      relationship: typeof raw.relationship === 'string' && raw.relationship.trim() ? raw.relationship.trim().toLowerCase() : (idx === 0 ? 'self' : 'other'),
+      monthly_earned_income: monthlyEarned,
+      monthly_unearned_income: monthlyUnearned,
+      gross_monthly_income: monthlyTotal,
+      annual_income: annualIncome,
+      annual_magi: annualMagi,
+      purchases_and_prepares_meals_together: raw.purchases_and_prepares_meals_together !== false,
+      tax_filing_status: typeof raw.tax_filing_status === 'string' ? raw.tax_filing_status.trim().toLowerCase() : null,
+      claimed_as_dependent_by: typeof raw.claimed_as_dependent_by === 'string' && raw.claimed_as_dependent_by.trim() ? raw.claimed_as_dependent_by.trim() : null,
+      spouse_id: typeof raw.spouse_id === 'string' && raw.spouse_id.trim() ? raw.spouse_id.trim() : null,
+      parent_ids: Array.isArray(raw.parent_ids) ? raw.parent_ids.filter((p) => typeof p === 'string' && p.trim()).map((p) => p.trim()) : [],
+      is_disabled: raw.is_disabled === true,
+      is_pregnant: raw.is_pregnant === true,
+      is_student: raw.is_student === true,
+      facts: isPlainObject(raw.facts) ? { ...raw.facts } : {},
+    };
+  });
+
+  const byId = new Map(members.map((m) => [m.id, m]));
+  // Auto-link symmetric spouse_id and relationship === 'spouse' / 'child' when unambiguous
+  const selfMember = members.find((m) => m.relationship === 'self') ?? members[0];
+  for (const m of members) {
+    if (m.spouse_id && !byId.has(m.spouse_id)) {
+      throw new RosterError(`member ${m.id} references unknown spouse_id ${JSON.stringify(m.spouse_id)}.`);
+    }
+    if (m.claimed_as_dependent_by && !byId.has(m.claimed_as_dependent_by)) {
+      throw new RosterError(`member ${m.id} references unknown claimed_as_dependent_by ${JSON.stringify(m.claimed_as_dependent_by)}.`);
+    }
+    if (m.spouse_id && byId.has(m.spouse_id)) {
+      const sp = byId.get(m.spouse_id);
+      if (!sp.spouse_id) sp.spouse_id = m.id;
+    } else if (m.relationship === 'spouse' && selfMember && selfMember.id !== m.id) {
+      m.spouse_id = selfMember.id;
+      if (!selfMember.spouse_id) selfMember.spouse_id = m.id;
+    }
+    if (m.relationship === 'child' && m.parent_ids.length === 0 && selfMember && selfMember.id !== m.id) {
+      m.parent_ids = [selfMember.id];
+      if (selfMember.spouse_id && selfMember.spouse_id !== m.id) m.parent_ids.push(selfMember.spouse_id);
+    }
+  }
+
+  const sharedFacts = isPlainObject(roster.facts) ? { ...roster.facts } : {};
+  return { members, byId, selfMember, sharedFacts };
+}
+
+function summarizeGroup(entity, unitId, groupMembers, basis, extraFacts = {}) {
+  const memberIds = groupMembers.map((m) => m.id);
+  const head = groupMembers[0];
+  const earned = groupMembers.reduce((s, m) => s + m.monthly_earned_income, 0);
+  const unearned = groupMembers.reduce((s, m) => s + m.monthly_unearned_income, 0);
+  const grossMonthly = groupMembers.reduce((s, m) => s + m.gross_monthly_income, 0);
+  const annualIncome = groupMembers.reduce((s, m) => s + m.annual_income, 0);
+  const annualMagi = groupMembers.reduce((s, m) => s + m.annual_magi, 0);
+  const unbornCount = entity === 'medicaid_household' ? groupMembers.filter((m) => m.is_pregnant).length : 0;
+  const size = groupMembers.length + unbornCount;
+  const hasElderlyOrDisabled = groupMembers.some((m) => m.age >= 60 || m.is_disabled);
+  const hasMinorChild = groupMembers.some((m) => m.age < 18);
+  const qualifyingChildren = groupMembers.filter((m) => m.id !== head.id && m.id !== head.spouse_id && (m.age < 19 || (m.age < 24 && m.is_student))).length;
+
+  let filingStatus = head.tax_filing_status;
+  if (!filingStatus) {
+    const hasSpouseInUnit = Boolean(head.spouse_id && memberIds.includes(head.spouse_id));
+    if (hasSpouseInUnit) filingStatus = 'married_filing_jointly';
+    else if (groupMembers.length > 1) filingStatus = 'head_of_household';
+    else filingStatus = 'single';
+  }
+
+  const facts = {
+    household_size: size,
+    gross_monthly_income: grossMonthly,
+    earned_monthly_income: earned,
+    unearned_monthly_income: unearned,
+    annual_household_income: annualIncome,
+    gross_annual_income: annualIncome,
+    annual_magi: annualMagi,
+    modified_adjusted_gross_income: annualMagi,
+    adjusted_gross_income: annualIncome,
+    has_elderly_or_disabled: hasElderlyOrDisabled,
+    has_minor_child: hasMinorChild,
+    ...(entity === 'medicaid_household' ? { magi_household_size: size } : {}),
+    ...(entity === 'tax_unit' ? { tax_unit_size: size, filing_status: filingStatus, qualifying_children_count: qualifyingChildren } : {}),
+    ...(entity === 'person' ? {
+      age: head.age,
+      is_disabled: head.is_disabled,
+      is_pregnant: head.is_pregnant,
+      is_student: head.is_student,
+      relationship: head.relationship,
+      ...head.facts,
+    } : {}),
+    ...extraFacts,
+  };
+
+  return {
+    id: unitId,
+    entity,
+    headId: head.id,
+    memberIds,
+    size,
+    basis,
+    facts,
+  };
+}
+
+function connectedComponents(members, edges) {
+  const adj = new Map(members.map((m) => [m.id, new Set()]));
+  for (const [a, b] of edges) {
+    if (adj.has(a) && adj.has(b) && a !== b) {
+      adj.get(a).add(b);
+      adj.get(b).add(a);
+    }
+  }
+  const byId = new Map(members.map((m) => [m.id, m]));
+  const visited = new Set();
+  const comps = [];
+  for (const m of members) {
+    if (visited.has(m.id)) continue;
+    const queue = [m.id];
+    const group = [];
+    visited.add(m.id);
+    while (queue.length) {
+      const cur = queue.shift();
+      group.push(byId.get(cur));
+      for (const nxt of adj.get(cur)) {
+        if (!visited.has(nxt)) {
+          visited.add(nxt);
+          queue.push(nxt);
+        }
+      }
+    }
+    // Preserve roster order inside each component
+    const order = new Map(members.map((x, i) => [x.id, i]));
+    group.sort((a, b) => order.get(a.id) - order.get(b.id));
+    comps.push(group);
+  }
+  return comps;
+}
+
+/**
+ * Derives all 7 legal entity / assistance-unit groupings from one person-level household roster.
+ * Returns `{ units, memberUnits, sharedFacts, trace }`.
+ */
+export function deriveAssistanceUnits(roster) {
+  const { members, byId, sharedFacts } = normalizeRoster(roster);
+  const trace = [];
+
+  // 1. person
+  const personUnits = members.map((m) => summarizeGroup(
+    'person',
+    `person:${m.id}`,
+    [m],
+    { citation: 'Individual person record', reason: `Individual record for ${m.id} (age ${m.age}).` },
+  ));
+
+  // 2. household (everyone sharing the residence)
+  const householdUnits = [summarizeGroup(
+    'household',
+    'household:1',
+    members,
+    { citation: 'Shared residence household', reason: `All ${members.length} members sharing the residence.` },
+  )];
+
+  // 3. tax_unit (26 U.S.C. §§ 1, 152)
+  const taxAssigned = new Set();
+  const taxUnits = [];
+  for (const m of members) {
+    if (taxAssigned.has(m.id)) continue;
+    if (m.claimed_as_dependent_by && byId.has(m.claimed_as_dependent_by)) continue;
+    const group = [m];
+    taxAssigned.add(m.id);
+    const jointSpouse = m.spouse_id && !taxAssigned.has(m.spouse_id) && m.tax_filing_status !== 'married_filing_separately'
+      ? byId.get(m.spouse_id)
+      : null;
+    if (jointSpouse && !jointSpouse.claimed_as_dependent_by) {
+      group.push(jointSpouse);
+      taxAssigned.add(jointSpouse.id);
+    }
+    const filerIds = new Set(group.map((x) => x.id));
+    for (const dep of members) {
+      if (!taxAssigned.has(dep.id) && dep.claimed_as_dependent_by && filerIds.has(dep.claimed_as_dependent_by)) {
+        group.push(dep);
+        taxAssigned.add(dep.id);
+      }
+    }
+    const uid = `tax_unit:${taxUnits.length + 1}`;
+    const basis = {
+      citation: '26 U.S.C. §§ 1, 152',
+      reason: `Tax filer ${m.id}${jointSpouse ? ` + joint spouse ${jointSpouse.id}` : ''} with ${group.length - (jointSpouse ? 2 : 1)} claimed dependent(s).`,
+    };
+    taxUnits.push(summarizeGroup('tax_unit', uid, group, basis));
+    trace.push({ entity: 'tax_unit', unitId: uid, memberIds: group.map((x) => x.id), ...basis });
+  }
+  for (const m of members) {
+    if (!taxAssigned.has(m.id)) {
+      const uid = `tax_unit:${taxUnits.length + 1}`;
+      const basis = { citation: '26 U.S.C. § 1', reason: `Standalone tax unit for ${m.id}.` };
+      taxUnits.push(summarizeGroup('tax_unit', uid, [m], basis));
+      trace.push({ entity: 'tax_unit', unitId: uid, memberIds: [m.id], ...basis });
+    }
+  }
+
+  // 4. snap_unit (7 CFR § 273.1(a)-(b))
+  const snapEdges = [];
+  for (const m of members) {
+    // Mandatory spouse inclusion: 7 CFR § 273.1(b)(1)(i)
+    if (m.spouse_id) snapEdges.push([m.id, m.spouse_id]);
+    // Mandatory parent + child under 22 inclusion: 7 CFR § 273.1(b)(1)(ii)
+    if (m.age < 22) {
+      for (const pid of m.parent_ids) snapEdges.push([m.id, pid]);
+    }
+  }
+  // Voluntary shared meal purchase & preparation: 7 CFR § 273.1(a)(3)
+  const sharedMealMembers = members.filter((m) => m.purchases_and_prepares_meals_together);
+  for (let i = 1; i < sharedMealMembers.length; i += 1) {
+    snapEdges.push([sharedMealMembers[0].id, sharedMealMembers[i].id]);
+  }
+  const snapUnits = connectedComponents(members, snapEdges).map((group, idx) => {
+    const uid = `snap_unit:${idx + 1}`;
+    const hasUnder22Mandatory = group.some((m) => m.age < 22 && m.parent_ids.some((pid) => group.some((p) => p.id === pid)) && !m.purchases_and_prepares_meals_together);
+    const basis = {
+      citation: '7 CFR § 273.1(a)-(b)',
+      reason: hasUnder22Mandatory
+        ? 'Includes members who purchase/prepare meals together plus mandatory under-22 child living with parent (7 CFR § 273.1(b)(1)(ii)).'
+        : 'Members who purchase and prepare meals together plus mandatory spouses and children under 22.',
+    };
+    trace.push({ entity: 'snap_unit', unitId: uid, memberIds: group.map((x) => x.id), ...basis });
+    return summarizeGroup('snap_unit', uid, group, basis);
+  });
+
+  // 5. medicaid_household (42 CFR § 435.603(f))
+  // Tax filers & claimed dependents follow the tax unit (+ spouse living together); non-filers use 435.603(f)(3).
+  const medicaidUnits = taxUnits.map((tu, idx) => {
+    const uid = `medicaid_household:${idx + 1}`;
+    const group = tu.memberIds.map((id) => byId.get(id));
+    const head = group[0];
+    const isNonFiler = head.tax_filing_status === 'non_filer';
+    const unborn = group.filter((m) => m.is_pregnant).length;
+    const basis = {
+      citation: isNonFiler ? '42 CFR § 435.603(f)(3)' : '42 CFR § 435.603(f)(1)',
+      reason: isNonFiler
+        ? `Non-filer MAGI household for ${head.id}${unborn ? ` (+${unborn} unborn child per 42 CFR § 435.603(b))` : ''}.`
+        : `Tax-filer MAGI household for ${head.id} and claimed tax dependents${unborn ? ` (+${unborn} unborn child per 42 CFR § 435.603(b))` : ''}.`,
+    };
+    trace.push({ entity: 'medicaid_household', unitId: uid, memberIds: group.map((x) => x.id), ...basis });
+    return summarizeGroup('medicaid_household', uid, group, basis);
+  });
+
+  // 6. tanf_unit (45 CFR § 260 / 42 U.S.C. § 608 — minor children under 18 + custodial parents + spouse)
+  const tanfEdges = [];
+  for (const m of members) {
+    if (m.age < 18) {
+      for (const pid of m.parent_ids) {
+        tanfEdges.push([m.id, pid]);
+        const parent = byId.get(pid);
+        if (parent?.spouse_id) tanfEdges.push([pid, parent.spouse_id]);
+      }
+    }
+  }
+  const tanfGroups = connectedComponents(members, tanfEdges).filter((g) => g.some((m) => m.age < 18));
+  const tanfUnits = (tanfGroups.length ? tanfGroups : [[members[0]]]).map((group, idx) => {
+    const uid = `tanf_unit:${idx + 1}`;
+    const hasChild = group.some((m) => m.age < 18);
+    const basis = {
+      citation: '42 U.S.C. § 608; 45 CFR § 260.31',
+      reason: hasChild
+        ? 'Minor child(ren) under 18 with custodial parent(s) and spouse in the home.'
+        : 'No minor child in household; fallback single-adult unit for non-eligible screening.',
+    };
+    trace.push({ entity: 'tanf_unit', unitId: uid, memberIds: group.map((x) => x.id), ...basis });
+    return summarizeGroup('tanf_unit', uid, group, basis);
+  });
+
+  // 7. spm_unit (Census Supplemental Poverty Measure: related family + cohabiting partners, excluding roommates)
+  const spmEdges = [];
+  const related = members.filter((m) => m.relationship !== 'roommate' && m.relationship !== 'other');
+  for (let i = 1; i < related.length; i += 1) {
+    spmEdges.push([related[0].id, related[i].id]);
+  }
+  for (const m of members) {
+    if (m.spouse_id) spmEdges.push([m.id, m.spouse_id]);
+    for (const pid of m.parent_ids) spmEdges.push([m.id, pid]);
+  }
+  const spmUnits = connectedComponents(members, spmEdges).map((group, idx) => {
+    const uid = `spm_unit:${idx + 1}`;
+    const basis = {
+      citation: 'U.S. Census Bureau Supplemental Poverty Measure (SPM) Resource Unit',
+      reason: 'Related family members and cohabiting partners sharing resources (unrelated roommates form separate SPM units).',
+    };
+    trace.push({ entity: 'spm_unit', unitId: uid, memberIds: group.map((x) => x.id), ...basis });
+    return summarizeGroup('spm_unit', uid, group, basis);
+  });
+
+  const units = {
+    person: personUnits,
+    tax_unit: taxUnits,
+    snap_unit: snapUnits,
+    medicaid_household: medicaidUnits,
+    tanf_unit: tanfUnits,
+    spm_unit: spmUnits,
+    household: householdUnits,
+  };
+
+  const memberUnits = {};
+  for (const m of members) {
+    memberUnits[m.id] = {};
+    for (const ent of VALID_ENTITIES) {
+      const found = units[ent].find((u) => u.memberIds.includes(m.id));
+      memberUnits[m.id][ent] = found ? found.id : null;
+    }
+  }
+
+  return { units, memberUnits, sharedFacts, trace };
+}
+
+/**
+ * Selects the unit for `entity` (by explicit `unitId`, `memberId`, or primary/first unit)
+ * and returns `{ unit, facts }` merging shared household facts, derived unit facts, and explicit caller overrides.
+ */
+export function factsForEntity(derived, entity, { unitId = null, memberId = null, baseFacts = {} } = {}) {
+  if (!VALID_ENTITY_SET.has(entity)) {
+    throw new RosterError(`unknown entity ${JSON.stringify(entity)}; expected one of ${VALID_ENTITIES.join(', ')}.`);
+  }
+  const list = derived.units[entity] ?? [];
+  if (list.length === 0) {
+    throw new RosterError(`no derived ${entity} unit exists in this roster.`);
+  }
+  let unit = null;
+  if (unitId) {
+    unit = list.find((u) => u.id === unitId);
+    if (!unit) throw new RosterError(`no ${entity} unit with id ${JSON.stringify(unitId)}.`);
+  } else if (memberId) {
+    unit = list.find((u) => u.memberIds.includes(memberId));
+    if (!unit) throw new RosterError(`member ${JSON.stringify(memberId)} is not in any ${entity} unit.`);
+  } else {
+    unit = list[0];
+  }
+  return {
+    unit,
+    facts: {
+      ...derived.sharedFacts,
+      ...unit.facts,
+      ...baseFacts,
+    },
+  };
+}
 
 export class RuleError extends Error {
   constructor(message, { code = null, missingFacts = null, ruleId = null } = {}) {
@@ -388,6 +794,21 @@ export class RuleBook {
     throw new RuleError(`${id} has no version in force on ${day}`, { code: 'no_version_in_force', ruleId: id });
   }
 
+  /** Evaluates a rule from a person-level household roster, scoping facts to the rule's declared `entity`. */
+  evaluateRoster(id, roster, day, { facts = {}, unitId = null, memberId = null, trace = false } = {}) {
+    assertIsoDate(day, 'day');
+    const rule = this.rule(id);
+    const entity = rule.entity ?? 'household';
+    const derived = deriveAssistanceUnits(roster);
+    const { unit, facts: scopedFacts } = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts });
+    if (trace) {
+      const traced = this.trace(id, scopedFacts, day);
+      return { value: traced.value, entity, unit, derivedUnits: derived.units, unitTrace: derived.trace, trace: traced.trace };
+    }
+    const value = this.value(id, scopedFacts, day);
+    return { value, entity, unit, derivedUnits: derived.units, unitTrace: derived.trace };
+  }
+
   /** Evaluates a rule and returns `{ value, trace }` with every rule and fact read along the decision path. */
   trace(id, facts, day) {
     assertIsoDate(day, 'day');
@@ -503,6 +924,7 @@ export class RuleBook {
         title: rule.title,
         jurisdiction: rule.jurisdiction ?? null,
         kind: rule.kind ?? null,
+        entity: rule.entity ?? null,
         unit: rule.unit ?? null,
         period: rule.period ?? null,
         effectiveFrom: version.effective.from,

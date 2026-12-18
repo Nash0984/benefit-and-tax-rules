@@ -63,6 +63,9 @@ Status 400. `prefixes` must be the starts of rule ids, 3 characters or more each
 ## bad_roots
 Status 400. `roots` must be rule ids separated by commas (published releases only).
 
+## bad_roster
+Status 400. `roster` must be an object with a non-empty `members` array of valid person records (and valid `unitId`/`memberId` references if provided).
+
 ## bad_simulation
 Status 400. The microsimulation request has invalid rules, households, income range, step size, or limits.
 

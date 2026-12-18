@@ -9,6 +9,7 @@
   "program": "state-and-local-refundable-tax-credits",
   "jurisdiction": "ME",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "text",
   "period": "none",
   "versions": [

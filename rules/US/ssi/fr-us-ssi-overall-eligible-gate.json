@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "US",
   "kind": "gate",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [

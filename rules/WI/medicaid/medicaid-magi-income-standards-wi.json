@@ -7,6 +7,7 @@
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "WI",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "json",
   "period": "none",
   "versions": [

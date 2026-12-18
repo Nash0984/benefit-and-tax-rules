@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

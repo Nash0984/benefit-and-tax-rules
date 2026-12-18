@@ -9,6 +9,7 @@
   "program": "tax-pa40",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "state-and-local-refundable-tax-credits",
   "jurisdiction": "OK",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "text",
   "period": "none",
   "versions": [

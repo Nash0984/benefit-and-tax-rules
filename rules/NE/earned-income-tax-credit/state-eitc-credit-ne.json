@@ -7,6 +7,7 @@
   "agency": "Nebraska Department of Revenue",
   "jurisdiction": "NE",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

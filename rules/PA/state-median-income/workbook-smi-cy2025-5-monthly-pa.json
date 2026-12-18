@@ -9,6 +9,7 @@
   "program": "state-median-income",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "month",
   "versions": [

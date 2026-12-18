@@ -12,6 +12,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

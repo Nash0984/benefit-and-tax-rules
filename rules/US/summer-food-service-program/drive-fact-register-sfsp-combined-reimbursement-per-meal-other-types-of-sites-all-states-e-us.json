@@ -9,6 +9,7 @@
   "program": "summer-food-service-program",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

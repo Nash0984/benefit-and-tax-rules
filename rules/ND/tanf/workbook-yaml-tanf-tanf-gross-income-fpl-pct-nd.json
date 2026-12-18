@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "ND",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "none",
   "versions": [

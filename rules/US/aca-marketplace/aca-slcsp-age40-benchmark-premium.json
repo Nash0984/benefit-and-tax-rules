@@ -7,6 +7,7 @@
   "agency": "Centers for Medicare & Medicaid Services (CMS)",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "month",
   "inputs": [

@@ -9,6 +9,7 @@
   "program": "unemployment-insurance",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [

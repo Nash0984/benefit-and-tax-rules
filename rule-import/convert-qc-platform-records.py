@@ -32,7 +32,9 @@ TOP_LEVEL_KEY_ORDER = (
     'program',
     'agency',
     'jurisdiction',
+    'geoLevel',
     'kind',
+    'entity',
     'unit',
     'period',
     'inputs',
@@ -578,7 +580,21 @@ def convert(
                     if re.search(pattern, latest['program'].lower()):
                         rule['agency'] = agency
                         break
-            rule.update({'jurisdiction': juris, 'kind': latest['kind'], 'unit': latest['unit'],
+            inferred_entity = latest.get('entity')
+            if inferred_entity not in {'person', 'tax_unit', 'snap_unit', 'medicaid_household', 'tanf_unit', 'spm_unit', 'household'}:
+                if program in {'snap', 'summer-ebt', 'fdpir'}:
+                    inferred_entity = 'snap_unit'
+                elif program in {'medicaid', 'chip', 'basic-health-program'}:
+                    inferred_entity = 'medicaid_household'
+                elif program == 'tanf':
+                    inferred_entity = 'tanf_unit'
+                elif 'tax' in program or 'eitc' in program or program.startswith('aca-'):
+                    inferred_entity = 'tax_unit'
+                elif program in {'unemployment-insurance', 'ssi', 'ssdi'}:
+                    inferred_entity = 'person'
+                else:
+                    inferred_entity = 'household'
+            rule.update({'jurisdiction': juris, 'kind': latest['kind'], 'entity': inferred_entity, 'unit': latest['unit'],
                          'period': period(latest['title'], latest['unit'])})
             if resolved_inputs:
                 rule['inputs'] = resolved_inputs

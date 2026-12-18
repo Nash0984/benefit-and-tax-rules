@@ -10,6 +10,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

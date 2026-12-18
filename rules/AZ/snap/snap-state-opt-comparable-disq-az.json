@@ -10,6 +10,7 @@
   "program": "snap",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [

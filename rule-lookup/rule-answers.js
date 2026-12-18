@@ -93,7 +93,7 @@ export function summary(rule) {
   const froms = rule.versions.map((v) => v.effective.from).sort(byText);
   const open = rule.versions.some((v) => !v.effective.to);
   return {
-    id: rule.id, title: rule.title, program: rule.program, jurisdiction: rule.jurisdiction, kind: rule.kind, unit: rule.unit, period: rule.period,
+    id: rule.id, title: rule.title, program: rule.program, jurisdiction: rule.jurisdiction, kind: rule.kind, entity: rule.entity ?? null, unit: rule.unit, period: rule.period,
     versions: rule.versions.length, firstEffective: froms[0] ?? null, ongoing: open,
     statuses: [...new Set(rule.versions.map((v) => v.status))].sort(byText),
   };

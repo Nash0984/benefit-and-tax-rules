@@ -8,6 +8,7 @@
   "jurisdiction": "US",
   "geoLevel": "municipality",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "json",
   "period": "year",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

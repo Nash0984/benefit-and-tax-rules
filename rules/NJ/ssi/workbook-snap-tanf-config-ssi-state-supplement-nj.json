@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "NJ",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

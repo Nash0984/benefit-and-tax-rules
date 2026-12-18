@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "ND",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

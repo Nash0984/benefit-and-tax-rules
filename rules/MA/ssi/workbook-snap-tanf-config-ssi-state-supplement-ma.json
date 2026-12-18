@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

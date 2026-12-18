@@ -9,6 +9,7 @@
   "program": "case-lifecycle",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

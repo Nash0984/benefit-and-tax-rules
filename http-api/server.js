@@ -117,7 +117,22 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: (m) => service.getProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction') }) },
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
-      return service.evaluateProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction'), facts: body.facts, on: body.on });
+      return service.evaluateProgramDecision({
+        program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction'),
+        facts: body.facts, roster: body.roster ?? null, unitId: body.unitId ?? null, memberId: body.memberId ?? null, on: body.on,
+      });
+    } },
+    { method: 'POST', path: '/v1/roster/evaluate', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.evaluateRoster({
+        roster: body.roster,
+        programs: body.programs ?? [],
+        ruleIds: body.ruleIds ?? [],
+        jurisdiction: body.jurisdiction ?? 'US',
+        facts: body.facts ?? {},
+        memberId: body.memberId ?? null,
+        on: body.on,
+      });
     } },
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/verify', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
@@ -126,6 +141,9 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
         program: m[1],
         jurisdiction: decodedSegment(m[2], 'jurisdiction'),
         facts: body.facts,
+        roster: body.roster ?? null,
+        unitId: body.unitId ?? null,
+        memberId: body.memberId ?? null,
         on: body.on,
         ruleIds: Array.isArray(body.ruleIds) ? body.ruleIds : null,
         includeFederalFloor: body.includeFederalFloor !== false,
@@ -151,7 +169,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
         ? service.evaluateRuleAsync
         : service.evaluateRule;
       return evaluateFn({
-        id: m[1], facts: body.facts, on: body.on, trace: body.trace === true,
+        id: m[1], facts: body.facts, roster: body.roster ?? null, unitId: body.unitId ?? null, memberId: body.memberId ?? null, on: body.on, trace: body.trace === true,
         overrides: body.overrides ?? null, verify: body.verify === undefined ? false : body.verify,
         explainDenial: body.explainDenial !== false, findCounterfactuals: body.findCounterfactuals !== false,
       });

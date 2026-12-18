@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "TN",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [

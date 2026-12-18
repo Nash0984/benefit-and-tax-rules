@@ -8,6 +8,7 @@
   "jurisdiction": "US",
   "geoLevel": "zip",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "month",
   "versions": [

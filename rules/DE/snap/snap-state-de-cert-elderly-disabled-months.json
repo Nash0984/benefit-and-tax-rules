@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "DE",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "months",
   "period": "none",
   "bounded_by": "snap.cert.max-months-elderly-disabled",

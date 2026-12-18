@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "OK",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [

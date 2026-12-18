@@ -10,6 +10,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

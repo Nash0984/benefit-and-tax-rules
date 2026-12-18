@@ -8,6 +8,7 @@
   "agency": "HUD Office of Public and Indian Housing",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

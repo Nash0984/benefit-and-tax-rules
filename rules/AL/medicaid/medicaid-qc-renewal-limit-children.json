@@ -6,6 +6,7 @@
   "program": "medicaid",
   "jurisdiction": "AL",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "json",
   "period": "month",
   "versions": [

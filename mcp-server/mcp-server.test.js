@@ -25,7 +25,7 @@ test('mcp server: initialize, ping and the tool list', () => {
   assert.deepEqual(request('ping').result, {});
   const tools = request('tools/list').result.tools;
   assert.deepEqual(tools.map((t) => t.name), [
-    'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'get_program_decision', 'evaluate_program_decision',
+    'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'get_program_decision', 'evaluate_program_decision', 'evaluate_roster',
     'search_rules', 'get_rule', 'explain_rule',
     'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
     'simulate_caseload', 'simulate_income_sweep',

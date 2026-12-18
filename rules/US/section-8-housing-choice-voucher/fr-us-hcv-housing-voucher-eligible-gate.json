@@ -9,6 +9,7 @@
   "program": "section-8-housing-choice-voucher",
   "jurisdiction": "US",
   "kind": "gate",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

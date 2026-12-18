@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "PA",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

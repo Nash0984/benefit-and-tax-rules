@@ -9,6 +9,7 @@
   "program": "community-eligibility-provision",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

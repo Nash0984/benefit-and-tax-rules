@@ -7,6 +7,7 @@
   "agency": "Pennsylvania Department of Human Services",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "count",
   "period": "none",
   "inputs": [

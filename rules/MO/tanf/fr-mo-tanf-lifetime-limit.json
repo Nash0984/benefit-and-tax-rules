@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "MO",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

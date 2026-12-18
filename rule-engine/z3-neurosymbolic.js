@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { PERIOD_PER_YEAR, RuleError, isIsoDate, isTypedFact, resolveFactEntry } from './rule-book.js';
+import { PERIOD_PER_YEAR, RuleError, deriveAssistanceUnits, factsForEntity, isIsoDate, isTypedFact, resolveFactEntry } from './rule-book.js';
 import { findZ3Python, getDefaultZ3Pool } from './z3-worker-pool.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
@@ -1056,8 +1056,33 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
   };
 }
 
-export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
-  const compiled = compileRuleToSmtLib(book, id, { facts, day });
+function resolveZ3RosterFacts(entity, { facts = {}, roster = null, unitId = null, memberId = null } = {}) {
+  if (!roster) return { facts, entity, derivedUnit: null };
+  const derived = deriveAssistanceUnits(roster);
+  const { unit, facts: scopedFacts } = factsForEntity(derived, entity ?? 'household', { unitId, memberId, baseFacts: facts });
+  return {
+    facts: scopedFacts,
+    entity: unit.entity,
+    derivedUnit: { id: unit.id, entity: unit.entity, memberIds: unit.memberIds, size: unit.size, basis: unit.basis },
+  };
+}
+
+function defaultEntityForProgram(book, program, jurisdiction) {
+  for (const r of book.rules.values()) {
+    if (r.program === program && (r.jurisdiction === jurisdiction || r.jurisdiction === 'US') && r.entity) return r.entity;
+  }
+  return 'household';
+}
+
+export function solveRuleWithZ3(book, id, { facts = {}, roster = null, unitId = null, memberId = null, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
+  let scoped;
+  try {
+    const rule = book.rule(id);
+    scoped = resolveZ3RosterFacts(rule.entity ?? 'household', { facts, roster, unitId, memberId });
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
+  }
+  const compiled = compileRuleToSmtLib(book, id, { facts: scoped.facts, day });
   if (compiled.status !== 'ready') return compiled;
 
   let raw;
@@ -1078,12 +1103,20 @@ export function solveRuleWithZ3(book, id, { facts = {}, day, explainDenial = tru
     return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
   }
 
-  return finalizeSolvedResult(book, id, facts, day, compiled, raw);
+  const res = finalizeSolvedResult(book, id, scoped.facts, day, compiled, raw);
+  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
 /** Non-blocking out-of-process Z3 verification using cached SMT-LIB 2 closures and a persistent worker pool. */
-export async function solveRuleWithZ3Async(book, id, { facts = {}, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000, pool = null } = {}) {
-  const compiled = compileRuleToSmtLib(book, id, { facts, day });
+export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null, unitId = null, memberId = null, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000, pool = null } = {}) {
+  let scoped;
+  try {
+    const rule = book.rule(id);
+    scoped = resolveZ3RosterFacts(rule.entity ?? 'household', { facts, roster, unitId, memberId });
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
+  }
+  const compiled = compileRuleToSmtLib(book, id, { facts: scoped.facts, day });
   if (compiled.status !== 'ready') return compiled;
 
   const activePool = pool ?? getDefaultZ3Pool();
@@ -1103,7 +1136,8 @@ export async function solveRuleWithZ3Async(book, id, { facts = {}, day, explainD
     return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
   }
 
-  return finalizeSolvedResult(book, id, facts, day, compiled, raw);
+  const res = finalizeSolvedResult(book, id, scoped.facts, day, compiled, raw);
+  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
 function factSignature(record, book, day) {
@@ -1401,6 +1435,9 @@ export function solveProgramWithZ3(book, {
   jurisdiction,
   day,
   facts = {},
+  roster = null,
+  unitId = null,
+  memberId = null,
   ruleIds = null,
   includeFederalFloor = true,
   scope = 'all',
@@ -1409,7 +1446,14 @@ export function solveProgramWithZ3(book, {
   timeoutMs = 5000,
 } = {}) {
   if (!isZ3RuntimeAvailable()) return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' };
-  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts, ruleIds, includeFederalFloor, scope });
+  let scoped;
+  try {
+    const entity = defaultEntityForProgram(book, program, jurisdiction);
+    scoped = resolveZ3RosterFacts(entity, { facts, roster, unitId, memberId });
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
+  }
+  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts: scoped.facts, ruleIds, includeFederalFloor, scope });
   if (compiled.status !== 'ready') return compiled;
 
   const payload = JSON.stringify({
@@ -1438,7 +1482,8 @@ export function solveProgramWithZ3(book, {
     return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
   }
 
-  return finalizeProgramSolvedResult(book, facts, day, compiled, raw);
+  const res = finalizeProgramSolvedResult(book, scoped.facts, day, compiled, raw);
+  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
 /** Non-blocking joint TBox + ABox Z3 eligibility solver running on the persistent out-of-process worker pool. */
@@ -1447,6 +1492,9 @@ export async function solveProgramWithZ3Async(book, {
   jurisdiction,
   day,
   facts = {},
+  roster = null,
+  unitId = null,
+  memberId = null,
   ruleIds = null,
   includeFederalFloor = true,
   scope = 'all',
@@ -1456,7 +1504,14 @@ export async function solveProgramWithZ3Async(book, {
   pool = null,
 } = {}) {
   if (!isZ3RuntimeAvailable()) return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' };
-  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts, ruleIds, includeFederalFloor, scope });
+  let scoped;
+  try {
+    const entity = defaultEntityForProgram(book, program, jurisdiction);
+    scoped = resolveZ3RosterFacts(entity, { facts, roster, unitId, memberId });
+  } catch (error) {
+    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
+  }
+  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts: scoped.facts, ruleIds, includeFederalFloor, scope });
   if (compiled.status !== 'ready') return compiled;
 
   const activePool = pool ?? getDefaultZ3Pool();
@@ -1482,7 +1537,8 @@ export async function solveProgramWithZ3Async(book, {
     return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
   }
 
-  return finalizeProgramSolvedResult(book, facts, day, compiled, raw);
+  const res = finalizeProgramSolvedResult(book, scoped.facts, day, compiled, raw);
+  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
 /** Neurosymbolic AI grounding gate: an AI explanation is allowed only when backed by a verified Z3 proof and attested legal quote hashes. */

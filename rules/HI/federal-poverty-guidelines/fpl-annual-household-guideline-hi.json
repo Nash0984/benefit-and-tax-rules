@@ -10,6 +10,7 @@
   "agency": "U.S. Department of Health and Human Services",
   "jurisdiction": "HI",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

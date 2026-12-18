@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "US",
   "kind": "gate",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

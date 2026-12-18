@@ -9,6 +9,7 @@
   "program": "summer-ebt",
   "jurisdiction": "AK",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "wic",
   "jurisdiction": "US",
   "kind": "gate",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

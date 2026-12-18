@@ -9,6 +9,7 @@
   "program": "unemployment-insurance",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [

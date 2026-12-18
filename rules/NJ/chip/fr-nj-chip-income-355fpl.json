@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "NJ",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

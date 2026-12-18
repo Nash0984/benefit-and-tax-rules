@@ -7,6 +7,7 @@
   "agency": "Massachusetts Department of Revenue",
   "jurisdiction": "MA",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

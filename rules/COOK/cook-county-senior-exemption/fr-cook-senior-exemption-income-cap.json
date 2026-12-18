@@ -9,6 +9,7 @@
   "program": "cook-county-senior-exemption",
   "jurisdiction": "COOK",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "year",
   "inputs": [

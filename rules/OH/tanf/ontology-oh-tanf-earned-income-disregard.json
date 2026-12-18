@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "OH",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [

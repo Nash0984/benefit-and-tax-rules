@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "KS",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

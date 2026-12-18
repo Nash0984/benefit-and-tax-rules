@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "MO",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

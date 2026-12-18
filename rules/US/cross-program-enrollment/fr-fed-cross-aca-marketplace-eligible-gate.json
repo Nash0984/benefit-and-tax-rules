@@ -9,6 +9,7 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "gate",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

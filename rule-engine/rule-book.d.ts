@@ -9,6 +9,7 @@ export interface TraceEntry {
   title: string;
   jurisdiction: string | null;
   kind: string | null;
+  entity: EntityType | null;
   unit: string | null;
   period: string | null;
   effectiveFrom: string;
@@ -26,6 +27,56 @@ export interface FlipPointStep { delta: number; value: number; from: RuleValue; 
 export interface FlipPointResult { fact: string; start: number; base: RuleValue; up: FlipPointStep | null; down: FlipPointStep | null }
 export function isIsoDate(value: unknown): value is string;
 export function isTypedFact(raw: unknown): raw is { value: unknown; unit?: string; period?: string };
+export type EntityType = 'person' | 'tax_unit' | 'snap_unit' | 'medicaid_household' | 'tanf_unit' | 'spm_unit' | 'household';
+export const VALID_ENTITIES: readonly EntityType[];
+export interface RosterMember {
+  id?: string;
+  age: number;
+  relationship?: string;
+  monthly_earned_income?: number;
+  monthly_unearned_income?: number;
+  gross_monthly_income?: number;
+  annual_income?: number;
+  annual_magi?: number;
+  purchases_and_prepares_meals_together?: boolean;
+  tax_filing_status?: string | null;
+  claimed_as_dependent_by?: string | null;
+  spouse_id?: string | null;
+  parent_ids?: string[];
+  is_disabled?: boolean;
+  is_pregnant?: boolean;
+  is_student?: boolean;
+  facts?: Facts;
+}
+export interface HouseholdRoster {
+  members: RosterMember[];
+  facts?: Facts;
+}
+export interface DerivedAssistanceUnit {
+  id: string;
+  entity: EntityType;
+  headId: string;
+  memberIds: string[];
+  size: number;
+  basis: { citation: string; reason: string };
+  facts: Facts;
+}
+export interface DerivedUnitsResult {
+  units: Record<EntityType, DerivedAssistanceUnit[]>;
+  memberUnits: Record<string, Record<EntityType, string | null>>;
+  sharedFacts: Facts;
+  trace: Array<{ entity: EntityType; unitId: string; memberIds: string[]; citation: string; reason: string }>;
+}
+export class RosterError extends Error {
+  code: string;
+}
+export function normalizeRoster(roster: HouseholdRoster): unknown;
+export function deriveAssistanceUnits(roster: HouseholdRoster): DerivedUnitsResult;
+export function factsForEntity(
+  derived: DerivedUnitsResult,
+  entity: EntityType,
+  options?: { unitId?: string | null; memberId?: string | null; baseFacts?: Facts },
+): { unit: DerivedAssistanceUnit; facts: Facts };
 export type GeoLevel = 'zip' | 'municipality' | 'county_fips' | 'metro_area' | 'rating_area' | 'state';
 export const DEFAULT_GEO_LEVELS: readonly ['zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state', 'US'];
 export const PERIOD_PER_YEAR: Readonly<Record<'year' | 'month' | 'semimonth' | 'biweek' | 'week' | 'day', number>>;
@@ -45,6 +96,19 @@ export class RuleBook {
   rule(id: string): unknown;
   versionOn(id: string, day: string): unknown;
   value(id: string, facts: Facts, day: string): RuleValue;
+  evaluateRoster(
+    id: string,
+    roster: HouseholdRoster,
+    day: string,
+    options?: { facts?: Facts; unitId?: string | null; memberId?: string | null; trace?: boolean },
+  ): {
+    value: RuleValue;
+    entity: EntityType;
+    unit: DerivedAssistanceUnit;
+    derivedUnits: Record<EntityType, DerivedAssistanceUnit[]>;
+    unitTrace: DerivedUnitsResult['trace'];
+    trace?: TraceEntry[];
+  };
   trace(id: string, facts: Facts, day: string): { value: RuleValue; trace: TraceEntry[] };
   missingFacts(id: string, facts: Facts, day: string): string[];
   flipPoint(id: string, facts: Facts, day: string, factKey: string, options?: { step?: number; limit?: number; min?: number }): FlipPointResult;

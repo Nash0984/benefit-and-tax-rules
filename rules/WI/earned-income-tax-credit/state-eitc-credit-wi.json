@@ -7,6 +7,7 @@
   "agency": "Wisconsin Department of Revenue",
   "jurisdiction": "WI",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

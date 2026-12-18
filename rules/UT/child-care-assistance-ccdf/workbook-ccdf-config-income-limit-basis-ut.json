@@ -9,6 +9,7 @@
   "program": "child-care-assistance-ccdf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

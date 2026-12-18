@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "NC",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

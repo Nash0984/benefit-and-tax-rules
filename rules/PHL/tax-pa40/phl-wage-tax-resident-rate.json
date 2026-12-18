@@ -11,6 +11,7 @@
   "agency": "City of Philadelphia Department of Revenue",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [

@@ -7,6 +7,7 @@
   "agency": "Michigan Department of Treasury",
   "jurisdiction": "MI",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

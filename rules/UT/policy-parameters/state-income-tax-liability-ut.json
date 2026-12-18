@@ -6,6 +6,7 @@
   "program": "policy-parameters",
   "jurisdiction": "UT",
   "kind": "computation",
+  "entity": "household",
   "unit": "cents",
   "period": "year",
   "inputs": [

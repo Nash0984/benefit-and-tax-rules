@@ -43,6 +43,7 @@ TOP_LEVEL_KEY_ORDER = (
     'jurisdiction',
     'geoLevel',
     'kind',
+    'entity',
     'unit',
     'period',
     'inputs',

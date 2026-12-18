@@ -9,6 +9,7 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [

@@ -350,6 +350,7 @@ export function createAuthoringService({
         ...(proposal.agency ? { agency: proposal.agency } : {}),
         jurisdiction: proposal.jurisdiction,
         kind: proposal.kind,
+        entity: proposal.entity ?? 'household',
         unit: proposal.unit,
         period: proposal.period,
         ...(proposal.inputs?.length ? { inputs: proposal.inputs } : {}),

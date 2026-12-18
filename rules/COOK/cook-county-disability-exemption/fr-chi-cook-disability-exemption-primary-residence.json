@@ -9,6 +9,7 @@
   "program": "cook-county-disability-exemption",
   "jurisdiction": "COOK",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

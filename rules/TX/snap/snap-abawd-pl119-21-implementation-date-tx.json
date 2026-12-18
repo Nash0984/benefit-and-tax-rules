@@ -7,6 +7,7 @@
   "agency": "Texas Health and Human Services Commission",
   "jurisdiction": "TX",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "date",
   "period": "none",
   "versions": [

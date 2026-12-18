@@ -10,6 +10,7 @@
   "program": "chip",
   "jurisdiction": "MN",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [

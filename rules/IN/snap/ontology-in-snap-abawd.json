@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [

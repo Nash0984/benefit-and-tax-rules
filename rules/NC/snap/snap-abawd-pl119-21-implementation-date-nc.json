@@ -7,6 +7,7 @@
   "agency": "North Carolina Department of Health and Human Services",
   "jurisdiction": "NC",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "date",
   "period": "none",
   "versions": [

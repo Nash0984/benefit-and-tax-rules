@@ -7,6 +7,7 @@
   "agency": "Municipal Revenue Departments",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "inputs": [

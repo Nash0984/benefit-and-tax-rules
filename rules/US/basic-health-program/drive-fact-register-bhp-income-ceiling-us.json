@@ -9,6 +9,7 @@
   "program": "basic-health-program",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [

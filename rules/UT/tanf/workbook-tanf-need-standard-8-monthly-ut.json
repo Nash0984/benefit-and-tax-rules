@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "cents",
   "period": "month",
   "versions": [

@@ -7,6 +7,7 @@
   "agency": "Each jurisdiction's revenue agency",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

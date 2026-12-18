@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "MD",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "UT",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "percent",
   "period": "year",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "policy-parameters",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [

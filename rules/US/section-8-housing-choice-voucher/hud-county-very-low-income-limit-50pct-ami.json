@@ -8,6 +8,7 @@
   "jurisdiction": "US",
   "geoLevel": "county_fips",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

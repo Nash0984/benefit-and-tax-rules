@@ -9,6 +9,7 @@
   "program": "philadelphia-property-tax-freeze",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "inputs": [

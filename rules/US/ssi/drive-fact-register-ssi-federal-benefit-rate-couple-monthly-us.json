@@ -10,6 +10,7 @@
   "agency": "Social Security Administration",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "month",
   "versions": [

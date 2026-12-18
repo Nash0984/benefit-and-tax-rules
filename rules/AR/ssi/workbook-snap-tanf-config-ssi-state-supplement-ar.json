@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "AR",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

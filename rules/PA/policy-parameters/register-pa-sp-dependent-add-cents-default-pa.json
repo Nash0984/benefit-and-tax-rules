@@ -9,6 +9,7 @@
   "program": "policy-parameters",
   "jurisdiction": "PA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [

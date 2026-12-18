@@ -10,6 +10,7 @@
   "agency": "HHS Administration for Children and Families",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "text",
   "period": "year",
   "versions": [

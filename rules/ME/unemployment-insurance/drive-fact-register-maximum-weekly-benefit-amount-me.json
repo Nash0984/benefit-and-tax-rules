@@ -9,6 +9,7 @@
   "program": "unemployment-insurance",
   "jurisdiction": "ME",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "DE",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

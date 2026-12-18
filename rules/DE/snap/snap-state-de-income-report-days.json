@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "DE",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "days",
   "period": "none",
   "bounded_by": "snap.change.report-days",

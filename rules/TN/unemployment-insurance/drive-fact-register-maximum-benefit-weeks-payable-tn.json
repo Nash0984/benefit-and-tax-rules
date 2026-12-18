@@ -9,6 +9,7 @@
   "program": "unemployment-insurance",
   "jurisdiction": "TN",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "json",
   "period": "none",
   "versions": [

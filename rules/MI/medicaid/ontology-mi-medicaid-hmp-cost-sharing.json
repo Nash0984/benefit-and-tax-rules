@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "MI",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

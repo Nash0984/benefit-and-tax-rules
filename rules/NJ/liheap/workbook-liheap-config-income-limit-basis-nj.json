@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "NJ",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

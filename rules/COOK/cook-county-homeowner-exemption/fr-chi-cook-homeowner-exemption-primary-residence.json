@@ -9,6 +9,7 @@
   "program": "cook-county-homeowner-exemption",
   "jurisdiction": "COOK",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

@@ -9,6 +9,7 @@
   "program": "saver-s-credit",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

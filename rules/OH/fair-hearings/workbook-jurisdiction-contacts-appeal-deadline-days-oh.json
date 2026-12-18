@@ -9,6 +9,7 @@
   "program": "fair-hearings",
   "jurisdiction": "OH",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [

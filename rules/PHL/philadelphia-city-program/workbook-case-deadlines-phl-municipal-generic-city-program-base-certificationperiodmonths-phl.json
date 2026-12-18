@@ -10,6 +10,7 @@
   "program": "philadelphia-city-program",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "months",
   "period": "none",
   "versions": [

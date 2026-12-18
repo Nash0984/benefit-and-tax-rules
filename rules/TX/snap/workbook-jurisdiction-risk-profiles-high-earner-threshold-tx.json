@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "TX",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "json",
   "period": "none",
   "versions": [

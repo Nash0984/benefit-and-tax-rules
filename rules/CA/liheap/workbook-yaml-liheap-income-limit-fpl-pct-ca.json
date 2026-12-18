@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [

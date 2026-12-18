@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "versions": [

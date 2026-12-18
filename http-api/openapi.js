@@ -73,6 +73,14 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           responses: { 200: json(ref('ProgramDecisionResult'), 'The decision result, required facts, trace, legal sources, and coverage limits.'), ...errors(400, 404, 413, 415, 422) },
         },
       },
+      '/v1/roster/evaluate': {
+        post: {
+          tags: ['Rules'], summary: 'Derive legal assistance units from a person-level household roster and evaluate multiple programs/rules', operationId: 'evaluateRoster',
+          description: 'Accepts one person-level household roster (members, ages, incomes, relationships, tax filing status, shared meal flags), deterministically derives tax_unit, snap_unit, medicaid_household, tanf_unit, spm_unit, and household groups with statutory citations, and evaluates requested programs and rules against each rule\'s declared entity.',
+          requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['roster'], properties: { roster: { type: 'object' }, programs: { type: 'array' }, ruleIds: { type: 'array', items: { type: 'string' } }, jurisdiction: { type: 'string' }, facts: { type: 'object' }, memberId: { type: 'string' }, on: { type: 'string', format: 'date' } } } } } },
+          responses: { 200: json({ type: 'object' }, 'Derived assistance units, membership trace, and multi-program/rule evaluation results.'), ...errors(400, 404, 413, 415, 422) },
+        },
+      },
       '/v1/rules': {
         get: {
           tags: ['Rules'], summary: 'Search rules', operationId: 'searchRules',
@@ -310,11 +318,15 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           limitations: { type: 'array', items: { type: 'string' }, description: 'Coverage limits for partial rules; empty when unsupported.' } } },
         ProgramDecisionRequest: { type: 'object', properties: {
           facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
+          roster: { type: 'object', description: 'Optional person-level household roster used to derive entity-scoped assistance units.' },
+          unitId: { type: 'string' },
+          memberId: { type: 'string' },
           on: { type: 'string', format: 'date' } } },
         ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'decisionStatus', 'ruleId', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'legalSources', 'notice', 'limitations'], properties: {
           program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['resolved', 'needs_facts', 'unsupported'] },
           decisionStatus: { type: 'string', enum: ['partial', 'unsupported'], description: 'Coverage status of the registered program/jurisdiction mapping.' },
-          ruleId: { type: ['string', 'null'] }, day: { type: 'string', format: 'date' },
+          ruleId: { type: ['string', 'null'] }, entity: { type: ['string', 'null'] }, day: { type: 'string', format: 'date' },
+          derivedUnit: { type: ['object', 'null'] }, derivedUnits: { type: 'object' }, unitTrace: { type: 'array', items: { type: 'object' } },
           release: { type: 'object', required: ['name', 'version'], properties: { name: { type: 'string' }, version: { type: 'string' } } },
           effectiveDate: { type: ['string', 'null'], format: 'date' }, coverage: { type: 'string', enum: ['partial', 'unsupported'] },
           result: { type: ['object', 'null'], properties: { value: { type: ['number', 'boolean', 'string', 'object'] }, unit: { type: 'string' }, period: { type: 'string' } } },
@@ -325,7 +337,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           notice: { type: 'string' }, limitations: { type: 'array', items: { type: 'string' } } } },
         Fact: { type: 'object', required: ['id', 'unit', 'programs', 'ruleCount'], properties: { id: { type: 'string' }, unit: { type: 'string' }, programs: { type: 'array', items: { type: 'string' } }, ruleCount: { type: 'integer' } } },
         RuleSummary: { type: 'object', required: ['id', 'title', 'program', 'jurisdiction', 'kind', 'unit', 'period', 'versions', 'firstEffective', 'ongoing', 'statuses'], properties: {
-          id: { type: 'string' }, title: { type: 'string' }, program: { type: 'string' }, jurisdiction: { type: 'string' }, kind: { type: 'string' }, unit: { type: 'string' }, period: { type: 'string' },
+          id: { type: 'string' }, title: { type: 'string' }, program: { type: 'string' }, jurisdiction: { type: 'string' }, kind: { type: 'string' }, entity: { type: ['string', 'null'] }, unit: { type: 'string' }, period: { type: 'string' },
           versions: { type: 'integer' }, firstEffective: { type: ['string', 'null'], format: 'date' }, ongoing: { type: 'boolean', description: 'True when a version has no end day.' },
           statuses: { type: 'array', items: { type: 'string', enum: ['draft', 'active', 'retired'] } } } },
         RuleSearchResult: { type: 'object', required: ['total', 'limit', 'offset', 'rules'], properties: { total: { type: 'integer' }, limit: { type: 'integer' }, offset: { type: 'integer' }, rules: { type: 'array', items: ref('RuleSummary') } } },
@@ -339,6 +351,9 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
           status: { type: 'string', enum: ['draft', 'active', 'retired'], description: 'Lifecycle status of the version in force.' }, sources: { type: 'array', items: ref('RuleSource') } } },
         EvaluateRequest: { type: 'object', properties: {
           facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
+          roster: { type: 'object', description: 'Optional person-level household roster used to derive entity-scoped assistance units.' },
+          unitId: { type: 'string' },
+          memberId: { type: 'string' },
           on: { type: 'string', format: 'date' },
           trace: { type: 'boolean', description: 'Include the full decision trace.' },
           overrides: { type: 'object', description: 'Temporary rule overrides for what-if testing.' },

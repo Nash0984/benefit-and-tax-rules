@@ -10,6 +10,7 @@
   "agency": "HHS Office of the Assistant Secretary for Planning and Evaluation",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "wic",
   "jurisdiction": "DC",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

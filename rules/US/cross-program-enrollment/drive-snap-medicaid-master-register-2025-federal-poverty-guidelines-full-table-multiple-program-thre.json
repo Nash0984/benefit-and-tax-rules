@@ -9,6 +9,7 @@
   "program": "cross-program-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

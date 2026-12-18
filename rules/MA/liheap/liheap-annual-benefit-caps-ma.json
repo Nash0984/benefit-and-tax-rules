@@ -6,6 +6,7 @@
   "program": "liheap",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

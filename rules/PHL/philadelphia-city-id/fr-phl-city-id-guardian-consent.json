@@ -9,6 +9,7 @@
   "program": "philadelphia-city-id",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "inputs": [

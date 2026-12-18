@@ -9,6 +9,7 @@
   "program": "cook-county-senior-exemption",
   "jurisdiction": "CHI",
   "kind": "parameter",
+  "entity": "household",
   "unit": "count",
   "period": "none",
   "versions": [

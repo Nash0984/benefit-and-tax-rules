@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "PHL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

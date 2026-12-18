@@ -8,6 +8,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [

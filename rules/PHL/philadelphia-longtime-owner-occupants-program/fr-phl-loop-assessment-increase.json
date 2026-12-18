@@ -9,6 +9,7 @@
   "program": "philadelphia-longtime-owner-occupants-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

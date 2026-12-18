@@ -9,6 +9,7 @@
   "program": "philadelphia-basic-systems-repair-program",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

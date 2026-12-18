@@ -10,6 +10,7 @@
   "agency": "Arkansas Department of Human Services",
   "jurisdiction": "AR",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "month",
   "inputs": [

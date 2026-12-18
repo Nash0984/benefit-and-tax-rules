@@ -9,6 +9,7 @@
   "program": "chicago-emergency-aid",
   "jurisdiction": "CHI",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

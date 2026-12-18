@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "GU",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "text",
   "period": "none",
   "versions": [

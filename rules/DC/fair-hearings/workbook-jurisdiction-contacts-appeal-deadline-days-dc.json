@@ -9,6 +9,7 @@
   "program": "fair-hearings",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [

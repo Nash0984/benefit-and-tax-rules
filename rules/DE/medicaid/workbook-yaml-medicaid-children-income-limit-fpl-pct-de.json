@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "DE",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
   "versions": [

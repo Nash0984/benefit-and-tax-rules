@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "CA",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

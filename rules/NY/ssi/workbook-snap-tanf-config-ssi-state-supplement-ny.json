@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "NY",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

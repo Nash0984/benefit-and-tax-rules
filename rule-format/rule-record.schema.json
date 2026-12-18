@@ -12,6 +12,7 @@
     "program",
     "jurisdiction",
     "kind",
+    "entity",
     "unit",
     "period",
     "versions",
@@ -63,6 +64,18 @@
         "permission",
         "validation"
       ]
+    },
+    "entity": {
+      "enum": [
+        "person",
+        "tax_unit",
+        "snap_unit",
+        "medicaid_household",
+        "tanf_unit",
+        "spm_unit",
+        "household"
+      ],
+      "description": "Explicit PolicyEngine/OpenFisca-style legal evaluation unit for this rule. Required on every rule record and never silently defaulted."
     },
     "unit": {
       "$ref": "#/$defs/unit"
@@ -538,6 +551,16 @@
         },
         "facts": {
           "type": "object"
+        },
+        "roster": {
+          "type": "object",
+          "description": "Optional person-level household roster used to derive entity-scoped assistance-unit facts before evaluating this worked example."
+        },
+        "unitId": {
+          "type": "string"
+        },
+        "memberId": {
+          "type": "string"
         },
         "expect": {}
       }

@@ -10,6 +10,7 @@
   "program": "wic",
   "jurisdiction": "PR",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "month",
   "inputs": [

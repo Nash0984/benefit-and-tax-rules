@@ -9,6 +9,7 @@
   "program": "regulatory-constants",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "none",
   "versions": [

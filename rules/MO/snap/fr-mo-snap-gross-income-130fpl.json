@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "MO",
   "kind": "test",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

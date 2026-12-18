@@ -8,6 +8,7 @@
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "year",
   "inputs": [

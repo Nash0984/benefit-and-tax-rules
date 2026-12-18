@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "LA",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

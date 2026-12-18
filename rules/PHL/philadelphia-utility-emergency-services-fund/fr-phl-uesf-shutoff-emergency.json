@@ -9,6 +9,7 @@
   "program": "philadelphia-utility-emergency-services-fund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

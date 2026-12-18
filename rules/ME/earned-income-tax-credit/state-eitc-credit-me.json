@@ -7,6 +7,7 @@
   "agency": "Maine Revenue Services",
   "jurisdiction": "ME",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

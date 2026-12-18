@@ -7,6 +7,7 @@
   "agency": "Kansas Department for Children and Families",
   "jurisdiction": "KS",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "date",
   "period": "none",
   "versions": [

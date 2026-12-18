@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "TX",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "cents",
   "period": "none",
   "versions": [

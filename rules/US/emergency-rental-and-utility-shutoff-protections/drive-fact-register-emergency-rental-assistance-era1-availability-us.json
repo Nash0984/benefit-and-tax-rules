@@ -9,6 +9,7 @@
   "program": "emergency-rental-and-utility-shutoff-protections",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

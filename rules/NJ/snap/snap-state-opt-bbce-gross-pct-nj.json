@@ -10,6 +10,7 @@
   "program": "snap",
   "jurisdiction": "NJ",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

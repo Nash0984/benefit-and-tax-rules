@@ -8,6 +8,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "year",
   "versions": [

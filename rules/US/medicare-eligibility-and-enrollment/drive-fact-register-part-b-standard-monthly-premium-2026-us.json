@@ -9,6 +9,7 @@
   "program": "medicare-eligibility-and-enrollment",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "month",
   "versions": [

@@ -10,6 +10,7 @@
   "program": "snap",
   "jurisdiction": "KY",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

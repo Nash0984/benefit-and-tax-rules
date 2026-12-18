@@ -9,6 +9,7 @@
   "program": "lifetime-learning-credit",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "year",
   "versions": [

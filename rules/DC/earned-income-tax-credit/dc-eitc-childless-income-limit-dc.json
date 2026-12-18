@@ -10,6 +10,7 @@
   "agency": "District of Columbia Office of Tax and Revenue",
   "jurisdiction": "DC",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "versions": [

@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, watch } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
@@ -101,31 +101,136 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     getProgramDecision: ({ program, jurisdiction } = {}) => describeProgramDecision({
       program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
     }),
-    evaluateProgramDecision: ({ program, jurisdiction, facts = {}, on } = {}) => evaluateProgramDecision({
-      program, jurisdiction, facts, on, catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
+    evaluateProgramDecision: ({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on } = {}) => evaluateProgramDecision({
+      program, jurisdiction, facts, roster, unitId, memberId, on, catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
       decisionIndex, book, release: { version },
     }),
+    /** Derives all legal assistance units from one person-level household roster and evaluates multiple programs/rules in a single call. */
+    evaluateRoster({ roster, programs = [], ruleIds = [], jurisdiction = 'US', facts = {}, memberId = null, on } = {}) {
+      const d = day(on);
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) {
+        throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      }
+      let derived;
+      try {
+        derived = deriveAssistanceUnits(roster);
+      } catch (error) {
+        if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+        throw error;
+      }
+      if (!Array.isArray(programs) || !Array.isArray(ruleIds)) {
+        throw new ServiceError(400, 'bad_roster', 'programs and ruleIds must be arrays.');
+      }
+      const decisions = [];
+      for (const spec of programs) {
+        const prog = typeof spec === 'string' ? spec : spec?.program;
+        const juris = typeof spec === 'string' ? jurisdiction : (spec?.jurisdiction ?? jurisdiction);
+        const res = evaluateProgramDecision({
+          program: prog,
+          jurisdiction: juris,
+          facts,
+          roster,
+          unitId: typeof spec === 'object' ? (spec?.unitId ?? null) : null,
+          memberId: typeof spec === 'object' ? (spec?.memberId ?? memberId) : memberId,
+          on: d,
+          catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
+          decisionIndex,
+          book,
+          release: { version },
+        });
+        decisions.push({
+          program: res.program,
+          jurisdiction: res.jurisdiction,
+          ruleId: res.ruleId,
+          entity: res.entity ?? null,
+          status: res.status,
+          derivedUnit: res.derivedUnit ?? null,
+          result: res.result,
+          requiredFacts: res.requiredFacts,
+          legalSources: res.legalSources,
+        });
+      }
+      const ruleResults = [];
+      for (const rid of ruleIds) {
+        const rule = find(rid);
+        const entity = rule.entity ?? 'household';
+        let scoped;
+        try {
+          scoped = factsForEntity(derived, entity, { memberId, baseFacts: facts });
+        } catch (error) {
+          if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+          throw error;
+        }
+        let missing;
+        try {
+          missing = book.missingFacts(rid, scoped.facts, d);
+        } catch (error) {
+          if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
+          throw error;
+        }
+        if (missing.length > 0) {
+          ruleResults.push({
+            id: rid,
+            entity,
+            status: 'needs_facts',
+            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
+            value: null,
+            requiredFacts: missing,
+          });
+        } else {
+          let traced;
+          try {
+            traced = book.trace(rid, scoped.facts, d);
+          } catch (error) {
+            if (error instanceof RuleError) {
+              throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
+            }
+            throw error;
+          }
+          ruleResults.push({
+            id: rid,
+            entity,
+            status: 'resolved',
+            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
+            value: traced.value,
+            unit: rule.unit,
+            period: rule.period,
+            trace: traced.trace,
+          });
+        }
+      }
+      return {
+        day: d,
+        release: { name: 'benefit-and-tax-rules', version },
+        derivedUnits: derived.units,
+        memberUnits: derived.memberUnits,
+        unitTrace: derived.trace,
+        decisions,
+        rules: ruleResults,
+        notice: FACTS_NOTICE,
+      };
+    },
     /** Joint TBox + ABox Z3 eligibility solver across all applicable boolean axioms for (program, jurisdiction). */
-    verifyProgramDecision({ program, jurisdiction, facts = {}, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
+    verifyProgramDecision({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
       const desc = describeProgramDecision({
         program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
       });
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
       const result = solveProgramWithZ3(book, {
-        program: desc.program, jurisdiction: desc.jurisdiction, day: d, facts, ruleIds, includeFederalFloor, scope, explainDenial, findCounterfactuals,
+        program: desc.program, jurisdiction: desc.jurisdiction, day: d, facts, roster, unitId, memberId, ruleIds, includeFederalFloor, scope, explainDenial, findCounterfactuals,
       });
       return { ...result, notice: FACTS_NOTICE };
     },
     /** Non-blocking joint TBox + ABox Z3 eligibility solver running on the persistent out-of-process worker pool. */
-    async verifyProgramDecisionAsync({ program, jurisdiction, facts = {}, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
+    async verifyProgramDecisionAsync({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
       const desc = describeProgramDecision({
         program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
       });
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
       const result = await solveProgramWithZ3Async(book, {
-        program: desc.program, jurisdiction: desc.jurisdiction, day: d, facts, ruleIds, includeFederalFloor, scope, explainDenial, findCounterfactuals,
+        program: desc.program, jurisdiction: desc.jurisdiction, day: d, facts, roster, unitId, memberId, ruleIds, includeFederalFloor, scope, explainDenial, findCounterfactuals,
       });
       return { ...result, notice: FACTS_NOTICE };
     },
@@ -152,8 +257,8 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
         throw error;
       }
     },
-    /** Runs a rule on facts for a day with the same engine apps copy. Only active versions decide. */
-    evaluateRule({ id, facts = {}, on, trace = false, overrides = null, verify = false, explainDenial = true, findCounterfactuals = true } = {}) {
+    /** Runs a rule on facts (or a person-level household roster) for a day with the same engine apps copy. Only active versions decide. */
+    evaluateRule({ id, facts = {}, roster = null, unitId = null, memberId = null, on, trace = false, overrides = null, verify = false, explainDenial = true, findCounterfactuals = true } = {}) {
       const rule = find(id);
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
@@ -161,21 +266,35 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       if (overrides !== null && overrides !== undefined && (typeof overrides !== 'object' || Array.isArray(overrides))) {
         throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
       }
+      let effectiveFacts = facts;
+      let derived = null;
+      let derivedUnit = null;
+      if (roster !== null && roster !== undefined) {
+        try {
+          derived = deriveAssistanceUnits(roster);
+          const scoped = factsForEntity(derived, rule.entity ?? 'household', { unitId, memberId, baseFacts: facts });
+          effectiveFacts = scoped.facts;
+          derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
+        } catch (error) {
+          if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+          throw error;
+        }
+      }
       const runBook = overrides ? book.withOverrides(overrides) : book;
       let value;
       let traceEntries;
       try {
         if (trace) {
-          const traced = runBook.trace(id, facts, d);
+          const traced = runBook.trace(id, effectiveFacts, d);
           value = traced.value;
           traceEntries = traced.trace;
         } else {
-          value = runBook.value(id, facts, d);
+          value = runBook.value(id, effectiveFacts, d);
         }
       } catch (error) {
         if (error instanceof RuleError) {
           let missing = null;
-          try { missing = runBook.missingFacts(id, facts, d); } catch { /* ignore */ }
+          try { missing = runBook.missingFacts(id, effectiveFacts, d); } catch { /* ignore */ }
           throw new ServiceError(422, 'rule_refused', error.message, missing?.length ? { missingFacts: missing } : null);
         }
         throw error;
@@ -183,27 +302,29 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       const answer = {
         id,
         day: d,
+        entity: rule.entity ?? null,
         value,
         unit: rule.unit,
         period: rule.period,
+        ...(derived ? { derivedUnit, derivedUnits: derived.units } : {}),
         ...(trace ? { trace: traceEntries } : {}),
         explanation: runBook.explain(id, d),
         notice: FACTS_NOTICE,
       };
       if (verify) {
-        const z3Result = solveRuleWithZ3(runBook, id, { facts, day: d, explainDenial, findCounterfactuals });
+        const z3Result = solveRuleWithZ3(runBook, id, { facts: effectiveFacts, day: d, explainDenial, findCounterfactuals });
         answer.calculatedValue = value;
         answer.verification = verificationOutcome(z3Result, value);
       }
       return answer;
     },
     /** Non-blocking version of evaluateRule that runs optional Z3 verification in the out-of-process worker pool. */
-    async evaluateRuleAsync({ id, facts = {}, on, trace = false, overrides = null, verify = false, explainDenial = true, findCounterfactuals = true } = {}) {
+    async evaluateRuleAsync({ id, facts = {}, roster = null, unitId = null, memberId = null, on, trace = false, overrides = null, verify = false, explainDenial = true, findCounterfactuals = true } = {}) {
       if (typeof verify !== 'boolean') throw new ServiceError(400, 'bad_verification', 'verify must be true or false.');
-      const answer = operations.evaluateRule({ id, facts, on, trace, overrides, verify: false });
+      const answer = operations.evaluateRule({ id, facts, roster, unitId, memberId, on, trace, overrides, verify: false });
       if (!verify) return answer;
       const runBook = overrides ? book.withOverrides(overrides) : book;
-      const z3Result = await solveRuleWithZ3Async(runBook, id, { facts, day: answer.day, explainDenial, findCounterfactuals });
+      const z3Result = await solveRuleWithZ3Async(runBook, id, { facts, roster, unitId, memberId, day: answer.day, explainDenial, findCounterfactuals });
       answer.calculatedValue = answer.value;
       answer.verification = verificationOutcome(z3Result, answer.value);
       return answer;
@@ -322,6 +443,7 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     listProgramDecisions: () => current.listProgramDecisions(),
     getProgramDecision: (args) => current.getProgramDecision(args),
     evaluateProgramDecision: (args) => current.evaluateProgramDecision(args),
+    evaluateRoster: (args) => current.evaluateRoster(args),
     verifyProgramDecision: (args) => current.verifyProgramDecision(args),
     verifyProgramDecisionAsync: (args) => current.verifyProgramDecisionAsync(args),
     searchRules: (args) => current.searchRules(args),

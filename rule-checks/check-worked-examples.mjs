@@ -33,7 +33,9 @@ function runExamples(runBook, id, rule) {
   for (const test of rule.tests ?? []) {
     let got;
     try {
-      got = runBook.value(id, test.facts, test.on);
+      got = test.roster
+        ? runBook.evaluateRoster(id, test.roster, test.on, { facts: test.facts ?? {}, unitId: test.unitId ?? null, memberId: test.memberId ?? null }).value
+        : runBook.value(id, test.facts, test.on);
     } catch (error) {
       if (!(error instanceof RuleError) && !(error instanceof TypeError)) throw error;
       problems.push(`${id}: "${test.name}" could not run: ${error.message}`);

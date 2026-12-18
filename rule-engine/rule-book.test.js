@@ -1003,6 +1003,7 @@ test('Python evaluator, JSON schema, and publish-time Z3 checker enforce hitPoli
       agency: 'Test',
       jurisdiction: 'US',
       kind: 'computation',
+      entity: 'snap_unit',
       unit: 'cents',
       period: 'month',
       inputs: [{ fact: 'age', unit: 'count' }, { fact: 'is_disabled', unit: 'bool' }],
@@ -1031,6 +1032,7 @@ test('Python evaluator, JSON schema, and publish-time Z3 checker enforce hitPoli
       agency: 'Test',
       jurisdiction: 'US',
       kind: 'computation',
+      entity: 'snap_unit',
       unit: 'cents',
       period: 'month',
       inputs: [{ fact: 'age', unit: 'count' }],
@@ -1056,6 +1058,7 @@ test('Python evaluator, JSON schema, and publish-time Z3 checker enforce hitPoli
       agency: 'Test',
       jurisdiction: 'US',
       kind: 'computation',
+      entity: 'snap_unit',
       unit: 'cents',
       period: 'month',
       inputs: [{ fact: 'a', unit: 'bool' }, { fact: 'b', unit: 'bool' }],
@@ -1087,6 +1090,7 @@ test('Python evaluator, JSON schema, and publish-time Z3 checker enforce hitPoli
       agency: 'Test',
       jurisdiction: 'US',
       kind: 'test',
+      entity: 'snap_unit',
       unit: 'bool',
       period: 'month',
       inputs: [{ fact: 'a', unit: 'bool' }, { fact: 'b', unit: 'bool' }],
@@ -1239,4 +1243,153 @@ test('geoLookup resolves municipal/FIPS, county AMI, ZIP/metro FMR, and ACA rati
   const amiTable = book.rule('hud.county-very-low-income-limit-50pct-ami');
   assert.equal(runningView(amiTable).geoLevel, 'county_fips');
   assert.ok(rulesRead(book.rule('section8.county-very-low-income-test')).includes('hud.county-very-low-income-limit-50pct-ami'));
+});
+
+test('entity and assistance-unit layer derives legally distinct units from one household roster and enforces schema entity', async () => {
+  const { deriveAssistanceUnits, factsForEntity, VALID_ENTITIES } = await import('./assistance-units.js');
+  const { solveRuleWithZ3 } = await import('./z3-neurosymbolic.js');
+  const { spawnSync } = await import('node:child_process');
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync, cpSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+
+  assert.deepEqual(VALID_ENTITIES, ['person', 'tax_unit', 'snap_unit', 'medicaid_household', 'tanf_unit', 'spm_unit', 'household']);
+
+  // Classic mixed household where Tax Unit, SNAP Unit, Medicaid MAGI Household, TANF Unit, SPM Unit, and Household all diverge:
+  // - p1: parent (age 42, $2,000/mo earned), files Head of Household, claims p2
+  // - p2: minor child (age 10, $0), claimed by p1
+  // - p3: 20-year-old adult child ($1,500/mo earned), files own single tax return, NOT claimed by p1, buys meals separately
+  //       -> Mandatorily in p1's SNAP unit (7 CFR § 273.1(b)(1)(ii) under-22 rule) despite separate meals & separate tax filing,
+  //          but in a SEPARATE tax_unit and SEPARATE medicaid_household!
+  // - p4: unrelated roommate (age 30, $2,500/mo earned), files own single tax return, buys meals separately
+  //       -> Excluded from p1's snap_unit, medicaid_household, tax_unit, tanf_unit, and spm_unit; included only in household!
+  const roster = {
+    members: [
+      { id: 'p1', age: 42, relationship: 'self', monthly_earned_income: 200000, tax_filing_status: 'head_of_household', purchases_and_prepares_meals_together: true },
+      { id: 'p2', age: 10, relationship: 'child', parent_ids: ['p1'], monthly_earned_income: 0, claimed_as_dependent_by: 'p1', purchases_and_prepares_meals_together: true },
+      { id: 'p3', age: 20, relationship: 'child', parent_ids: ['p1'], monthly_earned_income: 150000, tax_filing_status: 'single', purchases_and_prepares_meals_together: false },
+      { id: 'p4', age: 30, relationship: 'roommate', monthly_earned_income: 250000, tax_filing_status: 'single', purchases_and_prepares_meals_together: false },
+    ],
+  };
+
+  const derived = deriveAssistanceUnits(roster);
+
+  // Household: all 4 members ($6,000/mo)
+  assert.equal(derived.units.household.length, 1);
+  assert.deepEqual(derived.units.household[0].memberIds, ['p1', 'p2', 'p3', 'p4']);
+  assert.equal(derived.units.household[0].facts.gross_monthly_income, 600000);
+
+  // SNAP unit: p1+p2+p3 (size 3, $3,500/mo — under-22 mandatory inclusion) and p4 alone (size 1, $2,500/mo)
+  assert.equal(derived.units.snap_unit.length, 2);
+  assert.deepEqual(derived.units.snap_unit[0].memberIds, ['p1', 'p2', 'p3']);
+  assert.equal(derived.units.snap_unit[0].facts.household_size, 3);
+  assert.equal(derived.units.snap_unit[0].facts.gross_monthly_income, 350000);
+  assert.deepEqual(derived.units.snap_unit[1].memberIds, ['p4']);
+
+  // Medicaid MAGI household: p1+p2 (size 2, $2,000/mo), p3 alone (size 1, $1,500/mo), p4 alone (size 1, $2,500/mo)
+  assert.equal(derived.units.medicaid_household.length, 3);
+  assert.deepEqual(derived.units.medicaid_household[0].memberIds, ['p1', 'p2']);
+  assert.equal(derived.units.medicaid_household[0].facts.magi_household_size, 2);
+  assert.equal(derived.units.medicaid_household[0].facts.gross_monthly_income, 200000);
+  assert.deepEqual(derived.units.medicaid_household[1].memberIds, ['p3']);
+
+  // Tax unit: p1+p2 (size 2, $24,000/yr, 1 qualifying child), p3 alone, p4 alone
+  assert.equal(derived.units.tax_unit.length, 3);
+  assert.deepEqual(derived.units.tax_unit[0].memberIds, ['p1', 'p2']);
+  assert.equal(derived.units.tax_unit[0].facts.qualifying_children_count, 1);
+  assert.equal(derived.units.tax_unit[0].facts.annual_household_income, 2400000);
+
+  // TANF unit: p1+p2 only (minor child + custodial parent)
+  assert.deepEqual(derived.units.tanf_unit[0].memberIds, ['p1', 'p2']);
+
+  // SPM unit: p1+p2+p3 (related family), p4 separate (unrelated roommate)
+  assert.deepEqual(derived.units.spm_unit[0].memberIds, ['p1', 'p2', 'p3']);
+  assert.deepEqual(derived.units.spm_unit[1].memberIds, ['p4']);
+
+  // Pregnancy adds +1 to Medicaid MAGI household size (42 CFR § 435.603(b)) but NOT to SNAP or Tax unit size
+  const pregDerived = deriveAssistanceUnits({
+    members: [{ id: 'm1', age: 28, relationship: 'self', monthly_earned_income: 150000, is_pregnant: true }],
+  });
+  assert.equal(pregDerived.units.medicaid_household[0].facts.magi_household_size, 2);
+  assert.equal(pregDerived.units.snap_unit[0].facts.household_size, 1);
+  assert.equal(pregDerived.units.tax_unit[0].facts.tax_unit_size, 1);
+
+  // Multi-program evaluation through RuleBook.evaluateRoster & Z3 solver on the same roster:
+  // SNAP test (snap_unit: $3,500/mo > $3,000 cap -> false), Medicaid test (medicaid_household: $2,000/mo <= $2,500 cap -> true),
+  // Tax test (tax_unit: size 2 -> $2,000 credit)
+  const snapRule = {
+    ...makeRule('tmp.snap-entity-test', { logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, 300000] } } }),
+    entity: 'snap_unit',
+    unit: 'bool',
+  };
+  const medicaidRule = {
+    ...makeRule('tmp.medicaid-entity-test', { logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, 250000] } } }),
+    entity: 'medicaid_household',
+    unit: 'bool',
+  };
+  const taxRule = {
+    ...makeRule('tmp.tax-entity-test', { logic: { expr: { op: 'mul', args: [{ fact: 'tax_unit_size' }, 100000] } } }),
+    entity: 'tax_unit',
+    unit: 'cents',
+  };
+  const multiBook = new RuleBook([snapRule, medicaidRule, taxRule]);
+  const snapRes = multiBook.evaluateRoster('tmp.snap-entity-test', roster, '2026-06-01', { memberId: 'p1', trace: true });
+  const medRes = multiBook.evaluateRoster('tmp.medicaid-entity-test', roster, '2026-06-01', { memberId: 'p1', trace: true });
+  const taxRes = multiBook.evaluateRoster('tmp.tax-entity-test', roster, '2026-06-01', { memberId: 'p1' });
+
+  assert.equal(snapRes.entity, 'snap_unit');
+  assert.equal(snapRes.value, false); // p1+p2+p3 = $3,500 > $3,000
+  assert.deepEqual(snapRes.unit.memberIds, ['p1', 'p2', 'p3']);
+  assert.equal(snapRes.trace[0].entity, 'snap_unit');
+
+  assert.equal(medRes.entity, 'medicaid_household');
+  assert.equal(medRes.value, true); // p1+p2 = $2,000 <= $2,500
+  assert.deepEqual(medRes.unit.memberIds, ['p1', 'p2']);
+
+  assert.equal(taxRes.entity, 'tax_unit');
+  assert.equal(taxRes.value, 200000); // p1+p2 = size 2 * $1,000
+
+  // Z3 neurosymbolic solver lowers entity-scoped roster facts to SMT-LIB 2 and verifies agreement
+  const z3Snap = solveRuleWithZ3(multiBook, 'tmp.snap-entity-test', { roster, memberId: 'p1', day: '2026-06-01' });
+  const z3Med = solveRuleWithZ3(multiBook, 'tmp.medicaid-entity-test', { roster, memberId: 'p1', day: '2026-06-01' });
+  assert.equal(z3Snap.status, 'resolved');
+  assert.equal(z3Snap.value, false);
+  assert.equal(z3Snap.entity, 'snap_unit');
+  assert.deepEqual(z3Snap.derivedUnit.memberIds, ['p1', 'p2', 'p3']);
+  assert.equal(z3Med.status, 'resolved');
+  assert.equal(z3Med.value, true);
+  assert.equal(z3Med.entity, 'medicaid_household');
+  assert.deepEqual(z3Med.derivedUnit.memberIds, ['p1', 'p2']);
+
+  // Schema validator rejects any rule-record/1 file that omits `entity`
+  const tmpRoot = mkdtempSync(join(tmpdir(), 'entity-schema-check-'));
+  try {
+    mkdirSync(join(tmpRoot, 'rules', 'US', 'snap'), { recursive: true });
+    cpSync('rule-format', join(tmpRoot, 'rule-format'), { recursive: true });
+    cpSync('catalogs', join(tmpRoot, 'catalogs'), { recursive: true });
+    writeFileSync(join(tmpRoot, 'rules', 'US', 'snap', 'missing-entity.json'), JSON.stringify({
+      format: 'rule-record/1',
+      id: 'snap.missing-entity-test',
+      title: 'Missing entity test',
+      statement: 'Missing entity field must fail validation.',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'parameter',
+      unit: 'cents',
+      period: 'month',
+      versions: [{
+        effective: { from: '2026-01-01' },
+        status: 'active',
+        value: 10000,
+        legal_basis: [{ citation: '7 CFR § 273.1', role: 'sets' }],
+        change: { by: 'test', at: '2026-01-01', reason: 'test' },
+      }],
+      origin: [{ kind: 'authored', by: 'test', at: '2026-01-01' }],
+    }, null, 2));
+    const check = spawnSync('python3', ['rule-checks/validate-rule-files.py', '--root', tmpRoot], { encoding: 'utf8' });
+    assert.notEqual(check.status, 0);
+    assert.match(check.stderr + check.stdout, /'entity' is a required property/);
+  } finally {
+    rmSync(tmpRoot, { recursive: true, force: true });
+  }
 });

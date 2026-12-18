@@ -7,6 +7,7 @@
   "agency": "Colorado Department of Revenue",
   "jurisdiction": "CO",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

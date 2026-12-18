@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "HI",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

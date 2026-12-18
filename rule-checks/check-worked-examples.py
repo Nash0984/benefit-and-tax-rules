@@ -187,6 +187,187 @@ def aggregate_collected(values: list, aggregation: str | None):
     return max(nums)
 
 
+def derive_assistance_units(roster: dict) -> dict:
+    members = []
+    for idx, raw in enumerate(roster.get('members', [])):
+        mid = str(raw.get('id') or f'p{idx + 1}').strip()
+        earned = int(raw.get('monthly_earned_income', raw.get('earned_monthly_income', 0)) or 0)
+        unearned = int(raw.get('monthly_unearned_income', raw.get('unearned_monthly_income', 0)) or 0)
+        gross = int(raw['gross_monthly_income']) if 'gross_monthly_income' in raw and raw['gross_monthly_income'] is not None else earned + unearned
+        ann = int(raw['annual_income']) if 'annual_income' in raw and raw['annual_income'] is not None else gross * 12
+        magi = int(raw['annual_magi']) if 'annual_magi' in raw and raw['annual_magi'] is not None else gross * 12
+        members.append({
+            'id': mid,
+            'age': int(raw['age']),
+            'relationship': str(raw.get('relationship') or ('self' if idx == 0 else 'other')).strip().lower(),
+            'monthly_earned_income': earned,
+            'monthly_unearned_income': unearned,
+            'gross_monthly_income': gross,
+            'annual_income': ann,
+            'annual_magi': magi,
+            'purchases_and_prepares_meals_together': raw.get('purchases_and_prepares_meals_together', True) is not False,
+            'tax_filing_status': str(raw['tax_filing_status']).strip().lower() if raw.get('tax_filing_status') else None,
+            'claimed_as_dependent_by': str(raw['claimed_as_dependent_by']).strip() if raw.get('claimed_as_dependent_by') else None,
+            'spouse_id': str(raw['spouse_id']).strip() if raw.get('spouse_id') else None,
+            'parent_ids': [str(p).strip() for p in (raw.get('parent_ids') or []) if str(p).strip()],
+            'is_disabled': raw.get('is_disabled') is True,
+            'is_pregnant': raw.get('is_pregnant') is True,
+            'is_student': raw.get('is_student') is True,
+            'facts': dict(raw.get('facts') or {}),
+        })
+    by_id = {m['id']: m for m in members}
+    self_m = next((m for m in members if m['relationship'] == 'self'), members[0])
+    for m in members:
+        if m['spouse_id'] and m['spouse_id'] in by_id and not by_id[m['spouse_id']]['spouse_id']:
+            by_id[m['spouse_id']]['spouse_id'] = m['id']
+        elif m['relationship'] == 'spouse' and self_m['id'] != m['id']:
+            m['spouse_id'] = self_m['id']
+            if not self_m['spouse_id']:
+                self_m['spouse_id'] = m['id']
+        if m['relationship'] == 'child' and not m['parent_ids'] and self_m['id'] != m['id']:
+            m['parent_ids'] = [self_m['id']] + ([self_m['spouse_id']] if self_m['spouse_id'] and self_m['spouse_id'] != m['id'] else [])
+
+    def summarize(entity: str, uid: str, group: list[dict]) -> dict:
+        mids = [x['id'] for x in group]
+        head = group[0]
+        earned = sum(x['monthly_earned_income'] for x in group)
+        unearned = sum(x['monthly_unearned_income'] for x in group)
+        gross = sum(x['gross_monthly_income'] for x in group)
+        ann = sum(x['annual_income'] for x in group)
+        magi = sum(x['annual_magi'] for x in group)
+        unborn = sum(1 for x in group if x['is_pregnant']) if entity == 'medicaid_household' else 0
+        size = len(group) + unborn
+        fs = head['tax_filing_status']
+        if not fs:
+            fs = 'married_filing_jointly' if head['spouse_id'] and head['spouse_id'] in mids else ('head_of_household' if len(group) > 1 else 'single')
+        q_children = sum(1 for x in group if x['id'] not in (head['id'], head['spouse_id']) and (x['age'] < 19 or (x['age'] < 24 and x['is_student'])))
+        f = {
+            'household_size': size,
+            'gross_monthly_income': gross,
+            'earned_monthly_income': earned,
+            'unearned_monthly_income': unearned,
+            'annual_household_income': ann,
+            'gross_annual_income': ann,
+            'annual_magi': magi,
+            'modified_adjusted_gross_income': magi,
+            'adjusted_gross_income': ann,
+            'has_elderly_or_disabled': any(x['age'] >= 60 or x['is_disabled'] for x in group),
+            'has_minor_child': any(x['age'] < 18 for x in group),
+        }
+        if entity == 'medicaid_household':
+            f['magi_household_size'] = size
+        if entity == 'tax_unit':
+            f.update({'tax_unit_size': size, 'filing_status': fs, 'qualifying_children_count': q_children})
+        if entity == 'person':
+            f.update({'age': head['age'], 'is_disabled': head['is_disabled'], 'is_pregnant': head['is_pregnant'], 'is_student': head['is_student'], 'relationship': head['relationship'], **head['facts']})
+        return {'id': uid, 'entity': entity, 'memberIds': mids, 'facts': f}
+
+    def components(edges):
+        adj = {m['id']: set() for m in members}
+        for a, b in edges:
+            if a in adj and b in adj and a != b:
+                adj[a].add(b)
+                adj[b].add(a)
+        order = {m['id']: i for i, m in enumerate(members)}
+        visited, comps = set(), []
+        for m in members:
+            if m['id'] in visited:
+                continue
+            q, grp = [m['id']], []
+            visited.add(m['id'])
+            while q:
+                cur = q.pop(0)
+                grp.append(by_id[cur])
+                for nxt in adj[cur]:
+                    if nxt not in visited:
+                        visited.add(nxt)
+                        q.append(nxt)
+            grp.sort(key=lambda x: order[x['id']])
+            comps.append(grp)
+        return comps
+
+    tax_assigned, tax_units = set(), []
+    for m in members:
+        if m['id'] in tax_assigned or (m['claimed_as_dependent_by'] and m['claimed_as_dependent_by'] in by_id):
+            continue
+        grp = [m]
+        tax_assigned.add(m['id'])
+        sp = by_id.get(m['spouse_id']) if m['spouse_id'] and m['spouse_id'] not in tax_assigned and m['tax_filing_status'] != 'married_filing_separately' else None
+        if sp and not sp['claimed_as_dependent_by']:
+            grp.append(sp)
+            tax_assigned.add(sp['id'])
+        fids = {x['id'] for x in grp}
+        for d in members:
+            if d['id'] not in tax_assigned and d['claimed_as_dependent_by'] in fids:
+                grp.append(d)
+                tax_assigned.add(d['id'])
+        tax_units.append(summarize('tax_unit', f'tax_unit:{len(tax_units) + 1}', grp))
+    for m in members:
+        if m['id'] not in tax_assigned:
+            tax_units.append(summarize('tax_unit', f'tax_unit:{len(tax_units) + 1}', [m]))
+
+    snap_edges = []
+    for m in members:
+        if m['spouse_id']:
+            snap_edges.append((m['id'], m['spouse_id']))
+        if m['age'] < 22:
+            for pid in m['parent_ids']:
+                snap_edges.append((m['id'], pid))
+    shared = [m for m in members if m['purchases_and_prepares_meals_together']]
+    for other in shared[1:]:
+        snap_edges.append((shared[0]['id'], other['id']))
+    snap_units = [summarize('snap_unit', f'snap_unit:{i + 1}', g) for i, g in enumerate(components(snap_edges))]
+    medicaid_units = [summarize('medicaid_household', f'medicaid_household:{i + 1}', [by_id[mid] for mid in tu['memberIds']]) for i, tu in enumerate(tax_units)]
+    tanf_edges = []
+    for m in members:
+        if m['age'] < 18:
+            for pid in m['parent_ids']:
+                tanf_edges.append((m['id'], pid))
+                if by_id.get(pid, {}).get('spouse_id'):
+                    tanf_edges.append((pid, by_id[pid]['spouse_id']))
+    tanf_grps = [g for g in components(tanf_edges) if any(x['age'] < 18 for x in g)] or [[members[0]]]
+    tanf_units = [summarize('tanf_unit', f'tanf_unit:{i + 1}', g) for i, g in enumerate(tanf_grps)]
+    spm_edges = []
+    rel = [m for m in members if m['relationship'] not in ('roommate', 'other')]
+    for other in rel[1:]:
+        spm_edges.append((rel[0]['id'], other['id']))
+    for m in members:
+        if m['spouse_id']:
+            spm_edges.append((m['id'], m['spouse_id']))
+        for pid in m['parent_ids']:
+            spm_edges.append((m['id'], pid))
+    spm_units = [summarize('spm_unit', f'spm_unit:{i + 1}', g) for i, g in enumerate(components(spm_edges))]
+
+    return {
+        'units': {
+            'person': [summarize('person', f'person:{m["id"]}', [m]) for m in members],
+            'tax_unit': tax_units,
+            'snap_unit': snap_units,
+            'medicaid_household': medicaid_units,
+            'tanf_unit': tanf_units,
+            'spm_unit': spm_units,
+            'household': [summarize('household', 'household:1', members)],
+        },
+        'sharedFacts': dict(roster.get('facts') or {}),
+    }
+
+
+def facts_for_entity(derived: dict, entity: str, unit_id: str | None = None, member_id: str | None = None, base_facts: dict | None = None) -> dict:
+    ulist = derived['units'].get(entity) or []
+    if not ulist:
+        raise RuleError(f'no derived {entity} unit')
+    chosen = None
+    if unit_id:
+        chosen = next((u for u in ulist if u['id'] == unit_id), None)
+    elif member_id:
+        chosen = next((u for u in ulist if member_id in u['memberIds']), None)
+    else:
+        chosen = ulist[0]
+    if chosen is None:
+        raise RuleError(f'could not locate {entity} unit')
+    return {**derived['sharedFacts'], **chosen['facts'], **(base_facts or {})}
+
+
 class Rules:
     def __init__(self, rules: dict[str, dict]):
         self.rules = rules
@@ -514,7 +695,11 @@ def main() -> int:
     for rule_id, rule in rules.items():
         for test in rule.get('tests', []):
             try:
-                got = engine.value(rule_id, test['facts'], test['on'])
+                test_facts = test['facts']
+                if 'roster' in test:
+                    derived = derive_assistance_units(test['roster'])
+                    test_facts = facts_for_entity(derived, rule.get('entity', 'household'), test.get('unitId'), test.get('memberId'), test_facts)
+                got = engine.value(rule_id, test_facts, test['on'])
             except (RuleError, KeyError, TypeError) as error:
                 problems.append(f'{rule_id}: "{test["name"]}" could not run: {error}')
                 continue

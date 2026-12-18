@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "AZ",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

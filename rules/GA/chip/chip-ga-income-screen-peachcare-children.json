@@ -10,6 +10,7 @@
   "program": "chip",
   "jurisdiction": "GA",
   "kind": "test",
+  "entity": "medicaid_household",
   "unit": "bool",
   "period": "none",
   "inputs": [

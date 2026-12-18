@@ -10,6 +10,7 @@
   "program": "wic",
   "jurisdiction": "KY",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "month",
   "inputs": [

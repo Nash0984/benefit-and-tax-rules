@@ -10,6 +10,7 @@
   "program": "snap",
   "jurisdiction": "MA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

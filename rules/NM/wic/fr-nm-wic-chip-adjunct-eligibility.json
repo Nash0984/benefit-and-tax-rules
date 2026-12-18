@@ -9,6 +9,7 @@
   "program": "wic",
   "jurisdiction": "NM",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

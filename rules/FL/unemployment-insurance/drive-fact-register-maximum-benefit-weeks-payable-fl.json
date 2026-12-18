@@ -9,6 +9,7 @@
   "program": "unemployment-insurance",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "NV",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

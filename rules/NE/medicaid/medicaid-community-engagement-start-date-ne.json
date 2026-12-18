@@ -7,6 +7,7 @@
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "NE",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "date",
   "period": "none",
   "versions": [

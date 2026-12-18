@@ -9,6 +9,7 @@
   "program": "saver-s-credit-and-saver-s-match",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

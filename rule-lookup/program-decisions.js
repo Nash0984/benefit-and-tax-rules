@@ -1,4 +1,4 @@
-import { RuleError } from '../rule-engine/rule-book.js';
+import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
@@ -146,12 +146,21 @@ function traceLegalSources(trace) {
 }
 
 /** Shared HTTP, MCP, and Worker decision response contract. */
-export function evaluateProgramDecision({ program, jurisdiction, facts = {}, on, catalogs, decisionIndex, book, release }) {
+export function evaluateProgramDecision({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, catalogs, decisionIndex, book, release }) {
   const description = describeProgramDecision({ program, jurisdiction, programs: catalogs.programs, jurisdictions: catalogs.jurisdictions, decisionIndex });
   const evaluatedOn = day(on);
   const releaseInfo = { name: 'benefit-and-tax-rules', version: release.version };
   if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) {
     throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+  }
+  let derived = null;
+  if (roster !== null && roster !== undefined) {
+    try {
+      derived = deriveAssistanceUnits(roster);
+    } catch (error) {
+      if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+      throw error;
+    }
   }
   if (description.status === 'unsupported') {
     return {
@@ -165,14 +174,29 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, on,
       requiredFacts: [],
       trace: [],
       legalSources: [],
+      ...(derived ? { derivedUnits: derived.units, unitTrace: derived.trace } : {}),
       notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
     };
   }
   const { ruleId } = description;
+  const rootRule = book.rule(ruleId);
+  const entity = rootRule.entity ?? 'household';
+  let effectiveFacts = facts;
+  let derivedUnit = null;
+  if (derived) {
+    try {
+      const scoped = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts });
+      effectiveFacts = scoped.facts;
+      derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
+    } catch (error) {
+      if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+      throw error;
+    }
+  }
   let requiredFacts;
   let explanation;
   try {
-    requiredFacts = book.missingFacts(ruleId, facts, evaluatedOn);
+    requiredFacts = book.missingFacts(ruleId, effectiveFacts, evaluatedOn);
     explanation = book.explain(ruleId, evaluatedOn);
   } catch (error) {
     if (error instanceof RuleError) {
@@ -188,9 +212,8 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, on,
   let legalSources;
   if (requiredFacts.length === 0) {
     try {
-      const evaluated = book.trace(ruleId, facts, evaluatedOn);
-      const rule = book.rule(ruleId);
-      result = { value: evaluated.value, unit: rule.unit, period: rule.period };
+      const evaluated = book.trace(ruleId, effectiveFacts, evaluatedOn);
+      result = { value: evaluated.value, unit: rootRule.unit, period: rootRule.period };
       trace = evaluated.trace;
       legalSources = traceLegalSources(trace);
     } catch (error) {
@@ -208,6 +231,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, on,
     decisionStatus: description.status,
     status: requiredFacts.length ? 'needs_facts' : 'resolved',
     day: evaluatedOn,
+    entity,
     release: releaseInfo,
     effectiveDate: explanation.inForceFrom,
     coverage: 'partial',
@@ -215,6 +239,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, on,
     requiredFacts,
     trace,
     legalSources,
+    ...(derived ? { derivedUnit, derivedUnits: derived.units, unitTrace: derived.trace } : {}),
     notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
   };
 }

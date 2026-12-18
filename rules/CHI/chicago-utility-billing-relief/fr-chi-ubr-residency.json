@@ -9,6 +9,7 @@
   "program": "chicago-utility-billing-relief",
   "jurisdiction": "CHI",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

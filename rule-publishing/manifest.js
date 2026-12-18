@@ -7,7 +7,7 @@ export const sha256 = (text) => createHash('sha256').update(text, 'utf8').digest
 
 export function runningView(rule) {
   return {
-    ...pick(rule, ['id', 'former_ids', 'title', 'statement', 'jurisdiction', 'geoLevel', 'program', 'kind', 'unit', 'period', 'inputs']),
+    ...pick(rule, ['id', 'former_ids', 'title', 'statement', 'jurisdiction', 'geoLevel', 'program', 'kind', 'entity', 'unit', 'period', 'inputs']),
     versions: rule.versions.map((version) => ({
       ...pick(version, ['effective', 'status', 'value', 'logic', 'uprating']),
       legal_basis: (version.legal_basis ?? []).map((basis) => pick(basis, ['citation', 'url', 'locator'])),

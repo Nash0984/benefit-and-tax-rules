@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "AL",
   "kind": "test",
+  "entity": "tanf_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

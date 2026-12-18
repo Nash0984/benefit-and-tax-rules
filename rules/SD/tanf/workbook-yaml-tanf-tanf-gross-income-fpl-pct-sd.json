@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "SD",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "percent",
   "period": "none",
   "versions": [

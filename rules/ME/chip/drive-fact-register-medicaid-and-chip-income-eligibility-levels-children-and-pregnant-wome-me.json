@@ -9,6 +9,7 @@
   "program": "chip",
   "jurisdiction": "ME",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [

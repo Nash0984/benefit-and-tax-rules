@@ -10,6 +10,7 @@
   "agency": "Federal Communications Commission",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [

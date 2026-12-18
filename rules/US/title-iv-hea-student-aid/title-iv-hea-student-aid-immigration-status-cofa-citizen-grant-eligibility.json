@@ -8,6 +8,7 @@
   "agency": "U.S. Department of Education Federal Student Aid",
   "jurisdiction": "US",
   "kind": "test",
+  "entity": "household",
   "unit": "bool",
   "period": "none",
   "inputs": [

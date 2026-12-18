@@ -9,6 +9,7 @@
   "program": "ssi",
   "jurisdiction": "KY",
   "kind": "parameter",
+  "entity": "person",
   "unit": "cents",
   "period": "none",
   "versions": [

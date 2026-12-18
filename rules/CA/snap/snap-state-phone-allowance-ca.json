@@ -10,6 +10,7 @@
   "program": "snap",
   "jurisdiction": "CA",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
   "versions": [

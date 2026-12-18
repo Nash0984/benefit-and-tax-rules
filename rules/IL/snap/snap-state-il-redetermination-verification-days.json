@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "IL",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "days",
   "period": "none",
   "versions": [

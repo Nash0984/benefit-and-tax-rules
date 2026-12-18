@@ -6,6 +6,7 @@
   "program": "policy-parameters",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "json",
   "period": "year",
   "versions": [

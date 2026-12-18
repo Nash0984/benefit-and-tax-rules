@@ -6,6 +6,7 @@
   "program": "maryland-income-tax",
   "jurisdiction": "MD",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "json",
   "period": "year",
   "versions": [

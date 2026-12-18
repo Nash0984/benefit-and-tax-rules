@@ -9,6 +9,7 @@
   "program": "medicaid",
   "jurisdiction": "OH",
   "kind": "parameter",
+  "entity": "medicaid_household",
   "unit": "text",
   "period": "none",
   "versions": [

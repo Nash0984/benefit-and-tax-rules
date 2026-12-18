@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "NE",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "versions": [

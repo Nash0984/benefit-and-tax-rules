@@ -9,6 +9,7 @@
   "program": "fema-individuals-and-households-program",
   "jurisdiction": "US",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [

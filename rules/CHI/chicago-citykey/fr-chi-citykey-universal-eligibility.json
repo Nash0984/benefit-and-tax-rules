@@ -9,6 +9,7 @@
   "program": "chicago-citykey",
   "jurisdiction": "CHI",
   "kind": "test",
+  "entity": "person",
   "unit": "bool",
   "period": "none",
   "versions": [

@@ -10,6 +10,7 @@
   "program": "colorado-public-benefits",
   "jurisdiction": "CO",
   "kind": "parameter",
+  "entity": "household",
   "unit": "text",
   "period": "none",
   "versions": [

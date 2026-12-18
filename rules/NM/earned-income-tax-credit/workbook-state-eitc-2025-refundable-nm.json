@@ -9,6 +9,7 @@
   "program": "earned-income-tax-credit",
   "jurisdiction": "NM",
   "kind": "parameter",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "year",
   "versions": [

@@ -7,6 +7,7 @@
   "agency": "Oregon Department of Revenue",
   "jurisdiction": "OR",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

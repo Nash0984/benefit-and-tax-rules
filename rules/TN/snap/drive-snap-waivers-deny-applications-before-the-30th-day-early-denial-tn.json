@@ -9,6 +9,7 @@
   "program": "snap",
   "jurisdiction": "TN",
   "kind": "parameter",
+  "entity": "snap_unit",
   "unit": "bool",
   "period": "none",
   "versions": [

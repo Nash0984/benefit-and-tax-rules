@@ -9,6 +9,7 @@
   "program": "foster-care-and-adoption-assistance-iv-e",
   "jurisdiction": "AK",
   "kind": "parameter",
+  "entity": "person",
   "unit": "text",
   "period": "none",
   "versions": [

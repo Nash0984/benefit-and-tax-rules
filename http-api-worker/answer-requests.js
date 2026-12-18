@@ -6,7 +6,7 @@
 // minutes. Routes under /v1/releases/{commit}/ never change, so they may be cached for a year.
 // Browsers on the allowed origins may read every GET. POST /v1/rules/{id}/evaluate stays for callers that are not
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
-import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
@@ -145,6 +145,9 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         program: m[1],
         jurisdiction: decodeJurisdiction(m[2]),
         facts: body.facts,
+        roster: body.roster ?? null,
+        unitId: body.unitId ?? null,
+        memberId: body.memberId ?? null,
         on: body.on,
         catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
         decisionIndex,
@@ -152,6 +155,125 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         release: r,
       });
       return json(result, { release: r, cache: 'no-store' });
+    } },
+    { method: 'POST', path: '/v1/roster/evaluate', run: async (m, q, request) => {
+      const body = await readJsonBody(request);
+      const r = await latest();
+      const d = day(body.on);
+      const facts = body.facts ?? {};
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) {
+        throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      }
+      let derived;
+      try {
+        derived = deriveAssistanceUnits(body.roster);
+      } catch (error) {
+        if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+        throw error;
+      }
+      const programs = body.programs ?? [];
+      const ruleIds = body.ruleIds ?? [];
+      if (!Array.isArray(programs) || !Array.isArray(ruleIds)) {
+        throw new ServiceError(400, 'bad_roster', 'programs and ruleIds must be arrays.');
+      }
+      const catalogs = await store.catalogs(r.commit);
+      const decisionIndex = indexProgramDecisions({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
+      });
+      const defaultJurisdiction = body.jurisdiction ?? 'US';
+      const decisions = [];
+      for (const spec of programs) {
+        const prog = typeof spec === 'string' ? spec : spec?.program;
+        const juris = typeof spec === 'string' ? defaultJurisdiction : (spec?.jurisdiction ?? defaultJurisdiction);
+        const desc = describeProgramDecision({
+          program: prog, jurisdiction: juris, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+        });
+        const rules = desc.ruleId ? await book(r.commit, desc.ruleId) : null;
+        const res = evaluateProgramDecision({
+          program: prog,
+          jurisdiction: juris,
+          facts,
+          roster: body.roster,
+          unitId: typeof spec === 'object' ? (spec?.unitId ?? null) : null,
+          memberId: typeof spec === 'object' ? (spec?.memberId ?? body.memberId ?? null) : (body.memberId ?? null),
+          on: d,
+          catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
+          decisionIndex,
+          book: rules,
+          release: r,
+        });
+        decisions.push({
+          program: res.program,
+          jurisdiction: res.jurisdiction,
+          ruleId: res.ruleId,
+          entity: res.entity ?? null,
+          status: res.status,
+          derivedUnit: res.derivedUnit ?? null,
+          result: res.result,
+          requiredFacts: res.requiredFacts,
+          legalSources: res.legalSources,
+        });
+      }
+      const ruleResults = [];
+      for (const rid of ruleIds) {
+        const rules = await book(r.commit, rid);
+        const rule = rules.rule(rid);
+        const entity = rule.entity ?? 'household';
+        let scoped;
+        try {
+          scoped = factsForEntity(derived, entity, { memberId: body.memberId ?? null, baseFacts: facts });
+        } catch (error) {
+          if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+          throw error;
+        }
+        let missing;
+        try {
+          missing = rules.missingFacts(rid, scoped.facts, d);
+        } catch (error) {
+          if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
+          throw error;
+        }
+        if (missing.length > 0) {
+          ruleResults.push({
+            id: rid,
+            entity,
+            status: 'needs_facts',
+            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
+            value: null,
+            requiredFacts: missing,
+          });
+        } else {
+          let traced;
+          try {
+            traced = rules.trace(rid, scoped.facts, d);
+          } catch (error) {
+            if (error instanceof RuleError) {
+              throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
+            }
+            throw error;
+          }
+          ruleResults.push({
+            id: rid,
+            entity,
+            status: 'resolved',
+            derivedUnit: { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis },
+            value: traced.value,
+            unit: rule.unit,
+            period: rule.period,
+            trace: traced.trace,
+          });
+        }
+      }
+      return json({
+        day: d,
+        release: { name: 'benefit-and-tax-rules', version: r.version },
+        derivedUnits: derived.units,
+        memberUnits: derived.memberUnits,
+        unitTrace: derived.trace,
+        decisions,
+        rules: ruleResults,
+        notice: FACTS_NOTICE,
+      }, { release: r, cache: 'no-store' });
     } },
     { method: 'GET', path: '/v1/rules', run: async (m, q) => {
       const r = await latest();
@@ -190,30 +312,52 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       const baseBook = await book(r.commit, m[1]);
       const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
       const rule = rules.rule(m[1]);
+      let effectiveFacts = facts;
+      let derived = null;
+      let derivedUnit = null;
+      if (body.roster !== null && body.roster !== undefined) {
+        try {
+          derived = deriveAssistanceUnits(body.roster);
+          const scoped = factsForEntity(derived, rule.entity ?? 'household', {
+            unitId: body.unitId ?? null,
+            memberId: body.memberId ?? null,
+            baseFacts: facts,
+          });
+          effectiveFacts = scoped.facts;
+          derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
+        } catch (error) {
+          if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+          throw error;
+        }
+      }
       let value;
       let traceEntries;
       try {
         if (body.trace === true) {
-          const traced = rules.trace(m[1], facts, d);
+          const traced = rules.trace(m[1], effectiveFacts, d);
           value = traced.value;
           traceEntries = traced.trace;
         } else {
-          value = rules.value(m[1], facts, d);
+          value = rules.value(m[1], effectiveFacts, d);
         }
       } catch (error) {
         if (error instanceof RuleError) {
           let missing = null;
-          try { missing = rules.missingFacts(m[1], facts, d); } catch { /* ignore */ }
+          try { missing = rules.missingFacts(m[1], effectiveFacts, d); } catch { /* ignore */ }
           throw new ServiceError(422, 'rule_refused', error.message, missing?.length ? { missingFacts: missing } : null);
         }
         throw error;
       }
-      const answer = { id: m[1], day: d, value, unit: rule.unit, period: rule.period, ...(body.trace === true ? { trace: traceEntries } : {}), explanation: rules.explain(m[1], d), notice: FACTS_NOTICE };
+      const answer = {
+        id: m[1], day: d, entity: rule.entity ?? null, value, unit: rule.unit, period: rule.period,
+        ...(derived ? { derivedUnit, derivedUnits: derived.units } : {}),
+        ...(body.trace === true ? { trace: traceEntries } : {}), explanation: rules.explain(m[1], d), notice: FACTS_NOTICE,
+      };
       if (body.verify === true) {
         answer.calculatedValue = value;
         answer.verification = solver
           ? await solver.verifyRule({
-            id: m[1], facts, on: d, overrides: body.overrides ?? null, release: r,
+            id: m[1], facts: effectiveFacts, on: d, overrides: body.overrides ?? null, release: r,
             origin: new URL(request.url).origin, calculatedValue: value,
           })
           : unavailableVerification(value);

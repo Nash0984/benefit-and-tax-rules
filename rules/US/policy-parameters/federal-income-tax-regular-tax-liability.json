@@ -7,6 +7,7 @@
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
   "kind": "computation",
+  "entity": "household",
   "unit": "cents",
   "period": "year",
   "inputs": [

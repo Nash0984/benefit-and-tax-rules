@@ -9,6 +9,7 @@
   "program": "tanf",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "tanf_unit",
   "unit": "count",
   "period": "none",
   "versions": [

@@ -7,6 +7,7 @@
   "agency": "Rhode Island Division of Taxation",
   "jurisdiction": "RI",
   "kind": "computation",
+  "entity": "tax_unit",
   "unit": "cents",
   "period": "year",
   "inputs": [

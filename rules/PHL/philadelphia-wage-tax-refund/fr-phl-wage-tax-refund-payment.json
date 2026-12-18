@@ -9,6 +9,7 @@
   "program": "philadelphia-wage-tax-refund",
   "jurisdiction": "PHL",
   "kind": "test",
+  "entity": "tax_unit",
   "unit": "bool",
   "period": "none",
   "inputs": [

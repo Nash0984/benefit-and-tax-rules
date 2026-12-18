@@ -9,6 +9,7 @@
   "program": "fair-hearings",
   "jurisdiction": "FL",
   "kind": "parameter",
+  "entity": "household",
   "unit": "days",
   "period": "none",
   "versions": [

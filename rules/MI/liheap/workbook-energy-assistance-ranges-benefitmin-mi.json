@@ -9,6 +9,7 @@
   "program": "liheap",
   "jurisdiction": "MI",
   "kind": "parameter",
+  "entity": "household",
   "unit": "cents",
   "period": "none",
   "versions": [

@@ -9,6 +9,7 @@
   "program": "policy-parameters",
   "jurisdiction": "VA",
   "kind": "parameter",
+  "entity": "household",
   "unit": "percent",
   "period": "none",
   "versions": [
