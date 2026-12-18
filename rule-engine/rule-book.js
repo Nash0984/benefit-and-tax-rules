@@ -203,6 +203,69 @@ function evaluateBrackets(amount, rawSchedule, { filingStatus = null, mode = 'ha
 
 const VALID_HIT_POLICIES = new Set(['FIRST', 'UNIQUE', 'COLLECT']);
 const VALID_COLLECT_AGGREGATIONS = new Set(['sum', 'min', 'max', 'count', 'list']);
+export const DEFAULT_GEO_LEVELS = Object.freeze(['zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state', 'US']);
+const GEO_LEVEL_FACTS = Object.freeze({
+  zip: 'zip_code',
+  municipality: 'municipality',
+  county_fips: 'county_fips',
+  metro_area: 'metro_area',
+  rating_area: 'rating_area',
+  state: 'state',
+});
+const GEO_NAMESPACE_KEYS = new Set(['zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state']);
+const GEO_EQUIVALENTS = Object.freeze({
+  municipality: Object.freeze({
+    PHL: ['4260000'],
+    '4260000': ['PHL'],
+    CHI: ['1714000'],
+    '1714000': ['CHI'],
+    NYC: ['3651000'],
+    '3651000': ['NYC'],
+  }),
+  county_fips: Object.freeze({
+    COOK: ['17031'],
+    '17031': ['COOK'],
+    PHL: ['42101'],
+    '42101': ['PHL'],
+  }),
+});
+
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
+function geoCandidates(level, raw) {
+  if (raw === null || raw === undefined || typeof raw === 'boolean' || typeof raw === 'object') {
+    throw new RuleError(`geoLookup ${level} key must be a string or number, not ${JSON.stringify(raw)}`);
+  }
+  const s = String(raw).trim();
+  if (!s) return [];
+  const upper = s.toUpperCase();
+  const out = [s];
+  if (upper !== s) out.push(upper);
+  const eq = GEO_EQUIVALENTS[level];
+  if (eq && Object.hasOwn(eq, upper)) {
+    for (const alt of eq[upper]) {
+      if (!out.includes(alt)) out.push(alt);
+    }
+  }
+  return out;
+}
+
+function isLevelNamespacedGeoTable(table) {
+  for (const k of Object.keys(table)) {
+    if (GEO_NAMESPACE_KEYS.has(k) && isPlainObject(table[k])) return true;
+  }
+  return false;
+}
+
+function findInBucket(bucket, candidates) {
+  if (!isPlainObject(bucket)) return null;
+  for (const cand of candidates) {
+    if (Object.hasOwn(bucket, cand)) return { key: cand, value: bucket[cand] };
+  }
+  return null;
+}
 
 function applyUpratingValue(value, { baseIndex, targetIndex, roundingStep = 1, roundingMode = 'half-up' }) {
   const b = number(baseIndex, 'uprating base index');
@@ -219,15 +282,18 @@ function applyUpratingValue(value, { baseIndex, targetIndex, roundingStep = 1, r
     const amt = whole(raw, 'uprated parameter value');
     return divRound(BigInt(amt) * BigInt(targetScaled), BigInt(baseScaled) * BigInt(step), roundingMode) * step;
   };
-  if (isNumber(value)) return scaleNum(value);
-  if (value && typeof value === 'object' && !Array.isArray(value)) {
-    const out = {};
-    for (const [k, v] of Object.entries(value)) {
-      out[k] = isNumber(v) ? scaleNum(v) : v;
+  const scaleDeep = (node) => {
+    if (isNumber(node)) return scaleNum(node);
+    if (isPlainObject(node)) {
+      const out = {};
+      for (const [k, v] of Object.entries(node)) {
+        out[k] = isNumber(v) || isPlainObject(v) ? scaleDeep(v) : v;
+      }
+      return out;
     }
-    return out;
-  }
-  throw new RuleError('uprating is only supported for numeric or numeric-map parameter values', { code: 'invalid_uprating' });
+    throw new RuleError('uprating is only supported for numeric or numeric-map parameter values', { code: 'invalid_uprating' });
+  };
+  return scaleDeep(value);
 }
 
 function aggregateCollectedValues(values, aggregation, ruleId) {
@@ -547,6 +613,32 @@ export class RuleBook {
         walkExpr(node.key, stack, rule);
         return;
       }
+      if (op === 'geoLookup') {
+        walkRule(node.table, stack);
+        if (node.subKey !== undefined) walkExpr(node.subKey, stack, rule);
+        const levels = Array.isArray(node.levels) && node.levels.length ? node.levels : DEFAULT_GEO_LEVELS;
+        let hasAnyGeoFact = false;
+        const missingGeoFacts = [];
+        for (const lvl of levels) {
+          if (lvl === 'US') continue;
+          if (node.keys && Object.hasOwn(node.keys, lvl)) {
+            const before = missing.size;
+            walkExpr(node.keys[lvl], stack, rule);
+            if (missing.size === before) hasAnyGeoFact = true;
+          } else {
+            const fName = GEO_LEVEL_FACTS[lvl];
+            if (fName) {
+              if (!isFactMissing(fName)) hasAnyGeoFact = true;
+              else missingGeoFacts.push(fName);
+            }
+          }
+        }
+        const hasFallback = levels.includes('US') || node.default !== undefined;
+        if (!hasAnyGeoFact && !hasFallback && missingGeoFacts.length) {
+          missing.add(missingGeoFacts[0]);
+        }
+        return;
+      }
       if (op === 'brackets') {
         walkExpr(node.amount, stack, rule);
         if (typeof node.schedule === 'string') walkRule(node.schedule, stack);
@@ -725,6 +817,96 @@ export class RuleBook {
       }
       if (!Object.hasOwn(table, String(key))) throw new RuleError(`${e.table} has no entry for ${key}`);
       return table[String(key)];
+    }
+    if (name === 'geoLookup') {
+      const tableRule = this.rule(e.table);
+      const table = this._resolveValue(e.table, env.facts, env.day, env.stack, env.trace, env.cache);
+      if (!isPlainObject(table)) {
+        throw new RuleError(`${e.table} must be a geographic lookup table object`);
+      }
+      if (env.reads) env.reads[e.table] = table;
+      const levels = Array.isArray(e.levels) && e.levels.length ? e.levels : DEFAULT_GEO_LEVELS;
+      const namespaced = isLevelNamespacedGeoTable(table);
+      let matched = null;
+      let providedAny = false;
+      const missingGeo = [];
+      for (const lvl of levels) {
+        if (lvl === 'US') {
+          if (Object.hasOwn(table, 'US')) {
+            matched = { level: 'US', key: 'US', value: table.US };
+            break;
+          }
+          if (namespaced && isPlainObject(table.state) && Object.hasOwn(table.state, 'US')) {
+            matched = { level: 'US', key: 'US', value: table.state.US };
+            break;
+          }
+          continue;
+        }
+        if (!Object.hasOwn(GEO_LEVEL_FACTS, lvl)) {
+          throw new RuleError(`unknown geoLookup level ${JSON.stringify(lvl)}`);
+        }
+        let rawVal;
+        try {
+          if (e.keys && Object.hasOwn(e.keys, lvl)) {
+            rawVal = ev(e.keys[lvl]);
+          } else {
+            const fName = GEO_LEVEL_FACTS[lvl];
+            rawVal = this._readFact(fName, env);
+            if (env.reads) env.reads[`fact:${fName}`] = rawVal;
+          }
+        } catch (err) {
+          if (err instanceof RuleError && err.code === 'missing_fact') {
+            missingGeo.push(...(err.missingFacts ?? []));
+            continue;
+          }
+          throw err;
+        }
+        providedAny = true;
+        const cands = geoCandidates(lvl, rawVal);
+        let hit = null;
+        if (namespaced) {
+          hit = findInBucket(table[lvl], cands);
+        } else if (!tableRule.geoLevel || tableRule.geoLevel === lvl) {
+          hit = findInBucket(table, cands);
+        }
+        if (hit) {
+          matched = { level: lvl, key: hit.key, value: hit.value };
+          break;
+        }
+      }
+      if (!matched) {
+        if (e.default !== undefined) {
+          if (env.reads) env.reads[`geo:${e.table}`] = { level: 'default', key: null };
+          return ev(e.default);
+        }
+        if (!providedAny && missingGeo.length) {
+          const uniqueMissing = [...new Set(missingGeo)];
+          throw new RuleError(`no geographic fact (${uniqueMissing.join(', ')}) was given for ${e.table}`, {
+            code: 'missing_fact',
+            missingFacts: uniqueMissing,
+          });
+        }
+        throw new RuleError(`${e.table} has no geographic entry matching levels ${levels.join(' -> ')}`, {
+          code: 'geo_lookup_miss',
+          ruleId: env.rule?.id ?? null,
+        });
+      }
+      if (env.reads) env.reads[`geo:${e.table}`] = { level: matched.level, key: matched.key };
+      let result = matched.value;
+      if (e.subKey !== undefined) {
+        if (!isPlainObject(result)) {
+          throw new RuleError(`${e.table}[${matched.level}:${matched.key}] must be a nested map for subKey lookup`);
+        }
+        const rawSub = ev(e.subKey);
+        const subStr = 'clamp' in e
+          ? String(Math.min(Math.trunc(number(rawSub, 'geoLookup subKey')), e.clamp))
+          : String(isNumber(rawSub) ? Math.trunc(rawSub) : rawSub);
+        if (!Object.hasOwn(result, subStr)) {
+          throw new RuleError(`${e.table}[${matched.level}:${matched.key}] has no entry for ${subStr}`);
+        }
+        result = result[subStr];
+      }
+      return result;
     }
     if (name === 'brackets') {
       const schedule = typeof e.schedule === 'string'

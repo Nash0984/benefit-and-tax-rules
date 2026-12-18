@@ -13,6 +13,13 @@ VALID_UNITS = frozenset({
     "bool", "code", "text", "date", "json",
 })
 
+SUB_STATE_GEO = {
+    "CHI": {"geoLevel": "municipality", "state": "IL", "placeFips": "1714000", "countyFips": "17031"},
+    "COOK": {"geoLevel": "county_fips", "state": "IL", "countyFips": "17031"},
+    "NYC": {"geoLevel": "municipality", "state": "NY", "placeFips": "3651000", "countyFips": ["36005", "36047", "36061", "36081", "36085"]},
+    "PHL": {"geoLevel": "municipality", "state": "PA", "placeFips": "4260000", "countyFips": "42101"},
+}
+
 
 def collect_facts(node, out: set[str]) -> None:
     if isinstance(node, list):
@@ -72,10 +79,16 @@ def main() -> None:
         {"id": v["id"], "ruleCount": v["ruleCount"], "jurisdictions": sorted(v["jurisdictions"])}
         for _, v in sorted(programs.items())
     ]
-    juris_list = [
-        {"id": v["id"], "ruleCount": v["ruleCount"], "programs": sorted(v["programs"])}
-        for _, v in sorted(jurisdictions.items())
-    ]
+    juris_list = []
+    for _, v in sorted(jurisdictions.items()):
+        jid = v["id"]
+        geo = SUB_STATE_GEO.get(jid) or ({"geoLevel": "federal"} if jid == "US" else {"geoLevel": "state"})
+        juris_list.append({
+            "id": jid,
+            **geo,
+            "ruleCount": v["ruleCount"],
+            "programs": sorted(v["programs"]),
+        })
     fact_list = []
     for _, v in sorted(facts.items()):
         if len(v["units"]) != 1:

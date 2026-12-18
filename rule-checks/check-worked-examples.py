@@ -93,6 +93,52 @@ def same(a, b) -> bool:
 
 VALID_HIT_POLICIES = frozenset({'FIRST', 'UNIQUE', 'COLLECT'})
 VALID_COLLECT_AGGREGATIONS = frozenset({'sum', 'min', 'max', 'count', 'list'})
+DEFAULT_GEO_LEVELS = ('zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state', 'US')
+GEO_LEVEL_FACTS = {
+    'zip': 'zip_code',
+    'municipality': 'municipality',
+    'county_fips': 'county_fips',
+    'metro_area': 'metro_area',
+    'rating_area': 'rating_area',
+    'state': 'state',
+}
+GEO_NAMESPACE_KEYS = frozenset(GEO_LEVEL_FACTS.keys())
+GEO_EQUIVALENTS = {
+    'municipality': {
+        'PHL': ('4260000',),
+        '4260000': ('PHL',),
+        'CHI': ('1714000',),
+        '1714000': ('CHI',),
+        'NYC': ('3651000',),
+        '3651000': ('NYC',),
+    },
+    'county_fips': {
+        'COOK': ('17031',),
+        '17031': ('COOK',),
+        'PHL': ('42101',),
+        '42101': ('PHL',),
+    },
+}
+
+
+def geo_candidates(level: str, raw) -> list[str]:
+    if raw is None or isinstance(raw, (bool, dict, list)):
+        raise RuleError(f'geoLookup {level} key must be a string or number, not {raw!r}')
+    s = str(raw).strip()
+    if not s:
+        return []
+    upper = s.upper()
+    out = [s]
+    if upper != s:
+        out.append(upper)
+    for alt in GEO_EQUIVALENTS.get(level, {}).get(upper, ()):
+        if alt not in out:
+            out.append(alt)
+    return out
+
+
+def is_level_namespaced_geo_table(table: dict) -> bool:
+    return any(k in GEO_NAMESPACE_KEYS and isinstance(v, dict) for k, v in table.items())
 
 
 def apply_uprating_value(value, base_index, target_index, rounding_step=1, rounding_mode='half-up'):
@@ -112,11 +158,17 @@ def apply_uprating_value(value, base_index, target_index, rounding_step=1, round
         amt = whole(raw, 'uprated parameter value')
         return div_round(amt * target_scaled, base_scaled * step, rounding_mode) * step
 
-    if not isinstance(value, bool) and isinstance(value, (int, float)):
-        return scale_num(value)
-    if isinstance(value, dict):
-        return {k: (scale_num(v) if not isinstance(v, bool) and isinstance(v, (int, float)) else v) for k, v in value.items()}
-    raise RuleError('uprating is only supported for numeric or numeric-map parameter values')
+    def scale_deep(node):
+        if not isinstance(node, bool) and isinstance(node, (int, float)):
+            return scale_num(node)
+        if isinstance(node, dict):
+            return {
+                k: (scale_deep(v) if (not isinstance(v, bool) and isinstance(v, (int, float))) or isinstance(v, dict) else v)
+                for k, v in node.items()
+            }
+        raise RuleError('uprating is only supported for numeric or numeric-map parameter values')
+
+    return scale_deep(value)
 
 
 def aggregate_collected(values: list, aggregation: str | None):
@@ -242,6 +294,73 @@ class Rules:
             if str(key) not in table:
                 raise RuleError(f'{e["table"]} has no entry for {key}')
             return table[str(key)]
+        if name == 'geoLookup':
+            table_id = e['table']
+            if table_id not in self.rules:
+                raise RuleError(f'no rule with id {table_id}')
+            table_rule = self.rules[table_id]
+            table = self.value(table_id, facts, day, stack)
+            if not isinstance(table, dict):
+                raise RuleError(f'{table_id} must be a geographic lookup table object')
+            levels = e.get('levels') or DEFAULT_GEO_LEVELS
+            namespaced = is_level_namespaced_geo_table(table)
+            matched = None
+            provided_any = False
+            missing_geo = []
+            for lvl in levels:
+                if lvl == 'US':
+                    if 'US' in table:
+                        matched = ('US', 'US', table['US'])
+                        break
+                    if namespaced and isinstance(table.get('state'), dict) and 'US' in table['state']:
+                        matched = ('US', 'US', table['state']['US'])
+                        break
+                    continue
+                if lvl not in GEO_LEVEL_FACTS:
+                    raise RuleError(f'unknown geoLookup level {lvl!r}')
+                if isinstance(e.get('keys'), dict) and lvl in e['keys']:
+                    try:
+                        raw_val = ev(e['keys'][lvl])
+                    except RuleError as err:
+                        if 'gives no fact' in str(err):
+                            missing_geo.append(lvl)
+                            continue
+                        raise
+                else:
+                    f_name = GEO_LEVEL_FACTS[lvl]
+                    if f_name not in facts or facts[f_name] is None:
+                        missing_geo.append(f_name)
+                        continue
+                    raw_val = facts[f_name]
+                provided_any = True
+                cands = geo_candidates(lvl, raw_val)
+                bucket = table.get(lvl) if namespaced else (table if not table_rule.get('geoLevel') or table_rule.get('geoLevel') == lvl else None)
+                if isinstance(bucket, dict):
+                    for cand in cands:
+                        if cand in bucket:
+                            matched = (lvl, cand, bucket[cand])
+                            break
+                if matched is not None:
+                    break
+            if matched is None:
+                if 'default' in e:
+                    return ev(e['default'])
+                if not provided_any and missing_geo:
+                    raise RuleError(f'the example gives no geographic fact ({", ".join(missing_geo)}) for {table_id}')
+                raise RuleError(f'{table_id} has no geographic entry matching levels {" -> ".join(levels)}')
+            result = matched[2]
+            if 'subKey' in e:
+                if not isinstance(result, dict):
+                    raise RuleError(f'{table_id}[{matched[0]}:{matched[1]}] must be a nested map for subKey lookup')
+                raw_sub = ev(e['subKey'])
+                if 'clamp' in e:
+                    sub_str = str(min(int(number(raw_sub, 'geoLookup subKey')), int(e['clamp'])))
+                else:
+                    sub_str = str(int(raw_sub) if not isinstance(raw_sub, bool) and isinstance(raw_sub, (int, float)) else raw_sub)
+                if sub_str not in result:
+                    raise RuleError(f'{table_id}[{matched[0]}:{matched[1]}] has no entry for {sub_str}')
+                result = result[sub_str]
+            return result
         if name == 'brackets':
             taxable = whole(ev(e['amount']), 'brackets amount')
             if taxable <= 0:

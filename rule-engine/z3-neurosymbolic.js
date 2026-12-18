@@ -291,6 +291,56 @@ class SmtCompiler {
     return { sort, smtSort: sort, term };
   }
 
+  geoLookupTerm(node) {
+    // Verify quote evidence and uprating index on the geographic parameter table
+    this.lookupTableEntries(node.table);
+    if (this.symbolicOnly) {
+      throw new SmtCompileError('RULE_DYNAMIC_GEO_LOOKUP', 'geoLookup depends on runtime household location.');
+    }
+    // Resolve the geographic entry scoped to the household's concrete location facts (leaving subKey symbolic!)
+    const geoOnly = { op: 'geoLookup', table: node.table };
+    if (node.levels !== undefined) geoOnly.levels = node.levels;
+    if (node.keys !== undefined) geoOnly.keys = node.keys;
+    if (node.default !== undefined && node.subKey === undefined) geoOnly.default = node.default;
+    let matched;
+    try {
+      matched = this.book.evaluate(geoOnly, { facts: this.facts, day: this.day, stack: [] });
+    } catch (err) {
+      if (node.default !== undefined && node.subKey !== undefined) {
+        return this.expression(node.default);
+      }
+      const code = err?.code === 'missing_fact' ? 'MISSING_FACT' : 'RULE_GEO_LOOKUP_MISS';
+      throw new SmtCompileError(code, err?.message ?? `geoLookup failed for ${node.table}.`);
+    }
+    if (node.subKey === undefined) {
+      return this.valueTerm(matched);
+    }
+    if (!matched || typeof matched !== 'object' || Array.isArray(matched)) {
+      throw new SmtCompileError('RULE_TABLE_INVALID', `geoLookup "${node.table}" entry is not a nested map for subKey.`);
+    }
+    const entries = Object.entries(matched).map(([k, v]) => [Number(k), v]).sort((a, b) => a[0] - b[0]);
+    if (!entries.length || entries.some(([k, v]) => !Number.isSafeInteger(k) || !Number.isFinite(v))) {
+      throw new SmtCompileError('RULE_TABLE_INVALID', `geoLookup "${node.table}" nested subKey table has invalid numeric entries.`);
+    }
+    const key = this.expression(node.subKey);
+    let keyTerm = key.term;
+    if (node.clamp !== undefined) {
+      const clampLit = integerLiteral(node.clamp);
+      keyTerm = `(ite (<= ${keyTerm} ${clampLit}) ${keyTerm} ${clampLit})`;
+    }
+    const cases = entries.map(([k, v]) => [k, this.numberTerm(v)]);
+    let term = cases[cases.length - 1][1].term;
+    let sort = cases[cases.length - 1][1].sort;
+    for (let i = cases.length - 2; i >= 0; i -= 1) {
+      const pair = cases[i][1].sort === sort
+        ? { left: cases[i][1].term, right: term, sort }
+        : this.numericPair(cases[i][1], { sort, term, smtSort: sort }, 'geoLookup');
+      sort = pair.sort;
+      term = `(ite (= ${keyTerm} ${cases[i][0]}) ${pair.left} ${pair.right})`;
+    }
+    return { sort, smtSort: sort, term };
+  }
+
   bracketsTerm(node) {
     const amount = this.expression(node.amount);
     if (amount.sort !== 'Int') throw new SmtCompileError('RULE_BRACKETS_INVALID', 'brackets amount must be an integer.');
@@ -346,6 +396,7 @@ class SmtCompiler {
     const op = node.op;
     if (op === 'pct') return this.pctTerm(this.expression(node.of), this.expression(node.rate), node.mode ?? 'half-up', node.step ?? 1);
     if (op === 'lookup') return this.lookupTerm(node.table, node);
+    if (op === 'geoLookup') return this.geoLookupTerm(node);
     if (op === 'lookupAddl') {
       const table = this.lookupTableEntries(node.table);
       const baseVal = table[String(node.from)];
@@ -578,7 +629,7 @@ export function compileRuleClosure(book, id, day) {
   try {
     result = compiler.versionTerm(record, version);
   } catch (error) {
-    if (error?.code === 'RULE_DYNAMIC_BRACKETS' || error?.code === 'RULE_EXPRESSION_TYPE_INVALID') {
+    if (error?.code === 'RULE_DYNAMIC_BRACKETS' || error?.code === 'RULE_DYNAMIC_GEO_LOOKUP' || error?.code === 'RULE_EXPRESSION_TYPE_INVALID') {
       const dyn = { status: 'dynamic', ruleId: id, day };
       bucket.entries.set(cacheKey, dyn);
       return dyn;

@@ -4,7 +4,7 @@
   "programs": [
     {
       "id": "aca-marketplace",
-      "ruleCount": 5,
+      "ruleCount": 7,
       "jurisdictions": [
         "US"
       ]
@@ -907,7 +907,7 @@
     },
     {
       "id": "section-8-housing-choice-voucher",
-      "ruleCount": 34,
+      "ruleCount": 38,
       "jurisdictions": [
         "CA",
         "DC",
@@ -1066,7 +1066,7 @@
     },
     {
       "id": "state-and-local-refundable-tax-credits",
-      "ruleCount": 42,
+      "ruleCount": 44,
       "jurisdictions": [
         "CA",
         "CO",
@@ -1098,6 +1098,7 @@
         "PR",
         "RI",
         "SC",
+        "US",
         "UT",
         "VA",
         "VT",

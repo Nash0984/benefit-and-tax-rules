@@ -1157,3 +1157,86 @@ print(json.dumps({
     rmSync(dir, { recursive: true, force: true });
   }
 });
+
+test('geoLookup resolves municipal/FIPS, county AMI, ZIP/metro FMR, and ACA rating areas with fallback, trace, fail-closed miss, and Z3 proofs', async () => {
+  const { readRuleFiles } = await import('../rule-lookup/rule-library.js');
+  const { runningView } = await import('../rule-publishing/manifest.js');
+  const { rulesRead } = await import('../rule-publishing/build-release.js');
+
+  const records = readRuleFiles().map(({ rule }) => rule);
+  const book = new RuleBook(records);
+
+  // 1. Municipal lookup: exact code + Census Place FIPS + US fallback + trace
+  const phlTrace = book.trace('tax.municipal-local-income-tax-rate', { municipality: '4260000' }, '2026-01-15');
+  assert.equal(phlTrace.value, 3.74);
+  assert.deepEqual(phlTrace.trace.at(-1).reads['geo:tax.municipal-local-income-tax-rate-table'], { level: 'municipality', key: 'PHL' });
+  assert.equal(book.value('tax.municipal-local-income-tax-rate', { municipality: '3651000' }, '2026-01-15'), 3.876);
+  assert.equal(book.value('tax.municipal-local-income-tax-rate', { municipality: '1714000' }, '2026-01-15'), 0);
+
+  // 2. Full ZIP -> county_fips -> metro_area -> state -> US fallback chain on HUD 2BR FMR
+  const zipTrace = book.trace('hud.fmr-two-bedroom-amount', { zip_code: '19104', county_fips: '42101', state: 'PA' }, '2026-01-15');
+  assert.equal(zipTrace.value, 182000);
+  assert.deepEqual(zipTrace.trace.at(-1).reads['geo:hud.fmr-two-bedroom-by-geo'], { level: 'zip', key: '19104' });
+
+  const countyFallback = book.trace('hud.fmr-two-bedroom-amount', { zip_code: '19199', county_fips: '42101', state: 'PA' }, '2026-01-15');
+  assert.equal(countyFallback.value, 175600);
+  assert.deepEqual(countyFallback.trace.at(-1).reads['geo:hud.fmr-two-bedroom-by-geo'], { level: 'county_fips', key: '42101' });
+
+  const metroFallback = book.trace('hud.fmr-two-bedroom-amount', { metro_area: 'METRO16980M16980', state: 'IL' }, '2026-01-15');
+  assert.equal(metroFallback.value, 182900);
+  assert.deepEqual(metroFallback.trace.at(-1).reads['geo:hud.fmr-two-bedroom-by-geo'], { level: 'metro_area', key: 'METRO16980M16980' });
+
+  // 3. County HUD 50% AMI test with nested household_size subKey + Z3 verification & counterfactual
+  const z3Ami = solveRuleWithZ3(book, 'section8.county-very-low-income-test', {
+    day: '2026-01-15',
+    facts: { county_fips: '42101', state: 'PA', household_size: 4, annual_household_income: 6200000 },
+    findCounterfactuals: true,
+  });
+  assert.equal(z3Ami.status, 'resolved');
+  assert.equal(z3Ami.value, false);
+  assert.equal(z3Ami.jsAgreement, true);
+  assert.equal(z3Ami.solver.counterfactuals.find((cf) => cf.fact === 'annual_household_income')?.to, 5970000);
+
+  // 4. ACA rating-area SLCSP lookup with Z3 agreement
+  const z3Aca = solveRuleWithZ3(book, 'aca.slcsp-age40-benchmark-premium', {
+    day: '2026-01-15',
+    facts: { rating_area: 'PA-08', state: 'PA' },
+  });
+  assert.equal(z3Aca.status, 'resolved');
+  assert.equal(z3Aca.value, 51200);
+  assert.equal(z3Aca.jsAgreement, true);
+
+  // 5. Fail-closed geo_lookup_miss and missingFacts when no fallback applies
+  const strictGeoTable = {
+    format: 'rule-record/1',
+    id: 'tmp.strict-geo-table',
+    title: 'Strict county table',
+    program: 'snap',
+    jurisdiction: 'US',
+    geoLevel: 'county_fips',
+    kind: 'parameter',
+    unit: 'json',
+    period: 'month',
+    versions: [{
+      effective: { from: '2026-01-01' },
+      status: 'active',
+      value: { '42101': 10000 },
+      legal_basis: [{ citation: 'Test citation', role: 'sets' }],
+      change: { by: 'test', at: '2026-01-01', reason: 'test' },
+    }],
+  };
+  const strictGeoRule = makeRule('tmp.strict-geo-rule', {
+    logic: { expr: { op: 'geoLookup', table: 'tmp.strict-geo-table', levels: ['county_fips'] } },
+  }, { inputs: [{ fact: 'county_fips', unit: 'code' }] });
+  const strictBook = new RuleBook([strictGeoTable, strictGeoRule]);
+  assert.deepEqual(strictBook.missingFacts('tmp.strict-geo-rule', {}, '2026-01-15'), ['county_fips']);
+  assert.throws(
+    () => strictBook.value('tmp.strict-geo-rule', { county_fips: '99999' }, '2026-01-15'),
+    (err) => err instanceof RuleError && err.code === 'geo_lookup_miss',
+  );
+
+  // 6. runningView preserves geoLevel and rulesRead captures geoLookup table dependency
+  const amiTable = book.rule('hud.county-very-low-income-limit-50pct-ami');
+  assert.equal(runningView(amiTable).geoLevel, 'county_fips');
+  assert.ok(rulesRead(book.rule('section8.county-very-low-income-test')).includes('hud.county-very-low-income-limit-50pct-ami'));
+});

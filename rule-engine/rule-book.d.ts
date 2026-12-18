@@ -26,6 +26,8 @@ export interface FlipPointStep { delta: number; value: number; from: RuleValue; 
 export interface FlipPointResult { fact: string; start: number; base: RuleValue; up: FlipPointStep | null; down: FlipPointStep | null }
 export function isIsoDate(value: unknown): value is string;
 export function isTypedFact(raw: unknown): raw is { value: unknown; unit?: string; period?: string };
+export type GeoLevel = 'zip' | 'municipality' | 'county_fips' | 'metro_area' | 'rating_area' | 'state';
+export const DEFAULT_GEO_LEVELS: readonly ['zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state', 'US'];
 export const PERIOD_PER_YEAR: Readonly<Record<'year' | 'month' | 'semimonth' | 'biweek' | 'week' | 'day', number>>;
 export function resolveFactEntry(
   facts: Facts,

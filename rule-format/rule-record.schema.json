@@ -41,6 +41,17 @@
       "type": "string",
       "minLength": 1
     },
+    "geoLevel": {
+      "enum": [
+        "zip",
+        "municipality",
+        "county_fips",
+        "metro_area",
+        "rating_area",
+        "state"
+      ],
+      "description": "Geographic granularity of a versioned lookup table parameter: ZIP code, municipality (Census Place FIPS or municipal code), 5-digit county FIPS, HUD metro/PHA area, ACA rating area, or state."
+    },
     "kind": {
       "enum": [
         "parameter",
@@ -493,7 +504,7 @@
       }
     },
     "expr": {
-      "description": "Expression tree: a number, boolean, string, {fact}, {ref}, {field, key}, {item}, or {op, ...} with ops add, sub, mul, div, min, max, and, or, not, eq, ne, lt, le, gt, ge, if, pct, lookup, lookupAddl, brackets, convertPeriod, lookback, addDays, addMonths, daysBetween, ageYears, sum, count, any, all, filter, map.",
+      "description": "Expression tree: a number, boolean, string, {fact}, {ref}, {field, key}, {item}, or {op, ...} with ops add, sub, mul, div, min, max, and, or, not, eq, ne, lt, le, gt, ge, if, pct, lookup, lookupAddl, geoLookup, brackets, convertPeriod, lookback, addDays, addMonths, daysBetween, ageYears, sum, count, any, all, filter, map.",
       "anyOf": [
         {
           "type": "number"

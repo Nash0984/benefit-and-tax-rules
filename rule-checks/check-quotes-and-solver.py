@@ -164,14 +164,18 @@ class Z3RuleBuilder:
         step = int(up.get("rounding_step", 1))
         mode = up.get("rounding_mode", "half-up")
         val = version["value"]
-        if isinstance(val, (int, float)) and not isinstance(val, bool):
-            return self._div_round(int(val) * target_scaled, base_scaled * step, mode) * step
-        if isinstance(val, dict):
-            return {
-                k: (self._div_round(int(v) * target_scaled, base_scaled * step, mode) * step if isinstance(v, (int, float)) and not isinstance(v, bool) else v)
-                for k, v in val.items()
-            }
-        raise ValueError("Uprating requires numeric or numeric-map value")
+
+        def scale_deep(node: Any) -> Any:
+            if isinstance(node, (int, float)) and not isinstance(node, bool):
+                return self._div_round(int(node) * target_scaled, base_scaled * step, mode) * step
+            if isinstance(node, dict):
+                return {
+                    k: (scale_deep(v) if (isinstance(v, (int, float)) and not isinstance(v, bool)) or isinstance(v, dict) else v)
+                    for k, v in node.items()
+                }
+            raise ValueError("Uprating requires numeric or numeric-map value")
+
+        return scale_deep(val)
 
     def _resolve(self, rule_id: str) -> dict[str, Any] | None:
         return self.rules_by_id.get(rule_id)
@@ -355,6 +359,45 @@ class Z3RuleBuilder:
             base_val = int(table_map[str(base_from)])
             addl = self.expr({"ref": node["addl"]}, "int")
             return z3.If(key <= base_from, self._table_chain(table_map, key), base_val + (key - base_from) * addl)
+        if op == "geoLookup":
+            target = self._resolve(node["table"])
+            if not target:
+                raise ValueError(f"Unresolved geo table {node['table']}")
+            ver = self._active_version(target)
+            if not ver or not isinstance(ver.get("value"), dict):
+                raise ValueError(f"Geo table {node['table']} has no active map value")
+            table_map = self._resolve_uprated_value(ver)
+            geo_ns = {"zip", "municipality", "county_fips", "metro_area", "rating_area", "state"}
+            is_ns = any(k in geo_ns and isinstance(v, dict) for k, v in table_map.items())
+            leaves: list[Any] = []
+            if is_ns:
+                for k, v in table_map.items():
+                    if k == "US":
+                        leaves.append(v)
+                    elif isinstance(v, dict):
+                        leaves.extend(v.values())
+            else:
+                leaves.extend(table_map.values())
+            if not leaves:
+                raise ValueError(f"Geo table {node['table']} has no entries")
+            if "subKey" in node:
+                sub_key = self.expr(node["subKey"], "int")
+                if "clamp" in node:
+                    clamp = int(node["clamp"])
+                    sub_key = z3.If(sub_key <= clamp, sub_key, clamp)
+                branches = [self._table_chain(entry, sub_key) for entry in leaves if isinstance(entry, dict)]
+            else:
+                branches = [self.expr(entry) for entry in leaves]
+            if not branches:
+                raise ValueError(f"Geo table {node['table']} has no compatible entries")
+            if len(branches) == 1:
+                return branches[0]
+            selector = self._fact(f"__geo_choice_{node['table']}", "int")
+            acc = branches[-1]
+            for idx in range(len(branches) - 2, -1, -1):
+                b, acc = self._to_numeric_pair(branches[idx], acc)
+                acc = z3.If(selector == idx, b, acc)
+            return acc
         raise ValueError(f"Unsupported op {op!r} in publish checker")
 
 

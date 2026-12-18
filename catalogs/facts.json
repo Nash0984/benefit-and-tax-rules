@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1480,
+  "count": 1486,
   "facts": [
     {
       "id": "a_allot",
@@ -362,9 +362,10 @@
         "cook-county-senior-freeze",
         "lifeline",
         "liheap",
-        "national-school-lunch-program"
+        "national-school-lunch-program",
+        "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 8
+      "ruleCount": 9
     },
     {
       "id": "annual_magi",
@@ -1206,6 +1207,14 @@
         "snap"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "county_fips",
+      "unit": "code",
+      "programs": [
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "couple",
@@ -3008,11 +3017,12 @@
         "liheap",
         "medicaid",
         "national-school-lunch-program",
+        "section-8-housing-choice-voucher",
         "snap",
         "summer-ebt",
         "wic"
       ],
-      "ruleCount": 25
+      "ruleCount": 26
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -5972,6 +5982,14 @@
       "ruleCount": 1
     },
     {
+      "id": "metro_area",
+      "unit": "code",
+      "programs": [
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "mi_fip_income_limit",
       "unit": "cents",
       "programs": [
@@ -6067,6 +6085,14 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "municipality",
+      "unit": "code",
+      "programs": [
+        "state-and-local-refundable-tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "ndTanfCountableMonths",
@@ -6801,6 +6827,14 @@
       "unit": "bool",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "rating_area",
+      "unit": "code",
+      "programs": [
+        "aca-marketplace"
       ],
       "ruleCount": 1
     },
@@ -8324,6 +8358,15 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "state",
+      "unit": "code",
+      "programs": [
+        "aca-marketplace",
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "stateAdminCostShareBps",
@@ -12035,6 +12078,14 @@
       "unit": "count",
       "programs": [
         "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "zip_code",
+      "unit": "code",
+      "programs": [
+        "section-8-housing-choice-voucher"
       ],
       "ruleCount": 1
     }
