@@ -140,7 +140,7 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 
 - `npm run test:unit` runs all self-contained unit and contract tests (no database or browser required).
 - `npm run test:db` runs the PostgreSQL publishing and Worker read-path integration test. Against local or CI PostgreSQL with `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), each run creates and drops its own temporary database so parallel runs never collide. Against Neon's branch-only `rules_ci_sandbox` (`PUBLISHING_TEST_DATABASE_URL` without `CREATEDB`), it verifies the database and role safety fence and serializes runs with a PostgreSQL advisory lock.
-- `npm run test:browser` runs the real-Chromium Playwright download tests.
+- `npm run test:browser` runs the real-Chromium Playwright browser tests (microsimulation downloads and household roster screening).
 - `npm test` runs `test:unit` and `test:db`; `npm run test:all` runs `test:unit`, `test:db`, and `test:browser`.
 
 ## How to change a rule
