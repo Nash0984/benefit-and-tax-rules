@@ -1,6 +1,9 @@
 // The parts of the rule library that read no files: errors, days, search pages and rule summaries. The HTTP API
 // worker (http-api-worker/) runs where there is no file system, so it imports these from here, and rule-library.js
 // re-exports them, so both services give the same answers.
+import { isIsoDate } from '../rule-engine/rule-book.js';
+
+export { isIsoDate };
 export const FACTS_NOTICE = 'The facts you send reach this service and, when an independent check is requested, its configured solver service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
 const UNSUPPORTED_VERIFICATION = new Set([
   'RULE_UNSUPPORTED',
@@ -63,7 +66,6 @@ export function unavailableVerification(calculatedValue) {
   };
 }
 
-const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const MAX_LIMIT = 200;
 
 /** A user error: a bad id, day or fact. `status` is the HTTP status the API uses for it. */
@@ -78,13 +80,6 @@ export class ServiceError extends Error {
 
 export const byText = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
 export const today = () => new Date().toISOString().slice(0, 10);
-
-/** True only when `value` is a real calendar date written YYYY-MM-DD (rejects 2026-02-30, 3/1/2026, etc.). */
-export function isIsoDate(value) {
-  if (typeof value !== 'string' || !DAY.test(value)) return false;
-  const parsed = new Date(`${value}T00:00:00Z`);
-  return Number.isFinite(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
-}
 
 /** A day written YYYY-MM-DD, today (UTC) when none is given. */
 export function day(value) {

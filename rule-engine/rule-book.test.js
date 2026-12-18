@@ -479,3 +479,51 @@ test('corpus invariant: zero placeholder input units, zero unspecified catalog f
     seenNormalized.set(norm, fact.id);
   }
 });
+
+test('rule-book engine hardening: prototype-safe lookups/facts, typed flipPoint & missingFacts, exact div, and arity/mode checks', () => {
+  const book = new RuleBook([
+    makeRule('test.table', { value: { '1': 1000, '2': 2000 } }),
+    makeRule('test.lookup', { logic: { expr: { op: 'lookup', table: 'test.table', key: { fact: 'size' } } } }),
+    makeRule('test.protoFact', { logic: { expr: { op: 'eq', args: [{ fact: 'toString' }, 'ok'] } } }),
+    makeRule('test.div', { logic: { expr: { op: 'div', args: [{ fact: 'n' }, { fact: 'd' }] } } }),
+    makeRule('test.badPctMode', { logic: { expr: { op: 'pct', of: 1000, rate: 50, mode: 'bogus' } } }),
+    makeRule('test.emptySub', { logic: { expr: { op: 'sub', args: [] } } }),
+    makeRule('test.emptyMin', { logic: { expr: { op: 'min', args: [] } } }),
+    makeRule('test.emptyMax', { logic: { expr: { op: 'max', args: [] } } }),
+    makeRule('test.typedFlip', {
+      inputs: [{ fact: 'magi_income', unit: 'cents' }],
+      period: 'month',
+      logic: { expr: { op: 'le', args: [{ fact: 'magi_income' }, 200000] } },
+    }),
+  ]);
+  const day = '2026-03-01';
+
+  // Prototype keys are never treated as caller-supplied facts
+  assert.deepEqual(book.missingFacts('test.protoFact', {}, day), ['toString']);
+  assert.throws(() => book.value('test.protoFact', {}, day), (e) => e instanceof RuleError && e.code === 'missing_fact');
+
+  // Typed null/undefined facts count as missing in missingFacts (matching _readFact)
+  assert.deepEqual(book.missingFacts('test.typedFlip', { magi_income: { value: null, unit: 'cents', period: 'month' } }, day), ['magi_income']);
+
+  // flipPoint supports typed facts and reconciled camelCase/snake_case aliases
+  const flipTyped = book.flipPoint('test.typedFlip', { magiIncome: { value: 199000, unit: 'cents', period: 'month' } }, day, 'magi_income', { step: 500 });
+  assert.equal(flipTyped.start, 199000);
+  assert.equal(flipTyped.base, true);
+  assert.equal(flipTyped.up.value, 200500);
+  assert.equal(flipTyped.up.to, false);
+
+  // Euclidean div never returns -0
+  const zeroDiv = book.value('test.div', { n: 0, d: -5 }, day);
+  assert.equal(Object.is(zeroDiv, 0), true);
+  assert.equal(book.value('test.div', { n: -7, d: 3 }, day), -3);
+  assert.equal(book.value('test.div', { n: -7, d: -3 }, day), 3);
+
+  // Unknown rounding mode and zero-arg sub/min/max fail closed with RuleError
+  assert.throws(() => book.value('test.badPctMode', {}, day), RuleError);
+  assert.throws(() => book.value('test.emptySub', {}, day), RuleError);
+  assert.throws(() => book.value('test.emptyMin', {}, day), RuleError);
+  assert.throws(() => book.value('test.emptyMax', {}, day), RuleError);
+
+  // Lookup rejects missing key cleanly
+  assert.throws(() => book.value('test.lookup', { size: 99 }, day), RuleError);
+});

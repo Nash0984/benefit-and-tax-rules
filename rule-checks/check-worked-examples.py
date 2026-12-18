@@ -5,10 +5,10 @@ Run from the repository root:
 
 It exits with 1 and lists every failed example, and prints the counts when all pass.
 
-The logic is evaluated the way qc_platform's server/rules/expr.ts evaluates it: whole numbers of cents,
+The logic is evaluated in lockstep with rule-engine/rule-book.js: whole numbers of cents,
 `div` is SMT-LIB integer division (Euclidean: the remainder is never negative, as Z3 checks it), and `pct` takes a rate with up to 4 decimals and rounds with its stated
-mode ("floor", "ceil", anything else half up) to its `step`. A `ref` reads the referenced rule's version in
-force on the example's date: an active version first, a draft version only when no active one covers that
+mode ("floor", "ceil", or "half-up") to its `step`. A `ref` reads the referenced rule's version in
+force on the example's date: an active version first (failing closed on overlapping active versions), a draft version only when no active one covers that
 day (so drafts can be checked before they are approved). rule-format/rule-format.md section 5 describes the examples.
 """
 from __future__ import annotations
@@ -49,6 +49,10 @@ class RuleError(Exception):
 
 
 def div_round(n: int, d: int, mode: str) -> int:
+    if mode not in ('half-up', 'floor', 'ceil'):
+        raise RuleError(f'unknown rounding mode {mode!r}')
+    if d == 0:
+        raise RuleError('div divisor must not be zero')
     q, r = divmod(abs(n), abs(d))
     negative = (n < 0) != (d < 0)
     if r:
@@ -95,10 +99,14 @@ class Rules:
         parse_iso_date(day, 'day')
         covering = [v for v in rule['versions']
                     if v['effective']['from'] <= day <= v['effective'].get('to', '9999-12-31') and v['status'] in ('active', 'draft')]
-        for status in ('active', 'draft'):
-            for v in covering:
-                if v['status'] == status:
-                    return v
+        active = [v for v in covering if v['status'] == 'active']
+        if len(active) > 1:
+            raise RuleError(f'{rule["id"]} has {len(active)} overlapping active versions on {day}')
+        if active:
+            return active[0]
+        for v in covering:
+            if v['status'] == 'draft':
+                return v
         raise RuleError(f'{rule["id"]} has no version in force on {day}')
 
     def value(self, rule_id: str, facts: dict, day: str, stack: tuple = ()):
@@ -174,6 +182,8 @@ class Rules:
                 rate_pct = number(tier['rate'], 'bracket rate') * (100 if rate_unit == 'decimal' else 1)
                 if upper is not None:
                     u = whole(upper, 'bracket upper limit')
+                    if u < prev:
+                        raise RuleError('bracket upper limits must be non-decreasing')
                     sl = max(0, min(taxable, u) - prev)
                     if sl > 0:
                         total += apply_pct(sl, rate_pct, mode, step)
@@ -252,6 +262,8 @@ class Rules:
         if name == 'add':
             return sum(number(ev(a), 'add operand') for a in args)
         if name == 'sub':
+            if not args:
+                raise RuleError('sub requires at least one operand')
             first, *rest = [number(ev(a), 'sub operand') for a in args]
             return first - sum(rest)
         if name == 'mul':
@@ -266,6 +278,8 @@ class Rules:
             q = n // abs(d)
             return -q if d < 0 else q
         if name in ('min', 'max'):
+            if not args:
+                raise RuleError(f'{name} requires at least one operand')
             values = [number(ev(a), f'{name} operand') for a in args]
             return min(values) if name == 'min' else max(values)
         if name == 'and':

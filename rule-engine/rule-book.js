@@ -68,7 +68,7 @@ const FACT_ALIAS_GROUPS = (() => {
   return groups;
 })();
 
-function isTypedFact(raw) {
+export function isTypedFact(raw) {
   return raw !== null && typeof raw === 'object' && !Array.isArray(raw)
     && Object.hasOwn(raw, 'value')
     && (Object.hasOwn(raw, 'unit') || Object.hasOwn(raw, 'period'));
@@ -81,9 +81,9 @@ function unwrapFactValue(raw) {
 /** Resolves a fact from `facts` by its primary name or reconciled alias, failing closed if both are supplied with conflicting values. */
 export function resolveFactEntry(facts, factName, { ruleId = null } = {}) {
   if (!facts || typeof facts !== 'object') return { found: false, key: factName, raw: undefined };
-  const hasPrimary = (factName in facts) && facts[factName] !== undefined;
+  const hasPrimary = Object.hasOwn(facts, factName) && facts[factName] !== undefined;
   const aliases = FACT_ALIAS_GROUPS.get(factName) ?? [];
-  const matchedAliases = aliases.filter((a) => (a in facts) && facts[a] !== undefined);
+  const matchedAliases = aliases.filter((a) => Object.hasOwn(facts, a) && facts[a] !== undefined);
   if (hasPrimary && matchedAliases.length > 0) {
     const primaryRaw = facts[factName];
     const primaryVal = unwrapFactValue(primaryRaw);
@@ -121,7 +121,7 @@ export function resolveFactEntry(facts, factName, { ruleId = null } = {}) {
   return { found: false, key: factName, raw: undefined };
 }
 
-const PERIOD_PER_YEAR = Object.freeze({
+export const PERIOD_PER_YEAR = Object.freeze({
   year: 1,
   month: 12,
   semimonth: 24,
@@ -160,8 +160,12 @@ function arrayValue(value, what) {
 }
 
 function divRound(n, d, mode = 'half-up') {
+  if (mode !== 'half-up' && mode !== 'floor' && mode !== 'ceil') {
+    throw new RuleError(`unknown rounding mode ${JSON.stringify(mode)}`);
+  }
   const bn = BigInt(n);
   const bd = BigInt(d);
+  if (bd === 0n) throw new RuleError('div divisor must not be zero');
   const negative = (bn < 0n) !== (bd < 0n);
   const a = bn < 0n ? -bn : bn;
   const b = bd < 0n ? -bd : bd;
@@ -174,7 +178,19 @@ function divRound(n, d, mode = 'half-up') {
   }
   const out = Number(negative ? -q : q);
   if (!Number.isSafeInteger(out)) throw new RuleError('integer result exceeds safe integer range');
-  return out;
+  return out === 0 ? 0 : out;
+}
+
+function euclideanDiv(n, d) {
+  const bn = BigInt(n);
+  const bd = BigInt(d);
+  if (bd === 0n) throw new RuleError('div divisor must not be zero');
+  const absD = bd < 0n ? -bd : bd;
+  let q = bn / absD;
+  if (bn % absD < 0n) q -= 1n;
+  const out = Number(bd < 0n ? -q : q);
+  if (!Number.isSafeInteger(out)) throw new RuleError('integer result exceeds safe integer range');
+  return out === 0 ? 0 : out;
 }
 
 function applyPct(x, rate, mode = 'half-up', step = 1) {
@@ -413,24 +429,35 @@ export class RuleBook {
     assertIsoDate(day, 'day');
     const missing = new Set();
     const visited = new Set();
+    const isFactMissing = (factName) => {
+      try {
+        const resolved = resolveFactEntry(facts, factName);
+        if (!resolved.found) return true;
+        if (isTypedFact(resolved.raw) && (resolved.raw.value === undefined || resolved.raw.value === null)) return true;
+        return false;
+      } catch {
+        return false;
+      }
+    };
     const walkRule = (ruleId, stack) => {
       if (stack.includes(ruleId) || visited.has(ruleId)) return;
       visited.add(ruleId);
+      const rule = this.rule(ruleId);
       const version = this.versionOn(ruleId, day);
       if ('value' in version) return;
       const nextStack = [...stack, ruleId];
       const { logic } = version;
       if ('expr' in logic) {
-        walkExpr(logic.expr, nextStack);
+        walkExpr(logic.expr, nextStack, rule);
         return;
       }
       for (const item of [...logic.cases].sort((a, b) => b.priority - a.priority)) {
         const before = missing.size;
-        walkExpr(item.when, nextStack);
+        walkExpr(item.when, nextStack, rule);
         if (missing.size === before) {
           try {
-            if (boolean(this.evaluate(item.when, { facts, day, stack: nextStack }), 'case condition')) {
-              walkExpr(item.then, nextStack);
+            if (boolean(this.evaluate(item.when, { facts, day, stack: nextStack, rule }), 'case condition')) {
+              walkExpr(item.then, nextStack, rule);
               return;
             }
             continue;
@@ -438,30 +465,28 @@ export class RuleBook {
             // fall through to collect from branch
           }
         }
-        walkExpr(item.then, nextStack);
+        walkExpr(item.then, nextStack, rule);
       }
-      walkExpr(logic.default, nextStack);
+      walkExpr(logic.default, nextStack, rule);
     };
-    const walkExpr = (node, stack) => {
+    const walkExpr = (node, stack, rule) => {
       if (node === null || typeof node !== 'object') return;
-      if (Array.isArray(node)) { node.forEach((c) => walkExpr(c, stack)); return; }
+      if (Array.isArray(node)) { node.forEach((c) => walkExpr(c, stack, rule)); return; }
       if (!('op' in node) && 'fact' in node) {
-        let resolved;
-        try { resolved = resolveFactEntry(facts, node.fact); } catch { resolved = { found: true }; }
-        if (!resolved.found) missing.add(node.fact);
+        if (isFactMissing(node.fact)) missing.add(node.fact);
         return;
       }
       if ('ref' in node) { walkRule(node.ref, stack); return; }
-      if ('field' in node) { walkExpr(node.field, stack); return; }
+      if ('field' in node) { walkExpr(node.field, stack, rule); return; }
       if ('item' in node) return;
       const op = node.op;
       if (op === 'and' || op === 'or') {
         for (const a of node.args ?? []) {
           const before = missing.size;
-          walkExpr(a, stack);
+          walkExpr(a, stack, rule);
           if (missing.size === before) {
             try {
-              const val = boolean(this.evaluate(a, { facts, day, stack }), `${op} operand`);
+              const val = boolean(this.evaluate(a, { facts, day, stack, rule }), `${op} operand`);
               if ((op === 'and' && !val) || (op === 'or' && val)) return;
             } catch { /* keep scanning */ }
           }
@@ -471,38 +496,36 @@ export class RuleBook {
       if (op === 'if') {
         const [cond, whenTrue, whenFalse] = node.args ?? [];
         const before = missing.size;
-        walkExpr(cond, stack);
+        walkExpr(cond, stack, rule);
         if (missing.size === before) {
           try {
-            walkExpr(boolean(this.evaluate(cond, { facts, day, stack }), 'if condition') ? whenTrue : whenFalse, stack);
+            walkExpr(boolean(this.evaluate(cond, { facts, day, stack, rule }), 'if condition') ? whenTrue : whenFalse, stack, rule);
             return;
           } catch { /* scan both branches */ }
         }
-        walkExpr(whenTrue, stack);
-        walkExpr(whenFalse, stack);
+        walkExpr(whenTrue, stack, rule);
+        walkExpr(whenFalse, stack, rule);
         return;
       }
       if (op === 'lookup' || op === 'lookupAddl') {
         walkRule(node.table, stack);
         if (op === 'lookupAddl') walkRule(node.addl, stack);
-        walkExpr(node.key, stack);
+        walkExpr(node.key, stack, rule);
         return;
       }
       if (op === 'brackets') {
-        walkExpr(node.amount, stack);
+        walkExpr(node.amount, stack, rule);
         if (typeof node.schedule === 'string') walkRule(node.schedule, stack);
-        else walkExpr(node.schedule, stack);
-        if (node.filingStatus !== undefined) walkExpr(node.filingStatus, stack);
+        else walkExpr(node.schedule, stack, rule);
+        if (node.filingStatus !== undefined) walkExpr(node.filingStatus, stack, rule);
         return;
       }
       if (op === 'lookback') {
-        let resolved;
-        try { resolved = resolveFactEntry(facts, node.fact); } catch { resolved = { found: true }; }
-        if (!resolved.found) missing.add(node.fact);
+        if (isFactMissing(node.fact)) missing.add(node.fact);
         return;
       }
       for (const [k, v] of Object.entries(node)) {
-        if (k !== 'op') walkExpr(v, stack);
+        if (k !== 'op') walkExpr(v, stack, rule);
       }
     };
     walkRule(id, []);
@@ -515,10 +538,20 @@ export class RuleBook {
     if (typeof factKey !== 'string' || !factKey) throw new RuleError('factKey must be a non-empty string');
     if (!Number.isInteger(step) || step < 1) throw new RuleError('step must be a positive whole number');
     if (!Number.isInteger(limit) || limit < step) throw new RuleError('limit must be a whole number >= step');
-    const start = number(facts?.[factKey], `fact ${factKey}`);
+    const resolved = resolveFactEntry(facts, factKey, { ruleId: id });
+    const rawStart = resolved.found ? resolved.raw : undefined;
+    const start = number(unwrapFactValue(rawStart), `fact ${factKey}`);
+    const targetKey = resolved.found ? resolved.key : factKey;
+    const wrapValue = (v) => (isTypedFact(rawStart) ? { ...rawStart, value: v } : v);
     const base = this.value(id, facts, day);
     const sameResult = (a, b) => (typeof a === 'object' && a !== null ? JSON.stringify(a) === JSON.stringify(b) : same(a, b));
-    const evalAt = (v) => this.value(id, { ...facts, [factKey]: v }, day);
+    const evalAt = (v) => {
+      const nextFacts = { ...facts, [targetKey]: wrapValue(v) };
+      for (const alias of FACT_ALIAS_GROUPS.get(targetKey) ?? []) {
+        if (Object.hasOwn(nextFacts, alias)) nextFacts[alias] = isTypedFact(nextFacts[alias]) ? { ...nextFacts[alias], value: v } : v;
+      }
+      return this.value(id, nextFacts, day);
+    };
     const changed = (delta) => {
       const v = start + delta;
       if (v < min) return false;
@@ -647,15 +680,19 @@ export class RuleBook {
     }
     if (name === 'lookup' || name === 'lookupAddl') {
       const table = this._resolveValue(e.table, env.facts, env.day, env.stack, env.trace, env.cache);
+      if (table === null || typeof table !== 'object' || Array.isArray(table)) {
+        throw new RuleError(`${e.table} must be a lookup table object`);
+      }
       if (env.reads) env.reads[e.table] = table;
       let key = Math.trunc(number(ev(e.key), 'lookup key'));
       if (name === 'lookup' && 'clamp' in e) key = Math.min(key, e.clamp);
       if (name === 'lookupAddl' && key > e.from) {
+        if (!Object.hasOwn(table, String(e.from))) throw new RuleError(`${e.table} has no entry for ${e.from}`);
         const addl = number(this._resolveValue(e.addl, env.facts, env.day, env.stack, env.trace, env.cache), e.addl);
         if (env.reads) env.reads[e.addl] = addl;
         return number(table[String(e.from)], e.table) + (key - e.from) * addl;
       }
-      if (!(String(key) in table)) throw new RuleError(`${e.table} has no entry for ${key}`);
+      if (!Object.hasOwn(table, String(key))) throw new RuleError(`${e.table} has no entry for ${key}`);
       return table[String(key)];
     }
     if (name === 'brackets') {
@@ -713,6 +750,7 @@ export class RuleBook {
     switch (name) {
       case 'add': return args.reduce((sum, a) => sum + number(ev(a), 'add operand'), 0);
       case 'sub': {
+        if (args.length === 0) throw new RuleError('sub requires at least one operand');
         const [first, ...rest] = args.map((a) => number(ev(a), 'sub operand'));
         return rest.reduce((out, x) => out - x, first);
       }
@@ -720,13 +758,17 @@ export class RuleBook {
       case 'div': {
         const n = whole(ev(args[0]), 'div dividend');
         const d = whole(ev(args[1]), 'div divisor');
-        if (d === 0) throw new RuleError('div divisor must not be zero');
         // Euclidean division, as SMT-LIB's div and Z3 define it: n = d * q + r with 0 <= r < |d|.
-        const q = Math.floor(n / Math.abs(d));
-        return d < 0 ? -q : q;
+        return euclideanDiv(n, d);
       }
-      case 'min': return Math.min(...args.map((a) => number(ev(a), 'min operand')));
-      case 'max': return Math.max(...args.map((a) => number(ev(a), 'max operand')));
+      case 'min': {
+        if (args.length === 0) throw new RuleError('min requires at least one operand');
+        return Math.min(...args.map((a) => number(ev(a), 'min operand')));
+      }
+      case 'max': {
+        if (args.length === 0) throw new RuleError('max requires at least one operand');
+        return Math.max(...args.map((a) => number(ev(a), 'max operand')));
+      }
       case 'and': return args.every((a) => boolean(ev(a), 'and operand'));
       case 'or': return args.some((a) => boolean(ev(a), 'or operand'));
       case 'not': return !boolean(ev(args[0]), 'not operand');

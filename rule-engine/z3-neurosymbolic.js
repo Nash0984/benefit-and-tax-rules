@@ -9,12 +9,11 @@ import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
-import { RuleError, isIsoDate, resolveFactEntry } from './rule-book.js';
+import { PERIOD_PER_YEAR, RuleError, isIsoDate, isTypedFact, resolveFactEntry } from './rule-book.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const WORKER_SCRIPT = join(HERE, 'z3-runtime.py');
 const SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
-const PERIOD_PER_YEAR = Object.freeze({ year: 1, month: 12, semimonth: 24, biweek: 26, week: 52, day: 365 });
 
 export class SmtCompileError extends Error {
   constructor(code, message) {
@@ -170,7 +169,7 @@ class SmtCompiler {
       return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
     }
     let raw = resolved.raw;
-    if (raw !== null && typeof raw === 'object' && !Array.isArray(raw) && Object.hasOwn(raw, 'value') && (Object.hasOwn(raw, 'unit') || Object.hasOwn(raw, 'period'))) {
+    if (isTypedFact(raw)) {
       if (raw.value === undefined || raw.value === null) {
         this.missingFacts.add(name);
         return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };

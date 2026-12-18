@@ -23,7 +23,9 @@ export interface TraceEntry {
 export interface FlipPointStep { delta: number; value: number; from: RuleValue; to: RuleValue }
 export interface FlipPointResult { fact: string; start: number; base: RuleValue; up: FlipPointStep | null; down: FlipPointStep | null }
 export function isIsoDate(value: unknown): value is string;
+export function isTypedFact(raw: unknown): raw is { value: unknown; unit?: string; period?: string };
 export const FACT_ALIASES: Readonly<Record<string, string>>;
+export const PERIOD_PER_YEAR: Readonly<Record<'year' | 'month' | 'semimonth' | 'biweek' | 'week' | 'day', number>>;
 export function resolveFactEntry(
   facts: Facts,
   factName: string,

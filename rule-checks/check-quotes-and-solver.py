@@ -105,6 +105,7 @@ class Z3RuleBuilder:
         return var
 
     def _active_version(self, record: dict[str, Any]) -> dict[str, Any] | None:
+        matches = []
         for v in record.get("versions", []):
             if v.get("status") != "active":
                 continue
@@ -112,8 +113,10 @@ class Z3RuleBuilder:
             start = eff.get("from")
             end = eff.get("to")
             if is_valid_date(start) and start <= self.effective_on and (end is None or (is_valid_date(end) and end >= self.effective_on)):
-                return v
-        return None
+                matches.append(v)
+        if len(matches) > 1:
+            raise ValueError(f"{record.get('id')} has {len(matches)} overlapping active versions on {self.effective_on}")
+        return matches[0] if matches else None
 
     def _resolve(self, rule_id: str) -> dict[str, Any] | None:
         return self.rules_by_id.get(rule_id) or self.normalized_map.get(normalize_id(rule_id))
@@ -214,6 +217,8 @@ class Z3RuleBuilder:
             num = amount * scaled
             denom = 1_000_000 * step
             mode = node.get("mode", "half-up")
+            if mode not in {"half-up", "floor", "ceil"}:
+                raise ValueError(f"Unsupported pct rounding mode: {mode!r}")
             if mode == "floor":
                 q = num / denom
             elif mode == "ceil":
