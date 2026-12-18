@@ -1,6 +1,6 @@
 # Rules Jawn (`benefit-and-tax-rules`)
 
-Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds 6,992 rule files across 100 programs, 61 jurisdictions, and 1,486 facts, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
+Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds <!-- counts:summary -->6,992 rule files across 100 programs, 61 jurisdictions, and 1,486 facts<!-- /counts:summary -->, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
@@ -163,11 +163,12 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation and role, with a source link and locator when available; quotes are optional, and a supplied `quote_sha256` must match the quote) and its `change` (who, when, why).
 3. Run `python3 -m pip install -r requirements.txt` once, then `npm run check-rules`. That runs all four checks in order (`python3 rule-checks/validate-rule-files.py`, `python3 rule-checks/check-worked-examples.py`, `node rule-checks/check-worked-examples.mjs`, and `python3 rule-checks/check-quotes-and-solver.py rules --schema rule-format/rule-record.schema.json`) locally without publishing or deploying anything. All four must pass with zero errors. The two worked-example checks run every rule's worked examples through a Python copy of the engine and through the engine apps copy, so the two must agree. Cloudflare Workers Builds runs the same checks before previews and before a release.
-4. Open a pull request. Graham reviews and merges every change.
+4. Run `npm run readme-counts -- --write` if the rule or version counts changed. The two README sentences that quote the counts sit between `<!-- counts:... -->` markers and are written from the rule files and catalogs; the unit tests fail when they drift.
+5. Open a pull request. Graham reviews and merges every change.
 
 ## What is in it
 
-On 2026-12-18 (`v1.2.0-pre`): **6,992 rules** under `rules/` with **7,664 dated versions** (7,626 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,486 cataloged facts**, and **6,789 `former_ids`**, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+<!-- counts:detail -->In `1.2.0-pre`: **6,992 rules** under `rules/` with **7,664 dated versions** (7,626 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,486 cataloged facts**, and **6,789 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|
