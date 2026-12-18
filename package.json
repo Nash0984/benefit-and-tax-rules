@@ -4,7 +4,7 @@
   "private": true,
   "license": "UNLICENSED",
   "repository": "github:Nash0984/rules-jawn",
-  "description": "Benefit and tax rules with their dated history and sources, the engine that runs them, and a read-only HTTP API and MCP server over both.",
+  "description": "Shared registry of dated, legally cited US benefit and tax rules, the engine that evaluates them with an optional Z3 cross-check, and the HTTP API, MCP server and rule browser that serve them.",
   "type": "module",
   "engines": {
     "node": ">=22"
