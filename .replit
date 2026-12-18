@@ -44,3 +44,10 @@ exposeLocalhost = true
 localPort = 9229
 externalPort = 5173
 exposeLocalhost = true
+
+[userenv]
+
+[userenv.shared]
+SONAR_HOST_URL = "https://sonarqube.us"
+SONAR_ORGANIZATION = "nash0984"
+SONAR_PROJECT_KEY = "Nash0984_benefit-and-tax-rules"
