@@ -183,6 +183,153 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def run_program_request(req: dict) -> dict:
+    declarations = req.get("declarations") or []
+    rule_assertions = req.get("ruleAssertions") or []
+    fact_assertions = req.get("factAssertions") or []
+    axiom_symbols = req.get("axiomSymbols") or []
+    timeout_ms = int(req.get("timeoutMs") or 5000)
+    explain_denial = bool(req.get("explainDenial", True))
+    find_counterfactuals = bool(req.get("findCounterfactuals", True))
+
+    version = z3.get_version_string()
+    base_smt = build_base_smt(declarations, rule_assertions, fact_assertions)
+
+    # 1. Evaluate each individual axiom under the supplied ABox facts (without forcing axioms true)
+    eval_solver = z3.Solver()
+    eval_solver.set("timeout", timeout_ms)
+    eval_solver.from_string(base_smt)
+    eval_check = eval_solver.check()
+    if eval_check != z3.sat:
+        return {
+            "status": str(eval_check),
+            "decision": "unknown",
+            "reason": eval_solver.reason_unknown() if eval_check == z3.unknown else "fact_assertions_unsat",
+            "satisfiedAxioms": [],
+            "violatedAxioms": [],
+            "unsatCore": None,
+            "counterfactuals": [],
+            "solverVersion": version,
+        }
+
+    eval_model = eval_solver.model()
+    satisfied_axioms = []
+    violated_axioms = []
+    for ax in axiom_symbols:
+        val = extract_model_value(eval_model, ax["symbol"], "Bool")
+        if val is True:
+            satisfied_axioms.append(ax["ruleId"])
+        else:
+            violated_axioms.append(ax["ruleId"])
+
+    # 2. Joint TBox + ABox satisfiability check with tracked assertions for minimal unsat core
+    decl_text = "\n".join(declarations)
+    joint_solver = z3.Solver()
+    joint_solver.set("timeout", timeout_ms)
+    if explain_denial:
+        joint_solver.set("unsat_core", True)
+
+    label_map: dict[str, str] = {}
+    idx = 0
+    for ra in rule_assertions:
+        for a in z3.parse_smt2_string(f"{decl_text}\n(assert {ra['expr']})"):
+            joint_solver.add(a)
+    for fa in fact_assertions:
+        tag = f"track_{idx}"
+        idx += 1
+        label_map[tag] = f"fact:{fa['name']}"
+        for a in z3.parse_smt2_string(f"{decl_text}\n(assert {fa['expr']})"):
+            joint_solver.assert_and_track(a, tag)
+    for ax in axiom_symbols:
+        tag = f"track_{idx}"
+        idx += 1
+        label_map[tag] = f"rule:{ax['ruleId']}"
+        for a in z3.parse_smt2_string(f"{decl_text}\n(assert (= {ax['symbol']} true))"):
+            joint_solver.assert_and_track(a, tag)
+
+    joint_check = joint_solver.check()
+    if joint_check == z3.sat:
+        return {
+            "status": "sat",
+            "decision": "eligible",
+            "satisfiedAxioms": satisfied_axioms,
+            "violatedAxioms": violated_axioms,
+            "unsatCore": None,
+            "counterfactuals": [],
+            "solverVersion": version,
+        }
+    if joint_check == z3.unknown:
+        return {
+            "status": "unknown",
+            "decision": "unknown",
+            "reason": joint_solver.reason_unknown(),
+            "satisfiedAxioms": satisfied_axioms,
+            "violatedAxioms": violated_axioms,
+            "unsatCore": None,
+            "counterfactuals": [],
+            "solverVersion": version,
+        }
+
+    # 3. UNSAT -> extract minimal unsat core across all axioms and facts
+    unsat_core = None
+    core_facts: set[str] = set()
+    if explain_denial:
+        core_tags = [str(c) for c in joint_solver.unsat_core()]
+        labels = [label_map[t] for t in core_tags if t in label_map]
+        core_rules = sorted({lb[5:] for lb in labels if lb.startswith("rule:")})
+        core_facts = {lb[5:] for lb in labels if lb.startswith("fact:")}
+        unsat_core = {"rules": core_rules, "facts": sorted(core_facts)}
+
+    # 4. Joint counterfactuals: relax one fact at a time and satisfy EVERY axiom in the TBox simultaneously
+    counterfactuals = []
+    if find_counterfactuals and axiom_symbols:
+        all_axioms_true = "\n".join(f"(assert (= {ax['symbol']} true))" for ax in axiom_symbols)
+        ordered_facts = sorted(fact_assertions, key=lambda fa: (0 if fa["name"] in core_facts else 1, fa["name"]))
+        per_fact_timeout = max(250, min(1500, timeout_ms // max(1, min(12, len(ordered_facts)))))
+        for fa in ordered_facts[:12]:
+            fname = fa["name"]
+            fsym = fa["symbol"]
+            fsort = fa["sort"]
+            fkind = fa.get("kind", fsort)
+            orig = fa["value"]
+            if fkind not in ("Int", "Bool"):
+                continue
+            relaxed_smt = build_base_smt(declarations, rule_assertions, fact_assertions, skip_fact=fname)
+            if fsort == "Bool":
+                cf_solver = z3.Solver()
+                cf_solver.set("timeout", per_fact_timeout)
+                flipped = "false" if orig else "true"
+                cf_solver.from_string(f"{relaxed_smt}\n(assert (= {fsym} {flipped}))\n{all_axioms_true}")
+                if cf_solver.check() == z3.sat:
+                    counterfactuals.append({"fact": fname, "from": bool(orig), "to": not bool(orig), "delta": None})
+            elif fsort == "Int" and isinstance(orig, int):
+                opt = z3.Optimize()
+                opt.set("timeout", per_fact_timeout)
+                orig_lit = smt_literal(orig, "Int")
+                opt.from_string(
+                    f"{relaxed_smt}\n"
+                    f"{all_axioms_true}\n"
+                    f"(assert (>= {fsym} 0))\n"
+                    f"(declare-const __cf_dist Int)\n"
+                    f"(assert (= __cf_dist (ite (>= {fsym} {orig_lit}) (- {fsym} {orig_lit}) (- {orig_lit} {fsym}))))\n"
+                    f"(minimize __cf_dist)\n"
+                )
+                if opt.check() == z3.sat:
+                    new_val = extract_model_value(opt.model(), fsym, "Int")
+                    if isinstance(new_val, int) and new_val != orig:
+                        counterfactuals.append({"fact": fname, "from": orig, "to": new_val, "delta": new_val - orig})
+
+    return {
+        "status": "unsat",
+        "decision": "ineligible",
+        "satisfiedAxioms": satisfied_axioms,
+        "violatedAxioms": violated_axioms,
+        "unsatCore": unsat_core,
+        "counterfactuals": counterfactuals,
+        "solverVersion": version,
+    }
+
+
 def main() -> int:
     if "--serve" in sys.argv[1:]:
         for line in sys.stdin:
@@ -191,7 +338,7 @@ def main() -> int:
                 continue
             try:
                 req = json.loads(text)
-                out = run_request(req)
+                out = run_program_request(req) if req.get("mode") == "program" else run_request(req)
             except Exception as exc:
                 out = {"status": "error", "error": str(exc)}
             sys.stdout.write(json.dumps(out) + "\n")
@@ -199,7 +346,7 @@ def main() -> int:
         return 0
     try:
         req = json.loads(sys.stdin.read() or "{}")
-        out = run_request(req)
+        out = run_program_request(req) if req.get("mode") == "program" else run_request(req)
         sys.stdout.write(json.dumps(out))
         return 0
     except Exception as exc:

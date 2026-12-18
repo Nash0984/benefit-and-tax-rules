@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
-import { solveRuleWithZ3, solveRuleWithZ3Async, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
+import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
@@ -105,6 +105,30 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       program, jurisdiction, facts, on, catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
       decisionIndex, book, release: { version },
     }),
+    /** Joint TBox + ABox Z3 eligibility solver across all applicable boolean axioms for (program, jurisdiction). */
+    verifyProgramDecision({ program, jurisdiction, facts = {}, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
+      const desc = describeProgramDecision({
+        program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+      });
+      const d = day(on);
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      const result = solveProgramWithZ3(book, {
+        program: desc.program, jurisdiction: desc.jurisdiction, day: d, facts, ruleIds, includeFederalFloor, scope, explainDenial, findCounterfactuals,
+      });
+      return { ...result, notice: FACTS_NOTICE };
+    },
+    /** Non-blocking joint TBox + ABox Z3 eligibility solver running on the persistent out-of-process worker pool. */
+    async verifyProgramDecisionAsync({ program, jurisdiction, facts = {}, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
+      const desc = describeProgramDecision({
+        program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+      });
+      const d = day(on);
+      if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+      const result = await solveProgramWithZ3Async(book, {
+        program: desc.program, jurisdiction: desc.jurisdiction, day: d, facts, ruleIds, includeFederalFloor, scope, explainDenial, findCounterfactuals,
+      });
+      return { ...result, notice: FACTS_NOTICE };
+    },
     /** Rule summaries, filtered by program, jurisdiction, kind and words, one page at a time. */
     searchRules({ program, jurisdiction, kind, q, limit = 25, offset = 0 } = {}) {
       const { limit: lim, offset: off } = page(limit, offset);
@@ -298,6 +322,8 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     listProgramDecisions: () => current.listProgramDecisions(),
     getProgramDecision: (args) => current.getProgramDecision(args),
     evaluateProgramDecision: (args) => current.evaluateProgramDecision(args),
+    verifyProgramDecision: (args) => current.verifyProgramDecision(args),
+    verifyProgramDecisionAsync: (args) => current.verifyProgramDecisionAsync(args),
     searchRules: (args) => current.searchRules(args),
     getRule: (args) => current.getRule(args),
     explainRule: (args) => current.explainRule(args),

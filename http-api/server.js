@@ -119,6 +119,21 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
       const body = await readBody(req, res);
       return service.evaluateProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction'), facts: body.facts, on: body.on });
     } },
+    { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/verify', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      const verifyProgramFn = typeof service.verifyProgramDecisionAsync === 'function' ? service.verifyProgramDecisionAsync : service.verifyProgramDecision;
+      return verifyProgramFn({
+        program: m[1],
+        jurisdiction: decodedSegment(m[2], 'jurisdiction'),
+        facts: body.facts,
+        on: body.on,
+        ruleIds: Array.isArray(body.ruleIds) ? body.ruleIds : null,
+        includeFederalFloor: body.includeFederalFloor !== false,
+        scope: typeof body.scope === 'string' ? body.scope : 'all',
+        explainDenial: body.explainDenial !== false,
+        findCounterfactuals: body.findCounterfactuals !== false,
+      });
+    } },
     { method: 'GET', path: '/v1/rules', run: (m, q) => service.searchRules(Object.fromEntries(q)) },
     { method: 'GET', path: '/v1/rules/{id}', run: (m, q) => service.getRule({ id: m[1], on: q.get('on') ?? undefined }) },
     { method: 'GET', path: '/v1/rules/{id}/explain', run: (m, q) => service.explainRule({ id: m[1], on: q.get('on') ?? undefined }) },

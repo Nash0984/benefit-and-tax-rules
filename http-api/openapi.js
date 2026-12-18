@@ -131,6 +131,18 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         },
       },
       ...(runtimeZ3 ? {
+        '/v1/decisions/{program}/{jurisdiction}/verify': {
+          post: {
+            tags: ['Decisions'], summary: 'Jointly verify all applicable program eligibility axioms with Z3 (TBox + ABox)', operationId: 'verifyProgramDecision',
+            description: 'Loads all active boolean eligibility axioms for the requested program and jurisdiction (with optional federal-floor layering), filters to axioms whose facts are provided, and solves them jointly in Z3. Returns joint SAT/UNSAT eligibility, exact unsat-core violated axioms with statutory citations, unverified axioms with missing facts, and joint counterfactuals.',
+            parameters: [
+              { name: 'program', in: 'path', required: true, schema: { type: 'string' } },
+              { name: 'jurisdiction', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            requestBody: { required: false, content: { 'application/json': { schema: { type: 'object', properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, ruleIds: { type: 'array', items: { type: 'string' } }, includeFederalFloor: { type: 'boolean' }, scope: { type: 'string', enum: ['all', 'formal'] }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } } } } } },
+            responses: { 200: json({ type: 'object' }, 'Joint TBox + ABox Z3 eligibility result.'), ...errors(400, 404, 413, 415) },
+          },
+        },
         '/v1/rules/{id}/verify': {
           post: {
             tags: ['Rules'], summary: 'Verify a rule outcome with the neurosymbolic Z3 runtime solver', operationId: 'verifyRule',

@@ -894,6 +894,385 @@ export async function solveRuleWithZ3Async(book, id, { facts = {}, day, explainD
   return finalizeSolvedResult(book, id, facts, day, compiled, raw);
 }
 
+function factSignature(record, book, day) {
+  const inputs = (record.inputs ?? []).map((i) => i.fact).filter(Boolean);
+  if (inputs.length > 0) return [...new Set(inputs)].sort().join('\u0000');
+  try {
+    return book.missingFacts(record.id, {}, day).sort().join('\u0000');
+  } catch {
+    return '';
+  }
+}
+
+function axiomCitations(version) {
+  return (version.legal_basis ?? []).map((b) => ({
+    citation: b.citation,
+    role: b.role ?? null,
+    url: b.url ?? null,
+  }));
+}
+
+/**
+ * Selects active boolean eligibility axioms (TBox) for a (program, jurisdiction) pair on a given date.
+ * Applies .v2 deduplication, state-over-federal floor precedence by fact signature, and vocabulary
+ * filtering against supplied ABox facts while transparently reporting unverified axioms.
+ */
+export function selectProgramAxioms(book, {
+  program,
+  jurisdiction,
+  day,
+  facts = {},
+  ruleIds = null,
+  includeFederalFloor = true,
+  scope = 'all',
+} = {}) {
+  if (!isIsoDate(day)) return { status: 'unresolved', reasonCode: 'INVALID_EFFECTIVE_DATE' };
+  if (!facts || typeof facts !== 'object' || Array.isArray(facts)) return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID' };
+
+  const allRecords = [];
+  const allIds = typeof book.ids === 'function' ? book.ids() : book.rules.keys();
+  for (const id of allIds) {
+    const record = book.rule(id);
+    if (ruleIds !== null) {
+      if (!ruleIds.includes(id)) continue;
+    } else {
+      if (record.program !== program) continue;
+      const matchesJurisdiction = record.jurisdiction === jurisdiction
+        || (includeFederalFloor && jurisdiction !== 'US' && record.jurisdiction === 'US');
+      if (!matchesJurisdiction) continue;
+      if (scope === 'formal' && !id.startsWith('fr-')) continue;
+    }
+    if (record.unit !== 'bool') continue;
+    let version;
+    try {
+      version = book.versionOn(id, day);
+    } catch {
+      continue;
+    }
+    if (!version?.logic) continue;
+    allRecords.push({ record, version });
+  }
+
+  let candidates = allRecords;
+  if (ruleIds === null) {
+    const activeIds = new Set(allRecords.map((x) => x.record.id));
+    candidates = allRecords.filter(({ record }) => !activeIds.has(`${record.id}.v2`));
+  }
+
+  const stateRecords = candidates.filter(({ record }) => record.jurisdiction === jurisdiction);
+  const stateSignatures = new Set(stateRecords.map(({ record }) => factSignature(record, book, day)).filter(Boolean));
+  const federalRecords = jurisdiction === 'US'
+    ? []
+    : candidates.filter(({ record }) => record.jurisdiction === 'US' && !stateSignatures.has(factSignature(record, book, day)));
+
+  const ordered = [...stateRecords, ...federalRecords].sort((a, b) => a.record.id.localeCompare(b.record.id));
+
+  const applicable = [];
+  const unverified = [];
+  for (const { record, version } of ordered) {
+    let missing = [];
+    try {
+      missing = book.missingFacts(record.id, facts, day);
+    } catch {
+      continue;
+    }
+    const summary = {
+      ruleId: record.id,
+      title: record.title ?? record.id,
+      jurisdiction: record.jurisdiction,
+      layer: record.jurisdiction === 'US' && jurisdiction !== 'US' ? 'federal_floor' : 'jurisdiction',
+      citations: axiomCitations(version),
+    };
+    if (missing.length === 0) {
+      applicable.push({ ...summary, record, version });
+    } else {
+      unverified.push({ ...summary, missingFacts: missing });
+    }
+  }
+
+  return {
+    status: 'ready',
+    program,
+    jurisdiction,
+    day,
+    applicable,
+    unverified,
+  };
+}
+
+/**
+ * Compiles all applicable boolean eligibility axioms for (program, jurisdiction) into ONE joint
+ * TBox + ABox SMT-LIB 2 program with shared fact declarations across every axiom.
+ */
+export function compileProgramToSmtLib(book, {
+  program,
+  jurisdiction,
+  day,
+  facts = {},
+  ruleIds = null,
+  includeFederalFloor = true,
+  scope = 'all',
+} = {}) {
+  const selected = selectProgramAxioms(book, { program, jurisdiction, day, facts, ruleIds, includeFederalFloor, scope });
+  if (selected.status !== 'ready') return selected;
+  if (selected.applicable.length === 0) {
+    return {
+      status: 'unresolved',
+      reasonCode: selected.unverified.length > 0 ? 'REQUIRED_FACTS_MISSING_OR_INVALID' : 'NO_APPLICABLE_AXIOMS',
+      program,
+      jurisdiction,
+      day,
+      unverifiedAxioms: selected.unverified,
+      missingFacts: [...new Set(selected.unverified.flatMap((u) => u.missingFacts))].sort(),
+    };
+  }
+
+  const compiler = new SmtCompiler(book, `${program}:${jurisdiction}`, facts, day);
+  const axiomSymbols = [];
+  const compiledAxioms = [];
+  const skippedAxioms = [];
+
+  for (const item of selected.applicable) {
+    const qc = verifyVersionQuotes(item.version);
+    if (!qc.ok) {
+      skippedAxioms.push({ ruleId: item.ruleId, title: item.title, reasonCode: qc.reasonCode });
+      continue;
+    }
+    compiler.collectFactUnits(item.record);
+    compiler.rulesUsed.add(item.ruleId);
+    compiler.activeRules.add(item.ruleId);
+    let term;
+    try {
+      term = compiler.versionTerm(item.record, item.version);
+    } catch (error) {
+      skippedAxioms.push({ ruleId: item.ruleId, title: item.title, reasonCode: error?.code || 'RULE_COMPILATION_FAILED', message: error.message });
+      continue;
+    } finally {
+      compiler.activeRules.delete(item.ruleId);
+    }
+    if (term.smtSort !== 'Bool') {
+      skippedAxioms.push({ ruleId: item.ruleId, title: item.title, reasonCode: 'RULE_NOT_BOOLEAN' });
+      continue;
+    }
+    const sym = identifier('axiom', item.ruleId);
+    compiler.declare(`(declare-const ${sym} Bool)`);
+    compiler.ruleAssertions.push({ label: `rule:${item.ruleId}`, expr: `(= ${sym} ${term.term})` });
+    compiler.quoteHashes.push(...qc.quoteHashes);
+    axiomSymbols.push({ ruleId: item.ruleId, symbol: sym });
+    compiledAxioms.push({
+      ruleId: item.ruleId,
+      title: item.title,
+      jurisdiction: item.jurisdiction,
+      layer: item.layer,
+      citations: item.citations,
+      quoteHashes: qc.quoteHashes,
+    });
+  }
+
+  if (axiomSymbols.length === 0) {
+    return {
+      status: 'unresolved',
+      reasonCode: 'RULE_COMPILATION_FAILED',
+      program,
+      jurisdiction,
+      day,
+      skippedAxioms,
+      unverifiedAxioms: selected.unverified,
+    };
+  }
+
+  const script = [
+    '(set-logic ALL)',
+    ...compiler.declarations,
+    ...compiler.factAssertions.map((f) => `(assert ${f.expr})`),
+    ...compiler.ruleAssertions.map((r) => `(assert ${r.expr})`),
+    ...axiomSymbols.map((a) => `(assert (= ${a.symbol} true))`),
+  ].join('\n');
+
+  return {
+    status: 'ready',
+    program,
+    jurisdiction,
+    day,
+    axiomSymbols,
+    compiledAxioms,
+    skippedAxioms,
+    unverifiedAxioms: selected.unverified,
+    declarations: compiler.declarations,
+    ruleAssertions: compiler.ruleAssertions,
+    factAssertions: compiler.factAssertions,
+    quoteHashes: compiler.quoteHashes,
+    rulesUsed: [...compiler.rulesUsed].sort(),
+    script,
+    scriptSha256: sha256Hex(script),
+  };
+}
+
+function finalizeProgramSolvedResult(book, facts, day, compiled, raw) {
+  let solved;
+  try { solved = JSON.parse(raw); } catch {
+    return { status: 'unresolved', reasonCode: 'SOLVER_BAD_OUTPUT' };
+  }
+  if (solved.status !== 'sat' && solved.status !== 'unsat') {
+    const timedOut = /timeout/iu.test(`${solved.reason ?? ''}`);
+    return {
+      status: 'unresolved',
+      reasonCode: timedOut ? 'SOLVER_TIMEOUT' : 'RULE_SOLVER_NO_RESULT',
+      solverStatus: solved.status,
+      ...(timedOut ? { message: 'The joint Z3 program eligibility check exceeded its time limit.' } : {}),
+    };
+  }
+
+  const axiomMap = new Map(compiled.compiledAxioms.map((a) => [a.ruleId, a]));
+  const satisfiedSet = new Set(solved.satisfiedAxioms ?? []);
+
+  let jsAgreement = true;
+  const jsResults = {};
+  for (const ax of compiled.compiledAxioms) {
+    try {
+      const jsVal = book.value(ax.ruleId, facts, day);
+      jsResults[ax.ruleId] = jsVal;
+      const z3Val = satisfiedSet.has(ax.ruleId);
+      if (jsVal !== z3Val) jsAgreement = false;
+    } catch {
+      jsResults[ax.ruleId] = null;
+      jsAgreement = false;
+    }
+  }
+
+  const proofDigest = sha256Hex(JSON.stringify({
+    program: compiled.program,
+    jurisdiction: compiled.jurisdiction,
+    day: compiled.day,
+    decision: solved.decision,
+    sat: solved.status,
+    scriptSha256: compiled.scriptSha256,
+    quoteHashes: compiled.quoteHashes,
+  }));
+
+  return {
+    status: 'resolved',
+    program: compiled.program,
+    jurisdiction: compiled.jurisdiction,
+    day: compiled.day,
+    decision: solved.decision,
+    sat: solved.status,
+    jsAgreement,
+    applicableAxioms: compiled.compiledAxioms.map((a) => ({
+      ...a,
+      satisfied: satisfiedSet.has(a.ruleId),
+      jsValue: jsResults[a.ruleId],
+    })),
+    satisfiedAxioms: (solved.satisfiedAxioms ?? []).map((id) => axiomMap.get(id)).filter(Boolean),
+    violatedAxioms: (solved.violatedAxioms ?? []).map((id) => axiomMap.get(id)).filter(Boolean),
+    unverifiedAxioms: compiled.unverifiedAxioms,
+    skippedAxioms: compiled.skippedAxioms,
+    unsatCore: solved.unsatCore ?? null,
+    counterfactuals: solved.counterfactuals ?? [],
+    solver: {
+      engine: 'z3',
+      mode: 'joint_tbox_abox',
+      version: solved.solverVersion ?? null,
+      proofVerified: jsAgreement,
+      proofDigest,
+      scriptSha256: compiled.scriptSha256,
+      smtLib: compiled.script,
+      rulesUsed: compiled.rulesUsed,
+      quoteHashes: compiled.quoteHashes,
+    },
+  };
+}
+
+/** Joint TBox + ABox Z3 eligibility solver (synchronous CLI/test path). */
+export function solveProgramWithZ3(book, {
+  program,
+  jurisdiction,
+  day,
+  facts = {},
+  ruleIds = null,
+  includeFederalFloor = true,
+  scope = 'all',
+  explainDenial = true,
+  findCounterfactuals = true,
+  timeoutMs = 5000,
+} = {}) {
+  if (!isZ3RuntimeAvailable()) return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' };
+  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts, ruleIds, includeFederalFloor, scope });
+  if (compiled.status !== 'ready') return compiled;
+
+  const payload = JSON.stringify({
+    mode: 'program',
+    declarations: compiled.declarations,
+    ruleAssertions: compiled.ruleAssertions,
+    factAssertions: compiled.factAssertions,
+    axiomSymbols: compiled.axiomSymbols,
+    explainDenial,
+    findCounterfactuals,
+    timeoutMs,
+  });
+
+  let raw;
+  try {
+    raw = execFileSync(findZ3Python(), [RUNTIME_SCRIPT], {
+      input: payload,
+      encoding: 'utf8',
+      timeout: timeoutMs + 5000,
+      maxBuffer: 8 * 1024 * 1024,
+    });
+  } catch (error) {
+    if (error?.code === 'ETIMEDOUT') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The joint Z3 program eligibility check exceeded its time limit.' };
+    }
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
+  }
+
+  return finalizeProgramSolvedResult(book, facts, day, compiled, raw);
+}
+
+/** Non-blocking joint TBox + ABox Z3 eligibility solver running on the persistent out-of-process worker pool. */
+export async function solveProgramWithZ3Async(book, {
+  program,
+  jurisdiction,
+  day,
+  facts = {},
+  ruleIds = null,
+  includeFederalFloor = true,
+  scope = 'all',
+  explainDenial = true,
+  findCounterfactuals = true,
+  timeoutMs = 5000,
+  pool = null,
+} = {}) {
+  if (!isZ3RuntimeAvailable()) return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' };
+  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts, ruleIds, includeFederalFloor, scope });
+  if (compiled.status !== 'ready') return compiled;
+
+  const activePool = pool ?? getDefaultZ3Pool();
+  let raw;
+  try {
+    raw = await activePool.execute({
+      mode: 'program',
+      declarations: compiled.declarations,
+      ruleAssertions: compiled.ruleAssertions,
+      factAssertions: compiled.factAssertions,
+      axiomSymbols: compiled.axiomSymbols,
+      explainDenial,
+      findCounterfactuals,
+      timeoutMs,
+    }, { timeoutMs: timeoutMs + 5000 });
+  } catch (error) {
+    if (error?.code === 'Z3_POOL_EXHAUSTED') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 worker pool is currently busy; please retry shortly.' };
+    }
+    if (error?.code === 'ETIMEDOUT') {
+      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The joint Z3 program eligibility check exceeded its time limit.' };
+    }
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
+  }
+
+  return finalizeProgramSolvedResult(book, facts, day, compiled, raw);
+}
+
 /** Neurosymbolic AI grounding gate: an AI explanation is allowed only when backed by a verified Z3 proof and attested legal quote hashes. */
 export function verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts = [] } = {}) {
   if (
