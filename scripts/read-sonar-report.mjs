@@ -56,9 +56,9 @@ for (const issue of issues.issues ?? []) {
   const file = clean((issue.component || '').replace(`${projectKey}:`, ''));
   console.log(`  [${clean(issue.type)}/${clean(issue.severity)}] ${file}:${clean(issue.line ?? '?')} (${clean(issue.rule)}) — ${clean(issue.message)}`);
 }
-const hotspotList = hotspots.hotspots ?? [];
+const hotspotList = Array.isArray(hotspots.hotspots) ? hotspots.hotspots : [];
 if (hotspotList.length > 0) {
-  console.log(`Security hotspots to review: ${hotspotList.length}`);
+  console.log(`Security hotspots to review: ${Number(hotspotList.length)}`);
   for (const hs of hotspotList) {
     const file = clean((hs.component || '').replace(`${projectKey}:`, ''));
     console.log(`  [${clean(hs.vulnerabilityProbability)}] ${file}:${clean(hs.line ?? '?')} — ${clean(hs.message)}`);
