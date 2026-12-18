@@ -367,3 +367,23 @@ h2 { font-weight: 700; letter-spacing: -.015em; font-size: clamp(1.35rem, 2.5vw,
   font-family: var(--serif);
   color: var(--navy);
 }
+.roster-snap-details {
+  border: 1px solid var(--line);
+  border-radius: .25rem;
+  background: var(--surface);
+  padding: .75rem 1rem;
+}
+.roster-snap-details__summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--navy);
+}
+.roster-snap-details__body {
+  margin-top: .75rem;
+}
+.roster-allotment-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .25rem .4rem;
+}

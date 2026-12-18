@@ -15,7 +15,7 @@ import { createZ3SolverApi } from '../http-api-worker/z3-solver-api.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
-import { buildRosterPayload, buildRosterView, MIXED_HOUSEHOLD_EXAMPLE, renderRosterResults, submitRosterEvaluation } from './roster-view.js';
+import { buildRosterPayload, buildRosterView, buildSnapFacts, MIXED_HOUSEHOLD_EXAMPLE, renderRosterResults, submitRosterEvaluation } from './roster-view.js';
 import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
 import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
@@ -785,6 +785,165 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
 
       // Federal EITC resolves directly from the derived tax_unit facts
       assert.match(text, /\$4,405\.00 \/ year/u, 'federal EITC resolves directly from derived tax unit');
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, forward facts to POST /v1/roster/evaluate, and resolve SNAP eligibility and allotment', async () => {
+  // Unit checks on buildSnapFacts and buildRosterPayload fact forwarding
+  const converted = buildSnapFacts({
+    rentDollars: '1200',
+    utilitiesDollars: '300.50',
+    dependentCareDollars: '200',
+    childSupportDollars: '',
+    medicalDollars: '150',
+    categoricallyEligible: true,
+    homeless: false,
+    homelessActualShelter: true,
+    initialMonth: false,
+  });
+  assert.deepEqual(converted, {
+    rent: 120000,
+    util: 30050,
+    depcare: 20000,
+    child: 0,
+    medical: 15000,
+    cat: true,
+    homeless: false,
+    homeless_actual: false,
+    initial: false,
+  });
+  assert.throws(() => buildSnapFacts({ rentDollars: '-50' }), /non-negative dollar amount/u);
+
+  const payloadWithSnap = buildRosterPayload({
+    members: MIXED_HOUSEHOLD_EXAMPLE,
+    programs: ['snap', 'earned-income-tax-credit'],
+    jurisdiction: 'US',
+    memberId: 'p1',
+    on: '2026-06-01',
+    snapFacts: { rentDollars: '1200', utilitiesDollars: '300', dependentCareDollars: '200', categoricallyEligible: true },
+  });
+  assert.equal(payloadWithSnap.facts.rent, 120000);
+  assert.equal(payloadWithSnap.facts.util, 30000);
+  assert.equal(payloadWithSnap.facts.depcare, 20000);
+  assert.equal(payloadWithSnap.facts.cat, true);
+  assert.deepEqual(payloadWithSnap.ruleIds, ['snap.allotment']);
+
+  const payloadWithoutSnap = buildRosterPayload({
+    members: MIXED_HOUSEHOLD_EXAMPLE,
+    programs: ['snap'],
+    jurisdiction: 'US',
+    memberId: 'p1',
+    on: '2026-06-01',
+  });
+  assert.equal(payloadWithoutSnap.facts, undefined);
+  assert.equal(payloadWithoutSnap.ruleIds, undefined);
+
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    const postedPayloads = [];
+    const { app, cleanup } = await loadRuleBrowserInDom({
+      origin: base,
+      fetcher: (input, init) => {
+        const url = new URL(input, base);
+        if (url.pathname === '/v1/roster/evaluate' && init?.method === 'POST') {
+          postedPayloads.push(JSON.parse(init.body));
+        }
+        return nativeFetch(input, init);
+      },
+      hash: '#/roster',
+    });
+    const waitFor = async (predicate, label) => {
+      for (let attempt = 0; attempt < 150; attempt += 1) {
+        if (predicate()) return;
+        await new Promise((resolve) => setTimeout(resolve, 10));
+      }
+      assert.fail(`Timed out waiting for ${label}: ${app.textContent.slice(0, 400)}`);
+    };
+    try {
+      await waitFor(() => app.textContent.includes('Household roster screening'), 'roster heading');
+
+      // Expandable optional SNAP housing and deduction section is present
+      const snapDetails = app.findAll((n) => n.getAttribute('id') === 'roster-snap-facts-details')[0];
+      assert.ok(snapDetails && snapDetails.tagName === 'details', 'expandable SNAP housing/deduction section exists');
+      assert.match(snapDetails.textContent, /Optional housing and deduction facts \(for SNAP\)/u);
+
+      // Load the 4-person mixed household example
+      const exampleButton = app.findAll((n) => n.getAttribute('id') === 'load-roster-example')[0];
+      exampleButton.dispatchEvent('click');
+
+      // Enter optional SNAP housing and deduction facts + categorical eligibility
+      const rentInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-rent')[0];
+      const utilInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-util')[0];
+      const depcareInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-depcare')[0];
+      const medicalInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-medical')[0];
+      const catInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-cat')[0];
+      const includeToggle = app.findAll((n) => n.getAttribute('id') === 'roster-include-snap-facts')[0];
+      const homelessInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-homeless')[0];
+      const homelessActualInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-homeless-actual')[0];
+
+      assert.equal(homelessActualInput.disabled, true, 'homeless actual shelter checkbox starts disabled');
+      homelessInput.checked = true;
+      homelessInput.dispatchEvent('change');
+      assert.equal(homelessActualInput.disabled, false, 'homeless actual shelter checkbox enables when homeless is checked');
+      homelessInput.checked = false;
+      homelessInput.dispatchEvent('change');
+      assert.equal(homelessActualInput.disabled, true, 'homeless actual shelter checkbox re-disables when homeless is unchecked');
+
+      rentInput.value = '1200';
+      rentInput.dispatchEvent('input');
+      utilInput.value = '300';
+      utilInput.dispatchEvent('input');
+      depcareInput.value = '200';
+      depcareInput.dispatchEvent('input');
+      medicalInput.value = '0';
+      medicalInput.dispatchEvent('input');
+      catInput.checked = true;
+      catInput.dispatchEvent('change');
+      assert.equal(includeToggle.checked, true, 'entering SNAP facts automatically enables inclusion');
+
+      const form = app.findAll((n) => n.getAttribute('id') === 'roster-screening-form')[0];
+      form.dispatchEvent('submit');
+
+      await waitFor(() => {
+        const snapCard = app.findAll((n) => n.getAttribute('data-program') === 'snap')[0];
+        return Boolean(snapCard && snapCard.textContent.includes('Estimated monthly allotment'));
+      }, 'resolved SNAP decision and allotment');
+
+      // Entered facts were forwarded in the facts object to POST /v1/roster/evaluate
+      assert.equal(postedPayloads.length, 1);
+      assert.deepEqual(postedPayloads[0].facts, {
+        rent: 120000,
+        util: 30000,
+        depcare: 20000,
+        child: 0,
+        medical: 0,
+        cat: true,
+        homeless: false,
+        homeless_actual: false,
+        initial: false,
+      });
+      assert.deepEqual(postedPayloads[0].ruleIds, ['snap.allotment']);
+
+      // SNAP eligibility and allotment resolve cleanly alongside derived assistance unit and citations
+      const snapCard = app.findAll((n) => n.getAttribute('data-program') === 'snap')[0];
+      const snapText = snapCard.textContent;
+      assert.match(snapText, /Resolved/u, 'SNAP card shows Resolved badge');
+      assert.match(snapText, /Yes \(eligible under rule\)/u, 'SNAP eligibility resolves cleanly');
+      assert.match(snapText, /Estimated monthly allotment: \$[0-9,]+\.\d{2} \/ month/u, 'SNAP monthly allotment renders');
+      assert.match(snapText, /snap_unit:1/u, 'derived SNAP unit is shown');
+      assert.match(snapText, /7 CFR § 273\.1\(a\)-\(b\)/u, 'SNAP unit legal citation is shown');
+      assert.match(snapText, /Program legal sources/u, 'SNAP legal sources are shown');
+
+      // Unchecking inclusion omits SNAP facts on resubmission and returns SNAP to needs_facts
+      includeToggle.checked = false;
+      includeToggle.dispatchEvent('change');
+      form.dispatchEvent('submit');
+
+      await waitFor(() => postedPayloads.length === 2 && app.findAll((n) => n.getAttribute('data-program') === 'snap')[0]?.textContent.includes('Additional facts needed'), 'roster-only SNAP fallback');
+      assert.equal(postedPayloads[1].facts, undefined, 'unchecking inclusion omits facts from POST /v1/roster/evaluate');
     } finally {
       cleanup();
     }

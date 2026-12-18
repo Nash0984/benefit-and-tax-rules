@@ -160,6 +160,36 @@ function defaultInitialMembers() {
   }];
 }
 
+export function defaultSnapFacts() {
+  return {
+    rentDollars: '',
+    utilitiesDollars: '',
+    dependentCareDollars: '',
+    childSupportDollars: '',
+    medicalDollars: '',
+    categoricallyEligible: false,
+    homeless: false,
+    homelessActualShelter: false,
+    initialMonth: false,
+  };
+}
+
+/** Converts optional SNAP housing and deduction form inputs into rule-engine facts (whole cents and booleans). */
+export function buildSnapFacts(draft = {}) {
+  const homeless = draft.homeless === true;
+  return {
+    rent: dollarsToCents(draft.rentDollars, 'Monthly rent or mortgage'),
+    util: dollarsToCents(draft.utilitiesDollars, 'Monthly utilities'),
+    depcare: dollarsToCents(draft.dependentCareDollars, 'Monthly dependent care'),
+    child: dollarsToCents(draft.childSupportDollars, 'Monthly child support paid'),
+    medical: dollarsToCents(draft.medicalDollars, 'Monthly medical expenses'),
+    cat: draft.categoricallyEligible === true,
+    homeless,
+    homeless_actual: homeless && draft.homelessActualShelter === true,
+    initial: draft.initialMonth === true,
+  };
+}
+
 function dollarsToCents(raw, label) {
   const text = String(raw ?? '').trim();
   if (text === '') return 0;
@@ -206,6 +236,9 @@ export function buildRosterPayload({
   jurisdiction = 'US',
   memberId = null,
   on = '',
+  snapFacts = null,
+  facts = null,
+  ruleIds = [],
 }) {
   if (!Array.isArray(members) || members.length === 0) {
     throw new Error('Add at least one household member before screening.');
@@ -244,13 +277,25 @@ export function buildRosterPayload({
     return member;
   });
 
+  const resolvedJurisdiction = jurisdiction || 'US';
   const selectedFocus = memberId && normalizedIds.has(memberId) ? memberId : rosterMembers[0].id;
+  const mergedFacts = {
+    ...(snapFacts && typeof snapFacts === 'object' ? buildSnapFacts(snapFacts) : {}),
+    ...(facts && typeof facts === 'object' ? facts : {}),
+  };
+  const hasFacts = Object.keys(mergedFacts).length > 0;
+  const effectiveRuleIds = [...new Set(Array.isArray(ruleIds) ? ruleIds : [])];
+  if (hasFacts && resolvedJurisdiction === 'US' && programs.includes('snap') && !effectiveRuleIds.includes('snap.allotment')) {
+    effectiveRuleIds.push('snap.allotment');
+  }
   return {
     roster: { members: rosterMembers },
     programs: [...programs],
-    jurisdiction: jurisdiction || 'US',
+    jurisdiction: resolvedJurisdiction,
     memberId: selectedFocus,
     ...(on ? { on } : {}),
+    ...(hasFacts ? { facts: mergedFacts } : {}),
+    ...(effectiveRuleIds.length > 0 ? { ruleIds: effectiveRuleIds } : {}),
   };
 }
 
@@ -280,6 +325,8 @@ export async function submitRosterEvaluation(payload) {
 export function renderRosterResults(response, { focusMemberId = null, memberLookup = new Map() } = {}) {
   const derivedUnits = response?.derivedUnits ?? {};
   const decisions = Array.isArray(response?.decisions) ? response.decisions : [];
+  const ruleResults = Array.isArray(response?.rules) ? response.rules : [];
+  const ruleById = new Map(ruleResults.map((rule) => [rule.id, rule]));
 
   const describeMember = (id) => {
     const info = memberLookup.get(id);
@@ -359,6 +406,14 @@ export function renderRosterResults(response, { focusMemberId = null, memberLook
           : '',
         decision.status === 'resolved'
           ? el('p', { class: 'rule-result margin-y-1' }, formatDecisionValue(decision.result))
+          : '',
+        decision.program === 'snap' && ruleById.get('snap.allotment')?.status === 'resolved'
+          ? el('p', { class: 'roster-allotment-row margin-y-05 font-body-xs' },
+            el('strong', {}, 'Estimated monthly allotment: '),
+            el('span', { class: 'rule-result' }, `${formatCents(ruleById.get('snap.allotment').value)} / month`),
+            ' (',
+            el('a', { class: 'usa-link rule-id', href: `#/rule/${encodeURIComponent('snap.allotment')}` }, 'snap.allotment'),
+            ')')
           : '',
         unit
           ? el('div', { class: 'roster-decision-unit' },
@@ -645,6 +700,108 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
       el('label', { class: 'usa-checkbox__label', for: `roster-prog-${program.id}` }, program.label));
   });
 
+  let includeSnapFacts = false;
+  const snapFacts = defaultSnapFacts();
+
+  const includeSnapCheckbox = el('input', {
+    class: 'usa-checkbox__input',
+    id: 'roster-include-snap-facts',
+    name: 'includeSnapFacts',
+    type: 'checkbox',
+    checked: false,
+    onchange: (event) => {
+      includeSnapFacts = Boolean(event.target.checked);
+    },
+  });
+  includeSnapCheckbox.checked = false;
+
+  function activateSnapFacts() {
+    if (!includeSnapFacts) {
+      includeSnapFacts = true;
+      includeSnapCheckbox.checked = true;
+    }
+  }
+
+  function snapDollarInput(id, name, field) {
+    return el('input', {
+      class: 'usa-input',
+      id,
+      name,
+      type: 'number',
+      min: '0',
+      step: '0.01',
+      placeholder: '0.00',
+      value: snapFacts[field],
+      oninput: (event) => {
+        snapFacts[field] = event.target.value;
+        if (String(event.target.value ?? '').trim() !== '') activateSnapFacts();
+      },
+    });
+  }
+
+  const homelessActualCheckbox = el('input', {
+    class: 'usa-checkbox__input',
+    id: 'roster-snap-homeless-actual',
+    name: 'homeless_actual',
+    type: 'checkbox',
+    disabled: true,
+    checked: false,
+    onchange: (event) => {
+      snapFacts.homelessActualShelter = Boolean(event.target.checked);
+      if (snapFacts.homelessActualShelter) activateSnapFacts();
+    },
+  });
+  homelessActualCheckbox.checked = false;
+
+  const snapFlagCheckbox = (id, name, label, field, onToggle = null) => {
+    const input = el('input', {
+      class: 'usa-checkbox__input',
+      id,
+      name,
+      type: 'checkbox',
+      checked: Boolean(snapFacts[field]),
+      onchange: (event) => {
+        const checked = Boolean(event.target.checked);
+        snapFacts[field] = checked;
+        if (checked) activateSnapFacts();
+        if (onToggle) onToggle(checked);
+      },
+    });
+    input.checked = Boolean(snapFacts[field]);
+    return el('div', { class: 'usa-checkbox roster-inline-check' },
+      input,
+      el('label', { class: 'usa-checkbox__label', for: id }, label));
+  };
+
+  const snapFactsSection = el('details', { class: 'roster-snap-details margin-top-2', id: 'roster-snap-facts-details' },
+    el('summary', { class: 'roster-snap-details__summary' }, 'Optional housing and deduction facts (for SNAP)'),
+    el('div', { class: 'roster-snap-details__body' },
+      el('p', { class: 'font-body-xs margin-top-0' },
+        'Enter monthly housing and deduction amounts in dollars (converted to whole cents) and household flags to resolve federal SNAP eligibility and estimated monthly allotment alongside the derived SNAP assistance unit. Blank dollar fields default to $0 when included.'),
+      el('div', { class: 'usa-checkbox margin-bottom-2' },
+        includeSnapCheckbox,
+        el('label', { class: 'usa-checkbox__label', for: 'roster-include-snap-facts' }, 'Include these housing and deduction facts when screening')),
+      el('div', { class: 'auth-grid-3' },
+        el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-rent' }, 'Monthly rent or mortgage ($)'), snapDollarInput('roster-snap-rent', 'rent', 'rentDollars')),
+        el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-util' }, 'Monthly utilities ($)'), snapDollarInput('roster-snap-util', 'util', 'utilitiesDollars')),
+        el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-depcare' }, 'Monthly dependent care ($)'), snapDollarInput('roster-snap-depcare', 'depcare', 'dependentCareDollars'))),
+      el('div', { class: 'auth-grid-2 margin-top-1' },
+        el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-child' }, 'Monthly child support paid ($)'), snapDollarInput('roster-snap-child', 'child', 'childSupportDollars')),
+        el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-medical' }, 'Monthly medical expenses, elderly or disabled ($)'), snapDollarInput('roster-snap-medical', 'medical', 'medicalDollars'))),
+      el('div', { class: 'roster-checkbox-row' },
+        snapFlagCheckbox('roster-snap-cat', 'cat', 'Categorically eligible (e.g., TANF, SSI, or broad-based categorical eligibility)', 'categoricallyEligible'),
+        snapFlagCheckbox('roster-snap-homeless', 'homeless', 'Experiencing homelessness', 'homeless', (checked) => {
+          homelessActualCheckbox.disabled = !checked;
+          if (!checked) {
+            snapFacts.homelessActualShelter = false;
+            homelessActualCheckbox.checked = false;
+          }
+        }),
+        el('div', { class: 'usa-checkbox roster-inline-check' },
+          homelessActualCheckbox,
+          el('label', { class: 'usa-checkbox__label', for: 'roster-snap-homeless-actual' }, 'Claim actual shelter costs instead of standard homeless deduction')),
+        snapFlagCheckbox('roster-snap-initial', 'initial', 'Initial application month', 'initialMonth'))));
+
   const submitButton = el('button', { class: 'usa-button', type: 'submit', id: 'submit-roster-screening' }, 'Screen household across programs');
 
   async function runScreening() {
@@ -658,6 +815,7 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
         jurisdiction: selectedJurisdiction,
         memberId: focusMemberId,
         on: selectedDate,
+        snapFacts: includeSnapFacts ? snapFacts : null,
       });
       const response = await submitRosterEvaluation(payload);
       const memberLookup = new Map(payload.roster.members.map((m) => [m.id, m]));
@@ -697,6 +855,7 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
     el('div', { class: 'margin-top-2' },
       el('span', { class: 'usa-label' }, 'Programs to screen'),
       el('div', { class: 'roster-programs-grid margin-top-1' }, programChecks))),
+  snapFactsSection,
   el('div', { class: 'auth-inline-actions' }, submitButton));
 
   renderMembers();
