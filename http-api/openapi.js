@@ -43,7 +43,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
     info: {
       title: 'rules jawn API',
       version,
-      description: 'Read-only access to dated benefit and tax rules, with the exact legal quotes behind each version, and a way to run a rule on facts for a day. '
+      description: 'Dated benefit and tax rules with the exact legal quotes behind each version, a way to run a rule on facts for a day, and, where a credential and a database are set up, a workflow for proposing rule changes. '
         + 'Every answer carries the release version in the Rules-Release-Version header. Every successful GET answer carries an ETag: send it back in If-None-Match and an unchanged answer comes back as 304 with no body. Every error carries a code and a docs_url. A rule has one version in force on a given day, and only active versions decide outcomes. '
         + 'Browsers that must keep household facts on the device should read rules with GET and run GET /v1/engine.js themselves. Facts sent to rule or program-decision evaluation routes reach this service. POST /v1/rules/{id}/evaluate calculates by default; set verify: true to request an independent Z3 check where available. The check evaluates encoded rule logic and supplied facts, not the rule\'s legal sources.',
     },

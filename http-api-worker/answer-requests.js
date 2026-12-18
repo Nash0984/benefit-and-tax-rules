@@ -91,7 +91,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     const body = `{"release":${head},"view":"${view}","roots":${JSON.stringify(roots)},"prefixes":${JSON.stringify(prefixes)},"rules":[${rules.map((r) => `{"id":${JSON.stringify(r.id)},"sha256":"${r.sha256}","record":${r.text}}`).join(',')}]}\n`;
     return { status: 200, body, type: 'application/json; charset=utf-8', cache, release };
   };
-  const releaseIndex = (release) => ({ name: 'benefit-and-tax-rules', version: release.version, repository: release.repository, commit: release.commit, manifestSha256: release.manifestSha256, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
+  const releaseIndex = (release) => ({ name: 'rules-jawn', version: release.version, repository: release.repository, commit: release.commit, manifestSha256: release.manifestSha256, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
 
   const routes = [
     { method: 'GET', path: '/healthz', run: async () => json({ ok: true }, { cache: 'no-store' }) },
@@ -213,7 +213,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       }
       return json({
         day: d,
-        release: { name: 'benefit-and-tax-rules', version: r.version },
+        release: { name: 'rules-jawn', version: r.version },
         derivedUnits: derived.units,
         memberUnits: derived.memberUnits,
         unitTrace: derived.trace,

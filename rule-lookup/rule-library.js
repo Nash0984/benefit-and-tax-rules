@@ -90,7 +90,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     release() {
       const programs = new Set(index.map((e) => e.summary.program));
       const jurisdictions = new Set(index.map((e) => e.summary.jurisdiction));
-      return { name: 'benefit-and-tax-rules', version, repository, manifestSha256, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
+      return { name: 'rules-jawn', version, repository, manifestSha256, rules: rules.size, versions: index.reduce((n, e) => n + e.summary.versions, 0), programs: programs.size, jurisdictions: jurisdictions.size, facts: catalogs.facts.count, today: today() };
     },
     listPrograms: () => catalogs.programs.programs,
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,
@@ -143,7 +143,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }));
       return {
         day: d,
-        release: { name: 'benefit-and-tax-rules', version },
+        release: { name: 'rules-jawn', version },
         derivedUnits: derived.units,
         memberUnits: derived.memberUnits,
         unitTrace: derived.trace,

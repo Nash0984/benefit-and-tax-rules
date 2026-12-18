@@ -1,10 +1,22 @@
-# Rules Jawn (`benefit-and-tax-rules`)
+# Rules Jawn (`rules-jawn`)
 
-Rules Jawn is the shared benefit and tax rules registry and evaluation engine for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`). It holds <!-- counts:summary -->6,992 rule files across 100 programs, 61 jurisdictions, and 1,486 facts<!-- /counts:summary -->, paired with the shared JavaScript engine (`rule-engine/rule-book.js`), neurosymbolic Z3 runtime verifier (`rule-engine/z3-neurosymbolic.js`), HTTP API, MCP server, and published Cloudflare Worker.
+Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->6,992 rule files across 100 programs, 61 jurisdictions, and 1,486 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
 `npm run check-rules` runs corpus validation and worked-example checks; those checks verify the records and engine, and do not perform a user's eligibility workflow. Runtime evaluation goes through `RuleBook`, the HTTP API, MCP tools, the published Worker, or release packs fetched from the API.
+
+## Name
+
+The repository is `Nash0984/rules-jawn`, formerly `Nash0984/benefit-and-tax-rules`. GitHub redirects the old address. Some names outside the repository stay as they were, because changing them moves a live resource or breaks a link that records history:
+
+| Still named `benefit-and-tax-rules` | Where | Why it stays |
+|---|---|---|
+| Worker `benefit-and-tax-rules-api` | Cloudflare, and the screener's default API address `benefit-and-tax-rules-api.graham-oneill.workers.dev` | A Worker cannot be renamed in place. A new name makes a new Worker with a new address, no secrets and no Workers Builds link. |
+| Neon project `benefit-and-tax-rules` (id `broad-bar-70648853`) | Neon | Only a display name. Rename it in the Neon console when convenient. |
+| Railway project `benefit-and-tax-rules` | Railway | Only a display name. The service is already `rules-jawn-api`. |
+| SonarCloud project key `Nash0984_benefit-and-tax-rules` | `.replit`, `scripts/read-sonar-report.mjs` | A project key does not follow a repository rename. |
+| `origin.repository` in rule files and `screening-tool/` | `rules/` (70 files) | Provenance written when the rule was made. Rewriting it changes the record hashes in every release. |
 
 ## Repository layout
 
@@ -13,18 +25,20 @@ Each folder is named for what it does.
 | Folder | What it holds |
 |---|---|
 | `rules/` | The rules, one file each: `rules/<jurisdiction>/<program>/<rule>.json` |
-| `example-rules/` | Sample rule files that show the format |
 | `rule-format/` | The rule format (`rule-format.md`) and its JSON Schema |
 | `rule-engine/` | The engine that runs a rule on facts for a day (`rule-book.js`) |
 | `catalogs/` | The lists of programs, jurisdictions and facts, and the script that generates them |
 | `rule-checks/` | The checks every change must pass: file validation, quotes and solver, worked examples |
 | `rule-import/` | A guarded converter for bringing new qc_platform rule records into this format |
 | `rule-lookup/` | The library that finds, reads, explains and evaluates rules; the API and MCP server call it |
-| `http-api/` | The read-only HTTP API |
-| `mcp-server/` | The read-only MCP server |
+| `rule-authoring/` | The workflow for proposing, validating, reviewing and deciding a rule change, with its database schema, roles and service |
+| `http-api/` | The HTTP API: reads rules and catalogs, evaluates rules and program decisions on submitted facts, runs microsimulation, and carries the authoring routes |
+| `mcp-server/` | The MCP server: tools that read, explain and evaluate rules; none changes a rule |
 | `rule-browser/` | rules jawn: a page to search rules, read their history and legal quotes, and try a rule on facts. The HTTP API serves it |
 | `rule-publishing/` | Builds a release (records, hashes, manifest) and publishes it into Neon; the Neon schema and roles |
 | `http-api-worker/` | The HTTP API as a Cloudflare Worker that reads published releases from Neon, with packs of rules for browsers |
+| `docs/` | Notes on how releases are distributed and how Cloudflare Workers Builds is set up |
+| `scripts/` | Cloudflare build and deploy entry points (`scripts/ci/`) and the SonarCloud report reader |
 | `screening-tool/` | The script that writes the screening tool's SNAP expedited service, medical and utility allowance rules from their primary texts, with its copy of FNS's FY 2026 utility allowance table. Run it again after a change; it gives the same files on a second run |
 
 The qc_platform converter is for records that have not yet been brought into `rules/`; it is not the normal way to correct an existing rule. It refuses an existing output file unless `--merge-existing` is explicitly supplied. That mode adds only new, non-overlapping effective periods, treats a repeated import as unchanged, and rejects different content for an already-used effective date. Correct an imported rule in its native rule file, with its citation and worked examples, then run the rule checks.
@@ -46,14 +60,14 @@ An agency's own changes are saved as its own versions in its deployment (see "Ed
 
 ## Reading the rules from other things: the API and the MCP server
 
-`http-api/` and `mcp-server/` are a read-only HTTP API and an MCP server over the same rules and the same engine. Both call one library (`rule-lookup/rule-library.js`), so they give the same answers. They need Node 22 and nothing else (`npm test` runs their tests; there is nothing to install). They read the rule files in this checkout once at start, so the service answers from the code version it started with.
+`http-api/` and `mcp-server/` are an HTTP API and an MCP server over the same rules and the same engine. Both call one library (`rule-lookup/rule-library.js`), so they give the same answers. Reading and calculating write nothing to the rules; only the authoring routes (`/v1/authoring/*`) store anything, and they need a Bearer credential and a database. They need Node 22; the independent Z3 check also needs Python with `requirements.txt`, and the authoring store and publishing need the npm packages (`npm ci`). They read the rule files in this checkout once at start, so the service answers from the code version it started with.
 
 | Run | Command |
 |---|---|
 | HTTP API on `http://127.0.0.1:8787` (`PORT` and `HOST` change it) | `npm run http-api` |
 | MCP server on stdio | `npm run mcp-server` |
 
-MCP client setup: `{"mcpServers": {"benefit-and-tax-rules": {"command": "node", "args": ["mcp-server/start.js"], "cwd": "/path/to/this/repo"}}}`.
+MCP client setup: `{"mcpServers": {"rules-jawn": {"command": "node", "args": ["mcp-server/start.js"], "cwd": "/path/to/this/repo"}}}`.
 
 | HTTP | MCP tool | What it gives |
 |---|---|---|

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/Nash0984/benefit-and-tax-rules/rule-format/rule-record.schema.json",
+  "$id": "https://github.com/Nash0984/rules-jawn/rule-format/rule-record.schema.json",
   "title": "Benefit and tax rule, format rule-record/1",
   "description": "One rule with its dated versions, legal basis, logic and worked examples. See rule-format/rule-format.md.",
   "type": "object",

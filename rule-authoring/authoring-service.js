@@ -362,7 +362,7 @@ export function createAuthoringService({
         ...(proposal.workedExamples?.length ? { tests: proposal.workedExamples } : {}),
         origin: [
           {
-            repository: 'benefit-and-tax-rules',
+            repository: 'rules-jawn',
             path: proposal.targetFile,
             locator: `authoring:${proposal.id}`,
           },

@@ -1,6 +1,10 @@
-# Handoff: benefit-and-tax-rules (shared rules repo, API and MCP server)
+# Handoff: rules-jawn (formerly benefit-and-tax-rules; shared rules repo, API and MCP server)
 
 **Handoff #3** · 2026-12-18 · Replaces #2 (2026-12-12). Facts below were read from the code or measured on 2026-12-18 after PR #43, package `1.2.0-pre`. If this file and the repo disagree, the repo wins. A fresh chat reads, in order: this file, `.agents/memory/MEMORY.md` with the `rules-jawn-*` notes, then the code.
+
+## 0. Name
+
+The repository was renamed from `benefit-and-tax-rules` to `rules-jawn` (2026-12-18). The README section "Name" lists the names that stay as they were and why. Next steps for the owner after the rename: section 7, item 8.
 
 ## 1. Mission
 
@@ -130,6 +134,7 @@ The README lists an `example-rules/` folder that does not exist.
 5. Rewire the other repos to read from this service: `jawn_the_younger`, `tax-benefits-policy-system`, `JAWNmono1`, `jawnarch`, and the screener. Each needs its own design.
 6. Raise the share of rules checked by Z3 above 1,345 of 6,992.
 7. Narrow the Railway service to Z3 and authoring, point `Z3_SOLVER_API_URL` at it, add the shared-secret check for the Z3 route, and check the Vercel projects in the dashboard and disconnect any that remain.
+8. After the GitHub rename, the owner checks these, because each is a setting only the owner can see or change: the Cloudflare Workers Builds connection (still on `main`, now `Nash0984/rules-jawn`), the Railway service source repository, the SonarCloud and SonarQube Cloud project bindings (project key unchanged), any Vercel project still linked to the old repository, and the `origin` URL of every local clone (`git remote set-url origin https://github.com/Nash0984/rules-jawn.git`). Display names to rename when convenient: the Neon project, the Railway project.
 
 ## 8. Open questions
 

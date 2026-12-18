@@ -20,7 +20,7 @@ const call = (name, args) => request('tools/call', { name, arguments: args }).re
 
 test('mcp server: initialize, ping and the tool list', () => {
   const init = request('initialize', { protocolVersion: '2025-06-18', capabilities: {} }).result;
-  assert.equal(init.serverInfo.name, 'benefit-and-tax-rules');
+  assert.equal(init.serverInfo.name, 'rules-jawn');
   assert.deepEqual(init.capabilities, { tools: {} });
   assert.deepEqual(request('ping').result, {});
   const tools = request('tools/list').result.tools;

@@ -40,7 +40,7 @@ test('http api: reads, search, rule, explain and evaluate', async () => {
     const rule = await json(await fetch(`${base}/v1/rules/${CONST}?on=2026-12-12`));
     assert.equal(rule.body.rule.id, CONST);
     assert.match(rule.body.file, /^rules\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/[^/]+\.json$/, 'the rule file path is given');
-    assert.equal(index.body.repository, 'Nash0984/benefit-and-tax-rules');
+    assert.equal(index.body.repository, 'Nash0984/rules-jawn');
     const explained = await json(await fetch(`${base}/v1/rules/${CONST}/explain?on=2026-12-12`));
     assert.equal(explained.body.id, CONST);
     const evaluated = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
@@ -537,7 +537,7 @@ test('http api: every error carries a docs_url that leads to a paragraph for its
     for (const answer of sent) {
       const { code, docs_url: url } = answer.body.error;
       assert.equal(url, errorDocsUrl(code));
-      assert.match(url, /^https:\/\/github\.com\/Nash0984\/benefit-and-tax-rules\/blob\/main\/http-api\/error-codes\.md#[a-z_]+$/u);
+      assert.match(url, /^https:\/\/github\.com\/Nash0984\/rules-jawn\/blob\/main\/http-api\/error-codes\.md#[a-z_]+$/u);
     }
   });
 });
