@@ -68,6 +68,14 @@ The README lists an `example-rules/` folder that does not exist.
 - Added since: `trace` and `flip-point` routes, decisions catalog, authoring proposals, Z3 verification, microsimulation, household roster screening (PRs up to #40).
 - README counts were corrected in PR #40 and are still hand-written.
 
+## 6a. Where each part runs (decision, 2026-12-18)
+
+- Cloudflare Worker (`http-api-worker/`) serves the public read API from published releases in Neon. It caches at the edge and needs no server.
+- Railway runs the Node and Python container for the Z3 check (`Z3_SOLVER_API_URL`) and for the authoring workflow, behind access controls.
+- Not both for public traffic: the API has no sign-in or rate limit. The README section "Where each part runs" holds the same table.
+- State today: Railway project `benefit-and-tax-rules`, service `rules-jawn-api`, deploys on each merge to `main` (latest deployment 2026-12-18 20:22 UTC, success) and still runs the full API. Narrowing it is not done.
+- Vercel is not used. Failure emails for `benefit-and-tax-rules`, `tax-benefits-policy-system` and `tax-roundtable-site` ended by 14 Dec. The old Vercel projects live under `graham@appliedpolicysystems.com`, team "Vercel JAWN", and may still be connected.
+
 ## 7. Next steps
 
 1. Generate the README counts from the rule files and catalogs, and fail a check when they drift.
@@ -77,6 +85,7 @@ The README lists an `example-rules/` folder that does not exist.
 5. Static bundle per release for the screener, coverage and changes tools, immutable version ids from the quote hashes.
 6. Rewire the other repos to read from this service: `jawn_the_younger`, `tax-benefits-policy-system`, `JAWNmono1`, `jawnarch`, and the screener. Each needs its own design.
 7. Raise the share of rules checked by Z3 above 1,345 of 6,992.
+8. Narrow the Railway service to Z3 and authoring, point `Z3_SOLVER_API_URL` at it, and disconnect the leftover Vercel projects in the dashboard.
 
 ## 8. Open questions
 
