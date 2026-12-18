@@ -14,6 +14,7 @@
     "mcp-server": "node mcp-server/start.js",
     "publish-release": "node rule-publishing/publish-release-to-neon.js",
     "check-rules": "node rule-checks/run-all-checks.js",
+    "readme-counts": "node rule-checks/readme-counts.js",
     "sonar:report": "node scripts/read-sonar-report.mjs",
     "test:unit": "node --test \"rule-engine/*.test.js\" \"rule-lookup/*.test.js\" \"rule-authoring/*.test.js\" \"http-api/http-api.test.js\" \"http-api/runtime-contract.test.js\" \"mcp-server/*.test.js\" \"rule-browser/*.test.js\" \"rule-publishing/build-release.test.js\" \"http-api-worker/*.test.js\" \"rule-checks/*.test.js\" \"rule-import/*.test.js\"",
     "test:db": "node --test \"rule-publishing/publish-release-to-neon.test.js\"",
