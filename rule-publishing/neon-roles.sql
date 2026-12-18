@@ -18,7 +18,11 @@ BEGIN
 END
 $$;
 
-GRANT CONNECT ON DATABASE neondb TO rules_publisher, rules_reader;
+DO $$
+BEGIN
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO rules_publisher, rules_reader', current_database());
+END
+$$;
 GRANT USAGE ON SCHEMA published TO rules_publisher, rules_reader;
 GRANT SELECT ON ALL TABLES IN SCHEMA published TO rules_reader;
 GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA published TO rules_publisher;

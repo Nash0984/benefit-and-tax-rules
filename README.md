@@ -136,7 +136,12 @@ Setup that needs the owner (once):
 3. After the first deploy, add the Worker secret `RULES_READING_DATABASE_URL` (the `rules_api_worker` pooled connection string) under Workers & Pages, `benefit-and-tax-rules-api`, Settings, Variables and Secrets.
 4. To offer independent checks on the published Worker, add `Z3_SOLVER_API_URL` as a Worker secret containing the HTTPS origin of the matching local HTTP API. The Worker leaves the option unavailable when this secret is absent, the service is unavailable, or its release fingerprint differs.
 
-`npm test` runs the worker on releases built in memory. With `PUBLISHING_TEST_DATABASE_URL` set to the isolated Neon branch's empty `rules_ci_sandbox` database as `rules_ci_test`, it also checks the publishing and Worker read paths. The test verifies the database and role before it changes any schema.
+Test suites are separated by runtime dependency and fail loudly instead of silently skipping:
+
+- `npm run test:unit` runs all self-contained unit and contract tests (no database or browser required).
+- `npm run test:db` runs the PostgreSQL publishing and Worker read-path integration test. Against local or CI PostgreSQL with `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), each run creates and drops its own temporary database so parallel runs never collide. Against Neon's branch-only `rules_ci_sandbox` (`PUBLISHING_TEST_DATABASE_URL` without `CREATEDB`), it verifies the database and role safety fence and serializes runs with a PostgreSQL advisory lock.
+- `npm run test:browser` runs the real-Chromium Playwright download tests.
+- `npm test` runs `test:unit` and `test:db`; `npm run test:all` runs `test:unit`, `test:db`, and `test:browser`.
 
 ## How to change a rule
 

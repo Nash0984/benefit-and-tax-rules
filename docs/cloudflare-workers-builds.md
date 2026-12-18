@@ -33,7 +33,7 @@ Set these in the production build environment only:
 | `RULES_API_ORIGIN` | Variable | HTTPS origin of the public Rules API |
 | `SITE_DEPLOY_HOOK_URL` | Secret, optional | Cloudflare Pages deploy hook for the portfolio site |
 
-The production Neon publisher credential is never used by preview builds. The test credential belongs to a separate, empty database on the isolated CI branch. The database integration test also checks the expected database and login before it changes any schema.
+The production Neon publisher credential is never used by preview builds. Locally or in CI with a PostgreSQL server that grants `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), `npm run test:db` creates and drops a fresh temporary database per run. In Workers Builds without a local PostgreSQL server, `PUBLISHING_TEST_DATABASE_URL` points to the isolated `rules_ci_sandbox` database on the dedicated CI branch; the test verifies the expected database and login, acquires a PostgreSQL advisory lock so concurrent builds serialize cleanly, and resets only the `published` schema. Browser download tests live in `npm run test:browser` and require Chromium.
 
 Workers Builds supplies `WORKERS_CI`, `WORKERS_CI_BRANCH`, and `WORKERS_CI_COMMIT_SHA`. The build script checks that the commit supplied by Cloudflare matches the checked-out commit. The deploy script additionally refuses to run unless the branch is `main`.
 

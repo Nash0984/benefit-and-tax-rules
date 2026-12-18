@@ -1,7 +1,17 @@
-// Publishes this checkout into the isolated CI database and reads it back through the HTTP API worker. The test
-// refuses any target other than the branch-only rules_ci_sandbox database and rules_ci_test login before it writes.
+// Publishes this checkout into an isolated PostgreSQL database and reads it back through the HTTP API worker.
+//
+// Connection resolution:
+//   1. TEST_DATABASE_URL (local/CI PostgreSQL)
+//   2. PUBLISHING_TEST_DATABASE_URL (isolated Neon CI sandbox)
+//   3. DATABASE_URL only when its host is a local development host (localhost, 127.0.0.1, ::1, or helium)
+//
+// When the login has CREATEDB (standard local or CI PostgreSQL), each run creates and drops its own temporary
+// database so parallel runs never collide and existing databases are untouched. When running against Neon's
+// branch-only rules_ci_sandbox database without CREATEDB, the test verifies the database/role safety fence and
+// serializes concurrent runs with a PostgreSQL advisory lock.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { buildRelease } from './build-release.js';
 import { checkPublishedRelease, publishRelease } from './publish-release-to-neon.js';
@@ -11,39 +21,118 @@ import { createWorkerApi } from '../http-api-worker/answer-requests.js';
 import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-memory.js';
 import { publishedRulesInPostgres } from '../http-api-worker/published-rules-in-postgres.js';
 
-const url = process.env.PUBLISHING_TEST_DATABASE_URL;
-if (process.env.WORKERS_CI === '1' && !url) {
-  throw new Error('PUBLISHING_TEST_DATABASE_URL is required in Cloudflare Workers Builds.');
-}
 const OLDER = 'a'.repeat(40);
 const NEWER = 'b'.repeat(40);
-const sql = (name) => readFileSync(new URL(name, import.meta.url), 'utf8');
+const SANDBOX_LOCK_ID = 7461782026;
+const LOCAL_POSTGRES_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'helium']);
+
+const sql = (relativePath) => readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+
+function resolveTestDatabaseUrl() {
+  if (process.env.TEST_DATABASE_URL) return process.env.TEST_DATABASE_URL;
+  if (process.env.PUBLISHING_TEST_DATABASE_URL) return process.env.PUBLISHING_TEST_DATABASE_URL;
+  if (process.env.DATABASE_URL) {
+    let parsed;
+    try {
+      parsed = new URL(process.env.DATABASE_URL);
+    } catch {
+      parsed = null;
+    }
+    if (parsed && LOCAL_POSTGRES_HOSTS.has(parsed.hostname)) {
+      return process.env.DATABASE_URL;
+    }
+  }
+  throw new Error(
+    'Database integration tests require PostgreSQL. Set TEST_DATABASE_URL (or a local DATABASE_URL) '
+      + 'for isolated temporary databases, or PUBLISHING_TEST_DATABASE_URL for the Neon CI sandbox.',
+  );
+}
+
+function connectionUrlForDatabase(baseUrl, databaseName) {
+  const parsed = new URL(baseUrl);
+  parsed.pathname = `/${databaseName}`;
+  return parsed.toString();
+}
+
+async function withIsolatedDatabase(baseUrl, run) {
+  const { default: pg } = await import('pg');
+  const admin = new pg.Client({ connectionString: baseUrl });
+  await admin.connect();
+  let tempDbName = null;
+  let testClient = null;
+  let lockedSandbox = false;
+  try {
+    const { rows: [info] } = await admin.query(
+      'SELECT current_database() AS database, current_user AS role, rolsuper, rolcreatedb FROM pg_roles WHERE rolname = CURRENT_USER',
+    );
+    if (info.rolcreatedb) {
+      tempDbName = `rules_test_${randomUUID().replace(/-/gu, '').slice(0, 16)}`;
+      await admin.query(`CREATE DATABASE "${tempDbName}"`);
+      testClient = new pg.Client({ connectionString: connectionUrlForDatabase(baseUrl, tempDbName) });
+      await testClient.connect();
+      return await run(testClient, { ephemeralDatabase: true });
+    }
+
+    assert.equal(info.database, 'rules_ci_sandbox', 'refusing to wipe a database other than the isolated CI database');
+    assert.equal(info.role, 'rules_ci_test', 'refusing to run with a role other than the isolated CI role');
+    await admin.query('SELECT pg_advisory_lock($1)', [SANDBOX_LOCK_ID]);
+    lockedSandbox = true;
+    await admin.query('DROP SCHEMA IF EXISTS published CASCADE');
+    return await run(admin, { ephemeralDatabase: false });
+  } finally {
+    if (testClient) {
+      await testClient.end().catch(() => {});
+    }
+    if (tempDbName) {
+      try {
+        await admin.query(`DROP DATABASE IF EXISTS "${tempDbName}" WITH (FORCE)`);
+      } catch {
+        await admin.query(
+          'SELECT pg_terminate_backend(pid) FROM pg_stat_activity WHERE datname = $1 AND pid <> pg_backend_pid()',
+          [tempDbName],
+        ).catch(() => {});
+        await admin.query(`DROP DATABASE IF EXISTS "${tempDbName}"`).catch(() => {});
+      }
+    }
+    if (lockedSandbox) {
+      await admin.query('SELECT pg_advisory_unlock($1)', [SANDBOX_LOCK_ID]).catch(() => {});
+    }
+    await admin.end().catch(() => {});
+  }
+}
 
 async function asRole(client, role, fn) {
-  const { rows: [{ rolsuper }] } = await client.query('SELECT rolsuper FROM pg_roles WHERE rolname = CURRENT_USER');
-  if (!rolsuper) await client.query(`GRANT ${role} TO CURRENT_USER WITH SET TRUE`);
+  const { rows: [{ can_set: canSet }] } = await client.query(
+    "SELECT (SELECT rolsuper FROM pg_roles WHERE rolname = CURRENT_USER) OR pg_has_role(CURRENT_USER, $1, 'SET') AS can_set",
+    [role],
+  );
+  assert.equal(
+    canSet,
+    true,
+    `Test login must be a superuser or already hold SET privilege on ${role} without mutating role memberships mid-test.`,
+  );
   await client.query(`SET ROLE ${role}`);
   try {
     return await fn();
   } finally {
     await client.query('RESET ROLE');
-    if (!rolsuper) await client.query(`REVOKE SET OPTION FOR ${role} FROM CURRENT_USER`);
   }
 }
 
-test('publishing: a release loads once, reads back unchanged, and the worker answers from it as from memory', { skip: !url && 'PUBLISHING_TEST_DATABASE_URL is not set' }, async () => {
-  const { default: pg } = await import('pg');
-  const client = new pg.Client({ connectionString: url });
-  await client.connect();
-  try {
-    const { rows: [{ database, role }] } = await client.query(
-      'SELECT current_database() AS database, current_user AS role',
-    );
-    assert.equal(database, 'rules_ci_sandbox', 'refusing to wipe a database other than the isolated CI database');
-    assert.equal(role, 'rules_ci_test', 'refusing to run with a role other than the isolated CI role');
+test('publishing: a release loads once, reads back unchanged, and the worker answers from it as from memory', async () => {
+  const url = resolveTestDatabaseUrl();
+  await withIsolatedDatabase(url, async (client, { ephemeralDatabase }) => {
+    for (let i = 0; i < 2; i += 1) {
+      await client.query(sql('./neon-schema.sql'));
+      await client.query(sql('./neon-roles.sql'));
+    }
 
-    await client.query('DROP SCHEMA IF EXISTS published CASCADE');
-    for (let i = 0; i < 2; i += 1) { await client.query(sql('neon-schema.sql')); await client.query(sql('neon-roles.sql')); }
+    if (ephemeralDatabase) {
+      for (let i = 0; i < 2; i += 1) {
+        await client.query(sql('../rule-authoring/authoring-schema.sql'));
+        await client.query(sql('../rule-authoring/authoring-roles.sql'));
+      }
+    }
 
     const older = buildRelease({ commit: OLDER });
     const first = await publishRelease(client, older);
@@ -126,7 +215,5 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     await asRole(client, 'rules_publishing_workflow', async () => {
       await assert.rejects(client.query('DELETE FROM published.release_rules'), /permission denied/u);
     });
-  } finally {
-    await client.end();
-  }
+  });
 });

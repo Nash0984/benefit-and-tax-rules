@@ -11,7 +11,11 @@ BEGIN
 END
 $$;
 
-GRANT CONNECT ON DATABASE neondb TO rules_authoring_writer;
+DO $$
+BEGIN
+  EXECUTE format('GRANT CONNECT ON DATABASE %I TO rules_authoring_writer', current_database());
+END
+$$;
 GRANT USAGE ON SCHEMA authoring TO rules_authoring_writer;
 GRANT SELECT, INSERT, UPDATE ON TABLE authoring.proposals TO rules_authoring_writer;
 GRANT SELECT, INSERT ON TABLE authoring.audit_log TO rules_authoring_writer;
