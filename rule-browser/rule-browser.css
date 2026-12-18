@@ -235,6 +235,8 @@ h2 { font-weight: 700; letter-spacing: -.015em; font-size: clamp(1.35rem, 2.5vw,
   max-width: 100%;
 }
 .auth-fieldset {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid #dfe1e2;
   border-radius: 4px;
   padding: 1rem 1.25rem;

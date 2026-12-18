@@ -285,40 +285,51 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       : { vary: 'Origin' };
   };
   const sha256 = async (text) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+  const requestIdFor = (request) => {
+    const incoming = request.headers.get('cf-ray') ?? request.headers.get('x-request-id');
+    return typeof incoming === 'string' && /^[A-Za-z0-9._-]{1,128}$/u.test(incoming) ? incoming : crypto.randomUUID();
+  };
   // A successful GET answer carries an ETag, the same one for the same body. A caller that sends it back in If-None-Match gets 304 and no body.
-  const respond = async (request, result) => {
+  const respond = async (request, result, requestId = requestIdFor(request)) => {
     const isRead = request.method === 'GET' || request.method === 'HEAD';
     const etag = result.status === 200 && isRead && typeof result.body === 'string' ? entityTag(await sha256(result.body)) : null;
     const headers = new Headers({
-      'content-type': result.type, 'cache-control': result.cache, 'x-content-type-options': 'nosniff',
+      'content-type': result.type, 'cache-control': result.cache, 'x-content-type-options': 'nosniff', 'x-request-id': requestId,
       ...(etag ? { etag } : {}),
       ...(result.release ? { 'rules-release-version': result.release.version, 'rules-release-commit': result.release.commit } : {}),
       ...(isRead ? corsFor(request) : {}),
     });
     return notModifiedFor(request, new Response(request.method === 'HEAD' ? null : result.body, { status: result.status, headers }));
   };
-  const fail = (request, status, code, message, extra = {}) => respond(request, { ...json({ error: { code, message, docs_url: errorDocsUrl(code), ...(extra.details ?? {}) } }, { status, cache: 'no-store' }), ...extra });
+  const fail = (request, status, code, message, extra = {}, requestId = requestIdFor(request)) => respond(request, { ...json({ error: { code, message, docs_url: errorDocsUrl(code), ...(extra.details ?? {}) } }, { status, cache: 'no-store' }), ...extra }, requestId);
 
   async function answer(request) {
+    const requestId = requestIdFor(request);
     const url = new URL(request.url);
-    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsFor(request) });
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...corsFor(request), 'x-request-id': requestId } });
     let end = url.pathname.length;
     while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
     const path = url.pathname.slice(0, end);
     const matching = routes.filter((r) => r.pattern.test(path));
-    if (!matching.length) return fail(request, 404, 'not_found', 'No such route. GET /v1 lists them.');
+    if (!matching.length) return fail(request, 404, 'not_found', 'No such route. GET /v1 lists them.', {}, requestId);
     const route = matching.find((r) => r.method === request.method) ?? (request.method === 'HEAD' ? matching.find((r) => r.method === 'GET') : undefined);
     if (!route) {
-      const response = await fail(request, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`);
+      const response = await fail(request, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`, {}, requestId);
       response.headers.set('allow', matching.map((r) => r.method).join(', '));
       return response;
     }
     try {
-      return await respond(request, await route.run(route.pattern.exec(path), url.searchParams, request));
+      return await respond(request, await route.run(route.pattern.exec(path), url.searchParams, request), requestId);
     } catch (error) {
-      if (error instanceof ServiceError) return fail(request, error.status, error.code, error.message, error.extra ? { details: error.extra } : {});
-      console.error(`internal error: ${error?.stack ?? error}`);
-      return fail(request, 500, 'internal', 'Internal error.');
+      if (error instanceof ServiceError) return fail(request, error.status, error.code, error.message, error.extra ? { details: error.extra } : {}, requestId);
+      console.error(JSON.stringify({
+        event: 'worker_internal_error',
+        requestId,
+        method: request.method,
+        path: route.path,
+        errorName: error?.name ?? 'Error',
+      }));
+      return fail(request, 500, 'internal', 'Internal error.', {}, requestId);
     }
   }
   return { answer, routes: publicRoutes };
