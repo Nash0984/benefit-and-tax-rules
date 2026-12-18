@@ -1429,8 +1429,7 @@ function finalizeProgramSolvedResult(book, facts, day, compiled, raw) {
   };
 }
 
-/** Joint TBox + ABox Z3 eligibility solver (synchronous CLI/test path). */
-export function solveProgramWithZ3(book, {
+function prepareProgramSolve(book, {
   program,
   jurisdiction,
   day,
@@ -1445,18 +1444,17 @@ export function solveProgramWithZ3(book, {
   findCounterfactuals = true,
   timeoutMs = 5000,
 } = {}) {
-  if (!isZ3RuntimeAvailable()) return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' };
+  if (!isZ3RuntimeAvailable()) return { errorResult: { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' } };
   let scoped;
   try {
     const entity = defaultEntityForProgram(book, program, jurisdiction);
     scoped = resolveZ3RosterFacts(entity, { facts, roster, unitId, memberId });
   } catch (error) {
-    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
+    return { errorResult: { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message } };
   }
   const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts: scoped.facts, ruleIds, includeFederalFloor, scope });
-  if (compiled.status !== 'ready') return compiled;
-
-  const payload = JSON.stringify({
+  if (compiled.status !== 'ready') return { errorResult: compiled };
+  const request = {
     mode: 'program',
     declarations: compiled.declarations,
     ruleAssertions: compiled.ruleAssertions,
@@ -1465,80 +1463,57 @@ export function solveProgramWithZ3(book, {
     explainDenial,
     findCounterfactuals,
     timeoutMs,
-  });
+  };
+  return { scoped, compiled, request, timeoutMs };
+}
 
+function mapProgramSolveError(error) {
+  if (error?.code === 'Z3_POOL_EXHAUSTED') {
+    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 worker pool is currently busy; please retry shortly.' };
+  }
+  if (error?.code === 'ETIMEDOUT') {
+    return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The joint Z3 program eligibility check exceeded its time limit.' };
+  }
+  return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
+}
+
+function finishProgramSolve(book, day, scoped, compiled, raw) {
+  const res = finalizeProgramSolvedResult(book, scoped.facts, day, compiled, raw);
+  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
+}
+
+/** Joint TBox + ABox Z3 eligibility solver (synchronous CLI/test path). */
+export function solveProgramWithZ3(book, options = {}) {
+  const prepared = prepareProgramSolve(book, options);
+  if (prepared.errorResult) return prepared.errorResult;
+  const { scoped, compiled, request, timeoutMs } = prepared;
   let raw;
   try {
     raw = execFileSync(findZ3Python(), [RUNTIME_SCRIPT], {
-      input: payload,
+      input: JSON.stringify(request),
       encoding: 'utf8',
       timeout: timeoutMs + 5000,
       maxBuffer: 8 * 1024 * 1024,
     });
   } catch (error) {
-    if (error?.code === 'ETIMEDOUT') {
-      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The joint Z3 program eligibility check exceeded its time limit.' };
-    }
-    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
+    return mapProgramSolveError(error);
   }
-
-  const res = finalizeProgramSolvedResult(book, scoped.facts, day, compiled, raw);
-  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
+  return finishProgramSolve(book, options.day, scoped, compiled, raw);
 }
 
 /** Non-blocking joint TBox + ABox Z3 eligibility solver running on the persistent out-of-process worker pool. */
-export async function solveProgramWithZ3Async(book, {
-  program,
-  jurisdiction,
-  day,
-  facts = {},
-  roster = null,
-  unitId = null,
-  memberId = null,
-  ruleIds = null,
-  includeFederalFloor = true,
-  scope = 'all',
-  explainDenial = true,
-  findCounterfactuals = true,
-  timeoutMs = 5000,
-  pool = null,
-} = {}) {
-  if (!isZ3RuntimeAvailable()) return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' };
-  let scoped;
-  try {
-    const entity = defaultEntityForProgram(book, program, jurisdiction);
-    scoped = resolveZ3RosterFacts(entity, { facts, roster, unitId, memberId });
-  } catch (error) {
-    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
-  }
-  const compiled = compileProgramToSmtLib(book, { program, jurisdiction, day, facts: scoped.facts, ruleIds, includeFederalFloor, scope });
-  if (compiled.status !== 'ready') return compiled;
-
-  const activePool = pool ?? getDefaultZ3Pool();
+export async function solveProgramWithZ3Async(book, options = {}) {
+  const prepared = prepareProgramSolve(book, options);
+  if (prepared.errorResult) return prepared.errorResult;
+  const { scoped, compiled, request, timeoutMs } = prepared;
+  const activePool = options.pool ?? getDefaultZ3Pool();
   let raw;
   try {
-    raw = await activePool.execute({
-      mode: 'program',
-      declarations: compiled.declarations,
-      ruleAssertions: compiled.ruleAssertions,
-      factAssertions: compiled.factAssertions,
-      axiomSymbols: compiled.axiomSymbols,
-      explainDenial,
-      findCounterfactuals,
-      timeoutMs,
-    }, { timeoutMs: timeoutMs + 5000 });
+    raw = await activePool.execute(request, { timeoutMs: timeoutMs + 5000 });
   } catch (error) {
-    if (error?.code === 'Z3_POOL_EXHAUSTED') {
-      return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 worker pool is currently busy; please retry shortly.' };
-    }
-    if (error?.code === 'ETIMEDOUT') {
-      return { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', message: 'The joint Z3 program eligibility check exceeded its time limit.' };
-    }
-    return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the joint eligibility check.' };
+    return mapProgramSolveError(error);
   }
-
-  const res = finalizeProgramSolvedResult(book, scoped.facts, day, compiled, raw);
-  return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
+  return finishProgramSolve(book, options.day, scoped, compiled, raw);
 }
 
 /** Neurosymbolic AI grounding gate: an AI explanation is allowed only when backed by a verified Z3 proof and attested legal quote hashes. */

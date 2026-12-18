@@ -6,13 +6,19 @@ const token = process.env.SONAR_TOKEN;
 let host = process.env.SONAR_HOST_URL || 'https://sonarqube.us';
 while (host.endsWith('/')) host = host.slice(0, -1);
 const organization = process.env.SONAR_ORGANIZATION || 'nash0984';
-const projectKey = process.argv[2] || process.env.SONAR_PROJECT_KEY || 'Nash0984_benefit-and-tax-rules';
+const projectKey = process.env.SONAR_PROJECT_KEY || 'Nash0984_benefit-and-tax-rules';
 
 if (!token) {
   console.error('SONAR_TOKEN is not set. Add it to Replit Secrets before running this script.');
   process.exit(1);
 }
 
+if (!/^[A-Za-z0-9_.:-]+$/.test(projectKey) || !/^[A-Za-z0-9_.:-]+$/.test(organization)) {
+  console.error('Invalid SONAR_PROJECT_KEY or SONAR_ORGANIZATION format.');
+  process.exit(1);
+}
+
+const clean = (value) => String(value ?? '').replace(/[\r\n\t]+/g, ' ');
 const headers = { Authorization: `Bearer ${token}` };
 
 async function getJson(path) {
@@ -35,26 +41,26 @@ const [qualityGate, measures, issues, hotspots] = await Promise.all([
 ]);
 
 const metricMap = Object.fromEntries((measures.component?.measures ?? []).map((m) => [m.metric, m.value]));
-console.log(`Project: ${projectKey} (${host}, org: ${organization})`);
-console.log(`Quality Gate: ${qualityGate.projectStatus?.status ?? 'UNKNOWN'}`);
+console.log(`Project: ${clean(projectKey)} (${clean(host)}, org: ${clean(organization)})`);
+console.log(`Quality Gate: ${clean(qualityGate.projectStatus?.status ?? 'UNKNOWN')}`);
 for (const cond of qualityGate.projectStatus?.conditions ?? []) {
-  console.log(`  - ${cond.metricKey}: ${cond.status} (actual=${cond.actualValue}, threshold=${cond.errorThreshold})`);
+  console.log(`  - ${clean(cond.metricKey)}: ${clean(cond.status)} (actual=${clean(cond.actualValue)}, threshold=${clean(cond.errorThreshold)})`);
 }
 console.log(
-  `Measures: bugs=${metricMap.bugs ?? 0}, vulnerabilities=${metricMap.vulnerabilities ?? 0}, `
-  + `code_smells=${metricMap.code_smells ?? 0}, hotspots=${metricMap.security_hotspots ?? 0}, `
-  + `duplication=${metricMap.duplicated_lines_density ?? 0}%, ncloc=${metricMap.ncloc ?? 0}`,
+  `Measures: bugs=${clean(metricMap.bugs ?? 0)}, vulnerabilities=${clean(metricMap.vulnerabilities ?? 0)}, `
+  + `code_smells=${clean(metricMap.code_smells ?? 0)}, hotspots=${clean(metricMap.security_hotspots ?? 0)}, `
+  + `duplication=${clean(metricMap.duplicated_lines_density ?? 0)}%, ncloc=${clean(metricMap.ncloc ?? 0)}`,
 );
-console.log(`Open issues: ${issues.total ?? 0}`);
+console.log(`Open issues: ${Number(issues.total ?? 0)}`);
 for (const issue of issues.issues ?? []) {
-  const file = (issue.component || '').replace(`${projectKey}:`, '');
-  console.log(`  [${issue.type}/${issue.severity}] ${file}:${issue.line ?? '?'} (${issue.rule}) — ${issue.message}`);
+  const file = clean((issue.component || '').replace(`${projectKey}:`, ''));
+  console.log(`  [${clean(issue.type)}/${clean(issue.severity)}] ${file}:${clean(issue.line ?? '?')} (${clean(issue.rule)}) — ${clean(issue.message)}`);
 }
 const hotspotList = hotspots.hotspots ?? [];
 if (hotspotList.length > 0) {
   console.log(`Security hotspots to review: ${hotspotList.length}`);
   for (const hs of hotspotList) {
-    const file = (hs.component || '').replace(`${projectKey}:`, '');
-    console.log(`  [${hs.vulnerabilityProbability}] ${file}:${hs.line ?? '?'} — ${hs.message}`);
+    const file = clean((hs.component || '').replace(`${projectKey}:`, ''));
+    console.log(`  [${clean(hs.vulnerabilityProbability)}] ${file}:${clean(hs.line ?? '?')} — ${clean(hs.message)}`);
   }
 }

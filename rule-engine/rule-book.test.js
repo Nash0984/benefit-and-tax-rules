@@ -688,6 +688,23 @@ test('DMN hit policies: FIRST, UNIQUE (runtime fail-closed + Z3 overlap proof), 
   const quoteHash = sha256(quote);
   const basis = [{ citation: '7 CFR 273.9(d)', role: 'sets', url: 'https://example.gov/cfr', quote, quote_sha256: quoteHash }];
 
+  const twoDeductionInputs = [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }];
+  const twoDeductionCases = [
+    { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
+    { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
+  ];
+  const makeCollectRule = (id, aggregation, overrides = {}) => makeRule(id, {
+    inputs: twoDeductionInputs,
+    legal_basis: basis,
+    logic: {
+      hitPolicy: 'COLLECT',
+      ...(aggregation ? { aggregation } : {}),
+      cases: twoDeductionCases,
+      default: aggregation ? 0 : [],
+    },
+    ...overrides,
+  });
+
   const book = new RuleBook([
     makeRule('dmn.missing_policy', {
       logic: {
@@ -732,7 +749,7 @@ test('DMN hit policies: FIRST, UNIQUE (runtime fail-closed + Z3 overlap proof), 
       },
     }, { inputs: [{ fact: 'age', unit: 'count' }, { fact: 'is_disabled', unit: 'bool' }] }),
     makeRule('dmn.collect_sum', {
-      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }, { fact: 'has_medical', unit: 'bool' }],
+      inputs: [...twoDeductionInputs, { fact: 'has_medical', unit: 'bool' }],
       legal_basis: basis,
       logic: {
         hitPolicy: 'COLLECT',
@@ -745,58 +762,10 @@ test('DMN hit policies: FIRST, UNIQUE (runtime fail-closed + Z3 overlap proof), 
         default: 0,
       },
     }),
-    makeRule('dmn.collect_min', {
-      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
-      legal_basis: basis,
-      logic: {
-        hitPolicy: 'COLLECT',
-        aggregation: 'min',
-        cases: [
-          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
-          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
-        ],
-        default: 0,
-      },
-    }),
-    makeRule('dmn.collect_max', {
-      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
-      legal_basis: basis,
-      logic: {
-        hitPolicy: 'COLLECT',
-        aggregation: 'max',
-        cases: [
-          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
-          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
-        ],
-        default: 0,
-      },
-    }),
-    makeRule('dmn.collect_count', {
-      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
-      legal_basis: basis,
-      logic: {
-        hitPolicy: 'COLLECT',
-        aggregation: 'count',
-        cases: [
-          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
-          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
-        ],
-        default: 0,
-      },
-    }),
-    makeRule('dmn.collect_list', {
-      unit: 'json',
-      inputs: [{ fact: 'has_elderly', unit: 'bool' }, { fact: 'has_child_care', unit: 'bool' }],
-      legal_basis: basis,
-      logic: {
-        hitPolicy: 'COLLECT',
-        cases: [
-          { priority: 20, when: { op: 'eq', args: [{ fact: 'has_elderly' }, true] }, then: 20000 },
-          { priority: 10, when: { op: 'eq', args: [{ fact: 'has_child_care' }, true] }, then: 35000 },
-        ],
-        default: [],
-      },
-    }),
+    makeCollectRule('dmn.collect_min', 'min'),
+    makeCollectRule('dmn.collect_max', 'max'),
+    makeCollectRule('dmn.collect_count', 'count'),
+    makeCollectRule('dmn.collect_list', null, { unit: 'json' }),
   ]);
   const day = '2026-03-01';
 
@@ -994,115 +963,80 @@ test('Python evaluator, JSON schema, and publish-time Z3 checker enforce hitPoli
     const basis = [{ citation: '7 CFR 273.9', role: 'sets' }];
     const change = { by: 'test', at: '2026-01-01', reason: 'test' };
 
+    const writeTempRule = (filename, { id, title, statement, kind = 'computation', unit = 'cents', inputs, logic, origin }) => {
+      writeFileSync(join(dir, filename), JSON.stringify({
+        format: 'rule-record/1',
+        id,
+        title,
+        ...(statement ? { statement } : {}),
+        program: 'snap',
+        agency: 'Test',
+        jurisdiction: 'US',
+        kind,
+        entity: 'snap_unit',
+        unit,
+        period: 'month',
+        inputs,
+        versions: [{ effective: { from: '2026-01-01' }, status: 'active', logic, legal_basis: basis, change }],
+        ...(origin ? { origin } : {}),
+      }));
+    };
+
     // 1. Overlapping UNIQUE table caught by check-quotes-and-solver.py
-    writeFileSync(join(dir, 'overlap.json'), JSON.stringify({
-      format: 'rule-record/1',
+    writeTempRule('overlap.json', {
       id: 'tmp.unique_overlap',
       title: 'Overlapping UNIQUE test',
-      program: 'snap',
-      agency: 'Test',
-      jurisdiction: 'US',
-      kind: 'computation',
-      entity: 'snap_unit',
-      unit: 'cents',
-      period: 'month',
       inputs: [{ fact: 'age', unit: 'count' }, { fact: 'is_disabled', unit: 'bool' }],
-      versions: [{
-        effective: { from: '2026-01-01' },
-        status: 'active',
-        logic: {
-          hitPolicy: 'UNIQUE',
-          cases: [
-            { priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 60] }, then: 500 },
-            { priority: 1, when: { op: 'eq', args: [{ fact: 'is_disabled' }, true] }, then: 400 },
-          ],
-          default: 0,
-        },
-        legal_basis: basis,
-        change,
-      }],
-    }));
+      logic: {
+        hitPolicy: 'UNIQUE',
+        cases: [
+          { priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 60] }, then: 500 },
+          { priority: 1, when: { op: 'eq', args: [{ fact: 'is_disabled' }, true] }, then: 400 },
+        ],
+        default: 0,
+      },
+    });
 
     // 2. Decision table missing hitPolicy rejected by schema validation in check-quotes-and-solver.py
-    writeFileSync(join(dir, 'missing-policy.json'), JSON.stringify({
-      format: 'rule-record/1',
+    writeTempRule('missing-policy.json', {
       id: 'tmp.missing_policy',
       title: 'Missing hitPolicy test',
-      program: 'snap',
-      agency: 'Test',
-      jurisdiction: 'US',
-      kind: 'computation',
-      entity: 'snap_unit',
-      unit: 'cents',
-      period: 'month',
       inputs: [{ fact: 'age', unit: 'count' }],
-      versions: [{
-        effective: { from: '2026-01-01' },
-        status: 'active',
-        logic: {
-          cases: [{ priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 18] }, then: 100 }],
-          default: 0,
-        },
-        legal_basis: basis,
-        change,
-      }],
-    }));
+      logic: {
+        cases: [{ priority: 1, when: { op: 'ge', args: [{ fact: 'age' }, 18] }, then: 100 }],
+        default: 0,
+      },
+    });
 
     // 3. Rule referencing a COLLECT sum decision table must compile with COLLECT semantics (not FIRST) in check-quotes-and-solver.py
-    writeFileSync(join(dir, 'collect-sum.json'), JSON.stringify({
-      format: 'rule-record/1',
+    writeTempRule('collect-sum.json', {
       id: 'tmp.collect-sum',
       title: 'COLLECT sum test',
       statement: 'Sums matching deductions.',
-      program: 'snap',
-      agency: 'Test',
-      jurisdiction: 'US',
-      kind: 'computation',
-      entity: 'snap_unit',
-      unit: 'cents',
-      period: 'month',
       inputs: [{ fact: 'a', unit: 'bool' }, { fact: 'b', unit: 'bool' }],
-      versions: [{
-        effective: { from: '2026-01-01' },
-        status: 'active',
-        logic: {
-          hitPolicy: 'COLLECT',
-          aggregation: 'sum',
-          cases: [
-            { priority: 2, when: { op: 'eq', args: [{ fact: 'a' }, true] }, then: 20000 },
-            { priority: 1, when: { op: 'eq', args: [{ fact: 'b' }, true] }, then: 35000 },
-          ],
-          default: 0,
-        },
-        legal_basis: basis,
-        change,
-      }],
+      logic: {
+        hitPolicy: 'COLLECT',
+        aggregation: 'sum',
+        cases: [
+          { priority: 2, when: { op: 'eq', args: [{ fact: 'a' }, true] }, then: 20000 },
+          { priority: 1, when: { op: 'eq', args: [{ fact: 'b' }, true] }, then: 35000 },
+        ],
+        default: 0,
+      },
       origin: [{ repository: 'test', path: 'collect-sum.json' }],
-    }));
+    });
     // Under FIRST, ref(tmp.collect-sum) can only be 0, 20000, or 35000, so == 55000 would be flagged as contradictory (unsat)!
     // Under COLLECT sum, a=true & b=true gives 55000, so this boolean rule is satisfiable (no contradiction error).
-    writeFileSync(join(dir, 'ref-collect.json'), JSON.stringify({
-      format: 'rule-record/1',
+    writeTempRule('ref-collect.json', {
       id: 'tmp.ref-collect',
       title: 'References COLLECT sum table',
       statement: 'Checks whether stacked deductions equal $550.',
-      program: 'snap',
-      agency: 'Test',
-      jurisdiction: 'US',
       kind: 'test',
-      entity: 'snap_unit',
       unit: 'bool',
-      period: 'month',
       inputs: [{ fact: 'a', unit: 'bool' }, { fact: 'b', unit: 'bool' }],
-      versions: [{
-        effective: { from: '2026-01-01' },
-        status: 'active',
-        logic: { expr: { op: 'eq', args: [{ ref: 'tmp.collect-sum' }, 55000] } },
-        legal_basis: basis,
-        change,
-      }],
+      logic: { expr: { op: 'eq', args: [{ ref: 'tmp.collect-sum' }, 55000] } },
       origin: [{ repository: 'test', path: 'ref-collect.json' }],
-    }));
+    });
 
     const py = execFileSync('python3', [
       '-c',

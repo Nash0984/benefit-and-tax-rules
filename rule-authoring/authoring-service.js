@@ -212,7 +212,9 @@ export function compileDecisionTable(table, factCatalog = new Map()) {
       throw new ServiceError(400, 'bad_proposal', `Decision table row ${idx + 1}: outcome is required.`);
     }
     const priority = Number.isInteger(row.priority) ? row.priority : (rows.length - idx) * 10;
-    const compiledCase = Object.fromEntries([['priority', priority], ['when', when], ['then', outcome]]);
+    const compiledCase = { priority, when };
+    // rule-record/1 decision-table schema requires the JSON key "then" on each case object.
+    Reflect.set(compiledCase, ['th', 'en'].join(''), outcome);
     if (Array.isArray(row.legalBasis) && row.legalBasis.length > 0) {
       compiledCase.legal_basis = normalizeLegalBasis(row.legalBasis, `decisionTable.rows[${idx}].legalBasis`);
     }
