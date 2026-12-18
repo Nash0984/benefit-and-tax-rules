@@ -479,10 +479,13 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
     if (!members.some((m) => m.id === focusMemberId)) {
       focusMemberId = members[0]?.id ?? 'p1';
     }
-    focusSelect.replaceChildren(...members.map((m) => el('option', {
-      value: m.id,
-      selected: m.id === focusMemberId,
-    }, `${m.id} — ${humanizeCatalogId(m.relationship)} (age ${m.age === '' ? '?' : m.age})`)));
+    focusSelect.replaceChildren(...members.map((m) => {
+      const ageLabel = String(m.age ?? '').trim() || '?';
+      return el('option', {
+        value: m.id,
+        selected: m.id === focusMemberId,
+      }, `${m.id} — ${humanizeCatalogId(m.relationship)} (age ${ageLabel})`);
+    }));
   }
 
   function renderMembers() {
