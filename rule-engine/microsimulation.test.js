@@ -478,16 +478,16 @@ test('simulateCaseload rounds non-divisible annual rule amounts to whole monthly
     day: '2026-03-01',
   });
 
-  // demo.annual_credit: baseline 8333 * 3 = 24999c/mo; reform 8334 * 3 = 25002c/mo
-  // demo.monthly_as_annual (period overridden to year): 12000 / 12 = 1000c/mo -> 3000c/mo weighted
-  // Combined: baseline 27999c/mo (335988c/yr), reform 28002c/mo (336024c/yr), delta +3c/mo (+36c/yr)
+  // demo.annual_credit: baseline 8333 * 3 = 24999c/mo (300000c/yr exact); reform 8334 * 3 = 25002c/mo (300018c/yr exact)
+  // demo.monthly_as_annual (period overridden to year): 12000 / 12 = 1000c/mo -> 3000c/mo weighted (36000c/yr exact)
+  // Combined: baseline 27999c/mo (336000c/yr exact), reform 28002c/mo (336018c/yr exact), delta +3c/mo (+18c/yr exact)
   assert.deepEqual(res.fiscalImpact, {
     baselineMonthlyCents: 27999,
     reformMonthlyCents: 28002,
     deltaMonthlyCents: 3,
-    baselineAnnualCents: 335988,
-    reformAnnualCents: 336024,
-    deltaAnnualCents: 36,
+    baselineAnnualCents: 336000,
+    reformAnnualCents: 336018,
+    deltaAnnualCents: 18,
     averageMonthlyDeltaCents: 1,
   });
 
@@ -497,6 +497,28 @@ test('simulateCaseload rounds non-divisible annual rule amounts to whole monthly
     { id: 'demo.annual_credit', period: 'year', baselineMonthlyCents: 24999, reformMonthlyCents: 25002, deltaMonthlyCents: 3 },
     { id: 'demo.monthly_as_annual', period: 'year', baselineMonthlyCents: 3000, reformMonthlyCents: 3000, deltaMonthlyCents: 0 },
   ]);
+});
+
+test('simulateCaseload keeps per-rule deltaMonthlyCents aligned with baseline and reform totals under fractional weights', () => {
+  const book = new RuleBook([
+    makeRule('demo.fractional_benefit', { value: 1 }, { period: 'month' }),
+  ]);
+
+  const res = simulateCaseload(book, {
+    rules: ['demo.fractional_benefit'],
+    households: [
+      { id: 'hh1', weight: 1.5, facts: { monthlyGrossIncome: 100000 } },
+    ],
+    overrides: { 'demo.fractional_benefit': 2 },
+    day: '2026-03-01',
+  });
+
+  const [ruleRow] = res.byRule;
+  assert.equal(ruleRow.baselineMonthlyCents, 2);
+  assert.equal(ruleRow.reformMonthlyCents, 3);
+  assert.equal(ruleRow.deltaMonthlyCents, ruleRow.reformMonthlyCents - ruleRow.baselineMonthlyCents);
+  assert.equal(ruleRow.deltaMonthlyCents, 1);
+  assert.equal(res.fiscalImpact.deltaMonthlyCents, 1);
 });
 
 test('simulateIncomeSweep converts annual benefit and tax rules to monthly cents for net resources, EMTR, and cliffs', () => {

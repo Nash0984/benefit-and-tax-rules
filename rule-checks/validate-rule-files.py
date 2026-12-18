@@ -25,6 +25,7 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 from jsonschema import Draft202012Validator
 
@@ -131,6 +132,14 @@ def main(argv: list[str] | None = None) -> int:
             if v.get('status') == 'active' and not has_citation:
                 problems.append(f'{where}: active version must include at least one legal citation in legal_basis')
             for b in basis:
+                url = b.get('url')
+                if isinstance(url, str) and url.strip():
+                    parsed = urlparse(url.strip())
+                    host = (parsed.hostname or '').lower()
+                    if parsed.scheme != 'https' or not host:
+                        problems.append(f'{where}: legal_basis url must use https:// with a valid host: {url!r}')
+                    elif host in {'localhost', '127.0.0.1', '::1', 'example.com'} or host.startswith('staging.') or host.endswith(('.local', '.localhost', '.internal', '.example.com')):
+                        problems.append(f'{where}: legal_basis url must not point to a local, example, or staging host: {url!r}')
                 if b.get('quote'):
                     counts['quotes'] += 1
                     if b.get('quote_sha256') is not None and hashlib.sha256(b['quote'].encode('utf-8')).hexdigest() != b.get('quote_sha256'):

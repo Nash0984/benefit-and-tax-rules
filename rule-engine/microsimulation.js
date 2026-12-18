@@ -57,6 +57,14 @@ function toMonthlyCents(value, period) {
   throw new SimulationError(`unsupported period ${JSON.stringify(period)}; use month or year.`);
 }
 
+function toAnnualCents(value, period) {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return 0;
+  const rounded = Math.round(value);
+  if (period === 'year') return rounded;
+  if (period === 'month') return rounded * 12;
+  throw new SimulationError(`unsupported period ${JSON.stringify(period)}; use month or year.`);
+}
+
 function normalizeIncomeFactPeriods(incomeFact, input) {
   if (input === undefined || input === null) return { [incomeFact]: 'month' };
   if (typeof input !== 'object' || Array.isArray(input)) {
@@ -155,6 +163,8 @@ export function simulateCaseload(book, {
   let unchanged = 0;
   let baselineMonthlyTotal = 0;
   let reformMonthlyTotal = 0;
+  let baselineAnnualTotal = 0;
+  let reformAnnualTotal = 0;
 
   const evaluated = [];
 
@@ -170,6 +180,8 @@ export function simulateCaseload(book, {
 
     let hhBaseNet = 0;
     let hhReformNet = 0;
+    let hhBaseAnnualNet = 0;
+    let hhReformAnnualNet = 0;
     // Aggregate eligibility intentionally includes every selected rule role; a nonzero tax result counts as eligible.
     let hhBaseElig = false;
     let hhReformElig = false;
@@ -185,13 +197,16 @@ export function simulateCaseload(book, {
       const sign = spec.role === 'tax' ? -1 : 1;
       const bCents = spec.role === 'eligibility' ? 0 : sign * toMonthlyCents(baseVal, spec.period);
       const rCents = spec.role === 'eligibility' ? 0 : sign * toMonthlyCents(refVal, spec.period);
+      const bAnnualCents = spec.role === 'eligibility' ? 0 : sign * toAnnualCents(baseVal, spec.period);
+      const rAnnualCents = spec.role === 'eligibility' ? 0 : sign * toAnnualCents(refVal, spec.period);
       hhBaseNet += bCents;
       hhReformNet += rCents;
+      hhBaseAnnualNet += bAnnualCents;
+      hhReformAnnualNet += rAnnualCents;
 
       const agg = perRule.get(spec.id);
       agg.baselineMonthlyCents += Math.round(bCents * weight);
       agg.reformMonthlyCents += Math.round(rCents * weight);
-      agg.deltaMonthlyCents += Math.round((rCents - bCents) * weight);
       if (!bElig && rElig) agg.newlyEligible += weight;
       if (bElig && !rElig) agg.newlyIneligible += weight;
       if (rCents > bCents) agg.gainers += weight;
@@ -203,6 +218,8 @@ export function simulateCaseload(book, {
     weightedHouseholds += weight;
     baselineMonthlyTotal += Math.round(hhBaseNet * weight);
     reformMonthlyTotal += Math.round(hhReformNet * weight);
+    baselineAnnualTotal += Math.round(hhBaseAnnualNet * weight);
+    reformAnnualTotal += Math.round(hhReformAnnualNet * weight);
     if (!hhBaseElig && hhReformElig) newlyEligible += weight;
     if (hhBaseElig && !hhReformElig) newlyIneligible += weight;
     if (delta > 0) gainers += weight;
@@ -246,6 +263,7 @@ export function simulateCaseload(book, {
   }
 
   const deltaMonthlyCents = reformMonthlyTotal - baselineMonthlyTotal;
+  const deltaAnnualCents = reformAnnualTotal - baselineAnnualTotal;
   return {
     day,
     sampleSize: households.length,
@@ -262,13 +280,14 @@ export function simulateCaseload(book, {
       baselineMonthlyCents: baselineMonthlyTotal,
       reformMonthlyCents: reformMonthlyTotal,
       deltaMonthlyCents,
-      baselineAnnualCents: baselineMonthlyTotal * 12,
-      reformAnnualCents: reformMonthlyTotal * 12,
-      deltaAnnualCents: deltaMonthlyCents * 12,
+      baselineAnnualCents: baselineAnnualTotal,
+      reformAnnualCents: reformAnnualTotal,
+      deltaAnnualCents,
       averageMonthlyDeltaCents: weightedHouseholds > 0 ? Math.round(deltaMonthlyCents / weightedHouseholds) : 0,
     },
     byRule: [...perRule.values()].map((agg) => ({
       ...agg,
+      deltaMonthlyCents: agg.reformMonthlyCents - agg.baselineMonthlyCents,
       newlyEligible: roundWeight(agg.newlyEligible),
       newlyIneligible: roundWeight(agg.newlyIneligible),
       gainers: roundWeight(agg.gainers),
