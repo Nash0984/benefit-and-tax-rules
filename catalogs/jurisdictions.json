@@ -89,7 +89,7 @@
     {
       "id": "CA",
       "geoLevel": "state",
-      "ruleCount": 188,
+      "ruleCount": 194,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -684,7 +684,7 @@
     {
       "id": "NM",
       "geoLevel": "state",
-      "ruleCount": 98,
+      "ruleCount": 100,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -723,7 +723,7 @@
     {
       "id": "NY",
       "geoLevel": "state",
-      "ruleCount": 150,
+      "ruleCount": 158,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -827,7 +827,7 @@
     {
       "id": "PA",
       "geoLevel": "state",
-      "ruleCount": 212,
+      "ruleCount": 215,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -986,7 +986,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2549,
+      "ruleCount": 2567,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -1044,6 +1044,7 @@
         "policy-parameters",
         "policy-snapshot",
         "refugee-cash-and-medical-assistance",
+        "refundable-tax-credits-qualified-alien-proposed-rule",
         "regulatory-constants",
         "saver-s-credit",
         "saver-s-credit-and-saver-s-match",
@@ -1097,7 +1098,7 @@
     {
       "id": "VA",
       "geoLevel": "state",
-      "ruleCount": 151,
+      "ruleCount": 154,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
