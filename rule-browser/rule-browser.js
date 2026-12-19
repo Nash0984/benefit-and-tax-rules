@@ -437,10 +437,25 @@ if (typeof addEventListener === 'function' && app) {
 
 const jawn = typeof document !== 'undefined' ? document.querySelector('.jawn') : null;
 if (typeof document !== 'undefined' && jawn) {
+  const word = jawn.querySelector('.jawn__word');
+  const setOpen = (open) => {
+    jawn.classList.toggle('jawn--open', open);
+    word?.setAttribute('aria-expanded', String(open));
+  };
+  // Hover and keyboard focus show the note by themselves (see the CSS). A tap or click also opens it, because a phone has
+  // no hover and Safari does not focus a button when it is clicked.
+  word?.addEventListener('click', () => {
+    // A click after Escape must open the note again, even where the click gives the button no focus (focus is what clears the Escape state).
+    jawn.classList.remove('jawn--dismissed');
+    setOpen(!jawn.classList.contains('jawn--open'));
+  });
+  document.addEventListener('click', (event) => { if (!jawn.contains(event.target)) setOpen(false); });
   document.addEventListener('keydown', (event) => {
     if (event.key !== 'Escape') return;
     jawn.classList.add('jawn--dismissed');
-    jawn.querySelector('.jawn__word')?.blur();
+    setOpen(false);
+    word?.blur();
   });
+  jawn.addEventListener('mouseleave', () => setOpen(false));
   for (const name of ['mouseleave', 'focusin']) jawn.addEventListener(name, () => jawn.classList.remove('jawn--dismissed'));
 }
