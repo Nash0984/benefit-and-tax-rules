@@ -41,7 +41,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-          PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: -r requirements.txt
+          PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r requirements.lock
           npm ci --ignore-scripts
 
       - name: Check the rules
