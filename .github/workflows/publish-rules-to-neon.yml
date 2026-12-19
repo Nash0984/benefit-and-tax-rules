@@ -1,0 +1,69 @@
+# Publishes the rules of each commit on main to the existing Neon database (schema `published`).
+# Secret: RULES_PUBLISHING_DATABASE_URL, the connection string of the insert-only login `rules_publishing_workflow`.
+# Add it under repository Settings, Secrets and variables, Actions, "New repository secret".
+# Publishing a commit that is already in Neon changes nothing, so a re-run is safe.
+name: Publish rules to Neon
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time. A queued run waits for the running one instead of cancelling it.
+concurrency:
+  group: publish-rules-to-neon
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # The secret is only used on main. Manual runs from any other branch are skipped.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version-file: .python-version
+
+      - name: Install dependencies
+        run: |
+          python3 -m pip install --disable-pip-version-check --only-binary :all: -r requirements.txt
+          npm ci --ignore-scripts
+
+      - name: Check the rules
+        run: npm run check-rules
+
+      - name: Run the unit tests
+        run: npm run test:unit
+
+      - name: Publish the release to Neon
+        env:
+          RULES_PUBLISHING_DATABASE_URL: ${{ secrets.RULES_PUBLISHING_DATABASE_URL }}
+        run: |
+          if [ -z "$RULES_PUBLISHING_DATABASE_URL" ]; then
+            echo "::error::Add the repository secret RULES_PUBLISHING_DATABASE_URL (Settings, Secrets and variables, Actions)."
+            exit 1
+          fi
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          node rule-publishing/publish-release-to-neon.js --commit "$GITHUB_SHA" --manifest-out release-manifest.txt
+          echo "Manifest SHA-256: $(sha256sum release-manifest.txt | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-manifest-${{ github.sha }}
+          path: release-manifest.txt
+          if-no-files-found: error

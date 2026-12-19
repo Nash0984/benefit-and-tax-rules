@@ -135,6 +135,8 @@ Current state on 2026-12-18: the Railway project `benefit-and-tax-rules` (servic
 
 When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published as a release into the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`), and the HTTP API Worker will serve those releases. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
 
+A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md).
+
 Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Until Cloudflare authorizes this repository and saves those settings, no CI pipeline runs from this repository.
 
 How a release will be published after all checks pass on `main`:
