@@ -769,7 +769,7 @@
     {
       "id": "OH",
       "geoLevel": "state",
-      "ruleCount": 89,
+      "ruleCount": 93,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

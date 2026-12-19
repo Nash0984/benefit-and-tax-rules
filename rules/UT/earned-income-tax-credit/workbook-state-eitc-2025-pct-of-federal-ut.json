@@ -19,16 +19,30 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 0,
+      "value": 20,
       "legal_basis": [
         {
-          "citation": "null",
+          "citation": "Utah Code 59-10-1044(2)(a), Nonrefundable earned income tax credit",
           "role": "sets",
-          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-P10_1800010118000101.pdf"
+          "url": "https://le.utah.gov/xcode/Title59/Chapter10/C59-10-P10_1800010118000101.pdf",
+          "locator": "59-10-1044(2)(a)",
+          "quote": "(a) 20% of the amount of the federal earned income tax credit that the qualifying claimant was entitled to claim on a federal income tax return for the current taxable year; and",
+          "quote_sha256": "acd521ddfa6add82f5d9eadcff67826ecc58713c9d06313aef9085012b872ccd",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Utah State Tax Commission, 2025 TC-40A Supplemental Schedule Instructions, (AM) Earned Income Tax Credit",
+          "role": "sets",
+          "url": "https://incometax.utah.gov/tc-40a",
+          "locator": "Earned Income Tax Credit (AM)",
+          "quote": "You may claim a Utah earned income tax credit equal to 20 percent of your federal earned income tax credit.",
+          "quote_sha256": "22b21c86ba6c63a3b3792d6f45906632e3d917b6bb8a1dbf1bcc1426949faa18",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the Utah Code PDF and the Utah State Tax Commission instructions now linked; change asked for by Graham O'Neill (his reply of 2026-12-19)",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
@@ -36,7 +50,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "UT EITC TY2025: rateAsFraction",
-      "notes": "notes: Utah has no jurisdiction EITC as of TY${JURISDICTION_EITC_TAX_YEAR}.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 20%. Quote: \"(a) 20% of the amount of the federal earned income tax credit that the qualifying claimant was entitled to claim on a federal income tax return for the current taxable year; and\" (https://le.utah.gov/xcode/Title59/Chapter10/C59-10-P10_1800010118000101.pdf). Value left as loaded until Graham decides."
+      "notes": "notes: Utah has no jurisdiction EITC as of TY${JURISDICTION_EITC_TAX_YEAR}.. Workbook source file: stateEitcTables.ts. Proof task, 2026-12-06: the source differs. Source: 20%. Quote: \"(a) 20% of the amount of the federal earned income tax credit that the qualifying claimant was entitled to claim on a federal income tax return for the current taxable year; and\" (https://le.utah.gov/xcode/Title59/Chapter10/C59-10-P10_1800010118000101.pdf). Value left as loaded until Graham decides. Corrected 2026-12-19: value changed from 0 to 20. Utah Code 59-10-1044 allows 20 percent of the federal credit, nonrefundable, and the Utah State Tax Commission's tax year 2025 TC-40 instructions say the same. The earlier \"left as loaded until Graham decides\" is settled."
     }
   ],
   "origin": [

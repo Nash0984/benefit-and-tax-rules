@@ -16757,6 +16757,238 @@
                     {
                       "fact": "jurisdiction_code"
                     },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.hcsua.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-single.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-single.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-single.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-single.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-single.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.phone-allowance.oh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
                     "PA"
                   ]
                 },
@@ -17041,7 +17273,7 @@
           "instructions_sha256": "9ede53f3a6b36bfa27dddc69f1bbcf24561bfc03c1ec10d0864a64de19bee186"
         }
       },
-      "notes": "Jurisdictions with a figure: AZ, CA, IL, MD, NY, NYC, PA. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here. "
+      "notes": "Jurisdictions with a figure: AZ, CA, IL, MD, NY, NYC, OH, PA. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here. "
     }
   ],
   "tests": [
@@ -17178,14 +17410,44 @@
       "expect": 11100
     },
     {
-      "name": "Ohio, heating and cooling, October 2026: no figure held, 0",
+      "name": "Ohio, heating and cooling, October 2026: $793",
       "on": "2026-12-12",
       "facts": {
         "jurisdiction_code": "OH",
         "snap_utility_allowance_kind": "heating-and-cooling",
         "hh": 3
       },
-      "expect": 0
+      "expect": 79300
+    },
+    {
+      "name": "Ohio, limited, October 2026: $496",
+      "on": "2026-12-12",
+      "facts": {
+        "jurisdiction_code": "OH",
+        "snap_utility_allowance_kind": "limited",
+        "hh": 3
+      },
+      "expect": 49600
+    },
+    {
+      "name": "Ohio, water alone, October 2026: $112",
+      "on": "2026-12-12",
+      "facts": {
+        "jurisdiction_code": "OH",
+        "snap_utility_allowance_kind": "water",
+        "hh": 3
+      },
+      "expect": 11200
+    },
+    {
+      "name": "Ohio, telephone, October 2026: $48",
+      "on": "2026-12-12",
+      "facts": {
+        "jurisdiction_code": "OH",
+        "snap_utility_allowance_kind": "telephone",
+        "hh": 3
+      },
+      "expect": 4800
     },
     {
       "name": "Pennsylvania, heating and cooling, FY 2026: $857 from the State Handbook",
