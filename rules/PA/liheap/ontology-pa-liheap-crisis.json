@@ -74,14 +74,14 @@
         {
           "citation": "55 Pa. Code Sec. 6140.81; 42 USC 8623(c)",
           "role": "sets",
-          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2026-liheap-state-plan.pdf",
-          "quote": "DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each January when the annual guidelines are posted.",
-          "quote_sha256": "7835deb15b404f223b8e5f7ff1611c0be297367cbaa8bced8a5c7d41815b587d"
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "quote": "DHS proposes to establish the income eligibility limit at 150 percent of the FPIGs for the Cash and Crisis components, which will update each February when the annual guidelines are posted.",
+          "quote_sha256": "19d73f8ccddf2a25bba3b24f3619cfb09b08f805d469dde19ad3ed3f21ac74e3"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Proof task, 2026-12-06: quote read on the linked official page",
@@ -89,7 +89,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Pennsylvania provides LIHEAP crisis assistance for households facing imminent termination of service or no heat; income limit extends to 150% FPL for crisis grants",
-      "notes": "Pennsylvania provides LIHEAP crisis assistance for households facing imminent termination of service or no heat; income limit extends to 150% FPL for crisis grants Decides: liheap_pa_crisis_eligible. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Pennsylvania provides LIHEAP crisis assistance for households facing imminent termination of service or no heat; income limit extends to 150% FPL for crisis grants Decides: liheap_pa_crisis_eligible. Modality: obligation; domain: benefit. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Source link is now the 2026-2027 plan; the 2025-2026 plan file is gone."
     }
   ],
   "origin": [
