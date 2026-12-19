@@ -25,7 +25,7 @@
         {
           "citation": "42 U.S.C. Sec. 8624(b)(2)(B)",
           "role": "sets",
-          "url": "https://uscode.house.gov/view.xhtml?req=(title:42%20section:8624%20edition:prelim)",
+          "url": "https://uscode.house.gov/us/usc/t42/s8624",
           "quote": "No household may be excluded from eligibility under this subclause for payments under this subchapter for fiscal year 2006 and thereafter if the household has an income which is less than 150 percent of the poverty level for such State for such fiscal year.",
           "quote_sha256": "5ab9560908c152065d6a4a622bd4a5b66830a0f9b9ba4dc4db56226524a8960b"
         }
@@ -40,7 +40,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "US liheap_income_limit_bps (default)",
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=(title:42%20section:8624%20edition:prelim)."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t42/s8624."
     },
     {
       "effective": {
@@ -53,7 +53,7 @@
         {
           "citation": "42 U.S.C. Sec. 8624(b)(2)(B)",
           "role": "sets",
-          "url": "https://uscode.house.gov/view.xhtml?req=(title:42%20section:8624%20edition:prelim)",
+          "url": "https://uscode.house.gov/us/usc/t42/s8624",
           "quote": "No household may be excluded from eligibility under this subclause for payments under this subchapter for fiscal year 2006 and thereafter if the household has an income which is less than 150 percent of the poverty level for such State for such fiscal year.",
           "quote_sha256": "5ab9560908c152065d6a4a622bd4a5b66830a0f9b9ba4dc4db56226524a8960b"
         }
@@ -68,7 +68,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "US liheap_income_limit_bps (default)",
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=(title:42%20section:8624%20edition:prelim)."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t42/s8624."
     }
   ],
   "origin": [
