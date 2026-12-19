@@ -16,42 +16,41 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-11-18"
+        "from": "2026-11-01"
       },
       "status": "active",
-      "value": 130,
+      "value": 200,
       "legal_basis": [
         {
-          "citation": "FNA, Broad-Based Categorical Eligibility (BBCE) chart (page updated 2026-11-18)",
+          "citation": "Ohio Administrative Code 5101:4-2-02, Food assistance: categorically eligible assistance groups (Ohio Department of Job and Family Services), effective November 1, 2026",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "| Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130% |",
-          "quote_sha256": "f82f8f8d6e15d28d7670f526de593e671ed268ec3ec153ef099357aeaddac09e"
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "(B)(1)",
+          "quote": "An AG with gross income at or below two hundred per cent of the federal poverty level according to their AG size that is provided a notice and a text message with a link that includes information about Ohio careline services and how to access those services.",
+          "quote_sha256": "17ecf47d075dd85c4e9f17ce907672ac194325bf8b3c172a65f15863a3e5ff83",
+          "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "FNA SNAP BBCE state chart (page updated 2026-11-18)",
-          "role": "changes",
-          "role_detail": "adds_or_changes_requirement",
-          "document_id": "fna-snap-bbce-2026-11-18",
-          "document_type": "notice",
-          "retrieved_at": "2026-11-29",
-          "reviewed_by": "Graham O'Neill, approved 2026-11-29",
-          "role_note": "The agency chart records the gross income limit of the TANF/MOE program through which this jurisdiction confers categorical eligibility; here it equals the federal default of 130%",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "document_sha256": "4cb8ea31cd4c969e5aa6a62d20fd55ad13360b23f2ba93cdcbc79a0db7ddc715"
+          "citation": "Ohio Administrative Code 5101:4-2-02, Food assistance: categorically eligible assistance groups (Ohio Department of Job and Family Services), effective November 1, 2026",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "(C)",
+          "quote": "(C) What eligibility factors are waived for AGs determined categorically eligible? (1) SNAP one hundred thirty per cent gross income limit; (2) Net income limit; and (3) Resource limit.",
+          "quote_sha256": "0cd9cee262440344540d234ae82bdbff342b74e143cd19b03896c8fef87afee4",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill, approved 2026-11-29",
-        "verified_at": "2026-11-29"
+        "verified_by": "Claude Code session, 2026-12-19: quotes read in the rule PDF now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Graham O'Neill, approved 2026-11-29",
-        "at": "2026-11-29",
-        "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill (his go, 2026-12-19)",
+        "at": "2026-12-19",
+        "reason": "Ohio's own rule, 5101:4-2-02 effective 2026-11-01, sets the categorical eligibility gross income line at 200 percent of the federal poverty level (Ohio careline). The USDA chart still lists the older Ohio Benefit Bank program at 130 percent."
       },
       "title": "BBCE gross income limit of the TANF/MOE program, Ohio",
-      "notes": "Percent of the federal poverty guideline. Effective date is the date the chart was last updated; the chart does not state when this State adopted the limit. Households that fail the TANF/MOE limit can still qualify under regular rules."
+      "notes": "Gross income line, as a percent of the federal poverty level, for households made categorically eligible under 5101:4-2-02(B)(1) (Ohio careline notice). Paragraph (C) waives the 130 percent gross limit, the net income limit and the resource limit. The USDA Food and Nutrition Administration BBCE chart (updated 2026-11-18) still shows 130 percent for the earlier Ohio Benefit Bank program; Ohio's own rule, effective 2026-11-01, controls from that date."
     }
   ],
   "origin": [
