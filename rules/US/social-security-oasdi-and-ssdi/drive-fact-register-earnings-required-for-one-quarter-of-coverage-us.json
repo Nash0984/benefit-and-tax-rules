@@ -37,7 +37,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Earnings required for one quarter of coverage",
       "notes": "2025 figure is the 'current amount' the 2026 notice compares against. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
@@ -65,7 +65,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Earnings required for one quarter of coverage",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
@@ -93,7 +93,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Earnings required for one quarter of coverage",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notice for 2027."
