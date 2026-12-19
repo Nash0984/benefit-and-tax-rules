@@ -26,13 +26,15 @@
           "citation": "7 CFR Secs. 273.9(d)(3) & 273.10(e)(1)(i)(D)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.10",
-          "quote": "If the household is entitled to an excess medical deduction as provided in Sec. 273.9(d)(3), determine if total medical expenses exceed $35.",
-          "quote_sha256": "a9b4aaf878d61212289b3535a20eb8d550b814b535c137d78c077fc8059ed94d"
+          "locator": "7 CFR 273.10(e)(1)(i)(D)",
+          "quote": "If the household is entitled to an excess medical deduction as provided in § 273.9(d)(3), determine if total medical expenses exceed $35.",
+          "quote_sha256": "1038b9575b012c3b64cc1ccf0f6dbb698a368a71039e0205e32396034e7f57a1",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
@@ -40,7 +42,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "US snap_medical_deduction_floor_cents (default)",
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.10."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Quote corrected 2026-12-19 against the document now linked: the earlier quote was not in it word for word."
     },
     {
       "effective": {
@@ -54,13 +56,15 @@
           "citation": "7 CFR Secs. 273.9(d)(3) & 273.10(e)(1)(i)(D)",
           "role": "sets",
           "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.10",
-          "quote": "If the household is entitled to an excess medical deduction as provided in Sec. 273.9(d)(3), determine if total medical expenses exceed $35.",
-          "quote_sha256": "a9b4aaf878d61212289b3535a20eb8d550b814b535c137d78c077fc8059ed94d"
+          "locator": "7 CFR 273.10(e)(1)(i)(D)",
+          "quote": "If the household is entitled to an excess medical deduction as provided in § 273.9(d)(3), determine if total medical expenses exceed $35.",
+          "quote_sha256": "1038b9575b012c3b64cc1ccf0f6dbb698a368a71039e0205e32396034e7f57a1",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
@@ -68,7 +72,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "US snap_medical_deduction_floor_cents (default)",
-      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-C/part-273/subpart-D/section-273.10."
+      "notes": "The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Quote corrected 2026-12-19 against the document now linked: the earlier quote was not in it word for word."
     }
   ],
   "origin": [

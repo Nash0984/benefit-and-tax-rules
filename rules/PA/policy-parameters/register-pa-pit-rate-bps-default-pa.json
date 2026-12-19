@@ -22,16 +22,18 @@
       "value": 3.07,
       "legal_basis": [
         {
-          "citation": "72 P.S. Sec. 7302 & PA Employer Withholding Guide (REV-415)",
+          "citation": "72 P.S. Sec. 7302 & Pennsylvania Department of Revenue, Nonresident Withholding",
           "role": "sets",
           "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding",
-          "quote": "Anyone that makes the following payments is required to withhold from such payments an amount equal to the tax rate specified per 72 P.S. Sec. 7302 (currently 3.07%).",
-          "quote_sha256": "32c66ccbb4c65af4a4cdb63de83d1adab2cbd33959124c047c11d1262b1acb4a"
+          "locator": "Page text, first paragraph under the heading",
+          "quote": "Anyone that makes the following payments is required to withhold from such payments an amount equal to the tax rate specified per 72 P.S. § 7302 (currently 3.07%)",
+          "quote_sha256": "ec3b9ce30f510010c085324c63bcb8b18b8fd6ba4e4e5aef1f39825b71a9550f",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
@@ -39,7 +41,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "PA pa_pit_rate_bps (default)",
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Quote corrected 2026-12-19 against the document now linked: the earlier quote was not in it word for word."
     },
     {
       "effective": {
@@ -50,16 +52,18 @@
       "value": 3.07,
       "legal_basis": [
         {
-          "citation": "72 P.S. Sec. 7302 & PA Employer Withholding Guide (REV-415)",
+          "citation": "72 P.S. Sec. 7302 & Pennsylvania Department of Revenue, Nonresident Withholding",
           "role": "sets",
           "url": "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding",
-          "quote": "Anyone that makes the following payments is required to withhold from such payments an amount equal to the tax rate specified per 72 P.S. Sec. 7302 (currently 3.07%).",
-          "quote_sha256": "32c66ccbb4c65af4a4cdb63de83d1adab2cbd33959124c047c11d1262b1acb4a"
+          "locator": "Page text, first paragraph under the heading",
+          "quote": "Anyone that makes the following payments is required to withhold from such payments an amount equal to the tax rate specified per 72 P.S. § 7302 (currently 3.07%)",
+          "quote_sha256": "ec3b9ce30f510010c085324c63bcb8b18b8fd6ba4e4e5aef1f39825b71a9550f",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
-        "verified_by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
-        "verified_at": "2026-11-30"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
         "by": "Quote-attested parameter register: each quote matched to its source page (2026-11-30)",
@@ -67,7 +71,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "PA pa_pit_rate_bps (default)",
-      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/nonresident-withholding."
+      "notes": "Unit in the source: bps. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Quote corrected 2026-12-19 against the document now linked: the earlier quote was not in it word for word."
     }
   ],
   "origin": [
