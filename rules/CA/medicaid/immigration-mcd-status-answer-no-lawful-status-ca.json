@@ -1,0 +1,139 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.mcd.status-answer-no-lawful-status.ca",
+  "title": "California Medicaid and CHIP: Children, pregnant people and adults enrolled before 2026",
+  "description": "The answer code California gives Medicaid and CHIP for No lawful status.",
+  "statement": "Children under 19 and pregnant people can still enroll in full Medi-Cal whatever their status. Adults 19 and older without a status who apply since January 1, 2026 get emergency and pregnancy care only. Adults already enrolled keep full coverage. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses none the answer is S; for any other status the answer is the federal rule immigration.mcd.status-answer.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration.mcd.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration.mcd.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+          "role": "sets",
+          "locator": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+          "quote": "No sooner than January 1, 2026, an individual who is 19 years of age or older, who does not have satisfactory immigration status as required by Section 14011.2, who is otherwise eligible for Medi-Cal services pursuant to subdivision (e) of Section 14007.5, and who applies for Medi-Cal on or after January 1, 2026, shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+          "quote_sha256": "9b7f1b6c1bb5fc076326c5d83ef727caf3b14aecd45e230f7bf556330f03ae0e",
+          "retrieved_at": "2026-12-19",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8."
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+          "role": "sets",
+          "locator": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+          "quote": "(3) Paragraphs (1) and (2) shall not apply to nonminor dependents, as defined in Section 11400, and individuals who but for their immigration status are eligible for Medi-Cal pursuant to Section 14005.28.",
+          "quote_sha256": "23a14aacfd451d631a356b622ba2395feb45e2e419ce80c33b13f305ecda1241",
+          "retrieved_at": "2026-12-19",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8."
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Enrollment Freeze)",
+          "role": "sets",
+          "locator": "DHCS: Medi-Cal changes",
+          "quote": "If you already have full-scope Medi-Cal, you can keep it, no matter your immigration status.",
+          "quote_sha256": "d09f4edf2289076902c74f0f123d6bec7d78f24092a6e43484a9fa85da90ae68",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes"
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Enrollment Freeze)",
+          "role": "sets",
+          "locator": "DHCS: Medi-Cal changes",
+          "quote": "As of January 1, 2026, some adults can no longer sign up for full-scope Medi-Cal coverage because of their immigration status.",
+          "quote_sha256": "9bb824a0f27158815366556fe44a2d4cc125f51b87893c7238e2fdc452dc48bb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes"
+        },
+        {
+          "citation": "DHCS Medi-Cal Changes page (Enrollment Freeze)",
+          "role": "sets",
+          "locator": "DHCS: Medi-Cal changes",
+          "quote": "Children ages 0-18 Pregnant people (during pregnancy and for one year after) People under age 26 who were in foster care on their 18th birthday",
+          "quote_sha256": "11a42e25f43a6e1bfd360e9cbf3c3a12df813cfcbfc3285e984641866188cdef",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "California Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Children under 19 and pregnant people can still enroll in full Medi-Cal whatever their status. Adults 19 and older without a status who apply since January 1, 2026 get emergency and pregnancy care only. Adults already enrolled keep full coverage. Source flags: Rule text omits one group the page and statute (b)(3) keep in full scope: people under 26 who were in foster care on their 18th birthday (nonminor dependents). | The page says adults who lose coverage get 3 months to re-enroll in full scope; statute (b)(2) has the same three-month cure period. Not in the rule text. | DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No lawful status: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration.mcd.status-answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ca rule 2, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

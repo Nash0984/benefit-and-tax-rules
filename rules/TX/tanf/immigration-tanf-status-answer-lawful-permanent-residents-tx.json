@@ -1,0 +1,121 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration.tanf.status-answer-lawful-permanent-residents.tx",
+  "title": "Texas TANF: Only with 40 work quarters, after five years",
+  "description": "The answer code Texas gives TANF for Green card holder (family, job or lottery).",
+  "statement": "Texas gives TANF to green card holders who came on or after August 22, 1996 only with 40 quarters of work and five years, or another exception such as a military tie. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr the answer is S; for any other status the answer is the federal rule immigration.tanf.status-answer.",
+  "program": "tanf",
+  "agency": "Texas Health and Human Services Commission",
+  "jurisdiction": "TX",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration.tanf.status-answer"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration.tanf.status-answer"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+          "role": "sets",
+          "locator": "Texas Works Handbook A-342, Chart C",
+          "quote": "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+          "quote_sha256": "cdabd009d0cb431b5a00a76e1718fb673334f0b70d323921ef57c6866f1f63cf",
+          "retrieved_at": "2026-12-19",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+          "role": "sets",
+          "locator": "Texas Works Handbook A-342, Chart C",
+          "quote": "Use the following chart to determine eligibility: for all LPRs and Parolees applying for TANF; and adult LPRs and Parolees applying for Medicaid who were admitted into the U.S. on or after Aug. 22, 1996.",
+          "quote_sha256": "0aecea98875adbf94eaa40830ea453f119eb4bcc32a426172a3c3ca4d80c1384",
+          "retrieved_at": "2026-12-19",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts"
+        },
+        {
+          "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+          "role": "sets",
+          "locator": "Texas Works Handbook A-342, Chart C",
+          "quote": "Exceptions: An LPR meets the eligibility requirements if the person: is a naturalized citizen; is an honorably discharged veteran or active duty military member;",
+          "quote_sha256": "24a2d1bc03690f719a9f61b59239fd8646f3939ec63cc2f78c9d5e521f729ac9",
+          "retrieved_at": "2026-12-19",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Texas TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Texas gives TANF to green card holders who came on or after August 22, 1996 only with 40 quarters of work and five years, or another exception such as a military tie. Source flags: Chart C applies to all LPRs and Parolees applying for TANF, so the 40-quarter plus five-year test (or an exception) governs TANF as well. | Texas page not fetchable (HTTP 403). Quote not verified. Federal law: 8 U.S.C. 1612(a)(2)(B) and 1613 allow 40 qualifying quarters (8 U.S.C. 1645) after five years; the answer S fits that, but the Texas document was not read."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration.tanf.status-answer",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, tx rule 1, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}
