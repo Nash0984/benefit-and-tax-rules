@@ -1,0 +1,341 @@
+"""Writes the immigration-status rules into rules-jawn (rule-record/1) from the 2026-12-19 verification files.
+
+Federal: one rule per program (18), a decision table with hitPolicy UNIQUE over the fact `immigration_status`
+(23 statuses) that answers with a code (Y, W, S, E, N, C or U; the legend is in crosswalk.json). The answers are the
+website's crosswalk (site-input/crosswalk.json). Every quote comes from verification/fedA.json, fedB.json or fedC.json,
+where six agents read the documents and a script confirmed each quote appears in the saved text.
+
+Jurisdictions: one rule per jurisdiction, program and status set (22). A jurisdiction rule answers for its own status
+set and passes any other status to the federal rule of the same program (a reference, not a copy).
+
+Left out on Graham's decision of 2026-12-19, because the agency or legislature host blocks a scripted read and no quote
+was confirmed: California Medi-Cal (4 rules), Texas (3 rules), New Mexico TANF, New York Social Services Law 158,
+District of Columbia Medicaid, and the District of Columbia TANF follows-federal note. Puerto Rico, New York City and
+Philadelphia carry no rules of their own (see site-input/jurisdiction-rules.json).
+
+Existing immigration rules (grep immigration|alien in rules/) are not copied. Each federal rule names the ones for its
+program in its version notes, and each jurisdiction rule reads the federal rule by reference.
+
+Run: python3 immigration-rules-work/build-immigration-rules-2026-12-19.py, then python3 catalogs/generate-catalogs.py.
+A second run gives the same files.
+"""
+import hashlib, json, re, sys
+from collections import OrderedDict
+from pathlib import Path
+from urllib.parse import urlparse
+
+HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+TODAY = '2026-12-19'
+VER = HERE / 'verification'
+CROSS = json.loads((HERE / 'site-input' / 'crosswalk.json').read_text(encoding='utf-8'))
+JUR = json.loads((HERE / 'site-input' / 'jurisdiction-rules.json').read_text(encoding='utf-8'))
+
+INSTRUCTIONS = ('Immigration status answers: one federal rule per program, a UNIQUE decision table from the immigration_status fact to an '
+                'answer code, and one rule per jurisdiction, program and status set that falls back to the federal rule. Quotes only '
+                'from the 2026-12-19 verification files; sources a script could not read are left out.')
+AI = {'model': 'claude-sonnet-5-5', 'instructions_sha256': hashlib.sha256(INSTRUCTIONS.encode()).hexdigest()}
+BY = "Claude, for Graham O'Neill"
+VERIFIED_BY = ('Claude; six agents fetched every source on 2026-12-19 and a script confirmed each quote appears in the saved text; '
+               'built to the shape approved in handoff-immigration-build-2026-12-19.md')
+REASON = 'Immigration-status answers by program and jurisdiction for the screening site, from the 2026-12-19 verification (PR for handoff-immigration-build-2026-12-19.md).'
+ORIGIN = [{'repository': 'Nash0984/benefit-and-tax-rules', 'path': 'immigration-rules-work/build-immigration-rules-2026-12-19.py',
+           'locator': 'written 2026-12-19 from immigration-rules-work/verification and immigration-rules-work/site-input'}]
+
+# program id on the site -> (catalog program code, agency)
+PROG = {
+    'snap': ('snap', 'USDA Food and Nutrition Service'),
+    'tanf': ('tanf', 'HHS Administration for Children and Families'),
+    'ssi': ('ssi', 'Social Security Administration'),
+    'rca': ('refugee-cash-and-medical-assistance', 'HHS Administration for Children and Families, Office of Refugee Resettlement'),
+    'wic': ('wic', 'USDA Food and Nutrition Service'),
+    'meals': ('national-school-lunch-program', 'USDA Food and Nutrition Service'),
+    'liheap': ('liheap', 'HHS Administration for Children and Families'),
+    'mcd': ('medicaid', 'HHS Centers for Medicare and Medicaid Services'),
+    'emc': ('emergency-medicaid-for-non-qualified-immigrants', 'HHS Centers for Medicare and Medicaid Services'),
+    'mcr': ('medicare', 'HHS Centers for Medicare and Medicaid Services'),
+    'ptc': ('aca-premium-tax-credit', 'HHS Centers for Medicare and Medicaid Services and the Internal Revenue Service'),
+    'hud': ('hud-public-housing', 'HUD'),
+    'hs': ('head-start-and-early-head-start', 'HHS Administration for Children and Families, Office of Head Start'),
+    'fsa': ('title-iv-hea-student-aid', 'U.S. Department of Education, Federal Student Aid'),
+    'ui': ('unemployment-insurance', 'U.S. Department of Labor'),
+    'eitc': ('earned-income-tax-credit', 'Internal Revenue Service'),
+    'ctc': ('child-tax-credit', 'Internal Revenue Service'),
+    'l8': ('refundable-tax-credits-qualified-alien-proposed-rule', 'Internal Revenue Service'),
+}
+ROLE = {'sets': 'sets', 'implements': 'implements', 'explains': 'explains', 'exception': 'excepts', 'excepts': 'excepts',
+        'changes': 'changes'}
+SECONDARY_HOSTS = ('courthousenews.com',)
+
+
+def sha(q): return hashlib.sha256(q.encode('utf-8')).hexdigest()
+
+
+def f(x): return {'fact': x}
+def eq(a, b): return {'op': 'eq', 'args': [a, b]}
+
+
+def source_view(s, kind, idx):
+    """One source of the verification files as the builder uses it. `read` is True when a script confirmed its quotes in
+    saved document text; a document read only from a search-engine excerpt, or on a news site, is kept as a citation
+    with no quote."""
+    url = s.get('replacement_url') or s['url']
+    # rule files take https links only; Pennsylvania's manual host was read over http and the repository already links it over https
+    url = re.sub(r'^http://', 'https://', url)
+    doc = s.get('doc_file') or ''
+    final = s.get('final_url') or ''
+    quotes = s.get('quotes') or []
+    excerpt = 'excerpt' in doc
+    secondary = any(h in final or h in url for h in SECONDARY_HOSTS)
+    return {'kind': kind, 'idx': idx, 'label': s['label'], 'citation': s.get('citation') or s['label'], 'url': url,
+            'role': ROLE.get(s.get('role') or 'sets', 'sets'), 'quotes': quotes if not (excerpt or secondary) else [],
+            'read': bool(quotes) and not (excerpt or secondary), 'excerpt': excerpt and bool(quotes), 'note': s.get('note') or ''}
+
+
+def basis(src, quote=None):
+    d = {'citation': src['citation'], 'role': src['role'], 'url': src['url']}
+    if quote:
+        d.update({'quote': quote, 'quote_sha256': sha(quote)})
+    d['retrieved_at'] = TODAY
+    return d
+
+
+def ref_index(a, n_src, n_extra):
+    """The source an answer cites: source_index is a number (sources, then extra_sources) or 'xN' (extra_sources[N]); extra_index may carry it."""
+    si, ei = a.get('source_index'), a.get('extra_index')
+    if isinstance(si, str) and si.startswith('x'):
+        return 'e', int(si[1:])
+    if ei is not None:
+        return 'e', int(ei)
+    if si is None:
+        return None
+    si = int(si)
+    # a number past the end of `sources` counts on into extra_sources
+    return ('s', si) if si < n_src else ('e', si - n_src)
+
+
+# ---------------------------------------------------------------- existing rules
+paths = {}
+for p in REPO.glob('rules/*/*/*.json'):
+    d = json.loads(p.read_text(encoding='utf-8'))
+    paths[d['id']] = (p, d)
+
+
+def existing_for(code):
+    out = []
+    for i, (p, d) in paths.items():
+        if d['jurisdiction'] == 'US' and d['program'] == code and re.search(r'alien|immigra|citizen', i) and not i.startswith('immigration.'):
+            out.append(i)
+    return sorted(out)
+
+
+def write(rule):
+    rule = OrderedDict([('format', 'rule-record/1'), *rule.items()])
+    folder = REPO / 'rules' / rule['jurisdiction'] / rule['program']
+    folder.mkdir(parents=True, exist_ok=True)
+    p = folder / (rule['id'].replace('.', '-') + '.json')
+    if rule['id'] in paths and paths[rule['id']][0] != p:
+        sys.exit(f'{rule["id"]} already exists at {paths[rule["id"]][0]}')
+    p.write_text(json.dumps(rule, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    print('wrote', p.relative_to(REPO))
+
+
+def chg(): return {'by': BY, 'at': TODAY, 'reason': REASON, 'ai_drafted': AI}
+
+
+def ver(effective, logic, legal_basis, notes, status='active'):
+    v = OrderedDict([('effective', effective), ('status', status), ('logic', logic), ('legal_basis', legal_basis),
+                     ('evidence', {'verified_by': VERIFIED_BY, 'verified_at': TODAY}), ('change', chg())])
+    if notes:
+        v['notes'] = notes
+    return v
+
+
+status_ids = [s['id'] for s in CROSS['statuses']]
+status_names = {s['id']: s['name'] for s in CROSS['statuses']}
+prog_ids = [p['id'] for p in CROSS['programs']]
+site_answer = {(prog_ids[i], s['id']): a for s in CROSS['statuses'] for i, a in enumerate(s['answers'])}
+legend = {k: v['word'] for k, v in CROSS['answers'].items()}
+LEGEND_TEXT = 'Answer codes: ' + '; '.join(f'{k} = {v}' for k, v in legend.items()) + '.'
+INPUT = [{'fact': 'immigration_status', 'unit': 'code'}]
+STATUS_TEXT = ('The fact `immigration_status` takes one of these codes: ' + '; '.join(f'{s} ({status_names[s]})' for s in status_ids) + '.')
+
+
+def table(answer_for, basis_for, statuses=None, default=None):
+    cases = []
+    for n, sid in enumerate(statuses or status_ids, 1):
+        c = OrderedDict([('priority', n), ('when', eq(f('immigration_status'), sid)), ('then', answer_for(sid))])
+        b = basis_for(sid)
+        if b:
+            c['legal_basis'] = b
+        cases.append(c)
+    return OrderedDict([('hitPolicy', 'UNIQUE'), ('cases', cases), ('default', default if default is not None else 'U')])
+
+
+# ---------------------------------------------------------------- federal rules
+def build_federal():
+    verification = {}
+    for g in ('fedA', 'fedB', 'fedC'):
+        verification.update(json.loads((VER / f'{g}.json').read_text(encoding='utf-8'))['programs'])
+    eff = {}
+    for e in CROSS['effective']:
+        eff.setdefault(e['program'], []).append(e)
+    summary = []
+    for site_prog in CROSS['programs']:
+        pid = site_prog['id']
+        code, agency = PROG[pid]
+        v = verification[pid]
+        srcs = [source_view(s, 's', i) for i, s in enumerate(v['sources'])]
+        extra = [source_view(s, 'e', i) for i, s in enumerate(v.get('extra_sources', []))]
+        everything = srcs + extra
+        # version-level legal basis: one entry per quote; a document read only from an excerpt is a citation with no quote
+        lb = []
+        seen = set()
+        for s in everything:
+            if s['read']:
+                for q in s['quotes']:
+                    key = (s['url'], q)
+                    if key not in seen:
+                        seen.add(key)
+                        lb.append(basis(s, q))
+            elif s['excerpt'] and (s['url'], None) not in seen:
+                seen.add((s['url'], None))
+                lb.append(basis(s))
+        if not any('quote' in b for b in lb):
+            sys.exit(f'{pid}: no confirmed quote')
+
+        def case_basis(sid, pid=pid, v=v, srcs=srcs, extra=extra):
+            a = v['answers'][sid]
+            ri = ref_index(a, len(srcs), len(extra))
+            if ri is None:
+                return None
+            s = (srcs if ri[0] == 's' else extra)[ri[1]]
+            if not s['read']:
+                return [basis(s)] if s['excerpt'] else None
+            qi = a.get('quote_index')
+            q = s['quotes'][qi] if isinstance(qi, int) and qi < len(s['quotes']) else None
+            return [basis(s, q)]
+
+        def answers(day_changes):
+            return lambda sid: day_changes.get(sid, site_answer[(pid, sid)])
+
+        unclear = [f'{sid}: {a["note"]}' for sid, a in v['answers'].items() if a['verdict'] != 'supported']
+        notes_parts = []
+        related = existing_for(code)
+        if related:
+            notes_parts.append('Existing rules for this program that hold related law and are not copied here: ' + ', '.join(related) + '.')
+        if unclear:
+            notes_parts.append('Verification could not settle these answers; the site answer is kept and the agent note follows. ' + ' '.join(unclear))
+        if v.get('flags'):
+            notes_parts.append('Verification flags: ' + ' '.join(v['flags']))
+        notes = ' '.join(notes_parts)
+        status = 'draft' if pid == 'l8' else 'active'
+        versions = []
+        changes = eff.get(pid, [])
+        if changes:
+            split = changes[0]['from']
+            ch = {sid: e['answer'] for e in changes for sid in e['statuses']}
+            day_before = (__import__('datetime').date.fromisoformat(split) - __import__('datetime').timedelta(days=1)).isoformat()
+            versions.append(ver({'from': CROSS['asOf'], 'to': day_before}, table(answers({}), case_basis), lb, notes, status))
+            later = notes + ' From ' + split + ' the answer is ' + ', '.join(f'{sid} = {a}' for sid, a in ch.items()) + ' (' + site_prog['rule'] + ')'
+            versions.append(ver({'from': split}, table(answers(ch), case_basis), lb, later, status))
+        else:
+            versions.append(ver({'from': CROSS['asOf']}, table(answers({}), case_basis), lb, notes, status))
+        # worked examples: one status for each distinct answer, and the date change
+        tests = []
+        shown = set()
+        for sid in status_ids:
+            a = site_answer[(pid, sid)]
+            if a not in shown:
+                shown.add(a)
+                tests.append({'name': f'{status_names[sid]}: {legend[a]}', 'on': CROSS['asOf'], 'facts': {'immigration_status': sid}, 'expect': a})
+        for e in changes:
+            for sid in e['statuses']:
+                tests.append({'name': f'{status_names[sid]} on {e["from"]}: {legend[e["answer"]]}', 'on': e['from'],
+                              'facts': {'immigration_status': sid}, 'expect': e['answer']})
+        if status == 'draft':
+            tests = []
+        rule = OrderedDict([
+            ('id', f'immigration.{pid}.status-answer'),
+            ('title', f'{site_prog["name"]}: answer by immigration status'),
+            ('description', f'Looks up the answer for one immigration status in {site_prog["name"]}. ' + site_prog['rule']),
+            ('statement', f'{site_prog["rule"]} {LEGEND_TEXT} {STATUS_TEXT}' + (' This rule is a proposed rule only and stays a draft.' if pid == 'l8' else '')),
+            ('program', code), ('agency', agency), ('jurisdiction', 'US'), ('kind', 'computation'), ('entity', 'person'),
+            ('unit', 'code'), ('period', 'none'), ('inputs', INPUT), ('versions', versions), ('tests', tests), ('origin', ORIGIN)])
+        write(rule)
+        summary.append((pid, len(lb), len(unclear)))
+    return summary
+
+
+# ---------------------------------------------------------------- jurisdiction rules
+LEFT_OUT = {('ca', 0), ('ca', 1), ('ca', 2), ('ca', 3), ('tx', 0), ('tx', 1), ('tx', 2), ('nm', 1), ('ny', 5), ('dc', 0)}
+
+
+def slug_for(statuses):
+    return '-'.join(statuses) if len(statuses) <= 5 else f'{statuses[0]}-and-{len(statuses) - 1}-more'
+
+
+def build_jurisdictions():
+    ver_j = {}
+    for g in ('jurCA', 'jurNYNMDC', 'jurPATXVA'):
+        ver_j.update(json.loads((VER / f'{g}.json').read_text(encoding='utf-8'))['jurisdictions'])
+    nm_hca = None
+    built = []
+    for j in JUR['jurisdictions']:
+        jid = j['id']
+        for idx, rule in enumerate(j.get('rules', [])):
+            if (jid, idx) in LEFT_OUT:
+                continue
+            vr = ver_j[jid]['rules'][idx]
+            assert vr['program'] == rule['program'] and vr['statuses'] == rule['statuses'], (jid, idx)
+            srcs = [source_view(s, 's', i) for i, s in enumerate(vr['sources'])]
+            lb = []
+            for s in srcs:
+                for q in s['quotes']:
+                    if not any(b.get('quote') == q for b in lb):
+                        lb.append(basis(s, q))
+            note_extra = ''
+            if not lb:
+                # New Mexico Medicaid, second rule: the NMAC page was blocked and the agent saved no quote of its own. The
+                # Health Care Authority page it names in its note is the one the first New Mexico Medicaid rule quotes.
+                sib = ver_j['nm']['rules'][0]['sources'][0]
+                assert jid == 'nm' and sib['quotes'], (jid, idx)
+                s = source_view(sib, 's', 0)
+                lb = [basis(s, q) for q in s['quotes']]
+                note_extra = (' This rule has no quote of its own: its source 8.200.410 NMAC could not be read (HTTP 403). The quote is the '
+                              'New Mexico Health Care Authority page that the first New Mexico Medicaid rule cites, which supports the answer for children and pregnant people.')
+            pid = rule['program']
+            code, _ = PROG[pid]
+            jc = jid.upper()
+            rid = f'immigration.{pid}.status-answer-{slug_for(rule["statuses"])}.{jid}'
+            fed = f'immigration.{pid}.status-answer'
+            logic = table(lambda sid, a=rule['answer']: a, lambda sid: None, rule['statuses'], default={'ref': fed})
+            notes = (vr.get('note') or '') + note_extra
+            if vr['answer_verdict'] != 'supported':
+                notes += ' Verification verdict: ' + vr['answer_verdict'] + '.'
+            if vr.get('flags'):
+                notes += ' Flags: ' + ' '.join(vr['flags'])
+            tests = [{'name': f'{status_names[rule["statuses"][0]]} in {j["name"]}: {legend[rule["answer"]]}', 'on': TODAY,
+                      'facts': {'immigration_status': rule['statuses'][0]}, 'expect': rule['answer']}]
+            other = next((s for s in status_ids if s not in rule['statuses']), None)
+            if other:
+                tests.append({'name': f'{status_names[other]} in {j["name"]}: the federal answer', 'on': TODAY,
+                              'facts': {'immigration_status': other}, 'expect': site_answer[(pid, other)]})
+            out = OrderedDict([
+                ('id', rid),
+                ('title', f'{j["name"]}: {next(p["name"] for p in CROSS["programs"] if p["id"] == pid)} answer for {len(rule["statuses"])} immigration status' + ('' if len(rule['statuses']) == 1 else 'es')),
+                ('description', f'{j["name"]} answer in {pid.upper()} for the statuses {", ".join(rule["statuses"])}. Any other status takes the federal answer.'),
+                ('statement', f'{rule["rule"]} Answer: {rule["word"]}. {LEGEND_TEXT} Statuses: ' + '; '.join(f'{s} ({status_names[s]})' for s in rule['statuses']) + '. Any other status takes the answer of ' + fed + '.'),
+                ('program', code), ('agency', j['agency']), ('jurisdiction', jc), ('kind', 'computation'), ('entity', 'person'),
+                ('unit', 'code'), ('period', 'none'), ('inputs', INPUT),
+                ('authority', OrderedDict([('type', 'jurisdiction_only'), ('replaces', fed)])),
+                ('versions', [ver({'from': TODAY}, logic, lb, notes.strip())]), ('tests', tests), ('origin', ORIGIN)])
+            write(out)
+            built.append((jid, idx, rid))
+    return built
+
+
+if __name__ == '__main__':
+    fed = build_federal()
+    jur = build_jurisdictions()
+    print(len(fed), 'federal rules;', len(jur), 'jurisdiction rules')
