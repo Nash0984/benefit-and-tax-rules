@@ -57,7 +57,7 @@
         {
           "citation": "N.J.A.C. 10:90-3.2; N.J.S.A. 44:10-48; 45 CFR 260.30",
           "role": "sets",
-          "url": "https://www.nj.gov/humanservices/providers/rulefees/regs/rulesfiles/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF"
+          "url": "https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF"
         }
       ],
       "evidence": {
@@ -69,7 +69,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "New Jersey WorkFirst NJ - Income Screen (~30% FPL; N.J.A.C. 10:90-3.2)",
-      "notes": "New Jersey WorkFirst NJ payment standard income ceiling: gross monthly income must not exceed approximately 30% of the Federal Poverty Level (based on the WorkFirst NJ payment standard table per N.J.A.C. 10:90-3.2). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 30 x federalPovertyLevel. Workbook source file: nj.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Initial income limit (Schedule I) $839 for 3 (about 38% of the 2025 FPL); ongoing limit is the Schedule II benefit level ($559 for 3). Quote: \"If the assistance unit has income equal to or less than the initial maximum allowable income level for the appropriate unit size, then WFNJ/TANF initial financial eligibility exists. ... $ 839 3 $ 559\" (https://www.nj.gov/humanservices/providers/rulefees/regs/rulesfiles/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF). Value left as loaded until Graham decides."
+      "notes": "New Jersey WorkFirst NJ payment standard income ceiling: gross monthly income must not exceed approximately 30% of the Federal Poverty Level (based on the WorkFirst NJ payment standard table per N.J.A.C. 10:90-3.2). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 30 x federalPovertyLevel. Workbook source file: nj.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: Initial income limit (Schedule I) $839 for 3 (about 38% of the 2025 FPL); ongoing limit is the Schedule II benefit level ($559 for 3). Quote: \"If the assistance unit has income equal to or less than the initial maximum allowable income level for the appropriate unit size, then WFNJ/TANF initial financial eligibility exists. ... $ 839 3 $ 559\" (https://www.nj.gov/humanservices/notices/documents/rules-and-regulations/NJAC%2010_90%20WORK%20FIRST%20NEW%20JERSEY%20PROGRAM.PDF). Value left as loaded until Graham decides."
     }
   ],
   "origin": [
