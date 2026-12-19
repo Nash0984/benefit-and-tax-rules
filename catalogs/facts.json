@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1497,
+  "count": 1498,
   "facts": [
     {
       "id": "a_allot",
@@ -3100,6 +3100,31 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "immigration_status",
+      "unit": "code",
+      "programs": [
+        "aca-premium-tax-credit",
+        "child-tax-credit",
+        "earned-income-tax-credit",
+        "emergency-medicaid-for-non-qualified-immigrants",
+        "head-start-and-early-head-start",
+        "hud-public-housing",
+        "liheap",
+        "medicaid",
+        "medicare",
+        "national-school-lunch-program",
+        "refugee-cash-and-medical-assistance",
+        "refundable-tax-credits-qualified-alien-proposed-rule",
+        "snap",
+        "ssi",
+        "tanf",
+        "title-iv-hea-student-aid",
+        "unemployment-insurance",
+        "wic"
+      ],
+      "ruleCount": 40
     },
     {
       "id": "impairment_duration",
