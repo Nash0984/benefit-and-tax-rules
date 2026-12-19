@@ -2,8 +2,8 @@
   "format": "rule-record/1",
   "id": "immigration.mcr.status-answer",
   "title": "Medicare: answer by immigration status",
-  "description": "Looks up the answer for one immigration status in Medicare. Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day.",
-  "statement": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
+  "description": "Looks up the answer for one immigration status in Medicare. Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. The statute (section 1899C(b)(1) of the Social Security Act) applies the limit to people already enrolled on January 4, 2027, the date 18 months after July 4, 2025, and this rule changes on that date. CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from January 4, 2027.",
+  "statement": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. The statute (section 1899C(b)(1) of the Social Security Act) applies the limit to people already enrolled on January 4, 2027, the date 18 months after July 4, 2025, and this rule changes on that date. CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from January 4, 2027. Answer codes: Y = Yes; W = Yes, after the five-year wait; S = Some people or some places; E = Yes for 2026, ends in 2027; N = No; C = Contested; U = Not settled. The fact `immigration_status` takes one of these codes: lpr (Green card holder (family, job or lottery)); lprh (Green card holder who came as a refugee, asylee or entrant); ltr (Lawful temporary resident (1986 legalization)); ref (Refugee, no green card yet); asy (Asylee, no green card yet); wh (Withholding of removal); cat (Protection under the Convention Against Torture); par (Parolee for a year or more); che (Cuban or Haitian entrant); cofa (COFA citizen (Micronesia, Marshall Islands or Palau)); t (Trafficking survivor (T visa or HHS letter)); vawa (VAWA self-petitioner (abuse survivor)); u (U visa holder (crime survivor)); siv (Afghan or Iraqi special immigrant); hp (Afghan or Ukrainian humanitarian parolee); am (Amerasian); ce (Conditional entrant, before 1980); tps (Temporary Protected Status (TPS)); daca (DACA (Deferred Action for Childhood Arrivals)); pasy (Asylum applicant, case pending); padj (Green card applicant, case pending); nim (Visa holder, such as H-1B or F-1); none (No lawful status).",
   "program": "medicare",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -21,7 +21,7 @@
     {
       "effective": {
         "from": "2026-12-19",
-        "to": "2026-12-31"
+        "to": "2027-01-03"
       },
       "status": "active",
       "logic": {
@@ -655,6 +655,30 @@
           "quote": "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027.",
           "quote_sha256": "dd38624b3692c3036093f1bb5526d9eded5b6eec404ca68564216f7c82181ea7",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+          "quote_sha256": "8af1141134ecfa325209a0eb37cb2a6717c40290123e58d9a178dca4fe34238a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "that such individual's entitlement to, or enrollment for, benefits under this title will be terminated as of the date that is 18 months after the date of the enactment of this section.",
+          "quote_sha256": "508879af01130610a9fe1a2dc9e4f38008c1533f9f216a091209b84856d0493f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027.",
+          "quote_sha256": "1704592b8f4a6d28fba726ad74323311bab78e1dbab426b9e45f0cd6fa2f35a2",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
@@ -670,11 +694,11 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in."
+      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Fixed 2026-12-19: version 2 starts 2027-01-04, not 2027-01-01. Section 1899C(b)(1) says subsection (a) applies to people entitled or enrolled on the enactment date (July 4, 2025) beginning 18 months after that date, which is January 4, 2027. Version 1 ends 2027-01-03. 2027-01-01 is only the CMS final rule effective date. CMS states that entitlement ends at the end of January 2027 and coverage is gone February 1, 2027 for people enrolled before July 4, 2025 who are outside the four groups. Version 1 answers N for those people as the status test, which also binds anyone who enrolled after July 4, 2025. From January 1 to January 3, 2027 the CMS buy-in text already names Cuban and Haitian entrants and COFA citizens, and this rule keeps the version 1 answer S for them until January 4."
     },
     {
       "effective": {
-        "from": "2027-01-01"
+        "from": "2027-01-04"
       },
       "status": "active",
       "logic": {
@@ -1308,6 +1332,30 @@
           "quote": "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027.",
           "quote_sha256": "dd38624b3692c3036093f1bb5526d9eded5b6eec404ca68564216f7c82181ea7",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+          "quote_sha256": "8af1141134ecfa325209a0eb37cb2a6717c40290123e58d9a178dca4fe34238a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+          "role": "sets",
+          "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+          "quote": "that such individual's entitlement to, or enrollment for, benefits under this title will be terminated as of the date that is 18 months after the date of the enactment of this section.",
+          "quote_sha256": "508879af01130610a9fe1a2dc9e4f38008c1533f9f216a091209b84856d0493f",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "explains",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+          "quote": "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027.",
+          "quote_sha256": "1704592b8f4a6d28fba726ad74323311bab78e1dbab426b9e45f0cd6fa2f35a2",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {
@@ -1323,7 +1371,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. From 2027-01-01 the answer is che = Y, cofa = Y (Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day.)"
+      "notes": "Existing rules for this program that hold related law and are not copied here: medicare.immigration-status.entitlement-eligible-statuses. Verification flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Fixed 2026-12-19: version 2 starts 2027-01-04, not 2027-01-01. Section 1899C(b)(1) says subsection (a) applies to people entitled or enrolled on the enactment date (July 4, 2025) beginning 18 months after that date, which is January 4, 2027. Version 1 ends 2027-01-03. 2027-01-01 is only the CMS final rule effective date. CMS states that entitlement ends at the end of January 2027 and coverage is gone February 1, 2027 for people enrolled before July 4, 2025 who are outside the four groups. Version 1 answers N for those people as the status test, which also binds anyone who enrolled after July 4, 2025. From January 1 to January 3, 2027 the CMS buy-in text already names Cuban and Haitian entrants and COFA citizens, and this rule keeps the version 1 answer S for them until January 4. From 2027-01-04 the answer is che = Y, cofa = Y (Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without work credits need five years of residence. The statute (section 1899C(b)(1) of the Social Security Act) applies the limit to people already enrolled on January 4, 2027, the date 18 months after July 4, 2025, and this rule changes on that date. CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from January 4, 2027.)"
     }
   ],
   "tests": [
@@ -1352,16 +1400,32 @@
       "expect": "S"
     },
     {
-      "name": "Cuban or Haitian entrant on 2027-01-01: Yes",
-      "on": "2027-01-01",
+      "name": "Cuban or Haitian entrant on 2027-01-03, the day before the limit reaches current enrollees: Some people or some places",
+      "on": "2027-01-03",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Cuban or Haitian entrant on 2027-01-04: Yes",
+      "on": "2027-01-04",
       "facts": {
         "immigration_status": "che"
       },
       "expect": "Y"
     },
     {
-      "name": "COFA citizen (Micronesia, Marshall Islands or Palau) on 2027-01-01: Yes",
-      "on": "2027-01-01",
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau) on 2027-01-03, the day before the limit reaches current enrollees: Some people or some places",
+      "on": "2027-01-03",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau) on 2027-01-04: Yes",
+      "on": "2027-01-04",
       "facts": {
         "immigration_status": "cofa"
       },

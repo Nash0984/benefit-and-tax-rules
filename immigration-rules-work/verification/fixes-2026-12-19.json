@@ -1,0 +1,82 @@
+{
+  "about": "Quotes for the three answers fixed on 2026-12-19 with Graham O'Neill's approval (immigration-answer-fixes). Each quote was read in the saved text of the source on 2026-12-19 and found there after whitespace was collapsed. The DCL 26-05 quote was read from the acf.gov page through a fetch tool.",
+  "mcr": {
+    "sources": [
+      {
+        "label": "Pub. L. 119-21 sec. 71201, adding SSA sec. 1899C(b)(1)",
+        "citation": "Pub. L. 119-21, sec. 71201 (adding SSA sec. 1899C(b)(1), 42 U.S.C. 1395mmm(b)(1)), 139 Stat. 319-320",
+        "url": "https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm",
+        "role": "sets",
+        "quotes": [
+          "In the case of an individual who is entitled to, or enrolled for, benefits under this title as of the date of the enactment of this section, subsection (a) shall apply beginning on the date that is 18 months after such date of enactment.",
+          "that such individual's entitlement to, or enrollment for, benefits under this title will be terminated as of the date that is 18 months after the date of the enactment of this section."
+        ]
+      },
+      {
+        "label": "CMS-1848-F, entitlement ends at month end",
+        "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+        "role": "explains",
+        "quotes": [
+          "this final rule provides that, based on a December 2026 termination notice date, the earliest that Medicare entitlement/enrollment termination will occur is at the end of January 2027. In practical terms for Medicare beneficiaries, this means that they will not have Medicare coverage beginning February 1, 2027."
+        ]
+      }
+    ]
+  },
+  "rca_hp": {
+    "sources": [
+      {
+        "label": "Pub. L. 117-128 sec. 401 (Ukraine), relatives",
+        "citation": "Pub. L. 117-128, title IV, sec. 401(a)(1)(B), (b)(1), as amended by Pub. L. 118-50 (8 U.S.C. 1101 note)",
+        "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+        "role": "sets",
+        "quotes": [
+          "paroled into the United States after September 30, 2023 and— “(i) is the spouse or child of an individual described in subparagraph (A);",
+          "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees"
+        ]
+      },
+      {
+        "label": "Pub. L. 117-43 div. C sec. 2502 (Afghanistan), relatives",
+        "citation": "Pub. L. 117-43, div. C, title V, sec. 2502(a)(1)(B), (b)(1), as amended by Pub. L. 117-328 (8 U.S.C. 1101 note)",
+        "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+        "role": "sets",
+        "quotes": [
+          "paroled into the United States after September 30, 2022 , and— “(i) is the spouse or child",
+          "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;"
+        ]
+      },
+      {
+        "label": "ORR DCL 26-05 (revised Oct. 1, 2026)",
+        "citation": "ORR Dear Colleague Letter 26-05, revised Oct. 1, 2026",
+        "url": "https://acf.gov/orr/policy-guidance/dear-colleague-letters/dcl-26-05",
+        "role": "sets",
+        "quotes": [
+          "This change to the RCA and RMA eligibility period applies to individuals whose eligibility date for ORR benefits is on or after January 1, 2026."
+        ]
+      }
+    ],
+    "not_supported": "45 CFR 400.94 (Determination of eligibility for Medicaid) says nothing about parolees; 45 CFR 400.43(a) lists only parole as a refugee or asylee. DCL 26-05 does not mention parolees or their relatives. The change rests on the two Pub. L. texts plus the DCL's 12-month rule for any ORR-eligible person with an eligibility date on or after 2026-01-01."
+  },
+  "l8_hp": {
+    "sources": [
+      {
+        "label": "Proposed rule recital of 8 U.S.C. 1641(b)(4)",
+        "citation": "91 FR 53812 (Aug. 20, 2026), REG-119882-25, background",
+        "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+        "role": "explains",
+        "quotes": [
+          "(4) an alien who is paroled into the United States under section 212(d)(5) of such Act for a period of at least 1 year,"
+        ]
+      },
+      {
+        "label": "8 U.S.C. 1641(b)(4)",
+        "citation": "8 U.S.C. 1641(b)(4)",
+        "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+        "role": "sets",
+        "quotes": [
+          "(4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year,"
+        ]
+      }
+    ]
+  }
+}
