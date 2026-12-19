@@ -1,0 +1,679 @@
+{
+ "group": "jurPATXVA",
+ "jurisdictions": {
+  "pa": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "PA DHS Operations Memorandum 26-09-01",
+       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "doc_file": "docs/jurPATXVA/pa_ops.txt",
+       "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+       "role": "sets",
+       "quotes": [
+        "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA."
+       ],
+       "replacement_url": null,
+       "note": "Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations. Same text covers under-21 and pregnant or postpartum people."
+      },
+      {
+       "label": "PA DHS Operations Memorandum 26-09-01",
+       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "doc_file": "docs/jurPATXVA/pa_ops.txt",
+       "citation": "PA DHS OPS Memo 26-09-01, same section",
+       "role": "explains",
+       "quotes": [
+        "Lawfully present individuals include LPRs"
+       ],
+       "replacement_url": null,
+       "note": "Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations."
+      },
+      {
+       "label": "PA DHS Medical Assistance Eligibility Handbook 322.3",
+       "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "doc_file": "docs/jurPATXVA/pa_322.txt",
+       "citation": "PA MAEH 322.3",
+       "role": "sets",
+       "quotes": [
+        "Qualified non-citizens subject to the five year bar may receive State-funded MA (GA-related MA)."
+       ],
+       "replacement_url": null,
+       "note": "Handbook page \"Updated September 19, 2023, Replacing October 5, 2018\", issued by PA DHS; it predates H.R. 1 but its state-funded MA rule is not changed by the 2026 memo."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "PA DHS Medical Assistance Eligibility Handbook 322.3 (322.32)",
+       "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "doc_file": "docs/jurPATXVA/pa_322.txt",
+       "citation": "PA MAEH 322.32",
+       "role": "sets",
+       "quotes": [
+        "qualified non-citizen children under age 21 and pregnant women through the postpartum period are exempt from the five-year bar."
+       ],
+       "replacement_url": null,
+       "note": "Handbook page \"Updated September 19, 2023, Replacing October 5, 2018\", issued by PA DHS; it predates H.R. 1 but its state-funded MA rule is not changed by the 2026 memo."
+      },
+      {
+       "label": "PA DHS Operations Memorandum 26-09-01 (LPR adults)",
+       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "doc_file": "docs/jurPATXVA/pa_ops.txt",
+       "citation": "PA DHS OPS Memo 26-09-01, eligible groups list",
+       "role": "explains",
+       "quotes": [
+        "LPRs (after the five-year bar, unless they meet an exemption)"
+       ],
+       "replacement_url": null,
+       "note": "Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations."
+      }
+     ],
+     "flags": [
+      "Handbook 322.3 text is dated 2023; the 2026 memo confirms the CHIPRA under-21 and pregnant group is unchanged."
+     ],
+     "note": "Supported. Memo: lawfully present under 21 or pregnant/postpartum keep federal MA; LPR adults get federal MA only after the five-year bar. Adults 21+ in the wait get State-funded GA-related MA per handbook. Matches 42 U.S.C. 1396b(v)(4)(A) option and 8 U.S.C. 1612(b)(1). Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations."
+    },
+    {
+     "index": 1,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "cat",
+      "par",
+      "t",
+      "vawa",
+      "u",
+      "hp",
+      "tps",
+      "pasy",
+      "padj",
+      "nim",
+      "ce"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "PA DHS Medical Assistance Eligibility Handbook 322.3",
+       "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "doc_file": "docs/jurPATXVA/pa_322.txt",
+       "citation": "PA MAEH 322.3",
+       "role": "sets",
+       "quotes": [
+        "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA)."
+       ],
+       "replacement_url": null,
+       "note": "Handbook page \"Updated September 19, 2023, Replacing October 5, 2018\", issued by PA DHS; it predates H.R. 1 but its state-funded MA rule is not changed by the 2026 memo."
+      },
+      {
+       "label": "PA DHS Operations Memorandum 26-09-01",
+       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "doc_file": "docs/jurPATXVA/pa_ops.txt",
+       "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+       "role": "sets",
+       "quotes": [
+        "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA."
+       ],
+       "replacement_url": null,
+       "note": "Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "PA DHS Operations Memorandum 26-09-01 (statuses losing federal MA)",
+       "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+       "doc_file": "docs/jurPATXVA/pa_ops.txt",
+       "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+       "role": "sets",
+       "quotes": [
+        "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry"
+       ],
+       "replacement_url": null,
+       "note": "Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations. Effective 2026-10-01."
+      },
+      {
+       "label": "PA DHS Medical Assistance Eligibility Handbook 322.3 (322.32 lawfully present list)",
+       "url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+       "doc_file": "docs/jurPATXVA/pa_322.txt",
+       "citation": "PA MAEH 322.32",
+       "role": "explains",
+       "quotes": [
+        "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+        "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+        "Whose visa petition has been approved and who has a pending application for adjustment of status."
+       ],
+       "replacement_url": null,
+       "note": "Handbook page \"Updated September 19, 2023, Replacing October 5, 2018\", issued by PA DHS; it predates H.R. 1 but its state-funded MA rule is not changed by the 2026 memo."
+      }
+     ],
+     "flags": [
+      "pasy counts as lawfully present only with employment authorization (or under 14 and pending 180 days); padj only if the visa petition is approved. Site answer S still holds, but the rule text says \"lawfully present\" without those conditions.",
+      "Handbook 322.32 says DACA is not lawfully present; DACA is correctly absent from this rule."
+     ],
+     "note": "Supported. Memo: after 2026-10-01 these groups keep federal MA only if under 21 or pregnant/postpartum; adults 21+ get State-funded GA-related MA (conditions of GA apply). Memo dated 2026-09-14, effective 2026-10-01, issued by PA Department of Human Services Bureau of Operations."
+    },
+    {
+     "index": 2,
+     "program": "tanf",
+     "statuses": [
+      "lpr",
+      "par",
+      "vawa",
+      "ce"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "PA DHS Cash Assistance policy clarification PCT-18946-122",
+       "url": "http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+       "doc_file": "docs/jurPATXVA/pa_cash.txt",
+       "citation": "PA DHS Policy Clarification PCT-18946-122",
+       "role": "sets",
+       "quotes": [
+        "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met."
+       ],
+       "replacement_url": null,
+       "note": "Submitted 2018-05-25, answered 2018-05-29 by PA DHS Division of Family Assistance. Seven years old; no later version found in this check."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "PA DHS Cash Assistance policy clarification PCT-18946-122 (state option)",
+       "url": "http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+       "doc_file": "docs/jurPATXVA/pa_cash.txt",
+       "citation": "PA DHS PCT-18946-122; 8 U.S.C. 1622(a)",
+       "role": "explains",
+       "quotes": [
+        "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years."
+       ],
+       "replacement_url": null,
+       "note": "Same document."
+      }
+     ],
+     "flags": [
+      "Source is a 2018 policy clarification. Answer Y means the person is open in the state-funded C/U 04 budget, if all other TANF conditions are met; entry date must be after 1996-08-22."
+     ],
+     "note": "Supported. Statuses are qualified noncitizens subject to the five-year bar (par = parole of one year or more, vawa, ce, lpr). Matches 8 U.S.C. 1622(a) state option. Issued by PA DHS, 2018-05-29."
+    }
+   ],
+   "flags": []
+  },
+  "tx": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "S",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "Texas Works Handbook A-342, Chart C",
+       "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "http_status": 403,
+       "ok": false,
+       "final_url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "doc_file": null,
+       "citation": "Texas Works Handbook A-342, Chart C",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Fetch returned HTTP 403 Access Denied (Akamai edge) from this environment, both with default curl and with a normal browser-style user agent request attempt that auto mode refused. No live text saved, so the site quote could not be re-confirmed."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "Texas page not fetchable (HTTP 403). Quote not verified. Logic check against federal law: 8 U.S.C. 1613 five-year bar and 1612(b)(1) state option allow this answer, and 1903(v)(4)(A) allows the child option. Needs a fetch from an unblocked network or a saved copy."
+     ],
+     "note": "Unclear: agency page blocked. Handbook is issued by Texas Health and Human Services Commission; no date seen."
+    },
+    {
+     "index": 1,
+     "program": "tanf",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "S",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "Texas Works Handbook A-342, Chart C",
+       "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "http_status": 403,
+       "ok": false,
+       "final_url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "doc_file": null,
+       "citation": "Texas Works Handbook A-342, Chart C",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Fetch returned HTTP 403 Access Denied (Akamai edge) from this environment, both with default curl and with a normal browser-style user agent request attempt that auto mode refused. No live text saved, so the site quote could not be re-confirmed."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "Texas page not fetchable (HTTP 403). Quote not verified. Federal law: 8 U.S.C. 1612(a)(2)(B) and 1613 allow 40 qualifying quarters (8 U.S.C. 1645) after five years; the answer S fits that, but the Texas document was not read."
+     ],
+     "note": "Unclear: agency page blocked. Issued by Texas HHSC; no date seen."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "cat",
+      "par",
+      "t",
+      "vawa",
+      "u",
+      "hp",
+      "tps",
+      "pasy",
+      "padj",
+      "nim"
+     ],
+     "answer": "S",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "Texas Medicaid and CHIP Reference Guide, 15th edition",
+       "url": "https://www.hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+       "http_status": 403,
+       "ok": false,
+       "final_url": "https://www.hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+       "doc_file": null,
+       "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed.",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Fetch returned HTTP 403 Access Denied (Akamai edge) from this environment, both with default curl and with a normal browser-style user agent request attempt that auto mode refused. No live text saved, so the site quote could not be re-confirmed."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "Texas PDF not fetchable (HTTP 403). Quote not verified. The federal option at 42 U.S.C. 1396b(v)(4)(A) covers children and pregnant women lawfully residing, so S is plausible; whether Texas elected pregnant women is not confirmed."
+     ],
+     "note": "Unclear: agency PDF blocked. Issued by Texas HHSC; edition date not seen."
+    }
+   ],
+   "flags": [
+    "Both Texas URLs return HTTP 403 Access Denied from this environment. All 3 Texas rules unverified."
+   ]
+  },
+  "va": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+       "role": "sets",
+       "quotes": [
+        "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services. This sentence is in M0220.314, not M0220.200."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314",
+       "role": "sets",
+       "quotes": [
+        "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)"
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.200 Step 3 (LPR in wait)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.200 B.3",
+       "role": "sets",
+       "quotes": [
+        "The noncitizen has had LPR status for less than 5 years and does not meet an exception to the 5-year bar. Go to Step 5 to determine eligibility for Emergency Services."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.400",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.400",
+       "role": "sets",
+       "quotes": [
+        "Any noncitizen who does NOT meet the requirements for full benefits as described in section M0220.314 above is an “emergency services” noncitizen and is eligible for emergency Medicaid services only."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 B",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 B",
+       "role": "sets",
+       "quotes": [
+        "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      }
+     ],
+     "flags": [
+      "Site label cites M0220.200 for the \"Virginia has elected\" sentence; it is in M0220.314. Fix the label.",
+      "Exceptions to the five-year bar (prior qualified status, SSI, American Indian born abroad, military and veteran families) give adults full benefits, so S is right for lpr."
+     ],
+     "note": "Supported. Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+    },
+    {
+     "index": 1,
+     "program": "mcd",
+     "statuses": [
+      "ltr",
+      "ref",
+      "asy",
+      "wh",
+      "cat",
+      "par",
+      "t",
+      "vawa",
+      "u",
+      "hp",
+      "tps",
+      "pasy",
+      "padj",
+      "nim",
+      "ce"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+       "role": "sets",
+       "quotes": [
+        "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services. This sentence is in M0220.314."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 B.1",
+       "role": "sets",
+       "quotes": [
+        "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)"
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 B.4",
+       "role": "sets",
+       "quotes": [
+        "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA"
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 B (no wait)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 B",
+       "role": "sets",
+       "quotes": [
+        "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.301 (adults)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.301 A",
+       "role": "sets",
+       "quotes": [
+        "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 B (asylum and adjustment)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+       "role": "explains",
+       "quotes": [
+        "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+        "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization"
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      }
+     ],
+     "flags": [
+      "pasy needs employment authorization (or under 19 pending 180 days); padj needs an approved visa petition. The rule text omits these conditions.",
+      "From 2026-10-01 adults 19+ in these statuses lose full-benefit Medicaid except LPR, CHE and COFA, so S (children and pregnant people only) is correct."
+     ],
+     "note": "Supported. Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "daca",
+      "none"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.200 A.3",
+       "role": "sets",
+       "quotes": [
+        "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.314 (DACA)",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.314 A",
+       "role": "sets",
+       "quotes": [
+        "For a pregnant woman who is not lawfully residing in the U.S., or has the immigration status of DACA, use Chapter M23 to evaluate her eligibility for FAMIS Prenatal Coverage.",
+        "This policy does not apply to individuals who receive temporary relief from removal under the Deferred Action for Childhood Arrivals (DACA) process announced by the U.S. Department of Homeland Security on June 15, 2012."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      },
+      {
+       "label": "DMAS Medical Assistance Eligibility Manual M0220.411",
+       "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+       "doc_file": "docs/jurPATXVA/va_dmas.txt",
+       "citation": "DMAS Eligibility Manual M0220.411",
+       "role": "sets",
+       "quotes": [
+        "Unqualified noncitizens, with the exception of pregnant women who are eligible for FAMIS Prenatal Coverage, are eligible for emergency services only if they meet all other Medicaid eligibility requirements."
+       ],
+       "replacement_url": null,
+       "note": "Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+      }
+     ],
+     "flags": [
+      "FAMIS Prenatal pays for pregnancy care; the manual sends the pregnant person to Chapter M23 (not read here)."
+     ],
+     "note": "Supported. Transmittal DMAS-40 dated 2026-10-01, effective for determinations on or after 2026-10-01, issued by Virginia Department of Medical Assistance Services."
+    }
+   ],
+   "matchesFederal": [
+    {
+     "program": "tanf",
+     "sources": [
+      {
+       "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
+       "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+       "doc_file": "docs/jurPATXVA/va_tanf.txt",
+       "citation": "VDSS TANF Manual 201.7 A.2.c",
+       "role": "sets",
+       "quotes": [
+        "If the qualified alien entered the U.S. on or after August 22, 1996, he is ineligible for assistance for five years from the date of entry, unless he is:"
+       ],
+       "replacement_url": null,
+       "note": "Manual pages carry dates 10/18 and 7/22 (TANF Transmittal 65); issued by Virginia Department of Social Services. Site quote \"ineligible for assistance for five years from the date of entry\" also found."
+      },
+      {
+       "label": "VDSS TANF Manual 201.7, Citizenship and Alienage",
+       "url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Chapter-200---Categorical-Eligibility-Requirements.pdf",
+       "doc_file": "docs/jurPATXVA/va_tanf.txt",
+       "citation": "VDSS TANF Manual 201.7 A.2.a Note",
+       "role": "explains",
+       "quotes": [
+        "The State assists qualified aliens to the full extent permitted by federal law"
+       ],
+       "replacement_url": null,
+       "note": "Site quote had asterisks around it in the manual; asterisks removed, text otherwise identical. Same dates as above."
+      }
+     ],
+     "answer_verdict": "supported",
+     "flags": [
+      "The Note says the State assists qualified aliens \"to the full extent permitted by federal law\", but 201.7 A.2.c still bars those who entered on or after 1996-08-22 for five years. The manual shows no state-funded TANF for the wait, so matches-federal holds.",
+      "Manual pages are dated 10/18 and 7/22; no newer page found."
+     ],
+     "note": "Supported."
+    }
+   ],
+   "flags": []
+  }
+ }
+}

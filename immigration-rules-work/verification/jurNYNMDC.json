@@ -1,0 +1,607 @@
+{
+ "group": "jurNYNMDC",
+ "jurisdictions": {
+  "dc": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr",
+      "ref",
+      "asy",
+      "wh",
+      "cat",
+      "par",
+      "t",
+      "vawa",
+      "u",
+      "hp",
+      "tps",
+      "pasy",
+      "padj",
+      "nim",
+      "ce",
+      "daca",
+      "none"
+     ],
+     "answer": "Y",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "DHCF: DC Health Care Alliance for Adults",
+       "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+       "doc_file": "docs/jurNYNMDC/dc_alliance.txt",
+       "citation": "DHCF Alliance page",
+       "role": "sets",
+       "quotes": [
+        "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "DHCF Medicaid Director Letter 26-03",
+       "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+       "doc_file": "docs/jurNYNMDC/dc_mdl.txt",
+       "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+       "role": "sets",
+       "quotes": [
+        "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "Alliance exists, adults 21+, 133% FPL plus 5% disregard, Oct 1 2026 to Sep 30 2027 (MDL 26-03, DHCF, Sep 10 2026). Neither page says immigration status is not a condition, so lpr/nim/none rows rest on the \"not eligible for Medicaid\" wording."
+    }
+   ],
+   "flags": [
+    "4-205.24(b) may let DC fund TANF for the wait group; the claim that none exists is a negative and not confirmed."
+   ],
+   "matchesFederal": [
+    {
+     "program": "tanf",
+     "sources": [
+      {
+       "label": "DC DHS ESA Policy Manual, chapter 7 (TANF/GC immigrant eligibility table)",
+       "url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/page_content/attachments/ESA_Policy_Manual_Combined.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/page_content/attachments/ESA_Policy_Manual_Combined.pdf",
+       "doc_file": "docs/jurNYNMDC/dc_esa.txt",
+       "citation": "DC DHS ESA Policy Manual, ch. 7 immigrant table",
+       "role": "sets",
+       "quotes": [
+        "entered the country on or after August 22, 1996 and has been in the U.S. in a 'qualified' status for more than 5 years"
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "D.C. Code 4-205.24(b)",
+       "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
+       "doc_file": "docs/jurNYNMDC/dc_code.txt",
+       "citation": "D.C. Code 4-205.24(b)",
+       "role": "sets",
+       "quotes": [
+        "may receive any District-funded benefit if otherwise eligible under applicable District law, regardless of the person’s date of entry into the United States."
+       ],
+       "replacement_url": null,
+       "note": "Site quote said \"section 431\"; code reads \"§ 431\". Replaced with a verbatim clause that omits the cite."
+      }
+     ],
+     "note": "Federal rule: pre-1996 entrants and those past five years qualify; ESA manual (DC DHS, undated) text confirmed. D.C. Code 4-205.24(b) (D.C. Law 12-241, 1999) lets qualified aliens receive District-funded benefits whatever the entry date, so DC-paid TANF may exist; matchesFederal is unproven.",
+     "verdict": "unclear"
+    }
+   ]
+  },
+  "nm": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "par",
+      "t",
+      "vawa",
+      "hp"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NM Health Care Authority: Medicaid changes",
+       "url": "https://www.hca.nm.gov/medicaid-changes",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.hca.nm.gov/medicaid-changes",
+       "doc_file": "docs/jurNYNMDC/nm_changes.txt",
+       "citation": "NM HCA Medicaid changes page",
+       "role": "sets",
+       "quotes": [
+        "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "8.200.410 NMAC",
+       "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "http_status": 403,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "8.200.410 NMAC",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Live fetch blocked (HTTP 403 from the host). Quote not checked against the live document."
+      }
+     ],
+     "flags": [],
+     "note": "NM HCA page (read 2026-12-19) lists children under 21 and pregnant people as keeping Medicaid and a state program for those enrolled Sep 30 2026 (refugees, asylees, trafficking victims, humanitarian parolees, others). wh/vawa/par fall under \"other\"."
+    },
+    {
+     "index": 1,
+     "program": "tanf",
+     "statuses": [
+      "lpr",
+      "par",
+      "vawa",
+      "ce"
+     ],
+     "answer": "Y",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "8.102.410.10(E)(8) NMAC",
+       "url": "https://srca.nm.gov/parts/title08/08.102.0410.html",
+       "http_status": 403,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "8.102.410.10 NMAC",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Live fetch blocked (HTTP 403 from the host). Quote not checked against the live document."
+      }
+     ],
+     "flags": [],
+     "note": "8.102.410 NMAC page blocked (403). Not confirmed."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "cat",
+      "u",
+      "tps",
+      "pasy",
+      "padj",
+      "nim"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "8.200.410 NMAC",
+       "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "http_status": 403,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "8.200.410 NMAC",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Live fetch blocked (HTTP 403 from the host). Quote not checked against the live document."
+      }
+     ],
+     "flags": [],
+     "note": "NM HCA page keeps children under 21 and pregnant lawful residents on Medicaid. NMAC quote unchecked (403). Note: people in these groups enrolled Sep 30 2026 may also get the state program."
+    }
+   ],
+   "flags": [
+    "srca.nm.gov blocked (403) for 8.200.410 and 8.102.410 NMAC; need an unblocked official copy."
+   ]
+  },
+  "ny": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "par",
+      "t",
+      "vawa",
+      "hp"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NY DOH GIS 26 MA/14",
+       "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_gis.txt",
+       "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+       "role": "sets",
+       "quotes": [
+        "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "NY DOH GIS 26 MA/14",
+       "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_gis.txt",
+       "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+       "role": "sets",
+       "quotes": [
+        "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "GIS 26 MA/14 (NY DOH, eff. Oct 1 2026): affected non-citizens 21-64 move to Essential Plan if eligible; SSI-type cases and others stay on state-only Medicaid (charge code 78)."
+    },
+    {
+     "index": 1,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NY State of Health: Immigration changes under H.R. 1",
+       "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_nysoh.txt",
+       "citation": "NY State of Health, Immigration Changes under H.R.1",
+       "role": "sets",
+       "quotes": [
+        "New York State is required under the Aliessa v. Novello Court of Appeals decision to provide state-funded Medicaid to legal immigrants in the federal 5-year ban and some categories of PRUCOL who meet income eligibility requirements, regardless of whether they qualify for federally-funded Medicaid."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "NY State of Health H.R.1 sheet: Aliessa v. Novello requires state-funded Medicaid for legal immigrants in the five-year bar who meet income rules."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "cat",
+      "u",
+      "tps",
+      "pasy",
+      "padj"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NY DOH documentation guide OHIP-0046",
+       "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_att1.txt",
+       "citation": "NY DOH OHIP-0046 (9/26)",
+       "role": "sets",
+       "quotes": [
+        "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "OHIP-0046 (9/26): PRUCOL 21-64 may get state-funded Medicaid or EP; 65+ state-funded Medicaid."
+    },
+    {
+     "index": 3,
+     "program": "mcd",
+     "statuses": [
+      "daca"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NY DOH documentation guide OHIP-0046",
+       "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_att1.txt",
+       "citation": "NY DOH OHIP-0046 (9/26)",
+       "role": "sets",
+       "quotes": [
+        "Certain categories of PRUCOL, including Deferred Action for Childhood Arrivals (DACAs), Requests for Deferred Action cases that are pending for longer than 15 business days, and Applicants for Asylum without Employment Authorization, are not eligible for federally funded Medicaid (FFP) and are ONLY eligible for State funded Medicaid, if otherwise eligible."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "NY State of Health: Immigration changes under H.R. 1",
+       "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_nysoh.txt",
+       "citation": "NY State of Health, Immigration Changes under H.R.1",
+       "role": "sets",
+       "quotes": [
+        "DACA recipients are eligible for state-funded Medicaid."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "OHIP-0046 and NYSOH sheet: DACA only eligible for state-funded Medicaid."
+    },
+    {
+     "index": 4,
+     "program": "mcd",
+     "statuses": [
+      "none"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NY DOH documentation guide OHIP-0046",
+       "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_att1.txt",
+       "citation": "NY DOH OHIP-0046 (9/26)",
+       "role": "sets",
+       "quotes": [
+        "Undocumented children may be eligible for CHPlus, if otherwise eligible."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "NY DOH documentation guide OHIP-0046",
+       "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_att1.txt",
+       "citation": "NY DOH OHIP-0046 (9/26)",
+       "role": "sets",
+       "quotes": [
+        "Undocumented consumers aged 65 or older may be eligible for coverage through a Mainstream Medicaid Managed Care Plan."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "OHIP-0046: undocumented children may get CHPlus, 65+ managed care, others emergency treatment only. Pregnant undocumented get prenatal care (not in rule)."
+    },
+    {
+     "index": 5,
+     "program": "tanf",
+     "statuses": [
+      "lpr",
+      "par",
+      "vawa",
+      "ce"
+     ],
+     "answer": "Y",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "N.Y. Social Services Law 158(1)(g)",
+       "url": "https://www.nysenate.gov/legislation/laws/SOS/158",
+       "http_status": 403,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "N.Y. Social Services Law 158(1)(g)",
+       "role": "sets",
+       "quotes": [],
+       "replacement_url": null,
+       "note": "Live fetch blocked (HTTP 403 from the host). Quote not checked against the live document."
+      }
+     ],
+     "flags": [],
+     "note": "Social Services Law 158 page blocked (403). Not confirmed against live text."
+    },
+    {
+     "index": 6,
+     "program": "tanf",
+     "statuses": [
+      "tps",
+      "cat",
+      "daca",
+      "u"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "OTDA GIS 23 TA/DC039",
+       "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_otda.txt",
+       "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+       "role": "sets",
+       "quotes": [
+        "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "OTDA GIS 23 TA/DC039",
+       "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_otda.txt",
+       "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+       "role": "sets",
+       "quotes": [
+        "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted"
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "OTDA GIS 23 TA/DC039",
+       "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_otda.txt",
+       "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+       "role": "sets",
+       "quotes": [
+        "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)"
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "OTDA GIS 23 TA/DC039 (May 12 2023, eff. immediately) lists TPS, DED, CAT, DACA granted, U visa as PRUCOL for SNA."
+    },
+    {
+     "index": 7,
+     "program": "tanf",
+     "statuses": [
+      "pasy"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "OTDA GIS 23 TA/DC039",
+       "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_otda.txt",
+       "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+       "role": "sets",
+       "quotes": [
+        "If otherwise eligible, asylum applicants with or without employment authorization may now receive SNA."
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "OTDA GIS 23 TA/DC039 footnote: asylum applicants with or without work permit may receive SNA."
+    },
+    {
+     "index": 8,
+     "program": "tanf",
+     "statuses": [
+      "padj"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "OTDA GIS 23 TA/DC039",
+       "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_otda.txt",
+       "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+       "role": "sets",
+       "quotes": [
+        "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "OTDA GIS 23 TA/DC039",
+       "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+       "doc_file": "docs/jurNYNMDC/ny_otda.txt",
+       "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+       "role": "sets",
+       "quotes": [
+        "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)"
+       ],
+       "replacement_url": null,
+       "note": ""
+      }
+     ],
+     "flags": [],
+     "note": "OTDA GIS 23 TA/DC039 lists applicants for adjustment of status to LPR as PRUCOL for SNA."
+    }
+   ],
+   "flags": [
+    "nysenate.gov SOS 158 blocked (403); OTDA PDF reached only through a page-fetch service."
+   ]
+  }
+ },
+ "federalOptions": [
+  {
+   "label": "Social Security Act 1903(v)(4)(A)",
+   "url": "https://www.ssa.gov/OP_Home/ssact/title19/1903.htm",
+   "ok": false,
+   "note": "ssa.gov 403; Cornell 42 USC 1396b copy did not contain subsection (v)(4)"
+  },
+  {
+   "label": "8 U.S.C. 1612(b)(1)",
+   "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+   "ok": true,
+   "note": "Cornell text checked"
+  },
+  {
+   "label": "8 U.S.C. 1622(a)",
+   "url": "https://www.law.cornell.edu/uscode/text/8/1622",
+   "ok": true,
+   "note": "Cornell text checked"
+  }
+ ]
+}
