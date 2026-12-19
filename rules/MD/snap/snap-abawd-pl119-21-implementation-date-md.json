@@ -27,20 +27,20 @@
         }
       ],
       "evidence": {
-        "verified_by": "Read from state SNAP agency policy issuance (recorded in agency-benefits-and-tax-platform-jawn)",
+        "verified_by": "Read from state SNAP agency policy issuance (recorded in jawn_the_younger)",
         "verified_at": "2026-11-09"
       },
       "change": {
         "by": "benefit-and-tax-rules v1.1.0 ingestion",
         "at": "2026-12-11",
-        "reason": "Ingested finalized Maryland SNAP ABAWD P.L. 119-21 state implementation date from Nash0984/agency-benefits-and-tax-platform-jawn."
+        "reason": "Ingested finalized Maryland SNAP ABAWD P.L. 119-21 state implementation date from Nash0984/jawn_the_younger."
       },
       "notes": "scope=statewide; ageBandFrom=2025-11-01; removalsFrom=2025-11-01; indianExemptionFrom=2025-11-01."
     }
   ],
   "origin": [
     {
-      "repository": "Nash0984/agency-benefits-and-tax-platform-jawn",
+      "repository": "Nash0984/jawn_the_younger",
       "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
       "path": "rules/abawd/abawd-pl119-21.json",
       "locator": "stateImplementation[state=MD]"

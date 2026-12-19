@@ -27,20 +27,20 @@
         }
       ],
       "evidence": {
-        "verified_by": "Read from CMS SPA approval letter (recorded in agency-benefits-and-tax-platform-jawn)",
+        "verified_by": "Read from CMS SPA approval letter (recorded in jawn_the_younger)",
         "verified_at": "2026-11-27"
       },
       "change": {
         "by": "benefit-and-tax-rules v1.1.0 ingestion",
         "at": "2026-12-11",
-        "reason": "Ingested CMS-approved Nebraska Medicaid community engagement SPA start date from Nash0984/agency-benefits-and-tax-platform-jawn."
+        "reason": "Ingested CMS-approved Nebraska Medicaid community engagement SPA start date from Nash0984/jawn_the_younger."
       },
       "notes": "CMS approval of Nebraska SPA NE-26-0002, approved 2026-09-04: \"This approval is effective as of May 1, 2026\"; look-back 1 month before the month of application; 1 month at renewal"
     }
   ],
   "origin": [
     {
-      "repository": "Nash0984/agency-benefits-and-tax-platform-jawn",
+      "repository": "Nash0984/jawn_the_younger",
       "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
       "path": "rules/medicaid/medicaid-community-engagement-pl119-21.json",
       "locator": "jurisdictions[code=NE]"
