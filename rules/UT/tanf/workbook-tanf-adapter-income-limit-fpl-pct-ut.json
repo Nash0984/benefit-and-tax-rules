@@ -23,7 +23,7 @@
         {
           "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Adapter Multi State TANF Specs, row 5, column incomeFPLPct (no citation in the source row)",
           "role": "sets",
-          "url": "https://jobs.utah.gov/department/092126tanf.pdf"
+          "url": "https://jobs.utah.gov/edo/stateplans/tanfstateplan.pdf"
         }
       ],
       "evidence": {
@@ -35,7 +35,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "UT TANF: incomeFPLPct",
-      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross limit $1,050 for 3 (185% of the Standard Needs Budget, not FPL). Quote: \"They meet the following monthly income limits effective March 2026: Household Size Test 1 Gross Income Test 2 Net Income Test 3 Cash Assistance Payment Amount ... 3 $1,050 $568 $662\" (https://jobs.utah.gov/department/092126tanf.pdf). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: rulesEngineAdapter.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross limit $1,050 for 3 (185% of the Standard Needs Budget, not FPL). Quote: \"They meet the following monthly income limits effective March 2026: Household Size Test 1 Gross Income Test 2 Net Income Test 3 Cash Assistance Payment Amount ... 3 $1,050 $568 $662\" (https://jobs.utah.gov/edo/stateplans/tanfstateplan.pdf). Value left as loaded until Graham decides."
     }
   ],
   "origin": [
