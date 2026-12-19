@@ -4,8 +4,8 @@
   "former_ids": [
     "workbook.liheap_config.income_limit_pct.pa"
   ],
-  "title": "PA LIHEAP income limit (% of SMI)",
-  "statement": "PA LIHEAP income limit (% of SMI)",
+  "title": "PA LIHEAP income limit (% of FPL)",
+  "statement": "PA LIHEAP income limit (% of FPL)",
   "program": "liheap",
   "jurisdiction": "PA",
   "kind": "parameter",
@@ -18,24 +18,34 @@
         "from": "2025-10-01"
       },
       "status": "active",
-      "value": 60,
+      "value": 150,
       "legal_basis": [
         {
-          "citation": "55 Pa. Code Sec. 601.1; 35 P.S. Sec. 1693.4; 42 U.S.C. Sec. 8624(b)(2)",
+          "citation": "55 Pa. Code Sec. 601.31(1)",
           "role": "sets",
-          "url": "https://liheapch.acf.gov/delivery/income_eligibility.htm"
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.31.html&d=reduce",
+          "quote": "The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services.",
+          "quote_sha256": "df00db01314c337aacb64c64de1078ace0a9d74f4bbfa09119480b8fa094e1ed"
+        },
+        {
+          "citation": "PA DHS LIHEAP State Plan, FFY 2027 (2026-2027 season), Sec. 601.31(1) and income limits table; 42 U.S.C. Sec. 8624(b)(2)",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "quote": "For the 2026-2027 program, Pennsylvania will use 150 percent of the poverty level, and the FPIG will update each February after the annual guidelines are posted.",
+          "quote_sha256": "c26e6056531818f4c6ef030706a058b03f32e6f00e08a4d23161a9ee074e7d31"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-19: quote read in the document now linked",
+        "verified_at": "2026-12-19"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "55 Pa. Code Sec. 601.31(1) and the 2026-2027 State Plan set the limit at 150 percent of the poverty level, not 60 percent of State median income. Value changed from 60 to 150 and the basis from SMI to FPL, as the Pennsylvania rules already held in the workbook-energy-programs rules."
       },
-      "title": "PA LIHEAP income limit (% of SMI)",
-      "notes": "notes: Pennsylvania LIHEAP uses 60% SMI. PA publishes its own SMI table (~3% above national CCDF baseline). Heating and cooling benefit components. County-level administration.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150 percent of FPG. Quote: \"| Pennsylvania | 150 FPG | | 150 FPG | 200 FPG | |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides."
+      "title": "PA LIHEAP income limit (% of FPL)",
+      "notes": "notes: Pennsylvania LIHEAP uses 60% SMI. PA publishes its own SMI table (~3% above national CCDF baseline). Heating and cooling benefit components. County-level administration.. annotation: @verified. Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150 percent of FPG. Quote: \"| Pennsylvania | 150 FPG | | 150 FPG | 200 FPG | |\" (https://liheapch.acf.gov/delivery/income_eligibility.htm). Value left as loaded until Graham decides. 2026-12-19: value changed from 60 (percent of SMI) to 150 (percent of FPL); title changed from % of SMI to % of FPL. 55 Pa. Code Sec. 601.31(1): 150% of the poverty level, and the 2026-2027 State Plan says Pennsylvania will use 150 percent of the poverty level. The earlier note that Pennsylvania uses 60% SMI is wrong."
     }
   ],
   "origin": [
