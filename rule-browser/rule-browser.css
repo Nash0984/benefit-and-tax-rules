@@ -36,14 +36,9 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .usa-nav-container { max-width: 80rem; padding-inline: clamp(1rem, 3.5vw, 2rem); }
 .usa-header--basic .usa-navbar, .usa-navbar { width: 100%; max-width: 100%; height: auto; min-height: 4.25rem; padding-block: .45rem; border-bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .45rem 1.5rem; }
 .usa-logo { margin: 0; }
-.usa-logo__text { display: flex; align-items: baseline; gap: .35rem; font-family: var(--sans); font-size: 1.35rem; font-weight: 700; letter-spacing: -.015em; font-style: normal; }
+.usa-logo__text { display: flex; align-items: baseline; font-family: var(--sans); font-size: 1.35rem; font-weight: 700; letter-spacing: -.015em; font-style: normal; }
 .usa-logo__text a { color: var(--navy); text-decoration: none; }
 .usa-logo__text a:hover { color: var(--primary); }
-.jawn { position: relative; display: inline-block; }
-.jawn__word { font: inherit; font-size: .72em; font-weight: 700; letter-spacing: .06em; color: var(--primary); background: none; border: 0; padding: .4rem .5rem; margin: -.4rem -.5rem; cursor: help; text-decoration: underline dotted; text-underline-offset: .2em; }
-.jawn__note { display: none; position: absolute; left: 0; top: calc(100% + .35rem); z-index: 20; width: min(20rem, 80vw); padding: .65rem .85rem; font: 400 .92rem/1.45 var(--sans); letter-spacing: normal; color: var(--ink); background: var(--bg); border: 1px solid var(--navy); border-radius: .25rem; box-shadow: 0 6px 18px rgba(22, 46, 81, .14); }
-.jawn:hover .jawn__note, .jawn:focus-within .jawn__note, .jawn.jawn--open .jawn__note { display: block; }
-.jawn.jawn--dismissed .jawn__note { display: none; }
 .sim-nav { display: flex; flex-wrap: wrap; gap: .25rem .35rem; font-size: .95rem; font-weight: 600; }
 .sim-nav a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: .35rem .7rem; border-radius: .25rem; color: var(--muted); text-decoration: none; }
 .sim-nav a:hover { background: var(--surface-alt); color: var(--navy); }
