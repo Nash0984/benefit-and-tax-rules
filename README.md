@@ -182,7 +182,7 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 
 ## What is in it
 
-<!-- counts:detail -->In `1.2.0-pre`: **6,995 rules** under `rules/` with **7,667 dated versions** (7,629 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,489 cataloged facts**, and **6,789 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+<!-- counts:detail -->In `1.2.0-pre`: **6,995 rules** under `rules/` with **7,679 dated versions** (7,641 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,489 cataloged facts**, and **6,789 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|
