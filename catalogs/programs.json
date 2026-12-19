@@ -668,7 +668,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 817,
+      "ruleCount": 824,
       "jurisdictions": [
         "AK",
         "AL",
@@ -947,7 +947,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2594,
+      "ruleCount": 2593,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1150,7 +1150,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 870,
+      "ruleCount": 873,
       "jurisdictions": [
         "AK",
         "AL",

@@ -83,7 +83,7 @@
                 "ltr"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -175,7 +175,7 @@
                 "cat"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -313,7 +313,7 @@
                 "u"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -428,7 +428,7 @@
                 "tps"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -451,7 +451,7 @@
                 "daca"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -474,7 +474,7 @@
                 "pasy"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -497,7 +497,7 @@
                 "padj"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -520,7 +520,7 @@
                 "nim"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -543,7 +543,7 @@
                 "none"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "7 CFR 246.7(c)(3), (p)",
@@ -669,7 +669,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.wic-immigration-status.us. Verification could not settle these answers; the site answer is kept and the agent note follows. ltr: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. cat: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. u: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. tps: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. daca: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. pasy: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. padj: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. nim: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. none: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. Verification flags: The Federal Register notice says WIC is administered under 8 U.S.C. 1615, not the general PRWORA bar. 1615(b)(1) lets a State decide for people who are not citizens or qualified aliens. 7 CFR 246.7(c)(3) names the state option. For the nine statuses that are not qualified aliens, Y holds only where the state has not used it. The input rule says this in words; the Y marks do not. Did not search for a 2026 rule or notice that changes WIC. None surfaced."
+      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.wic-immigration-status.us. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: ltr Y to S, cat Y to S, u Y to S, tps Y to S, daca Y to S, pasy Y to S, padj Y to S, nim Y to S, none Y to S. Agent notes: ltr: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. cat: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. u: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. tps: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. daca: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. pasy: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. padj: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. nim: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. none: No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y. Verification flags: The Federal Register notice says WIC is administered under 8 U.S.C. 1615, not the general PRWORA bar. 1615(b)(1) lets a State decide for people who are not citizens or qualified aliens. 7 CFR 246.7(c)(3) names the state option. For the nine statuses that are not qualified aliens, Y holds only where the state has not used it. The input rule says this in words; the Y marks do not. Did not search for a 2026 rule or notice that changes WIC. None surfaced."
     }
   ],
   "tests": [
@@ -680,6 +680,14 @@
         "immigration_status": "lpr"
       },
       "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): Some people or some places",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "S"
     }
   ],
   "origin": [

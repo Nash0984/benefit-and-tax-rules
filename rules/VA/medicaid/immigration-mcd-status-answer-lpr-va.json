@@ -64,6 +64,30 @@
           "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
           "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.200 B.3",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "The noncitizen has had LPR status for less than 5 years and does not meet an exception to the 5-year bar. Go to Step 5 to determine eligibility for Emergency Services.",
+          "quote_sha256": "49070d39a25d1a68c73d994767baaec23418532407158f7f35846cf88b0d23cb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.400",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Any noncitizen who does NOT meet the requirements for full benefits as described in section M0220.314 above is an “emergency services” noncitizen and is eligible for emergency Medicaid services only.",
+          "quote_sha256": "0d7d8015872e1076fa5ffc1f13b42ca9c51e132f6e3bd114922b4ea287991466",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+          "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {

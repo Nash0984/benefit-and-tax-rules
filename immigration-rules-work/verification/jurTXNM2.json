@@ -1,0 +1,291 @@
+{
+ "group": "jurTXNM2",
+ "jurisdictions": {
+  "tx": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "Texas Works Handbook A-342, Chart C",
+       "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "doc_file": "docs/jurTXNM2/twh_a340.txt",
+       "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+       "role": "sets",
+       "quotes": [
+        "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+        "Use the following chart to determine eligibility: for all LPRs and Parolees applying for TANF; and adult LPRs and Parolees applying for Medicaid who were admitted into the U.S. on or after Aug. 22, 1996.",
+        "Exceptions: An LPR meets the eligibility requirements if the person: is a naturalized citizen; is an honorably discharged veteran or active duty military member;"
+       ],
+       "replacement_url": null,
+       "note": "Read with Playwright (Chromium) on 2026-12-19; curl and scripted fetch returned HTTP 403, the browser got HTTP 200 and the site redirected to fhb.hhs.texas.gov (the new HHS Forms and Handbooks site). Issued by Texas Health and Human Services Commission. A-342 states 'Revision 25-1; Effective Jan. 1, 2025'; A-340 page lists A-341 and A-343 at Revision 26-5, effective Nov. 1, 2026. Chart C text saved as docs/jurTXNM2/twh_a340.txt."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "HHSC MEPD and TW Bulletin 26-15 (added)",
+       "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+       "doc_file": "docs/jurTXNM2/bulletin_26-15.txt",
+       "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+       "role": "explains",
+       "quotes": [
+        "An LPR admitted on or after Aug. 22, 1996, must meet a five-year waiting period from their legal date of entry and have 40 qualifying quarters of Social Security coverage before they are eligible for Medicaid unless they meet an exception.",
+        "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026."
+       ],
+       "replacement_url": null,
+       "note": "Added by this reader: the agency's own bulletin, dated Sept. 8, 2026, from Access and Eligibility Services Program Policy, Texas Health and Human Services Commission. Read with curl (HTTP 200). Policy effective Oct. 1, 2026 for the H.R. 1 changes."
+      }
+     ],
+     "flags": [
+      "Chart C covers adult LPRs for Medicaid; the five-year plus 40-quarter rule and the Oct. 1, 2026 child option are confirmed by Bulletin 26-15 (added source). The handbook page itself was not changed by H.R. 1 text (A-342 header shows Revision 25-1)."
+     ],
+     "note": "Supported. Chart C: Medicaid test for adult LPRs admitted on or after Aug. 22, 1996 needs 40 qualifying quarters and five years since entry, unless an exception (veteran or active duty, spouse or child of one, naturalized, pre-1996 entry with 40 quarters, SSI or Medicaid on Aug. 22, 1996, Battered Aliens). Children under CHIPRA 214 come from the Reference Guide and Bulletin 26-15. Handbook A-342 Revision 25-1 effective Jan. 1, 2025; issued by Texas Health and Human Services Commission."
+    },
+    {
+     "index": 1,
+     "program": "tanf",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "Texas Works Handbook A-342, Chart C",
+       "url": "https://www.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-340-qualified-alien-status-eligibility-charts",
+       "doc_file": "docs/jurTXNM2/twh_a340.txt",
+       "citation": "Texas Works Handbook A-342, Chart C (TANF and Medical Programs Alien Status Eligibility Charts)",
+       "role": "sets",
+       "quotes": [
+        "meets the 40 qualifying quarters requirements and five years have passed since the alien's legal date of entry.",
+        "Use the following chart to determine eligibility: for all LPRs and Parolees applying for TANF; and adult LPRs and Parolees applying for Medicaid who were admitted into the U.S. on or after Aug. 22, 1996.",
+        "Exceptions: An LPR meets the eligibility requirements if the person: is a naturalized citizen; is an honorably discharged veteran or active duty military member;"
+       ],
+       "replacement_url": null,
+       "note": "Read with Playwright (Chromium) on 2026-12-19; curl and scripted fetch returned HTTP 403, the browser got HTTP 200 and the site redirected to fhb.hhs.texas.gov (the new HHS Forms and Handbooks site). Issued by Texas Health and Human Services Commission. A-342 states 'Revision 25-1; Effective Jan. 1, 2025'; A-340 page lists A-341 and A-343 at Revision 26-5, effective Nov. 1, 2026. Chart C text saved as docs/jurTXNM2/twh_a340.txt."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "Chart C applies to all LPRs and Parolees applying for TANF, so the 40-quarter plus five-year test (or an exception) governs TANF as well."
+     ],
+     "note": "Supported. Chart C lists LPR as 'not eligible' unless an exception applies, including 40 qualifying quarters plus five years since legal date of entry. Revision 25-1 effective Jan. 1, 2025; issued by Texas Health and Human Services Commission."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "cat",
+      "par",
+      "t",
+      "vawa",
+      "u",
+      "hp",
+      "tps",
+      "pasy",
+      "padj",
+      "nim"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "Texas Medicaid and CHIP Reference Guide, 15th edition",
+       "url": "https://www.hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+       "http_status": 403,
+       "ok": true,
+       "final_url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+       "doc_file": "docs/jurTXNM2/txguide15.txt",
+       "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+       "role": "sets",
+       "quotes": [
+        "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+        "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+        "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay."
+       ],
+       "replacement_url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+       "note": "Read with Playwright (Chromium) on 2026-12-19: scripted fetch returned HTTP 403; the same document downloaded in the browser from https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf (host without www), then pdftotext -layout. Issued by Texas Health and Human Services Commission, 15th edition, cover dated 2024 (agency page lists it as December 2024). The guide says it is not an official record of Texas Medicaid and CHIP policies."
+      }
+     ],
+     "extra_sources": [
+      {
+       "label": "HHSC MEPD and TW Bulletin 26-15 (added)",
+       "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+       "doc_file": "docs/jurTXNM2/bulletin_26-15.txt",
+       "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+       "role": "explains",
+       "quotes": [
+        "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+        "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option."
+       ],
+       "replacement_url": null,
+       "note": "Added by this reader: the agency's own bulletin, dated Sept. 8, 2026, from Access and Eligibility Services Program Policy, Texas Health and Human Services Commission. Read with curl (HTTP 200). Policy effective Oct. 1, 2026 for the H.R. 1 changes."
+      }
+     ],
+     "flags": [
+      "The guide and the bulletin say children only; neither names TPS, pending asylum, pending adjustment or U status one by one. They refer to children lawfully residing with a 'satisfactory immigration status'. The bulletin sends a pregnant woman over 21 without satisfactory status to CHIP Perinatal, not Medicaid, so no pregnant-adult Medicaid option was found."
+     ],
+     "note": "Supported for children: Texas covers lawfully residing children in Medicaid or CHIP regardless of date of entry. Guide is the 15th edition, 2024 (Texas Health and Human Services Commission); Bulletin 26-15 dated Sept. 8, 2026 confirms the option continues on or after Oct. 1, 2026."
+    }
+   ],
+   "flags": [
+    "Texas pages read with Playwright; both blocked to scripted fetches (HTTP 403)."
+   ]
+  },
+  "nm": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "par",
+      "t",
+      "vawa",
+      "hp"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "NM Health Care Authority: Medicaid changes",
+       "url": "https://www.hca.nm.gov/medicaid-changes",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.hca.nm.gov/medicaid-changes",
+       "doc_file": "docs/jurNYNMDC/nm_changes.txt",
+       "citation": "NM HCA Medicaid changes page",
+       "role": "sets",
+       "quotes": [
+        "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026."
+       ],
+       "replacement_url": null,
+       "note": ""
+      },
+      {
+       "label": "8.200.410 NMAC",
+       "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "http_status": 403,
+       "ok": true,
+       "final_url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "doc_file": "docs/jurTXNM2/08.200.0410.txt",
+       "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+       "role": "sets",
+       "quotes": [
+        "The following individuals are lawfully present and are exempt from the five-year bar: (1) Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+        "A child or pregnant individual is considered lawfully present if they are: (a) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641);"
+       ],
+       "replacement_url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "note": "Live srca.nm.gov returned HTTP 403 to curl and to Playwright. Read an Internet Archive capture of the agency's own page (captured 2025-04-01; origin Last-Modified 2024-09-06): 8.200.410 NMAC, issuing agency New Mexico Health Care Authority, amended 7/1/2024 and 9/1/2024. Treated as an official copy of the same page; amendments after the capture date were not checked. Text decoded as Windows-1252, so the apostrophe in 'Children’s' is the curly character in the source."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "The site quote for 8.200.410 NMAC differs from the source only in the apostrophe (straight in the site input, curly in the NMAC). The NMAC covers children under 21 and pregnant individuals, which matches the answer S. The BeWell/state program for people enrolled Sept. 30, 2026 rests on the HCA page, not on the NMAC."
+     ],
+     "note": "Supported. 8.200.410.11 NMAC (capture 2025-04-01, last amended 9/1/2024; New Mexico Health Care Authority) exempts lawfully present children under 21 and pregnant individuals from the five-year bar. HCA page quote carried from earlier output."
+    },
+    {
+     "index": 1,
+     "program": "tanf",
+     "statuses": [
+      "lpr",
+      "par",
+      "vawa",
+      "ce"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "8.102.410.10(E)(8) NMAC",
+       "url": "https://srca.nm.gov/parts/title08/08.102.0410.html",
+       "http_status": 403,
+       "ok": true,
+       "final_url": "https://web.archive.org/web/20251031195452id_/https://www.srca.nm.gov/parts/title08/08.102.0410.html",
+       "doc_file": "docs/jurTXNM2/08.102.0410.txt",
+       "citation": "8.102.410.10(E)(8) NMAC",
+       "role": "sets",
+       "quotes": [
+        "a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+        "Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years."
+       ],
+       "replacement_url": "https://web.archive.org/web/20251031195452id_/https://www.srca.nm.gov/parts/title08/08.102.0410.html",
+       "note": "Live srca.nm.gov returned HTTP 403 ('Server unable to read htaccess file') to curl and to Playwright. Read an Internet Archive capture of the agency's own page (captured 2025-10-31; origin Last-Modified 2025-04-21): 8.102.410 NMAC. Section 8.102.410.10 NMAC amended 7/1/2024; issued by New Mexico Health Care Authority (formerly HSD). The Archive copy is treated as an official copy of the same page; amendments after the capture date were not checked."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "Paragraph (8) applies to qualified non-citizens subject to the five-year bar and pays from state funds. The 'par', 'vawa' and 'ce' statuses depend on those groups being qualified non-citizens under 8.102.410.10(C)-(D); the section lists parolee of at least one year, battered non-citizen and Cuban or Haitian entrant as qualified. Archive capture is 2025-10-31; later amendments not checked."
+     ],
+     "note": "Supported. 8.102.410.10(E)(8) NMAC (amended 7/1/2024; New Mexico Health Care Authority) lets a qualified non-citizen under the five-year bar take part in the state-funded TANF program."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "cat",
+      "u",
+      "tps",
+      "pasy",
+      "padj",
+      "nim"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "8.200.410 NMAC",
+       "url": "https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "http_status": 403,
+       "ok": true,
+       "final_url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "doc_file": "docs/jurTXNM2/08.200.0410.txt",
+       "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+       "role": "sets",
+       "quotes": [
+        "The following individuals are lawfully present and are exempt from the five-year bar: (1) Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+        "(ii) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+        "(vii) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+        "(e) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;"
+       ],
+       "replacement_url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+       "note": "Live srca.nm.gov returned HTTP 403 to curl and to Playwright. Read an Internet Archive capture of the agency's own page (captured 2025-04-01; origin Last-Modified 2024-09-06): 8.200.410 NMAC, issuing agency New Mexico Health Care Authority, amended 7/1/2024 and 9/1/2024. Treated as an official copy of the same page; amendments after the capture date were not checked. Text decoded as Windows-1252, so the apostrophe in 'Children’s' is the curly character in the source."
+      }
+     ],
+     "extra_sources": [],
+     "flags": [
+      "TPS, pending adjustment of status, pending asylum or convention against torture with employment authorization, and nonimmigrants are named in the NMAC list. U status is not named; a U visa holder is a nonimmigrant, covered by the nonimmigrant clause only by reading, so treat u as inferred. The site quote for 8.200.410 NMAC differs only in the apostrophe (straight vs curly)."
+     ],
+     "note": "Supported. 8.200.410.11 NMAC (capture 2025-04-01, last amended 9/1/2024; New Mexico Health Care Authority) exempts lawfully present children under 21 and pregnant individuals, with TPS, pending adjustment and pending asylum named."
+    }
+   ],
+   "flags": [
+    "srca.nm.gov returns HTTP 403 to scripts and to Playwright; rules read from Internet Archive captures of the agency pages (8.200.410 NMAC captured 2025-04-01, 8.102.410 NMAC captured 2025-10-31). Amendments after those dates not checked."
+   ]
+  }
+ }
+}

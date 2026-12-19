@@ -89,7 +89,7 @@
     {
       "id": "CA",
       "geoLevel": "state",
-      "ruleCount": 194,
+      "ruleCount": 198,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -184,7 +184,7 @@
     {
       "id": "DC",
       "geoLevel": "state",
-      "ruleCount": 113,
+      "ruleCount": 114,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -684,7 +684,7 @@
     {
       "id": "NM",
       "geoLevel": "state",
-      "ruleCount": 100,
+      "ruleCount": 101,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -723,7 +723,7 @@
     {
       "id": "NY",
       "geoLevel": "state",
-      "ruleCount": 158,
+      "ruleCount": 159,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -967,7 +967,7 @@
     {
       "id": "TX",
       "geoLevel": "state",
-      "ruleCount": 122,
+      "ruleCount": 125,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -986,7 +986,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2567,
+      "ruleCount": 2566,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",

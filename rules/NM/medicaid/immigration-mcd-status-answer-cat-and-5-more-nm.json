@@ -115,11 +115,35 @@
       },
       "legal_basis": [
         {
-          "citation": "NM HCA Medicaid changes page",
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
           "role": "sets",
-          "url": "https://www.hca.nm.gov/medicaid-changes",
-          "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
-          "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+          "quote": "The following individuals are lawfully present and are exempt from the five-year bar: (1) Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+          "quote_sha256": "e5e960b44797c7203b7b02322fba57698d4992959645a4b6c28221704b5a9f06",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+          "quote": "(ii) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+          "quote_sha256": "67a35a427e72bcad6bffa55d2b84dd09ecdd4a52d898fa4370ad5296e98961f6",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+          "quote": "(vii) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+          "quote_sha256": "cd42eeb7081c69258a333c3ff8db4949e4cb5cb56be0866e4def20a49e1680c2",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html",
+          "quote": "(e) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+          "quote_sha256": "4d68b57d013cd00eab164b17c2a683fb905c7e677f34998c5c92a3c0a5afaae8",
           "retrieved_at": "2026-12-19"
         }
       ],
@@ -136,7 +160,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "NM HCA page keeps children under 21 and pregnant lawful residents on Medicaid. NMAC quote unchecked (403). Note: people in these groups enrolled Sep 30 2026 may also get the state program. This rule has no quote of its own: its source 8.200.410 NMAC could not be read (HTTP 403). The quote is the New Mexico Health Care Authority page that the first New Mexico Medicaid rule cites, which supports the answer for children and pregnant people."
+      "notes": "Supported. 8.200.410.11 NMAC (capture 2025-04-01, last amended 9/1/2024; New Mexico Health Care Authority) exempts lawfully present children under 21 and pregnant individuals, with TPS, pending adjustment and pending asylum named. Flags: TPS, pending adjustment of status, pending asylum or convention against torture with employment authorization, and nonimmigrants are named in the NMAC list. U status is not named; a U visa holder is a nonimmigrant, covered by the nonimmigrant clause only by reading, so treat u as inferred. The site quote for 8.200.410 NMAC differs only in the apostrophe (straight vs curly)."
     }
   ],
   "tests": [

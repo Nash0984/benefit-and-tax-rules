@@ -1,0 +1,293 @@
+{
+ "group": "jurNYDC2",
+ "jurisdictions": {
+  "ny": {
+   "rules": [
+    {
+     "index": 5,
+     "program": "tanf",
+     "statuses": [
+      "lpr",
+      "par",
+      "vawa",
+      "ce"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "N.Y. Social Services Law 158(1)(g)",
+       "url": "https://www.nysenate.gov/legislation/laws/SOS/158",
+       "http_status": 403,
+       "ok": true,
+       "final_url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+       "doc_file": "docs/jurNYDC2/ny_sos158_wayback.txt",
+       "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+       "role": "sets",
+       "quotes": [
+        "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+        "A person is eligible for safety net assistance who is financially needy as determined in accordance with title one of this article and the regulations promulgated thereunder, is not in sanction status for a program authorized by this chapter and:"
+       ],
+       "replacement_url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+       "note": "Live nysenate.gov returned 403 to curl and to Playwright (Cloudflare security check, saved in ny_sos158_nysenate.txt). Read the Internet Archive capture of the same nysenate.gov page, captured 2025-08-11 (latest capture available), downloaded with curl. Law is Social Services Law, chapter 55, article 5, title 3, section 158 Eligibility, enacted by the New York legislature; the statute has no agency author. Capture is 16 months old, so an amendment after 2025-08-11 would not show. legislation.nysenate.gov API needs a key (401); public.leginfo.state.ny.us section link not found."
+      }
+     ],
+     "flags": [
+      "Subdivision 1(g) covers 'a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three' of PRWORA, which is the five-year wait for qualified aliens who entered on or after August 22, 1996. It also covers a noncitizen permanently residing under color of law who is not a qualified alien (PRUCOL).",
+      "Statute text is a Wayback capture of the official nysenate.gov page dated 2025-08-11; live page blocked by Cloudflare (403 to curl and Playwright)."
+     ],
+     "note": "Supported. 158(1)(g) makes eligible for safety net assistance any financially needy qualified alien barred from federal TANF solely by PRWORA section 403 (the five-year wait). lpr, par, vawa and ce are qualified statuses subject to that wait, so Y holds when the person is in the wait; the statute names no agency payer, the safety net assistance is the State program (administered by OTDA and social services districts). Text read from official nysenate.gov page via Wayback capture 2025-08-11."
+    }
+   ],
+   "flags": []
+  },
+  "dc": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr",
+      "ref",
+      "asy",
+      "wh",
+      "cat",
+      "par",
+      "t",
+      "vawa",
+      "u",
+      "hp",
+      "tps",
+      "pasy",
+      "padj",
+      "nim",
+      "ce",
+      "daca",
+      "none"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "DHCF: DC Health Care Alliance for Adults",
+       "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+       "doc_file": "docs/jurNYDC2/dc_alliance.txt",
+       "citation": "DHCF Alliance for Adults page",
+       "role": "sets",
+       "quotes": [
+        "DC Health Care Alliance for Adults (“Alliance”) Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+        "The Alliance program serves low-income adults who have no other health insurance and are not eligible for Medicare."
+       ],
+       "replacement_url": null,
+       "note": "Page is undated; its income table cites 2026 federal poverty figures 'as of January 16, 2026'. Issued by DC Department of Health Care Finance (DHCF). Read with curl. The earlier quote used straight quotation marks around Alliance; the page has curly marks, so the earlier checker missed it. Quote replaced by the verbatim text with the page's own curly marks."
+      },
+      {
+       "label": "DHCF Medicaid Director Letter 26-03",
+       "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+       "doc_file": "docs/jurNYDC2/dc_mdl.txt",
+       "citation": "DHCF MDL 26-03",
+       "role": "sets",
+       "quotes": [
+        "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+        "To be eligible for Alliance, adults (21+) must have a household income at or below 133% FPL (+5% disregard)."
+       ],
+       "replacement_url": null,
+       "note": "Dated September 10, 2026; issued by DHCF, Office of the Senior Deputy Director and Medicaid Director; covers October 1, 2026 to September 30, 2027. Read with curl then pdftotext."
+      },
+      {
+       "label": "DHCF Alliance Program FAQ (English, August 2025)",
+       "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+       "doc_file": "docs/jurNYDC2/dhcf_alliance_faq.txt",
+       "citation": "DHCF Alliance FAQ",
+       "role": "explains",
+       "quotes": [
+        "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid."
+       ],
+       "replacement_url": null,
+       "note": "Dated August 2025, issued by DHCF, before the October 1, 2026 federal changes. Shows Alliance is the program for people who are not eligible for Medicaid, so a person who stays Medicaid-eligible (a green card holder past the five-year wait, a Cuban or Haitian entrant) is in Medicaid and not in Alliance. Read with curl then pdftotext."
+      },
+      {
+       "label": "DHCF Adult Noncitizen Eligibility Changes",
+       "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/page/adult-noncitizen-eligibility-changes",
+       "doc_file": "docs/jurNYDC2/dc_noncit.txt",
+       "citation": "DHCF adult noncitizen eligibility page",
+       "role": "explains",
+       "quotes": [
+        "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+        "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status."
+       ],
+       "replacement_url": null,
+       "note": "Page is undated; describes changes starting October 1, 2026; issued by DHCF. Lists who loses federal Medicaid on October 1, 2026 and says Emergency Medicaid remains. Does not mention Alliance by name. Read with curl."
+      },
+      {
+       "label": "DHCF Biweekly Eligibility Meeting, September 23, 2026",
+       "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+       "doc_file": "docs/jurNYDC2/dhcf_elig_092326.txt",
+       "citation": "DHCF eligibility meeting slides 2026-09-23",
+       "role": "explains",
+       "quotes": [
+        "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status"
+       ],
+       "replacement_url": null,
+       "note": "Slide deck dated September 23, 2026, issued by DHCF ('For Official Government Use Only' footer on the deck, posted on dhcf.dc.gov). A slide table also routes people with lawful presence not confirmed and income up to 138% FPL to Alliance. Read with curl then pdftotext."
+      },
+      {
+       "label": "DHCF Biweekly Eligibility Meeting, October 7, 2026",
+       "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+       "doc_file": "docs/jurNYDC2/dhcf_elig_100726.txt",
+       "citation": "DHCF eligibility meeting slides 2026-10-07",
+       "role": "explains",
+       "quotes": [
+        "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance"
+       ],
+       "replacement_url": null,
+       "note": "Slide deck dated October 7, 2026 by file name, issued by DHCF. Reports 544 of 571 affected Medicaid enrollees moved to Alliance on October 1, 2026. Read with curl then pdftotext."
+      }
+     ],
+     "flags": [
+      "Alliance for Adults is open to DC residents 21+ with income at or below 133% FPL plus 5% disregard, no other health insurance and no Medicare (DHCF page and MDL 26-03). Children 20 and under have a separate Alliance group (DHCF: 'no changes ... for children').",
+      "No DHCF document lists immigration statuses one by one. The Y rests on three DHCF statements: Alliance is for residents 'not eligible for Medicaid' (Alliance page), 'Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status' (2026-09-23 slides), and 544 of 571 Medicaid enrollees who lost federal Medicaid on October 1, 2026 moved to Alliance (2026-10-07 slides).",
+      "People who stay Medicaid-eligible after October 1, 2026 (green card holders past the five-year wait or exempt from it, Cuban and Haitian entrants, COFA citizens, children under 21, pregnant people) are in Medicaid and not Alliance. The Y holds as coverage, but the words 'through the DC Health Care Alliance' fit only people who are not Medicaid-eligible.",
+      "An adult on Medicare is not eligible for Alliance for Adults ('not eligible for Medicare' / 'no other health insurance, including Medicare'). DHCF slides say Medicare ends January 4, 2027 for noncitizens affected by the federal law, after which they may apply for Alliance."
+     ],
+     "note": "Supported with conditions. DHCF (Alliance page, MDL 26-03 dated 2026-09-10, FAQ Aug 2025, slides 2026-09-23 and 2026-10-07): Alliance is DC-funded for residents not eligible for Medicaid, adults 21+ at 133% FPL + 5% disregard, October 1, 2026 to September 30, 2027. Statuses that lost federal Medicaid (ref, asy, wh, cat, par, t, vawa, u, hp, tps, pasy, padj, nim, daca, none) land in Alliance if they meet age, income and no-other-coverage tests; lpr and ce in the wait or without Medicaid status also. Issued by DHCF."
+    },
+    {
+     "index": 100,
+     "program": "tanf",
+     "statuses": [],
+     "answer": null,
+     "answer_verdict": "supported",
+     "kind": "note",
+     "sources": [
+      {
+       "label": "DC DHS ESA Policy Manual, chapter 7 (TANF/GC immigrant eligibility table)",
+       "url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/page_content/attachments/ESA_Policy_Manual_Combined.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/page_content/attachments/ESA_Policy_Manual_Combined.pdf",
+       "doc_file": "docs/jurNYDC2/dc_esa.txt",
+       "citation": "DC DHS ESA Policy Manual, ch. 7 (7.4.1, 7.4.2 TANF/GC table)",
+       "role": "sets",
+       "quotes": [
+        "entered the country on or after August 22, 1996 and has been in the U.S. in a 'qualified status' for more than 5 years",
+        "immigrants who currently fall into a 'qualified' category and who entered the country on or before August 22, 1996 are eligible for TANF, regardless of their immigration status when they entered the country on or before August 22, 1996.",
+        "The District's state-only program, POWER, is also available for TANF customers unable to meet TANF work requirements due to a physical or mental incapacity. POWER provides locally-funded cash assistance to these families."
+       ],
+       "replacement_url": null,
+       "note": "Issued by DC Department of Human Services, Economic Security Administration. The PDF at this URL was created 2015-09-09 (PDF metadata); the manual carries no revision date in its text, so it predates the 2025 federal changes. Read with curl then pdftotext (25,531 lines). Quote 3 names the District-funded programs (POWER, General Assistance for Children) that sit beside TANF; neither is a program for the five-year wait group."
+      },
+      {
+       "label": "D.C. Code 4-205.24(b)",
+       "url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://code.dccouncil.gov/us/dc/council/code/sections/4-205.24",
+       "doc_file": "docs/jurNYDC2/dc_code.txt",
+       "citation": "D.C. Code 4-205.24(a)-(b)",
+       "role": "sets",
+       "quotes": [
+        "Any person who is not a citizen of the United States and who is a “qualified alien”, as defined by § 431 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, may receive any District-funded benefit if otherwise eligible under applicable District law, regardless of the person’s date of entry into the United States.",
+        "(a) Any person who is not a citizen of the United States, who entered the United States before August 22, 1996, and who is a “qualified alien”, as defined by § 431 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, approved August 22, 1996 (110 Stat. 2105; 8 U.S.C. § 1641), may receive the following: (1) TANF benefits, if otherwise eligible under this chapter;"
+       ],
+       "replacement_url": null,
+       "note": "Enacted by the Council of the District of Columbia; subsection (b) added by D.C. Law 12-241, April 20, 1999 (46 DCR 905), per the history line on the page. Read with curl on the Council's own code site. The earlier quote said 'section 431'; the code reads '§ 431' (and straight quotation marks versus the code's curly marks), so quote replaced by text copied from the page."
+      },
+      {
+       "label": "DC TANF State Plan, effective October 1, 2026",
+       "url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf",
+       "doc_file": "docs/jurNYDC2/dc_tanf_plan.txt",
+       "citation": "DC TANF State Plan (effective Oct. 1, 2026), Sec. 4(2) and Sec. 3 item 7",
+       "role": "sets",
+       "quotes": [
+        "Treatment of Immigrants: D.C. provides assistance to all qualified immigrants except for those immigrants who entered on or after August 22, 1996, who have not been in the country for five (5) years, and who are not otherwise exempt from the five-year limitation imposed by Federal law.",
+        "MOE-Funded Separate State Programs: D.C. does not provide cash assistance under an MOE-funded Separated State Program;",
+        "The District uses federal, Maintenance of Effort (MOE)/Separate State Program, and Solely State Funded (SSF) funds to operate a cash assistance program",
+        "a TANF household may receive cash assistance for longer than the federal 60-month time limit, in accordance with D.C. statute and regulation; however, these additional months are funded with MOE/Separate State Program or Solely State Funded funds."
+       ],
+       "replacement_url": null,
+       "note": "Issued by DC Department of Human Services (PDF created 2026-09-29; text says provisions are effective October 1, 2026). This is the District's own statement of how it treats immigrants in TANF: assistance to all qualified immigrants except those who entered on or after August 22, 1996 and have not been in the country five years and are not exempt. Read with curl then pdftotext. Found through a search; not in the input."
+      },
+      {
+       "label": "DC DHS ESA Policy Manual, Revised 2 (chapter 7 TANF/GC table)",
+       "url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/publication/attachments/ESA-Policy-Manual-Combined-Revised-2.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://dhs.dc.gov/sites/default/files/dc/sites/dhs/publication/attachments/ESA-Policy-Manual-Combined-Revised-2.pdf",
+       "doc_file": "docs/jurNYDC2/dc_esa_rev2.txt",
+       "citation": "DC DHS ESA Policy Manual (revised), ch. 7 TANF/GC table",
+       "role": "explains",
+       "quotes": [
+        "entered the country on or after August 22, 1996 and has been in the U.S. in a 'qualified status' for more than 5 years"
+       ],
+       "replacement_url": null,
+       "note": "Issued by DC DHS ESA; PDF created 2017-12-27 (metadata). Same table wording as the 2015 file. Searched for a newer manual and found none. Read with curl then pdftotext."
+      },
+      {
+       "label": "Social Security Act 1903(v)(4)(A) (federal option)",
+       "url": "https://www.ssa.gov/OP_Home/ssact/title19/1903.htm",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.ssa.gov/OP_Home/ssact/title19/1903.htm",
+       "doc_file": "docs/jurNYDC2/ssa_1903.txt",
+       "citation": "Social Security Act 1903(v)(4)(A), 42 U.S.C. 1396b(v)(4)(A)",
+       "role": "exception",
+       "quotes": [
+        "A State may elect (in a plan amendment under this title) to provide medical assistance under this title, notwithstanding sections 401(a), 402(b), 403, and 421 of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996, to children and pregnant women who are lawfully residing in the United States (including battered individuals described in section 431(c) of such Act) and who are otherwise eligible for such assistance, within either or both of the following eligibility categories"
+       ],
+       "replacement_url": null,
+       "note": "FEDERAL OPTION, a Medicaid and CHIP option for children and pregnant women, not a TANF rule. ssa.gov returned 403 to curl; read with Playwright (HTTP 200) on the Social Security Administration's compilation of the Social Security laws; page shows no effective date. Attached to this note at the coordinator's request."
+      },
+      {
+       "label": "42 U.S.C. 1396b(v)(4)(A) (federal option), Cornell LII mirror",
+       "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+       "doc_file": "docs/jurNYDC2/usc_1396b_cornell.txt",
+       "citation": "42 U.S.C. 1396b(v)(4)(A)",
+       "role": "exception",
+       "quotes": [
+        "(A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States (including battered individuals described in section 1641(c) of title 8) and who are otherwise eligible for such assistance, within either or both of the following eligibility categories:"
+       ],
+       "replacement_url": null,
+       "note": "FEDERAL OPTION, same provision as Social Security Act 1903(v)(4)(A), in U.S. Code form. Read with curl from law.cornell.edu (acceptable mirror). uscode.house.gov returned 404 to Playwright for the granule URL tried. A Medicaid and CHIP option, not a TANF rule."
+      }
+     ],
+     "flags": [
+      "NOTE, NOT A RULE: this is the DC TANF follows-federal note (matchesFederal, program tanf). It sets no status answer.",
+      "Federal option: Social Security Act 1903(v)(4)(A) and 42 U.S.C. 1396b(v)(4)(A) let a State cover lawfully residing children and pregnant women in Medicaid and CHIP notwithstanding the five-year wait; it is a Medicaid option and does not apply to TANF.",
+      "Finding on DC-paid TANF for the five-year wait group: none found. D.C. Code 4-205.24(b) lets a qualified alien receive any District-funded benefit whatever the entry date, but the District's own TANF State Plan (effective 2026-10-01, Section 4 item 2) says DC gives TANF to all qualified immigrants except those who entered on or after August 22, 1996, have not been here five years and are not exempt, and Section 3 item 7 says DC provides no cash assistance under an MOE-funded separate state program.",
+      "Sections searched for a DC-paid TANF track for that group, with no hit: ESA Policy Manual Part I (2.3 TANF, 2.3.2 eligibility, 2.4 General Assistance for Children, POWER mention at 2.3), Part III 1.9 screening for POWER, Part IV chapter 7 (7.1 to 7.8, tables 7.4.2 for TANF/GC, FS, SSI/IDA), Part VIII 3.11 POWER, Part IX chapters 1 (burial) and 2 (Interim Disability Assistance), Appendix B glossary; TANF State Plan Section 3 (service delivery and MOE programs) and Section 4 (special provisions). POWER (state-only cash for TANF customers who cannot meet work rules due to incapacity) and General Assistance for Children exist, but the manual routes both through TANF-eligible households, and the GC row in the chapter 7 table uses the same five-year rule as TANF.",
+      "TANF State Plan Section 1 says the District uses federal, MOE separate state program, and Solely State Funded (SSF) funds, and uses SSF/MOE funds for months beyond the 60-month time limit; neither the plan nor the manual says SSF funds pay anyone in the five-year wait. This is a negative from the documents searched, not proof.",
+      "The ESA manual file named in the input is a 2015 PDF; a 2017 revision exists; the manual text is older than the 2026 plan and the 2025 federal law. The 2026 State Plan is the current statement.",
+      "Input quote said 'section 431' and used straight quotes; the code reads '§ 431' with curly quotes. Quotes here are copied from the saved page text."
+     ],
+     "note": "Supported (no DC-paid TANF for the five-year wait found). DC DHS TANF State Plan effective 2026-10-01 and DC DHS ESA Policy Manual chapter 7 (undated text; 2015 and 2017 PDFs) apply the federal five-year wait to TANF; D.C. Code 4-205.24(b), D.C. Law 12-241 (1999), authorizes District-funded benefits for qualified aliens regardless of entry date but no program using it for the wait group was found."
+    }
+   ],
+   "flags": []
+  }
+ }
+}

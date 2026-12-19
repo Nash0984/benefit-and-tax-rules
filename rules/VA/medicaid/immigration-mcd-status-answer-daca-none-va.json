@@ -69,6 +69,30 @@
           "quote": "Pregnant noncitizens who are not lawfully residing may be enrolled in FAMIS Prenatal, regardless of their immigration status, if they meet all other eligibility requirements.",
           "quote_sha256": "06eb68b042d2a143ed0e80ed2e8ab3130c9c7fefdc684aa954b1e52450efab28",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 A",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "For a pregnant woman who is not lawfully residing in the U.S., or has the immigration status of DACA, use Chapter M23 to evaluate her eligibility for FAMIS Prenatal Coverage.",
+          "quote_sha256": "a95e16a8b002c32e1cfdb936148366a3858a556538fadafd76ea5d60e94b50a0",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 A",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "This policy does not apply to individuals who receive temporary relief from removal under the Deferred Action for Childhood Arrivals (DACA) process announced by the U.S. Department of Homeland Security on June 15, 2012.",
+          "quote_sha256": "6bdbf320307348476275939b94e65ccce8c01f45b11daa89902cc0f4bae50147",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.411",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+          "quote": "Unqualified noncitizens, with the exception of pregnant women who are eligible for FAMIS Prenatal Coverage, are eligible for emergency services only if they meet all other Medicaid eligibility requirements.",
+          "quote_sha256": "e418b731b1eb9d79eb27455b061a3188bb29452838b0855423c5312cd5a1ec2b",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {

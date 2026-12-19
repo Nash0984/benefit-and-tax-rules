@@ -19,7 +19,7 @@ program in its version notes, and each jurisdiction rule reads the federal rule 
 Run: python3 immigration-rules-work/build-immigration-rules-2026-12-19.py, then python3 catalogs/generate-catalogs.py.
 A second run gives the same files.
 """
-import hashlib, json, re, sys
+import datetime, hashlib, json, re, sys
 from collections import OrderedDict
 from pathlib import Path
 from urllib.parse import urlparse
@@ -66,6 +66,12 @@ PROG = {
 ROLE = {'sets': 'sets', 'implements': 'implements', 'explains': 'explains', 'exception': 'excepts', 'excepts': 'excepts',
         'changes': 'changes'}
 SECONDARY_HOSTS = ('courthousenews.com',)
+
+
+# Graham, 2026-12-19: where the verification did not support the website's answer, the rule gives what the law says.
+LAW = {('tanf', 'hp'): 'S', ('tanf', 'ce'): 'S', ('l8', 'cat'): 'N', ('l8', 'hp'): 'U'}
+LAW.update({('wic', s): 'S' for s in ('ltr', 'cat', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
+LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 
 
 def sha(q): return hashlib.sha256(q.encode('utf-8')).hexdigest()
@@ -217,7 +223,7 @@ def build_federal():
             return [basis(s, q)]
 
         def answers(day_changes):
-            return lambda sid: day_changes.get(sid, site_answer[(pid, sid)])
+            return lambda sid: day_changes.get(sid, LAW.get((pid, sid), site_answer[(pid, sid)]))
 
         unclear = [f'{sid}: {a["note"]}' for sid, a in v['answers'].items() if a['verdict'] != 'supported']
         notes_parts = []
@@ -225,7 +231,7 @@ def build_federal():
         if related:
             notes_parts.append('Existing rules for this program that hold related law and are not copied here: ' + ', '.join(related) + '.')
         if unclear:
-            notes_parts.append('Verification could not settle these answers; the site answer is kept and the agent note follows. ' + ' '.join(unclear))
+            notes_parts.append('The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: ' + ', '.join(f'{s} {site_answer[(pid, s)]} to {a}' for (p_, s), a in LAW.items() if p_ == pid) + '. Agent notes: ' + ' '.join(unclear))
         if v.get('flags'):
             notes_parts.append('Verification flags: ' + ' '.join(v['flags']))
         notes = ' '.join(notes_parts)
@@ -235,7 +241,7 @@ def build_federal():
         if changes:
             split = changes[0]['from']
             ch = {sid: e['answer'] for e in changes for sid in e['statuses']}
-            day_before = (__import__('datetime').date.fromisoformat(split) - __import__('datetime').timedelta(days=1)).isoformat()
+            day_before = (datetime.date.fromisoformat(split) - datetime.timedelta(days=1)).isoformat()
             versions.append(ver({'from': CROSS['asOf'], 'to': day_before}, table(answers({}), case_basis), lb, notes, status))
             later = notes + ' From ' + split + ' the answer is ' + ', '.join(f'{sid} = {a}' for sid, a in ch.items()) + ' (' + site_prog['rule'] + ')'
             versions.append(ver({'from': split}, table(answers(ch), case_basis), lb, later, status))
@@ -245,7 +251,7 @@ def build_federal():
         tests = []
         shown = set()
         for sid in status_ids:
-            a = site_answer[(pid, sid)]
+            a = LAW.get((pid, sid), site_answer[(pid, sid)])
             if a not in shown:
                 shown.add(a)
                 tests.append({'name': f'{status_names[sid]}: {legend[a]}', 'on': CROSS['asOf'], 'facts': {'immigration_status': sid}, 'expect': a})
@@ -268,7 +274,36 @@ def build_federal():
 
 
 # ---------------------------------------------------------------- jurisdiction rules
-LEFT_OUT = {('ca', 0), ('ca', 1), ('ca', 2), ('ca', 3), ('tx', 0), ('tx', 1), ('tx', 2), ('nm', 1), ('ny', 5), ('dc', 0)}
+LEFT_OUT = set()  # Graham, 2026-12-19: no jurisdiction is held back; the 11 blocked sources were read with a browser or an official copy
+BROWSER_FILES = ('jurCA2', 'jurTXNM2', 'jurNYDC2')  # the blocked sources, read with Playwright or an archived official copy
+DROP_QUOTES = {'DC Health Care Alliance for Adults ("Alliance") Program is a'}  # the checker could not find it
+
+
+def merged_rule(ver_j, jid, idx):
+    """The verification entry of a jurisdiction rule with the sources the browser files read; a source with no quote in the first file is replaced by the same label read with a browser."""
+    vr = json.loads(json.dumps(ver_j[jid]['rules'][idx]))
+    srcs = vr['sources'] + vr.get('extra_sources', [])
+    by_label = {s['label']: i for i, s in enumerate(srcs)}
+    for g in BROWSER_FILES:
+        d = json.loads((VER / f'{g}.json').read_text(encoding='utf-8'))['jurisdictions']
+        for r in d.get(jid, {}).get('rules', []):
+            if r['index'] != idx:
+                continue
+            vr['flags'] = vr.get('flags', []) + r.get('flags', [])
+            vr['answer_verdict'] = r['answer_verdict']
+            vr['note'] = r.get('note') or vr.get('note', '')
+            for s in r.get('sources', []) + r.get('extra_sources', []):
+                if not s.get('quotes'):
+                    continue
+                if s['label'] in by_label and not srcs[by_label[s['label']]].get('quotes'):
+                    srcs[by_label[s['label']]] = s
+                elif s['label'] not in by_label:
+                    by_label[s['label']] = len(srcs)
+                    srcs.append(s)
+    for s in srcs:
+        s['quotes'] = [q for q in (s.get('quotes') or []) if q not in DROP_QUOTES]
+    vr['sources'], vr['extra_sources'] = srcs, []
+    return vr
 
 
 def slug_for(statuses):
@@ -278,7 +313,8 @@ def slug_for(statuses):
 def build_jurisdictions():
     ver_j = {}
     for g in ('jurCA', 'jurNYNMDC', 'jurPATXVA'):
-        ver_j.update(json.loads((VER / f'{g}.json').read_text(encoding='utf-8'))['jurisdictions'])
+        for jk, jv in json.loads((VER / f'{g}.json').read_text(encoding='utf-8'))['jurisdictions'].items():
+            ver_j[jk] = jv
     nm_hca = None
     built = []
     for j in JUR['jurisdictions']:
@@ -286,7 +322,7 @@ def build_jurisdictions():
         for idx, rule in enumerate(j.get('rules', [])):
             if (jid, idx) in LEFT_OUT:
                 continue
-            vr = ver_j[jid]['rules'][idx]
+            vr = merged_rule(ver_j, jid, idx)
             assert vr['program'] == rule['program'] and vr['statuses'] == rule['statuses'], (jid, idx)
             srcs = [source_view(s, 's', i) for i, s in enumerate(vr['sources'])]
             lb = []
@@ -320,7 +356,7 @@ def build_jurisdictions():
             other = next((s for s in status_ids if s not in rule['statuses']), None)
             if other:
                 tests.append({'name': f'{status_names[other]} in {j["name"]}: the federal answer', 'on': TODAY,
-                              'facts': {'immigration_status': other}, 'expect': site_answer[(pid, other)]})
+                              'facts': {'immigration_status': other}, 'expect': LAW.get((pid, other), site_answer[(pid, other)])})
             out = OrderedDict([
                 ('id', rid),
                 ('title', f'{j["name"]}: {next(p["name"] for p in CROSS["programs"] if p["id"] == pid)} answer for {len(rule["statuses"])} immigration status' + ('' if len(rule['statuses']) == 1 else 'es')),
