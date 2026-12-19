@@ -23,7 +23,7 @@
         {
           "citation": "KRS Sec. 205.200; 7 CFR Sec. 273.8(b)(2)",
           "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/allotment/COLA"
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf"
         }
       ],
       "evidence": {
@@ -35,7 +35,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "SNAP asset_limit_elderly_disabled_cents",
-      "notes": "Source publication: Kentucky SNAP Policy Manual - non-BBCE federal resource test (FY2026); 7 CFR Sec. 273.8. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $4,500 for FY2026 (Oct 1, 2025 to Sep 30, 2026). Quote: \"SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM MAXIMUM ASSET LIMITS OCTOBER 1, 2025, TO SEPTEMBER 30, 2026 ... Households with at least one member who is age 60 or older or is disabled* $4,500\" (https://www.fna.usda.gov/snap/allotment/COLA). Value left as loaded until Graham decides."
+      "notes": "Source publication: Kentucky SNAP Policy Manual - non-BBCE federal resource test (FY2026); 7 CFR Sec. 273.8. Status in the source: approved. Proof task, 2026-12-06: the source differs. Source: $4,500 for FY2026 (Oct 1, 2025 to Sep 30, 2026). Quote: \"SUPPLEMENTAL NUTRITION ASSISTANCE PROGRAM MAXIMUM ASSET LIMITS OCTOBER 1, 2025, TO SEPTEMBER 30, 2026 ... Households with at least one member who is age 60 or older or is disabled* $4,500\" (https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf). Value left as loaded until Graham decides."
     }
   ],
   "origin": [
