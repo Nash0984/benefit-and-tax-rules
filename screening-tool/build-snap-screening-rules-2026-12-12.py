@@ -388,6 +388,43 @@ for rid, column, kind, title, old_end in PA_RULES:
     else:
         write(d)
 
+# ---------------------------------------------------------------- 3d. Ohio's own figures for FY2027 (added 2026-12-19)
+# The Ohio Department of Job and Family Services sets Ohio's allowances each October 1 in a Food Assistance Change
+# Transmittal. No. 112 (August 31, 2026) gives the October 1, 2026 figures. Ohio's FY2026 figures stay the FNS table row.
+OH_URL = ('https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/Food%20Assistance/'
+          'Food%20Assistance%20Change%20Letters/2026/FACT_112_October_1_2026_Mass_Change.pdf')
+OH_CITE = 'Ohio Department of Job and Family Services, Food Assistance Change Transmittal No. 112, October 1, 2026, Mass Change (August 31, 2026)'
+OH_QUOTE = ('Standard Utility Allowance $793 Limited Utility Allowance $496 Single Standard Utility Allowance $112 '
+            'Single Telephone Allowance $48')
+OH_READ = '2026-12-19'
+OH_EVID = {'verified_by': 'Claude Code session, 2026-12-19: quote read in the transmittal PDF linked', 'verified_at': OH_READ}
+OH_NOTE = ('Read 2026-12-19 from the PDF at the linked address (pdftotext). The transmittal prints each figure under its name; the '
+           'quote joins those lines. Ohio Administrative Code 5101:4-4 says the Department sets utility allowances and publishes them '
+           'in a transmittal. The Ohio Department of Medicaid, MEPL 199 (September 1, 2026), gives the same $793. The end date is the '
+           'end of the federal fiscal year, when the next transmittal applies.')
+OH_RULES = [  # (rule id, cents, title, what the transmittal calls it)
+    ('snap.state.hcsua.oh', 79300, 'Ohio standard utility allowance, heating or cooling', 'Standard Utility Allowance'),
+    ('snap.state.sua.oh', 49600, 'Ohio limited utility allowance, two or more utilities other than heating or cooling', 'Limited Utility Allowance'),
+    ('snap.state.sua-single.oh', 11200, 'Ohio single standard utility allowance, one utility that is not heating, cooling or a telephone', 'Single Standard Utility Allowance'),
+    ('snap.state.phone-allowance.oh', 4800, 'Ohio single telephone allowance', 'Single Telephone Allowance'),
+]
+for rid, cents, title, name in OH_RULES:
+    b = basis(OH_CITE, OH_URL, name, OH_QUOTE)
+    b['retrieved_at'] = OH_READ
+    v = {'effective': {'from': FY27[0], 'to': FY27[1]}, 'status': 'active', 'value': cents, 'legal_basis': [b],
+         'evidence': OH_EVID, 'change': {'by': 'Claude Code session, for Graham O\'Neill', 'at': OH_READ,
+                                        'reason': 'Adds Ohio\'s own figure for federal fiscal year 2027 from its October 1, 2026 transmittal.'},
+         'title': title, 'notes': OH_NOTE}
+    d = {'id': rid, 'title': title, 'statement': title + ', in cents a month, from Ohio Food Assistance Change Transmittal No. 112.',
+         'program': 'snap', 'agency': 'Ohio Department of Job and Family Services', 'jurisdiction': 'OH', 'kind': 'parameter',
+         'entity': 'snap_unit', 'unit': 'cents', 'period': 'none', 'versions': [v], 'origin': ORIGIN}
+    if rid in paths:
+        d = load(rid)
+        d['versions'] = [x for x in d['versions'] if x['effective']['from'] != FY27[0]] + [v]
+        save(d)
+    else:
+        write(d)
+
 # ---------------------------------------------------------------- 3b. the utility allowance lookup
 KINDS = ['heating-and-cooling', 'limited', 'electricity', 'gas-and-fuel', 'water', 'sewage', 'trash', 'telephone']
 COLUMN = {'heating-and-cooling': 0, 'limited': 1, 'electricity': 2, 'gas-and-fuel': 3, 'water': 4, 'sewage': 5, 'trash': 6, 'telephone': 7}
@@ -455,6 +492,9 @@ STATE = {  # (code, kind, selector) -> rule id
     ('NYC', 'telephone', None): 'snap.state.phone-allowance.nyc',
     ('PA', 'heating-and-cooling', None): 'snap.state.hcsua.pa', ('PA', 'limited', None): 'snap.state.sua.pa',
     ('PA', 'telephone', None): 'snap.state.phone-allowance.pa',
+    ('OH', 'heating-and-cooling', None): 'snap.state.hcsua.oh', ('OH', 'limited', None): 'snap.state.sua.oh',
+    ('OH', 'telephone', None): 'snap.state.phone-allowance.oh',
+    **{('OH', k, None): 'snap.state.sua-single.oh' for k in ['electricity', 'gas-and-fuel', 'water', 'sewage', 'trash']},
     **{('PA', k, None): 'snap.state.sua-single.pa' for k in ['electricity', 'gas-and-fuel', 'water', 'sewage', 'trash']},
 }
 
@@ -534,7 +574,7 @@ def lookups(fy):
             if cond is not True:
                 term['args'].append(cond)
             published.append(term)
-    return table, quotes, {'cases': cases, 'default': 0}, op('or', *published)
+    return table, quotes, {'hitPolicy': 'UNIQUE', 'cases': cases, 'default': 0}, op('or', *published)
 
 
 fns_head = basis('USDA FNS, SNAP FY 2026 Standard Utility Allowances (SUA) by State (updated August 2026)', FNS_TABLE,
@@ -592,7 +632,10 @@ write({'id': 'snap.standard-utility-allowance',
            ('Pennsylvania, limited (non-heating), October 2026: $505', {'jurisdiction_code': 'PA', 'snap_utility_allowance_kind': 'limited'}, 50500),
            ('Pennsylvania, water alone, October 2026: $132', {'jurisdiction_code': 'PA', 'snap_utility_allowance_kind': 'water'}, 13200),
            ('Pennsylvania, telephone, October 2026: $111', {'jurisdiction_code': 'PA', 'snap_utility_allowance_kind': 'telephone'}, 11100),
-           ('Ohio, heating and cooling, October 2026: no figure held, 0', {'jurisdiction_code': 'OH'}, 0),
+           ('Ohio, heating and cooling, October 2026: $793', {'jurisdiction_code': 'OH'}, 79300),
+           ('Ohio, limited, October 2026: $496', {'jurisdiction_code': 'OH', 'snap_utility_allowance_kind': 'limited'}, 49600),
+           ('Ohio, water alone, October 2026: $112', {'jurisdiction_code': 'OH', 'snap_utility_allowance_kind': 'water'}, 11200),
+           ('Ohio, telephone, October 2026: $48', {'jurisdiction_code': 'OH', 'snap_utility_allowance_kind': 'telephone'}, 4800),
        ], '2026-12-12') + tests(UA_BASE, [
            ('Pennsylvania, heating and cooling, FY 2026: $857 from the State Handbook', {'jurisdiction_code': 'PA'}, 85700),
            ('Tennessee, heating and cooling, 4 people, FY 2026: $503', {'jurisdiction_code': 'TN', 'hh': 4}, 50300),
@@ -617,7 +660,8 @@ write({'id': 'snap.standard-utility-allowance.published',
        'tests': tests(UA_BASE, [
            ('California, heating and cooling, October 2026: held', {}, True),
            ('Pennsylvania, October 2026: held', {'jurisdiction_code': 'PA'}, True),
-           ('Ohio, October 2026: not held', {'jurisdiction_code': 'OH'}, False),
+           ('Ohio, October 2026: held', {'jurisdiction_code': 'OH'}, True),
+           ('Kentucky, October 2026: not held', {'jurisdiction_code': 'KY'}, False),
            ('Puerto Rico: not a SNAP State agency', {'jurisdiction_code': 'PR'}, False),
        ], '2026-12-12') + tests(UA_BASE, [
            ('Pennsylvania, FY 2026: held', {'jurisdiction_code': 'PA'}, True),
