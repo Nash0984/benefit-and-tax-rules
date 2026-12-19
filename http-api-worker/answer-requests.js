@@ -6,7 +6,7 @@
 // minutes. Routes under /v1/releases/{commit}/ never change, so they may be cached for a year.
 // Browsers on the allowed origins may read every GET. POST /v1/rules/{id}/evaluate stays for callers that are not
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
-import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
+import { RosterError, RuleBook, RuleError, SOCIAL_SECURITY_FEED_RULE_IDS, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
@@ -70,7 +70,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
   const latest = async () => (await store.latestRelease()) ?? (() => { throw noRelease(); })();
   const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
   const book = async (commit, id) => {
-    const rules = (await store.closure(commit, { roots: [id] })).map((r) => JSON.parse(r.text));
+    const rules = (await store.closure(commit, { roots: [id, ...SOCIAL_SECURITY_FEED_RULE_IDS] })).map((r) => JSON.parse(r.text));
     if (!rules.some((r) => r.id === id)) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${id}.`);
     return new RuleBook(rules);
   };

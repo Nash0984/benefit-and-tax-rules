@@ -79,8 +79,9 @@ export function factsForEntity(
   entity: EntityType,
   options?: { unitId?: string | null; memberId?: string | null; baseFacts?: Facts; book?: RuleBook | null; day?: string | null },
 ): { unit: DerivedAssistanceUnit; facts: Facts; socialSecurity: SocialSecurityFeed[] };
-export interface SocialSecurityFeed { rule: string; status: 'applied' | 'rule_not_loaded'; value: number | null; adds: string[] }
+export interface SocialSecurityFeed { rule: string; status: 'applied'; value: number | null; adds: string[] }
 export const SOCIAL_SECURITY_INCOME_FEEDS: Readonly<Record<string, readonly { rule: string; adds: readonly string[] }[]>>;
+export const SOCIAL_SECURITY_FEED_RULE_IDS: readonly string[];
 export function applySocialSecurityIncome(book: RuleBook | null, entity: EntityType, facts: Facts, day: string | null): { facts: Facts; feeds: SocialSecurityFeed[] };
 export type GeoLevel = 'zip' | 'municipality' | 'county_fips' | 'metro_area' | 'rating_area' | 'state';
 export const DEFAULT_GEO_LEVELS: readonly ['zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state', 'US'];

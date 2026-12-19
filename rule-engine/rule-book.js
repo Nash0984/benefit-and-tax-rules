@@ -415,6 +415,9 @@ export const SOCIAL_SECURITY_INCOME_FEEDS = Object.freeze({
   ]),
 });
 
+/** Every rule id a Social Security feed can run, for callers that load only part of a release. */
+export const SOCIAL_SECURITY_FEED_RULE_IDS = Object.freeze([...new Set(Object.values(SOCIAL_SECURITY_INCOME_FEEDS).flat().map((f) => f.rule))]);
+
 /** Adds each feed rule's value to the unit's income totals. Returns the new facts and what each feed added, for the cited result. */
 export function applySocialSecurityIncome(book, entity, facts, day) {
   const feeds = SOCIAL_SECURITY_INCOME_FEEDS[entity] ?? [];
@@ -422,12 +425,12 @@ export function applySocialSecurityIncome(book, entity, facts, day) {
   const next = { ...facts };
   const applied = [];
   for (const feed of feeds) {
-    if (!book.rules.has(feed.rule)) { applied.push({ rule: feed.rule, status: 'rule_not_loaded', value: null, adds: [...feed.adds] }); continue; }
+    if (!book.rules.has(feed.rule)) throw new RosterError(`Social Security income rule ${feed.rule} is not loaded, so benefits cannot be counted for ${entity}.`, { code: 'bad_roster' });
     let value;
     try {
       value = book.value(feed.rule, facts, day);
     } catch (error) {
-      if (error instanceof RuleError) throw new RosterError(`Social Security income rule ${feed.rule} could not run: ${error.message}`, { code: 'social_security_income_failed' });
+      if (error instanceof RuleError) throw new RosterError(`Social Security income rule ${feed.rule} could not run: ${error.message}`, { code: 'bad_roster' });
       throw error;
     }
     for (const name of feed.adds) next[name] = (next[name] ?? 0) + value;
