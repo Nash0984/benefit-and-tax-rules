@@ -10,7 +10,7 @@ jurCA2, jurTXNM2 and jurNYDC2 hold the sources that blocked scripted fetches, re
 Run: python3 immigration-rules-work/build-immigration-rules-2026-12-19.py (from anywhere; writes into the repository
 that holds it and takes no arguments)
 """
-import hashlib, json, re, sys
+import datetime, hashlib, json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -168,9 +168,6 @@ def case_note(a):
     return f"Verdict {v}. Site answer {a['site']}. {a.get('note', '')}".strip()
 
 
-def agent_note_flags(flags): return ' | '.join(flags)
-
-
 def existing_related(prog_code):
     out = []
     for fp in sorted((REPO / 'rules' / 'US' / prog_code).glob('*.json')) if (REPO / 'rules' / 'US' / prog_code).exists() else []:
@@ -193,7 +190,7 @@ def write(rule):
     return d / name
 
 
-def make_tests(rows, on, ref_fact=None):
+def make_tests(rows, on):
     return [{'name': f'{SNAME[s]}: {ans}', 'on': on, 'facts': {'immigration_status': s}, 'expect': ans} for s, ans in rows]
 
 
@@ -203,9 +200,6 @@ def build_federal():
     for pid, (code, prefix, agency, vfile) in FED.items():
         vp = j(VER / f'{vfile}.json')['programs'][pid]
         cp = PROGRAMS[pid]
-        site = {}
-        for s in STATUSES:
-            site[s] = None
         # the site's answers by status come from each status's answers list in program order
         order = [p['id'] for p in CROSS['programs']]
         k = order.index(pid)
@@ -251,7 +245,7 @@ def build_federal():
             later = dict(base_ans)
             for s in e['statuses']:
                 later[s] = e['answer']
-            v1['effective']['to'] = (__import__('datetime').date.fromisoformat(e['from']) - __import__('datetime').timedelta(days=1)).isoformat()
+            v1['effective']['to'] = (datetime.date.fromisoformat(e['from']) - datetime.timedelta(days=1)).isoformat()
             v2 = {'effective': {'from': e['from']}, 'status': 'active', 'logic': table(later), 'legal_basis': version_basis,
                   'evidence': {'verified_by': VERIFIED, 'verified_at': TODAY},
                   'change': dict(change, reason=change['reason'] + f" From {e['from']} the answer for {', '.join(e['statuses'])} is {e['answer']}.")}
