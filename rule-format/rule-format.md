@@ -102,7 +102,7 @@ Staging and production promotion are separate from rule-record versioning. Estab
 |---|---|
 | qc_platform rule files and the website's loaded rules | Same logic. Records with one id become one file, and each old record becomes a version. `source` becomes `legal_basis` and `evidence` |
 | OpenFisca-style dated values (jawnarch `lib/policy-parameters`) | Each dated value becomes a version |
-| Z3 axioms in TypeScript (jawnarch, JAWNmono1, jawn_the_younger, the policy app's corpus) | The assertion becomes a logic tree. Where it cannot be translated exactly, it stays `draft` with its original text kept for review |
+| Z3 axioms in TypeScript (jawnarch, JAWNmono1, agency-benefits-and-tax-platform-jawn, the policy app's corpus) | The assertion becomes a logic tree. Where it cannot be translated exactly, it stays `draft` with its original text kept for review |
 | SQL seeds, constants and tables (policy app, jawnarch, apsllccode, partner change reporting) | Each value becomes a parameter rule, with its quote where the source has one |
 | Retired database captures (Helium) | Each row becomes a version marked with its capture as origin |
 
@@ -118,7 +118,7 @@ Each name below is the one the products already use in code, and means the same 
 
 | Role | Real-world job | Where it is in code today |
 |---|---|---|
-| `platform_owner` | The operator of the platform and of this shared rule source. Publishes shared rules and decides who else may publish. | `platform_owner` in jawn_the_younger. tax-benefits-policy-system calls it `owner` (only the owner can publish policy). JAWNmono1 and jawnarch have no such role: their `platform_admin` is a cross-jurisdiction IT administrator, which is a different job. |
+| `platform_owner` | The operator of the platform and of this shared rule source. Publishes shared rules and decides who else may publish. | `platform_owner` in agency-benefits-and-tax-platform-jawn. tax-benefits-policy-system calls it `owner` (only the owner can publish policy). JAWNmono1 and jawnarch have no such role: their `platform_admin` is a cross-jurisdiction IT administrator, which is a different job. |
 | `program_admin` | The agency's program director, who oversees policy implementation, rules as code and compliance. Edits and approves the agency's own rule versions, and decides which of the agency's staff may help. | `program_admin` in JAWNmono1, jawnarch and tax-benefits-policy-system |
 | Reader | Anyone who reads rules. Needs no sign-in. | Not a role |
 
