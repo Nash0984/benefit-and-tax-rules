@@ -73,6 +73,49 @@ LAW = {('tanf', 'hp'): 'S', ('tanf', 'ce'): 'S', ('l8', 'cat'): 'N', ('l8', 'hp'
 LAW.update({('wic', s): 'S' for s in ('ltr', 'cat', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 
+# Graham, 2026-12-19, after the review of PR 82 (verification/fixes-2026-12-19.json): three answers fixed from the primary text.
+# 1. Medicare: the limit reaches current enrollees on the date 18 months after July 4, 2025 (2027-01-04), not on the CMS rule's 2027-01-01.
+# 2. Refugee cash and medical assistance, hp: N to S (a spouse or child paroled after the main windows is still covered by statute).
+# 3. Tax credit refund limit (draft), hp: U to S (8 U.S.C. 1641(b)(4) qualifies parole of at least one year).
+FIX = json.loads((VER / 'fixes-2026-12-19.json').read_text(encoding='utf-8'))
+LAW[('rca', 'hp')] = 'S'
+LAW[('l8', 'hp')] = 'S'
+SPLIT = {'mcr': '2027-01-04'}
+RULE_TEXT = {
+    'mcr': ('Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without '
+            'work credits need five years of residence. The statute (section 1899C(b)(1) of the Social Security Act) applies the limit to '
+            'people already enrolled on January 4, 2027, the date 18 months after July 4, 2025, and this rule changes on that date. '
+            'CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the '
+            'buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban '
+            'and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from January 4, 2027.'),
+    'rca': ('Up to 12 months from the date a person first became eligible, for dates on or after January 1, 2026. Afghan and Ukrainian '
+            'parolees paroled in the main windows (through September 30, 2023 for Afghans, through September 30, 2024 for Ukrainians) have '
+            'used their months. A spouse or child paroled after September 30, 2022 (Afghan) or September 30, 2023 (Ukrainian) can still be '
+            'inside the 12 months, so the answer is some people.'),
+    'l8': ('A proposed IRS rule, not a final one, would pay the refunded part of the Earned Income, Child Tax, education and adoption credits '
+           'only to citizens, nationals and qualified aliens. Filers would answer it on line 8 of a new Schedule 3-A. On a joint return, one '
+           'qualifying spouse is enough. Afghan and Ukrainian parolees are qualified aliens only if their parole is for at least one year, '
+           'so the answer is some people. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).'),
+}
+FIX_NOTES = {
+    'mcr': (' Fixed 2026-12-19: version 2 starts 2027-01-04, not 2027-01-01. Section 1899C(b)(1) says subsection (a) applies to people entitled or enrolled '
+            'on the enactment date (July 4, 2025) beginning 18 months after that date, which is January 4, 2027. Version 1 ends 2027-01-03. 2027-01-01 is only '
+            'the CMS final rule effective date. CMS states that entitlement ends at the end of January 2027 and coverage is gone February 1, 2027 for people '
+            'enrolled before July 4, 2025 who are outside the four groups. Version 1 answers N for those people as the status test, which also binds anyone '
+            'who enrolled after July 4, 2025. From January 1 to January 3, 2027 the CMS buy-in text already names Cuban and Haitian entrants and COFA citizens, '
+            'and this rule keeps the version 1 answer S for them until January 4.'),
+    'rca': (' Fixed 2026-12-19: hp changed from N to S. Pub. L. 117-128 sec. 401 and Pub. L. 117-43 div. C sec. 2502 cover a spouse or child paroled after the '
+            'main windows, with no end date for that parole, and give refugee-equivalent benefits. DCL 26-05 gives 12 months to any ORR-eligible person whose '
+            'eligibility date is on or after 2026-01-01. Principals paroled in the main windows are past 12 months. 45 CFR 400.94 does not mention parolees and '
+            '45 CFR 400.43(a)(1) lists only parole as a refugee or asylee, so neither supports the change. The DCL does not mention parolees.'),
+    'l8': (' Fixed 2026-12-19: hp changed from U to S. 8 U.S.C. 1641(b)(4) makes an alien paroled under section 212(d)(5) for at least 1 year a qualified alien, and the '
+           'proposed text adopts 1641(b). No text read says every Afghan or Ukrainian parole is a year or more, so the answer is some people. The rule stays a draft.'),
+}
+HP_ROLE = {
+    'rca': 'Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date',
+    'l8': 'Parole of at least one year makes a person a qualified alien under 1641(b)(4), which the proposed rule adopts',
+}
+
 
 def sha(q): return hashlib.sha256(q.encode('utf-8')).hexdigest()
 
@@ -98,12 +141,25 @@ def source_view(s, kind, idx):
             'read': bool(quotes) and not (excerpt or secondary), 'excerpt': excerpt and bool(quotes), 'note': s.get('note') or ''}
 
 
-def basis(src, quote=None):
+def basis(src, quote=None, role_note=None):
     d = {'citation': src['citation'], 'role': src['role'], 'url': src['url']}
     if quote:
         d.update({'quote': quote, 'quote_sha256': sha(quote)})
     d['retrieved_at'] = TODAY
+    if role_note:
+        d['role_note'] = role_note
     return d
+
+
+def fix_basis(key, role_note=None, only=None):
+    """Basis entries for the quotes of verification/fixes-2026-12-19.json (`only` keeps the sources with those indexes)."""
+    out = []
+    for i, s in enumerate(FIX[key]['sources']):
+        if only is not None and i not in only:
+            continue
+        for q in s['quotes']:
+            out.append(basis({'citation': s['citation'], 'role': ROLE[s['role']], 'url': s['url']}, q, role_note))
+    return out
 
 
 def ref_index(a, n_src, n_extra):
@@ -207,10 +263,20 @@ def build_federal():
             elif s['excerpt'] and (s['url'], None) not in seen:
                 seen.add((s['url'], None))
                 lb.append(basis(s))
+        if pid == 'mcr':
+            lb += fix_basis('mcr')
         if not any('quote' in b for b in lb):
             sys.exit(f'{pid}: no confirmed quote')
 
         def case_basis(sid, pid=pid, v=v, srcs=srcs, extra=extra):
+            if (pid, sid) in (('rca', 'hp'), ('l8', 'hp')):
+                if pid == 'rca':
+                    return fix_basis('rca_hp', HP_ROLE['rca'])
+                # the proposed rule's own quote, its recital of 1641(b)(4), and the statute
+                return [d for d in case_basis_orig(pid, sid, v, srcs, extra)] + fix_basis('l8_hp', HP_ROLE['l8'])
+            return case_basis_orig(pid, sid, v, srcs, extra)
+
+        def case_basis_orig(pid, sid, v, srcs, extra):
             a = v['answers'][sid]
             ri = ref_index(a, len(srcs), len(extra))
             if ri is None:
@@ -234,16 +300,17 @@ def build_federal():
             notes_parts.append('The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: ' + ', '.join(f'{s} {site_answer[(pid, s)]} to {a}' for (p_, s), a in LAW.items() if p_ == pid) + '. Agent notes: ' + ' '.join(unclear))
         if v.get('flags'):
             notes_parts.append('Verification flags: ' + ' '.join(v['flags']))
-        notes = ' '.join(notes_parts)
+        notes = ' '.join(notes_parts) + FIX_NOTES.get(pid, '')
+        rule_text = RULE_TEXT.get(pid, site_prog['rule'])
         status = 'draft' if pid == 'l8' else 'active'
         versions = []
         changes = eff.get(pid, [])
         if changes:
-            split = changes[0]['from']
+            split = SPLIT.get(pid, changes[0]['from'])
             ch = {sid: e['answer'] for e in changes for sid in e['statuses']}
             day_before = (datetime.date.fromisoformat(split) - datetime.timedelta(days=1)).isoformat()
             versions.append(ver({'from': CROSS['asOf'], 'to': day_before}, table(answers({}), case_basis), lb, notes, status))
-            later = notes + ' From ' + split + ' the answer is ' + ', '.join(f'{sid} = {a}' for sid, a in ch.items()) + ' (' + site_prog['rule'] + ')'
+            later = notes + ' From ' + split + ' the answer is ' + ', '.join(f'{sid} = {a}' for sid, a in ch.items()) + ' (' + rule_text + ')'
             versions.append(ver({'from': split}, table(answers(ch), case_basis), lb, later, status))
         else:
             versions.append(ver({'from': CROSS['asOf']}, table(answers({}), case_basis), lb, notes, status))
@@ -257,15 +324,20 @@ def build_federal():
                 tests.append({'name': f'{status_names[sid]}: {legend[a]}', 'on': CROSS['asOf'], 'facts': {'immigration_status': sid}, 'expect': a})
         for e in changes:
             for sid in e['statuses']:
-                tests.append({'name': f'{status_names[sid]} on {e["from"]}: {legend[e["answer"]]}', 'on': e['from'],
+                on = SPLIT.get(pid, e['from'])
+                if on != e['from']:
+                    day_before_on = (datetime.date.fromisoformat(on) - datetime.timedelta(days=1)).isoformat()
+                    tests.append({'name': f'{status_names[sid]} on {day_before_on}, the day before the limit reaches current enrollees: {legend[site_answer[(pid, sid)]]}',
+                                  'on': day_before_on, 'facts': {'immigration_status': sid}, 'expect': site_answer[(pid, sid)]})
+                tests.append({'name': f'{status_names[sid]} on {on}: {legend[e["answer"]]}', 'on': on,
                               'facts': {'immigration_status': sid}, 'expect': e['answer']})
         if status == 'draft':
             tests = []
         rule = OrderedDict([
             ('id', f'immigration.{pid}.status-answer'),
             ('title', f'{site_prog["name"]}: answer by immigration status'),
-            ('description', f'Looks up the answer for one immigration status in {site_prog["name"]}. ' + site_prog['rule']),
-            ('statement', f'{site_prog["rule"]} {LEGEND_TEXT} {STATUS_TEXT}' + (' This rule is a proposed rule only and stays a draft.' if pid == 'l8' else '')),
+            ('description', f'Looks up the answer for one immigration status in {site_prog["name"]}. ' + rule_text),
+            ('statement', f'{rule_text} {LEGEND_TEXT} {STATUS_TEXT}' + (' This rule is a proposed rule only and stays a draft.' if pid == 'l8' else '')),
             ('program', code), ('agency', agency), ('jurisdiction', 'US'), ('kind', 'computation'), ('entity', 'person'),
             ('unit', 'code'), ('period', 'none'), ('inputs', INPUT), ('versions', versions), ('tests', tests), ('origin', ORIGIN)])
         write(rule)
