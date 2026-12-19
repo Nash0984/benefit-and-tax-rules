@@ -1,6 +1,6 @@
 # Rules Jawn (`rules-jawn`)
 
-Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->7,007 rule files across 100 programs, 61 jurisdictions, and 1,497 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
+Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->7,009 rule files across 100 programs, 61 jurisdictions, and 1,497 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
@@ -135,6 +135,8 @@ Current state on 2026-12-18: the Railway project `benefit-and-tax-rules` (servic
 
 When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published as a release into the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`), and the HTTP API Worker will serve those releases. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
 
+A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md).
+
 Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Until Cloudflare authorizes this repository and saves those settings, no CI pipeline runs from this repository.
 
 How a release will be published after all checks pass on `main`:
@@ -182,7 +184,7 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 
 ## What is in it
 
-<!-- counts:detail -->In `1.2.0-pre`: **7,007 rules** under `rules/` with **7,864 dated versions** (7,826 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,497 cataloged facts**, and **6,789 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+<!-- counts:detail -->In `1.2.0-pre`: **7,009 rules** under `rules/` with **7,866 dated versions** (7,828 active, 28 draft, 10 retired), across **100 programs**, **61 jurisdictions**, **1,497 cataloged facts**, and **6,789 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|

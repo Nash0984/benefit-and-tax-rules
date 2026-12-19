@@ -276,7 +276,7 @@
     {
       "id": "HI",
       "geoLevel": "state",
-      "ruleCount": 63,
+      "ruleCount": 65,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
