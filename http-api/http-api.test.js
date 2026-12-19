@@ -366,7 +366,7 @@ test('http api: the rules jawn page is served from a fixed list of files with a 
     const html = await page.text();
     assert.doesNotMatch(html, /\sstyle=|<style|\sonclick=/, 'the page sets no inline styles or handlers');
     assert.match(html, /<title>Rules Jawn — public rule catalog<\/title>/);
-    assert.match(html, /<jawn-wordmark name="Rules" href="#\/" about="a shared catalog of benefit and tax rules\./, 'the logo names the product and says what it is');
+    assert.match(html, /<jawn-wordmark name="Rules" href="#\/">/, 'the logo names the product; the note text is the same for every product');
     assert.match(html, /<jawn-wordmark[^>]*>\s*<a href="#\/" class="usa-link">RULES<\/a> JAWN\s*<\/jawn-wordmark>/, 'the plain logo shows until the script runs');
     for (const [file, type] of [['jawn-wordmark.js', /javascript/], ['jawn-wordmark.css', /text\/css/]]) {
       const asset = await fetch(`${base}/rule-browser/${file}`);

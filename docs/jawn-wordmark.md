@@ -22,7 +22,7 @@ Every product in the JAWN ecosystem can carry the same logo: the product word in
 3. Place the logo. The text inside the tag shows until the script runs, so write the plain version there:
 
 ```html
-<jawn-wordmark name="QC" href="/" about="a quality control tool for benefit programs.">
+<jawn-wordmark name="QC" href="/">
   <a href="/">QC</a> JAWN
 </jawn-wordmark>
 ```
@@ -30,10 +30,11 @@ Every product in the JAWN ecosystem can carry the same logo: the product word in
 | Attribute | Meaning |
 |---|---|
 | `name` | The product word. Shown in capitals. The note uses it as written, so `Rules` reads "Rules Jawn is ...". |
-| `about` | The end of the sentence "`name` Jawn is ...". Without it the note says the product is one of the JAWN products. |
 | `href` | Where the product word links. Without it the product word is plain text. |
 
-Changing `name`, `about` or `href` on the element updates the logo.
+The note is the same for every product, so the logo reads the same across the ecosystem. For `QC` it says: "Jawn is Philadelphia slang for 'thing.' QC Jawn is one of the JAWN family of benefit and tax products." There is no per-product description.
+
+Changing `name` or `href` on the element updates the logo.
 
 ## Behavior
 
