@@ -1,7 +1,8 @@
 {
   "format": "rule-record/1",
-  "id": "register.doc-vita-unexpired-photo-id-required.default.us",
+  "id": "register.doc-vita-photo-id-required.default.us",
   "former_ids": [
+    "register.doc-vita-unexpired-photo-id-required.default.us",
     "register.doc_vita_unexpired_photo_id_required.default.us"
   ],
   "title": "VITA photo ID required (default)",
@@ -47,7 +48,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "VITA photo ID required (default)",
-      "notes": "Unit in the source: boolean_int. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. 2026-12-19: renamed from \"unexpired photo ID\" because no IRS source requires an unexpired ID; Pub. 4299 lets a site coordinator accept an expired ID with another document. The id keeps \"unexpired\" so the Navigator's series name still matches."
+      "notes": "Unit in the source: boolean_int. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. 2026-12-19: renamed from \"unexpired photo ID\" because no IRS source requires an unexpired ID; Pub. 4299 lets a site coordinator accept an expired ID with another document. 2026-12-19: id renamed from register.doc-vita-unexpired-photo-id-required.default.us; the old id is in former_ids."
     }
   ],
   "origin": [
