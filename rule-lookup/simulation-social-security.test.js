@@ -82,3 +82,15 @@ test('income sweep with a roster applies the start age, keeps Social Security in
   assert.equal(late.socialSecurity[0].monthlyBenefitCents, 248000);
   assert.ok(early.decisions.length > 0);
 });
+
+test('roster results stay small: decisions that need facts carry no source list, resolved ones keep theirs', () => {
+  const households = Array.from({ length: 20 }, (_, i) => ({ id: `h${i}`, roster: { members: [{ id: 'a', age: 66, relationship: 'self', monthly_earned_income: 100000 + i, social_security_monthly_benefit: 90000 }] } }));
+  const result = service.simulateCaseload({ rules: ['snap-social-security-counted-income'], households, on: ON });
+  assert.ok(JSON.stringify(result).length < 20 * 15000, `20 households took ${JSON.stringify(result).length} bytes`);
+  const decisions = result.households.flatMap((h) => h.decisions);
+  assert.ok(decisions.some((d) => d.status === 'needs_facts'));
+  assert.ok(decisions.filter((d) => d.status === 'needs_facts').every((d) => d.legalSources.length === 0 && d.requiredFacts.length > 0));
+  assert.ok(decisions.filter((d) => d.status === 'resolved').every((d) => d.legalSources.length > 0), 'a resolved decision still cites its sources');
+  const full = service.evaluateRoster({ roster: households[0].roster, programs: [{ program: 'snap', jurisdiction: 'US' }], on: ON }).decisions[0];
+  assert.ok(full.legalSources.length > 10, 'evaluateRoster still returns the full source list');
+});
