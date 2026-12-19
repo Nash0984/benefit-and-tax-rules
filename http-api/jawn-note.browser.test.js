@@ -35,3 +35,19 @@ test('a tap or click opens the JAWN note without hover and a click elsewhere clo
     });
   });
 });
+
+test('a click after Escape opens the JAWN note even when the click gives the button no focus (Safari)', async () => {
+  await withApi(async (base) => {
+    await withBrowserPage(base, OPEN_PAGE, async (page) => {
+      const word = page.locator('.jawn__word');
+      const note = page.locator('#jawn-note');
+      await word.hover();
+      await page.keyboard.press('Escape');
+      assert.equal(await note.isVisible(), false, 'Escape hides the note');
+      // dispatchEvent sends the click without the mousedown that would focus the button, as Safari does.
+      await word.dispatchEvent('click');
+      assert.equal(await note.isVisible(), true, 'the click opens it again');
+      assert.equal(await word.getAttribute('aria-expanded'), 'true');
+    });
+  });
+});
