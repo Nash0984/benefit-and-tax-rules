@@ -3056,9 +3056,10 @@
         "section-8-housing-choice-voucher",
         "snap",
         "summer-ebt",
+        "tanf",
         "wic"
       ],
-      "ruleCount": 26
+      "ruleCount": 27
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -8712,7 +8713,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 46
+      "ruleCount": 45
     },
     {
       "id": "tanfSanctionApplied",
