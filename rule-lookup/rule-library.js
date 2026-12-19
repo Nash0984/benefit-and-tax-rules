@@ -214,7 +214,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       if (roster !== null && roster !== undefined) {
         try {
           derived = deriveAssistanceUnits(roster);
-          const scoped = factsForEntity(derived, rule.entity ?? 'household', { unitId, memberId, baseFacts: facts });
+          const scoped = factsForEntity(derived, rule.entity ?? 'household', { unitId, memberId, baseFacts: facts, book, day: d });
           effectiveFacts = scoped.facts;
           derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
         } catch (error) {

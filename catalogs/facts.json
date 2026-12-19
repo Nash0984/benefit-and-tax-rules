@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1486,
+  "count": 1494,
   "facts": [
     {
       "id": "a_allot",
@@ -255,6 +255,16 @@
         "medicaid"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "agi_before_social_security",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit",
+        "medicaid",
+        "social-security-oasdi-and-ssdi"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "akAtapCountableMonths",
@@ -1543,7 +1553,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 34
+      "ruleCount": 35
     },
     {
       "id": "earned_income_deduction",
@@ -1992,11 +2002,13 @@
         "earned-income-tax-credit",
         "lifetime-learning-credit",
         "maryland-income-tax",
+        "medicaid",
         "policy-parameters",
+        "social-security-oasdi-and-ssdi",
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 15
+      "ruleCount": 18
     },
     {
       "id": "fip_closure",
@@ -2539,6 +2551,14 @@
       "ruleCount": 2
     },
     {
+      "id": "has_elderly_or_disabled",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "has_electric_account",
       "unit": "bool",
       "programs": [
@@ -2559,6 +2579,14 @@
       "unit": "bool",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "has_filed_for_other_benefits",
+      "unit": "bool",
+      "programs": [
+        "ssi"
       ],
       "ruleCount": 1
     },
@@ -4831,6 +4859,14 @@
       "unit": "cents",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "may_be_eligible_for_other_benefits",
+      "unit": "bool",
+      "programs": [
+        "ssi"
       ],
       "ruleCount": 1
     },
@@ -7999,6 +8035,14 @@
       "ruleCount": 1
     },
     {
+      "id": "snap_unit_medical_expenses",
+      "unit": "cents",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "snap_ut_abawd_eligible",
       "unit": "bool",
       "programs": [
@@ -8157,6 +8201,18 @@
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "social_security_monthly_benefit",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit",
+        "medicaid",
+        "snap",
+        "social-security-oasdi-and-ssdi",
+        "ssi"
+      ],
+      "ruleCount": 5
     },
     {
       "id": "spouse_has_ssn_meeting_section_32_m_on_return",
@@ -9683,6 +9739,16 @@
       "ruleCount": 1
     },
     {
+      "id": "tax_exempt_interest",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit",
+        "medicaid",
+        "social-security-oasdi-and-ssdi"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "tax_liability",
       "unit": "cents",
       "programs": [
@@ -9912,6 +9978,14 @@
       "unit": "cents",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "unearned_monthly_income",
+      "unit": "cents",
+      "programs": [
+        "ssi"
       ],
       "ruleCount": 1
     },

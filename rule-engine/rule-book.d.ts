@@ -46,6 +46,8 @@ export interface RosterMember {
   is_disabled?: boolean;
   is_pregnant?: boolean;
   is_student?: boolean;
+  /** Monthly Social Security benefit, in cents. Do not also put it in the unearned income fields. */
+  social_security_monthly_benefit?: number;
   facts?: Facts;
 }
 export interface HouseholdRoster {
@@ -75,8 +77,11 @@ export function deriveAssistanceUnits(roster: HouseholdRoster): DerivedUnitsResu
 export function factsForEntity(
   derived: DerivedUnitsResult,
   entity: EntityType,
-  options?: { unitId?: string | null; memberId?: string | null; baseFacts?: Facts },
-): { unit: DerivedAssistanceUnit; facts: Facts };
+  options?: { unitId?: string | null; memberId?: string | null; baseFacts?: Facts; book?: RuleBook | null; day?: string | null },
+): { unit: DerivedAssistanceUnit; facts: Facts; socialSecurity: SocialSecurityFeed[] };
+export interface SocialSecurityFeed { rule: string; status: 'applied' | 'rule_not_loaded'; value: number | null; adds: string[] }
+export const SOCIAL_SECURITY_INCOME_FEEDS: Readonly<Record<string, readonly { rule: string; adds: readonly string[] }[]>>;
+export function applySocialSecurityIncome(book: RuleBook | null, entity: EntityType, facts: Facts, day: string | null): { facts: Facts; feeds: SocialSecurityFeed[] };
 export type GeoLevel = 'zip' | 'municipality' | 'county_fips' | 'metro_area' | 'rating_area' | 'state';
 export const DEFAULT_GEO_LEVELS: readonly ['zip', 'municipality', 'county_fips', 'metro_area', 'rating_area', 'state', 'US'];
 export const PERIOD_PER_YEAR: Readonly<Record<'year' | 'month' | 'semimonth' | 'biweek' | 'week' | 'day', number>>;

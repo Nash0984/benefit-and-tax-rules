@@ -269,6 +269,8 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
             unitId: body.unitId ?? null,
             memberId: body.memberId ?? null,
             baseFacts: facts,
+            book: rules,
+            day: d,
           });
           effectiveFacts = scoped.facts;
           derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };

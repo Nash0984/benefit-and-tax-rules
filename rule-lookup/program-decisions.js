@@ -185,7 +185,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
   let derivedUnit = null;
   if (derived) {
     try {
-      const scoped = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts });
+      const scoped = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts, book, day: evaluatedOn });
       effectiveFacts = scoped.facts;
       derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
     } catch (error) {
@@ -264,7 +264,7 @@ export function evaluateRosterRule({ ruleId, rule, book, derived, evaluatedOn, m
   const entity = rule.entity ?? 'household';
   let scoped;
   try {
-    scoped = factsForEntity(derived, entity, { memberId, baseFacts: facts });
+    scoped = factsForEntity(derived, entity, { memberId, baseFacts: facts, book, day: evaluatedOn });
   } catch (error) {
     if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
     throw error;
