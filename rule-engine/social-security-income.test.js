@@ -90,3 +90,10 @@ test('a benefit on a day before the rules take effect is refused, not skipped', 
   const roster = { members: [{ id: 'adult', age: 70, relationship: 'self', social_security_monthly_benefit: 80000 }] };
   assert.throws(() => book.evaluateRoster('snap-social-security-counted-income', roster, '1999-01-01'), /no version in force|could not run/);
 });
+
+test('a feed rule missing from the book is an error with code bad_roster, never a skipped feed', () => {
+  const partial = new RuleBook(readRuleFiles().map((f) => f.rule).filter((r) => r.id !== 'snap-social-security-counted-income'));
+  const roster = { members: [{ id: 'adult', age: 70, relationship: 'self', social_security_monthly_benefit: 80000 }] };
+  assert.throws(() => partial.evaluateRoster('snap.l9', roster, DAY), (e) => e.code === 'bad_roster' && /snap-social-security-counted-income/.test(e.message));
+  assert.doesNotThrow(() => partial.evaluateRoster('snap.l9', { members: [{ id: 'adult', age: 70, relationship: 'self' }] }, DAY), 'no benefit, no feed needed');
+});
