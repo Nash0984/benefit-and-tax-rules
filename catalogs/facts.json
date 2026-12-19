@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1494,
+  "count": 1497,
   "facts": [
     {
       "id": "a_allot",
@@ -523,6 +523,14 @@
         "snap"
       ],
       "ruleCount": 9
+    },
+    {
+      "id": "birth_year",
+      "unit": "count",
+      "programs": [
+        "social-security-oasdi-and-ssdi"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "bridges_income_match",
@@ -8203,6 +8211,14 @@
       "ruleCount": 1
     },
     {
+      "id": "social_security_benefit_at_full_retirement_age",
+      "unit": "cents",
+      "programs": [
+        "social-security-oasdi-and-ssdi"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "social_security_monthly_benefit",
       "unit": "cents",
       "programs": [
@@ -8213,6 +8229,14 @@
         "ssi"
       ],
       "ruleCount": 5
+    },
+    {
+      "id": "social_security_start_age_months",
+      "unit": "months",
+      "programs": [
+        "social-security-oasdi-and-ssdi"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "spouse_has_ssn_meeting_section_32_m_on_return",
