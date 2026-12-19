@@ -37,7 +37,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
       },
       "title": "Standard Medicare Part B monthly premium",
       "notes": "2025 figure is quoted in the CMS 2026 fact sheet. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
@@ -65,7 +65,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
       },
       "title": "Standard Medicare Part B monthly premium",
       "notes": "Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). CMS had not announced the 2027 premium when this record was made; no 2027 version exists."

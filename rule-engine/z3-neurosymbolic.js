@@ -1056,10 +1056,10 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
   };
 }
 
-function resolveZ3RosterFacts(entity, { facts = {}, roster = null, unitId = null, memberId = null } = {}) {
+function resolveZ3RosterFacts(entity, { facts = {}, roster = null, unitId = null, memberId = null, book = null, day = null } = {}) {
   if (!roster) return { facts, entity, derivedUnit: null };
   const derived = deriveAssistanceUnits(roster);
-  const { unit, facts: scopedFacts } = factsForEntity(derived, entity ?? 'household', { unitId, memberId, baseFacts: facts });
+  const { unit, facts: scopedFacts } = factsForEntity(derived, entity ?? 'household', { unitId, memberId, baseFacts: facts, book, day });
   return {
     facts: scopedFacts,
     entity: unit.entity,
@@ -1078,7 +1078,7 @@ export function solveRuleWithZ3(book, id, { facts = {}, roster = null, unitId = 
   let scoped;
   try {
     const rule = book.rule(id);
-    scoped = resolveZ3RosterFacts(rule.entity ?? 'household', { facts, roster, unitId, memberId });
+    scoped = resolveZ3RosterFacts(rule.entity ?? 'household', { facts, roster, unitId, memberId, book, day });
   } catch (error) {
     return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
   }
@@ -1112,7 +1112,7 @@ export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null
   let scoped;
   try {
     const rule = book.rule(id);
-    scoped = resolveZ3RosterFacts(rule.entity ?? 'household', { facts, roster, unitId, memberId });
+    scoped = resolveZ3RosterFacts(rule.entity ?? 'household', { facts, roster, unitId, memberId, book, day });
   } catch (error) {
     return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message };
   }
@@ -1448,7 +1448,7 @@ function prepareProgramSolve(book, {
   let scoped;
   try {
     const entity = defaultEntityForProgram(book, program, jurisdiction);
-    scoped = resolveZ3RosterFacts(entity, { facts, roster, unitId, memberId });
+    scoped = resolveZ3RosterFacts(entity, { facts, roster, unitId, memberId, book, day });
   } catch (error) {
     return { errorResult: { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: error.message } };
   }

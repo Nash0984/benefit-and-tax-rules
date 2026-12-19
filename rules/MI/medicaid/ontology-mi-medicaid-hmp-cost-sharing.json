@@ -62,7 +62,7 @@
         {
           "citation": "Mich Admin Code R 400.3401(5); 42 USC 1396a Section 1115 Waiver",
           "role": "sets",
-          "url": "https://www.michigan.gov/mdhhs/assistance-programs/healthcare/healthymichigan"
+          "url": "https://www.michigan.gov/healthymiplan"
         }
       ],
       "evidence": {
@@ -74,7 +74,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements",
-      "notes": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements Decides: medicaid_mi_cost_sharing_required. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: MI Health Account ended; last payments due Jan 15, 2024; only point-of-service copays remain. Quote: \"The MI Health Account has gone away. The last payments were due on January 15, 2024.\" (https://www.michigan.gov/mdhhs/assistance-programs/healthcare/healthymichigan). Value left as loaded until Graham decides."
+      "notes": "Healthy Michigan Plan requires cost-sharing contributions for members above 100% FPL through MI Health Account; members below 100% FPL have no cost-sharing requirements Decides: medicaid_mi_cost_sharing_required. Modality: obligation; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: MI Health Account ended; last payments due Jan 15, 2024; only point-of-service copays remain. Quote: \"The MI Health Account has gone away. The last payments were due on January 15, 2024.\" (https://www.michigan.gov/healthymiplan). Value left as loaded until Graham decides."
     }
   ],
   "origin": [

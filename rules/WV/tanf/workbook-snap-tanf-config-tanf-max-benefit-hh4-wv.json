@@ -23,7 +23,7 @@
         {
           "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab Jurisdiction SNAP TANF Config, row 28, column tanfBenefitOverrides_by_hh_size (no citation in the source row)",
           "role": "sets",
-          "url": "https://bfa.wv.gov/media/40005/download"
+          "url": "https://bfa.wv.gov/media/40020/download?inline"
         }
       ],
       "evidence": {
@@ -35,7 +35,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "West Virginia TANF maximum benefit, household of 4",
-      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $612/month maximum WV WORKS payment (IMM Chapter 4 Appendix A). Quote: \"Number of Persons 100% FPL ... P/C MEDICAID LIMIT WV WORKS PAYMENT 100 % SON ... 4 2750 3658 3878 4125 4345 5088 5500 5803 6050 6875 8250 8938 389 612 1196\" (https://bfa.wv.gov/media/40005/download). Value left as loaded until Graham decides."
+      "notes": "West Virginia does not use Broad-Based Cat-El (standard 130% FPL). DHHR administers SNAP (EBT). Workbook source file: federalBenefitTables.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: $612/month maximum WV WORKS payment (IMM Chapter 4 Appendix A). Quote: \"Number of Persons 100% FPL ... P/C MEDICAID LIMIT WV WORKS PAYMENT 100 % SON ... 4 2750 3658 3878 4125 4345 5088 5500 5803 6050 6875 8250 8938 389 612 1196\" (https://bfa.wv.gov/media/40020/download?inline). Value left as loaded until Graham decides."
     }
   ],
   "origin": [

@@ -168,6 +168,15 @@ test('mcp server: tools return text and structured content, and refuse with a re
   });
   assert.equal(simCase.isError, false);
   assert.equal(simCase.structuredContent.summary.newlyEligible, 5);
+  const simStart = call('simulate_caseload', {
+    rules: ['snap-social-security-counted-income'],
+    households: [{ id: 'worker', roster: { members: [{ id: 'w', age: 62, relationship: 'self', facts: { birth_year: 1964, social_security_benefit_at_full_retirement_age: 200000 } }] } }],
+    socialSecurityStartAge: 62,
+    on: '2026-12-19',
+  });
+  assert.equal(simStart.isError, false);
+  assert.equal(simStart.structuredContent.households[0].socialSecurity[0].monthlyBenefitCents, 140000);
+  assert.ok(simStart.structuredContent.households[0].decisions.length > 0);
   const simSweep = call('simulate_income_sweep', {
     rules: ['fr-al-snap-gross-income-130fpl'],
     baseFacts: { federal_poverty_level: 150000 },
