@@ -25,7 +25,7 @@
         {
           "citation": "26 U.S.C. Sec. 32(b)(1)",
           "role": "sets",
-          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section32&num=0&edition=prelim",
+          "url": "https://uscode.house.gov/us/usc/t26/s32",
           "quote": "26 U.S.C. 32(b)(1) statutory EITC credit/phaseout percentage (children:2): 21.06%",
           "quote_sha256": "fb932f533ceb44e0ebadee516f1ae0fa9cf30c17721761e235a1cd01f66e52ec"
         }
@@ -40,7 +40,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "US eitc_phase_out_bps (children:2)",
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section32&num=0&edition=prelim."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s32."
     },
     {
       "effective": {
@@ -53,7 +53,7 @@
         {
           "citation": "26 U.S.C. Sec. 32(b)(1)",
           "role": "sets",
-          "url": "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section32&num=0&edition=prelim",
+          "url": "https://uscode.house.gov/us/usc/t26/s32",
           "quote": "26 U.S.C. 32(b)(1) statutory EITC credit/phaseout percentage (children:2): 21.06%",
           "quote_sha256": "fb932f533ceb44e0ebadee516f1ae0fa9cf30c17721761e235a1cd01f66e52ec"
         }
@@ -68,7 +68,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "US eitc_phase_out_bps (children:2)",
-      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section32&num=0&edition=prelim."
+      "notes": "Unit in the source: bps. Also in webflow_cms_parameters_449.csv. The source gives the end as the first day the value no longer applies; the engine stores the last day it applies. Proof task, 2026-12-06: supports; also quoted at https://uscode.house.gov/us/usc/t26/s32."
     }
   ],
   "origin": [
