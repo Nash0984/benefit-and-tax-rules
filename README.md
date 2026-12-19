@@ -34,10 +34,10 @@ Each folder is named for what it does.
 | `rule-authoring/` | The workflow for proposing, validating, reviewing and deciding a rule change, with its database schema, roles and service |
 | `http-api/` | The HTTP API: reads rules and catalogs, evaluates rules and program decisions on submitted facts, runs microsimulation, and carries the authoring routes |
 | `mcp-server/` | The MCP server: tools that read, explain and evaluate rules; none changes a rule |
-| `rule-browser/` | rules jawn: a page to search rules, read their history and legal quotes, and try a rule on facts. The HTTP API serves it |
+| `rule-browser/` | rules jawn: a page to search rules, read their history and legal quotes, and try a rule on facts. The HTTP API serves it. It also holds the JAWN logo as a reusable element, `jawn-wordmark.js` (see `docs/jawn-wordmark.md`) |
 | `rule-publishing/` | Builds a release (records, hashes, manifest) and publishes it into Neon; the Neon schema and roles |
 | `http-api-worker/` | The HTTP API as a Cloudflare Worker that reads published releases from Neon, with packs of rules for browsers |
-| `docs/` | Notes on how releases are distributed and how Cloudflare Workers Builds is set up |
+| `docs/` | Notes on how releases are distributed, how Cloudflare Workers Builds is set up, and how a product uses the JAWN logo |
 | `scripts/` | Cloudflare build and deploy entry points (`scripts/ci/`) and the SonarCloud report reader |
 | `screening-tool/` | The script that writes the screening tool's SNAP expedited service, medical and utility allowance rules from their primary texts, with its copy of FNS's FY 2026 utility allowance table. Run it again after a change; it gives the same files on a second run |
 

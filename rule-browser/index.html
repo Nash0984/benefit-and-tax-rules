@@ -7,6 +7,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./vendor/uswds/uswds.min.css">
   <link rel="stylesheet" href="./rule-browser.css">
+  <link rel="stylesheet" href="./jawn-wordmark.css">
 </head>
 <body>
   <a class="usa-skipnav" href="#main-content">Skip to main content</a>
@@ -14,7 +15,7 @@
     <div class="usa-nav-container">
       <div class="usa-navbar">
         <div class="usa-logo">
-          <em class="usa-logo__text"><a href="#/" class="usa-link">RULES</a> <span class="jawn"><button type="button" class="jawn__word" aria-describedby="jawn-note" aria-expanded="false">JAWN</button><span id="jawn-note" class="jawn__note" role="tooltip">Jawn is Philadelphia slang for “thing.” Rules Jawn is a shared catalog of benefit and tax rules. Explore what is represented, its sources, and its effective dates.</span></span></em>
+          <em class="usa-logo__text"><jawn-wordmark name="Rules" href="#/" about="a shared catalog of benefit and tax rules. Explore what is represented, its sources, and its effective dates."><a href="#/" class="usa-link">RULES</a> JAWN</jawn-wordmark></em>
         </div>
         <nav class="sim-nav" aria-label="Primary navigation">
           <a href="#/" class="usa-link" data-nav="overview">Overview</a>
@@ -35,6 +36,7 @@
       <p class="font-body-2xs">Rules, effective dates, and legal citations come from this service's rule files. Informational only, not legal advice. Check each citation before relying on it. <a class="usa-link" href="/v1/openapi.json">OpenAPI description</a></p>
     </div>
   </footer>
+  <script type="module" src="./jawn-wordmark.js"></script>
   <script type="module" src="./rule-browser.js"></script>
 </body>
 </html>
