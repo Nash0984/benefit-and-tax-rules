@@ -31,13 +31,13 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_by": "Carried from the 2026-12-06 record (Proof task: quote read on the linked official page). Not re-read on 2026-12-19: the SSA fact sheet returned HTTP 403.",
         "verified_at": "2026-12-06"
       },
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
       },
       "title": "Maximum Social Security benefit for a worker retiring at full retirement age (monthly)",
       "notes": "Figure comes from the SSA fact sheet, which this session could not open (HTTP 403); not re-read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
@@ -59,13 +59,13 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
+        "verified_by": "Carried from the 2026-12-06 record (Proof task: quote read on the linked official page). Not re-read on 2026-12-19: the SSA fact sheet returned HTTP 403.",
         "verified_at": "2026-12-06"
       },
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year; the figure and its citation are unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried from the original record."
       },
       "title": "Maximum Social Security benefit for a worker retiring at full retirement age (monthly)",
       "notes": "Figure comes from the SSA fact sheet, which this session could not open (HTTP 403); not re-read. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it)."
