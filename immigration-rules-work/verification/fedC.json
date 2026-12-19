@@ -1,0 +1,1362 @@
+{
+ "group": "fedC",
+ "programs": {
+  "hs": {
+   "sources": [
+    {
+     "label": "HHS proposed rule, December 11, 2026",
+     "url": "https://www.federalregister.gov/d/2026-25211",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedC/hs_fr.txt",
+     "citation": "91 FR 81419 (Dec. 11, 2026), 45 CFR 1306.01 (proposed)",
+     "role": "sets",
+     "quotes": [
+      "However, if finalized, these proposed eligibility and verification requirements in 1306.01 related to citizenship and immigration status will only apply or be enforced as to any recipient or subrecipient contingent on the availability of SAVE to provide such a service and until any applicable court ordered injunctions are lifted.",
+      "DATES: Please submit comments on this NPRM on or before January 11, 2027.",
+      "This NPRM proposes to add citizenship and immigration status verification requirements for program recipients to the Head Start Program Performance Standards"
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25211.htm",
+     "note": "Issued by HHS Administration for Children and Families (Office of Head Start), published December 11, 2026. Proposed rule only. federalregister.gov returns a request-access page to this proxy (HTTP 200, final URL unblock.federalregister.gov); the same document was read from govinfo and the text saved from there."
+    },
+    {
+     "label": "New York v. DOJ",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/USCOURTS-rid-1_25-cv-00345/pdf/USCOURTS-rid-1_25-cv-00345-1.pdf",
+     "doc_file": "docs/fedC/hs_ny.txt",
+     "citation": "State of New York v. U.S. Dep't of Justice, No. 1:25-cv-00345-MSM-PAS, Doc. 114 (D.R.I. Sept. 21, 2026)",
+     "role": "sets",
+     "quotes": [
+      "The PRWORA Notices are declared unlawful under the APA and are ordered set aside and vacated.",
+      "Having concluded that ED, HHS, DOL, and HUD’s PRWORA Notices are procedurally invalid",
+      "Defendants are enjoined from implementing or enforcing the PRWORA Notices or the interpretations contained therein against Plaintiffs by any other means."
+     ],
+     "replacement_url": null,
+     "note": "Order dated September 21, 2026, D. R.I. (Judge McElroy). The text never names Head Start. It vacates HHS's PRWORA notice, which is the July 14, 2025 notice that added Head Start (see extra source 0). The injunction binds the defendants only as to the 20 states and D.C."
+    },
+    {
+     "label": "W.D. Wash. order",
+     "url": "https://www.courtlistener.com/docket/69962650/120/washington-state-association-of-head-start-and-early-childhood-education/",
+     "http_status": 403,
+     "ok": true,
+     "final_url": "https://www.courtlistener.com/docket/69962650/120/washington-state-association-of-head-start-and-early-childhood-education/",
+     "doc_file": "docs/fedC/hs_wd.txt",
+     "citation": "Wash. State Ass'n of Head Start v. Kennedy, No. 2:25-cv-00781-RSM, Doc. 120 (W.D. Wash. Sept. 11, 2025)",
+     "role": "sets",
+     "quotes": [
+      "The effective date of implementation and enforcement of the HHS Immigrant Directive, U.S. Dep’t of Health & Hum. Servs., Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA); Interpretation of “Federal Public Benefit,” 90 Fed. Reg. 31232 (July 14, 2025), is STAYED until the Court can resolve Plaintiffs’ Second Amended Complaint on the merits.",
+      "ENJOINED from enforcing or implementing the HHS Immigrant Directive against any Head Start agencies, program providers, student or family participants, or other similar persons or entities.",
+      "This preliminary injunction shall remain in effect pending further orders from this Court."
+     ],
+     "replacement_url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.347488/gov.uscourts.wawd.347488.120.0.pdf",
+     "note": "The courtlistener.com docket page returns 403 to this proxy. The order PDF (the court's own filing, ECF 120) loads from storage.courtlistener.com; text saved from it with pleading line numbers removed. Order by Judge Martinez, dated September 11, 2025. Nationwide scope: the order relies on complete relief for Head Start. I found no later order lifting it; the docket after January 2026 was not readable."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "HHS notice, 90 FR 31232 (July 14, 2025)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2025-07-14/html/2025-13118.htm",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-14/html/2025-13118.htm",
+     "doc_file": "docs/fedC/hs_90fr31232.txt",
+     "citation": "90 FR 31232 (July 14, 2025)",
+     "role": "explains",
+     "quotes": [
+      "HHS believes Head Start is similar to a welfare benefit and will explain further below."
+     ],
+     "replacement_url": null,
+     "note": "The HHS notice that added Head Start to the PRWORA list. Stayed by W.D. Wash. (Sept. 11, 2025) and vacated by D.R.I. (Sept. 21, 2026)."
+    },
+    {
+     "label": "HHS final rule, Reducing Federal Burden for Head Start Programs, December 11, 2026",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25172.htm",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/FR-2026-12-11/html/2026-25172.htm",
+     "doc_file": "docs/fedC/hs_25172.txt",
+     "citation": "91 FR 81598 (Dec. 11, 2026), 45 CFR parts 1301-1305",
+     "role": "sets",
+     "quotes": [
+      "HHS clarifies that this rulemaking does not establish, modify, or restrict Head Start eligibility based on immigration status. The final rule addresses the Performance Standards and does not impose an immigration- status eligibility requirement."
+     ],
+     "replacement_url": null,
+     "note": "HHS Administration for Children and Families, final Performance Standards rule published the same day as the proposed status rule. It adds no immigration-status test."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "pasy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "padj": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "nim": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today. HHS's 2025 notice is stayed nationwide (W.D. Wash.) and vacated (D.R.I.). The December 11, 2026 proposal would add a check only if finalized and the injunction lifted."
+    },
+    "none": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "No status test applies today, including for a person with no lawful status. Same basis as other rows; the proposed check is not in force."
+    }
+   },
+   "flags": [
+    "Every row is Y because no rule is in force. If HHS finalizes the December 11, 2026 proposal, 45 CFR 1306.01 would require citizens, nationals or 8 U.S.C. 1641(b) qualified aliens for the child and one parent, checked through SAVE, once the injunction ends. Comments close January 11, 2027.",
+    "The D.R.I. order (Sept. 21, 2026) does not mention Head Start by name. It vacates all PRWORA notices of ED, HHS, DOL and HUD. The Head Start link is the HHS notice of July 14, 2025. Its injunction covers only the plaintiff states.",
+    "The W.D. Wash. stay is a preliminary injunction 'pending further orders'. I did not find a later order. Check the docket before relying on it after this date.",
+    "The site says the notice was 'vacated September 21, 2026': supported. 'Blocked for Head Start since September 11, 2025': supported.",
+    "federalregister.gov and courtlistener.com pages did not load through the proxy; govinfo and storage.courtlistener.com copies were used."
+   ]
+  },
+  "fsa": {
+   "sources": [
+    {
+     "label": "34 CFR 668.33",
+     "url": "https://www.ecfr.gov/current/title-34/section-668.33",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedC/fsa_cfr.txt",
+     "citation": "34 CFR 668.33(a)-(b)",
+     "role": "sets",
+     "quotes": [
+      "(2) Provide evidence from the U.S. Immigration and Naturalization Service that he or she— (i) Is a permanent resident of the United States; or (ii) Is in the United States for other than a temporary purpose with the intention of becoming a citizen or permanent resident;",
+      "(b)(1) A citizen of the Federated States of Micronesia, Republic of the Marshall Islands, or the Republic of Palau is eligible to receive funds under the FWS, FSEOG, and Federal Pell Grant programs if the student attends an eligible institution in a State"
+     ],
+     "replacement_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-01/title-34.xml?part=668&section=668.33",
+     "note": "The ecfr.gov page shows a request-access page to this proxy. Text read from the eCFR API (as of 2026-12-01). Section last amended 74 FR 20221 (May 1, 2009); it still says Immigration and Naturalization Service. Issued by the Department of Education."
+    },
+    {
+     "label": "FSA Handbook",
+     "url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch2-us-citizenship-eligible-noncitizens",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://fsapartners.ed.gov/knowledge-center/fsa-handbook/2026-2027/vol1/ch2-us-citizenship-eligible-noncitizens",
+     "doc_file": "docs/fedC/fsa_hb.txt",
+     "citation": "FSA Handbook 2026-2027, Vol. 1, Ch. 2",
+     "role": "explains",
+     "quotes": [
+      "Certain individuals who are not U.S. citizens or nationals may be eligible for Title IV aid.",
+      "Lawful permanent residents Conditional permanent residents Conditional entrants Refugees Asylees (persons granted asylum) Individuals paroled into the U.S. for at least one year Ukrainian citizens or nationals paroled into the U.S. between February 24, 2022 and September 30, 2024 (and their immediate relatives paroled after that date) Afghan citizens or nationals paroled into the U.S. between July 31, 2021, and September 30, 2023 (and their immediate relatives paroled after that date) Cuban-Haitian Entrants Victims of a severe form of trafficking Battered or abused spouses or children",
+      "Temporary residents allowed to live and work in the U.S. under the Legalization or Special Agricultural Worker program are no longer eligible for Title IV funds.",
+      "Withholding or deferral of removal, by itself, does not make the student eligible for Title IV aid.",
+      "U nonimmigrants or U-Visa holders are not designated as qualified aliens under the Personal Responsibility and Work Opportunity Reconciliation Act (PRWORA) and are therefore not eligible for Title IV program funds.",
+      "TPS does not prove students are eligible for Title IV aid, without another qualifying status/category.",
+      "Students granted DACA often are assigned an SSN, and they are not eligible for Title IV aid, but may be eligible for state or institutional aid",
+      "Persons paroled into the U.S. for at least one year must provide documentation of their parole category",
+      "These students can only receive aid from some of the FSA programs",
+      "In most cases, a student with only a pending application for an eligible noncitizen status/category will not be eligible for Title IV aid.",
+      "These visas do not convey eligibility for Title IV funds unless the student has a Form I-94 with one of the endorsements given in the eligible document section, or a T Visa as a victim of a severe form of trafficking.",
+      "All Cuban-Haitian entrants are potentially eligible for federal student aid.",
+      "Victims of a severe form of trafficking in persons are eligible for federal benefits to the same extent as refugees under the Victims of Trafficking and Violence Protection Act (VTVPA) .",
+      "may, with their designated children, self-petition for immigration classification under the Violence Against Women Act (VAWA) and be eligible for certain federal and state public benefits, including federal student aid.",
+      "Some applicants from Afghanistan may be eligible as Afghan Special Immigrant Lawful Permanent Residents (SI LPRs) .",
+      "Ukrainian citizens or nationals (or noncitizens who last habitually resided in Ukraine) paroled into the United States between February 24, 2022 and September 30, 2024 are eligible for entitlement programs and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act (8 U.S.C. § 1157) for the term of parole granted",
+      "Conditional entrants are refugees who entered the U.S. under the seventh preference category of P.L. 89-236 or whose status was adjusted to lawful permanent resident alien under that category."
+     ],
+     "replacement_url": null,
+     "note": "Department of Education, Federal Student Aid. Page last modified 08/17/2026 (published 01/23/2025), 2026-2027 award year."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "20 U.S.C. 1091(a)(5)",
+     "url": "https://uscode.house.gov/us/usc/t20/s1091",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t20/s1091/",
+     "doc_file": "docs/fedC/fsa_20_1091.txt",
+     "citation": "20 U.S.C. 1091(a)(5)",
+     "role": "sets",
+     "quotes": [
+      "(5) be a citizen or national of the United States, a permanent resident of the United States, or able to provide evidence from the Immigration and Naturalization Service that he or she is in the United States for other than a temporary purpose with the intention of becoming a citizen or permanent resident;"
+     ],
+     "replacement_url": null,
+     "note": "The statute behind 34 CFR 668.33. Title IV of the Higher Education Act."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Permanent resident passes both 34 CFR 668.33(a)(2)(i) and the Handbook list."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Green card holder; permanent resident under 668.33(a)(2)(i). Handbook lists lawful permanent residents."
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 2,
+     "note": "Handbook: 1986 legalization temporary residents are no longer eligible."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Refugees are on the Handbook eligible list."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Asylees are on the Handbook eligible list."
+    },
+    "wh": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 3,
+     "note": "Handbook: withholding or deferral of removal alone does not make a student eligible."
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 3,
+     "note": "Handbook: withholding or deferral of removal alone does not make a student eligible. Applies to CAT orders."
+    },
+    "par": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 7,
+     "note": "Eligible only if paroled at least one year and in the U.S. for other than a temporary purpose (for example a filed I-485). Some, not all."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 11,
+     "note": "Handbook: all Cuban-Haitian entrants are potentially eligible."
+    },
+    "cofa": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 8,
+     "note": "668.33(b)(1): Pell, FWS, FSEOG only. Handbook: FAS citizens get aid from some programs only."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 12,
+     "note": "Handbook: trafficking victims eligible to the same extent as refugees; T visa holders qualify."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 13,
+     "note": "Handbook: approved or prima facie VAWA self-petitioners are eligible."
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 4,
+     "note": "Handbook: U visa holders are not qualified aliens and are not eligible until they adjust."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 14,
+     "note": "Special immigrants with SQ/SI/CQ codes are permanent residents; the Handbook treats Afghan SIV LPRs as eligible."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 15,
+     "note": "Afghan and Ukrainian parolees qualify only inside the Handbook date windows (Afghan parole 7/31/2021 to 9/30/2023; Ukrainian 2/24/2022 to 9/30/2024, relatives later)."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Amerasian immigrants hold permanent residence, so 668.33(a)(2)(i) applies. The Handbook does not name Amerasians."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 16,
+     "note": "Conditional entrants (pre-April 1, 1980 grants) are on the Handbook eligible list."
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 5,
+     "note": "Handbook: TPS alone does not establish eligibility."
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 6,
+     "note": "Handbook: DACA recipients are not eligible for Title IV aid."
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 9,
+     "note": "Handbook: a pending application alone does not make a student eligible."
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 9,
+     "note": "Handbook: a pending application alone does not make a student eligible. Exception: a parolee who has applied (see par)."
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 10,
+     "note": "Handbook: nonimmigrant visas do not convey eligibility, except a T visa."
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "668.33(a)(2) needs evidence of permanent residence or an other-than-temporary stay; a person with no status has none."
+    }
+   },
+   "flags": [
+    "Answers match the 2026-2027 Handbook. The CFR text is old (cites INS, last amended 2009); the Handbook carries the PRWORA qualified-alien overlay.",
+    "hp is Y only inside the Handbook date windows. A parolee outside them follows the standard one-year parolee rule (par).",
+    "wh and cat are N here although both groups are qualified aliens under 8 U.S.C. 1641(b)(5). The Handbook says withholding or deferral alone does not meet the Title IV test.",
+    "ecfr.gov page did not load through the proxy; text came from the eCFR API."
+   ]
+  },
+  "ui": {
+   "sources": [
+    {
+     "label": "26 U.S.C. 3304(a)(14)",
+     "url": "https://www.law.cornell.edu/uscode/text/26/3304",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/26/3304",
+     "doc_file": "docs/fedC/ui_26.txt",
+     "citation": "26 U.S.C. 3304(a)(14)(A)",
+     "role": "sets",
+     "quotes": [
+      "compensation shall not be payable on the basis of services performed by an alien unless such alien is an individual who was lawfully admitted for permanent residence at the time such services were performed, was lawfully present for purposes of performing such services, or was permanently residing in the United States under color of law at the time such services were performed (including an alien who was lawfully present in the United States as a result of the application of the provisions of section 212(d)(5) of the Immigration and Nationality Act )"
+     ],
+     "replacement_url": null,
+     "note": "Federal Unemployment Tax Act condition on state UI laws. Test is status at the time the wages were earned."
+    },
+    {
+     "label": "91 FR 65306",
+     "url": "https://www.federalregister.gov/documents/2026/10/14/2026-20955/removal-of-automatic-extensions-for-certain-employment-authorization-documents",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedC/ui_fr.txt",
+     "citation": "91 FR 65306 (Oct. 14, 2026), 8 CFR part 274a",
+     "role": "sets",
+     "quotes": [
+      "DATES: This final rule is effective on October 14, 2026.",
+      "for renewal applications filed on or after October 30, 2025, a pending Form I-765 and associated receipt notice will no longer operate to automatically extend EAD validity under DHS regulations."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-14/html/2026-20955.htm",
+     "note": "DHS, USCIS final rule, effective October 14, 2026. It finalizes the October 30, 2025 interim final rule. federalregister.gov returns a request-access page to this proxy (HTTP 200, final URL unblock.federalregister.gov); the same document was read from govinfo and the text saved from there."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "42 U.S.C. 1320b-7(d)",
+     "url": "https://uscode.house.gov/us/usc/t42/s1320b-7",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t42/s1320b-7/",
+     "doc_file": "docs/fedC/ui_42_1320b7.txt",
+     "citation": "42 U.S.C. 1320b-7(d)",
+     "role": "explains",
+     "quotes": [
+      "(d) Citizenship or immigration status requirements; documentation; verification by Immigration and Naturalization Service; denial of benefits; hearing"
+     ],
+     "replacement_url": null,
+     "note": "Section 1137(d) of the Social Security Act: state UI agencies must verify a non-citizen applicant's status with DHS. The USCIS system for this check is SAVE. The section text does not name SAVE."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Statute names lawfully admitted for permanent residence."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Statute names lawfully admitted for permanent residence."
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Statute names persons present by parole under INA 212(d)(5)."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Statute names lawfully admitted for permanent residence."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Parolees under INA 212(d)(5) are named in the statute."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Statute names lawfully admitted for permanent residence."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Work-authorized in the wage period, so 'lawfully present for purposes of performing such services' applies. The statute does not define that phrase; DOL reads it as work authorization (UIPL 1-86, not retrievable here)."
+    },
+    "pasy": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: depends on whether the applicant held an employment authorization (C08) when the wages were earned."
+    },
+    "padj": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: depends on whether the applicant held an employment authorization (C09) when the wages were earned."
+    },
+    "nim": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: payable only for wages earned while authorized to work, such as H-1B or on-campus F-1 work."
+    },
+    "none": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: no work authorization means no covered wages; a person with an order of supervision and a C18 permit has covered wages from the permit date."
+    }
+   },
+   "flags": [
+    "The statute says 'lawfully present for purposes of performing such services', not 'authorized to work'. The work-authorization reading is DOL's (UIPL 1-86). oui.doleta.gov returned 403 to this proxy, so it is not saved or quoted here.",
+    "91 FR 65306 ends automatic extension of EADs for renewal filings on or after October 30, 2025. It does not mention SAVE or unemployment insurance as a rule. The site's 'check SAVE rather than the date on the card' is guidance, not text of this rule.",
+    "The rule is about wages earned while authorized and, per DOL, current authorization when claiming. State law adds its own tests, so Y means the federal bar does not apply.",
+    "federalregister.gov did not load through the proxy; govinfo copy used."
+   ]
+  },
+  "eitc": {
+   "sources": [
+    {
+     "label": "IRS: who qualifies for the EITC",
+     "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+     "doc_file": "docs/fedC/eitc_irs.txt",
+     "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+     "role": "explains",
+     "quotes": [
+      "Have a valid Social Security number by the due date of your return (including extensions) Be a U.S. citizen or a resident alien all year",
+      "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+      "It was issued solely to apply for or receive a federally funded benefit (such as Medicaid) and does not authorize you to work.",
+      "Beginning with tax year 2026 , you may have to complete Schedule 3-A, Federal Public Benefit, if you are claiming the Earned Income Tax Credit."
+     ],
+     "replacement_url": null,
+     "note": "IRS page last reviewed 13-Nov-2026."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "26 U.S.C. 32",
+     "url": "https://uscode.house.gov/us/usc/t26/s32",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t26/s32/",
+     "doc_file": "docs/fedC/eitc_26_32.txt",
+     "citation": "26 U.S.C. 32(c)(1)(D)-(E), (m)",
+     "role": "sets",
+     "quotes": [
+      "(E) Identification number requirement No credit shall be allowed under this section to an eligible individual who does not include on the return of tax for the taxable year⁠— (i) such individual’s taxpayer identification number, and (ii) if the individual is married, the taxpayer identification number of such individual’s spouse.",
+      "(m) Identification numbers Solely for purposes of subsections (c)(1)(E) and (c)(3)(D), a taxpayer identification number means a social security number issued to an individual by the Social Security Administration (other than a social security number issued pursuant to clause (II) (or that portion of clause (III) that relates to clause (II)) of section 205(c)(2)(B)(i) of the Social Security Act) on or before the due date for filing the return for the taxable year.",
+      "(D) Limitation on eligibility of nonresident aliens The term “eligible individual” shall not include any individual who is a nonresident alien individual for any portion of the taxable year unless such individual is treated for such taxable year as a resident of the United States for purposes of this chapter by reason of an election under s"
+     ],
+     "replacement_url": null,
+     "note": "Statute text from the U.S. House Office of the Law Revision Counsel."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+    },
+    "pasy": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "S: turns on SSN issued by the due date and resident-alien status for the whole year. Work permit C08 usually yields a work SSN."
+    },
+    "padj": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "S: turns on a work-valid SSN and resident-alien status for the whole year. Work permit C09 usually yields a work SSN."
+    },
+    "nim": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "S: a visa holder can qualify only if a work SSN exists and the substantial-presence test makes the person a resident alien all year. F-1 and J-1 students are usually exempt individuals and fail it for the first years."
+    },
+    "none": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "S: only a person with a valid SSN issued by the due date and resident-alien tax status; no status document alone qualifies."
+    }
+   },
+   "flags": [
+    "IRS says 'valid for work'. The statute (32(m)) excludes only SSNs issued under clause (II) (benefit-only SSNs) and clause (III) as it relates to (II), and requires issue by the due date.",
+    "'Resident alien all year' is a tax test (green card or substantial presence), not an immigration status. A person who arrives or becomes resident mid-year fails 'all year' unless a joint-return election applies.",
+    "The IRS page already says 'Beginning with tax year 2026, you may have to complete Schedule 3-A'. That form comes from the proposed rule (91 FR 53812), not a final rule. See program l8."
+   ]
+  },
+  "ctc": {
+   "sources": [
+    {
+     "label": "26 U.S.C. 24",
+     "url": "https://uscode.house.gov/us/usc/t26/s24",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t26/s24/",
+     "doc_file": "docs/fedC/ctc_24.txt",
+     "citation": "26 U.S.C. 24(h)(7)",
+     "role": "sets",
+     "quotes": [
+      "(7) Social security number required (A) In general No credit shall be allowed under this section to a taxpayer with respect to any qualifying child unless the taxpayer includes on the return of tax for the taxable year⁠— (i) the taxpayer’s social security number (or, in the case of a joint return, the social security number of at least 1 spouse), and (ii) the social security number of such qualifying child.",
+      "(B) Social security number For purposes of this paragraph, the term “social security number” means a social security number issued to an individual by the Social Security Administration, but only if the social security number is issued⁠— (i) to a citizen of the United States or pursuant to subclause (I) (or that portion of subclause (III) that relates to subclause (I)) of section 205(c)(2)(B)(i) of the Social Security Act, and (ii) before the due date for such return."
+     ],
+     "replacement_url": null,
+     "note": "Amended by section 70104 of Public Law 119-21 for taxable years beginning after December 31, 2024. Statute text from the House Law Revision Counsel."
+    }
+   ],
+   "extra_sources": [],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "Filer (or one joint spouse) and each child need a work-eligible SSN issued before the due date. Status alone does not decide this."
+    },
+    "pasy": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: turns on a work-eligible SSN. Work permit C08 usually yields one."
+    },
+    "padj": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: turns on a work-eligible SSN. Work permit C09 usually yields one."
+    },
+    "nim": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: a visa holder with a work-eligible SSN can claim for a child who also has one; many do not have it."
+    },
+    "none": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "S: only a person who holds a work-eligible SSN issued before the due date; ITIN filers cannot claim."
+    }
+   },
+   "flags": [
+    "Site rule 'from tax year 2025' matches the statute as amended (taxable years beginning after December 31, 2024).",
+    "Statute requires the work-eligible SSN for one joint spouse and for each qualifying child; it does not test immigration status. The refunded part may be cut by the proposed PRWORA rule (program l8).",
+    "A qualifying child must also be a citizen, national or resident of the United States (26 U.S.C. 152(b)(3)); not checked here."
+   ]
+  },
+  "l8": {
+   "sources": [
+    {
+     "label": "REG-119882-25, 91 FR 53812",
+     "url": "https://www.federalregister.gov/documents/2026/08/20/2026-16985/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedC/l8_fr.txt",
+     "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+     "role": "sets",
+     "quotes": [
+      "As a result, aliens who are not ``qualified aliens'' under PRWORA would be ineligible to receive the refunded portion of these refundable credits.",
+      "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+      "These proposed regulations are proposed to apply for taxable years ending on or after the date these regulations are published as final regulations in the Federal Register.",
+      "Written or electronic comments must be received by October 5, 2026."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+     "note": "Treasury, IRS notice of proposed rulemaking, published August 20, 2026. Covers the adoption credit, American opportunity credit, child tax credit and earned income credit. federalregister.gov returns a request-access page to this proxy (HTTP 200, final URL unblock.federalregister.gov); the same document was read from govinfo and the text saved from there."
+    },
+    {
+     "label": "Draft Schedule 3-A",
+     "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf",
+     "doc_file": "docs/fedC/l8_s3a.txt",
+     "citation": "IRS draft Schedule 3-A (Form 1040), 2026, created 6/24/26",
+     "role": "explains",
+     "quotes": [
+      "Are you or your spouse a U.S. citizen, U.S. national, or qualified alien?",
+      "Caution: DRAFT—NOT FOR FILING"
+     ],
+     "replacement_url": null,
+     "note": "IRS early-release draft, tax year 2026. Line 8 is the status question. Draft forms are not for filing."
+    },
+    {
+     "label": "Hearing cancelled, 91 FR 64631",
+     "url": "https://www.federalregister.gov/documents/2026/10/09/2026-20790/application-of-the-personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-to-the",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedC/l8_hear.txt",
+     "citation": "91 FR 64631 (Oct. 9, 2026)",
+     "role": "explains",
+     "quotes": [
+      "Therefore, the public hearing scheduled for October 14, 2026, at 10 a.m. ET is cancelled."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-09/html/2026-20790.htm",
+     "note": "Treasury, IRS notice published October 9, 2026. No requests to testify were received. The proposal stays proposed. federalregister.gov returns a request-access page to this proxy (HTTP 200, final URL unblock.federalregister.gov); the same document was read from govinfo and the text saved from there."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "8 U.S.C. 1641(b)-(c)",
+     "url": "https://uscode.house.gov/us/usc/t8/s1641",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1641/",
+     "doc_file": "docs/fedC/fsa_8_1641.txt",
+     "citation": "8 U.S.C. 1641(b), (c)",
+     "role": "sets",
+     "quotes": [
+      "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+      "(7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+      "(6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153 (a)(7)] as in effect prior to April 1, 1980,",
+      "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208),"
+     ],
+     "replacement_url": null,
+     "note": "The proposed rule defines qualified alien by reference to 1641(b) only. Battered aliens are added by 1641(c)."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Lawfully admitted permanent residents are 1641(b)(1)."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Permanent residents are 1641(b)(1)."
+    },
+    "ltr": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Refugees admitted under INA 207 are 1641(b)(3)."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Asylees are 1641(b)(2)."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 3,
+     "note": "Withholding of removal is 1641(b)(5)."
+    },
+    "cat": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Withholding under INA 241(b)(3) is 1641(b)(5); deferral under the Convention Against Torture is not listed. No source reviewed says how CAT orders are treated."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Parole for at least one year is 1641(b)(4). Shorter parole does not count."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 1,
+     "note": "Cuban and Haitian entrants are 1641(b)(7)."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 1,
+     "note": "Persons lawfully residing under a COFA are 1641(b)(8)."
+    },
+    "t": {
+     "site": "U",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "U is right: T status is not in 1641(b) or (c), and the proposed text cites only 1641(b). Not settled."
+    },
+    "vawa": {
+     "site": "U",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "U is right: 1641(c) adds battered aliens, but the proposed definition cites only 1641(b). Not settled."
+    },
+    "u": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Special immigrants hold permanent residence, 1641(b)(1)."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Parole under a year is outside 1641(b)(4). Afghan and Ukrainian parolees are treated as refugees by other statutes the proposed text does not mention."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 0,
+     "note": "Amerasian immigrants hold permanent residence, 1641(b)(1). Amerasians are not named in the proposed text."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": "x0",
+     "quote_index": 2,
+     "note": "Conditional entry before April 1, 1980 is 1641(b)(6)."
+    },
+    "tps": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "daca": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "pasy": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "padj": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "nim": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    },
+    "none": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+    }
+   },
+   "flags": [
+    "Proposed only: comments closed October 5, 2026, hearing cancelled October 9, 2026, no final rule found in the Federal Register through December 19, 2026. Applies only to years ending on or after final publication.",
+    "Site rule text matches the proposal: four credits, line 8 of draft Schedule 3-A, one qualifying spouse is enough on a joint return, T and VAWA not settled.",
+    "S for ltr, u, tps, daca, pasy, padj, nim and none is not derived from the text. Under 1641(b) those statuses are not listed. Suggest N with a note, or keep S and say 'some hold another status'.",
+    "The IRS EITC page (Nov. 2026) already tells filers they may have to complete Schedule 3-A for tax year 2026. The form is a draft and the rule is proposed.",
+    "8 U.S.C. 1641(b) quotes sit under extra_sources[0]; source_index 'x0' means extra_sources[0].",
+    "federalregister.gov did not load through the proxy; govinfo copies used."
+   ]
+  }
+ }
+}
