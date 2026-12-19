@@ -26,6 +26,205 @@
   "versions": [
     {
       "effective": {
+        "from": "2025-10-01",
+        "to": "2026-01-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "op": "add",
+                  "args": [
+                    2347500,
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            1
+                          ]
+                        },
+                        825000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 601.31(1)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.31.html&d=reduce",
+          "locator": "Sec. 601.31(1)",
+          "quote": "The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services.",
+          "quote_sha256": "df00db01314c337aacb64c64de1078ace0a9d74f4bbfa09119480b8fa094e1ed",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pennsylvania Department of Human Services newsroom, Shapiro Administration extends LIHEAP season to May 8 (2025-2026 season)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-administration-extends-liheap-season-to-may-8",
+          "quote": "Individuals and families are financially eligible for the 2025-2026 LIHEAP season if their incomes are at or below 150 percent of the Federal Poverty Limit.",
+          "quote_sha256": "1f5d3d51b2f392b5acfc68e6ac9249a67dd1550fe21947b85f977c3b64ed47eb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS LIHEAP State Plan, FFY 2027, Income Limits table, FY 2026 column, p. 9",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "locator": "p. 9, Income Limits, FY 2026 column",
+          "quote": "Household Size FY 2026 Income Limit FY 2027 Income Limit 150 Percent 150 Percent 1 $23,475 $ 23,940 2 $31,725 $ 32,460 3 $39,975 $ 40,980 4 $48,225 $ 49,500 5 $56,475 $ 58,020 6 $64,725 $ 66,540 7 $72,975 $ 75,060 8 $81,225 $ 83,580 9 $89,475 $ 92,100 10 $97,725 $100,620 For each additional person $ 8,250 $ 8,520 add:",
+          "quote_sha256": "08f3a032956c5d1e8bd249bd7143d82a5207fe656fae5cd88d36c4f7d7c79be1",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quotes read live in 55 Pa. Code Sec. 601.31, the Pennsylvania Department of Human Services newsroom page, and the FY 2026 column of the State Plan income limit table (p. 9)",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New dated version for the first part of the 2025-2026 season (FFY 2026), 2025-10-01 to 2026-01-31. The limit is 150 percent of the 2025 poverty guideline, written as the State Plan FY 2026 dollar figures in cents: $23,475 for 1 person plus $8,250 for each additional person. The poverty guideline rules start 2026-01-13, so the plan's dollar figures are used here."
+      },
+      "title": "PA LIHEAP Income Test - 150% of the Federal Poverty Income Guidelines (55 Pa. Code Sec. 601.31(1)) [2025-10-01 to 2026-01-31, FY 2026 plan dollar limits]",
+      "notes": "Limit in cents = 2347500 + 825000 x (household size - 1): $23,475 for 1 person, $48,225 for 4 (State Plan FY 2026 column, p. 9; 150 percent of the 2025 poverty guideline of $15,650 and $32,150). Income at the limit passes (\"equal or less\"). Ends 2026-01-31 because the plan says the limit updates each February when the annual guidelines are posted, and the Pennsylvania Department of Human Services page shows the new table effective February 1, 2026. The FFY 2026 final State Plan could not be read live on 2026-12-19: its pa.gov address returned 404."
+    },
+    {
+      "effective": {
+        "from": "2026-02-01",
+        "to": "2026-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "le",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                100,
+                {
+                  "fact": "gross_income"
+                }
+              ]
+            },
+            {
+              "op": "mul",
+              "args": [
+                150,
+                {
+                  "op": "add",
+                  "args": [
+                    {
+                      "ref": "fpl.annual.first-person.48-states-and-dc"
+                    },
+                    {
+                      "op": "mul",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "fact": "household_size"
+                            },
+                            1
+                          ]
+                        },
+                        {
+                          "ref": "fpl.annual.each-additional-person.48-states-and-dc"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "55 Pa. Code Sec. 601.31(1)",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter601/s601.31.html&d=reduce",
+          "locator": "Sec. 601.31(1)",
+          "quote": "The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services.",
+          "quote_sha256": "df00db01314c337aacb64c64de1078ace0a9d74f4bbfa09119480b8fa094e1ed",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS LIHEAP State Plan, FFY 2027, Part 2 Eligible Households (FY 2026 program)",
+          "role": "sets",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/services/assistance/documents/heating-assistance_liheap/2027-liheap-state-plan.pdf",
+          "locator": "Eligible Households",
+          "quote": "Pennsylvania will make payments to, or on behalf of, households whose gross annual incomes are equal or less than the established percentage of the poverty level for the FY 2026 program, based on the FPIG published on January 15, 2026, by DHHS. The FPIG will update each February after the annual guidelines are posted.",
+          "quote_sha256": "3a5d36075e78984060947b4b11ec650b8a4434a63b65c04a73fa7cdb9d1b91e1",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS, Apply for LIHEAP page, Maximum Annual Income table effective February 1, 2026",
+          "role": "sets",
+          "url": "https://www.pa.gov/services/dhs/apply-for-the-low-income-home-energy-assistance-program-liheap.html",
+          "locator": "Income Requirements table",
+          "quote": "Household Size Maximum Annual Income 1 $23,940 2 $32,460 3 $40,980 4 $49,500 5 $58,020 6 $66,540 7 $75,060 8 $83,580 9 $92,100 10 $100,620 For every additional person, add $8,520 Effective: February 1, 2026.",
+          "quote_sha256": "f080c72f9d81d264c770fdfc4039e151ec289cc61eb49c78235ad146cd27da75",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pennsylvania Department of Human Services newsroom, Shapiro Administration extends LIHEAP season to May 8 (2025-2026 season)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-administration-extends-liheap-season-to-may-8",
+          "quote": "Individuals and families are financially eligible for the 2025-2026 LIHEAP season if their incomes are at or below 150 percent of the Federal Poverty Limit.",
+          "quote_sha256": "1f5d3d51b2f392b5acfc68e6ac9249a67dd1550fe21947b85f977c3b64ed47eb",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "Pennsylvania Department of Human Services newsroom, Shapiro Administration extends LIHEAP season to May 8 (2025-2026 season)",
+          "role": "sets",
+          "url": "https://www.pa.gov/agencies/dhs/newsroom/shapiro-administration-extends-liheap-season-to-may-8",
+          "quote": "For an individual, that is a gross income of $23,940 per year",
+          "quote_sha256": "d3fb8b98fdf48681a50346b9b007fd26f3f03dfe69968c04fa6ac8ea0b42ab81",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-19: quotes read live in 55 Pa. Code Sec. 601.31, the FFY 2027 State Plan (Eligible Households), the pa.gov LIHEAP page table \"Effective: February 1, 2026\", and the Pennsylvania Department of Human Services newsroom page",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New dated version for the rest of the 2025-2026 season, 2026-02-01 to 2026-09-30. The limit is 150 percent of the 2026 HHS poverty guideline, read from the poverty guideline rules (the same logic as the 2026-2027 version): $23,940 for 1 person, $49,500 for 4, effective February 1, 2026 on the pa.gov page."
+      },
+      "title": "PA LIHEAP Income Test - 150% of the Federal Poverty Income Guidelines (55 Pa. Code Sec. 601.31(1)) [2026-02-01 to 2026-09-30, updated February 2026 limits]",
+      "notes": "Limit = 150 percent of the HHS poverty guideline for the 48 States and DC. The 2026 guideline gives $15,960 for 1 person and $33,000 for 4, so the limits are $23,940 and $49,500, the figures on the pa.gov LIHEAP page effective February 1, 2026. The State Plan says the FPIG will update each February after the guidelines are posted. Income at the limit passes (\"equal or less\")."
+    },
+    {
+      "effective": {
         "from": "2026-10-01"
       },
       "status": "active",
@@ -112,13 +311,94 @@
       "change": {
         "by": "Claude Code session, 2026-12-19, for Graham O'Neill",
         "at": "2026-12-19",
-        "reason": "Rewritten from 60 percent of State median income to 150 percent of the federal poverty income guidelines (FPIG). 55 Pa. Code Sec. 601.31(1) and the 2026-2027 State Plan set the limit at 150 percent of the poverty level, on gross annual income. Inputs changed from gross_income and smi_monthly to annual gross_income (cents) and household_size. The id keeps the old 60smi text so references do not break."
+        "reason": "Rewritten from 60 percent of State median income to 150 percent of the federal poverty income guidelines (FPIG). 55 Pa. Code Sec. 601.31(1) and the 2026-2027 State Plan set the limit at 150 percent of the poverty level, on gross annual income. Inputs changed from gross_income and smi_monthly to annual gross_income (cents) and household_size. The id keeps the old 60smi text so references do not break. 2026-12-19, later edit: the 2025-2026 season is now held by two earlier versions; this version keeps starting 2026-10-01."
       },
-      "title": "PA LIHEAP Income Test - 150% of the Federal Poverty Income Guidelines (55 Pa. Code Sec. 601.31(1))",
-      "notes": "Pennsylvania LIHEAP (programCode LIHEAP): household gross annual income must not exceed 150 percent of the HHS poverty guideline for the household size. Limit = 150 percent of the HHS poverty guideline for the 48 States and DC (fpl.annual.first-person.48-states-and-dc plus fpl.annual.each-additional-person.48-states-and-dc for each person after the first); Pennsylvania has no Alaska or Hawaii figures. The 2026 guideline gives $15,960 for 1 person and $33,000 for 4, so the limits are $23,940 and $49,500, the FFY 2027 figures in the State Plan table on p. 9. Income at the limit passes (\"equal or less\"). Starts 2026-10-01, the start of the FFY 2027 program that the plan sentence names. The earlier version (from 2025-10-01, 60 percent of State median income) is removed: the Code and the plan do not set a 60 percent SMI limit, and the poverty guideline rules start 2026-01-13, so the FY2026 limit is not carried here. Each February the plan updates the limit when new guidelines post. The rule id still reads 60smi, kept so references do not break. Earlier text of this record: Pennsylvania Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Pennsylvania State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Pennsylvania has adopted the 60% SMI alternative per 55 Pa. Code Sec. 601.1 and the PA DHS LIHEAP State Plan CY2025. Pennsylvania SMI runs approximately 3% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_PA). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Pennsylvania operates both heating and cooling LIHEAP components. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% of the poverty level (55 Pa. Code 601.31(1)); 2026-2027 State Plan also uses 150% FPIG. Quote: \"(1) Income limit. The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services. The limits, which are subject to change annually, are published in each year's LIHEAP St\" (https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter601%2Fchap601toc.html). Value left as loaded until Graham decides."
+      "title": "PA LIHEAP Income Test - 150% of the Federal Poverty Income Guidelines (55 Pa. Code Sec. 601.31(1)) [from 2026-10-01]",
+      "notes": "Pennsylvania LIHEAP (programCode LIHEAP): household gross annual income must not exceed 150 percent of the HHS poverty guideline for the household size. Limit = 150 percent of the HHS poverty guideline for the 48 States and DC (fpl.annual.first-person.48-states-and-dc plus fpl.annual.each-additional-person.48-states-and-dc for each person after the first); Pennsylvania has no Alaska or Hawaii figures. The 2026 guideline gives $15,960 for 1 person and $33,000 for 4, so the limits are $23,940 and $49,500, the FFY 2027 figures in the State Plan table on p. 9. Income at the limit passes (\"equal or less\"). Starts 2026-10-01, the start of the FFY 2027 program that the plan sentence names. The 2025-2026 season is held by the two earlier versions of this rule (2025-10-01 to 2026-01-31 with the FY 2026 plan dollar limits, and 2026-02-01 to 2026-09-30 with the February 2026 limits). Each February the plan updates the limit when new guidelines post. The rule id still reads 60smi, kept so references do not break. Earlier text of this record: Pennsylvania Low Income Home Energy Assistance Program (LIHEAP): household gross income must not exceed 60% of the CY2025 Pennsylvania State Median Income (SMI) for the household size. The federal LIHEAP ceiling is 150% FPL (42 U.S.C. Sec. 8624(b)(2)); Pennsylvania has adopted the 60% SMI alternative per 55 Pa. Code Sec. 601.1 and the PA DHS LIHEAP State Plan CY2025. Pennsylvania SMI runs approximately 3% above the national CCDF baseline (see server/config/smiThresholds.ts SMI_CY2025_MONTHLY_DOLLARS_PA). The cross-multiplication form avoids floating-point arithmetic: 100 * grossIncomeCents <= 60 * smiMonthlyCents. Both variables are in integer cents (ADR-006). Categorical eligibility applies for households receiving SSI, SNAP, or TANF. Pennsylvania operates both heating and cooling LIHEAP components. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: 150% of the poverty level (55 Pa. Code 601.31(1)); 2026-2027 State Plan also uses 150% FPIG. Quote: \"(1) Income limit. The gross annual income of an eligible household shall equal or be less than 150% of the poverty level established for Pennsylvania by the United States Department of Health and Human Services. The limits, which are subject to change annually, are published in each year's LIHEAP St\" (https://www.pacodeandbulletin.gov/Display/pacode?d&file=%2Fsecure%2Fpacode%2Fdata%2F055%2Fchapter601%2Fchap601toc.html). Value left as loaded until Graham decides."
     }
   ],
   "tests": [
+    {
+      "name": "2025-2026 season, 1 person, $23,475.00 a year: at the FY 2026 plan limit",
+      "on": "2025-12-15",
+      "facts": {
+        "gross_income": 2347500,
+        "household_size": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "2025-2026 season, 1 person, $23,475.01 a year: one cent over the FY 2026 plan limit",
+      "on": "2025-12-15",
+      "facts": {
+        "gross_income": 2347501,
+        "household_size": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "2025-2026 season, 4 people, $48,225.00 a year: at the FY 2026 plan limit ($23,475 + 3 x $8,250)",
+      "on": "2025-12-15",
+      "facts": {
+        "gross_income": 4822500,
+        "household_size": 4
+      },
+      "expect": true
+    },
+    {
+      "name": "2025-2026 season, 4 people, $48,225.01 a year: one cent over the FY 2026 plan limit",
+      "on": "2025-12-15",
+      "facts": {
+        "gross_income": 4822501,
+        "household_size": 4
+      },
+      "expect": false
+    },
+    {
+      "name": "February 2026 update, 1 person, $23,940.00 a year: at 150 percent of the $15,960 FPIG",
+      "on": "2026-06-15",
+      "facts": {
+        "gross_income": 2394000,
+        "household_size": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "February 2026 update, 1 person, $23,940.01 a year: one cent over",
+      "on": "2026-06-15",
+      "facts": {
+        "gross_income": 2394001,
+        "household_size": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "February 2026 update, 4 people, $49,500.00 a year: at 150 percent of the $33,000 FPIG",
+      "on": "2026-06-15",
+      "facts": {
+        "gross_income": 4950000,
+        "household_size": 4
+      },
+      "expect": true
+    },
+    {
+      "name": "February 2026 update, 4 people, $49,500.01 a year: one cent over",
+      "on": "2026-06-15",
+      "facts": {
+        "gross_income": 4950001,
+        "household_size": 4
+      },
+      "expect": false
+    },
+    {
+      "name": "Last day of January 2026, 1 person, $23,940.00 a year: over the FY 2026 plan limit of $23,475",
+      "on": "2026-01-31",
+      "facts": {
+        "gross_income": 2394000,
+        "household_size": 1
+      },
+      "expect": false
+    },
     {
       "name": "1 person, $23,940.00 a year: at 150 percent of the $15,960 FPIG",
       "on": "2026-12-31",
