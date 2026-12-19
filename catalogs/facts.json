@@ -3059,7 +3059,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 27
+      "ruleCount": 30
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -7309,7 +7309,7 @@
       "programs": [
         "liheap"
       ],
-      "ruleCount": 23
+      "ruleCount": 20
     },
     {
       "id": "snaCountableMonths",
