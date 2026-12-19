@@ -249,6 +249,20 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(caseload.body.deciles.length, 10);
     assert.ok(caseload.body.disclosure.length > 20);
 
+    // Roster households with a Social Security start age return cited results and every program decision
+    const startAge = await post('/v1/microsimulation/caseload', {
+      rules: ['snap-social-security-counted-income'],
+      households: [{ id: 'worker', roster: { members: [{ id: 'w', age: 70, relationship: 'self', facts: { birth_year: 1964, social_security_benefit_at_full_retirement_age: 200000 } }] } }],
+      socialSecurityStartAge: 70,
+      on: '2026-12-19',
+    });
+    assert.equal(startAge.status, 200);
+    assert.equal(startAge.body.households[0].ruleResults[0].baseline, 248000);
+    assert.ok(startAge.body.households[0].ruleResults[0].sources.length > 0);
+    assert.ok(startAge.body.households[0].decisions.length > 0);
+    const badStartAge = await post('/v1/microsimulation/caseload', { rules: ['snap-social-security-counted-income'], households: [{ roster: { members: [{ age: 70 }] } }], socialSecurityStartAge: 75, on: '2026-12-19' });
+    assert.equal(badStartAge.status, 400);
+
     // Income-sweep benefits-cliff microsimulation
     const sweep = await post('/v1/microsimulation/income-sweep', {
       rules: ['fr-al-snap-gross-income-130fpl'],

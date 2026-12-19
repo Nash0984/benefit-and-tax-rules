@@ -3,11 +3,19 @@
 //   1. simulateCaseload: baseline vs. reform policy-impact simulation across weighted or unweighted households.
 //   2. simulateIncomeSweep: multi-step income sweep for net resources, Effective Marginal Tax Rates (EMTR),
 //      benefit cliffs, benefit desert zones (EMTR > 100%), and optional Area Median Income (AMI) tier tags.
-import { RuleError, isIsoDate } from './rule-book.js';
+import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity, isIsoDate } from './rule-book.js';
 
 export const RESEARCH_DISCLOSURE = 'Research simulation only — not an official agency determination, budget score, or legal advice. Results depend on the rules in force on the selected date and the household inputs provided.';
 export const MAX_CASELOAD_HOUSEHOLDS = 500;
 export const MAX_SWEEP_STEPS = 250;
+
+export const START_AGE_MIN = 62;
+export const START_AGE_MAX = 70;
+const START_AGE_RULES = Object.freeze({
+  fullRetirementAge: 'social-security-full-retirement-age-by-birth-year',
+  reduction: 'social-security-reduction-for-age',
+  credit: 'social-security-delayed-retirement-credit',
+});
 
 export class SimulationError extends Error {
   constructor(message) {
@@ -47,6 +55,100 @@ function normalizeRuleSpec(book, spec) {
     throw new SimulationError(`rule ${raw.id} has unsupported period ${JSON.stringify(period)}; use ${allowed}.`);
   }
   return { id: raw.id, role, period, unit: record.unit, title: record.title };
+}
+
+function sourcesOf(trace, id) {
+  const entry = trace.find((t) => t.id === id);
+  return (entry?.sources ?? []).map(({ citation, url, role, quoteSha256 }) => ({ citation, url, role, quoteSha256 }));
+}
+
+function assertStartAge(startAge) {
+  if (startAge === null || startAge === undefined) return null;
+  if (!Number.isInteger(startAge) || startAge < START_AGE_MIN || startAge > START_AGE_MAX) {
+    throw new SimulationError(`socialSecurityStartAge must be a whole number of years from ${START_AGE_MIN} to ${START_AGE_MAX}.`);
+  }
+  return startAge;
+}
+
+function assertRoster(roster, label) {
+  if (roster === null || typeof roster !== 'object' || Array.isArray(roster) || !Array.isArray(roster.members) || roster.members.length === 0) {
+    throw new SimulationError(`${label} must be an object with a non-empty members array.`);
+  }
+  return roster;
+}
+
+/**
+ * Sets each member's monthly Social Security benefit from the start age: the benefit at full retirement age, minus the
+ * reduction (42 U.S.C. 402(q)) or plus the delayed credit (402(w)). A member carries birth_year and
+ * social_security_benefit_at_full_retirement_age in their facts. A member with neither keeps any
+ * social_security_monthly_benefit already entered. Returns a new roster and each member's cited calculation.
+ */
+export function applySocialSecurityStartAge(book, roster, startAge, day) {
+  const age = assertStartAge(startAge);
+  assertRoster(roster, 'roster');
+  if (age === null) return { roster, members: [] };
+  const members = [];
+  const next = roster.members.map((member, index) => {
+    const memberFacts = member?.facts ?? {};
+    const birthYear = memberFacts.birth_year;
+    const atFra = memberFacts.social_security_benefit_at_full_retirement_age;
+    if (birthYear === undefined && atFra === undefined) return member;
+    if (!Number.isInteger(birthYear) || !Number.isInteger(atFra) || atFra < 0) {
+      throw new SimulationError(`roster.members[${index}].facts needs whole-number birth_year and social_security_benefit_at_full_retirement_age (cents) together.`);
+    }
+    const facts = { birth_year: birthYear, social_security_start_age_months: age * 12, social_security_benefit_at_full_retirement_age: atFra };
+    const fra = book.trace(START_AGE_RULES.fullRetirementAge, facts, day);
+    const reduction = book.trace(START_AGE_RULES.reduction, facts, day);
+    const credit = book.trace(START_AGE_RULES.credit, facts, day);
+    const monthly = atFra - reduction.value + credit.value;
+    members.push({
+      memberId: member.id ?? `p${index + 1}`,
+      startAge: age,
+      fullRetirementAgeMonths: fra.value,
+      benefitAtFullRetirementAgeCents: atFra,
+      reductionCents: reduction.value,
+      delayedCreditCents: credit.value,
+      monthlyBenefitCents: monthly,
+      sources: {
+        [START_AGE_RULES.fullRetirementAge]: sourcesOf(fra.trace, START_AGE_RULES.fullRetirementAge),
+        [START_AGE_RULES.reduction]: sourcesOf(reduction.trace, START_AGE_RULES.reduction),
+        [START_AGE_RULES.credit]: sourcesOf(credit.trace, START_AGE_RULES.credit),
+      },
+    });
+    return { ...member, social_security_monthly_benefit: monthly };
+  });
+  return { roster: { ...roster, members: next }, members };
+}
+
+/** Evaluates one rule for a household: on its facts, or on the roster unit the rule's entity names, with its cited sources. */
+function evaluateHousehold(book, id, { derived, facts, day }) {
+  if (!derived) {
+    const { value, trace } = book.trace(id, facts, day);
+    return { value, sources: sourcesOf(trace, id), socialSecurity: [] };
+  }
+  try {
+    const scoped = factsForEntity(derived, book.rule(id).entity ?? 'household', { baseFacts: facts, book, day });
+    const { value, trace } = book.trace(id, scoped.facts, day);
+    return { value, sources: sourcesOf(trace, id), socialSecurity: scoped.socialSecurity };
+  } catch (error) {
+    if (error instanceof RosterError) throw new SimulationError(error.message);
+    throw error;
+  }
+}
+
+function deriveFor(roster) {
+  try {
+    return deriveAssistanceUnits(roster);
+  } catch (error) {
+    if (error instanceof RosterError) throw new SimulationError(error.message);
+    throw error;
+  }
+}
+
+function rosterIncomeCents(roster) {
+  return roster.members.reduce((sum, m) => sum + (Number.isFinite(m.gross_monthly_income)
+    ? m.gross_monthly_income
+    : (m.monthly_earned_income ?? m.earned_monthly_income ?? 0) + (m.monthly_unearned_income ?? m.unearned_monthly_income ?? 0)) + (m.social_security_monthly_benefit ?? 0), 0);
 }
 
 function toMonthlyCents(value, period) {
@@ -128,9 +230,12 @@ export function simulateCaseload(book, {
   overrides = {},
   day,
   incomeFact = 'gross_monthly_income',
+  socialSecurityStartAge = null,
+  decide = null,
 } = {}) {
   if (!isIsoDate(day)) throw new SimulationError('day must be a valid YYYY-MM-DD date.');
-  if (!Array.isArray(rules) || rules.length === 0) throw new SimulationError('rules must be a non-empty array of rule ids or specs.');
+  const startAge = assertStartAge(socialSecurityStartAge);
+  if (!Array.isArray(rules) || (rules.length === 0 && typeof decide !== 'function')) throw new SimulationError('rules must be a non-empty array of rule ids or specs.');
   if (!Array.isArray(households) || households.length === 0) throw new SimulationError('households must be a non-empty array.');
   if (households.length > MAX_CASELOAD_HOUSEHOLDS) throw new SimulationError(`households may contain at most ${MAX_CASELOAD_HOUSEHOLDS} records.`);
   if (overrides === null || typeof overrides !== 'object' || Array.isArray(overrides)) {
@@ -167,6 +272,7 @@ export function simulateCaseload(book, {
   let reformAnnualTotal = 0;
 
   const evaluated = [];
+  const householdResults = [];
 
   for (let i = 0; i < households.length; i += 1) {
     const h = households[i];
@@ -174,9 +280,18 @@ export function simulateCaseload(book, {
     const facts = h.facts ?? {};
     if (!facts || typeof facts !== 'object' || Array.isArray(facts)) throw new SimulationError(`households[${i}].facts must be an object.`);
     const weight = h.weight === undefined ? 1 : assertPositiveFinite(h.weight, `households[${i}].weight`);
+    // A household with a roster gets its units derived as evaluate_roster does; the start age is applied per book so a reform can change the start-age rules.
+    const hasRoster = h.roster !== undefined;
+    if (startAge !== null && !hasRoster) throw new SimulationError(`households[${i}] needs a roster to use socialSecurityStartAge.`);
+    if (hasRoster) assertRoster(h.roster, `households[${i}].roster`);
+    const baseStart = hasRoster ? applySocialSecurityStartAge(book, h.roster, startAge, day) : null;
+    const refStart = hasRoster ? (reformBook === book ? baseStart : applySocialSecurityStartAge(reformBook, h.roster, startAge, day)) : null;
+    const baseDerived = hasRoster ? deriveFor(baseStart.roster) : null;
+    const refDerived = hasRoster ? (refStart === baseStart ? baseDerived : deriveFor(refStart.roster)) : null;
     const incomeCents = typeof h.income === 'number' && Number.isFinite(h.income)
       ? Math.round(h.income)
-      : (typeof facts[incomeFact] === 'number' && Number.isFinite(facts[incomeFact]) ? Math.round(facts[incomeFact]) : 0);
+      : (typeof facts[incomeFact] === 'number' && Number.isFinite(facts[incomeFact]) ? Math.round(facts[incomeFact]) : (hasRoster ? Math.round(rosterIncomeCents(baseStart.roster)) : 0));
+    const ruleResults = [];
 
     let hhBaseNet = 0;
     let hhReformNet = 0;
@@ -187,8 +302,11 @@ export function simulateCaseload(book, {
     let hhReformElig = false;
 
     for (const spec of specs) {
-      const baseVal = book.value(spec.id, facts, day);
-      const refVal = reformBook.value(spec.id, facts, day);
+      const baseRes = evaluateHousehold(book, spec.id, { derived: baseDerived, facts, day });
+      const refRes = reformBook === book && refDerived === baseDerived ? baseRes : evaluateHousehold(reformBook, spec.id, { derived: refDerived, facts, day });
+      const baseVal = baseRes.value;
+      const refVal = refRes.value;
+      ruleResults.push({ id: spec.id, role: spec.role, baseline: baseVal, reform: refVal, sources: baseRes.sources, ...(hasRoster ? { socialSecurity: baseRes.socialSecurity } : {}) });
       const bElig = isEligibleOutcome(baseVal, spec.role);
       const rElig = isEligibleOutcome(refVal, spec.role);
       if (bElig) hhBaseElig = true;
@@ -228,6 +346,16 @@ export function simulateCaseload(book, {
     if (delta !== 0 || eligChanged) affected += weight;
 
     evaluated.push({ incomeCents, weight, deltaMonthlyCents: delta, eligChanged });
+    householdResults.push({
+      index: i,
+      ...(h.id !== undefined ? { id: h.id } : {}),
+      weight,
+      incomeCents,
+      deltaMonthlyCents: delta,
+      ...(hasRoster ? { socialSecurity: baseStart.members } : {}),
+      ruleResults,
+      ...(hasRoster && typeof decide === 'function' ? { decisions: decide({ roster: baseStart.roster, facts, day }) } : {}),
+    });
   }
 
   // Distributional impact by income decile (10 buckets ordered by income)
@@ -294,6 +422,8 @@ export function simulateCaseload(book, {
       losers: roundWeight(agg.losers),
     })),
     deciles,
+    households: householdResults,
+    ...(startAge !== null ? { socialSecurityStartAge: startAge } : {}),
     disclosure: RESEARCH_DISCLOSURE,
   };
 }
@@ -313,8 +443,13 @@ export function simulateIncomeSweep(book, {
   day,
   overrides = null,
   areaMedianIncome = null,
+  roster = null,
+  socialSecurityStartAge = null,
+  decide = null,
 } = {}) {
   if (!isIsoDate(day)) throw new SimulationError('day must be a valid YYYY-MM-DD date.');
+  const startAge = assertStartAge(socialSecurityStartAge);
+  if (roster !== null && roster !== undefined) assertRoster(roster, 'roster');
   if (!Array.isArray(rules) || rules.length === 0) throw new SimulationError('rules must be a non-empty array of rule ids or specs.');
   if (!baseFacts || typeof baseFacts !== 'object' || Array.isArray(baseFacts)) throw new SimulationError('baseFacts must be an object.');
   if (typeof incomeFact !== 'string' || !incomeFact) throw new SimulationError('incomeFact must be a non-empty string.');
@@ -336,6 +471,11 @@ export function simulateIncomeSweep(book, {
 
   const runBook = overrides && Object.keys(overrides).length > 0 ? book.withOverrides(overrides) : book;
   const specs = rules.map((spec) => normalizeRuleSpec(runBook, spec));
+  const hasRoster = roster !== null && roster !== undefined;
+  if (startAge !== null && !hasRoster) throw new SimulationError('roster is required to use socialSecurityStartAge.');
+  const start = hasRoster ? applySocialSecurityStartAge(runBook, roster, startAge, day) : null;
+  const derived = hasRoster ? deriveFor(start.roster) : null;
+  let decisions;
 
   const points = [];
   const cliffs = [];
@@ -350,8 +490,9 @@ export function simulateIncomeSweep(book, {
     const ruleValues = {};
     const eligibleMap = {};
 
+    if (hasRoster && decisions === undefined && typeof decide === 'function') decisions = decide({ roster: start.roster, facts, day });
     for (const spec of specs) {
-      const val = runBook.value(spec.id, facts, day);
+      const val = evaluateHousehold(runBook, spec.id, { derived, facts, day }).value;
       ruleValues[spec.id] = val;
       eligibleMap[spec.id] = isEligibleOutcome(val, spec.role);
       if (spec.role === 'benefit' && typeof val === 'number') totalBenefitsCents += toMonthlyCents(val, spec.period);
@@ -435,6 +576,8 @@ export function simulateIncomeSweep(book, {
     points: cleanPoints,
     cliffs,
     benefitDeserts,
+    ...(hasRoster ? { socialSecurity: start.members, ...(decisions !== undefined ? { decisions } : {}) } : {}),
+    ...(startAge !== null ? { socialSecurityStartAge: startAge } : {}),
     disclosure: RESEARCH_DISCLOSURE,
   };
 }

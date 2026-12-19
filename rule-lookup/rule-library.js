@@ -86,6 +86,15 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
   // The version of a rule in force on a day, or null when none is (a rule may start later or have ended).
   const versionOrNull = (id, d) => { try { return book.versionOn(id, d); } catch (error) { if (error instanceof RuleError) return null; throw error; } };
 
+  /** Every program with a decision in the US catalog, run the way evaluate_roster runs them. */
+  const decideEveryProgram = ({ roster, facts, day: on }) => operations.evaluateRoster({
+    roster,
+    facts,
+    on,
+    programs: listProgramDecisions({ programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions.filter((j) => j.id === 'US'), decisionIndex })
+      .filter((entry) => entry.status !== 'unsupported')
+      .map(({ program, jurisdiction }) => ({ program, jurisdiction })),
+  }).decisions;
   const operations = {
     release() {
       const programs = new Set(index.map((e) => e.summary.program));
@@ -323,10 +332,10 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       return verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts });
     },
     /** Caseload policy-impact microsimulation comparing baseline rules against temporary overrides. */
-    simulateCaseload({ rules, households, overrides = {}, on, incomeFact = 'gross_monthly_income' } = {}) {
+    simulateCaseload({ rules, households, overrides = {}, on, incomeFact = 'gross_monthly_income', socialSecurityStartAge = null } = {}) {
       const d = day(on);
       try {
-        return { ...runCaseload(book, { rules, households, overrides, day: d, incomeFact }), notice: FACTS_NOTICE };
+        return { ...runCaseload(book, { rules, households, overrides, day: d, incomeFact, socialSecurityStartAge, decide: decideEveryProgram }), notice: FACTS_NOTICE };
       } catch (error) {
         if (error instanceof SimulationError) throw new ServiceError(400, 'bad_simulation', error.message);
         if (error instanceof RuleError) {
@@ -337,10 +346,10 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       }
     },
     /** Income-sweep benefits-cliff and Effective Marginal Tax Rate (EMTR) microsimulation. */
-    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'gross_monthly_income', incomeFactPeriods, minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null } = {}) {
+    simulateIncomeSweep({ rules, baseFacts = {}, incomeFact = 'gross_monthly_income', incomeFactPeriods, minIncome = 0, maxIncome, step, on, overrides = null, areaMedianIncome = null, roster = null, socialSecurityStartAge = null } = {}) {
       const d = day(on);
       try {
-        return { ...runIncomeSweep(book, { rules, baseFacts, incomeFact, incomeFactPeriods, minIncome, maxIncome, step, day: d, overrides, areaMedianIncome }), notice: FACTS_NOTICE };
+        return { ...runIncomeSweep(book, { rules, baseFacts, incomeFact, incomeFactPeriods, minIncome, maxIncome, step, day: d, overrides, areaMedianIncome, roster, socialSecurityStartAge, decide: decideEveryProgram }), notice: FACTS_NOTICE };
       } catch (error) {
         if (error instanceof SimulationError) throw new ServiceError(400, 'bad_simulation', error.message);
         if (error instanceof RuleError) {

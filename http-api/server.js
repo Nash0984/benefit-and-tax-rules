@@ -193,7 +193,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     } },
     { method: 'POST', path: '/v1/microsimulation/caseload', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
-      return service.simulateCaseload({ rules: body.rules, households: body.households, overrides: body.overrides ?? {}, on: body.on, incomeFact: body.incomeFact ?? 'gross_monthly_income' });
+      return service.simulateCaseload({ rules: body.rules, households: body.households, overrides: body.overrides ?? {}, on: body.on, incomeFact: body.incomeFact ?? 'gross_monthly_income', socialSecurityStartAge: body.socialSecurityStartAge ?? null });
     } },
     { method: 'POST', path: '/v1/microsimulation/income-sweep', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
@@ -208,6 +208,8 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
         on: body.on,
         overrides: body.overrides ?? null,
         areaMedianIncome: body.areaMedianIncome ?? null,
+        roster: body.roster ?? null,
+        socialSecurityStartAge: body.socialSecurityStartAge ?? null,
       });
     } },
     { method: 'GET', path: '/v1/authoring/proposals', run: (m, q, req) => {
