@@ -82,6 +82,7 @@ export function normalizeRoster(roster) {
       is_disabled: raw.is_disabled === true,
       is_pregnant: raw.is_pregnant === true,
       is_student: raw.is_student === true,
+      social_security_monthly_benefit: numCents(raw.social_security_monthly_benefit, 0),
       facts: isPlainObject(raw.facts) ? { ...raw.facts } : {},
     };
   });
@@ -121,6 +122,11 @@ function summarizeGroup(entity, unitId, groupMembers, basis, extraFacts = {}) {
   const grossMonthly = groupMembers.reduce((s, m) => s + m.gross_monthly_income, 0);
   const annualIncome = groupMembers.reduce((s, m) => s + m.annual_income, 0);
   const annualMagi = groupMembers.reduce((s, m) => s + m.annual_magi, 0);
+  // The household fact social_security_monthly_benefit is the sum over the unit's members. A tax dependent's benefits are
+  // that person's own income, so the filer's tax unit and the Medicaid household leave them out (26 U.S.C. 86 taxes the
+  // beneficiary; 42 CFR 435.603(d)(2)(ii) leaves out a dependent not expected to be required to file).
+  const countsBenefits = (m) => !((entity === 'tax_unit' || entity === 'medicaid_household') && m.claimed_as_dependent_by);
+  const socialSecurity = groupMembers.filter(countsBenefits).reduce((s, m) => s + m.social_security_monthly_benefit, 0);
   const unbornCount = entity === 'medicaid_household' ? groupMembers.filter((m) => m.is_pregnant).length : 0;
   const size = groupMembers.length + unbornCount;
   const hasElderlyOrDisabled = groupMembers.some((m) => m.age >= 60 || m.is_disabled);
@@ -147,6 +153,8 @@ function summarizeGroup(entity, unitId, groupMembers, basis, extraFacts = {}) {
     adjusted_gross_income: annualIncome,
     has_elderly_or_disabled: hasElderlyOrDisabled,
     has_minor_child: hasMinorChild,
+    social_security_monthly_benefit: socialSecurity,
+    ...(entity === 'tax_unit' || entity === 'medicaid_household' ? { agi_before_social_security: annualIncome, tax_exempt_interest: 0, filing_status: filingStatus } : {}),
     ...(entity === 'medicaid_household' ? { magi_household_size: size } : {}),
     ...(entity === 'snap_unit' ? { hh: size, earned, unearned, ed: hasElderlyOrDisabled } : {}),
     ...(entity === 'tax_unit' ? {
@@ -392,7 +400,46 @@ export function deriveAssistanceUnits(roster) {
  * Selects the unit for `entity` (by explicit `unitId`, `memberId`, or primary/first unit)
  * and returns `{ unit, facts }` merging shared household facts, derived unit facts, and explicit caller overrides.
  */
-export function factsForEntity(derived, entity, { unitId = null, memberId = null, baseFacts = {} } = {}) {
+/**
+ * The roster income totals that include Social Security, by entity. Each feed names the rule that says how much of the
+ * household fact social_security_monthly_benefit that program counts, and the roster facts it is added to. SSI is not
+ * fed: its rule ssi-social-security-countable-income already applies the $20 exclusion, which the SSI income rules
+ * apply again to a total, so a caller reads that rule directly.
+ */
+export const SOCIAL_SECURITY_INCOME_FEEDS = Object.freeze({
+  snap_unit: Object.freeze([{ rule: 'snap-social-security-counted-income', adds: Object.freeze(['gross_monthly_income', 'unearned_monthly_income', 'unearned']) }]),
+  tax_unit: Object.freeze([{ rule: 'social-security-taxable-benefits', adds: Object.freeze(['adjusted_gross_income']) }]),
+  medicaid_household: Object.freeze([
+    { rule: 'social-security-taxable-benefits', adds: Object.freeze(['annual_magi', 'modified_adjusted_gross_income']) },
+    { rule: 'medicaid-magi-social-security-addition', adds: Object.freeze(['annual_magi', 'modified_adjusted_gross_income']) },
+  ]),
+});
+
+/** Every rule id a Social Security feed can run, for callers that load only part of a release. */
+export const SOCIAL_SECURITY_FEED_RULE_IDS = Object.freeze([...new Set(Object.values(SOCIAL_SECURITY_INCOME_FEEDS).flat().map((f) => f.rule))]);
+
+/** Adds each feed rule's value to the unit's income totals. Returns the new facts and what each feed added, for the cited result. */
+export function applySocialSecurityIncome(book, entity, facts, day) {
+  const feeds = SOCIAL_SECURITY_INCOME_FEEDS[entity] ?? [];
+  if (!book || !day || feeds.length === 0 || !(facts.social_security_monthly_benefit > 0)) return { facts, feeds: [] };
+  const next = { ...facts };
+  const applied = [];
+  for (const feed of feeds) {
+    if (!book.rules.has(feed.rule)) throw new RosterError(`Social Security income rule ${feed.rule} is not loaded, so benefits cannot be counted for ${entity}.`, { code: 'bad_roster' });
+    let value;
+    try {
+      value = book.value(feed.rule, facts, day);
+    } catch (error) {
+      if (error instanceof RuleError) throw new RosterError(`Social Security income rule ${feed.rule} could not run: ${error.message}`, { code: 'bad_roster' });
+      throw error;
+    }
+    for (const name of feed.adds) next[name] = (next[name] ?? 0) + value;
+    applied.push({ rule: feed.rule, status: 'applied', value, adds: [...feed.adds] });
+  }
+  return { facts: next, feeds: applied };
+}
+
+export function factsForEntity(derived, entity, { unitId = null, memberId = null, baseFacts = {}, book = null, day = null } = {}) {
   if (!VALID_ENTITY_SET.has(entity)) {
     throw new RosterError(`unknown entity ${JSON.stringify(entity)}; expected one of ${VALID_ENTITIES.join(', ')}.`);
   }
@@ -410,14 +457,9 @@ export function factsForEntity(derived, entity, { unitId = null, memberId = null
   } else {
     unit = list[0];
   }
-  return {
-    unit,
-    facts: {
-      ...derived.sharedFacts,
-      ...unit.facts,
-      ...baseFacts,
-    },
-  };
+  const merged = { ...derived.sharedFacts, ...unit.facts, ...baseFacts };
+  const { facts, feeds } = applySocialSecurityIncome(book, entity, merged, day);
+  return { unit, facts, socialSecurity: feeds };
 }
 
 export class RuleError extends Error {
@@ -807,13 +849,13 @@ export class RuleBook {
     const rule = this.rule(id);
     const entity = rule.entity ?? 'household';
     const derived = deriveAssistanceUnits(roster);
-    const { unit, facts: scopedFacts } = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts });
+    const { unit, facts: scopedFacts, socialSecurity } = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts, book: this, day });
     if (trace) {
       const traced = this.trace(id, scopedFacts, day);
-      return { value: traced.value, entity, unit, derivedUnits: derived.units, unitTrace: derived.trace, trace: traced.trace };
+      return { value: traced.value, entity, unit, derivedUnits: derived.units, unitTrace: derived.trace, trace: traced.trace, socialSecurity };
     }
     const value = this.value(id, scopedFacts, day);
-    return { value, entity, unit, derivedUnits: derived.units, unitTrace: derived.trace };
+    return { value, entity, unit, derivedUnits: derived.units, unitTrace: derived.trace, socialSecurity };
   }
 
   /** Evaluates a rule and returns `{ value, trace }` with every rule and fact read along the decision path. */
