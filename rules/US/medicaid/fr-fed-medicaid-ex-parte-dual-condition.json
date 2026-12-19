@@ -141,7 +141,7 @@
       "locator": "row 95 (fr_fed_medicaid_ex_parte_dual_condition)"
     },
     {
-      "repository": "Nash0984/jawn_the_younger",
+      "repository": "Nash0984/agency-benefits-and-tax-platform-jawn",
       "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
       "path": "rules/shared/rules/US/medicaid/fr-fed-medicaid-ex-parte-dual-condition.json"
     }

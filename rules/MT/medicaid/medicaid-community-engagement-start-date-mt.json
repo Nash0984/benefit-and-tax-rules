@@ -27,20 +27,20 @@
         }
       ],
       "evidence": {
-        "verified_by": "Read from CMS SPA approval letter (recorded in jawn_the_younger)",
+        "verified_by": "Read from CMS SPA approval letter (recorded in agency-benefits-and-tax-platform-jawn)",
         "verified_at": "2026-11-27"
       },
       "change": {
         "by": "benefit-and-tax-rules v1.1.0 ingestion",
         "at": "2026-12-11",
-        "reason": "Ingested CMS-approved Montana Medicaid community engagement SPA start date from Nash0984/jawn_the_younger."
+        "reason": "Ingested CMS-approved Montana Medicaid community engagement SPA start date from Nash0984/agency-benefits-and-tax-platform-jawn."
       },
       "notes": "CMS approval of Montana SPA MT-26-0008, approved 2026-11-04, \"with an effective date of July 01, 2026\"; 3 months at renewal, whether or not consecutive; the applicant look-back choice was not legible in the copy read"
     }
   ],
   "origin": [
     {
-      "repository": "Nash0984/jawn_the_younger",
+      "repository": "Nash0984/agency-benefits-and-tax-platform-jawn",
       "commit": "7ffd6088ad4af6dd3774a977577e38f5c86b5511",
       "path": "rules/medicaid/medicaid-community-engagement-pl119-21.json",
       "locator": "jurisdictions[code=MT]"

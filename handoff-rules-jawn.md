@@ -40,7 +40,7 @@ Decisions still in force:
 | The API is rule level: a value by rule id, facts and day. The caller composes any screening. | The screener promises that household answers never leave the browser. |
 | Browsers fetch rules with GET (or a release pack checked against its manifest) and run `rule-engine/rule-book.js` themselves. | Same promise. `GET /v1/engine.js` serves the engine. |
 | The HTTP API and the MCP server live in this repo and call one library, `rule-lookup/rule-library.js`. | Both give the same answers. The owner asked for both inside this repo. |
-| The MCP server is Node, newline-delimited JSON-RPC over stdio, protocol `2025-06-18`, and imports only repo modules. | Modeled on the `src/mcp` server in `jawn_the_younger`; same language as the engine. |
+| The MCP server is Node, newline-delimited JSON-RPC over stdio, protocol `2025-06-18`, and imports only repo modules. | Modeled on the `src/mcp` server in `agency-benefits-and-tax-platform-jawn`; same language as the engine. |
 | Folders are named for what they do (screaming architecture). Existing names are not protected. | Owner instruction. |
 | Runtime inclusion follows lifecycle `status`, `effective` dates and `legal_basis` citations. No 0 to 3 evidence tiers. | Standard Rules-as-Code practice. Note `no-bespoke-evidence-tiers.md`. |
 | Z3 is a runtime verifier, not only a publish-time linter. | Note `neurosymbolic-z3-role.md`. |
@@ -131,7 +131,7 @@ The README lists an `example-rules/` folder that does not exist.
 2. Tag `v1.2.0` after review (package is `1.2.0-pre`).
 3. Run `npm run test:db` against the Neon sandbox.
 4. Static bundle per release for the screener, coverage and changes tools, immutable version ids from the quote hashes.
-5. Rewire the other repos to read from this service: `jawn_the_younger`, `tax-benefits-policy-system`, `JAWNmono1`, `jawnarch`, and the screener. Each needs its own design.
+5. Rewire the other repos to read from this service: `agency-benefits-and-tax-platform-jawn`, `tax-benefits-policy-system`, `JAWNmono1`, `jawnarch`, and the screener. Each needs its own design.
 6. Raise the share of rules checked by Z3 above 1,345 of 6,992.
 7. Narrow the Railway service to Z3 and authoring, point `Z3_SOLVER_API_URL` at it, add the shared-secret check for the Z3 route, and check the Vercel projects in the dashboard and disconnect any that remain.
 8. After the GitHub rename, the owner checks these, because each is a setting only the owner can see or change: the Cloudflare Workers Builds connection (still on `main`, now `Nash0984/rules-jawn`), the Railway service source repository, the SonarCloud and SonarQube Cloud project bindings (project key unchanged), any Vercel project still linked to the old repository, and the `origin` URL of every local clone (`git remote set-url origin https://github.com/Nash0984/rules-jawn.git`). Display names to rename when convenient: the Neon project, the Railway project.
