@@ -1,0 +1,434 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.dc.all-statuses-alliance",
+  "title": "District of Columbia Medicaid and CHIP: Yes, through the DC Health Care Alliance",
+  "description": "The answer code District of Columbia gives Medicaid and CHIP for Green card holder (family, job or lottery), Refugee, no green card yet, Asylee, no green card yet and others.",
+  "statement": "The DC Health Care Alliance is paid by DC for residents who cannot get Medicaid. Adults 21 and older can apply from October 1, 2026 to September 30, 2027 with income up to 133% of the poverty line plus a 5% disregard. Children under 21 have their own Alliance group. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr, ref, asy, wh, cat, par, t, vawa, u, hp, tps, pasy, padj, nim, ce, daca, none the answer is Y; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "DC Department of Health Care Finance",
+  "jurisdiction": "DC",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "lpr"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ref"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "asy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "wh"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cat"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "t"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "u"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "hp"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "tps"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "pasy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "padj"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "nim"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "daca"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "none"
+                  ]
+                }
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCF Alliance page",
+          "role": "sets",
+          "locator": "DHCF: DC Health Care Alliance for Adults",
+          "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+          "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance"
+        },
+        {
+          "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+          "role": "sets",
+          "locator": "DHCF Medicaid Director Letter 26-03",
+          "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+          "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf"
+        },
+        {
+          "citation": "DHCF Alliance FAQ",
+          "role": "explains",
+          "locator": "DHCF Alliance Program FAQ (English, August 2025)",
+          "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+          "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf"
+        },
+        {
+          "citation": "DHCF adult noncitizen eligibility page",
+          "role": "explains",
+          "locator": "DHCF Adult Noncitizen Eligibility Changes",
+          "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+          "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/page/adult-noncitizen-eligibility-changes"
+        },
+        {
+          "citation": "DHCF adult noncitizen eligibility page",
+          "role": "explains",
+          "locator": "DHCF Adult Noncitizen Eligibility Changes",
+          "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+          "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/page/adult-noncitizen-eligibility-changes"
+        },
+        {
+          "citation": "DHCF eligibility meeting slides 2026-09-23",
+          "role": "explains",
+          "locator": "DHCF Biweekly Eligibility Meeting, September 23, 2026",
+          "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+          "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf"
+        },
+        {
+          "citation": "DHCF eligibility meeting slides 2026-10-07",
+          "role": "explains",
+          "locator": "DHCF Biweekly Eligibility Meeting, October 7, 2026",
+          "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+          "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+          "retrieved_at": "2026-12-19",
+          "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "District of Columbia Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "The DC Health Care Alliance is paid by DC for residents who cannot get Medicaid. Adults 21 and older can apply from October 1, 2026 to September 30, 2027 with income up to 133% of the poverty line plus a 5% disregard. Children under 21 have their own Alliance group. Source flags: Alliance for Adults is open to DC residents 21+ with income at or below 133% FPL plus 5% disregard, no other health insurance and no Medicare (DHCF page and MDL 26-03). Children 20 and under have a separate Alliance group (DHCF: 'no changes ... for children'). | No DHCF document lists immigration statuses one by one. The Y rests on three DHCF statements: Alliance is for residents 'not eligible for Medicaid' (Alliance page), 'Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status' (2026-09-23 slides), and 544 of 571 Medicaid enrollees who lost federal Medicaid on October 1, 2026 moved to Alliance (2026-10-07 slides). | People who stay Medicaid-eligible after October 1, 2026 (green card holders past the five-year wait or exempt from it, Cuban and Haitian entrants, COFA citizens, children under 21, pregnant people) are in Medicaid and not Alliance. The Y holds as coverage, but the words 'through the DC Health Care Alliance' fit only people who are not Medicaid-eligible. | An adult on Medicare is not eligible for Alliance for Adults ('not eligible for Medicare' / 'no other health insurance, including Medicare'). DHCF slides say Medicare ends January 4, 2027 for noncitizens affected by the federal law, after which they may apply for Alliance."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Refugee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Withholding of removal: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "U visa holder (crime survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylum applicant, case pending: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card applicant, case pending: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "No lawful status: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, dc rule 0, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

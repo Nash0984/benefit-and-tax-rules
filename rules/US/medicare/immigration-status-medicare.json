@@ -1,0 +1,1662 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicare",
+  "title": "Medicare: answer by immigration status",
+  "description": "The answer code for each of the 23 immigration statuses on the website's crosswalk, for Medicare.",
+  "statement": "Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. SSA says people already enrolled outside those groups lose coverage February 1, 2027. Green card holders who buy in without work credits need five years of residence. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this page shows Yes for them from that day. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. The rule reads the fact immigration_status (one of lpr, lprh, ltr, ref, asy, wh, cat, par, che, cofa, t, vawa, u, siv, hp, am, ce, tps, daca, pasy, padj, nim, none) and returns one code.",
+  "program": "medicare",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+                "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer S. Named in 1395mmm(a). Current 406.20(b)(2) lists only citizens and green card holders, so S until the final rule takes effect Jan. 1, 2027, then Y."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+                "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer S. Named in 1395mmm(a). Current 406.20(b)(2) lists only citizens and green card holders, so S until the final rule takes effect Jan. 1, 2027, then Y."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+          "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+          "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+          "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "subsection (a) shall apply beginning on the date that is 18 months after July 4, 2025.",
+          "quote_sha256": "541c33e20ab5e8d0a7f5b74c8eb5e5a65f784d4449ab244e0fa260ecbf1387bb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+          "role": "sets",
+          "locator": "42 CFR 406.20",
+          "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+          "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "locator": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "quote": "DATES: These regulations are effective on January 1, 2027.",
+          "quote_sha256": "7c4b1e9ff2375e20aa9f7e8eca2a58342d2af829166426e031e5ba4ed5ec8645",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "locator": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "quote": "(2) Is a resident of the United States and, effective July 4, 2025, is-- (i) A citizen or national of the United States; (ii) An alien lawfully admitted for permanent residence under the Immigration and Nationality Act who has continuously resided in the United States for 5 years immediately preceding the first month in which they meet all other requirements for entitlement to hospital insurance; (iii) An alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980; or (iv) An individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in 8 U.S.C. 1612(b)(2)(G).",
+          "quote_sha256": "35f5c38c5254a6062ab42510a5c3c691baee3868a72de0d5547fa7fec475d921",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "locator": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "quote": "Individuals who do not meet these criteria and who were enrolled in Medicare on or before July 4, 2025, will have their coverage terminated effective February 1, 2027, which is the date that is 18 months after enactment of the WFTC legislation (July 4, 2025).",
+          "quote_sha256": "0d78370b4de594c7c6a50c881e481c1b64df72d0351967d489e7e1a91cbd1b82",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "locator": "CMS job aid, New Medicare Eligibility Rules for Non-Citizens (Nov. 2026)",
+          "quote": "To be eligible for Medicare, a person must be: • A U.S. citizen or U.S. national • A lawful permanent resident (green card holder) • A Cuban-Haitian entrant • Lawfully living in the U.S. under the Compacts of Free Association",
+          "quote_sha256": "17ed97d2e2fbfaa891d0e0ba9eae3a4170f2a807727e2d4cb6ff71008cf6f01d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "locator": "CMS job aid, New Medicare Eligibility Rules for Non-Citizens (Nov. 2026)",
+          "quote": "or their Medicare coverage will end February 1, 2027",
+          "quote_sha256": "b33bc2d096b078face5f54b2ae6c2f452cf380774eae0573bbef13c7896d0e05",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf"
+        },
+        {
+          "citation": "CMS Product No. 12238 (Dec. 2026)",
+          "role": "explains",
+          "locator": "Medicare.gov notice 12238 (CMS disenrollment warning)",
+          "quote": "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027.",
+          "quote_sha256": "dd38624b3692c3036093f1bb5526d9eded5b6eec404ca68564216f7c82181ea7",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.medicare.gov/publications/12238-cms-disenrollment-warning-notice.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for Medicare, from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Source flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. | The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. | Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. | The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Other rules that already decide parts of this program's immigration test (not copied here): medicare.immigration-status.entitlement-eligible-statuses"
+    },
+    {
+      "effective": {
+        "from": "2027-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+                "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer S. Named in 1395mmm(a). Current 406.20(b)(2) lists only citizens and green card holders, so S until the final rule takes effect Jan. 1, 2027, then Y."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+                "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer S. Named in 1395mmm(a). Current 406.20(b)(2) lists only citizens and green card holders, so S until the final rule takes effect Jan. 1, 2027, then Y."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+                "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer Y. Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1395mmm(a), (b)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1395mmm",
+                "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+                "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+                "role_note": "Verdict supported. Site answer N. Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+          "quote_sha256": "64cd940a02256d4d7484cfeb5cb5db1192400a3b228f079fef4754437c479533",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+          "quote_sha256": "13026d007952fa0153359d6863961d7fc58d25bfe16262b5a670e9cd7449cbf0",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+          "quote_sha256": "acbbf18164c825ac5703d81295b3dcc5f1edd895ff458604a8265fa03a58815f",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "63f6763d722f2713a80938127de7144a20a6e0695da0d02800b5c43a7ff1c7bf",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 U.S.C. 1395mmm(a), (b)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1395mmm",
+          "quote": "subsection (a) shall apply beginning on the date that is 18 months after July 4, 2025.",
+          "quote_sha256": "541c33e20ab5e8d0a7f5b74c8eb5e5a65f784d4449ab244e0fa260ecbf1387bb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t42/s1395mmm/"
+        },
+        {
+          "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+          "role": "sets",
+          "locator": "42 CFR 406.20",
+          "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+          "quote_sha256": "6b23ee3c133f7ef4ddc60296642c3f09ba4aed78a9ea4b91fbde4c4e3b715351",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "locator": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "quote": "DATES: These regulations are effective on January 1, 2027.",
+          "quote_sha256": "7c4b1e9ff2375e20aa9f7e8eca2a58342d2af829166426e031e5ba4ed5ec8645",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "locator": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "quote": "(2) Is a resident of the United States and, effective July 4, 2025, is-- (i) A citizen or national of the United States; (ii) An alien lawfully admitted for permanent residence under the Immigration and Nationality Act who has continuously resided in the United States for 5 years immediately preceding the first month in which they meet all other requirements for entitlement to hospital insurance; (iii) An alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980; or (iv) An individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in 8 U.S.C. 1612(b)(2)(G).",
+          "quote_sha256": "35f5c38c5254a6062ab42510a5c3c691baee3868a72de0d5547fa7fec475d921",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"
+        },
+        {
+          "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+          "role": "implements",
+          "locator": "CMS final rule, November 9, 2026 (91 FR 70992)",
+          "quote": "Individuals who do not meet these criteria and who were enrolled in Medicare on or before July 4, 2025, will have their coverage terminated effective February 1, 2027, which is the date that is 18 months after enactment of the WFTC legislation (July 4, 2025).",
+          "quote_sha256": "0d78370b4de594c7c6a50c881e481c1b64df72d0351967d489e7e1a91cbd1b82",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "locator": "CMS job aid, New Medicare Eligibility Rules for Non-Citizens (Nov. 2026)",
+          "quote": "To be eligible for Medicare, a person must be: • A U.S. citizen or U.S. national • A lawful permanent resident (green card holder) • A Cuban-Haitian entrant • Lawfully living in the U.S. under the Compacts of Free Association",
+          "quote_sha256": "17ed97d2e2fbfaa891d0e0ba9eae3a4170f2a807727e2d4cb6ff71008cf6f01d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf"
+        },
+        {
+          "citation": "CMS job aid, Nov. 2026",
+          "role": "explains",
+          "locator": "CMS job aid, New Medicare Eligibility Rules for Non-Citizens (Nov. 2026)",
+          "quote": "or their Medicare coverage will end February 1, 2027",
+          "quote_sha256": "b33bc2d096b078face5f54b2ae6c2f452cf380774eae0573bbef13c7896d0e05",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf"
+        },
+        {
+          "citation": "CMS Product No. 12238 (Dec. 2026)",
+          "role": "explains",
+          "locator": "Medicare.gov notice 12238 (CMS disenrollment warning)",
+          "quote": "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027.",
+          "quote_sha256": "dd38624b3692c3036093f1bb5526d9eded5b6eec404ca68564216f7c82181ea7",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.medicare.gov/publications/12238-cms-disenrollment-warning-notice.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for Medicare, from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19. From 2027-01-01 the answer for che, cofa is Y.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Source flags: ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead. | The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled. | Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027. | The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in. Other rules that already decide parts of this program's immigration test (not copied here): medicare.immigration-status.entitlement-eligible-statuses"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Refugee, no green card yet: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Asylee, no green card yet: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Withholding of removal: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Parolee for a year or more: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Cuban or Haitian entrant: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "U visa holder (crime survivor): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Amerasian: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Asylum applicant, case pending: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Green card applicant, case pending: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "No lawful status: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Cuban or Haitian entrant from 2027-01-01: Y",
+      "on": "2027-01-01",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau) from 2027-01-01: Y",
+      "on": "2027-01-01",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status code the table does not list: U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "other"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/crosswalk.json (asOf 2026-12-19) and immigration-rules-work/verification/fedB.json, program mcr"
+    }
+  ]
+}

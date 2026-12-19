@@ -1,0 +1,220 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.nm.other-lawfully-present-statuses",
+  "title": "New Mexico Medicaid and CHIP: Children under 21 and pregnant people",
+  "description": "The answer code New Mexico gives Medicaid and CHIP for Protection under the Convention Against Torture, U visa holder (crime survivor), Temporary Protected Status (TPS) and others.",
+  "statement": "New Mexico covers lawfully present children under 21 and pregnant people without the five-year wait. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses cat, u, tps, pasy, padj, nim the answer is S; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cat"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "u"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "tps"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "pasy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "padj"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "nim"
+                  ]
+                }
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "locator": "8.200.410 NMAC",
+          "quote": "The following individuals are lawfully present and are exempt from the five-year bar: (1) Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+          "quote_sha256": "e5e960b44797c7203b7b02322fba57698d4992959645a4b6c28221704b5a9f06",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "locator": "8.200.410 NMAC",
+          "quote": "(ii) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+          "quote_sha256": "67a35a427e72bcad6bffa55d2b84dd09ecdd4a52d898fa4370ad5296e98961f6",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "locator": "8.200.410 NMAC",
+          "quote": "(vii) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+          "quote_sha256": "cd42eeb7081c69258a333c3ff8db4949e4cb5cb56be0866e4def20a49e1680c2",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "locator": "8.200.410 NMAC",
+          "quote": "(e) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+          "quote_sha256": "4d68b57d013cd00eab164b17c2a683fb905c7e677f34998c5c92a3c0a5afaae8",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New Mexico Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "New Mexico covers lawfully present children under 21 and pregnant people without the five-year wait. Source flags: TPS, pending adjustment of status, pending asylum or convention against torture with employment authorization, and nonimmigrants are named in the NMAC list. U status is not named; a U visa holder is a nonimmigrant, covered by the nonimmigrant clause only by reading, so treat u as inferred. The site quote for 8.200.410 NMAC differs only in the apostrophe (straight vs curly)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Protection under the Convention Against Torture: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "U visa holder (crime survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylum applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, nm rule 2, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

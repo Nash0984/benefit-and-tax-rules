@@ -1,0 +1,1051 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf",
+  "title": "TANF: answer by immigration status",
+  "description": "The answer code for each of the 23 immigration statuses on the website's crosswalk, for TANF.",
+  "statement": "The federal rule follows PRWORA's qualified alien list and five-year wait. Each state sets its own rules within it. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. The rule reads the fact immigration_status (one of lpr, lprh, ltr, ref, asy, wh, cat, par, che, cofa, t, vawa, u, siv, hp, am, ce, tps, daca, pasy, padj, nim, none) and returns one code.",
+  "program": "tanf",
+  "agency": "HHS Administration for Children and Families",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+                "quote_sha256": "ca095a2b97b1a7f65927bee9ae82cd7fa4c3f992b1563e0f80f90c7168488609",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer W. Five-year bar from entry for qualified aliens who arrived on or after 8/22/1996. After it, each state decides (1612(b)(1))."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+                "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. Refugee, asylee, withholding, Cuban/Haitian and Amerasian groups are outside the five-year bar. 1612(b)(2)(A)(ii) keeps them eligible for five years; after that the state decides."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+                "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. 1255a(h) bars TANF five years from temporary status. IM-25-01 lists IRCA temporary residents as non-qualified."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+                "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. Refugees are exempt from the five-year bar."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+                "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. Asylees are exempt from the five-year bar."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+                "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. Withholding of removal is a qualified status and exempt from the bar."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+                "role": "explains",
+                "locator": "8 CFR 208.16 and 208.17 (withholding and deferral under the Convention Against Torture)",
+                "quote": "the adjudicator shall determine whether protection under the Convention Against Torture should be granted either in the form of withholding of removal or in the form of deferral of removal.",
+                "quote_sha256": "7f101695724c4488b0a057bef4f41248cf6a3251d5e706b0b51e858eb9fff06c",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16",
+                "role_note": "Verdict unclear. Site answer N. 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+                "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "role_note": "Verdict supported. Site answer W. Parole of at least one year is a qualified status; not in the 1613(b) exceptions, so the five-year bar applies. After it, state option."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+                "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. Cuban and Haitian entrants are exempt from the bar."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+                "quote_sha256": "9c00073726ad9e4d2875336298f2d2732790bbb1061e7b68be08c7e1359304aa",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. COFA citizens are qualified (1641(b)(8)) and exempt from the bar (1613(b)(3))."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "22 U.S.C. 7105(b)(1)(A)",
+                "role": "sets",
+                "locator": "22 U.S.C. 7105(b)(1)(A) (trafficking victims)",
+                "quote": "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 .",
+                "quote_sha256": "2b95c2a86e07eaa0ecec34da62308986a0a661deb348fa0c018dd440f42e99d8",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+                "role_note": "Verdict supported. Site answer Y. 22 U.S.C. 7105(b)(1)(A): eligible to the same extent as a refugee. IM-25-01 lists T status as qualified."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641",
+                "quote": "(c) Treatment of certain battered aliens as qualified aliens For purposes of this chapter, the term “ qualified alien ” includes— (1) an alien who— (A) has been battered or subjected to extreme cruelty in the United States by a spouse or a parent",
+                "quote_sha256": "5258db2b2cb7f0dc4cbfd7b0ef798e6ff16a566956f746b1476a03f38824669d",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "role_note": "Verdict supported. Site answer W. Battered aliens are qualified under 1641(c) but not in the 1613(b) exceptions, so the five-year bar applies."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+                "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. Nonimmigrants other than T holders are non-qualified."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Qualified aliens also include additional groups who Congress determined should receive the same benefits as refugees, as such Afghan and Iraqi with special immigrant visas.",
+                "quote_sha256": "47c66e50aa2041d380e9ccd32ff8f2155b6828658524c25510ce04fac3d02f64",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer Y. IM-25-01: special immigrants from Afghanistan and Iraq receive refugee-equivalent benefits. Afghan Allies Protection Act 602(b)(8) confirms."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+                "role": "sets",
+                "locator": "Pub. L. 117-128 sec. 401 (Ukraine parolees; 8 U.S.C. 1101 note)",
+                "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
+                "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+                "role_note": "Verdict unclear. Site answer Y. Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+                "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict supported. Site answer Y. Amerasian immigrants are LPRs and exempt from the bar (1613(b)(1)(E))."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1613(a), (b)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1613",
+                "quote": "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+                "quote_sha256": "ca095a2b97b1a7f65927bee9ae82cd7fa4c3f992b1563e0f80f90c7168488609",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1613/",
+                "role_note": "Verdict unclear. Site answer W. Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+                "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. Aliens with protected status are non-qualified."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+                "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. Aliens in deferred action status are non-qualified."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Therefore, illegal aliens and other non-citizens who do not meet the statutory definition of a qualified alien (see below) are prohibited by law from receiving TANF-funded federal public benefits.",
+                "quote_sha256": "10f59ddf75b97aa24b24aafe15832f4e4d9147694ec913c88480e74d4d242512",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. A pending asylum applicant is not in the qualified list."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Therefore, illegal aliens and other non-citizens who do not meet the statutory definition of a qualified alien (see below) are prohibited by law from receiving TANF-funded federal public benefits.",
+                "quote_sha256": "10f59ddf75b97aa24b24aafe15832f4e4d9147694ec913c88480e74d4d242512",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. A pending green card applicant is not in the qualified list."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+                "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. Nonimmigrants are non-qualified."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+                "role": "explains",
+                "locator": "ACF IM-25-01",
+                "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+                "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+                "role_note": "Verdict supported. Site answer N. Unlawfully present aliens are non-qualified."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "8 U.S.C. 1255a(h)(1)(A)(i)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1255a(h)",
+          "quote": "(i) any program of financial assistance furnished under Federal law (whether through grant, loan, guarantee, or otherwise) on the basis of financial need, as such programs are identified by the Attorney General in consultation with other appropriate heads of the various departments and agencies of Government (but in any event including the State program of assistance under part A of title IV of the Social Security Act [ 42 U.S.C. 601 et seq.]),",
+          "quote_sha256": "6e38f130834aeb25639a38e2da9ed0561035674ea85f23fadc89986c042d3f71",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
+          "citation": "8 U.S.C. 1255a(h)(1)(A)(i)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1255a(h)",
+          "quote": "During the five-year period beginning on the date an alien was granted lawful temporary resident status under subsection (a), and notwithstanding any other provision of law— (A) except as provided in paragraphs (2) and (3), the alien is not eligible for—",
+          "quote_sha256": "da8dbcf80251e89f7fb4b955d0cc30c65967af517c8fc6f6512a4e707f9515b3",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1641",
+          "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+          "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1641",
+          "quote": "(c) Treatment of certain battered aliens as qualified aliens For purposes of this chapter, the term “ qualified alien ” includes— (1) an alien who— (A) has been battered or subjected to extreme cruelty in the United States by a spouse or a parent",
+          "quote_sha256": "5258db2b2cb7f0dc4cbfd7b0ef798e6ff16a566956f746b1476a03f38824669d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613",
+          "quote": "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+          "quote_sha256": "ca095a2b97b1a7f65927bee9ae82cd7fa4c3f992b1563e0f80f90c7168488609",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613",
+          "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+          "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613",
+          "quote": "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "9c00073726ad9e4d2875336298f2d2732790bbb1061e7b68be08c7e1359304aa",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613",
+          "quote": "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.].",
+          "quote_sha256": "cf9e2c1c622a448482b2811a85a9ed36798135d6af68b1a6aa0bf2c51c2867dd",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+          "role": "explains",
+          "locator": "ACF IM-25-01",
+          "quote": "Therefore, illegal aliens and other non-citizens who do not meet the statutory definition of a qualified alien (see below) are prohibited by law from receiving TANF-funded federal public benefits.",
+          "quote_sha256": "10f59ddf75b97aa24b24aafe15832f4e4d9147694ec913c88480e74d4d242512",
+          "retrieved_at": "2026-12-19",
+          "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01"
+        },
+        {
+          "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+          "role": "explains",
+          "locator": "ACF IM-25-01",
+          "quote": "Additionally, it is important to note that section 403 of PRWORA specified that most qualified aliens arriving on or after August 22, 1996, are not immediately eligible for TANF and other means-tested federal public benefits, but rather are subject to a 5-year bar for newly arrived aliens.",
+          "quote_sha256": "a9e9cd123b263b5e9f10b005e7de37b569c16c2ec0f7a15fab6207237b2ce446",
+          "retrieved_at": "2026-12-19",
+          "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01"
+        },
+        {
+          "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+          "role": "explains",
+          "locator": "ACF IM-25-01",
+          "quote": "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+          "quote_sha256": "96c77a90aeab57e33c6dee3c4eb322eb117a966429cb70e73220cde5a088336a",
+          "retrieved_at": "2026-12-19",
+          "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01"
+        },
+        {
+          "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+          "role": "explains",
+          "locator": "ACF IM-25-01",
+          "quote": "(9) an alien who (or whose child or parent) has been battered or subjected to extreme cruelty in the United States and otherwise satisfies the requirements of 8 U.S.C. 1641(c); or (10) an alien who was granted nonimmigrant status under section 101(a)(15)(T) of the Act or who has a pending application that sets forth a prima facie case for eligibility for such nonimmigrant status.",
+          "quote_sha256": "5cbd9b4ebf9c1af9e95b42ae1d3dc6c7cf6b6b4fe2e0c32b825e15a53bae9c60",
+          "retrieved_at": "2026-12-19",
+          "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01"
+        },
+        {
+          "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+          "role": "explains",
+          "locator": "ACF IM-25-01",
+          "quote": "Qualified aliens also include additional groups who Congress determined should receive the same benefits as refugees, as such Afghan and Iraqi with special immigrant visas.",
+          "quote_sha256": "47c66e50aa2041d380e9ccd32ff8f2155b6828658524c25510ce04fac3d02f64",
+          "retrieved_at": "2026-12-19",
+          "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(B) Certain permanent resident aliens Paragraph (1) shall not apply to an alien who— (i) is lawfully admitted to the United States for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.]; and (ii) (I) has worked 40 qualifying quarters of coverage as defined under title II of the Social Security Act [ 42 U.S.C. 401 et seq.] or can be credited with such qualifying quarters as provided under section 1645 of this title , and (II) in the case of any such qualifying quarter creditable for any period beginning after December 31, 1996 , did not receive any Federal means-tested public benefit (as provided under section 1613 of this title ) during any such period.",
+          "quote_sha256": "d0eb39ea8da6de88a51c75493102b0ff6107684d0f2a683832030a886d98c04b",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(J) Food stamp exception for certain children With respect to eligibility for benefits for the specified Federal program described in paragraph (3)(B), paragraph (1) shall not apply to any individual who is under 18 years of age.",
+          "quote_sha256": "d3066a8fc32743c3010cc4738f8a36a4e1f9ac755724fb48b5059e049aaf8d3d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(b) Limited eligibility for designated Federal programs (1) In general Notwithstanding any other provision of law and except as provided in section 1613 of this title and paragraph (2), a State is authorized to determine the eligibility of an alien who is a qualified alien (as defined in section 1641 of this title ) for any designated Federal program (as defined in paragraph (3)).",
+          "quote_sha256": "dfee0b619e539a071aed067627e3eb2eb25105ba4f189be44678e56b7c9fd2b4",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(ii) Other designated Federal programs With respect to the designated Federal programs under paragraph (3) (other than subparagraph (C)), paragraph (1) shall not apply to an alien until 5 years after the date— (I) an alien is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ];",
+          "quote_sha256": "feff69561bc6a647d41d019c064f1b6cba22a645b86caa32e58a00b3c7308a64",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "22 U.S.C. 7105(b)(1)(A)",
+          "role": "sets",
+          "locator": "22 U.S.C. 7105(b)(1)(A) (trafficking victims)",
+          "quote": "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 .",
+          "quote_sha256": "2b95c2a86e07eaa0ecec34da62308986a0a661deb348fa0c018dd440f42e99d8",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/22/7105"
+        },
+        {
+          "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+          "role": "sets",
+          "locator": "Afghan Allies Protection Act of 2009 sec. 602(b)(8) (8 U.S.C. 1101 note)",
+          "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+          "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101"
+        },
+        {
+          "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+          "role": "sets",
+          "locator": "Pub. L. 117-128 sec. 401 (Ukraine parolees; 8 U.S.C. 1101 note)",
+          "quote": "paroled into the United States between February 24, 2022 and September 30, 2024 ; or",
+          "quote_sha256": "84c06f2906971ddcafe27c118a6612224b98210c14121f7a06dd7ba261b933a5",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101"
+        },
+        {
+          "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+          "role": "sets",
+          "locator": "Pub. L. 117-128 sec. 401 (Ukraine parolees; 8 U.S.C. 1101 note)",
+          "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
+          "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101"
+        },
+        {
+          "citation": "Pub. L. 117-43, div. C, sec. 2502",
+          "role": "sets",
+          "locator": "Pub. L. 117-43 div. C sec. 2502 (Afghan parolees; 8 U.S.C. 1101 note)",
+          "quote": "paroled into the United States between July 31, 2021 , and September 30, 2023 ; or",
+          "quote_sha256": "89007a2591ae6d725edc9bf2f17b0005b5894cad9b1b2c72e217a4a5c04836f9",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101"
+        },
+        {
+          "citation": "Pub. L. 117-43, div. C, sec. 2502",
+          "role": "sets",
+          "locator": "Pub. L. 117-43 div. C sec. 2502 (Afghan parolees; 8 U.S.C. 1101 note)",
+          "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;",
+          "quote_sha256": "c88fcb27bf6a392e0d3eeb25fa8e8a23a21e056e11f030cc803d2bf606b62029",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101"
+        },
+        {
+          "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+          "role": "explains",
+          "locator": "8 CFR 208.16 and 208.17 (withholding and deferral under the Convention Against Torture)",
+          "quote": "the adjudicator shall determine whether protection under the Convention Against Torture should be granted either in the form of withholding of removal or in the form of deferral of removal.",
+          "quote_sha256": "7f101695724c4488b0a057bef4f41248cf6a3251d5e706b0b51e858eb9fff06c",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16"
+        },
+        {
+          "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+          "role": "explains",
+          "locator": "8 CFR 208.16 and 208.17 (withholding and deferral under the Convention Against Torture)",
+          "quote": "Does not confer upon the alien any lawful or permanent immigration status in the United States;",
+          "quote_sha256": "da62720b3e1501e0377d6a07d382fa04b968abe3fe440605244d305bb9f3eaf7",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for TANF, from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Answers whose source does not settle them (Graham decides): cat (Protection under the Convention Against Torture): site N, unclear. 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding. || hp (Afghan or Ukrainian humanitarian parolee): site Y, unclear. Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group. || ce (Conditional entrant, before 1980): site W, unclear. Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides. Source flags: The federal floor stops at the five-year bar and the 1612(b)(2) mandatory periods. After that each state decides (8 U.S.C. 1612(b)(1)), so W and Y mean federal law permits TANF, not that every state pays it. | The IM-25-01 page is updated August 31, 2026 and its text is dated July 8, 2025. It cites section 243(h) and 101(a)(15)(T) numbering as in the 1996 Act. | Conditional entrants (ce W): the bar cannot run on a pre-1980 entry, so W is not the right word. Treat as state option. | CAT protection (cat N) is unsettled for withholding grantees; see answer note. | Afghan and Ukrainian parolees (hp Y) have date windows in Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401 that the site omits. Other rules that already decide parts of this program's immigration test (not copied here): ontology.tanf-citizenship-requirement"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): W",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Refugee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Withholding of removal: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Parolee for a year or more: W",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "W"
+    },
+    {
+      "name": "Cuban or Haitian entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): W",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "W"
+    },
+    {
+      "name": "U visa holder (crime survivor): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Amerasian: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: W",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "W"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Asylum applicant, case pending: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Green card applicant, case pending: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "No lawful status: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "A status code the table does not list: U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "other"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/crosswalk.json (asOf 2026-12-19) and immigration-rules-work/verification/fedA.json, program tanf"
+    }
+  ]
+}

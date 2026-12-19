@@ -1,0 +1,168 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf.nm.wait-group",
+  "title": "New Mexico TANF: Yes, New Mexico Works paid by New Mexico during the wait",
+  "description": "The answer code New Mexico gives TANF for Green card holder (family, job or lottery), Parolee for a year or more, VAWA self-petitioner (abuse survivor) and others.",
+  "statement": "Qualified noncitizens in the federal five-year wait can get state-funded New Mexico Works cash assistance. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr, par, vawa, ce the answer is Y; for any other status the answer is the federal rule immigration-status.tanf.",
+  "program": "tanf",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.tanf"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "lpr"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                }
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.tanf"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "8.102.410.10(E)(8) NMAC",
+          "role": "sets",
+          "locator": "8.102.410.10(E)(8) NMAC",
+          "quote": "a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+          "quote_sha256": "793ab63f520f4e658b1092afb92edf164c2fb59fdcfcc67714e3515217b28d92",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20251031195452id_/https://www.srca.nm.gov/parts/title08/08.102.0410.html"
+        },
+        {
+          "citation": "8.102.410.10(E)(8) NMAC",
+          "role": "sets",
+          "locator": "8.102.410.10(E)(8) NMAC",
+          "quote": "Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+          "quote_sha256": "8da0358e57a1d4172e665b8239c3fbef89dd0060d881546f6d819d91cb57e7b4",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20251031195452id_/https://www.srca.nm.gov/parts/title08/08.102.0410.html"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New Mexico TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Qualified noncitizens in the federal five-year wait can get state-funded New Mexico Works cash assistance. Source flags: Paragraph (8) applies to qualified non-citizens subject to the five-year bar and pays from state funds. The 'par', 'vawa' and 'ce' statuses depend on those groups being qualified non-citizens under 8.102.410.10(C)-(D); the section lists parolee of at least one year, battered non-citizen and Cuban or Haitian entrant as qualified. Archive capture is 2025-10-31; later amendments not checked."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.tanf",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, nm rule 1, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

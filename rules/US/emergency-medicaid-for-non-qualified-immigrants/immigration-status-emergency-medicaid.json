@@ -1,0 +1,871 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.emergency-medicaid",
+  "title": "Emergency Medicaid: answer by immigration status",
+  "description": "The answer code for each of the 23 immigration statuses on the website's crosswalk, for Emergency Medicaid.",
+  "statement": "No status test. H.R. 1 did not change who qualifies; from October 1, 2026 it lowered the federal share for some adults. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. The rule reads the fact immigration_status (one of lpr, lprh, ltr, ref, asy, wh, cat, par, che, cofa, t, vawa, u, siv, hp, am, ce, tps, daca, pasy, padj, nim, none) and returns one code.",
+  "program": "emergency-medicaid-for-non-qualified-immigrants",
+  "agency": "Centers for Medicare & Medicaid Services",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. A green card holder has full coverage rules. Emergency care is also payable. No status test."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. A green card holder has full coverage rules. Emergency care is also payable. No status test."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. A green card holder has full coverage rules. Emergency care is also payable. No status test."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. A green card holder has full coverage rules. Emergency care is also payable. No status test."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+                "role": "sets",
+                "locator": "42 U.S.C. 1396b(v)",
+                "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+                "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+                "role_note": "Verdict supported. Site answer Y. Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "CMS SHO #26-001",
+          "role": "explains",
+          "locator": "CMS SHO 26-001",
+          "quote": "Given these changes, beginning October 1, 2026, with limited exceptions, FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP- eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking) unless they have another immigration status or category that meets the definition of an FFP-eligible noncitizen.",
+          "quote_sha256": "136790f7262f2441520e95254655eee5d160c8c54a49aecdb009e97ac4d8b42e",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1396b(v)",
+          "quote": "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+          "quote_sha256": "dc449c8655b6c29bcb78655f0e1b8dc22357ca93206450aeacf0bea3cf99cada",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1396b(v)",
+          "quote": "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+          "quote_sha256": "901e45a5e2e4a50b7e53048ff1575944ff2a043ba2d04d944d55508d77af0e24",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b"
+        },
+        {
+          "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+          "role": "sets",
+          "locator": "42 U.S.C. 1396b(v)",
+          "quote": "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+          "quote_sha256": "09389ecd218738453ed2e318d153bc4d38337ac3fee79acf175f78f63e44a8a2",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396b"
+        },
+        {
+          "citation": "42 U.S.C. 1396d(b), final paragraph",
+          "role": "sets",
+          "locator": "42 U.S.C. 1396d (FMAP for emergency care)",
+          "quote": "beginning on October 1, 2026, the Federal medical assistance percentage for payments for care and services described in paragraph (2) of subsection [11] 1396b(v) of this title furnished to an alien described in paragraph (1) of such subsection [11] shall not exceed the Federal medical assistance percentage determined under subsection (b) for such State.",
+          "quote_sha256": "0c0d7833607e6bcea736cb85410c035bc2c434a5ffd8f4970428cc897ff623a6",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1396d"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for Emergency Medicaid, from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Source flags: The 1903(v)(2) text requires that the person meets all other state eligibility rules except aid receipt and a transplant limit. Y means no status test, not automatic enrollment. | medicaid.gov blocked live fetch of the SHO. Statute used instead. | The input says the federal share is lowered for some adults. The statute caps it at the regular rate (no expansion rate). The SHO phrase on which adults was not seen. Other rules that already decide parts of this program's immigration test (not copied here): drive.fact-register.emergency-medicaid-fmap-cap-effective-date.us, drive.fact-register.emergency-medicaid-scope.us, drive.fact-register.federal-payment-limit-by-immigration-status-effective-date.us"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Refugee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Withholding of removal: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Cuban or Haitian entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "U visa holder (crime survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Amerasian: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylum applicant, case pending: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card applicant, case pending: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "No lawful status: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status code the table does not list: U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "other"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/crosswalk.json (asOf 2026-12-19) and immigration-rules-work/verification/fedB.json, program emc"
+    }
+  ]
+}

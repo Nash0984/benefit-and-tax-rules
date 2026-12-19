@@ -1,0 +1,925 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tax-credit-refund-limit",
+  "title": "Tax credit refunds (proposed rule): answer by immigration status",
+  "description": "The answer code for each of the 23 immigration statuses on the website's crosswalk, for Tax credit refunds (proposed rule).",
+  "statement": "A proposed IRS rule, not a final one, would pay the refunded part of the Earned Income, Child Tax, education and adoption credits only to citizens, nationals and qualified aliens. Filers would answer it on line 8 of a new Schedule 3-A. On a joint return, one qualifying spouse is enough. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b). Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. The rule reads the fact immigration_status (one of lpr, lprh, ltr, ref, asy, wh, cat, par, che, cofa, t, vawa, u, siv, hp, am, ce, tps, daca, pasy, padj, nim, none) and returns one code.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "draft",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Lawfully admitted permanent residents are 1641(b)(1)."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Permanent residents are 1641(b)(1)."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Refugees admitted under INA 207 are 1641(b)(3)."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Asylees are 1641(b)(2)."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208),",
+                "quote_sha256": "820fbaee6265cb3d2871c3767195c3bb8e16927debfec7ef31dbfef0b58f6d68",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Withholding of removal is 1641(b)(5)."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Withholding under INA 241(b)(3) is 1641(b)(5); deferral under the Convention Against Torture is not listed. No source reviewed says how CAT orders are treated."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Parole for at least one year is 1641(b)(4). Shorter parole does not count."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+                "quote_sha256": "f850dee2c5b1aa034fb077166c07a4de0bf5f57811f0cc5e8e3b32e04726a51f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Cuban and Haitian entrants are 1641(b)(7)."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+                "quote_sha256": "f850dee2c5b1aa034fb077166c07a4de0bf5f57811f0cc5e8e3b32e04726a51f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Persons lawfully residing under a COFA are 1641(b)(8)."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict supported. Site answer U. U is right: T status is not in 1641(b) or (c), and the proposed text cites only 1641(b). Not settled."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "U",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict supported. Site answer U. U is right: 1641(c) adds battered aliens, but the proposed definition cites only 1641(b). Not settled."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Special immigrants hold permanent residence, 1641(b)(1)."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer Y. Parole under a year is outside 1641(b)(4). Afghan and Ukrainian parolees are treated as refugees by other statutes the proposed text does not mention."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+                "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Amerasian immigrants hold permanent residence, 1641(b)(1). Amerasians are not named in the proposed text."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1641(b), (c)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1641(b)-(c)",
+                "quote": "(6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153 (a)(7)] as in effect prior to April 1, 1980,",
+                "quote_sha256": "f4119b7ea4e6ab7d41e5e8cd14285e082dd12719431259925ad1a0009266726e",
+                "retrieved_at": "2026-12-19",
+                "url": "https://uscode.house.gov/us/usc/t8/s1641/",
+                "role_note": "Verdict supported. Site answer Y. Conditional entry before April 1, 1980 is 1641(b)(6)."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+                "role": "sets",
+                "locator": "REG-119882-25, 91 FR 53812",
+                "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+                "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm",
+                "role_note": "Verdict unclear. Site answer S. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+          "role": "sets",
+          "locator": "REG-119882-25, 91 FR 53812",
+          "quote": "As a result, aliens who are not ``qualified aliens'' under PRWORA would be ineligible to receive the refunded portion of these refundable credits.",
+          "quote_sha256": "8f437fe82884e05b066d811dfe995ebe4f8687238972299a93ec5f4898ac37e0",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm"
+        },
+        {
+          "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+          "role": "sets",
+          "locator": "REG-119882-25, 91 FR 53812",
+          "quote": "The term qualified alien has the same meaning as provided in section 431 of PRWORA, 8 U.S.C. 1641(b). In case of married individuals filing a joint return, if one spouse is a U.S. citizen, U.S. national, or qualified alien, then the other spouse will be treated as a qualified alien for this purpose.",
+          "quote_sha256": "dcc7ff87ceb8ef14e0bf854f6c06fc11d859e2fc46d9d39e7f61197a3045a171",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm"
+        },
+        {
+          "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+          "role": "sets",
+          "locator": "REG-119882-25, 91 FR 53812",
+          "quote": "These proposed regulations are proposed to apply for taxable years ending on or after the date these regulations are published as final regulations in the Federal Register.",
+          "quote_sha256": "cc256e83a69e5db7304a311bd3456c849b387c7533fdf07943c22680d9013ea8",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm"
+        },
+        {
+          "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
+          "role": "sets",
+          "locator": "REG-119882-25, 91 FR 53812",
+          "quote": "Written or electronic comments must be received by October 5, 2026.",
+          "quote_sha256": "6a75841991cfd4248526ce6da6c0019b184b589ea9230556f0eb084feb1c6ddb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm"
+        },
+        {
+          "citation": "IRS draft Schedule 3-A (Form 1040), 2026, created 6/24/26",
+          "role": "explains",
+          "locator": "Draft Schedule 3-A",
+          "quote": "Are you or your spouse a U.S. citizen, U.S. national, or qualified alien?",
+          "quote_sha256": "42d0466fc1076f32c0c2a2c3e7cc0f7cea6bf8f6ba6bb79ce61a55f8285fa42f",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf"
+        },
+        {
+          "citation": "IRS draft Schedule 3-A (Form 1040), 2026, created 6/24/26",
+          "role": "explains",
+          "locator": "Draft Schedule 3-A",
+          "quote": "Caution: DRAFT—NOT FOR FILING",
+          "quote_sha256": "efc2d15df5ac37e72aaf6cfd1f61bc39e6379bf02bc801364f353b07a89177d5",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.irs.gov/pub/irs-dft/f1040s3a--dft.pdf"
+        },
+        {
+          "citation": "91 FR 64631 (Oct. 9, 2026)",
+          "role": "explains",
+          "locator": "Hearing cancelled, 91 FR 64631",
+          "quote": "Therefore, the public hearing scheduled for October 14, 2026, at 10 a.m. ET is cancelled.",
+          "quote_sha256": "5d821a511c1377899f8fb63514ac41b1ec939c4dad0924f77c08385040754ef4",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-09/html/2026-20790.htm"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1641(b)-(c)",
+          "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182 (d)(5)] for a period of at least 1 year,",
+          "quote_sha256": "12958f2e744eb0fcc248501bc69bb9ee27dcfc6e8b3c90f53f673af548ccd835",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1641(b)-(c)",
+          "quote": "(7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "f850dee2c5b1aa034fb077166c07a4de0bf5f57811f0cc5e8e3b32e04726a51f",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1641(b)-(c)",
+          "quote": "(6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153 (a)(7)] as in effect prior to April 1, 1980,",
+          "quote_sha256": "f4119b7ea4e6ab7d41e5e8cd14285e082dd12719431259925ad1a0009266726e",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1641(b)-(c)",
+          "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208),",
+          "quote_sha256": "820fbaee6265cb3d2871c3767195c3bb8e16927debfec7ef31dbfef0b58f6d68",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1641/"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for Tax credit refunds (proposed rule), from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Answers whose source does not settle them (Graham decides): ltr (Lawful temporary resident (1986 legalization)): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || cat (Protection under the Convention Against Torture): site S, unclear. Withholding under INA 241(b)(3) is 1641(b)(5); deferral under the Convention Against Torture is not listed. No source reviewed says how CAT orders are treated. || u (U visa holder (crime survivor)): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || hp (Afghan or Ukrainian humanitarian parolee): site Y, unclear. Parole under a year is outside 1641(b)(4). Afghan and Ukrainian parolees are treated as refugees by other statutes the proposed text does not mention. || tps (Temporary Protected Status (TPS)): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || daca (DACA (Deferred Action for Childhood Arrivals)): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || pasy (Asylum applicant, case pending): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || padj (Green card applicant, case pending): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || nim (Visa holder, such as H-1B or F-1): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. || none (No lawful status): site S, unclear. Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. Source flags: Proposed only: comments closed October 5, 2026, hearing cancelled October 9, 2026, no final rule found in the Federal Register through December 19, 2026. Applies only to years ending on or after final publication. | Site rule text matches the proposal: four credits, line 8 of draft Schedule 3-A, one qualifying spouse is enough on a joint return, T and VAWA not settled. | S for ltr, u, tps, daca, pasy, padj, nim and none is not derived from the text. Under 1641(b) those statuses are not listed. Suggest N with a note, or keep S and say 'some hold another status'. | The IRS EITC page (Nov. 2026) already tells filers they may have to complete Schedule 3-A for tax year 2026. The form is a draft and the rule is proposed. | 8 U.S.C. 1641(b) quotes sit under extra_sources[0]; source_index 'x0' means extra_sources[0]. | federalregister.gov did not load through the proxy; govinfo copies used. Other rules that already decide parts of this program's immigration test (not copied here): ontology.ctc-qualifying-child"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Refugee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Withholding of removal: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Cuban or Haitian entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "U"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "U"
+    },
+    {
+      "name": "U visa holder (crime survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Amerasian: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylum applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "No lawful status: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status code the table does not list: U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "other"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/crosswalk.json (asOf 2026-12-19) and immigration-rules-work/verification/fedC.json, program l8"
+    }
+  ]
+}

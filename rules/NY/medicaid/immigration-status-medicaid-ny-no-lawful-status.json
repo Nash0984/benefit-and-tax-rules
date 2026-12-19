@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.ny.no-lawful-status",
+  "title": "New York Medicaid and CHIP: Children and people 65 or older",
+  "description": "The answer code New York gives Medicaid and CHIP for No lawful status.",
+  "statement": "Children can get Child Health Plus and people 65 or older can get Medicaid managed care whatever their status. Others get emergency care only. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses none the answer is S; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY DOH OHIP-0046 (9/26)",
+          "role": "sets",
+          "locator": "NY DOH documentation guide OHIP-0046",
+          "quote": "Undocumented children may be eligible for CHPlus, if otherwise eligible.",
+          "quote_sha256": "da215d00bc70c428f5611fc3f57c0917f93357366f45a63ce4662a48484eba32",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf"
+        },
+        {
+          "citation": "NY DOH OHIP-0046 (9/26)",
+          "role": "sets",
+          "locator": "NY DOH documentation guide OHIP-0046",
+          "quote": "Undocumented consumers aged 65 or older may be eligible for coverage through a Mainstream Medicaid Managed Care Plan.",
+          "quote_sha256": "0498e7af94a7e1347bfa90e44933073c97e45a6945c1c1c7a1c23cfc83d0c0d8",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New York Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Children can get Child Health Plus and people 65 or older can get Medicaid managed care whatever their status. Others get emergency care only."
+    }
+  ],
+  "tests": [
+    {
+      "name": "No lawful status: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ny rule 4, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

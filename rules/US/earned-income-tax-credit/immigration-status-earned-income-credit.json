@@ -1,0 +1,889 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.earned-income-credit",
+  "title": "Earned Income Tax Credit: answer by immigration status",
+  "description": "The answer code for each of the 23 immigration statuses on the website's crosswalk, for Earned Income Tax Credit.",
+  "statement": "The filer, spouse and child need a Social Security number valid for work, and the filer must be a resident alien all year. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. The rule reads the fact immigration_status (one of lpr, lprh, ltr, ref, asy, wh, cat, par, che, cofa, t, vawa, u, siv, hp, am, ce, tps, daca, pasy, padj, nim, none) and returns one code.",
+  "program": "earned-income-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer Y. Eligible if the filer, spouse and child hold a qualifying SSN and the filer is a resident alien all year. The status itself does not decide this."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer S. S: turns on SSN issued by the due date and resident-alien status for the whole year. Work permit C08 usually yields a work SSN."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer S. S: turns on a work-valid SSN and resident-alien status for the whole year. Work permit C09 usually yields a work SSN."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer S. S: a visa holder can qualify only if a work SSN exists and the substantial-presence test makes the person a resident alien all year. F-1 and J-1 students are usually exempt individuals and fail it for the first years."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+                "role": "explains",
+                "locator": "IRS: who qualifies for the EITC",
+                "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+                "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc",
+                "role_note": "Verdict supported. Site answer S. S: only a person with a valid SSN issued by the due date and resident-alien tax status; no status document alone qualifies."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+          "role": "explains",
+          "locator": "IRS: who qualifies for the EITC",
+          "quote": "Have a valid Social Security number by the due date of your return (including extensions) Be a U.S. citizen or a resident alien all year",
+          "quote_sha256": "55bdefeaacba1bbf23efa6905e27285406903e4daf69d4c3b030b6bd4d9a44cb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+        },
+        {
+          "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+          "role": "explains",
+          "locator": "IRS: who qualifies for the EITC",
+          "quote": "To qualify for the EITC, you, your spouse if filing jointly, and the child claimed must have a valid Social Security number (SSN) issued on or before the due date of the tax return (including extensions).",
+          "quote_sha256": "94482bca6ed33a4a8b86ac43da20919234fb319665c6a02058e832ae94a2e2f2",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+        },
+        {
+          "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+          "role": "explains",
+          "locator": "IRS: who qualifies for the EITC",
+          "quote": "It was issued solely to apply for or receive a federally funded benefit (such as Medicaid) and does not authorize you to work.",
+          "quote_sha256": "3f2615ced262a7194d2f03620c0d1d22d50c7f21dcd3a890a9e73d8abd49f9f0",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+        },
+        {
+          "citation": "IRS EITC qualification page; Pub. 596 Rules 2 and 4",
+          "role": "explains",
+          "locator": "IRS: who qualifies for the EITC",
+          "quote": "Beginning with tax year 2026 , you may have to complete Schedule 3-A, Federal Public Benefit, if you are claiming the Earned Income Tax Credit.",
+          "quote_sha256": "a2a15256c9c7dda70fb3d4333886ec3057fae6d30b2e4fee295002771067fd38",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/who-qualifies-for-the-earned-income-tax-credit-eitc"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(1)(D)-(E), (m)",
+          "role": "sets",
+          "locator": "26 U.S.C. 32",
+          "quote": "(E) Identification number requirement No credit shall be allowed under this section to an eligible individual who does not include on the return of tax for the taxable year⁠— (i) such individual’s taxpayer identification number, and (ii) if the individual is married, the taxpayer identification number of such individual’s spouse.",
+          "quote_sha256": "f26b66016d7ee5e175fbab8e44306b7a87d0b2cac2db59cdecd31a237971cd86",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(1)(D)-(E), (m)",
+          "role": "sets",
+          "locator": "26 U.S.C. 32",
+          "quote": "(m) Identification numbers Solely for purposes of subsections (c)(1)(E) and (c)(3)(D), a taxpayer identification number means a social security number issued to an individual by the Social Security Administration (other than a social security number issued pursuant to clause (II) (or that portion of clause (III) that relates to clause (II)) of section 205(c)(2)(B)(i) of the Social Security Act) on or before the due date for filing the return for the taxable year.",
+          "quote_sha256": "eec874754af1ac78dad5ad46b41881bed0f06c9c656f375ec25ed52b65081efb",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/"
+        },
+        {
+          "citation": "26 U.S.C. 32(c)(1)(D)-(E), (m)",
+          "role": "sets",
+          "locator": "26 U.S.C. 32",
+          "quote": "(D) Limitation on eligibility of nonresident aliens The term “eligible individual” shall not include any individual who is a nonresident alien individual for any portion of the taxable year unless such individual is treated for such taxable year as a resident of the United States for purposes of this chapter by reason of an election under s",
+          "quote_sha256": "9fb70d15818dc53e58ea9fcdf25c3957d53b4521c047b07b71e229ecb1406486",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t26/s32/"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for Earned Income Tax Credit, from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Source flags: IRS says 'valid for work'. The statute (32(m)) excludes only SSNs issued under clause (II) (benefit-only SSNs) and clause (III) as it relates to (II), and requires issue by the due date. | 'Resident alien all year' is a tax test (green card or substantial presence), not an immigration status. A person who arrives or becomes resident mid-year fails 'all year' unless a joint-return election applies. | The IRS page already says 'Beginning with tax year 2026, you may have to complete Schedule 3-A'. That form comes from the proposed rule (91 FR 53812), not a final rule. See program l8. Other rules that already decide parts of this program's immigration test (not copied here): eitc.immigration-status.filer-residency-and-ssn, eitc.immigration-status.qualifying-child-ssn"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Refugee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylee, no green card yet: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Withholding of removal: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Cuban or Haitian entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "U visa holder (crime survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Amerasian: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Asylum applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "No lawful status: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status code the table does not list: U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "other"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/crosswalk.json (asOf 2026-12-19) and immigration-rules-work/verification/fedC.json, program eitc"
+    }
+  ]
+}

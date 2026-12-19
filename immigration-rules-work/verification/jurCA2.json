@@ -1,0 +1,265 @@
+{
+ "group": "jurCA2",
+ "jurisdictions": {
+  "ca": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "DHCS ACWDL 26-13",
+       "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+       "doc_file": "docs/jurCA2/ACWDL-26-13.txt",
+       "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+       "role": "sets",
+       "quotes": [
+        "In California, QNCs who would meet the eligibility requirements for federal full scope Medicaid but for the five-year bar are granted state-funded full scope Medi-Cal until they are eligible for full scope Medicaid.",
+        "California will continue to provide state-funded full scope Medi-Cal to LPRs during their five-year waiting period as long as they meet all other Medi-Cal eligibility requirements (i.e., income, residency, etc.)"
+       ],
+       "replacement_url": null,
+       "note": "Letter dated August 21, 2026, issued by the Medi-Cal Eligibility Division, California Department of Health Care Services. Read as PDF through Playwright (curl got the Incapsula bot wall); pdftotext. The printed letter number is 'I 26-13' (information letter) though the site label says ACWDL. Text says nothing about an end date for the state-funded coverage."
+      },
+      {
+       "label": "DHCS: Immigration Status and Changes to Medi-Cal Eligibility (chart)",
+       "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+       "doc_file": "docs/jurCA2/DHCS-immigration-status-and-changes.txt",
+       "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+       "role": "explains",
+       "quotes": [
+        "LPR subject to the 5-year waiting period Lawful Permanent Resident (Green Card) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal"
+       ],
+       "replacement_url": null,
+       "note": "Added source. Page on dhcs.ca.gov, issued by the California Department of Health Care Services; its disclaimer says the chart is accurate as of August 2026 and valid through June 30, 2027. Read with Playwright (page is a table; text taken from the page body)."
+      }
+     ],
+     "flags": [
+      "Answer Y holds today. DHCS chart and statute 14007.8(j),(k) add limits for people in the wait: Fee-for-Service from January 2027, then from July 2027 emergency-only dental and a premium for ages 21 to 59 (chart) or 19 to 59 (statute). The site rule text omits these; consider adding."
+     ],
+     "note": "ACWDL dated 2026-08-21, issued by the Medi-Cal Eligibility Division, DHCS. Both quotes found in the saved text. Answer Y supported."
+    },
+    {
+     "index": 1,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "par",
+      "ce",
+      "t",
+      "vawa",
+      "hp"
+     ],
+     "answer": "E",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "DHCS: Medi-Cal changes",
+       "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+       "doc_file": "docs/jurCA2/medi-cal-changes.txt",
+       "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+       "role": "sets",
+       "quotes": [
+        "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+        "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+        "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+        "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+        "Survivors of domestic violence or human trafficking who have with a pending immigration case."
+       ],
+       "replacement_url": null,
+       "note": "Page on dhcs.ca.gov, issued by DHCS, no page date; read 2026-12-19 with Playwright (curl got the Incapsula bot wall; section text sits in collapsed panels, taken from the page body text). The site's exact sentence 'If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.' is on the page. The page names refugees, asylees, humanitarian parolees (one year or more) and survivors of domestic violence or trafficking with a pending case; it does not name withholding of removal or conditional entrants."
+      },
+      {
+       "label": "DHCS ACWDL 26-13",
+       "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+       "doc_file": "docs/jurCA2/ACWDL-26-13.txt",
+       "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+       "role": "explains",
+       "quotes": [
+        "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+        "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants"
+       ],
+       "replacement_url": null,
+       "note": "Letter dated August 21, 2026, DHCS Medi-Cal Eligibility Division. Confirms the October 1, 2026 loss of federal coverage for refugees, asylees, withholding, parole, conditional entrants, trafficking and battered statuses and the move to state-funded full scope. It states no end date for state funding."
+      },
+      {
+       "label": "DHCS: Immigration Status and Changes to Medi-Cal Eligibility (chart)",
+       "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+       "doc_file": "docs/jurCA2/DHCS-immigration-status-and-changes.txt",
+       "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+       "role": "explains",
+       "quotes": [
+        "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+        "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+        "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+        "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+        "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal"
+       ],
+       "replacement_url": null,
+       "note": "Added source. Page on dhcs.ca.gov, issued by the California Department of Health Care Services; its disclaimer says the chart is accurate as of August 2026 and valid through June 30, 2027. Read with Playwright (page is a table; text taken from the page body)."
+      }
+     ],
+     "flags": [
+      "2027 end of coverage, as the DHCS Medi-Cal changes page says it: state-funded full-scope Medi-Cal 'until June 30, 2027', and 'Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.' The page lists refugees and asylees, humanitarian parolees, and survivors of domestic violence or trafficking with a pending case.",
+      "CONFLICT inside DHCS: its Immigration Status chart (August 2026, valid through June 30, 2027) says only refugees move to emergency-only Medi-Cal and dental in July 2027. For asylee, withholding, conditional entrant, parole of one year or more, T visa and battered immigrant it says they keep full Medi-Cal, emergency-only dental, and a premium for ages 21 to 59 (no premium otherwise). So the site's E (ends 2027, then emergency and pregnancy care only) is backed by the changes page for the statuses it names but contradicted by the chart for asy, wh, ce, par, t, vawa.",
+      "The changes page does not name withholding of removal or conditional entrants. ACWDL 26-13 lists both as losing federal full scope on October 1, 2026 and moving to state-funded coverage, but gives no end date.",
+      "Suggest the site keep E for refugees only and show the others as Y with July 2027 premium and emergency-only dental, or hold rule 1 until DHCS resolves the two pages."
+     ],
+     "note": "Changes page undated, issued by DHCS; ACWDL dated 2026-08-21 (DHCS); chart as of August 2026 (DHCS). Verdict unclear because two DHCS pages differ for July 2027."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "none"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+       "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+       "doc_file": "docs/jurCA2/WIC-14007.8.txt",
+       "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+       "role": "sets",
+       "quotes": [
+        "No sooner than January 1, 2026, an individual who is 19 years of age or older, who does not have satisfactory immigration status as required by Section 14011.2, who is otherwise eligible for Medi-Cal services pursuant to subdivision (e) of Section 14007.5, and who applies for Medi-Cal on or after January 1, 2026, shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+        "(3) Paragraphs (1) and (2) shall not apply to nonminor dependents, as defined in Section 11400, and individuals who but for their immigration status are eligible for Medi-Cal pursuant to Section 14005.28."
+       ],
+       "replacement_url": null,
+       "note": "Section text read from leginfo.legislature.ca.gov, issued by the California Legislature; page shows 'Amended by Stats. 2026, Ch. 252, Sec. 19. (AB 173) Effective September 18, 2026.' Read with Playwright after a 20 second wait (curl got a Cloudflare 403). Subdivision (l) makes (b), (c), (j), (k) operative only after the DHCS director certifies systems are programmed."
+      },
+      {
+       "label": "DHCS: Medi-Cal changes",
+       "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+       "doc_file": "docs/jurCA2/medi-cal-changes.txt",
+       "citation": "DHCS Medi-Cal Changes page (Enrollment Freeze)",
+       "role": "sets",
+       "quotes": [
+        "If you already have full-scope Medi-Cal, you can keep it, no matter your immigration status.",
+        "As of January 1, 2026, some adults can no longer sign up for full-scope Medi-Cal coverage because of their immigration status.",
+        "Children ages 0-18 Pregnant people (during pregnancy and for one year after) People under age 26 who were in foster care on their 18th birthday"
+       ],
+       "replacement_url": null,
+       "note": "Page on dhcs.ca.gov, issued by DHCS, undated; read with Playwright. The site's quote is on the page. The page also lists people under 26 who were in foster care at 18 as still eligible, which the site rule text omits."
+      }
+     ],
+     "flags": [
+      "Rule text omits one group the page and statute (b)(3) keep in full scope: people under 26 who were in foster care on their 18th birthday (nonminor dependents).",
+      "The page says adults who lose coverage get 3 months to re-enroll in full scope; statute (b)(2) has the same three-month cure period. Not in the rule text."
+     ],
+     "note": "Statute amended effective 2026-09-18 (California Legislature, via leginfo); DHCS page undated. Both site quotes found. Answer S supported."
+    },
+    {
+     "index": 3,
+     "program": "mcd",
+     "statuses": [
+      "daca"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "DHCS MEDIL I 25-27, questions and answers",
+       "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+       "doc_file": "docs/jurCA2/MEDIL-I25-27.txt",
+       "citation": "DHCS MEDIL I 25-27, Questions and Answers enclosure",
+       "role": "sets",
+       "quotes": [
+        "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders"
+       ],
+       "replacement_url": null,
+       "note": "Letter dated October 30, 2025, DHCS Medi-Cal Eligibility Division. Read as PDF through Playwright (curl got the Incapsula bot wall); pdftotext. The site's quote uses '-' for bullets; the PDF uses '•', so the quote here is the PDF's characters. The letter does not name DACA; DACA recipients are placed outside the freeze by the chart below."
+      },
+      {
+       "label": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
+       "url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
+       "doc_file": "docs/jurCA2/Immigration-Categories-2025-07.txt",
+       "citation": "DHCS Immigration Status Categories, published July 2025",
+       "role": "sets",
+       "quotes": [
+        "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes"
+       ],
+       "replacement_url": null,
+       "note": "Archived copy (Wayback capture 2025-10-07) of a DHCS PDF 'Published July 2025'; the original dhcs.ca.gov URL now returns 404. Treated as an official copy of the agency's own document. Read by curl (worked this time), pdftotext. Columns: considered satisfactory status No, Adult Expansion Enrollment Freeze applies No, UIS dental benefit removal Yes, UIS monthly premium applies Yes.",
+       "archivedCopy": true
+      },
+      {
+       "label": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+       "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+       "doc_file": "docs/jurCA2/WIC-14007.8.txt",
+       "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+       "role": "sets",
+       "quotes": [
+        "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+        "(ii) Individuals over 59 years of age.",
+        "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible for Medi-Cal benefits pursuant to subdivision (a), shall not be eligible for dental services set forth in this chapter, except for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law."
+       ],
+       "replacement_url": null,
+       "note": "Section text, leginfo.legislature.ca.gov, California Legislature; amended effective 2026-09-18 (AB 173). Read with Playwright. Premium amount set by the Governor's May 2027 Revision, $30 to $50 (paragraph (2))."
+      },
+      {
+       "label": "DHCS: Immigration Status and Changes to Medi-Cal Eligibility (chart)",
+       "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+       "doc_file": "docs/jurCA2/DHCS-immigration-status-and-changes.txt",
+       "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+       "role": "explains",
+       "quotes": [
+        "Deferred action (includes DACA) Permanently Residing Under Color of Law (PRUCOL) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal"
+       ],
+       "replacement_url": null,
+       "note": "Added source. Page on dhcs.ca.gov, issued by the California Department of Health Care Services; its disclaimer says the chart is accurate as of August 2026 and valid through June 30, 2027. Read with Playwright (page is a table; text taken from the page body)."
+      }
+     ],
+     "flags": [
+      "The newer DHCS August 2026 chart names DACA directly (deferred action): full Medi-Cal now, Fee-for-Service from January 2027, then from July 2027 emergency-only dental and a premium for ages 19 to 59. This matches the rule text.",
+      "Rule text says freeze covers 'adults with no status, an unverified status or some visas'; MEDIL I 25-27 says 'Certain non-immigrant visa holders'. Wording is close, not identical."
+     ],
+     "note": "MEDIL dated 2025-10-30 (DHCS); chart July 2025 (DHCS, Wayback copy); statute effective 2026-09-18 (Legislature); chart August 2026 (DHCS). Answer Y supported."
+    }
+   ],
+   "flags": [
+    "All four rules read with Playwright (DHCS pages need a retry: the first request often returns an Incapsula block; leginfo needs about 20 seconds before the Cloudflare check clears)."
+   ]
+  }
+ }
+}

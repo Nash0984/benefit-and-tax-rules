@@ -1,0 +1,228 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.nm.refugee-and-humanitarian-statuses",
+  "title": "New Mexico Medicaid and CHIP: Children under 21, pregnant people and people enrolled on September 30, 2026",
+  "description": "The answer code New Mexico gives Medicaid and CHIP for Refugee, no green card yet, Asylee, no green card yet, Withholding of removal and others.",
+  "statement": "Lawfully present children under 21 and pregnant people keep Medicaid. People who were on Medicaid on September 30, 2026 and lost it can get coverage through BeWell paid by New Mexico. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses ref, asy, wh, par, t, vawa, hp the answer is S; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "New Mexico Health Care Authority",
+  "jurisdiction": "NM",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ref"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "asy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "wh"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "t"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "hp"
+                  ]
+                }
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NM HCA Medicaid changes page",
+          "role": "sets",
+          "locator": "NM Health Care Authority: Medicaid changes",
+          "quote": "New Mexico created a program to cover these Medicaid members who are enrolled as of Sept. 30, 2026 and will lose Medicaid coverage on October 1, 2026.",
+          "quote_sha256": "3060f7180b91dd96d112774292487086cd0430ce672b203b5ca14a24e044959a",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.hca.nm.gov/medicaid-changes"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "locator": "8.200.410 NMAC",
+          "quote": "The following individuals are lawfully present and are exempt from the five-year bar: (1) Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option).",
+          "quote_sha256": "e5e960b44797c7203b7b02322fba57698d4992959645a4b6c28221704b5a9f06",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html"
+        },
+        {
+          "citation": "8.200.410.11 NMAC (lawfully present, CHIPRA 214 option)",
+          "role": "sets",
+          "locator": "8.200.410 NMAC",
+          "quote": "A child or pregnant individual is considered lawfully present if they are: (a) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641);",
+          "quote_sha256": "fb240d5408a4432f12ed6fa1fe639946280b36291e00310a058b672363e8c622",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250401203233id_/https://www.srca.nm.gov/parts/title08/08.200.0410.html"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New Mexico Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Lawfully present children under 21 and pregnant people keep Medicaid. People who were on Medicaid on September 30, 2026 and lost it can get coverage through BeWell paid by New Mexico. Source flags: The site quote for 8.200.410 NMAC differs from the source only in the apostrophe (straight in the site input, curly in the NMAC). The NMAC covers children under 21 and pregnant individuals, which matches the answer S. The BeWell/state program for people enrolled Sept. 30, 2026 rests on the HCA page, not on the NMAC."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Refugee, no green card yet: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylee, no green card yet: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Withholding of removal: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Parolee for a year or more: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, nm rule 0, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.snap.ca.lawful-permanent-residents",
+  "title": "California SNAP: Yes, through CFAP, paid by California",
+  "description": "The answer code California gives SNAP for Green card holder (family, job or lottery).",
+  "statement": "The California Food Assistance Program (CFAP) gives food benefits to green card holders who are still in the five-year wait for CalFresh. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr the answer is Y; for any other status the answer is the federal rule immigration-status.snap.",
+  "program": "snap",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.snap"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.snap"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+          "role": "implements",
+          "locator": "CDSS ACIN I-29-26",
+          "quote": "LPRs who have not met the five-year waiting period, do not qualify for an exemption, and are not conferred immediate eligibility may be eligible for CFAP, provided they meet all other program eligibility criteria.",
+          "quote_sha256": "754940b9ccd76bb569447238c6f637e61b0fc9b1d949fe009bc90c825123fe76",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "California SNAP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "The California Food Assistance Program (CFAP) gives food benefits to green card holders who are still in the five-year wait for CalFresh."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.snap",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ca rule 6, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

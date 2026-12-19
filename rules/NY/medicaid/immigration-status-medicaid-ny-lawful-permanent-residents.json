@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.ny.lawful-permanent-residents",
+  "title": "New York Medicaid and CHIP: Yes, Medicaid paid by New York during the wait",
+  "description": "The answer code New York gives Medicaid and CHIP for Green card holder (family, job or lottery).",
+  "statement": "New York pays for Medicaid for green card holders in the five-year wait, under the Aliessa v. Novello decision. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr the answer is Y; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "New York State Department of Health",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "NY State of Health, Immigration Changes under H.R.1",
+          "role": "sets",
+          "locator": "NY State of Health: Immigration changes under H.R. 1",
+          "quote": "New York State is required under the Aliessa v. Novello Court of Appeals decision to provide state-funded Medicaid to legal immigrants in the federal 5-year ban and some categories of PRUCOL who meet income eligibility requirements, regardless of whether they qualify for federally-funded Medicaid.",
+          "quote_sha256": "6cb6cf5173b33a6e40f3d9e487cdb5ef447d3097b2bb3da7ed04a4e29941a8a6",
+          "retrieved_at": "2026-12-19",
+          "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New York Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "New York pays for Medicaid for green card holders in the five-year wait, under the Aliessa v. Novello decision."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ny rule 1, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

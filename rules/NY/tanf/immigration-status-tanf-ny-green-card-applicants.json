@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf.ny.green-card-applicants",
+  "title": "New York TANF: Yes, Safety Net Assistance paid by New York",
+  "description": "The answer code New York gives TANF for Green card applicant, case pending.",
+  "statement": "People who applied for a green card count as PRUCOL for Safety Net Assistance. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses padj the answer is Y; for any other status the answer is the federal rule immigration-status.tanf.",
+  "program": "tanf",
+  "agency": "New York Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration-status.tanf"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.tanf"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "locator": "OTDA GIS 23 TA/DC039",
+          "quote": "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility.",
+          "quote_sha256": "e945c8cda32dd13e050a434a28a91250b75a7f7af7c283ce6922863b2903d3b0",
+          "retrieved_at": "2026-12-19",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf"
+        },
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "locator": "OTDA GIS 23 TA/DC039",
+          "quote": "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)",
+          "quote_sha256": "26ec99b9854c12359f46c05feb7b9e31fda3eb7c8b28a98726f0340e4bcbb0be",
+          "retrieved_at": "2026-12-19",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New York TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "People who applied for a green card count as PRUCOL for Safety Net Assistance."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card applicant, case pending: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.tanf",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ny rule 8, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

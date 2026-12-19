@@ -1,0 +1,370 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.pa.humanitarian-and-other-statuses",
+  "title": "Pennsylvania Medicaid and CHIP: Children under 21, pregnant people and some adults",
+  "description": "The answer code Pennsylvania gives Medicaid and CHIP for Refugee, no green card yet, Asylee, no green card yet, Withholding of removal and others.",
+  "statement": "Lawfully present children under 21, and people who are pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance. Other lawfully present adults can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses ref, asy, wh, cat, par, t, vawa, u, hp, tps, pasy, padj, nim, ce the answer is S; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ref"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "asy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "wh"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cat"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "t"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "u"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "hp"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "tps"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "pasy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "padj"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "nim"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                }
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PA MAEH 322.3 (agency address http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm; the host serves only http)",
+          "role": "sets",
+          "locator": "PA DHS Medical Assistance Eligibility Handbook 322.3",
+          "quote": "Lawfully present non-pregnant adults age 21 and over may receive State-funded MA (GA-related MA).",
+          "quote_sha256": "f7a2bea594dd0b86e278be3148e374e613cad08f8797b717b7d6fd2926ec7e7e",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, Noncitizen federally funded MA unchanged by H.R. 1",
+          "role": "sets",
+          "locator": "PA DHS Operations Memorandum 26-09-01",
+          "quote": "Lawfully present noncitizens who are under age 21 or pregnant or in their 12- month postpartum period may receive federally funded MA.",
+          "quote_sha256": "68a1a401c70d65f1fef1ef66d83fbab1d11616771d9be0563fec6b323525ed5d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, Noncitizens who will no longer be eligible",
+          "role": "sets",
+          "locator": "PA DHS Operations Memorandum 26-09-01 (statuses losing federal MA)",
+          "quote": "The following noncitizens will no longer be eligible for federally funded MA if they are age 21 or older and are not pregnant or in their 12-month postpartum period: • Refugees • Asylees • Humanitarian Parolees • Victims of domestic violence or trafficking • Noncitizens with deportation withheld • Noncitizens granted conditional entry",
+          "quote_sha256": "f0ad92a6c0480eeef5a7c25201a642498a334eecafb817ded9950d2a1c3e8963",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf"
+        },
+        {
+          "citation": "PA MAEH 322.32 (agency address http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm; the host serves only http)",
+          "role": "explains",
+          "locator": "PA DHS Medical Assistance Eligibility Handbook 322.3 (322.32 lawfully present list)",
+          "quote": "A non-citizen in nonimmigrant status who has not violated the terms of the status under which he or she was admitted or to which he or she has changed after admission.",
+          "quote_sha256": "f71c8376d0abdc76e982b1f1ef2977f752166f25ff6c958e3f71940a2dd74efe",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32 (agency address http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm; the host serves only http)",
+          "role": "explains",
+          "locator": "PA DHS Medical Assistance Eligibility Handbook 322.3 (322.32 lawfully present list)",
+          "quote": "A pending applicant for asylum under Section 208(a) of the INA (8 U.S.C. 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. 1231 or under the Convention against Torture who has been granted employment authorization, and such an applicant under the age of 14 who has had an application pending for at least 180 days.",
+          "quote_sha256": "cf5e57158a90cd312b0e1ef3665ff408e31f92646c9ef28384578f6dba8440b1",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32 (agency address http://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm; the host serves only http)",
+          "role": "explains",
+          "locator": "PA DHS Medical Assistance Eligibility Handbook 322.3 (322.32 lawfully present list)",
+          "quote": "Whose visa petition has been approved and who has a pending application for adjustment of status.",
+          "quote_sha256": "2a22d0a40a23f010083864c71290426cabc2c4a57696bee6fe27977b3ec17c51",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Pennsylvania Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Lawfully present children under 21, and people who are pregnant or in the 12 months after a pregnancy, keep federal Medical Assistance. Other lawfully present adults can get Medical Assistance paid by Pennsylvania if they fit one of its General Assistance groups. Source flags: pasy counts as lawfully present only with employment authorization (or under 14 and pending 180 days); padj only if the visa petition is approved. Site answer S still holds, but the rule text says \"lawfully present\" without those conditions. | Handbook 322.32 says DACA is not lawfully present; DACA is correctly absent from this rule."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Refugee, no green card yet: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylee, no green card yet: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Withholding of removal: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Parolee for a year or more: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "U visa holder (crime survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylum applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Conditional entrant, before 1980: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, pa rule 1, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

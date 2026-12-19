@@ -11,7 +11,7 @@
     },
     {
       "id": "aca-premium-tax-credit",
-      "ruleCount": 22,
+      "ruleCount": 23,
       "jurisdictions": [
         "US"
       ]
@@ -181,7 +181,7 @@
     },
     {
       "id": "child-tax-credit",
-      "ruleCount": 34,
+      "ruleCount": 35,
       "jurisdictions": [
         "CA",
         "US"
@@ -330,7 +330,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 486,
+      "ruleCount": 487,
       "jurisdictions": [
         "CA",
         "CO",
@@ -385,7 +385,7 @@
     },
     {
       "id": "emergency-medicaid-for-non-qualified-immigrants",
-      "ruleCount": 3,
+      "ruleCount": 4,
       "jurisdictions": [
         "US"
       ]
@@ -530,7 +530,7 @@
     },
     {
       "id": "head-start-and-early-head-start",
-      "ruleCount": 8,
+      "ruleCount": 9,
       "jurisdictions": [
         "US"
       ]
@@ -565,7 +565,7 @@
     },
     {
       "id": "hud-public-housing",
-      "ruleCount": 5,
+      "ruleCount": 6,
       "jurisdictions": [
         "US"
       ]
@@ -600,7 +600,7 @@
     },
     {
       "id": "liheap",
-      "ruleCount": 409,
+      "ruleCount": 410,
       "jurisdictions": [
         "AK",
         "AL",
@@ -668,7 +668,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 804,
+      "ruleCount": 824,
       "jurisdictions": [
         "AK",
         "AL",
@@ -739,7 +739,7 @@
     },
     {
       "id": "medicare",
-      "ruleCount": 2,
+      "ruleCount": 3,
       "jurisdictions": [
         "US"
       ]
@@ -760,7 +760,7 @@
     },
     {
       "id": "national-school-lunch-program",
-      "ruleCount": 49,
+      "ruleCount": 50,
       "jurisdictions": [
         "US"
       ]
@@ -872,7 +872,7 @@
     },
     {
       "id": "refugee-cash-and-medical-assistance",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "US"
       ]
@@ -940,7 +940,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2589,
+      "ruleCount": 2594,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1026,7 +1026,7 @@
     },
     {
       "id": "ssi",
-      "ruleCount": 112,
+      "ruleCount": 113,
       "jurisdictions": [
         "AL",
         "AR",
@@ -1143,7 +1143,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 863,
+      "ruleCount": 873,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1201,7 +1201,7 @@
     },
     {
       "id": "tax-credits",
-      "ruleCount": 12,
+      "ruleCount": 13,
       "jurisdictions": [
         "PA",
         "US"
@@ -1231,14 +1231,14 @@
     },
     {
       "id": "title-iv-hea-student-aid",
-      "ruleCount": 2,
+      "ruleCount": 3,
       "jurisdictions": [
         "US"
       ]
     },
     {
       "id": "unemployment-insurance",
-      "ruleCount": 166,
+      "ruleCount": 167,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1312,7 +1312,7 @@
     },
     {
       "id": "wic",
-      "ruleCount": 117,
+      "ruleCount": 118,
       "jurisdictions": [
         "AK",
         "AL",

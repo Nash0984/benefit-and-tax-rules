@@ -1,0 +1,103 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf.ca.parolees",
+  "title": "California TANF: Yes, CalWORKs paid by California during the wait",
+  "description": "The answer code California gives TANF for Parolee for a year or more.",
+  "statement": "Parolees meet the CalWORKs noncitizen rule from the start. California pays during the federal five-year wait. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses par the answer is Y; for any other status the answer is the federal rule immigration-status.tanf.",
+  "program": "tanf",
+  "agency": "California Department of Social Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.tanf"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.tanf"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CDSS ACIN I-15-26 (Apr 24, 2026)",
+          "role": "sets",
+          "locator": "CDSS ACIN I-15-26",
+          "quote": "CalWORKs: In accordance with the Manual of Policies and Procedures (MPP) 42- 431.221(c), individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+          "quote_sha256": "ba3dc8022c620dcd831d057d1adeeb617436ca81a9fe1226e445817ded611e59",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "California TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Parolees meet the CalWORKs noncitizen rule from the start. California pays during the federal five-year wait. Source flags: Site quote had '42-431.221(c)' and 'section'; the PDF reads '42- 431.221(c)' and '§'. Replacement matches saved text."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.tanf",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ca rule 9, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

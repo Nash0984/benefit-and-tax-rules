@@ -1,0 +1,166 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf.pa.wait-group",
+  "title": "Pennsylvania TANF: Yes, cash assistance paid by Pennsylvania during the wait",
+  "description": "The answer code Pennsylvania gives TANF for Green card holder (family, job or lottery), Parolee for a year or more, VAWA self-petitioner (abuse survivor) and others.",
+  "statement": "Qualified noncitizens in the federal five-year wait can get cash assistance paid by Pennsylvania. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr, par, vawa, ce the answer is Y; for any other status the answer is the federal rule immigration-status.tanf.",
+  "program": "tanf",
+  "agency": "Pennsylvania Department of Human Services",
+  "jurisdiction": "PA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.tanf"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "lpr"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                }
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.tanf"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "PA DHS Policy Clarification PCT-18946-122 (agency address http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf; the host serves only http)",
+          "role": "sets",
+          "locator": "PA DHS Cash Assistance policy clarification PCT-18946-122",
+          "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
+          "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS PCT-18946-122; 8 U.S.C. 1622(a) (agency address http://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf; the host serves only http)",
+          "role": "explains",
+          "locator": "PA DHS Cash Assistance policy clarification PCT-18946-122 (state option)",
+          "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+          "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+          "retrieved_at": "2026-12-19"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Pennsylvania TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Qualified noncitizens in the federal five-year wait can get cash assistance paid by Pennsylvania. Source flags: Source is a 2018 policy clarification. Answer Y means the person is open in the state-funded C/U 04 budget, if all other TANF conditions are met; entry date must be after 1996-08-22."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.tanf",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, pa rule 2, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

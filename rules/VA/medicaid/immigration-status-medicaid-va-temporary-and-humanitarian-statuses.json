@@ -1,0 +1,400 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.va.temporary-and-humanitarian-statuses",
+  "title": "Virginia Medicaid and CHIP: Children under 19 and pregnant people",
+  "description": "The answer code Virginia gives Medicaid and CHIP for Lawful temporary resident (1986 legalization), Refugee, no green card yet, Asylee, no green card yet and others.",
+  "statement": "Virginia covers lawfully residing children under 19 and pregnant people without the five-year wait. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses ltr, ref, asy, wh, cat, par, t, vawa, u, hp, tps, pasy, padj, nim, ce the answer is S; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services",
+  "jurisdiction": "VA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ltr"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ref"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "asy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "wh"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cat"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "t"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "u"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "hp"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "tps"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "pasy"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "padj"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "nim"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                }
+              ]
+            },
+            "then": "S"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+          "role": "sets",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.200 (Transmittal DMAS-40)",
+          "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+          "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B.1",
+          "role": "sets",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+          "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+          "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B.4",
+          "role": "sets",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.314 (Transmittal DMAS-40)",
+          "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+          "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B",
+          "role": "sets",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.314 B (no wait)",
+          "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+          "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.301 A",
+          "role": "sets",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.301 (adults)",
+          "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+          "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+          "role": "explains",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.314 B (asylum and adjustment)",
+          "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+          "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        },
+        {
+          "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+          "role": "explains",
+          "locator": "DMAS Medical Assistance Eligibility Manual M0220.314 B (asylum and adjustment)",
+          "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+          "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Virginia Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Virginia covers lawfully residing children under 19 and pregnant people without the five-year wait. Source flags: pasy needs employment authorization (or under 19 pending 180 days); padj needs an approved visa petition. The rule text omits these conditions. | From 2026-10-01 adults 19+ in these statuses lose full-benefit Medicaid except LPR, CHE and COFA, so S (children and pregnant people only) is correct."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Lawful temporary resident (1986 legalization): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Refugee, no green card yet: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylee, no green card yet: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Withholding of removal: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Parolee for a year or more: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "U visa holder (crime survivor): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Asylum applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Green card applicant, case pending: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "Conditional entrant, before 1980: S",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "S"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, va rule 1, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

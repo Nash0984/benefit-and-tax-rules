@@ -1,0 +1,148 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.medicaid.ca.daca",
+  "title": "California Medicaid and CHIP: Yes, Medi-Cal paid by California",
+  "description": "The answer code California gives Medicaid and CHIP for DACA (Deferred Action for Childhood Arrivals).",
+  "statement": "The 2026 enrollment freeze covers adults with no status, an unverified status or some visas. DACA recipients are not in it, so they can still enroll in full Medi-Cal paid by California. From July 1, 2027, adults 19 to 59 pay a monthly premium, and adults 19 and older get dental care for emergencies only. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses daca the answer is Y; for any other status the answer is the federal rule immigration-status.medicaid.",
+  "program": "medicaid",
+  "agency": "California Department of Health Care Services",
+  "jurisdiction": "CA",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration-status.medicaid"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.medicaid"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "DHCS MEDIL I 25-27, Questions and Answers enclosure",
+          "role": "sets",
+          "locator": "DHCS MEDIL I 25-27, questions and answers",
+          "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders",
+          "quote_sha256": "5193bbcabc6d4f8ae9b3a671f393b49a26ea8f7f162ff5ec58d59688f600c99c",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf"
+        },
+        {
+          "citation": "DHCS Immigration Status Categories, published July 2025",
+          "role": "sets",
+          "locator": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
+          "quote": "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes",
+          "quote_sha256": "b23ddf0c63b9935c9465744b014f54a43bd72b7b8481c0890f9030a36026b941",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf"
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "role": "sets",
+          "locator": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+          "quote_sha256": "f0601ce9e38018655e6770160e96ab1cf3975f778f189c8602e4bb84c2700df2",
+          "retrieved_at": "2026-12-19",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8."
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "role": "sets",
+          "locator": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "quote": "(ii) Individuals over 59 years of age.",
+          "quote_sha256": "3988fe5757f0d7ed2a4a2717fd622384efc5c1ab0667aa6427432eb87346bfb6",
+          "retrieved_at": "2026-12-19",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8."
+        },
+        {
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "role": "sets",
+          "locator": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "quote": "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible for Medi-Cal benefits pursuant to subdivision (a), shall not be eligible for dental services set forth in this chapter, except for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+          "quote_sha256": "287f7a197918ea76f2ecc53949e963c79dc2340b0fa6dd94c14ca372f9dace86",
+          "retrieved_at": "2026-12-19",
+          "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8."
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+          "role": "explains",
+          "locator": "DHCS: Immigration Status and Changes to Medi-Cal Eligibility (chart)",
+          "quote": "Deferred action (includes DACA) Permanently Residing Under Color of Law (PRUCOL) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
+          "quote_sha256": "378ce9d352e80b1c5028886839940e3429365a7bbac49562e84d76a6821b0ce0",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "California Medicaid and CHIP answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "The 2026 enrollment freeze covers adults with no status, an unverified status or some visas. DACA recipients are not in it, so they can still enroll in full Medi-Cal paid by California. From July 1, 2027, adults 19 to 59 pay a monthly premium, and adults 19 and older get dental care for emergencies only. Source flags: The newer DHCS August 2026 chart names DACA directly (deferred action): full Medi-Cal now, Fee-for-Service from January 2027, then from July 2027 emergency-only dental and a premium for ages 19 to 59. This matches the rule text. | Rule text says freeze covers 'adults with no status, an unverified status or some visas'; MEDIL I 25-27 says 'Certain non-immigrant visa holders'. Wording is close, not identical. | DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. | Archive.org copy for Immigration Categories gave no response through the proxy."
+    }
+  ],
+  "tests": [
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.medicaid",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ca rule 3, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

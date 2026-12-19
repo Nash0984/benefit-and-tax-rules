@@ -1,0 +1,168 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf.ny.wait-group",
+  "title": "New York TANF: Yes, Safety Net Assistance paid by New York",
+  "description": "The answer code New York gives TANF for Green card holder (family, job or lottery), Parolee for a year or more, VAWA self-petitioner (abuse survivor) and others.",
+  "statement": "Qualified noncitizens in the federal five-year wait can get Safety Net Assistance, paid by New York. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses lpr, par, vawa, ce the answer is Y; for any other status the answer is the federal rule immigration-status.tanf.",
+  "program": "tanf",
+  "agency": "New York Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "option",
+    "replaces": "immigration-status.tanf"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "lpr"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "par"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "vawa"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "ce"
+                  ]
+                }
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.tanf"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+          "role": "sets",
+          "locator": "N.Y. Social Services Law 158(1)(g)",
+          "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+          "quote_sha256": "d8fbd38959bc101732e25c105f7c2474cc3607c474f82452463510fabe75b365",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158"
+        },
+        {
+          "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+          "role": "sets",
+          "locator": "N.Y. Social Services Law 158(1)(g)",
+          "quote": "A person is eligible for safety net assistance who is financially needy as determined in accordance with title one of this article and the regulations promulgated thereunder, is not in sanction status for a program authorized by this chapter and:",
+          "quote_sha256": "db41d60ced69438903071f9947a91e5b2ad8baa5d3f2bd06e1f13471da00fb5c",
+          "retrieved_at": "2026-12-19",
+          "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New York TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Qualified noncitizens in the federal five-year wait can get Safety Net Assistance, paid by New York. Source flags: Subdivision 1(g) covers 'a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three' of PRWORA, which is the five-year wait for qualified aliens who entered on or after August 22, 1996. It also covers a noncitizen permanently residing under color of law who is not a qualified alien (PRUCOL). | Statute text is a Wayback capture of the official nysenate.gov page dated 2025-08-11; live page blocked by Cloudflare (403 to curl and Playwright)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Parolee for a year or more: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.tanf",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ny rule 5, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}

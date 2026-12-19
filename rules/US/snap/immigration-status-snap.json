@@ -1,0 +1,1168 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.snap",
+  "title": "SNAP: answer by immigration status",
+  "description": "The answer code for each of the 23 immigration statuses on the website's crosswalk, for SNAP.",
+  "statement": "Since July 4, 2025, only green card holders, Cuban and Haitian entrants and COFA citizens qualify among noncitizens. Green card holders who were refugees or asylees have no five-year wait: a federal court said so on September 17, 2026, and USDA reissued its guidance to match on November 19, 2026. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. The rule reads the fact immigration_status (one of lpr, lprh, ltr, ref, asy, wh, cat, par, che, cofa, t, vawa, u, siv, hp, am, ce, tps, daca, pasy, padj, nim, none) and returns one code.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lpr"
+              ]
+            },
+            "then": "W",
+            "legal_basis": [
+              {
+                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+                "role": "sets",
+                "locator": "USDA memo, November 19, 2026",
+                "quote": "Lawful permanent residents (LPR) (also known as Green Card holders) Eligible after a 5-year waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+                "quote_sha256": "e9cdec580af73663e0a898cc90b806efa6ef94f69715798cc594e4e64233d77e",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+                "role_note": "Verdict supported. Site answer W. LPRs wait five years after qualified status unless an exception applies (under 18, 40 quarters, disability, military, age 65 on 8/22/96)."
+              }
+            ]
+          },
+          {
+            "priority": 2,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "lprh"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+                "role": "sets",
+                "locator": "USDA memo, November 19, 2026",
+                "quote": "FNA reiterates that aliens who adjust status to lawful permanent resident (LPR) from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR to qualify for SNAP.",
+                "quote_sha256": "e0c44b002ee07e3a85a56101f548ef58ca94eeeadce9c075b38d0cdbc12915f5",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+                "role_note": "Verdict supported. Site answer Y. LPR who was a refugee, asylee or withholding grantee has no five-year wait. Court order 9/17/2026 and USDA memo 11/19/2026 agree."
+              }
+            ]
+          },
+          {
+            "priority": 3,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ltr"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "8 U.S.C. 1255a(h)(1)",
+                "role": "sets",
+                "locator": "8 U.S.C. 1255a(h)",
+                "quote": "(iii) assistance under the Food and Nutrition Act of 2008 [ 7 U.S.C. 2011 et seq.]",
+                "quote_sha256": "adb123956e3bfcc396a5d98700e6336e3bde6e701c5f0cba66ee37072429018a",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+                "role_note": "Verdict supported. Site answer N. 8 U.S.C. 1255a(h)(1)(A)(iii) bars SNAP for five years from temporary resident status. A temporary resident is also not an LPR."
+              }
+            ]
+          },
+          {
+            "priority": 4,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ref"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+                "role": "explains",
+                "locator": "FNS Q&A #1",
+                "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+                "quote_sha256": "5479a9cc00940247d9a0df3b286019ebf46aa8225903c0f4ceb96f6459209a4e",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+                "role_note": "Verdict supported. Site answer N. Refugees are not eligible by that status. Eligible only after adjusting to LPR."
+              }
+            ]
+          },
+          {
+            "priority": 5,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "asy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+                "role": "explains",
+                "locator": "FNS Q&A #1",
+                "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+                "quote_sha256": "5479a9cc00940247d9a0df3b286019ebf46aa8225903c0f4ceb96f6459209a4e",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+                "role_note": "Verdict supported. Site answer N. Asylees are not eligible by that status. Eligible only after adjusting to LPR."
+              }
+            ]
+          },
+          {
+            "priority": 6,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "wh"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Deportation Withheld Eligible immediately Not eligible",
+                "quote_sha256": "e0c6042be6756b2375d9c66162228d2e563a7acd7ddd857c3ad5cd5df85e0ae2",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer N. Deportation withheld: not eligible; eligible only as LPR."
+              }
+            ]
+          },
+          {
+            "priority": 7,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cat"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Statute lists only citizens, nationals, LPRs, Cuban/Haitian entrants, COFA citizens. CAT protection is not on it."
+              }
+            ]
+          },
+          {
+            "priority": 8,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "par"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Refugees Eligible immediately Not eligible Individuals Granted Asylum Eligible immediately Not eligible Parolees Eligible after a 5-year waiting period Not eligible",
+                "quote_sha256": "4e55a4c99417203a8d88aa475ac7a5faead5592d0b77fdb5f90f392986c74663",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer N. Parolees: not eligible. Parolee of a year or more must be an LPR and serve the five-year wait."
+              }
+            ]
+          },
+          {
+            "priority": 9,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "che"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+                "role": "sets",
+                "locator": "USDA memo, November 19, 2026",
+                "quote": "Cuban and Haitian entrants Compacts of Free Association (COFA) citizens Eligible immediately, with no waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+                "quote_sha256": "e667749ab1f39b502041b2ff39dd81cbb07d7e699a0c49596090ddb1f5ef43e1",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+                "role_note": "Verdict supported. Site answer Y. Cuban and Haitian entrants: eligible immediately."
+              }
+            ]
+          },
+          {
+            "priority": 10,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "cofa"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+                "role": "sets",
+                "locator": "USDA memo, November 19, 2026",
+                "quote": "Cuban and Haitian entrants Compacts of Free Association (COFA) citizens Eligible immediately, with no waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+                "quote_sha256": "e667749ab1f39b502041b2ff39dd81cbb07d7e699a0c49596090ddb1f5ef43e1",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+                "role_note": "Verdict supported. Site answer Y. COFA citizens: eligible immediately. 7 U.S.C. 2015(f)(2)(D)."
+              }
+            ]
+          },
+          {
+            "priority": 11,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "t"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Victims of Severe Trafficking and Certain Family Members Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+                "quote_sha256": "4bad952547398fe2818239b04d92b8332e73376b89f3e8673aca054b2899b954",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer N. Trafficking survivors: not eligible unless LPR. Then no five-year wait."
+              }
+            ]
+          },
+          {
+            "priority": 12,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "vawa"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+                "quote_sha256": "46e0e59e545b80c21dd85426559d5105a171626b0d52059b6352414c3a98bf28",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer N. Battered aliens: not eligible unless LPR. Then the five-year wait applies (Q&A #1)."
+              }
+            ]
+          },
+          {
+            "priority": 13,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "u"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. U visa is a nonimmigrant status, not one of the three groups in 2015(f)."
+              }
+            ]
+          },
+          {
+            "priority": 14,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "siv"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+                "role": "explains",
+                "locator": "FNS Q&A #1",
+                "quote": "Iraqi and Afghan Special Immigrants (SIV) No",
+                "quote_sha256": "6628bc094134f5f5c7dafc365aa5780714dc58b4862e7567a549725ad303dfe4",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+                "role_note": "Verdict supported. Site answer Y. SIV who is an LPR: eligible, no five-year wait. Applies to codes SQ/SI that confer LPR on admission."
+              }
+            ]
+          },
+          {
+            "priority": 15,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "hp"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Certain Afghan Nationals Granted Parole Between July 31, 2021, and September 30, 2023 Eligible immediately Not eligible",
+                "quote_sha256": "ae90da8bd240376ddd84939d3597a0f437726bdb0cebda9e5f5f780eadfd4791",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer N. Afghan and Ukrainian parolees: not eligible by parole. Eligible only as LPR, no wait."
+              }
+            ]
+          },
+          {
+            "priority": 16,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "am"
+              ]
+            },
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Amerasians Eligible immediately Eligible immediately",
+                "quote_sha256": "96646c09f15f7e0d1a1d1073ebec9761a5f7270c6863e30db69304c4d828f87d",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer Y. Amerasian immigrants are LPRs and eligible immediately."
+              }
+            ]
+          },
+          {
+            "priority": 17,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "ce"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "locator": "FNS memo, October 31, 2025",
+                "quote": "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+                "quote_sha256": "46e0e59e545b80c21dd85426559d5105a171626b0d52059b6352414c3a98bf28",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+                "role_note": "Verdict supported. Site answer N. Conditional entrants: not eligible unless LPR. Then five-year wait applies."
+              }
+            ]
+          },
+          {
+            "priority": 18,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "tps"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Not an LPR, Cuban/Haitian entrant or COFA citizen."
+              }
+            ]
+          },
+          {
+            "priority": 19,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "daca"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Not an LPR, Cuban/Haitian entrant or COFA citizen."
+              }
+            ]
+          },
+          {
+            "priority": 20,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "pasy"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Pending applicant is not yet an LPR."
+              }
+            ]
+          },
+          {
+            "priority": 21,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "padj"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Pending green card applicant is not an LPR (Q&A #1 footnote: approval notice and card needed)."
+              }
+            ]
+          },
+          {
+            "priority": 22,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "nim"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Nonimmigrant, not in the three groups."
+              }
+            ]
+          },
+          {
+            "priority": 23,
+            "when": {
+              "op": "eq",
+              "args": [
+                {
+                  "fact": "immigration_status"
+                },
+                "none"
+              ]
+            },
+            "then": "N",
+            "legal_basis": [
+              {
+                "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+                "role": "sets",
+                "locator": "P.L. 119-21, sec. 10108",
+                "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+                "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+                "retrieved_at": "2026-12-19",
+                "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+                "role_note": "Verdict supported. Site answer N. Not a resident noncitizen in the three groups."
+              }
+            ]
+          }
+        ],
+        "default": "U"
+      },
+      "legal_basis": [
+        {
+          "citation": "8 U.S.C. 1255a(h)(1)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1255a(h)",
+          "quote": "During the five-year period beginning on the date an alien was granted lawful temporary resident status under subsection (a), and notwithstanding any other provision of law— (A) except as provided in paragraphs (2) and (3), the alien is not eligible for—",
+          "quote_sha256": "da8dbcf80251e89f7fb4b955d0cc30c65967af517c8fc6f6512a4e707f9515b3",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
+          "citation": "8 U.S.C. 1255a(h)(1)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1255a(h)",
+          "quote": "(iii) assistance under the Food and Nutrition Act of 2008 [ 7 U.S.C. 2011 et seq.]",
+          "quote_sha256": "adb123956e3bfcc396a5d98700e6336e3bde6e701c5f0cba66ee37072429018a",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1255a"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+          "role": "sets",
+          "locator": "P.L. 119-21, sec. 10108",
+          "quote": "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+          "quote_sha256": "48e8c1409dc1c6c0f968d532bc4f9c61c6eb168ac3ec80ffae50c1be9720a18f",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
+        },
+        {
+          "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+          "role": "sets",
+          "locator": "P.L. 119-21, sec. 10108",
+          "quote": "SEC. 10108. ALIEN SNAP ELIGIBILITY. Section 6(f) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(f)) is amended to read as follows:",
+          "quote_sha256": "67ee07bb3f1503c29c2bfd18232a1753541239f263e48bd997006e6325a3dddf",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.",
+          "quote_sha256": "20725c0578c66a04db233fa1f87f7066f469b657759d5050e6ade62fb076b30d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Aliens continue to be subject to a 5-year waiting period, unless exempted by PRWORA.",
+          "quote_sha256": "c717434c71091d30ef40d142c56a54414e0f43b585d8e228e25c67dbb4f804b9",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Deportation Withheld Eligible immediately Not eligible",
+          "quote_sha256": "e0c6042be6756b2375d9c66162228d2e563a7acd7ddd857c3ad5cd5df85e0ae2",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Refugees Eligible immediately Not eligible Individuals Granted Asylum Eligible immediately Not eligible Parolees Eligible after a 5-year waiting period Not eligible",
+          "quote_sha256": "4e55a4c99417203a8d88aa475ac7a5faead5592d0b77fdb5f90f392986c74663",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Victims of Severe Trafficking and Certain Family Members Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+          "quote_sha256": "4bad952547398fe2818239b04d92b8332e73376b89f3e8673aca054b2899b954",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+          "quote_sha256": "46e0e59e545b80c21dd85426559d5105a171626b0d52059b6352414c3a98bf28",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Amerasians Eligible immediately Eligible immediately",
+          "quote_sha256": "96646c09f15f7e0d1a1d1073ebec9761a5f7270c6863e30db69304c4d828f87d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Iraqi and Afghan Special Immigrants (SIV) Eligible immediately See “Post-OBBB Eligibility” for LPR.",
+          "quote_sha256": "dd80feb0540d44daf9491a1736e35e30f33661847fa15cff09ac202d72c1bbe4",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "locator": "FNS memo, October 31, 2025",
+          "quote": "Certain Afghan Nationals Granted Parole Between July 31, 2021, and September 30, 2023 Eligible immediately Not eligible",
+          "quote_sha256": "ae90da8bd240376ddd84939d3597a0f437726bdb0cebda9e5f5f780eadfd4791",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+          "role": "sets",
+          "locator": "USDA memo, November 19, 2026",
+          "quote": "consistent with the order dated September 17, 2026, granting summary judgment in New York, et al. v. Rollins, et al., 6:25-cv-02186 (D. Or.) (September 2026 Order).",
+          "quote_sha256": "a5a1d3b002015a22fb851e0e87a5838b51531f64b30fb9d349ea1c8d5ee096be",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+          "role": "sets",
+          "locator": "USDA memo, November 19, 2026",
+          "quote": "FNA reiterates that aliens who adjust status to lawful permanent resident (LPR) from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR to qualify for SNAP.",
+          "quote_sha256": "e0c44b002ee07e3a85a56101f548ef58ca94eeeadce9c075b38d0cdbc12915f5",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+          "role": "sets",
+          "locator": "USDA memo, November 19, 2026",
+          "quote": "Lawful permanent residents (LPR) (also known as Green Card holders) Eligible after a 5-year waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+          "quote_sha256": "e9cdec580af73663e0a898cc90b806efa6ef94f69715798cc594e4e64233d77e",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+          "role": "sets",
+          "locator": "USDA memo, November 19, 2026",
+          "quote": "Cuban and Haitian entrants Compacts of Free Association (COFA) citizens Eligible immediately, with no waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+          "quote_sha256": "e667749ab1f39b502041b2ff39dd81cbb07d7e699a0c49596090ddb1f5ef43e1",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+          "role": "sets",
+          "locator": "USDA memo, November 19, 2026",
+          "quote": "This includes, but is not limited to, LPRs that are or were members of the following immigration groups: refugees, individuals granted asylum, deportation withheld, certain Afghan nationals granted parole between July 31, 2021, and September 30, 2023,",
+          "quote_sha256": "5bb1d8903826f4c5d154f5938058fb46ab08b21f9d93454880e1fc1d0102da8b",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+          "role": "explains",
+          "locator": "FNS Q&A #1",
+          "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+          "quote_sha256": "5479a9cc00940247d9a0df3b286019ebf46aa8225903c0f4ceb96f6459209a4e",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+          "role": "explains",
+          "locator": "FNS Q&A #1",
+          "quote": "Per current policy, aliens who adjust status to LPR from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR.",
+          "quote_sha256": "602a621fd891dfacade2107a595de779d35b9506db9d76652cce2fcaef5d1386",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+          "role": "explains",
+          "locator": "FNS Q&A #1",
+          "quote": "Iraqi and Afghan Special Immigrants (SIV) No",
+          "quote_sha256": "6628bc094134f5f5c7dafc365aa5780714dc58b4862e7567a549725ad303dfe4",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+          "role": "explains",
+          "locator": "FNS Q&A #1",
+          "quote": "Conditional Entrants Yes Battered Aliens Yes Individuals Granted Parole for a Period of at Least One Year Yes",
+          "quote_sha256": "311eca3b9f73e4b178b9f5c4af81c7b2e26c31c977cd6b0ca9920800c24f0942",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+          "role": "explains",
+          "locator": "FNS Q&A #1",
+          "quote": "the only aliens eligible for SNAP are those with the following statuses: lawful permanent resident (LPR), Cuban and Haitian entrant (CHE), or Compacts of Free Association (COFA) citizen.",
+          "quote_sha256": "c039aeb46782c948f3ad1852a78a3d1fb5c296583eb0d65eba47ac293c9b696e",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf"
+        },
+        {
+          "citation": "New York v. Rollins, No. 6:25-cv-02186-MTK, Op. & Order (D. Or. Sept. 17, 2026), ECF 107",
+          "role": "sets",
+          "locator": "New York v. Rollins",
+          "quote": "The Court’s judgment will reflect that LPRs are eligible for SNAP regardless of prior status, and that PWRORA’s five-year waiting period does not apply to LPRs that are or were members of a Humanitarian Immigrant Group.",
+          "quote_sha256": "efc538db92333a80fa26c171d55108c991ae4191b71a774a354afc05b59e9127",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf"
+        },
+        {
+          "citation": "New York v. Rollins, No. 6:25-cv-02186-MTK, Op. & Order (D. Or. Sept. 17, 2026), ECF 107",
+          "role": "sets",
+          "locator": "New York v. Rollins",
+          "quote": "H.R. 1 restricted SNAP eligibility to only three categories of non-citizens: (1) immigrants lawfully admitted for permanent residence (LPRs), (2) Cuban and Haitian entrants, and (3) individuals lawfully residing in the U.S. in accordance with a Compact of Free Association.",
+          "quote_sha256": "4c79ae52d1a1d28a0858dadb7f9705da20327e7a642e4e56f45553656f3b0e61",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf"
+        },
+        {
+          "citation": "New York v. Rollins, No. 6:25-cv-02186-MTK, Op. & Order (D. Or. Sept. 17, 2026), ECF 107",
+          "role": "sets",
+          "locator": "New York v. Rollins",
+          "quote": "It is undisputed that LPR members of Humanitarian Immigrant Groups are in fact (1) eligible for SNAP and (2) exempt from the five-year waiting period.",
+          "quote_sha256": "9363291c2a7287819bbb2a8fef627d1f1230c75967c2075de057416220c33bee",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf"
+        },
+        {
+          "citation": "New York v. Rollins, No. 6:25-cv-02186-MTK, Op. & Order (D. Or. Sept. 17, 2026), ECF 107",
+          "role": "sets",
+          "locator": "New York v. Rollins",
+          "quote": "For the reasons discussed above, Plaintiffs’ Motion for Summary Judgment (ECF No. 80) is GRANTED, and Defendants’ Cross Motion for Summary Judgment (ECF No. 92) is DENIED.",
+          "quote_sha256": "9c28ed7b440b95b575c3a3aeb4abd9cc708eeed8c576d70da987595313511c06",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf"
+        },
+        {
+          "citation": "7 U.S.C. 2015(f)",
+          "role": "sets",
+          "locator": "7 U.S.C. 2015(f)",
+          "quote": "(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ( Public Law 96–422 ); or (D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8 .",
+          "quote_sha256": "a5d64f4bca555d904ad62eef1a4bac0bbba7c5997b27d7a242d015d113200efe",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613 (five-year bar and exceptions)",
+          "quote": "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+          "quote_sha256": "ca095a2b97b1a7f65927bee9ae82cd7fa4c3f992b1563e0f80f90c7168488609",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613 (five-year bar and exceptions)",
+          "quote": "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+          "quote_sha256": "5ef58bdbaa7d6c3b1ee25384349525e8855006774575f161017c2021d9658e85",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613 (five-year bar and exceptions)",
+          "quote": "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+          "quote_sha256": "9c00073726ad9e4d2875336298f2d2732790bbb1061e7b68be08c7e1359304aa",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1613(a), (b), (c)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1613 (five-year bar and exceptions)",
+          "quote": "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.].",
+          "quote_sha256": "cf9e2c1c622a448482b2811a85a9ed36798135d6af68b1a6aa0bf2c51c2867dd",
+          "retrieved_at": "2026-12-19",
+          "url": "https://uscode.house.gov/us/usc/t8/s1613/"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(B) Certain permanent resident aliens Paragraph (1) shall not apply to an alien who— (i) is lawfully admitted to the United States for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.]; and (ii) (I) has worked 40 qualifying quarters of coverage as defined under title II of the Social Security Act [ 42 U.S.C. 401 et seq.] or can be credited with such qualifying quarters as provided under section 1645 of this title , and (II) in the case of any such qualifying quarter creditable for any period beginning after December 31, 1996 , did not receive any Federal means-tested public benefit (as provided under section 1613 of this title ) during any such period.",
+          "quote_sha256": "d0eb39ea8da6de88a51c75493102b0ff6107684d0f2a683832030a886d98c04b",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(J) Food stamp exception for certain children With respect to eligibility for benefits for the specified Federal program described in paragraph (3)(B), paragraph (1) shall not apply to any individual who is under 18 years of age.",
+          "quote_sha256": "d3066a8fc32743c3010cc4738f8a36a4e1f9ac755724fb48b5059e049aaf8d3d",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(b) Limited eligibility for designated Federal programs (1) In general Notwithstanding any other provision of law and except as provided in section 1613 of this title and paragraph (2), a State is authorized to determine the eligibility of an alien who is a qualified alien (as defined in section 1641 of this title ) for any designated Federal program (as defined in paragraph (3)).",
+          "quote_sha256": "dfee0b619e539a071aed067627e3eb2eb25105ba4f189be44678e56b7c9fd2b4",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "8 U.S.C. 1612(a)(2), (b)",
+          "role": "sets",
+          "locator": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+          "quote": "(ii) Other designated Federal programs With respect to the designated Federal programs under paragraph (3) (other than subparagraph (C)), paragraph (1) shall not apply to an alien until 5 years after the date— (I) an alien is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ];",
+          "quote_sha256": "feff69561bc6a647d41d019c064f1b6cba22a645b86caa32e58a00b3c7308a64",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1612"
+        },
+        {
+          "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+          "role": "sets",
+          "locator": "Afghan Allies Protection Act of 2009 sec. 602(b)(8) (8 U.S.C. 1101 note)",
+          "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+          "quote_sha256": "06adbf17927a573a985846af041971344ef71571d47ba32fa73e29863f0b7cfe",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1101"
+        },
+        {
+          "citation": "22 U.S.C. 7105(b)(1)(A)",
+          "role": "sets",
+          "locator": "22 U.S.C. 7105(b)(1)(A) (trafficking victims)",
+          "quote": "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 .",
+          "quote_sha256": "2b95c2a86e07eaa0ecec34da62308986a0a661deb348fa0c018dd440f42e99d8",
+          "retrieved_at": "2026-12-19",
+          "url": "https://www.law.cornell.edu/uscode/text/22/7105"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "Immigration status to answer for SNAP, from the website's crosswalk of 2026-12-19, each answer tied to a quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "Source flags: Both USDA PDFs (Nov 19 2026 memo, Q&A #1) and the Oct 31 2025 memo returned HTTP 403/503 to curl. I quoted the text the search tool returned for those exact URLs and saved it in three excerpt files. The Oct 31 input URL is dead (redirects to a new host, 404/503); replacement is the guidance-portal copy. | I could not read the full Nov 19 2026 memo, so I could not check whether it adds anything beyond the LPR timing and the quality-control exclusionary period it names as superseded. | The site's claim about the court ruling holds: the Sept 17 2026 order (D. Or., ECF 107) says the judgment will reflect that LPRs are eligible regardless of prior status and that the five-year wait does not apply to LPRs from humanitarian groups. Entered judgment and appeal status were not checked. | Special immigrant (siv Y): the Q&A table says no wait after adjusting. A Pennsylvania agency memo (not primary, not quoted) says SIV categories other than SQ and SI may face the five-year bar. The input lists CQ too. Check CQ against the Nov 19 memo text. | The input rule says the no-wait exemption covers 'refugees or asylees'. The Nov 19 memo and Q&A #1 also name deportation withheld, Cuban and Haitian entrants, Amerasians, COFA citizens, special immigrants, trafficking victims and the Afghan and Ukrainian parolee windows. Consider adding them to the rule text. Other rules that already decide parts of this program's immigration test (not copied here): drive.fact-register.snap-eligible-noncitizen-categories-after-sec-10108.us, ontology.snap-citizenship-requirement, qc.negative.save-variance-excluded, qc.variance-excl.save-verification, qc.variance-excl.save-wait, snap.alien.absence-interrupts-residency-months, snap.alien.battered-deeming-exempt-months, snap.alien.deeming-applies, snap.alien.deeming-exempt-child-age-under, snap.alien.elderly-born-on-or-before, snap.alien.indigent-deeming-months, snap.alien.indigent-income-pct-poverty, snap.alien.minor-exempt-age-under, snap.alien.pending-investigation-max-months, snap.alien.reasonable-opportunity-min-days, snap.alien.sponsor-resource-deeming-reduction-cents, snap.alien.undocumented-member-classified-ineligible, snap.alien.waiting-period-months, snap.alien.work-quarters-required, snap.elig.member.alien-status-ok, snap.elig.member.all-ok, snap.elig.member.us-resident, snap.income.disqualified-ipv-income-full, snap.income.sponsored-alien-deemed, snap.opt.ineligible-alien-income-treatment, snap.qc.obbb-alien-misapplication-exclusion-end, snap.res.vehicle-equity-exempt"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Green card holder (family, job or lottery): W",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    },
+    {
+      "name": "Green card holder who came as a refugee, asylee or entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lprh"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Lawful temporary resident (1986 legalization): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ltr"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Refugee, no green card yet: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ref"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Asylee, no green card yet: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "asy"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Withholding of removal: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "wh"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Parolee for a year or more: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "par"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Cuban or Haitian entrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "che"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "COFA citizen (Micronesia, Marshall Islands or Palau): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cofa"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Trafficking survivor (T visa or HHS letter): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "t"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "VAWA self-petitioner (abuse survivor): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "vawa"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "U visa holder (crime survivor): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Afghan or Iraqi special immigrant: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "siv"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Afghan or Ukrainian humanitarian parolee: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "hp"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Amerasian: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "am"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Conditional entrant, before 1980: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "ce"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Temporary Protected Status (TPS): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Asylum applicant, case pending: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "pasy"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Green card applicant, case pending: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "padj"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "Visa holder, such as H-1B or F-1: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "nim"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "No lawful status: N",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "none"
+      },
+      "expect": "N"
+    },
+    {
+      "name": "A status code the table does not list: U",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "other"
+      },
+      "expect": "U"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/crosswalk.json (asOf 2026-12-19) and immigration-rules-work/verification/fedA.json, program snap"
+    }
+  ]
+}

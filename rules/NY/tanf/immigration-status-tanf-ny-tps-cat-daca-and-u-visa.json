@@ -1,0 +1,177 @@
+{
+  "format": "rule-record/1",
+  "id": "immigration-status.tanf.ny.tps-cat-daca-and-u-visa",
+  "title": "New York TANF: Yes, Safety Net Assistance paid by New York",
+  "description": "The answer code New York gives TANF for Temporary Protected Status (TPS), Protection under the Convention Against Torture, DACA (Deferred Action for Childhood Arrivals) and others.",
+  "statement": "New York counts these people as PRUCOL, so they can get Safety Net Assistance, paid by New York. Answer codes: Y yes; W yes after the five-year wait; S some people or some places; E yes for 2026, ends in 2027; N no; C contested in court; U not settled. For the statuses tps, cat, daca, u the answer is Y; for any other status the answer is the federal rule immigration-status.tanf.",
+  "program": "tanf",
+  "agency": "New York Office of Temporary and Disability Assistance",
+  "jurisdiction": "NY",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "code",
+  "period": "none",
+  "inputs": [
+    {
+      "fact": "immigration_status",
+      "unit": "code"
+    }
+  ],
+  "authority": {
+    "type": "jurisdiction_only",
+    "replaces": "immigration-status.tanf"
+  },
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-19"
+      },
+      "status": "active",
+      "logic": {
+        "hitPolicy": "UNIQUE",
+        "cases": [
+          {
+            "priority": 1,
+            "when": {
+              "op": "or",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "tps"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "cat"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "daca"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "immigration_status"
+                    },
+                    "u"
+                  ]
+                }
+              ]
+            },
+            "then": "Y"
+          }
+        ],
+        "default": {
+          "ref": "immigration-status.tanf"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "locator": "OTDA GIS 23 TA/DC039",
+          "quote": "As a reminder, OTDA already considers the following categories as PRUCOL and eligible for SNA, if otherwise eligible.",
+          "quote_sha256": "4a574f9a54f1a9c4841bf3c6180bea5792bc0b8e48e255312ad08d4781dac464",
+          "retrieved_at": "2026-12-19",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf"
+        },
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "locator": "OTDA GIS 23 TA/DC039",
+          "quote": "- Granted Deferred Action for Childhood Arrivals (DACA) - Granted Deferred Action Status - \"U\" visa granted",
+          "quote_sha256": "a1938ea12819b23e0193d4f8151a59d00e84d9fb1b09b9b2641fd0e6ce732b9c",
+          "retrieved_at": "2026-12-19",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf"
+        },
+        {
+          "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+          "role": "sets",
+          "locator": "OTDA GIS 23 TA/DC039",
+          "quote": "- Granted Temporary Protected Status (TPS) - Granted Deferred Enforced Departure (DED) - Asylum Applicant with Employment Authorization - Persons granted withholding or deferral of removal under Convention Against Torture (CAT)",
+          "quote_sha256": "cd5bc22cd8dea6cc5ee8e7abdd92810a029bde63eae9d8b6b488dd72550d8a91",
+          "retrieved_at": "2026-12-19",
+          "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-19 (immigration-rules-work/verification); shape approved by Graham O'Neill 2026-12-19, every pull request merged by him",
+        "verified_at": "2026-12-19"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-19",
+        "reason": "New York TANF answer for its immigration statuses, from the website's jurisdiction rules of 2026-12-19, each quote read on 2026-12-19.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "225d84e67750dced364d2501df2aa930bb5749b71349176a342d17da4de870eb"
+        }
+      },
+      "notes": "New York counts these people as PRUCOL, so they can get Safety Net Assistance, paid by New York."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Temporary Protected Status (TPS): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "tps"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "DACA (Deferred Action for Childhood Arrivals): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "daca"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "U visa holder (crime survivor): Y",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "u"
+      },
+      "expect": "Y"
+    },
+    {
+      "name": "A status the rule does not set follows the federal rule: immigration-status.tanf",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "lpr"
+      },
+      "expect": "W"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "immigration-rules-work/build-immigration-rules-2026-12-19.py",
+      "locator": "built from immigration-rules-work/site-input/jurisdiction-rules.json, ny rule 6, and the verification files in immigration-rules-work/verification/"
+    }
+  ]
+}
