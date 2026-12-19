@@ -1,19 +1,21 @@
 // The JAWN ecosystem logo: a product word in capitals, then a smaller JAWN that explains the name in a note.
 //
-//   <jawn-wordmark name="Rules" href="#/" about="a shared catalog of benefit and tax rules."></jawn-wordmark>
+//   <jawn-wordmark name="Rules" href="#/"></jawn-wordmark>
 //
 // name   The product word, as it is written in the note. It is always shown in capitals.
-// about  The end of the sentence "<name> Jawn is ...", for the note. Without it the note says the product belongs to JAWN.
 // href   Where the product word links. Without it the product word is plain text.
+//
+// The note is the same for every product, so the logo reads the same across the ecosystem: only the product word changes.
 //
 // The note opens on hover and on keyboard focus, and a tap or click opens it where there is no hover. Escape or a click
 // elsewhere closes it. The file has no dependencies and sets no inline styles, so a page whose content security policy
 // allows only its own files can load a copy. Content inside the tag is shown until the script runs.
 const SLANG = 'Jawn is Philadelphia slang for \u201Cthing.\u201D';
+const FAMILY = 'is one of the JAWN family of benefit and tax products.';
 let lastId = 0;
 
 class JawnWordmark extends HTMLElement {
-  static observedAttributes = ['name', 'about', 'href'];
+  static observedAttributes = ['name', 'href'];
 
   #built = false;
   #stop = null;
@@ -37,7 +39,6 @@ class JawnWordmark extends HTMLElement {
 
   #render() {
     const name = (this.getAttribute('name') ?? '').trim();
-    const about = (this.getAttribute('about') ?? '').trim() || 'one of the JAWN products.';
     const href = this.getAttribute('href');
     const noteId = this.noteId ?? (this.noteId = `jawn-note-${++lastId}`);
     const root = document.createElement('span');
@@ -58,7 +59,7 @@ class JawnWordmark extends HTMLElement {
     note.id = noteId;
     note.className = 'jawn-wordmark__note';
     note.setAttribute('role', 'tooltip');
-    note.textContent = `${SLANG} ${name ? `${name} ` : ''}Jawn is ${about}`;
+    note.textContent = `${SLANG} ${name ? `${name} ` : ''}Jawn ${FAMILY}`;
     jawn.append(word, note);
     root.append(product, ' ', jawn);
     this.replaceChildren(root);
