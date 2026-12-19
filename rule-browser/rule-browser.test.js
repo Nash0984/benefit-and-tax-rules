@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
-import { catalogLabel, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
+import { catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
 import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { verificationOutcome } from '../rule-lookup/rule-answers.js';
@@ -17,6 +17,29 @@ test('public dashboard ranks real catalog rows without mutating or inventing ent
   assert.deepEqual(ranked.map((row) => row.id), ['program-a', 'program-b', 'program-c']);
   assert.equal(ranked.reduce((total, row) => total + row.ruleCount, 0), 26);
   assert.deepEqual(rows.map((row) => row.id), ['program-c', 'program-b', 'program-a', 'program-d']);
+});
+
+test('jurisdiction ranking counts each program once and breaks ties by entry count, then id', () => {
+  const rows = [
+    { id: 'BB', ruleCount: 50, programs: ['snap', 'tanf'] },
+    { id: 'AA', ruleCount: 90, programs: ['snap'] },
+    { id: 'CC', ruleCount: 10, programs: ['snap', 'tanf', 'tanf', 'wic'] },
+    { id: 'DD', ruleCount: 50, programs: ['wic', 'liheap'] },
+  ];
+  assert.equal(catalogProgramCount(rows[2]), 3);
+  assert.equal(catalogProgramCount({ id: 'EE' }), -1);
+  assert.deepEqual(rankCatalogRows(rows, 4, catalogProgramCount).map((row) => row.id), ['CC', 'BB', 'DD', 'AA']);
+});
+
+test('public first screens rank the real catalog without Maryland as a highlighted example', () => {
+  // Maryland is never used as the example jurisdiction on a public screen. The Overview chart shows 8
+  // jurisdictions and the Data & sources page shows 10; both rank by programs with entries.
+  const jurisdictions = loadRuleService().listJurisdictions();
+  const overview = rankCatalogRows(jurisdictions, 8, catalogProgramCount).map((row) => row.id);
+  const release = rankCatalogRows(jurisdictions, 10, catalogProgramCount).map((row) => row.id);
+  assert.equal(overview[0], 'US');
+  assert.ok(!release.includes('MD'), `Maryland now ranks in the top 10 by programs: ${release.join(', ')}`);
+  assert.deepEqual(overview, release.slice(0, 8));
 });
 
 test('public catalog labels read naturally while retaining jurisdiction names and stable program IDs', () => {

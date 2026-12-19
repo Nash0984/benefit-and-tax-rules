@@ -38,12 +38,20 @@ export function catalogLabel(row, kind) {
   return humanizeCatalogId(id) || 'Unspecified';
 }
 
-export function rankCatalogRows(rows, limit = 8) {
-  return [...rows].sort((a, b) => {
-    const left = Number.isFinite(Number(a.ruleCount)) ? Number(a.ruleCount) : -1;
-    const right = Number.isFinite(Number(b.ruleCount)) ? Number(b.ruleCount) : -1;
-    return right - left || String(a.id).localeCompare(String(b.id));
-  }).slice(0, limit);
+export function catalogRuleCount(row) {
+  return Number.isFinite(Number(row?.ruleCount)) ? Number(row.ruleCount) : -1;
+}
+
+export function catalogProgramCount(row) {
+  return Array.isArray(row?.programs) ? new Set(row.programs.map(String)).size : -1;
+}
+
+// Ranks by the given measure, highest first. Ties fall back to the entry count, then the id,
+// so the order is the same on every load.
+export function rankCatalogRows(rows, limit = 8, measure = catalogRuleCount) {
+  return [...rows].sort((a, b) => measure(b) - measure(a)
+    || catalogRuleCount(b) - catalogRuleCount(a)
+    || String(a.id).localeCompare(String(b.id))).slice(0, limit);
 }
 
 function metric(label, value, detail) {
@@ -56,11 +64,11 @@ function metric(label, value, detail) {
     el('span', { class: 'metric__label' }, detail));
 }
 
-function makeChart(title, description, rows, kind) {
-  const top = rankCatalogRows(rows);
-  const max = Math.max(1, ...top.map((row) => Number.isFinite(Number(row.ruleCount)) ? Number(row.ruleCount) : 0));
+function makeChart(title, description, rows, kind, measure = catalogRuleCount, unit = 'catalog entries') {
+  const top = rankCatalogRows(rows, 8, measure);
+  const max = Math.max(1, ...top.map((row) => Math.max(0, measure(row))));
   const bars = top.map((row) => {
-    const value = Number.isFinite(Number(row.ruleCount)) ? Math.max(0, Number(row.ruleCount)) : 0;
+    const value = Math.max(0, measure(row));
     const label = catalogLabel(row, kind);
     const id = String(row?.id ?? '');
     return el('li', { class: 'bar-row' },
@@ -71,14 +79,14 @@ function makeChart(title, description, rows, kind) {
         min: '0',
         max: String(max),
         value: String(value),
-        'aria-label': `${label}: ${count(value)} catalog entries`,
-      }, `${count(value)} of ${count(max)} catalog entries`),
+        'aria-label': `${label}: ${count(value)} ${unit}`,
+      }, `${count(value)} of ${count(max)} ${unit}`),
       el('span', { class: 'bar-value', 'aria-hidden': 'true' }, count(value)));
   });
   return el('section', { class: 'chart-panel', 'aria-labelledby': `${kind}-chart-heading` },
     el('h3', { id: `${kind}-chart-heading` }, title),
     el('p', { class: 'chart-caption' }, description),
-    el('ol', { class: 'bar-chart', 'aria-label': `${title}, ranked by catalog entry count` }, bars),
+    el('ol', { class: 'bar-chart', 'aria-label': `${title}, ranked by ${unit}` }, bars),
     el('p', { class: 'chart-caption chart-caption--footer' }, `Showing ${top.length} highest counts of ${count(rows.length)} entries. The table below contains the full list.`));
 }
 
@@ -112,8 +120,8 @@ export function buildDashboardView(snapshot, programs, jurisdictions) {
       el('p', {}, 'These views describe entries currently represented in this service—not all rules for any program, and not a measure of program coverage.')),
     el('div', { class: 'chart-comparison' },
       makeChart('Catalog entries by program', 'Top programs by number of catalog entries.', programRows, 'program'),
-      makeChart('Catalog entries by jurisdiction', 'Top jurisdictions by number of catalog entries.', jurisdictionRows, 'jurisdiction')),
-    el('p', { class: 'data-note' }, 'Counts are per-program and per-jurisdiction catalog entries. A rule may be associated with more than one jurisdiction or program. These counts do not establish that every rule, condition, or local variation is represented.'),
+      makeChart('Programs by jurisdiction', 'Jurisdictions with catalog entries for the most programs.', jurisdictionRows, 'jurisdiction', catalogProgramCount, 'programs with entries')),
+    el('p', { class: 'data-note' }, 'Program counts show how many programs have at least one catalog entry for a jurisdiction. Other counts are per-program and per-jurisdiction catalog entries. A rule may be associated with more than one jurisdiction or program. These counts do not establish that every rule, condition, or local variation is represented.'),
     dataTable('Programs', programRows, 'program'),
     dataTable('Jurisdictions', jurisdictionRows, 'jurisdiction'));
 
