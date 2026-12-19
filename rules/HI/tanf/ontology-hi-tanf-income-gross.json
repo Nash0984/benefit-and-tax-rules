@@ -29,9 +29,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-18"
       },
-      "status": "active",
+      "status": "retired",
       "logic": {
         "expr": {
           "op": "or",
@@ -74,7 +75,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "Hawaii FAM gross monthly income must not exceed the payment standard for the household size per HAR Sec. 17-641. Hawaii FPL thresholds are higher than continental U.S.",
-      "notes": "Hawaii FAM gross monthly income must not exceed the payment standard for the household size per HAR Sec. 17-641. Hawaii FPL thresholds are higher than continental U.S. Decides: tanf_hi_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross income under 185% of 2006 Hawaii FPL ($2,941 for 3); net income under 100% ($1,590 for 3). Quote: \"To qualify, a family's monthly gross income must be below 185% of the 2006 Federal Poverty level (FPL) or $2,941 for a family of three, and the adjusted net income must be below 100% of the 2006 FPL or $1,590 for the same family size.\" (https://humanservices.hawaii.gov/bessd/tanf/). Value left as loaded until Graham decides."
+      "notes": "Hawaii FAM gross monthly income must not exceed the payment standard for the household size per HAR Sec. 17-641. Hawaii FPL thresholds are higher than continental U.S. Decides: tanf_hi_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Gross income under 185% of 2006 Hawaii FPL ($2,941 for 3); net income under 100% ($1,590 for 3). Quote: \"To qualify, a family's monthly gross income must be below 185% of the 2006 Federal Poverty level (FPL) or $2,941 for a family of three, and the adjusted net income must be below 100% of the 2006 FPL or $1,590 for the same family size.\" (https://humanservices.hawaii.gov/bessd/tanf/). Value left as loaded until Graham decides. Retired 2026-12-19: this payment-standard test is replaced by fr-hi-tanf-income-gross, which tests gross income against 185% of the 2006 guideline (standard of need) per HAR 17-676-54.1 and the certified state plan. The Hawaii DHS TANF page gives $2,941 for three people."
     }
   ],
   "origin": [
