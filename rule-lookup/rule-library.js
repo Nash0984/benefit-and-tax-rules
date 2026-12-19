@@ -94,7 +94,10 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     programs: listProgramDecisions({ programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions.filter((j) => j.id === 'US'), decisionIndex })
       .filter((entry) => entry.status !== 'unsupported')
       .map(({ program, jurisdiction }) => ({ program, jurisdiction })),
-  }).decisions;
+  }).decisions
+    // A decision that still needs facts lists every source it could use, about 1 KB each and 90 KB for SNAP alone. Nothing was
+    // decided, so a simulation leaves that list out; evaluate_roster still returns it. Resolved decisions keep their cited sources.
+    .map((decision) => (decision.status === 'needs_facts' ? { ...decision, legalSources: [] } : decision));
   const operations = {
     release() {
       const programs = new Set(index.map((e) => e.summary.program));
