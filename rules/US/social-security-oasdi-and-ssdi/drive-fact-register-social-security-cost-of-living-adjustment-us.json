@@ -37,7 +37,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation moved to this year's Federal Register notice and its quote was replaced; the figure is unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Social Security cost-of-living adjustment",
       "notes": "Dated by the year the increase is first paid: December 2025 benefits are payable in January 2026. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
@@ -65,7 +65,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-19",
         "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation moved to this year's Federal Register notice and its quote was replaced; the figure is unchanged."
+        "reason": "Split from one multi-year text value into one dated numeric version per year. The citation and quote were replaced with the Federal Register notice cited here; the figure is unchanged."
       },
       "title": "Social Security cost-of-living adjustment",
       "notes": "Dated by the year the increase is first paid: December 2026 benefits are payable in January 2027. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: FR notices."
