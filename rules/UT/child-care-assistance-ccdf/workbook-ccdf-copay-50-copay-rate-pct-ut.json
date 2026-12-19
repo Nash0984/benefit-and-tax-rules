@@ -23,7 +23,7 @@
         {
           "citation": "Utah Admin Code R986-700-709 - DWS CCAP sliding fee schedule FY2026",
           "role": "sets",
-          "url": "https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules"
+          "url": "https://adminrules.utah.gov/Rule/2203"
         }
       ],
       "evidence": {
@@ -35,7 +35,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "CCDF copay rate for income up to 50%",
-      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Monthly dollar co-pay by income group and household size (Table 4), none at or below 100% FPL; not a percent of income. Quote: \"(1) \"Copayment\" means a dollar amount which is deducted by the Department from the standard CC subsidy for ES CC. ... (5) The following clients are not subject to the copayment requirement: (a) clients at or below 100% of the poverty level\" (https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules). Value left as loaded until Graham decides."
+      "notes": "Workbook source file: seedCcdfCopaySchedule.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Monthly dollar co-pay by income group and household size (Table 4), none at or below 100% FPL; not a percent of income. Quote: \"(1) \"Copayment\" means a dollar amount which is deducted by the Department from the standard CC subsidy for ES CC. ... (5) The following clients are not subject to the copayment requirement: (a) clients at or below 100% of the poverty level\" (https://adminrules.utah.gov/public/rule/R986-700/Current%20Rules). Value left as loaded until Graham decides. Source link is now the Utah Office of Administrative Rules page for R986-700; the old adminrules.utah.gov /public/rule/ link returns 404."
     }
   ],
   "origin": [
