@@ -72,6 +72,22 @@
           "quote": "Qualified non-citizens subject to the five year bar may receive State-funded MA (GA-related MA).",
           "quote_sha256": "bad01c1451a8f7999eceef01a846967ea7f72454cebb87db02f52413e3d72cd5",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA MAEH 322.32",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/ma/322_Citizen_Noncitizen/322_3_Alien_Status.htm",
+          "quote": "qualified non-citizen children under age 21 and pregnant women through the postpartum period are exempt from the five-year bar.",
+          "quote_sha256": "a6b927182d9c263f84996f6360409a7737a56926db5afda378e165af9145faf7",
+          "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS OPS Memo 26-09-01, eligible groups list",
+          "role": "explains",
+          "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dhs/documents/docs/publications/oim-pcs-and-ops-memos/ops-26-09-01-changes-for-noncitizen-federally-funded-ma-eligibility-hr1.pdf",
+          "quote": "LPRs (after the five-year bar, unless they meet an exemption)",
+          "quote_sha256": "0edb0e0cc6ce08cc11aa78da9a54c95fd73ca5429eae354d167279afb7c6e8df",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {

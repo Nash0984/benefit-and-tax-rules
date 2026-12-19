@@ -95,6 +95,14 @@
           "quote": "Non-citizens who are subject to the five-year bar may qualify for state-funded cash assistance in the C/04 or U/04 category/PSC if all other conditions of eligibility for TANF are met.",
           "quote_sha256": "a28e45aed21d7da84a21d27bf2a90a71f0111b622f414f1db8c3a33a4df3406a",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "PA DHS PCT-18946-122; 8 U.S.C. 1622(a)",
+          "role": "explains",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/cash/assets/docs/c_275375.pdf",
+          "quote": "PRWORA allows states the option to provide qualified aliens state-funded cash assistance during those first five years.",
+          "quote_sha256": "f79541d77e3e8da5e53a78a1e09c3aa4f2a6982967003c6eeaf9df7d7ed8de00",
+          "retrieved_at": "2026-12-19"
         }
       ],
       "evidence": {

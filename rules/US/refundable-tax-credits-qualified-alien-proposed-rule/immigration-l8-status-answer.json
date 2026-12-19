@@ -83,7 +83,7 @@
                 "ltr"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -175,7 +175,7 @@
                 "cat"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -313,7 +313,7 @@
                 "u"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -359,7 +359,7 @@
                 "hp"
               ]
             },
-            "then": "Y",
+            "then": "U",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -428,7 +428,7 @@
                 "tps"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -451,7 +451,7 @@
                 "daca"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -474,7 +474,7 @@
                 "pasy"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -497,7 +497,7 @@
                 "padj"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -520,7 +520,7 @@
                 "nim"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -543,7 +543,7 @@
                 "none"
               ]
             },
-            "then": "S",
+            "then": "N",
             "legal_basis": [
               {
                 "citation": "91 FR 53812 (Aug. 20, 2026), proposed 26 CFR 1.23-2, 1.24-3, 1.25A-7, 1.32-4",
@@ -661,7 +661,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Verification could not settle these answers; the site answer is kept and the agent note follows. ltr: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. cat: Withholding under INA 241(b)(3) is 1641(b)(5); deferral under the Convention Against Torture is not listed. No source reviewed says how CAT orders are treated. u: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. hp: Parole under a year is outside 1641(b)(4). Afghan and Ukrainian parolees are treated as refugees by other statutes the proposed text does not mention. tps: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. daca: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. pasy: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. padj: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. nim: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. none: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. Verification flags: Proposed only: comments closed October 5, 2026, hearing cancelled October 9, 2026, no final rule found in the Federal Register through December 19, 2026. Applies only to years ending on or after final publication. Site rule text matches the proposal: four credits, line 8 of draft Schedule 3-A, one qualifying spouse is enough on a joint return, T and VAWA not settled. S for ltr, u, tps, daca, pasy, padj, nim and none is not derived from the text. Under 1641(b) those statuses are not listed. Suggest N with a note, or keep S and say 'some hold another status'. The IRS EITC page (Nov. 2026) already tells filers they may have to complete Schedule 3-A for tax year 2026. The form is a draft and the rule is proposed. 8 U.S.C. 1641(b) quotes sit under extra_sources[0]; source_index 'x0' means extra_sources[0]. federalregister.gov did not load through the proxy; govinfo copies used."
+      "notes": "The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: cat S to N, hp Y to U, ltr S to N, u S to N, tps S to N, daca S to N, pasy S to N, padj S to N, nim S to N, none S to N. Agent notes: ltr: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. cat: Withholding under INA 241(b)(3) is 1641(b)(5); deferral under the Convention Against Torture is not listed. No source reviewed says how CAT orders are treated. u: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. hp: Parole under a year is outside 1641(b)(4). Afghan and Ukrainian parolees are treated as refugees by other statutes the proposed text does not mention. tps: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. daca: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. pasy: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. padj: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. nim: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. none: Status alone is not in 8 U.S.C. 1641(b). The law gives N unless the holder also has a listed status. S is defensible only as 'some hold another status'. Verification flags: Proposed only: comments closed October 5, 2026, hearing cancelled October 9, 2026, no final rule found in the Federal Register through December 19, 2026. Applies only to years ending on or after final publication. Site rule text matches the proposal: four credits, line 8 of draft Schedule 3-A, one qualifying spouse is enough on a joint return, T and VAWA not settled. S for ltr, u, tps, daca, pasy, padj, nim and none is not derived from the text. Under 1641(b) those statuses are not listed. Suggest N with a note, or keep S and say 'some hold another status'. The IRS EITC page (Nov. 2026) already tells filers they may have to complete Schedule 3-A for tax year 2026. The form is a draft and the rule is proposed. 8 U.S.C. 1641(b) quotes sit under extra_sources[0]; source_index 'x0' means extra_sources[0]. federalregister.gov did not load through the proxy; govinfo copies used."
     }
   ],
   "tests": [],
