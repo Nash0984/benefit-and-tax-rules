@@ -1,0 +1,1744 @@
+{
+ "group": "fedB",
+ "note": "source_index and extra_index in answers point to sources[] or extra_sources[]; quote_index points to quotes[] of that source.",
+ "programs": {
+  "liheap": {
+   "sources": [
+    {
+     "label": "63 FR 41658",
+     "url": "https://www.federalregister.gov/citation/63-FR-41658",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedB/fr63_41658.txt",
+     "citation": "63 FR 41658 (Aug. 4, 1998), HHS notice, PRWORA \"Federal public benefit\"",
+     "role": "sets",
+     "quotes": [
+      "According to section 401 of PRWORA, aliens who are not ``qualified aliens'' are not eligible for any ``Federal public benefit,'' unless the ``Federal public benefit'' falls within a specified exception.",
+      "The HHS programs that provide ``Federal public benefits'' and are not otherwise excluded from the definition by the exceptions provided in section 401(b) are:",
+      "Low Income Home Energy Assistance Program (LIHEAP)"
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-1998-08-04/html/98-20491.htm",
+     "note": "Live fetch returned the Federal Register access-challenge page (no document text). Text taken from govinfo.gov copy of the same Federal Register document. The notice is a notice with comment period issued by HHS, Aug. 4, 1998. It lists LIHEAP as a Federal public benefit, so a person who is not a qualified alien is barred."
+    },
+    {
+     "label": "8 U.S.C. 1641(c)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1641",
+     "doc_file": "docs/fedB/usc1641.txt",
+     "citation": "8 U.S.C. 1641(b), (c)",
+     "role": "sets",
+     "quotes": [
+      "the term “qualified alien” means an alien who, at the time the alien applies for, receives, or attempts to receive a Federal public benefit, is—",
+      "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [8 U.S.C. 1101 et seq.],",
+      "an alien who is granted asylum under section 208 of such Act [8 U.S.C. 1158],",
+      "a refugee who is admitted to the United States under section 207 of such Act [8 U.S.C. 1157],",
+      "an alien who is paroled into the United States under section 212(d)(5) of such Act [8 U.S.C. 1182(d)(5)] for a period of at least 1 year,",
+      "an alien whose deportation is being withheld under section 243(h) of such Act [8 U.S.C. 1253] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [8 U.S.C. 1231(b)(3)] (as amended by section 305(a) of division C of Public Law 104–208),",
+      "an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [8 U.S.C. 1153(a)(7)] as in effect prior to April 1, 1980,",
+      "an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980), or",
+      "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title.",
+      "has been approved or has a petition pending which sets forth a prima facie case for—",
+      "but only if (in the opinion of the agency providing such benefits) there is a substantial connection between such battery or cruelty and the need for the benefits to be provided; and",
+      "an alien who has been granted nonimmigrant status under section 101(a)(15)(T) of the Immigration and Nationality Act (8 U.S.C. 1101(a)(15)(T)) or who has a pending application that sets forth a prima facie case for eligibility for such nonimmigrant status."
+     ],
+     "replacement_url": null,
+     "note": "Subsection (b)(8) now lists Compact of Free Association residents as qualified aliens (added by Pub. L. 118-42)."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "8 U.S.C. 1611(a)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1611",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1611",
+     "doc_file": "docs/fedB/usc1611.txt",
+     "citation": "8 U.S.C. 1611(a)",
+     "role": "sets",
+     "quotes": [
+      "an alien who is not a qualified alien (as defined in section 1641 of this title) is not eligible for any Federal public benefit"
+     ],
+     "replacement_url": null,
+     "note": "Added because the bar on non-qualified aliens is in this section."
+    },
+    {
+     "label": "22 U.S.C. 7105(b)(1)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "doc_file": "docs/fedB/usc7105.txt",
+     "citation": "22 U.S.C. 7105(b)(1)(A)",
+     "role": "sets",
+     "quotes": [
+      "an alien who is a victim of a severe form of trafficking in persons, or an alien classified as a nonimmigrant under section 1101(a)(15)(T)(ii) of title 8, shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8."
+     ],
+     "replacement_url": null,
+     "note": "Trafficking survivors get refugee-level access to federal programs."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Green card holder.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it. Lawful temporary residents (8 U.S.C. 1255a) are not listed.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Withholding of removal under INA 241(b)(3) is a qualified alien.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 5
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Qualified only if parole lasts at least 1 year.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 4
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Cuban or Haitian entrant, 1641(b)(7).",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 7
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "COFA residents are qualified aliens under 1641(b)(8).",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 8
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "T status or a prima facie T application is a qualified alien under 1641(c)(4). 22 U.S.C. 7105 also treats certified survivors like refugees.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 11
+    },
+    "vawa": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Qualified only with an approved or prima facie petition and, in the agency opinion, a substantial connection to the need (1641(c)). So S.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 9
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Special immigrant green card holder is an LPR.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Qualified as a parolee of 1 year or more. The Afghan and Ukrainian refugee-treatment statutes (Pub. L. 117-43, 117-128) were not retrieved.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 4
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Amerasian green card holder is an LPR.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 6
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not one of the groups in 8 U.S.C. 1641(b) or (c), so 1611(a) bars it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    }
+   },
+   "flags": [
+    "federalregister.gov returned an access-challenge page. The 1998 notice was read at govinfo.gov (98-20491).",
+    "The 1998 HHS notice is a notice with comment period. It lists LIHEAP as a Federal public benefit. No later HHS document was checked for a change to that list.",
+    "The Afghan and Ukrainian parolee statutes (Pub. L. 117-43 sec. 2502, Pub. L. 117-128 sec. 401) were not retrieved. The hp answer rests on the 1-year parole path.",
+    "LIHEAP is a household benefit. A household with an eligible member can qualify even when another member is barred. Not tested here."
+   ]
+  },
+  "mcd": {
+   "sources": [
+    {
+     "label": "8 U.S.C. 1255a(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+     "doc_file": "docs/fedB/usc1255a.txt",
+     "citation": "8 U.S.C. 1255a(h)(1), (3)",
+     "role": "sets",
+     "quotes": [
+      "During the five-year period beginning on the date an alien was granted lawful temporary resident status under subsection (a), and notwithstanding any other provision of law— (A) except as provided in paragraphs (2) and (3), the alien is not eligible for— (i) any program of financial assistance furnished under Federal law (whether through grant, loan, guarantee, or otherwise) on the basis of financial need, as such programs are identified by the Attorney General in consultation with other appropriate heads of the various departments and agencies of Government (but in any event including the State program of assistance under part A of title IV of the Social Security Act [42 U.S.C. 601 et seq.]), (ii) medical assistance under a State plan approved under title XIX of the Social Security Act [42 U.S.C. 1396 et seq.], and",
+      "are only eligible for such assistance with respect to— (I) emergency services (as defined for purposes of section 1916(a)(2)(D) of the Social Security Act [42 U.S.C. 1396o(a)(2)(D)]), and (II) services described in section 1916(a)(2)(B) of such Act (relating to service for pregnant women).",
+      "The restrictions of clause (i) shall not apply to aliens who are described in paragraph (2) or who are under 18 years of age."
+     ],
+     "replacement_url": null,
+     "note": "Statute text through Pub. L. 119-162 on Cornell. It limits lawful temporary residents to emergency and pregnancy services, with no limit for under 18."
+    },
+    {
+     "label": "CMS SHO 26-001",
+     "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+     "http_status": 403,
+     "ok": false,
+     "final_url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+     "doc_file": "docs/fedB/sho26001_excerpt.txt",
+     "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+     "role": "explains",
+     "quotes": [
+      "Given these changes, beginning October 1, 2026, with limited exceptions, FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP- eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking) unless they have another immigration status or category that meets the definition of an FFP-eligible noncitizen.",
+      "and we refer to LPRs, Cuban/Haitian entrants, and COFA migrants, as described in section 1903(v)(5)(B)(ii)-(iv) of the Act, as “FFP-eligible noncitizens.”",
+      "In accordance with PRWORA, many qualified noncitizens are subject to a five-year waiting period before becoming eligible for full Medicaid or CHIP coverage, but some noncitizens (e.g., refugees and asylees) are exempted from the five-year waiting period."
+     ],
+     "replacement_url": null,
+     "note": "medicaid.gov returned 403 Access Denied to live fetch (https and http). Quotes come from the search-engine excerpt of this exact agency URL, saved in sho26001_excerpt.txt. Letter dated April 8, 2026, issued by CMS. Not confirmed against the full PDF."
+    },
+    {
+     "label": "Neighborhood House v. HHS",
+     "url": "https://www.courtlistener.com/docket/74699899/neighborhood-house-v-united-states-department-of-health-and-human-services/",
+     "http_status": 403,
+     "ok": false,
+     "final_url": "https://www.courtlistener.com/docket/74699899/neighborhood-house-v-united-states-department-of-health-and-human-services/",
+     "doc_file": "docs/fedB/nbh28.txt",
+     "citation": "Neighborhood House v. HHS, No. 2:26-cv-03006-TSZ (W.D. Wash. Sept. 30, 2026), Dkt. 28",
+     "role": "sets",
+     "quotes": [
+      "(2) Pending further order of the Court, defendants HHS and Secretary Kennedy and all of their respective officers, agents, servants, employees, and attorneys are hereby preliminarily ENJOINED from (a) enforcing, implementing, or otherwise giving effect to the SHO Letter and the State Implementation Tool as to all qualified noncitizen SSI recipients in the State of Washington, and/or (b) terminating Medicaid healthcare funding for any qualified noncitizen SSI recipients in the State of Washington."
+     ],
+     "replacement_url": "https://storage.courtlistener.com/recap/gov.uscourts.wawd.367569/gov.uscourts.wawd.367569.28.0.pdf",
+     "note": "Docket page returned 403. The order itself (Dkt. 28, 24 pages) downloaded from storage.courtlistener.com. Preliminary injunction dated Sept. 30, 2026, Judge Zilly. It covers qualified noncitizen SSI recipients in Washington only. A CMS memo (cms.gov HPMS) states the same injunction. A search excerpt of the docket shows a notice of appeal filed Nov. 27, 2026, not confirmed on a live page."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "42 U.S.C. 1396b(v)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+     "doc_file": "docs/fedB/usc1396b.txt",
+     "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+     "role": "sets",
+     "quotes": [
+      "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+      "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+      "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8."
+     ],
+     "replacement_url": null,
+     "note": "Added section. Paragraph (5) was added by Pub. L. 119-21 sec. 71109."
+    },
+    {
+     "label": "8 U.S.C. 1613",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1613",
+     "doc_file": "docs/fedB/usc1613.txt",
+     "citation": "8 U.S.C. 1613(a), (b)",
+     "role": "sets",
+     "quotes": [
+      "an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years",
+      "An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [8 U.S.C. 1157].",
+      "An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980.",
+      "An alien admitted to the United States as an Amerasian immigrant",
+      "Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title."
+     ],
+     "replacement_url": null,
+     "note": "Added section. The 5-year bar is not changed by section 71109."
+    },
+    {
+     "label": "42 CFR 435.406",
+     "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-C/part-435/subpart-E/section-435.406",
+     "http_status": null,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol4/xml/CFR-2025-title42-vol4.xml",
+     "doc_file": "docs/fedB/cfr_42_435_406.txt",
+     "citation": "42 CFR 435.406(a)(2), (b)",
+     "role": "implements",
+     "quotes": [
+      "(ii) The eligibility of qualified noncitizens who are subject to the 5-year bar in 8 U.S.C. 1613 is limited to the benefits described in paragraph (b) of this section."
+     ],
+     "replacement_url": null,
+     "note": "eCFR page is behind an access challenge, so the text is from the govinfo CFR 2025 edition (revised Oct. 1, 2025). It predates the Oct. 1, 2026 limit in section 1903(v)(5)."
+    },
+    {
+     "label": "45 CFR 155.20",
+     "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-A/section-155.20",
+     "http_status": null,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/xml/CFR-2025-title45-vol2.xml",
+     "doc_file": "docs/fedB/cfr_45_155_20.txt",
+     "citation": "45 CFR 155.20 \"lawfully present\" (14)",
+     "role": "sets",
+     "quotes": [
+      "An individual with deferred action under the Department of Homeland Security's Deferred Action for Childhood Arrivals process, as described at 8 CFR 236.22, shall not be considered to be lawfully present as described in any of the above categories in paragraphs (1) through (13) of this definition."
+     ],
+     "replacement_url": null,
+     "note": "Used for DACA only. Whether Medicaid and CHIP adopt this exclusion through 42 CFR 435.4 and 457.320 was not checked."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "W",
+     "verdict": "supported",
+     "note": "LPRs entering on or after Aug. 22, 1996 face the 5-year bar. LPRs who entered earlier, or who were refugees, asylees or entrants first, are exempt. Rule is not changed by sec. 71109.",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 0
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Exempt from the 5-year bar as a former refugee or asylee, and an LPR meets sec. 1903(v)(5). Exemption passes to the LPR through the SHO.",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 1
+    },
+    "ltr": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Limited to emergency and pregnancy services, none limit under 18. Since Oct. 1, 2026 only emergency and CHIPRA 214 coverage draws federal funds, so S.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ref": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Since Oct. 1, 2026 no federal funds for full coverage unless an exception applies: emergency care, CHIPRA 214 children and pregnant people, or the Washington SSI injunction. So S.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "asy": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Since Oct. 1, 2026 no federal funds for full coverage unless an exception applies: emergency care, CHIPRA 214 children and pregnant people, or the Washington SSI injunction. So S.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "wh": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "cat": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "par": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Since Oct. 1, 2026 no federal funds for full coverage unless an exception applies: emergency care, CHIPRA 214 children and pregnant people, or the Washington SSI injunction. So S.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Cuban and Haitian entrants are exempt from the bar and are FFP-eligible under 1903(v)(5)(B)(iii).",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 2
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "COFA residents are exempt from the bar and FFP-eligible under 1903(v)(5)(B)(iv).",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 4
+    },
+    "t": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Since Oct. 1, 2026 no federal funds for full coverage unless an exception applies: emergency care, CHIPRA 214 children and pregnant people, or the Washington SSI injunction. So S.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "vawa": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "u": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "unclear",
+     "note": "Green card holder, so FFP-eligible. Exemption from the 5-year bar comes from separate statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) that were not retrieved.",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 0
+    },
+    "hp": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Since Oct. 1, 2026 no federal funds for full coverage unless an exception applies: emergency care, CHIPRA 214 children and pregnant people, or the Washington SSI injunction. So S.",
+     "source_index": 1,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Amerasian immigrants are exempt from the bar and hold green cards.",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 3
+    },
+    "ce": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "tps": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "DACA recipients are excluded from lawfully present. Not an FFP-eligible group. Emergency Medicaid is a separate column.",
+     "source_index": null,
+     "extra_index": 3,
+     "quote_index": 0
+    },
+    "pasy": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "padj": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "nim": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Not an FFP-eligible group. Coverage only through the CHIPRA 214 option for lawfully residing children and pregnant people (1903(v)(4)), emergency care, or state funds. So S.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 1
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "No lawful status. Only emergency Medicaid, shown in its own column.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 2
+    }
+   },
+   "flags": [
+    "medicaid.gov blocked live fetch of SHO 26-001 (403). The SHO quotes come from a search excerpt, not a live page. Statute 42 U.S.C. 1396b(v)(5) confirms the Oct. 1, 2026 groups.",
+    "The Washington injunction covers only qualified noncitizen SSI recipients in Washington. The input says \"qualified noncitizens on SSI in Washington\", which matches. A notice of appeal (Nov. 27, 2026) shows in a search excerpt of the docket, not confirmed live.",
+    "The input source 8 U.S.C. 1255a(h) concerns lawful temporary residents only. The groups for Oct. 1, 2026 are in 42 U.S.C. 1396b(v)(5), added as an extra source.",
+    "Afghan and Ukrainian parolees (hp), SIVs and certified trafficking survivors rely on separate refugee-treatment statutes. Not retrieved except 22 U.S.C. 7105 text, which does not override 1903(v)(5)."
+   ]
+  },
+  "emc": {
+   "sources": [
+    {
+     "label": "CMS SHO 26-001",
+     "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+     "http_status": 403,
+     "ok": false,
+     "final_url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+     "doc_file": "docs/fedB/sho26001_excerpt.txt",
+     "citation": "CMS SHO #26-001",
+     "role": "explains",
+     "quotes": [
+      "Given these changes, beginning October 1, 2026, with limited exceptions, FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP- eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking) unless they have another immigration status or category that meets the definition of an FFP-eligible noncitizen."
+     ],
+     "replacement_url": null,
+     "note": "medicaid.gov returned 403. Same excerpt as for mcd. The excerpt does not include the emergency Medicaid exception sentence, so the statute carries that point."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "42 U.S.C. 1396b(v)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+     "doc_file": "docs/fedB/usc1396b.txt",
+     "citation": "42 U.S.C. 1396b(v)(2), (4), (5)",
+     "role": "sets",
+     "quotes": [
+      "(2) Payment shall be made under this section for care and services that are furnished to an alien described in paragraph (1) only if— (A) such care and services are necessary for the treatment of an emergency medical condition of the alien,",
+      "(4) (A) A State may elect (in a plan amendment under this subchapter) to provide medical assistance under this subchapter, notwithstanding sections 1611(a), 1612(b), 1613, and 1631 of title 8, to children and pregnant women who are lawfully residing in the United States",
+      "(5) Notwithstanding the preceding paragraphs of this subsection, beginning on October 1, 2026, except as provided in paragraphs (2) and (4), in no event shall payment be made to a State under this section for medical assistance furnished to an individual unless such individual is— (A) a resident of 1 of the 50 States, the District of Columbia, or a territory of the United States; and (B) either— (i) a citizen or national of the United States; (ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (iii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or (iv) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8."
+     ],
+     "replacement_url": null,
+     "note": "Added section. Paragraph (5) was added by Pub. L. 119-21 sec. 71109."
+    },
+    {
+     "label": "42 U.S.C. 1396d (FMAP for emergency care)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1396d",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/42/1396d",
+     "doc_file": "docs/fedB/usc1396d.txt",
+     "citation": "42 U.S.C. 1396d(b), final paragraph",
+     "role": "sets",
+     "quotes": [
+      "beginning on October 1, 2026, the Federal medical assistance percentage for payments for care and services described in paragraph (2) of subsection [11] 1396b(v) of this title furnished to an alien described in paragraph (1) of such subsection [11] shall not exceed the Federal medical assistance percentage determined under subsection (b) for such State."
+     ],
+     "replacement_url": null,
+     "note": "Federal share for emergency care to non-LPR aliens is capped at the regular rate from Oct. 1, 2026, which removes the expansion rate."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "A green card holder has full coverage rules. Emergency care is also payable. No status test.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "A green card holder has full coverage rules. Emergency care is also payable. No status test.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "A green card holder has full coverage rules. Emergency care is also payable. No status test.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "A green card holder has full coverage rules. Emergency care is also payable. No status test.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "pasy": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "padj": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "nim": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    },
+    "none": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Emergency care is payable for any alien described in 1903(v)(1) if the person meets state eligibility otherwise. Status does not change it.",
+     "source_index": null,
+     "extra_index": 0,
+     "quote_index": 0
+    }
+   },
+   "flags": [
+    "The 1903(v)(2) text requires that the person meets all other state eligibility rules except aid receipt and a transplant limit. Y means no status test, not automatic enrollment.",
+    "medicaid.gov blocked live fetch of the SHO. Statute used instead.",
+    "The input says the federal share is lowered for some adults. The statute caps it at the regular rate (no expansion rate). The SHO phrase on which adults was not seen."
+   ]
+  },
+  "mcr": {
+   "sources": [
+    {
+     "label": "42 U.S.C. 1395mmm",
+     "url": "https://uscode.house.gov/us/usc/t42/s1395mmm",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t42/s1395mmm/",
+     "doc_file": "docs/fedB/usc1395mmm.txt",
+     "citation": "42 U.S.C. 1395mmm(a), (b)",
+     "role": "sets",
+     "quotes": [
+      "an individual may be entitled to, or enrolled for, benefits under this subchapter only if the individual is",
+      "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act;",
+      "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+      "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8.",
+      "subsection (a) shall apply beginning on the date that is 18 months after July 4, 2025."
+     ],
+     "replacement_url": null,
+     "note": "Statute current through Pub. L. 119-162."
+    },
+    {
+     "label": "SSA notice, November 10, 2026",
+     "url": "https://www.ssa.gov/news/en/advocates/2026-11-10.html",
+     "http_status": 403,
+     "ok": false,
+     "final_url": "https://www.ssa.gov/news/en/advocates/2026-11-10.html",
+     "doc_file": null,
+     "citation": "SSA advocate notice (Nov. 10, 2026)",
+     "role": "explains",
+     "quotes": [],
+     "replacement_url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+     "note": "ssa.gov returned 403 Access Denied. The notice was not read. The replacement agency documents are the CMS job aid (Nov. 2026) and Medicare.gov notice 12238, both saved and quoted under extra_sources."
+    },
+    {
+     "label": "42 CFR 406.20",
+     "url": "https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-B/part-406/subpart-B/section-406.20",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedB/cfr_42_406_20.txt",
+     "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+     "role": "sets",
+     "quotes": [
+      "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;"
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+     "note": "eCFR returned an access-challenge page. Text read from the govinfo CFR 2025 edition (Oct. 1, 2025). The section names only citizens and green card holders, as the input says."
+    },
+    {
+     "label": "CMS final rule, November 9, 2026 (91 FR 70992)",
+     "url": "https://www.federalregister.gov/d/2026-22743",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedB/fr2026_22743_issue.txt",
+     "citation": "91 FR 70992 (Nov. 9, 2026), CMS-1848-F",
+     "role": "implements",
+     "quotes": [
+      "DATES: These regulations are effective on January 1, 2027.",
+      "(2) Is a resident of the United States and, effective July 4, 2025, is-- (i) A citizen or national of the United States; (ii) An alien lawfully admitted for permanent residence under the Immigration and Nationality Act who has continuously resided in the United States for 5 years immediately preceding the first month in which they meet all other requirements for entitlement to hospital insurance; (iii) An alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980; or (iv) An individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in 8 U.S.C. 1612(b)(2)(G).",
+      "Individuals who do not meet these criteria and who were enrolled in Medicare on or before July 4, 2025, will have their coverage terminated effective February 1, 2027, which is the date that is 18 months after enactment of the WFTC legislation (July 4, 2025)."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm",
+     "note": "Federal Register page returned an access-challenge page. Full document read at govinfo.gov. Issued by CMS (HHS). Effective Jan. 1, 2027. The 4.6 MB govinfo file is the whole Part II document; quotes are from it."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "CMS job aid, New Medicare Eligibility Rules for Non-Citizens (Nov. 2026)",
+     "url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.cms.gov/files/document/medicare-eligibility-rules-non-citizens.pdf",
+     "doc_file": "docs/fedB/cmsjob.txt",
+     "citation": "CMS job aid, Nov. 2026",
+     "role": "explains",
+     "quotes": [
+      "To be eligible for Medicare, a person must be: • A U.S. citizen or U.S. national • A lawful permanent resident (green card holder) • A Cuban-Haitian entrant • Lawfully living in the U.S. under the Compacts of Free Association",
+      "or their Medicare coverage will end February 1, 2027"
+     ],
+     "replacement_url": null,
+     "note": "Replacement for the blocked SSA notice. Issued by CMS, November 2026."
+    },
+    {
+     "label": "Medicare.gov notice 12238 (CMS disenrollment warning)",
+     "url": "https://www.medicare.gov/publications/12238-cms-disenrollment-warning-notice.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.medicare.gov/publications/12238-cms-disenrollment-warning-notice.pdf",
+     "doc_file": "docs/fedB/medicare12238.txt",
+     "citation": "CMS Product No. 12238 (Dec. 2026)",
+     "role": "explains",
+     "quotes": [
+      "If you don’t confirm your eligibility status, your Medicare coverage will end February 1, 2027."
+     ],
+     "replacement_url": null,
+     "note": "Notice issued by CMS."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "ref": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "asy": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "wh": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "par": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "che": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Named in 1395mmm(a). Current 406.20(b)(2) lists only citizens and green card holders, so S until the final rule takes effect Jan. 1, 2027, then Y.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "cofa": {
+     "site": "S",
+     "verdict": "supported",
+     "note": "Named in 1395mmm(a). Current 406.20(b)(2) lists only citizens and green card holders, so S until the final rule takes effect Jan. 1, 2027, then Y.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "t": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "vawa": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "hp": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Green card holder meets 1395mmm(a)(2). Buy-in without work credits needs 5 years of residence under 406.20(b)(2).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ce": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in the four groups of 1395mmm(a). Already-enrolled people lose coverage Feb. 1, 2027.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    }
+   },
+   "flags": [
+    "ssa.gov returned 403. The Feb. 1, 2027 date is confirmed in the CMS final rule (91 FR 70992) and CMS notices instead.",
+    "The statute sets the cutoff at 18 months after July 4, 2025, which is Jan. 4, 2027. The final rule and CMS notices state Feb. 1, 2027 for people already enrolled.",
+    "Input claim that 406.20 names only citizens and green card holders until Jan. 1, 2027 matches the Oct. 2025 CFR. The final rule rewrites (b)(2) to add entrants and COFA residents, effective Jan. 1, 2027.",
+    "The final rule text of 406.20(b)(2)(ii) also says \"effective July 4, 2025\" in the lead-in. It applies the 5-year residence test to green card holders buying in."
+   ],
+   "effective": [
+    {
+     "from": "2027-01-01",
+     "statuses": [
+      "che",
+      "cofa"
+     ],
+     "answer": "Y",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 0,
+     "note": "Final rule effective Jan. 1, 2027 adds entrants and COFA residents to 406.20(b)(2). Quote shows the effective date and the revised text is in the same source."
+    }
+   ]
+  },
+  "ptc": {
+   "sources": [
+    {
+     "label": "CMS section 71302 FAQ",
+     "url": "https://www.cms.gov/files/document/wftca-section-71302-faq-final.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.cms.gov/files/document/wftca-section-71302-faq-final.pdf",
+     "doc_file": "docs/fedB/cms71302.txt",
+     "citation": "CMS CCIIO guidance (Dec. 22, 2025)",
+     "role": "explains",
+     "quotes": [
+      "Because Section 71302 of the WFTCA removes 26 U.S.C. 36B(c)(1) subparagraph (B), individuals who are ineligible for Medicaid due to immigration status and have income below 100 percent of the FPL are no longer allowed PTC.",
+      "Section 71302 is effective for taxable years beginning after December 31, 2025"
+     ],
+     "replacement_url": null,
+     "note": "Released Dec. 22, 2025 by CMS."
+    },
+    {
+     "label": "CMS 2027 guidance",
+     "url": "https://www.cms.gov/files/document/guidance-noncitizen-eligibility-aptc-csr-plan-year-2027.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.cms.gov/files/document/guidance-noncitizen-eligibility-aptc-csr-plan-year-2027.pdf",
+     "doc_file": "docs/fedB/cms2027.txt",
+     "citation": "CMS CCIIO guidance (Oct. 5, 2026)",
+     "role": "explains",
+     "quotes": [
+      "Beginning in plan year 2027, eligibility for financial assistance (i.e., APTC and CSRs) is allowed only for the coverage of U.S. citizens, U.S. nationals, and eligible noncitizens.",
+      "noncitizens” are a defined subset of “lawfully present” 4 noncitizens and must be one of the following: • Lawful Permanent Residents (i.e., LPRs, or “green card holders”) • Cuban or Haitian Entrants • Individuals lawfully residing under a Compact of Free Association (i.e., COFA migrants)",
+      "Effective for taxable years beginning after December 31, 2026, a lawfully present individual must be an “eligible alien”"
+     ],
+     "replacement_url": null,
+     "note": "Released Oct. 5, 2026 by CMS."
+    },
+    {
+     "label": "26 U.S.C. 36B",
+     "url": "https://uscode.house.gov/us/usc/t26/s36B",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t26/s36B/",
+     "doc_file": "docs/fedB/usc36b.txt",
+     "citation": "26 U.S.C. 36B(e)(2)",
+     "role": "sets",
+     "quotes": [
+      "shall be treated as an eligible alien if such individual is, and is reasonably expected to be for the entire period of enrollment for which the credit under this section is being claimed",
+      "an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act (8 U.S.C. 1101 et seq.),",
+      "an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96–422); or",
+      "an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (8 U.S.C. 1612(b)(2)(G)).",
+      "an individual shall be treated as lawfully present only if the individual is"
+     ],
+     "replacement_url": null,
+     "note": "Eligible-alien test added by Pub. L. 119-21 sec. 71301, for taxable years after Dec. 31, 2026. House.gov text shows it in the amendment notes."
+    },
+    {
+     "label": "45 CFR 155.20",
+     "url": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-B/part-155/subpart-A/section-155.20",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedB/cfr_45_155_20.txt",
+     "citation": "45 CFR 155.20 \"lawfully present\" (Oct. 1, 2025 edition)",
+     "role": "sets",
+     "quotes": [
+      "(1) Is a qualified noncitizen as defined at 42 CFR 435.4;",
+      "(2) Is in a valid nonimmigrant status, as defined in 8 U.S.C. 1101(a)(15) or otherwise under the immigration laws (as defined in 8 U.S.C. 1101(a)(17));",
+      "(3) Is paroled into the United States in accordance with 8 U.S.C. 1182(d)(5) for less than 1 year, except for a noncitizen paroled for prosecution, for deferred inspection or pending removal proceedings;",
+      "(4) Is granted temporary resident status in accordance with 8 U.S.C. 1160 or 1255a;",
+      "(5) Is granted Temporary Protected Status (TPS) in accordance with 8 U.S.C. 1254a;",
+      "(6) Is granted employment authorization under 8 CFR 274a.12(c);",
+      "(9) Is granted deferred action;",
+      "(10) Has a pending application for adjustment of status;",
+      "(11)(i) Has a pending application for asylum under 8 U.S.C. 1158, for withholding of removal under 8 U.S.C. 1231(b)(3)(A), or for protection under the regulations implementing the Convention Against Torture; and (ii) Is under the age of 14;",
+      "(12) Has been granted withholding of removal under the regulations implementing the Convention Against Torture;",
+      "An individual with deferred action under the Department of Homeland Security's Deferred Action for Childhood Arrivals process, as described at 8 CFR 236.22, shall not be considered to be lawfully present as described in any of the above categories in paragraphs (1) through (13) of this definition."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/CFR-2025-title45-vol2/xml/CFR-2025-title45-vol2.xml",
+     "note": "eCFR returned an access-challenge page. Text from govinfo CFR 2025 edition (title 45 vol. 2, revised Oct. 1, 2025). Definition shows DACA excluded in (14)."
+    },
+    {
+     "label": "90 FR 27074",
+     "url": "https://www.federalregister.gov/documents/2025/06/25/2025-11606/patient-protection-and-affordable-care-act-marketplace-integrity-and-affordability",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedB/fr2025_11606.txt",
+     "citation": "90 FR 27074 (June 25, 2025), CMS-9884-F",
+     "role": "implements",
+     "quotes": [
+      "Effective Date: These regulations are effective on August 25, 2025.",
+      "by once again excluding ``Deferred Action for Childhood Arrivals'' (DACA) recipients from the definition of ``lawfully present'' that is used to determine eligibility to enroll in a QHP through an Exchange, for PTC, APTC, and CSRs, and for a BHP in States that elect to operate a BHP."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2025-06-25/html/2025-11606.htm",
+     "note": "Federal Register page returned an access-challenge page. Read at govinfo.gov. Issued by CMS."
+    }
+   ],
+   "extra_sources": [],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Eligible alien under 36B(e)(2)(B)(i). Credit allowed in 2026 and after.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Eligible alien under 36B(e)(2)(B)(i). Credit allowed in 2026 and after.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ltr": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "ref": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "asy": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "wh": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "cat": {
+     "site": "E",
+     "verdict": "unclear",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302). Covers CAT withholding only. Deferral of removal under CAT is not named in the definition.",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 9
+    },
+    "par": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Eligible alien under 36B(e)(2)(B)(ii).",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Eligible alien under 36B(e)(2)(B)(iii).",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "t": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "vawa": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "u": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Eligible alien under 36B(e)(2)(B)(i). Credit allowed in 2026 and after.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "hp": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302). Counts as lawfully present on parole under 1 year, or as qualified on parole of 1 year or more.",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Eligible alien under 36B(e)(2)(B)(i). Credit allowed in 2026 and after.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ce": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "tps": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 4
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "DACA recipients are excluded from lawfully present from Aug. 25, 2025 (90 FR 27074).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 10
+    },
+    "pasy": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302). Counts only with a work permit (274a.12(c)) or under age 14, as 155.20(11) and (6) set.",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 5
+    },
+    "padj": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 7
+    },
+    "nim": {
+     "site": "E",
+     "verdict": "supported",
+     "note": "Lawfully present in 2026 only; from 2027 credit needs LPR, entrant or COFA status. In 2026 income under 100% of poverty and Medicaid-barred loses the credit (71302).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not lawfully present, no credit.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 4
+    }
+   },
+   "flags": [
+    "federalregister.gov and ecfr.gov returned access-challenge pages. 90 FR 27074 and 45 CFR 155.20 were read at govinfo.gov.",
+    "The 45 CFR 155.20 text is the Oct. 1, 2025 edition. Check for later amendments, for example from the 2027 payment notice (91 FR 29526), which was not read.",
+    "cat (E): the definition lists withholding of removal under the CAT regulations, not deferral of removal. The site groups both under \"Protection under CAT\".",
+    "pasy (E): lawfully present only with a work permit or under age 14. The E answer is true for those people only.",
+    "E answers also depend on income: in 2026 a lawfully present person under 100% of poverty who is Medicaid-barred gets no credit."
+   ]
+  },
+  "hud": {
+   "sources": [
+    {
+     "label": "42 U.S.C. 1436a",
+     "url": "https://uscode.house.gov/us/usc/t42/s1436a",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t42/s1436a/",
+     "doc_file": "docs/fedB/usc1436a.txt",
+     "citation": "42 U.S.C. 1436a(a)",
+     "role": "sets",
+     "quotes": [
+      "the applicable Secretary may not make financial assistance available for the benefit of any alien unless that alien is a resident of the United States and is",
+      "(1) an alien lawfully admitted for permanent residence as an immigrant as defined by section 1101(a)(15) and (20) of title 8",
+      "(3) an alien who is lawfully present in the United States pursuant to an admission under section 1157 of title 8 or pursuant to the granting of asylum (which has not been terminated) under section 1158 of title 8;",
+      "(4) an alien who is lawfully present in the United States as a result of an exercise of discretion by the Attorney General for emergent reasons or reasons deemed strictly in the public interest pursuant to section 1182(d)(5) of title 8;",
+      "(5) an alien who is lawfully present in the United States as a result of the Attorney General’s withholding deportation pursuant to section 1231(b)(3) of title 8;",
+      "(6) an alien lawfully admitted for temporary or permanent residence under section 1255a of title 8; or",
+      "(7) an alien who is lawfully resident in the United States and its territories and possessions under section 141 of the Compacts of Free Association"
+     ],
+     "replacement_url": null,
+     "note": "Section 214 of the Housing and Community Development Act of 1980. Parole in (4) has no 1-year minimum."
+    },
+    {
+     "label": "91 FR 72978",
+     "url": "https://www.federalregister.gov/documents/2026/11/12/2026-23003/housing-and-community-development-act-of-1980-verification-of-eligible-status",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedB/fr2026_23003.txt",
+     "citation": "91 FR 72978 (Nov. 12, 2026), HUD final rule",
+     "role": "implements",
+     "quotes": [
+      "SUMMARY: This final rule revises HUD's Section 214 regulations to require the verification of U.S. citizenship or the eligible immigration status of all applicants and recipients of assistance under a covered program regardless of age.",
+      "The rule will also make prorated assistance a temporary condition pending verification of eligible status of all family members",
+      "DATES: Effective date: December 14, 2026."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2026-11-12/html/2026-23003.htm",
+     "note": "Federal Register page returned an access-challenge page. Read at govinfo.gov. Issued by HUD. Effective date Dec. 14, 2026 as stated, postponed by court order Dec. 11, 2026 (see extra source)."
+    },
+    {
+     "label": "HUD owner letter, January 2026",
+     "url": "https://www.hud.gov/sites/dfiles/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.hud.gov/sites/default/files/Housing/documents/Owner-Agent-Letter-Citizenship-Immigration-Status-Verification-Jan-2026.docx.pdf",
+     "doc_file": "docs/fedB/hud_letter.txt",
+     "citation": "HUD Office of Multifamily Housing letter to owners/agents (Jan. 12, 2026), Appendix A",
+     "role": "explains",
+     "quotes": [
+      "Eligibility for federal housing assistance is limited to U.S. citizens and noncitizens who have eligible immigration status.",
+      "Appendix A provides a crosswalk of SAVE responses and eligibility for HUD assistance under Section 214.",
+      "Cuban/Haitian Entrant",
+      "Conditional Entrant – Employment Authorized Indefinitely",
+      "No Status – Granted Withholding of Removal – Employment Authorized Indefinitely",
+      "Violence Against Women Act (VAWA) – Self-Petitioner – Temporary Employment Authorized",
+      "Temporary Resident – Temporary Employment Authorized",
+      "Temporary Protected Status (TPS) – Employment Authorized",
+      "Application Pending (Form I-589 Asylum)",
+      "Application Pending (Form I-485 Adjustment of Status)",
+      "Deferred Action for Childhood Arrivals (DACA)",
+      "Non-Immigrant – Temporary Employment Authorized",
+      "No Status Temporary Employment Authorized"
+     ],
+     "replacement_url": null,
+     "note": "Letter dated Jan. 12, 2026, signed by the Deputy Assistant Secretary, Office of Multifamily Housing, HUD. It covers Section 8 PBRA. The crosswalk is a two-column table; the text extract does not show which side of the row break each entry sits on, so the column of the withholding, VAWA and temporary resident rows is read from layout, not from words. Only the page-5 list carries the \"Eligible\" label and the page-6 lists carry \"Ineligible\"."
+    },
+    {
+     "label": "PIH 2017-02",
+     "url": "https://www.hud.gov/sites/documents/17-02pihn.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.hud.gov/sites/default/files/documents/17-02pihn.pdf",
+     "doc_file": "docs/fedB/pih1702.txt",
+     "citation": "HUD Notice PIH 2017-02 (HA), Jan. 19, 2017",
+     "role": "explains",
+     "quotes": [
+      "HUD has determined that self-petitioners can indicate that they are in “satisfactory immigration status” when applying for assistance or continued assistance from Section 214-",
+      "This notice applies to public housing, housing choice voucher assistance"
+     ],
+     "replacement_url": null,
+     "note": "Issued by HUD Office of Public and Indian Housing. Applies to public housing, vouchers and Mod Rehab, not to Section 8 PBRA. The notice says it remains in effect until amended, superseded or rescinded."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "Mass. Union of Public Housing Tenants v. Turner, Memorandum and Order (Dec. 11, 2026)",
+     "url": "https://courtlistener.com/docket/75144548/massachusetts-union-of-public-housing-tenants-v-turner/",
+     "http_status": null,
+     "ok": true,
+     "final_url": "https://courthousenews.com/wp-content/uploads/2026/12/hud-rule-against-families-with-non-citizens-postponed.pdf",
+     "doc_file": "docs/fedB/mass_order.txt",
+     "citation": "No. 1:26-cv-15176-BEM (D. Mass. Dec. 11, 2026), Dkt. 80",
+     "role": "sets",
+     "quotes": [
+      "Plaintiffs’ motion to postpone the effective date of the Rule is GRANTED.",
+      "On November 12, 2026, the U.S. Department of Housing and Urban Development (“HUD”) published a final rule that reverses longstanding policies and practices governing HUD housing assistance for families with a mix of eligible and ineligible members."
+     ],
+     "replacement_url": null,
+     "note": "Order of Judge Murphy under 5 U.S.C. 705. Court order read as a PDF copy on courthousenews.com, a news site. Not read on a court site. The court docket page was not fetched (403)."
+    },
+    {
+     "label": "22 U.S.C. 7105(b)(1)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "doc_file": "docs/fedB/usc7105.txt",
+     "citation": "22 U.S.C. 7105(b)(1)(A)",
+     "role": "sets",
+     "quotes": [
+      "an alien who is a victim of a severe form of trafficking in persons, or an alien classified as a nonimmigrant under section 1101(a)(15)(T)(ii) of title 8, shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8."
+     ],
+     "replacement_url": null,
+     "note": "Added. Applies to programs funded or administered by listed agencies; whether it reaches HUD housing was not checked."
+    }
+   ],
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(1) names green card holders.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(1) names green card holders.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "unclear",
+     "note": "Statute 214(a)(6) names temporary residents under 1255a, but the Jan. 2026 letter lists Temporary Resident among ineligible SAVE responses. Statute and agency letter conflict.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 5
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(3).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(3).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "wh": {
+     "site": "C",
+     "verdict": "supported",
+     "note": "C is right: 214(a)(5) lists withholding, but the Jan. 2026 letter table puts the withholding row in the ineligible block (read from layout).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 4
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "CAT deferral is not in 214(a). Not listed in the HUD letter.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(4) covers any 212(d)(5) parole, no 1-year minimum.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "HUD letter lists Cuban/Haitian Entrant as eligible. Statute silent by name.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 2
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(7).",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 6
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "unclear",
+     "note": "214(a) does not name T status. 22 U.S.C. 7105 gives refugee-level access to federal programs, but the HUD letter lists nonimmigrants as ineligible. Not settled by the sources.",
+     "source_index": null,
+     "extra_index": 1,
+     "quote_index": 0
+    },
+    "vawa": {
+     "site": "C",
+     "verdict": "supported",
+     "note": "C is right: PIH 2017-02 says self-petitioners may claim satisfactory status, but the Jan. 2026 letter lists VAWA self-petitioner in the ineligible block (read from layout).",
+     "source_index": 3,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "U nonimmigrant status is not in 214(a). HUD letter lists nonimmigrants as ineligible.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 0
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(1) names green card holders.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Humanitarian parole is parole under 212(d)(5), so (a)(4) applies.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "Section 214(a)(1) names green card holders.",
+     "source_index": 0,
+     "extra_index": null,
+     "quote_index": 1
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "note": "HUD letter lists Conditional Entrant as eligible. Statute silent.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 3
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in 214(a). HUD letter lists it as ineligible.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 7
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in 214(a). HUD letter lists it as ineligible.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 10
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in 214(a). HUD letter lists it as ineligible.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 8
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in 214(a). HUD letter lists it as ineligible.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 9
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in 214(a). HUD letter lists it as ineligible.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 11
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "note": "Not in 214(a). HUD letter lists it as ineligible.",
+     "source_index": 2,
+     "extra_index": null,
+     "quote_index": 12
+    }
+   },
+   "flags": [
+    "Court order confirmed: D. Mass. postponed the Dec. 14, 2026 effective date on Dec. 11, 2026 (Dkt. 80). Read as a PDF copy on courthousenews.com. NLIHC is named only as the input source and was not used.",
+    "The HUD letter crosswalk is a table. The text does not show which side each row falls on. Withholding, VAWA and temporary resident rows follow the page break and sit under the page-6 \"Ineligible\" label by layout. Check the PDF by eye.",
+    "Temporary residents: statute 214(a)(6) says eligible, the January 2026 letter lists the Temporary Resident SAVE response as ineligible. The site shows Y.",
+    "T visa: 214(a) does not list T status. The site shows Y. Sources do not settle it.",
+    "The Jan. 2026 letter covers Section 8 PBRA only. PIH 2017-02 covers public housing and vouchers.",
+    "The input rule says every household member is verified under the final rule, and the order says citizens declared by oath cannot be run through SAVE. Both are stayed while the case proceeds."
+   ]
+  }
+ }
+}

@@ -1,0 +1,1854 @@
+{
+ "group": "fedA",
+ "programs": {
+  "snap": {
+   "sources": [
+    {
+     "label": "8 U.S.C. 1255a(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+     "doc_file": "docs/fedA/usc1255a.c.txt",
+     "citation": "8 U.S.C. 1255a(h)(1)",
+     "role": "sets",
+     "quotes": [
+      "During the five-year period beginning on the date an alien was granted lawful temporary resident status under subsection (a), and notwithstanding any other provision of law— (A) except as provided in paragraphs (2) and (3), the alien is not eligible for—",
+      "(iii) assistance under the Food and Nutrition Act of 2008 [ 7 U.S.C. 2011 et seq.]"
+     ],
+     "replacement_url": null,
+     "note": "Bars lawful temporary residents (1986 legalization) from SNAP for five years."
+    },
+    {
+     "label": "P.L. 119-21, sec. 10108",
+     "url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.congress.gov/119/plaws/publ21/PLAW-119publ21.htm",
+     "doc_file": "docs/fedA/plaw21.c.txt",
+     "citation": "Pub. L. 119-21, sec. 10108 (amends 7 U.S.C. 2015(f))",
+     "role": "sets",
+     "quotes": [
+      "``(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 101(a)(15) and 101(a)(20) of the Immigration and Nationality Act, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; ``(C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 (Public Law 96-422); or ``(D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996.",
+      "SEC. 10108. ALIEN SNAP ELIGIBILITY. Section 6(f) of the Food and Nutrition Act of 2008 (7 U.S.C. 2015(f)) is amended to read as follows:"
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "FNS memo, October 31, 2025",
+     "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+     "http_status": 503,
+     "ok": false,
+     "final_url": "https://fna-bwbufwdzbabpezgc.z01.azurefd.us/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+     "doc_file": "docs/fedA/snap_oct31_excerpt.c.txt",
+     "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+     "role": "explains",
+     "quotes": [
+      "Section 10108 of the OBBB was effective upon enactment, July 4, 2025.",
+      "Aliens continue to be subject to a 5-year waiting period, unless exempted by PRWORA.",
+      "Deportation Withheld Eligible immediately Not eligible",
+      "Refugees Eligible immediately Not eligible Individuals Granted Asylum Eligible immediately Not eligible Parolees Eligible after a 5-year waiting period Not eligible",
+      "Victims of Severe Trafficking and Certain Family Members Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+      "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post- OBBB Eligibility” for LPR",
+      "Amerasians Eligible immediately Eligible immediately",
+      "Iraqi and Afghan Special Immigrants (SIV) Eligible immediately See “Post-OBBB Eligibility” for LPR.",
+      "Certain Afghan Nationals Granted Parole Between July 31, 2021, and September 30, 2023 Eligible immediately Not eligible"
+     ],
+     "replacement_url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
+     "note": "Input URL redirects to a new host and returns 503 (404 on an earlier try). The same memo is on the USDA guidance portal at the replacement URL (HTTP 403 to curl). Quotes come from the search tool text of that PDF, saved in the excerpt file."
+    },
+    {
+     "label": "USDA memo, November 19, 2026",
+     "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+     "http_status": 403,
+     "ok": false,
+     "final_url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+     "doc_file": "docs/fedA/snap_nov19_excerpt.c.txt",
+     "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
+     "role": "sets",
+     "quotes": [
+      "consistent with the order dated September 17, 2026, granting summary judgment in New York, et al. v. Rollins, et al., 6:25-cv-02186 (D. Or.) (September 2026 Order).",
+      "FNA reiterates that aliens who adjust status to lawful permanent resident (LPR) from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR to qualify for SNAP.",
+      "Lawful permanent residents (LPR) (also known as Green Card holders) Eligible after a 5-year waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+      "Cuban and Haitian entrants Compacts of Free Association (COFA) citizens Eligible immediately, with no waiting period, as long as they meet all other SNAP financial and non-financial eligibility requirements.",
+      "This includes, but is not limited to, LPRs that are or were members of the following immigration groups: refugees, individuals granted asylum, deportation withheld, certain Afghan nationals granted parole between July 31, 2021, and September 30, 2023,"
+     ],
+     "replacement_url": null,
+     "note": "Direct download returns HTTP 403 (bot block) to curl; I did not work around it. The agency page for the memo (fns.usda.gov/snap/obbb-alien-eligibility, now fna.usda.gov) loads and names November 19, 2026 as the issue date and links this PDF. Quotes come from the search tool text of the PDF, saved in the excerpt file."
+    },
+    {
+     "label": "FNS Q&A #1",
+     "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+     "http_status": 403,
+     "ok": false,
+     "final_url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+     "doc_file": "docs/fedA/snap_qa1_excerpt.c.txt",
+     "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+     "role": "explains",
+     "quotes": [
+      "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+      "Per current policy, aliens who adjust status to LPR from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR.",
+      "Iraqi and Afghan Special Immigrants (SIV) No",
+      "Conditional Entrants Yes Battered Aliens Yes Individuals Granted Parole for a Period of at Least One Year Yes",
+      "the only aliens eligible for SNAP are those with the following statuses: lawful permanent resident (LPR), Cuban and Haitian entrant (CHE), or Compacts of Free Association (COFA) citizen."
+     ],
+     "replacement_url": null,
+     "note": "Direct download returns HTTP 403 (bot block) to curl. Quotes come from the search tool text of the PDF, saved in the excerpt file. The Q&A predates the September 2026 order and the Nov. 19, 2026 memo."
+    },
+    {
+     "label": "New York v. Rollins",
+     "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf",
+     "doc_file": "docs/fedA/nyrollins.c.txt",
+     "citation": "New York v. Rollins, No. 6:25-cv-02186-MTK, Op. & Order (D. Or. Sept. 17, 2026), ECF 107",
+     "role": "sets",
+     "quotes": [
+      "The Court’s judgment will reflect that LPRs are eligible for SNAP regardless of prior status, and that PWRORA’s five-year waiting period does not apply to LPRs that are or were members of a Humanitarian Immigrant Group.",
+      "H.R. 1 restricted SNAP eligibility to only three categories of non-citizens: (1) immigrants lawfully admitted for permanent residence (LPRs), (2) Cuban and Haitian entrants, and (3) individuals lawfully residing in the U.S. in accordance with a Compact of Free Association.",
+      "It is undisputed that LPR members of Humanitarian Immigrant Groups are in fact (1) eligible for SNAP and (2) exempt from the five-year waiting period.",
+      "For the reasons discussed above, Plaintiffs’ Motion for Summary Judgment (ECF No. 80) is GRANTED, and Defendants’ Cross Motion for Summary Judgment (ECF No. 92) is DENIED."
+     ],
+     "replacement_url": null,
+     "note": "District court order, summary judgment for 22 states and D.C.; the quote 1 is the court describing the relief its judgment will contain. The entered judgment and any appeal were not checked."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "7 U.S.C. 2015(f)",
+     "url": "https://www.law.cornell.edu/uscode/text/7/2015",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/7/2015",
+     "doc_file": "docs/fedA/usc7_2015.c.txt",
+     "citation": "7 U.S.C. 2015(f)",
+     "role": "sets",
+     "quotes": [
+      "(B) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country; (C) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ( Public Law 96–422 ); or (D) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of title 8 ."
+     ],
+     "replacement_url": null,
+     "note": "Current text includes the Pub. L. 119-21 amendment."
+    },
+    {
+     "label": "8 U.S.C. 1613 (five-year bar and exceptions)",
+     "url": "https://uscode.house.gov/us/usc/t8/s1613",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1613/",
+     "doc_file": "docs/fedA/usc1613.c.txt",
+     "citation": "8 U.S.C. 1613(a), (b), (c)",
+     "role": "sets",
+     "quotes": [
+      "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+      "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+      "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+      "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.]."
+     ],
+     "replacement_url": null,
+     "note": "Same page as the TANF input source."
+    },
+    {
+     "label": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1612",
+     "doc_file": "docs/fedA/usc1612.c.txt",
+     "citation": "8 U.S.C. 1612(a)(2), (b)",
+     "role": "sets",
+     "quotes": [
+      "(B) Certain permanent resident aliens Paragraph (1) shall not apply to an alien who— (i) is lawfully admitted to the United States for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.]; and (ii) (I) has worked 40 qualifying quarters of coverage as defined under title II of the Social Security Act [ 42 U.S.C. 401 et seq.] or can be credited with such qualifying quarters as provided under section 1645 of this title , and (II) in the case of any such qualifying quarter creditable for any period beginning after December 31, 1996 , did not receive any Federal means-tested public benefit (as provided under section 1613 of this title ) during any such period.",
+      "(J) Food stamp exception for certain children With respect to eligibility for benefits for the specified Federal program described in paragraph (3)(B), paragraph (1) shall not apply to any individual who is under 18 years of age.",
+      "(b) Limited eligibility for designated Federal programs (1) In general Notwithstanding any other provision of law and except as provided in section 1613 of this title and paragraph (2), a State is authorized to determine the eligibility of an alien who is a qualified alien (as defined in section 1641 of this title ) for any designated Federal program (as defined in paragraph (3)).",
+      "(ii) Other designated Federal programs With respect to the designated Federal programs under paragraph (3) (other than subparagraph (C)), paragraph (1) shall not apply to an alien until 5 years after the date— (I) an alien is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ];"
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "Afghan Allies Protection Act of 2009 sec. 602(b)(8) (8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+     "role": "sets",
+     "quotes": [
+      "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees."
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101. Iraqi special immigrants have a parallel provision (Refugee Crisis in Iraq Act of 2007 sec. 1244) that I did not read."
+    },
+    {
+     "label": "22 U.S.C. 7105(b)(1)(A) (trafficking victims)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "doc_file": "docs/fedA/usc22_7105.c.txt",
+     "citation": "22 U.S.C. 7105(b)(1)(A)",
+     "role": "sets",
+     "quotes": [
+      "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 ."
+     ],
+     "replacement_url": null,
+     "note": ""
+    }
+   ],
+   "index_note": "source_index counts sources first, then extra_sources.",
+   "answers": {
+    "lpr": {
+     "site": "W",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "LPRs wait five years after qualified status unless an exception applies (under 18, 40 quarters, disability, military, age 65 on 8/22/96)."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 1,
+     "note": "LPR who was a refugee, asylee or withholding grantee has no five-year wait. Court order 9/17/2026 and USDA memo 11/19/2026 agree."
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 1,
+     "note": "8 U.S.C. 1255a(h)(1)(A)(iii) bars SNAP for five years from temporary resident status. A temporary resident is also not an LPR."
+    },
+    "ref": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 4,
+     "quote_index": 0,
+     "note": "Refugees are not eligible by that status. Eligible only after adjusting to LPR."
+    },
+    "asy": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 4,
+     "quote_index": 0,
+     "note": "Asylees are not eligible by that status. Eligible only after adjusting to LPR."
+    },
+    "wh": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 2,
+     "note": "Deportation withheld: not eligible; eligible only as LPR."
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Statute lists only citizens, nationals, LPRs, Cuban/Haitian entrants, COFA citizens. CAT protection is not on it."
+    },
+    "par": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 3,
+     "note": "Parolees: not eligible. Parolee of a year or more must be an LPR and serve the five-year wait."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 3,
+     "note": "Cuban and Haitian entrants: eligible immediately."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 3,
+     "note": "COFA citizens: eligible immediately. 7 U.S.C. 2015(f)(2)(D)."
+    },
+    "t": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 4,
+     "note": "Trafficking survivors: not eligible unless LPR. Then no five-year wait."
+    },
+    "vawa": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 5,
+     "note": "Battered aliens: not eligible unless LPR. Then the five-year wait applies (Q&A #1)."
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "U visa is a nonimmigrant status, not one of the three groups in 2015(f)."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 4,
+     "quote_index": 2,
+     "note": "SIV who is an LPR: eligible, no five-year wait. Applies to codes SQ/SI that confer LPR on admission."
+    },
+    "hp": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 8,
+     "note": "Afghan and Ukrainian parolees: not eligible by parole. Eligible only as LPR, no wait."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 6,
+     "note": "Amerasian immigrants are LPRs and eligible immediately."
+    },
+    "ce": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 5,
+     "note": "Conditional entrants: not eligible unless LPR. Then five-year wait applies."
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Not an LPR, Cuban/Haitian entrant or COFA citizen."
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Not an LPR, Cuban/Haitian entrant or COFA citizen."
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Pending applicant is not yet an LPR."
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Pending green card applicant is not an LPR (Q&A #1 footnote: approval notice and card needed)."
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Nonimmigrant, not in the three groups."
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Not a resident noncitizen in the three groups."
+    }
+   },
+   "flags": [
+    "Both USDA PDFs (Nov 19 2026 memo, Q&A #1) and the Oct 31 2025 memo returned HTTP 403/503 to curl. I quoted the text the search tool returned for those exact URLs and saved it in three excerpt files. The Oct 31 input URL is dead (redirects to a new host, 404/503); replacement is the guidance-portal copy.",
+    "I could not read the full Nov 19 2026 memo, so I could not check whether it adds anything beyond the LPR timing and the quality-control exclusionary period it names as superseded.",
+    "The site's claim about the court ruling holds: the Sept 17 2026 order (D. Or., ECF 107) says the judgment will reflect that LPRs are eligible regardless of prior status and that the five-year wait does not apply to LPRs from humanitarian groups. Entered judgment and appeal status were not checked.",
+    "Special immigrant (siv Y): the Q&A table says no wait after adjusting. A Pennsylvania agency memo (not primary, not quoted) says SIV categories other than SQ and SI may face the five-year bar. The input lists CQ too. Check CQ against the Nov 19 memo text.",
+    "The input rule says the no-wait exemption covers 'refugees or asylees'. The Nov 19 memo and Q&A #1 also name deportation withheld, Cuban and Haitian entrants, Amerasians, COFA citizens, special immigrants, trafficking victims and the Afghan and Ukrainian parolee windows. Consider adding them to the rule text."
+   ]
+  },
+  "tanf": {
+   "sources": [
+    {
+     "label": "8 U.S.C. 1255a(h)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1255a",
+     "doc_file": "docs/fedA/usc1255a.c.txt",
+     "citation": "8 U.S.C. 1255a(h)(1)(A)(i)",
+     "role": "sets",
+     "quotes": [
+      "(i) any program of financial assistance furnished under Federal law (whether through grant, loan, guarantee, or otherwise) on the basis of financial need, as such programs are identified by the Attorney General in consultation with other appropriate heads of the various departments and agencies of Government (but in any event including the State program of assistance under part A of title IV of the Social Security Act [ 42 U.S.C. 601 et seq.]),",
+      "During the five-year period beginning on the date an alien was granted lawful temporary resident status under subsection (a), and notwithstanding any other provision of law— (A) except as provided in paragraphs (2) and (3), the alien is not eligible for—"
+     ],
+     "replacement_url": null,
+     "note": "Temporary residents (1986 legalization): TANF barred for five years from temporary status."
+    },
+    {
+     "label": "8 U.S.C. 1641",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1641",
+     "doc_file": "docs/fedA/usc1641.c.txt",
+     "citation": "8 U.S.C. 1641(b), (c)",
+     "role": "sets",
+     "quotes": [
+      "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
+      "(c) Treatment of certain battered aliens as qualified aliens For purposes of this chapter, the term “ qualified alien ” includes— (1) an alien who— (A) has been battered or subjected to extreme cruelty in the United States by a spouse or a parent"
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "8 U.S.C. 1613",
+     "url": "https://uscode.house.gov/us/usc/t8/s1613",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1613/",
+     "doc_file": "docs/fedA/usc1613.c.txt",
+     "citation": "8 U.S.C. 1613(a), (b)",
+     "role": "sets",
+     "quotes": [
+      "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+      "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+      "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+      "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.]."
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "ACF IM-25-01",
+     "url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+     "http_status": 202,
+     "ok": true,
+     "final_url": "https://acf.gov/ofa/policy-guidance/acf-ofa-im-25-01",
+     "doc_file": "docs/fedA/im2501.c.txt",
+     "citation": "ACF-OFA-IM-25-01, published July 8, 2025, updated August 31, 2026",
+     "role": "explains",
+     "quotes": [
+      "Therefore, illegal aliens and other non-citizens who do not meet the statutory definition of a qualified alien (see below) are prohibited by law from receiving TANF-funded federal public benefits.",
+      "Additionally, it is important to note that section 403 of PRWORA specified that most qualified aliens arriving on or after August 22, 1996, are not immediately eligible for TANF and other means-tested federal public benefits, but rather are subject to a 5-year bar for newly arrived aliens.",
+      "Non-qualified aliens also include “nonimmigrants” as defined under the Immigration and Nationality Act (i.e., individuals here on time-limited visas to work, study, or travel except those holding T visas); aliens paroled into the U.S. for less than one year; temporary residents under the Immigration Reform and Control Act, aliens with protected status, and aliens in deferred action status.",
+      "(9) an alien who (or whose child or parent) has been battered or subjected to extreme cruelty in the United States and otherwise satisfies the requirements of 8 U.S.C. 1641(c); or (10) an alien who was granted nonimmigrant status under section 101(a)(15)(T) of the Act or who has a pending application that sets forth a prima facie case for eligibility for such nonimmigrant status.",
+      "Qualified aliens also include additional groups who Congress determined should receive the same benefits as refugees, as such Afghan and Iraqi with special immigrant visas."
+     ],
+     "replacement_url": null,
+     "note": "Plain curl returns an empty HTTP 202; a request with a browser User-Agent returns the page (HTTP 200)."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1612",
+     "doc_file": "docs/fedA/usc1612.c.txt",
+     "citation": "8 U.S.C. 1612(a)(2), (b)",
+     "role": "sets",
+     "quotes": [
+      "(B) Certain permanent resident aliens Paragraph (1) shall not apply to an alien who— (i) is lawfully admitted to the United States for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.]; and (ii) (I) has worked 40 qualifying quarters of coverage as defined under title II of the Social Security Act [ 42 U.S.C. 401 et seq.] or can be credited with such qualifying quarters as provided under section 1645 of this title , and (II) in the case of any such qualifying quarter creditable for any period beginning after December 31, 1996 , did not receive any Federal means-tested public benefit (as provided under section 1613 of this title ) during any such period.",
+      "(J) Food stamp exception for certain children With respect to eligibility for benefits for the specified Federal program described in paragraph (3)(B), paragraph (1) shall not apply to any individual who is under 18 years of age.",
+      "(b) Limited eligibility for designated Federal programs (1) In general Notwithstanding any other provision of law and except as provided in section 1613 of this title and paragraph (2), a State is authorized to determine the eligibility of an alien who is a qualified alien (as defined in section 1641 of this title ) for any designated Federal program (as defined in paragraph (3)).",
+      "(ii) Other designated Federal programs With respect to the designated Federal programs under paragraph (3) (other than subparagraph (C)), paragraph (1) shall not apply to an alien until 5 years after the date— (I) an alien is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ];"
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "22 U.S.C. 7105(b)(1)(A) (trafficking victims)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "doc_file": "docs/fedA/usc22_7105.c.txt",
+     "citation": "22 U.S.C. 7105(b)(1)(A)",
+     "role": "sets",
+     "quotes": [
+      "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 ."
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "Afghan Allies Protection Act of 2009 sec. 602(b)(8) (8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+     "role": "sets",
+     "quotes": [
+      "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees."
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101. Iraqi special immigrants have a parallel provision (Refugee Crisis in Iraq Act of 2007 sec. 1244) that I did not read."
+    },
+    {
+     "label": "Pub. L. 117-128 sec. 401 (Ukraine parolees; 8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+     "role": "sets",
+     "quotes": [
+      "paroled into the United States between February 24, 2022 and September 30, 2024 ; or",
+      "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees"
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101."
+    },
+    {
+     "label": "Pub. L. 117-43 div. C sec. 2502 (Afghan parolees; 8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 117-43, div. C, sec. 2502",
+     "role": "sets",
+     "quotes": [
+      "paroled into the United States between July 31, 2021 , and September 30, 2023 ; or",
+      "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;"
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101."
+    },
+    {
+     "label": "8 CFR 208.16 and 208.17 (withholding and deferral under the Convention Against Torture)",
+     "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16",
+     "doc_file": "docs/fedA/cfr8_208.c.txt",
+     "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+     "role": "explains",
+     "quotes": [
+      "the adjudicator shall determine whether protection under the Convention Against Torture should be granted either in the form of withholding of removal or in the form of deferral of removal.",
+      "Does not confer upon the alien any lawful or permanent immigration status in the United States;"
+     ],
+     "replacement_url": null,
+     "note": "Read through the eCFR API (versioner, date 2026-12-17). The HTML page is behind a bot gate."
+    }
+   ],
+   "index_note": "source_index counts sources first, then extra_sources.",
+   "answers": {
+    "lpr": {
+     "site": "W",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Five-year bar from entry for qualified aliens who arrived on or after 8/22/1996. After it, each state decides (1612(b)(1))."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Refugee, asylee, withholding, Cuban/Haitian and Amerasian groups are outside the five-year bar. 1612(b)(2)(A)(ii) keeps them eligible for five years; after that the state decides."
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "1255a(h) bars TANF five years from temporary status. IM-25-01 lists IRCA temporary residents as non-qualified."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Refugees are exempt from the five-year bar."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Asylees are exempt from the five-year bar."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Withholding of removal is a qualified status and exempt from the bar."
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "unclear",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding."
+    },
+    "par": {
+     "site": "W",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 0,
+     "note": "Parole of at least one year is a qualified status; not in the 1613(b) exceptions, so the five-year bar applies. After it, state option."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Cuban and Haitian entrants are exempt from the bar."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 2,
+     "note": "COFA citizens are qualified (1641(b)(8)) and exempt from the bar (1613(b)(3))."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 5,
+     "quote_index": 0,
+     "note": "22 U.S.C. 7105(b)(1)(A): eligible to the same extent as a refugee. IM-25-01 lists T status as qualified."
+    },
+    "vawa": {
+     "site": "W",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Battered aliens are qualified under 1641(c) but not in the 1613(b) exceptions, so the five-year bar applies."
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "Nonimmigrants other than T holders are non-qualified."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 4,
+     "note": "IM-25-01: special immigrants from Afghanistan and Iraq receive refugee-equivalent benefits. Afghan Allies Protection Act 602(b)(8) confirms."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 7,
+     "quote_index": 1,
+     "note": "Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Amerasian immigrants are LPRs and exempt from the bar (1613(b)(1)(E))."
+    },
+    "ce": {
+     "site": "W",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides."
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "Aliens with protected status are non-qualified."
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "Aliens in deferred action status are non-qualified."
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 0,
+     "note": "A pending asylum applicant is not in the qualified list."
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 0,
+     "note": "A pending green card applicant is not in the qualified list."
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "Nonimmigrants are non-qualified."
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 3,
+     "quote_index": 2,
+     "note": "Unlawfully present aliens are non-qualified."
+    }
+   },
+   "flags": [
+    "The federal floor stops at the five-year bar and the 1612(b)(2) mandatory periods. After that each state decides (8 U.S.C. 1612(b)(1)), so W and Y mean federal law permits TANF, not that every state pays it.",
+    "The IM-25-01 page is updated August 31, 2026 and its text is dated July 8, 2025. It cites section 243(h) and 101(a)(15)(T) numbering as in the 1996 Act.",
+    "Conditional entrants (ce W): the bar cannot run on a pre-1980 entry, so W is not the right word. Treat as state option.",
+    "CAT protection (cat N) is unsettled for withholding grantees; see answer note.",
+    "Afghan and Ukrainian parolees (hp Y) have date windows in Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401 that the site omits."
+   ]
+  },
+  "ssi": {
+   "sources": [
+    {
+     "label": "SSA POMS SI 00502.100",
+     "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://secure.ssa.gov/poms.nsf/lnx/0500502100",
+     "doc_file": "docs/fedA/poms100.c.txt",
+     "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+     "role": "sets",
+     "quotes": [
+      "The following categories of individuals (who were previously considered “PRUCOL” for SSI purposes) are nonqualified aliens under current law:",
+      "Qualified alien status (or deemed qualified alien status for certain battered aliens) in and of itself is not sufficient to establish eligibility for SSI.",
+      "e. Alien is in one of five designated alien status classifications, and the status was granted within seven years of the date they filed for SSI ( SI 00502.106 ).",
+      "A LPR alien who enters the U.S. on or after 8/22/96 cannot be eligible based on having 40 QQs for a 5-year period beginning on the LPR alien’s date of entry into the U.S. as a qualified alien unless certain exceptions apply.",
+      "Lawful Temporary Resident Status Pursuant to Immigration Reform and Control Act of 1986",
+      "Deferred Action Status Alien",
+      "effective March 9, 2024, the Consolidated Appropriations Act, 2024 (P.L. 118-42) amended the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA) to permit SSI eligibility for certain citizens of the CFA states",
+      "Paroled into the U.S. under section 212(d)(5) of the INA for a period of at least one year ( SI 00502.100B ).",
+      "There are eight categories of qualified aliens.",
+      "Granted conditional entry pursuant to section 203(a)(7) of the Immigration and Nationality Act (INA) as in effect prior to 4/1/80 ( SI 00502.100B ).",
+      "Instructions concerning deemed qualified alien status based on battery or extreme cruelty by a family member are contained in SI 00502.116 ."
+     ],
+     "replacement_url": null,
+     "note": "Page loads (HTTP 200)."
+    },
+    {
+     "label": "SSA POMS SI 00502.106",
+     "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502106",
+     "doc_file": "docs/fedA/poms106.c.txt",
+     "citation": "SSA POMS SI 00502.106, TN 54 (08-25), effective 12/21/2023",
+     "role": "sets",
+     "quotes": [
+      "a qualified alien with current or prior status in one of the categories listed in SI 00502.106B may be eligible for a maximum of 7 years",
+      "The categories of 7-year aliens are: 1. Refugee under section 207 of the Immigration and Nationality Act (INA). 2. Asylee under section 208 of the INA. 3. Alien whose deportation is being withheld under section 243(h) of the INA or whose removal has been withheld under section 241(b)(3) of the INA.",
+      "6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
+      "5. “Amerasian immigrant” under section 584 of the Foreign Operations, Export Financing, and Related Programs Appropriations Act of 1988.",
+      "4. Cuban/Haitian entrant under one of the categories in section 501(e) of the Refugee Education and Assistance Act of 1980"
+     ],
+     "replacement_url": null,
+     "note": "Page loads (HTTP 200)."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "8 U.S.C. 1612(a), (b) (SSI, SNAP, TANF limits and exceptions)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1612",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1612",
+     "doc_file": "docs/fedA/usc1612.c.txt",
+     "citation": "8 U.S.C. 1612(a)(2), (b)",
+     "role": "sets",
+     "quotes": [
+      "(B) Certain permanent resident aliens Paragraph (1) shall not apply to an alien who— (i) is lawfully admitted to the United States for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.]; and (ii) (I) has worked 40 qualifying quarters of coverage as defined under title II of the Social Security Act [ 42 U.S.C. 401 et seq.] or can be credited with such qualifying quarters as provided under section 1645 of this title , and (II) in the case of any such qualifying quarter creditable for any period beginning after December 31, 1996 , did not receive any Federal means-tested public benefit (as provided under section 1613 of this title ) during any such period.",
+      "(J) Food stamp exception for certain children With respect to eligibility for benefits for the specified Federal program described in paragraph (3)(B), paragraph (1) shall not apply to any individual who is under 18 years of age.",
+      "(b) Limited eligibility for designated Federal programs (1) In general Notwithstanding any other provision of law and except as provided in section 1613 of this title and paragraph (2), a State is authorized to determine the eligibility of an alien who is a qualified alien (as defined in section 1641 of this title ) for any designated Federal program (as defined in paragraph (3)).",
+      "(ii) Other designated Federal programs With respect to the designated Federal programs under paragraph (3) (other than subparagraph (C)), paragraph (1) shall not apply to an alien until 5 years after the date— (I) an alien is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ];"
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "42 U.S.C. 1382c(a)(1)(B)",
+     "url": "https://www.law.cornell.edu/uscode/text/42/1382c",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/42/1382c",
+     "doc_file": "docs/fedA/usc1382c.c.txt",
+     "citation": "42 U.S.C. 1382c(a)(1)(B)",
+     "role": "sets",
+     "quotes": [
+      "(B) (i) is a resident of the United States , and is either (I) a citizen or (II) an alien lawfully admitted for permanent residence or otherwise permanently residing in the United States under color of law"
+     ],
+     "replacement_url": null,
+     "note": "Basic SSI residence and alienage clause; 8 U.S.C. 1612(a) then limits it."
+    },
+    {
+     "label": "SSA POMS SI 00502.113 (COFA citizens)",
+     "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502113",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://secure.ssa.gov/poms.nsf/lnx/0500502113",
+     "doc_file": "docs/fedA/poms113.c.txt",
+     "citation": "SSA POMS SI 00502.113, effective 09/25/2026",
+     "role": "sets",
+     "quotes": [
+      "On March 9, 2024, the Consolidated Appropriations Act, 2024 (P.L. 118-42) amended the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA) to permit SSI eligibility for aliens lawfully residing in the United States under the Compacts of Free Association (CFA) between the United States and the Federated States of Micronesia, the Republic of the Marshall Islands, and the Republic of Palau."
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "SSA POMS SI 00502.111 (trafficking victims)",
+     "url": "https://secure.ssa.gov/poms.nsf/lnx/0500502111",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://secure.ssa.gov/poms.nsf/lnx/0500502111",
+     "doc_file": "docs/fedA/poms111.c.txt",
+     "citation": "SSA POMS SI 00502.111",
+     "role": "sets",
+     "quotes": [
+      "This section provides instructions for processing applications for non-qualified aliens applying for Supplemental Security Income under P.L. 106-386, and who are certified to hold status as a Victim of Severe Forms of Trafficking (VSFT)"
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "Afghan Allies Protection Act of 2009 sec. 602(b)(8) (8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+     "role": "sets",
+     "quotes": [
+      "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees."
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101. Iraqi special immigrants have a parallel provision (Refugee Crisis in Iraq Act of 2007 sec. 1244) that I did not read."
+    },
+    {
+     "label": "Pub. L. 117-128 sec. 401 (Ukraine parolees; 8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+     "role": "sets",
+     "quotes": [
+      "paroled into the United States between February 24, 2022 and September 30, 2024 ; or",
+      "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees"
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101."
+    },
+    {
+     "label": "Pub. L. 117-43 div. C sec. 2502 (Afghan parolees; 8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 117-43, div. C, sec. 2502",
+     "role": "sets",
+     "quotes": [
+      "paroled into the United States between July 31, 2021 , and September 30, 2023 ; or",
+      "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;"
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101."
+    },
+    {
+     "label": "8 U.S.C. 1641",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1641",
+     "doc_file": "docs/fedA/usc1641.c.txt",
+     "citation": "8 U.S.C. 1641(b)",
+     "role": "sets",
+     "quotes": [
+      "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title ."
+     ],
+     "replacement_url": null,
+     "note": ""
+    }
+   ],
+   "index_note": "source_index counts sources first, then extra_sources.",
+   "answers": {
+    "lpr": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 3,
+     "note": "LPR qualifies only with 40 quarters, military tie, disability on 8/22/96 or receipt on 8/22/96. A post-1996 entrant also waits five years."
+    },
+    "lprh": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "LPR with a refugee, asylee, withholding, Cuban/Haitian or Amerasian history gets up to seven years from that status."
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 4,
+     "note": "POMS lists 1986 temporary residents as nonqualified."
+    },
+    "ref": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Refugees: seven years from admission."
+    },
+    "asy": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Asylees: seven years from grant."
+    },
+    "wh": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 1,
+     "note": "Withholding: seven years from the grant."
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "unclear",
+     "source_index": 0,
+     "quote_index": 8,
+     "note": "POMS lists withholding under 241(b)(3) only. CAT deferral is not a qualified status; CAT withholding is not addressed in the pages I read."
+    },
+    "par": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 7,
+     "note": "Parole of a year or more is qualified but not a seven-year category; needs 40 quarters or another exception."
+    },
+    "che": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 4,
+     "note": "Cuban and Haitian entrants: seven years."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 4,
+     "quote_index": 0,
+     "note": "Since 3/9/2024 (P.L. 118-42), COFA citizens can get SSI. Other SSI rules still apply."
+    },
+    "t": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 2,
+     "note": "Trafficking survivors are a seven-year category (POMS 00502.111)."
+    },
+    "vawa": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 10,
+     "note": "Battered aliens can be deemed qualified but still need another eligibility ground (POMS 00502.100A.3)."
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "U visa is not on the 1641(b) qualified list."
+    },
+    "siv": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 2,
+     "note": "Iraqi and Afghan special immigrants are a seven-year category."
+    },
+    "hp": {
+     "site": "S",
+     "verdict": "unclear",
+     "source_index": 7,
+     "quote_index": 1,
+     "note": "POMS 00502.112 (humanitarian parolees) was not retrievable (HTTP 404 at the usual path). Statutes give refugee-equivalent benefits; Afghan benefits end at the later of 3/31/2023 or end of parole."
+    },
+    "am": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 1,
+     "quote_index": 3,
+     "note": "Amerasian immigrants: seven years."
+    },
+    "ce": {
+     "site": "S",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 9,
+     "note": "Conditional entry is a qualified status but not a seven-year category; needs another ground."
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "Not a qualified status."
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 5,
+     "note": "POMS lists deferred action as nonqualified."
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "Not a qualified status."
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "Not a qualified status."
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "Not a qualified status."
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 9,
+     "quote_index": 0,
+     "note": "Not a qualified status."
+    }
+   },
+   "flags": [
+    "SSI rows marked S are supported as 'some people'. Each depends on a second ground (40 quarters, seven-year clock, military, 8/22/1996 residence) that the status alone does not give.",
+    "POMS SI 00502.109 (special immigrants) and SI 00502.112 (humanitarian parolees) returned HTTP 404 at the secure.ssa.gov path I tried; the statutes are quoted in their place.",
+    "COFA (cofa Y): SI 00502.113 says eligible if all other rules are met, and that spouses and children of Micronesian and Marshallese service members also qualify.",
+    "Site rule says 'Green card holders need 40 work quarters, a military tie or 1996 residence'. POMS also lists receipt of SSI on 8/22/1996."
+   ]
+  },
+  "rca": {
+   "sources": [
+    {
+     "label": "ORR DCL 26-05",
+     "url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05",
+     "http_status": 202,
+     "ok": true,
+     "final_url": "https://acf.gov/orr/policy-guidance/refugees/policy-instructions/dcl-26-05",
+     "doc_file": "docs/fedA/dcl2605.c.txt",
+     "citation": "ORR Dear Colleague Letter 26-05, July 14, 2026, revised October 1, 2026 (page updated November 4, 2026)",
+     "role": "sets",
+     "quotes": [
+      "Effective on the date of publication of the Federal Register Notice, ORR will provide up to 12 months 3 of RCA and RMA to eligible individuals. This change applies to people whose eligibility date for ORR benefits is on or after January 1, 2026.",
+      "ORR-eligible individuals whose eligibility date is on or after January 1, 2026, will be eligible for up to 12 months 5 of RCA and RMA, provided they meet all applicable eligibility requirements under 45 CFR Part 400, Subparts E and G.",
+      "The individual is not eligible for Temporary Assistance for Needy Families (TANF) or Medicaid;",
+      "The individual continues to meet immigration status or classification requirements for ORR benefits and services;"
+     ],
+     "replacement_url": null,
+     "note": "Plain curl returns an empty HTTP 202; a request with a browser User-Agent returns the page (HTTP 200)."
+    },
+    {
+     "label": "45 CFR 400.211",
+     "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-E/section-400.211",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedA/cfr400.211.c.txt",
+     "citation": "45 CFR 400.211(a), (b) (eCFR, current to 2026-12-17)",
+     "role": "sets",
+     "quotes": [
+      "(a) The time-eligibility period for refugee cash assistance and refugee medical assistance will be determined by the Director each year, based on appropriated funds available for the fiscal year.",
+      "(b) If, as the Director determines, the period of eligibility needs to be changed from the eligibility period in effect at the time, the Director will publish a final notice in the Federal Register, announcing the new period of eligibility for refugee cash assistance and refugee medical assistance and the effective date for implementing the new eligibility period."
+     ],
+     "replacement_url": "https://www.ecfr.gov/api/versioner/v1/full/2026-12-17/title-45.xml?part=400&section=400.211",
+     "note": "The input URL returns HTTP 200 but only the Federal Register bot gate (final URL unblock.federalregister.gov) to curl. I read the section through the eCFR versioner API; the text matches the section as published."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "45 CFR 400.43 (documentation of refugee status)",
+     "url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.ecfr.gov/current/title-45/subtitle-B/chapter-IV/part-400/subpart-D/section-400.43",
+     "doc_file": "docs/fedA/cfr400.43.c.txt",
+     "citation": "45 CFR 400.43(a)",
+     "role": "sets",
+     "quotes": [
+      "(a) An applicant for assistance under title IV of the Act must provide proof, in the form of documentation issued by the Immigration and Naturalization Service (INS), of one of the following statuses under the Act as a condition of eligibility:",
+      "(2) Admitted as a refugee under section 207 of the Act; (3) Granted asylum under section 208 of the Act; (4) Cuban and Haitian entrants, in accordance with requirements in 45 CFR part 401;",
+      "(6) Admitted for permanent residence, provided the individual previously held one of the statuses identified above.",
+      "(5) Certain Amerasians from Vietnam who are admitted to the U.S. as immigrants pursuant to section 584",
+      "(1) Paroled as a refugee or asylee under section 212(d)(5) of the Act;"
+     ],
+     "replacement_url": null,
+     "note": "Read through the eCFR versioner API (current to 2026-12-17); the HTML page is behind a bot gate. Still refers to INS documents; no later amendment found in the API text."
+    },
+    {
+     "label": "91 FR 62534 (correction to 12 months)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-10-01/pdf/2026-20111.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/FR-2026-10-01/pdf/2026-20111.pdf",
+     "doc_file": "docs/fedA/fr_2026-20111.c.txt",
+     "citation": "91 FR 62534, Oct. 1, 2026, FR Doc. 2026-20111",
+     "role": "sets",
+     "quotes": [
+      "Correction In the Federal Register of July 14, 2026, in FR Doc. 2026–14095, correct all references to the 8-month eligibility period to 12 months",
+      "Recipients should implement this change to the RCA and RMA eligibility time period within 30 days of this publication in the Federal Register, consistent with 45 CFR 400.211(b)."
+     ],
+     "replacement_url": null,
+     "note": "Found through the Federal Register API; PDF from govinfo."
+    },
+    {
+     "label": "91 FR 43107 (8-month notice, July 14, 2026)",
+     "url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/pdf/2026-14095.pdf",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.govinfo.gov/content/pkg/FR-2026-07-14/pdf/2026-14095.pdf",
+     "doc_file": "docs/fedA/fr_2026-14095.c.txt",
+     "citation": "91 FR 43107, July 14, 2026, FR Doc. 2026-14095",
+     "role": "sets",
+     "quotes": [
+      "ORR-eligible individuals whose eligibility date is on or after January 1, 2026, will be eligible for up to 8 months of RCA and RMA"
+     ],
+     "replacement_url": null,
+     "note": "Superseded as to the length by 91 FR 62534; still sets the January 1, 2026 eligibility-date rule."
+    },
+    {
+     "label": "22 U.S.C. 7105(b)(1)(A) (trafficking victims)",
+     "url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/22/7105",
+     "doc_file": "docs/fedA/usc22_7105.c.txt",
+     "citation": "22 U.S.C. 7105(b)(1)(A)",
+     "role": "sets",
+     "quotes": [
+      "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 ."
+     ],
+     "replacement_url": null,
+     "note": ""
+    },
+    {
+     "label": "Afghan Allies Protection Act of 2009 sec. 602(b)(8) (8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+     "role": "sets",
+     "quotes": [
+      "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees."
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101. Iraqi special immigrants have a parallel provision (Refugee Crisis in Iraq Act of 2007 sec. 1244) that I did not read."
+    },
+    {
+     "label": "Pub. L. 117-128 sec. 401 (Ukraine parolees; 8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 117-128, title IV, sec. 401, as amended by Pub. L. 118-50",
+     "role": "sets",
+     "quotes": [
+      "paroled into the United States between February 24, 2022 and September 30, 2024 ; or",
+      "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees"
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101."
+    },
+    {
+     "label": "Pub. L. 117-43 div. C sec. 2502 (Afghan parolees; 8 U.S.C. 1101 note)",
+     "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.law.cornell.edu/uscode/text/8/1101",
+     "doc_file": "docs/fedA/usc1101.c.txt",
+     "citation": "Pub. L. 117-43, div. C, sec. 2502",
+     "role": "sets",
+     "quotes": [
+      "paroled into the United States between July 31, 2021 , and September 30, 2023 ; or",
+      "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) until March 31, 2023 , or the term of parole granted under subsection (a), whichever is later;"
+     ],
+     "replacement_url": null,
+     "note": "Statutory note under 8 U.S.C. 1101."
+    }
+   ],
+   "index_note": "source_index counts sources first, then extra_sources.",
+   "answers": {
+    "lpr": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 2,
+     "note": "An LPR qualifies only if previously in one of the listed statuses (400.43(a)(6))."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 2,
+     "note": "LPR who previously held refugee, asylee, Cuban/Haitian or Amerasian status qualifies."
+    },
+    "ltr": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Refugee admitted under section 207 qualifies."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Asylum under section 208 qualifies."
+    },
+    "wh": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Withholding of removal is not a listed status in 400.43(a)."
+    },
+    "cat": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "CAT protection is not a listed status."
+    },
+    "par": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 4,
+     "note": "Only parole as a refugee or asylee under 212(d)(5) is listed; ordinary parole of a year or more is not."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Cuban and Haitian entrants qualify (400.43(a)(4))."
+    },
+    "cofa": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 5,
+     "quote_index": 0,
+     "note": "22 U.S.C. 7105(b)(1)(A): eligible to the same extent as a refugee. ORR certifies adults."
+    },
+    "vawa": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "u": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 6,
+     "quote_index": 0,
+     "note": "Afghan Allies Protection Act 602(b)(8): same benefits and periods as refugees."
+    },
+    "hp": {
+     "site": "N",
+     "verdict": "unclear",
+     "source_index": 7,
+     "quote_index": 1,
+     "note": "Pub. L. 117-43 and 117-128 give refugee-equivalent benefits to parolees in set date windows. The 12 months run from each person's eligibility date, so a relative paroled after the window could still have months left. Site N is right for the main windows only."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 3,
+     "note": "Certain Amerasians qualify (400.43(a)(5))."
+    },
+    "ce": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "tps": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "daca": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "pasy": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Pending asylum is not a listed status."
+    },
+    "padj": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Pending green card is not a listed status."
+    },
+    "nim": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    },
+    "none": {
+     "site": "N",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "Not a listed status."
+    }
+   },
+   "flags": [
+    "12 months is confirmed: 91 FR 62534 (Oct 1 2026) corrected the July 14 2026 8-month notice to 12 months; DCL 26-05 was revised the same day.",
+    "The site says 'from the date a person first became eligible'. The DCL says 'eligibility date for ORR benefits ... on or after January 1, 2026'. People whose eligibility date is before 2026 keep the earlier period, and the DCL text I read does not give that period.",
+    "RCA also requires the person not to be eligible for TANF or Medicaid (DCL list). The Y answers are about status only.",
+    "Afghan and Ukrainian parolees (hp N): windows are 7/31/2021 to 9/30/2023 (Afghan) and 2/24/2022 to 9/30/2024 (Ukrainian), with later windows for spouses, children and guardians. 'Months have run out' holds for the main windows only.",
+    "A Federal Register notice dated 12/21/2026 (2026-26064) on removing needs-based Refugee Act assistance from a definition appeared in the API; it is outside this question and not read."
+   ]
+  },
+  "wic": {
+   "sources": [
+    {
+     "label": "8 U.S.C. 1615",
+     "url": "https://uscode.house.gov/us/usc/t8/s1615",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1615/",
+     "doc_file": "docs/fedA/usc1615.c.txt",
+     "citation": "8 U.S.C. 1615(a), (b)",
+     "role": "sets",
+     "quotes": [
+      "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+      "(b) Other programs (1) In general Nothing in this Act shall prohibit or require a State to provide to an individual who is not a citizen or a qualified alien, as defined in section 1641(b) of this title, benefits under programs established under the provisions of law described in paragraph (2).",
+      "(A) Programs (other than the school lunch program and the school breakfast program) under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) and the Child Nutrition Act of 1966 ( 42 U.S.C. 1771 et seq.)."
+     ],
+     "replacement_url": null,
+     "note": "uscode.house.gov page header says current through Pub. L. 119-162 (December 12, 2026)."
+    },
+    {
+     "label": "90 FR 30621",
+     "url": "https://www.federalregister.gov/documents/2025/07/10/2025-12691/personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-prwora-interpretation-of",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedA/fr30621.c.txt",
+     "citation": "90 FR 30621, July 10, 2025, USDA interpretation of \"Federal public benefit\"",
+     "role": "explains",
+     "quotes": [
+      "FNS continues to administer the following programs in accordance with the superseding provisions of Sec. 1615:",
+      "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC). WIC Farmers' Market Nutrition Programs.",
+      "National School Lunch Program. School Breakfast Program."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-10/html/2025-12691.htm",
+     "note": "Input URL returns the Federal Register bot gate to curl (HTTP 200, final URL unblock.federalregister.gov). Same notice read on govinfo (replacement URL)."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "7 CFR 246.7(c)(3) (WIC state option)",
+     "url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://www.ecfr.gov/current/title-7/subtitle-B/chapter-II/subchapter-A/part-246/subpart-C/section-246.7",
+     "doc_file": "docs/fedA/cfr7_246.7.c.txt",
+     "citation": "7 CFR 246.7(c)(3), (p)",
+     "role": "sets",
+     "quotes": [
+      "may limit WIC participation to United States citizens, nationals, and qualified aliens as these terms are defined in the Immigration and Nationality Laws (8 U.S.C. 1101 et seq. ).",
+      "Further, qualified aliens are eligible for the WIC Program without regard to the length of time in the qualifying status."
+     ],
+     "replacement_url": null,
+     "note": "Read through the eCFR versioner API (current to 2026-12-17). First sentence: a State or State agency 'may limit' WIC to citizens, nationals and qualified aliens, so the option exists in federal rules."
+    },
+    {
+     "label": "8 U.S.C. 1613 (five-year bar and exceptions)",
+     "url": "https://uscode.house.gov/us/usc/t8/s1613",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1613/",
+     "doc_file": "docs/fedA/usc1613.c.txt",
+     "citation": "8 U.S.C. 1613(a), (b), (c)",
+     "role": "sets",
+     "quotes": [
+      "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+      "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+      "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+      "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.]."
+     ],
+     "replacement_url": null,
+     "note": "Same page as the TANF input source."
+    }
+   ],
+   "index_note": "source_index counts sources first, then extra_sources (index 2 = 7 CFR 246.7, 3 = 8 U.S.C. 1613).",
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 2,
+     "quote_index": 1,
+     "note": "Qualified aliens are eligible with no minimum time in status (7 CFR 246.7(p)); no federal bar. A state may limit WIC to qualified aliens, which includes this group."
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "pasy": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "padj": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "nim": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    },
+    "none": {
+     "site": "Y",
+     "verdict": "unclear",
+     "source_index": 2,
+     "quote_index": 0,
+     "note": "No federal status test, but a state may limit WIC to citizens, nationals and qualified aliens (7 CFR 246.7(c)(3)). In a state that does, the answer is N. S may fit better than Y."
+    }
+   },
+   "flags": [
+    "The Federal Register notice says WIC is administered under 8 U.S.C. 1615, not the general PRWORA bar. 1615(b)(1) lets a State decide for people who are not citizens or qualified aliens.",
+    "7 CFR 246.7(c)(3) names the state option. For the nine statuses that are not qualified aliens, Y holds only where the state has not used it. The input rule says this in words; the Y marks do not.",
+    "Did not search for a 2026 rule or notice that changes WIC. None surfaced."
+   ]
+  },
+  "meals": {
+   "sources": [
+    {
+     "label": "8 U.S.C. 1615",
+     "url": "https://uscode.house.gov/us/usc/t8/s1615",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1615/",
+     "doc_file": "docs/fedA/usc1615.c.txt",
+     "citation": "8 U.S.C. 1615(a), (b)",
+     "role": "sets",
+     "quotes": [
+      "(a) School lunch and breakfast programs Notwithstanding any other provision of this Act, an individual who is eligible to receive free public education benefits under State or local law shall not be ineligible to receive benefits provided under the school lunch program under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) or the school breakfast program under section 4 of the Child Nutrition Act of 1966 ( 42 U.S.C. 1773 ) on the basis of citizenship, alienage, or immigration status.",
+      "(b) Other programs (1) In general Nothing in this Act shall prohibit or require a State to provide to an individual who is not a citizen or a qualified alien, as defined in section 1641(b) of this title, benefits under programs established under the provisions of law described in paragraph (2).",
+      "(A) Programs (other than the school lunch program and the school breakfast program) under the Richard B. Russell National School Lunch Act ( 42 U.S.C. 1751 et seq.) and the Child Nutrition Act of 1966 ( 42 U.S.C. 1771 et seq.)."
+     ],
+     "replacement_url": null,
+     "note": "uscode.house.gov page header says current through Pub. L. 119-162 (December 12, 2026)."
+    },
+    {
+     "label": "90 FR 30621",
+     "url": "https://www.federalregister.gov/documents/2025/07/10/2025-12691/personal-responsibility-and-work-opportunity-reconciliation-act-of-1996-prwora-interpretation-of",
+     "http_status": 200,
+     "ok": false,
+     "final_url": "https://unblock.federalregister.gov/",
+     "doc_file": "docs/fedA/fr30621.c.txt",
+     "citation": "90 FR 30621, July 10, 2025, USDA interpretation of \"Federal public benefit\"",
+     "role": "explains",
+     "quotes": [
+      "FNS continues to administer the following programs in accordance with the superseding provisions of Sec. 1615:",
+      "Special Supplemental Nutrition Program for Women, Infants, and Children (WIC). WIC Farmers' Market Nutrition Programs.",
+      "National School Lunch Program. School Breakfast Program."
+     ],
+     "replacement_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-10/html/2025-12691.htm",
+     "note": "Input URL returns the Federal Register bot gate to curl (HTTP 200, final URL unblock.federalregister.gov). Same notice read on govinfo (replacement URL)."
+    }
+   ],
+   "extra_sources": [
+    {
+     "label": "8 U.S.C. 1613 (five-year bar and exceptions)",
+     "url": "https://uscode.house.gov/us/usc/t8/s1613",
+     "http_status": 200,
+     "ok": true,
+     "final_url": "https://uscode.house.gov/us/usc/t8/s1613/",
+     "doc_file": "docs/fedA/usc1613.c.txt",
+     "citation": "8 U.S.C. 1613(a), (b), (c)",
+     "role": "sets",
+     "quotes": [
+      "Notwithstanding any other provision of law and except as provided in subsections (b), (c), and (d), an alien who is a qualified alien (as defined in section 1641 of this title) and who enters the United States on or after August 22, 1996, is not eligible for any Federal means-tested public benefit for a period of 5 years beginning on the date of the alien’s entry into the United States with a status within the meaning of the term “qualified alien”.",
+      "(1) Exception for refugees and asylees (A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ]. (B) An alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ]. (C) An alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208) or section 241(b)(3) of such Act [ 8 U.S.C. 1231 (b)(3)] (as amended by section 305(a) of division C of Public Law 104–208). (D) An alien who is a Cuban and Haitian entrant as defined in section 501(e) of the Refugee Education Assistance Act of 1980. (E) An alien admitted to the United States as an Amerasian immigrant as described in section 1612(a)(2)(A)(i)(V) 1 of this title.",
+      "(3) Exception for citizens of freely associated states An individual described in section 1612(b)(2)(G) of this title.",
+      "(C) Assistance or benefits under the Richard B. Russell National School Lunch Act [ 42 U.S.C. 1751 et seq.]. (D) Assistance or benefits under the Child Nutrition Act of 1966 [ 42 U.S.C. 1771 et seq.]."
+     ],
+     "replacement_url": null,
+     "note": "Same page as the TANF input source."
+    }
+   ],
+   "index_note": "source_index counts sources first, then extra_sources.",
+   "answers": {
+    "lpr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "lprh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "ltr": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "ref": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "asy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "wh": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "cat": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "par": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "che": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "cofa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "t": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "vawa": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "u": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "siv": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "hp": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "am": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "ce": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "tps": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "daca": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "pasy": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "padj": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "nim": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    },
+    "none": {
+     "site": "Y",
+     "verdict": "supported",
+     "source_index": 0,
+     "quote_index": 0,
+     "note": "8 U.S.C. 1615(a): a child eligible for free public education cannot be refused school lunch or breakfast because of citizenship, alienage or immigration status."
+    }
+   },
+   "flags": [
+    "1615(a) protects a person 'eligible to receive free public education benefits under State or local law'. It covers school lunch and school breakfast. Other Child Nutrition Act programs fall under 1615(b), the state option.",
+    "The Federal Register notice lists the National School Lunch Program and School Breakfast Program among the programs FNS administers under 1615, with no immigration status test.",
+    "The rule text says the July 2025 notice 'left school meals open'. The notice says the programs continue under 1615; it does not discuss a status test."
+   ]
+  }
+ }
+}

@@ -1,0 +1,361 @@
+{
+ "group": "jurCA",
+ "jurisdictions": {
+  "ca": {
+   "rules": [
+    {
+     "index": 0,
+     "program": "mcd",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "Y",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "DHCS ACWDL 26-13",
+       "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "DHCS ACWDL 26-13",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Incapsula bot wall, 200 with challenge page. Site quote not checked."
+      }
+     ],
+     "flags": [
+      "DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents."
+     ],
+     "note": "Document not readable (bot wall). Not confirmed. Issued by DHCS or the Legislature."
+    },
+    {
+     "index": 1,
+     "program": "mcd",
+     "statuses": [
+      "ref",
+      "asy",
+      "wh",
+      "par",
+      "ce",
+      "t",
+      "vawa",
+      "hp"
+     ],
+     "answer": "E",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "DHCS: Medi-Cal changes",
+       "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "DHCS: Medi-Cal changes",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Incapsula bot wall, 200 with challenge page. Site quote not checked."
+      }
+     ],
+     "flags": [
+      "DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents."
+     ],
+     "note": "Document not readable (bot wall). Not confirmed. Issued by DHCS or the Legislature."
+    },
+    {
+     "index": 2,
+     "program": "mcd",
+     "statuses": [
+      "none"
+     ],
+     "answer": "S",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+       "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+       "replacement_url": null,
+       "http_status": 403,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1)",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Cloudflare challenge, 403. Site quote not checked."
+      },
+      {
+       "label": "DHCS: Medi-Cal changes",
+       "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "DHCS: Medi-Cal changes",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Incapsula bot wall, 200 with challenge page. Site quote not checked."
+      }
+     ],
+     "flags": [
+      "DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents."
+     ],
+     "note": "Statute and DHCS page not readable. Not confirmed. Issued by DHCS or the Legislature."
+    },
+    {
+     "index": 3,
+     "program": "mcd",
+     "statuses": [
+      "daca"
+     ],
+     "answer": "Y",
+     "answer_verdict": "unclear",
+     "sources": [
+      {
+       "label": "DHCS MEDIL I 25-27, questions and answers",
+       "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "DHCS MEDIL I 25-27, questions and answers",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Incapsula bot wall, 200 with challenge page. Site quote not checked."
+      },
+      {
+       "label": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
+       "url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "DHCS Immigration Status Categories, July 2025 (columns: satisfactory status, freeze applies, dental removal, premium)",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Incapsula bot wall, 200 with challenge page. Site quote not checked."
+      },
+      {
+       "label": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+       "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+       "replacement_url": null,
+       "http_status": 403,
+       "ok": false,
+       "final_url": null,
+       "doc_file": null,
+       "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+       "role": "sets",
+       "quotes": [],
+       "note": "Not fetched: Cloudflare challenge, 403. Site quote not checked."
+      }
+     ],
+     "flags": [
+      "DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents.",
+      "Archive.org copy for Immigration Categories gave no response through the proxy."
+     ],
+     "note": "DHCS and statute documents not readable. Not confirmed. Issued by DHCS or the Legislature."
+    },
+    {
+     "index": 4,
+     "program": "snap",
+     "statuses": [
+      "par",
+      "ce"
+     ],
+     "answer": "S",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "CDSS ACIN I-29-26 (June 30, 2026)",
+       "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+       "doc_file": "docs/jurCA/I-29_26.txt",
+       "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+       "role": "implements",
+       "quotes": [
+        "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J))."
+       ],
+       "note": "Quote found verbatim."
+      },
+      {
+       "label": "CDSS ACIN I-29-26E (September 30, 2026)",
+       "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+       "doc_file": "docs/jurCA/I-29_26E.txt",
+       "citation": "CDSS ACIN I-29-26E (Sept 30, 2026)",
+       "role": "implements",
+       "quotes": [
+        "For example, a UHP who has been granted re-parole receives an extension to their original UHP immigration status (Office of Refugee Settlement (ORR) Policy Letter 24-01); thus, they remain ineligible for CFAP."
+       ],
+       "note": "Quote replaced with passage found in saved text."
+      }
+     ],
+     "flags": [
+      "Site quote 4.1 held erratum markup in braces; replaced with the clean sentence from the same answer."
+     ],
+     "note": "I-29-26 A15 gives CFAP to parolees and conditional entrants in the wait, not under 18; erratum A14 bars AHPs and UHPs even with re-parole. Issued by CDSS."
+    },
+    {
+     "index": 5,
+     "program": "snap",
+     "statuses": [
+      "u"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "CDSS ACIN I-29-26 (June 30, 2026)",
+       "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+       "doc_file": "docs/jurCA/I-29_26.txt",
+       "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+       "role": "implements",
+       "quotes": [
+        "Noncitizens who filed an application for a U visa or have received a U visa may be eligible for CFAP if they meet all other eligibility criteria."
+       ],
+       "note": "Quote found verbatim."
+      }
+     ],
+     "flags": [],
+     "note": "A16: U visa applicants and holders may be eligible for CFAP if all other criteria met. 'May', so Y holds only with other criteria. Issued by CDSS."
+    },
+    {
+     "index": 6,
+     "program": "snap",
+     "statuses": [
+      "lpr"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "CDSS ACIN I-29-26",
+       "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+       "doc_file": "docs/jurCA/I-29_26.txt",
+       "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+       "role": "implements",
+       "quotes": [
+        "LPRs who have not met the five-year waiting period, do not qualify for an exemption, and are not conferred immediate eligibility may be eligible for CFAP, provided they meet all other program eligibility criteria."
+       ],
+       "note": "Quote found verbatim."
+      }
+     ],
+     "flags": [],
+     "note": "A-LPR in the wait may be eligible for CFAP if other criteria met. Issued by CDSS."
+    },
+    {
+     "index": 7,
+     "program": "snap",
+     "statuses": [
+      "vawa"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "CDSS ACL 25-92",
+       "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-92.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-92.pdf",
+       "doc_file": "docs/jurCA/ACL-25-92.txt",
+       "citation": "CDSS ACL 25-92 (Dec 31, 2025)",
+       "role": "implements",
+       "quotes": [
+        "Thus, most lawfully present noncitizens who lose CalFresh eligibility due to H.R. 1 are not eligible for CFAP, with the exception of battered noncitizens per WIC Section 18930(b)(2)."
+       ],
+       "note": "Quote found verbatim."
+      }
+     ],
+     "flags": [],
+     "note": "ACL 25-92 names battered noncitizens (WIC 18930(b)(2)) as the exception. Issued by CDSS."
+    },
+    {
+     "index": 8,
+     "program": "tanf",
+     "statuses": [
+      "lpr",
+      "vawa",
+      "ce"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "CDSS CalWORKs regulations, citizenship and immigration",
+       "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+       "doc_file": "docs/jurCA/CalWORKs-regs.txt",
+       "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+       "role": "sets",
+       "quotes": [
+        "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met."
+       ],
+       "note": "Quote found verbatim."
+      }
+     ],
+     "flags": [],
+     "note": "ParaRegs say post-8/22/1996 entrants may get state-funded aid. Document names no statuses; it is general. Rev. 5/23. Issued by CDSS."
+    },
+    {
+     "index": 9,
+     "program": "tanf",
+     "statuses": [
+      "par"
+     ],
+     "answer": "Y",
+     "answer_verdict": "supported",
+     "sources": [
+      {
+       "label": "CDSS ACIN I-15-26",
+       "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
+       "replacement_url": null,
+       "http_status": 200,
+       "ok": true,
+       "final_url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
+       "doc_file": "docs/jurCA/I-15_26.txt",
+       "citation": "CDSS ACIN I-15-26 (Apr 24, 2026)",
+       "role": "sets",
+       "quotes": [
+        "CalWORKs: In accordance with the Manual of Policies and Procedures (MPP) 42- 431.221(c), individuals paroled into the U.S. under INA \u00a7 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met."
+       ],
+       "note": "Quote replaced with passage found in saved text."
+      }
+     ],
+     "flags": [
+      "Site quote had '42-431.221(c)' and 'section'; the PDF reads '42- 431.221(c)' and '\u00a7'. Replacement matches saved text."
+     ],
+     "note": "I-15-26 says 212(d)(5) parolees meet CalWORKs qualified noncitizen rule, issued by CDSS Apr 24, 2026. Issued by CDSS."
+    }
+   ],
+   "flags": [
+    "Rules 0 to 3 (all Medi-Cal) rest on DHCS pages and Cal. WIC 14007.8, none readable by script. Rules 4 to 9 (CalFresh, CFAP, CalWORKs) confirmed from CDSS PDFs."
+   ]
+  }
+ }
+}
