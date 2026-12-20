@@ -345,6 +345,15 @@
                 "quote": "6. An alien admitted to the U.S. under the Iraqi and Afghan Special Immigrant provisions per SI 00502.109. 7. An alien admitted under the Victims of Severe Forms of Trafficking provisions per SI 00502.111 .",
                 "quote_sha256": "75110dc4d940605139134b8e28ec0676ab11d742beb707d412c33791aeb6b906",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "explains",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+                "quote": "For eligibility of Special Immigrants (SI) or Non-Special Immigrants (Non-SI) (e.g., Iraqi/Afghan), see SI 00502.109.",
+                "quote_sha256": "1269b53d717e0e28a5d76ee25a95657a0f3c67efc5ee2ea84edb9b36cfb49589",
+                "retrieved_at": "2026-12-20",
+                "role_note": "SI 00502.109 returned HTTP 404 on 2026-12-20"
               }
             ]
           },
@@ -368,6 +377,15 @@
                 "quote": "(1) resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of the Immigration and Nationality Act ( 8 U.S.C. 1157 ) to the same extent as such refugees",
                 "quote_sha256": "2ff3e006e27079a95fedcac24692ed9608c0a1d36cece0f9adb908eec549b68a",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+                "role": "explains",
+                "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+                "quote": "For eligibility of humanitarian parolees (e.g., Ukrainian), see SI 00502.112.",
+                "quote_sha256": "474c27a25feb9b7efcf752ac2548bc6a87a583cbb233da15da590770b49a79f8",
+                "retrieved_at": "2026-12-20",
+                "role_note": "SI 00502.112 returned HTTP 404 on 2026-12-20, so the section it points to was not read"
               }
             ]
           },
@@ -790,6 +808,24 @@
           "quote": "(1) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act [ 8 U.S.C. 1101 et seq.], (2) an alien who is granted asylum under section 208 of such Act [ 8 U.S.C. 1158 ], (3) a refugee who is admitted to the United States under section 207 of such Act [ 8 U.S.C. 1157 ], (4) an alien who is paroled into the United States under section 212(d)(5) of such Act [ 8 U.S.C. 1182(d)(5) ] for a period of at least 1 year, (5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ), (6) an alien who is granted conditional entry pursuant to section 203(a)(7) of such Act [ 8 U.S.C. 1153(a)(7) ] as in effect prior to April 1, 1980 , (7) an alien who is a Cuban and Haitian entrant (as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ), or (8) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 1612(b)(2)(G) of this title .",
           "quote_sha256": "de06919517cd8d7cf54b782bd348dfe06d544561ef9e8fdec8c5c633b4987a98",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+          "quote": "For eligibility of humanitarian parolees (e.g., Ukrainian), see SI 00502.112.",
+          "quote_sha256": "474c27a25feb9b7efcf752ac2548bc6a87a583cbb233da15da590770b49a79f8",
+          "retrieved_at": "2026-12-20",
+          "role_note": "SI 00502.112 returned HTTP 404 on 2026-12-20, so the section it points to was not read"
+        },
+        {
+          "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+          "role": "explains",
+          "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+          "quote": "For eligibility of Special Immigrants (SI) or Non-Special Immigrants (Non-SI) (e.g., Iraqi/Afghan), see SI 00502.109.",
+          "quote_sha256": "1269b53d717e0e28a5d76ee25a95657a0f3c67efc5ee2ea84edb9b36cfb49589",
+          "retrieved_at": "2026-12-20",
+          "role_note": "SI 00502.109 returned HTTP 404 on 2026-12-20"
         }
       ],
       "evidence": {
@@ -805,7 +841,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.ssi-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: . Agent notes: cat: POMS lists withholding under 241(b)(3) only. CAT deferral is not a qualified status; CAT withholding is not addressed in the pages I read. hp: POMS 00502.112 (humanitarian parolees) was not retrievable (HTTP 404 at the usual path). Statutes give refugee-equivalent benefits; Afghan benefits end at the later of 3/31/2023 or end of parole. Verification flags: SSI rows marked S are supported as 'some people'. Each depends on a second ground (40 quarters, seven-year clock, military, 8/22/1996 residence) that the status alone does not give. POMS SI 00502.109 (special immigrants) and SI 00502.112 (humanitarian parolees) returned HTTP 404 at the secure.ssa.gov path I tried; the statutes are quoted in their place. COFA (cofa Y): SI 00502.113 says eligible if all other rules are met, and that spouses and children of Micronesian and Marshallese service members also qualify. Site rule says 'Green card holders need 40 work quarters, a military tie or 1996 residence'. POMS also lists receipt of SSI on 8/22/1996."
+      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.ssi-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: . Agent notes: cat: POMS lists withholding under 241(b)(3) only. CAT deferral is not a qualified status; CAT withholding is not addressed in the pages I read. hp: POMS 00502.112 (humanitarian parolees) was not retrievable (HTTP 404 at the usual path). Statutes give refugee-equivalent benefits; Afghan benefits end at the later of 3/31/2023 or end of parole. Verification flags: SSI rows marked S are supported as 'some people'. Each depends on a second ground (40 quarters, seven-year clock, military, 8/22/1996 residence) that the status alone does not give. POMS SI 00502.109 (special immigrants) and SI 00502.112 (humanitarian parolees) returned HTTP 404 at the secure.ssa.gov path I tried; the statutes are quoted in their place. COFA (cofa Y): SI 00502.113 says eligible if all other rules are met, and that spouses and children of Micronesian and Marshallese service members also qualify. Site rule says 'Green card holders need 40 work quarters, a military tie or 1996 residence'. POMS also lists receipt of SSI on 8/22/1996. Checked 2026-12-20: POMS SI 00502.100 (TN 76, effective 10/15/2026) sends the reader to SI 00502.112 for humanitarian parolees and to SI 00502.109 for Iraqi and Afghan special immigrants. Both pages returned HTTP 404 on secure.ssa.gov on 2026-12-20 (the apps10 and poms.nsf paths), and the Internet Archive holds no capture of either. The seven-year clock for Afghan and Ukrainian parolees is therefore not confirmed; the hp answer S rests on the statute quotes."
     }
   ],
   "tests": [

@@ -82,13 +82,17 @@ LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 
 # 3. Tax credit refund limit (draft), hp: U to S (8 U.S.C. 1641(b)(4) qualifies parole of at least one year).
 FIX = json.loads((VER / 'fixes-2026-12-19.json').read_text(encoding='utf-8'))
 GAPS = json.loads((VER / 'gaps-2026-12-20.json').read_text(encoding='utf-8'))
+# Third round, 2026-12-20: verification/settle-2026-12-20.json (special immigrants in Medicaid, the premium tax credit answer for Convention Against Torture protection,
+# the SSI pointers to SI 00502.109 and SI 00502.112, and the California Medi-Cal split). Its case quotes join the second round's.
+SETTLE = json.loads((VER / 'settle-2026-12-20.json').read_text(encoding='utf-8'))
+GAPS['cases'].update(SETTLE['cases'])
 LAW[('rca', 'hp')] = 'S'
 # Graham, 2026-12-20 ("Yes, second PR"), after the check of the 19 rules (answers the sources do not support):
 LAW[('ptc', 'pasy')] = 'S'   # 45 CFR 155.20(11) counts a pending asylum applicant only if under 14 or holding a work permit (item (6))
 LAW[('ptc', 'cat')] = 'S'    # item (12) names withholding under the Convention Against Torture, not deferral of removal
 LAW[('hud', 'ltr')] = 'C'    # 42 U.S.C. 1436a(a)(6) says eligible, the January 2026 HUD letter says ineligible: the same statute-versus-letter conflict that wh carries as C
 LAW[('hud', 't')] = 'U'      # 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible: the notes already say not settled
-LAW[('mcd', 'siv')] = 'W'    # the quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes were not retrieved
+# mcd siv: W on 2026-12-20 because the SIV statutes were not retrieved; Y again the same day once Pub. L. 110-181 sec. 1244(g) and Pub. L. 111-8 sec. 602(b)(8) were read (see SETTLE program_notes)
 LAW[('l8', 'hp')] = 'S'
 LAW[('mcd', 'am')] = 'S'     # Graham, 2026-12-20: CMS SHO 26-001 Appendix A, federal funding for full benefits ends 10/1/26 for Amerasians who have not adjusted to LPR
 # Graham, 2026-12-20, after the check of the 19 rules: che and cofa are named in 42 U.S.C. 1395mmm(a)(3) and (a)(4) and the CMS rule is effective 2027-01-01,
@@ -114,7 +118,7 @@ FIX_NOTES = {
             'and item (12) names withholding of removal under the Convention Against Torture but not deferral of removal.'),
     'hud': (' Corrected 2026-12-20 after a check against the sources: ltr Y to C and t Y to U. For ltr, 42 U.S.C. 1436a(a)(6) names temporary residents under 8 U.S.C. 1255a while the January 2026 HUD letter lists '
             'Temporary Resident among ineligible SAVE responses, the same statute-versus-letter conflict this rule carries as C for wh. For t, 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible.'),
-    'mcd': (' Corrected 2026-12-20 after a check against the sources: siv Y to W. The quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) were not retrieved.'),
+    'mcd': (' Earlier on 2026-12-20 siv was set to W because the SIV statutes had not been read; the correction below reverses that.'),
     'mcr': (' Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) '
             'name both groups, 91 FR 70992 says "These regulations are effective on January 1, 2027.", and the 18 month delay in section 1899C(b)(1) '
             '(2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups '
@@ -127,6 +131,8 @@ FIX_NOTES = {
            'proposed text adopts 1641(b). No text read says every Afghan or Ukrainian parole is a year or more, so the answer is some people. The rule stays a draft.'),
 }
 for _k, _v in GAPS['program_notes'].items():
+    FIX_NOTES[_k] = FIX_NOTES.get(_k, '') + _v
+for _k, _v in SETTLE['program_notes'].items():
     FIX_NOTES[_k] = FIX_NOTES.get(_k, '') + _v
 HP_ROLE = {
     'rca': 'Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date',
@@ -429,15 +435,21 @@ def build_federal():
 # ---------------------------------------------------------------- jurisdiction rules
 LEFT_OUT = set()  # Graham, 2026-12-19: no jurisdiction is held back; the 11 blocked sources were read with a browser or an official copy
 BROWSER_FILES = ('jurCA2', 'jurTXNM2', 'jurNYDC2')  # the blocked sources, read with Playwright or an archived official copy
-# Graham, 2026-12-20 ("You can split the California roll"): the two DHCS pages disagree for wh and ce, so the California Medi-Cal rule for ref, asy, wh, par, ce, t, vawa and hp
-# becomes two rules. The changes page (emergency and pregnancy care only from 2027-07-01) names asy, par, hp, t and vawa, and the chart supports E for ref, so those keep E.
-# The changes page does not name wh or ce, and the chart says they keep full Medi-Cal and pay a premium, so those two answer Y.
+# Graham, 2026-12-20 ("You can split the California roll"): the two DHCS pages disagree, so the California Medi-Cal rule for ref, asy, wh, par, ce, t, vawa and hp was split in two.
+# Settled 2026-12-20 (third round): the DHCS changes page and the chart disagree for every status but ref. Both say a refugee moves to emergency and pregnancy care only on July 1, 2027, so ref stays E.
+# For the other seven the changes page says restricted scope from July 1, 2027, the chart says full Medi-Cal with a premium, and Cal. Welf. & Inst. Code 14007.8 (read in full) gives full scope with a premium
+# to people without satisfactory immigration status who enrolled before January 1, 2026 and restricted scope to those who apply on or after that date, so the status alone does not decide: S.
 SPLIT_RULES = {('ca', 1): [
-    {'statuses': ['ref', 'asy', 'par', 't', 'vawa', 'hp'], 'answer': 'E', 'former_ids': ['immigration.mcd.status-answer-ref-and-7-more.ca'],
-     'split_note': ' Split 2026-12-20: this rule keeps E for ref, asy, par, t, vawa and hp. The DHCS changes page names asy, par, hp, t and vawa (emergency and pregnancy care only from July 1, 2027) and the chart supports E for ref. wh and ce moved to their own rule.'},
-    {'statuses': ['wh', 'ce'], 'answer': 'Y', 'word': 'Yes, with a premium',
-     'rule': 'Withholding of removal and conditional entry keep full Medi-Cal and pay a premium, per the Department of Health Care Services chart. Its changes page does not name these two statuses.',
-     'split_note': ' Split 2026-12-20: the DHCS chart says wh and ce keep full Medi-Cal and move to emergency-only dental (age 21 to 59) and must pay a premium; the changes page does not name them, so E had no support.'},
+    {'statuses': ['ref'], 'answer': 'E', 'former_ids': ['immigration.mcd.status-answer-ref-and-5-more.ca', 'immigration.mcd.status-answer-ref-and-7-more.ca'],
+     'split_note': ' Settled 2026-12-20: ref keeps E. The DHCS changes page names refugees (emergency and pregnancy care only from July 1, 2027) and the DHCS chart moves a refugee to emergency-only Medi-Cal with no premium. '
+                   'asy, wh, par, ce, t, vawa and hp moved to their own rule at S. A DHCS letter of October 2026 (MEDIL I 26-27) also says this group moves to restricted scope on July 1, 2027 unless eligible under another state-funded full scope group; '
+                   'it was seen in a search excerpt only, its page returned a bot wall to scripted reads, so it is not quoted.'},
+    {'statuses': ['asy', 'wh', 'par', 'ce', 't', 'vawa', 'hp'], 'answer': 'S', 'word': 'Some people or some places', 'former_ids': ['immigration.mcd.status-answer-wh-ce.ca'],
+     'rule': 'People in these statuses who lost federal Medicaid on October 1, 2026 keep state-funded full Medi-Cal until June 30, 2027. After that the two Department of Health Care Services pages disagree. The changes page says emergency and pregnancy care only from July 1, 2027. The chart says full Medi-Cal with a premium and emergency-only dental. California law (Welfare and Institutions Code 14007.8) gives full scope with a premium to people without satisfactory immigration status who enrolled before January 1, 2026, and emergency and pregnancy care only to people who apply on or after that date, so the answer depends on more than the status.',
+     'extra_basis': SETTLE['ca_extra'],
+     'split_note': ' Settled 2026-12-20: asy, par, hp, t and vawa moved from E and wh and ce from Y to S. The changes page says restricted scope from July 1, 2027 for these groups; the chart (accurate as of August 2026, valid through June 30, 2027) says full Medi-Cal with a premium and emergency-only dental for asylee, withholding, conditional entrant, parole of one year or more, battered immigrant and trafficking rows; '
+                   'Cal. Welf. & Inst. Code 14007.8(b)(1) and (j)(1)(A) make the outcome turn on whether the person enrolled before January 1, 2026, and ACWDL 26-13 calls a person without a status satisfactory for federal Medicaid UIS. '
+                   'Sections 14011.2 and 14007.5 and the 2026-27 budget provision that DHCS says moves this group to restricted scope were not read (leginfo blocked scripted reads), so this answer is not final; see the PR body.'},
 ]}
 DROP_QUOTES = {'DC Health Care Alliance for Adults ("Alliance") Program is a'}  # the checker could not find it
 
@@ -498,6 +510,9 @@ def build_jurisdictions():
                     if not any(b.get('quote') == q for b in lb):
                         lb.append(basis(s, q))
             note_extra = ''
+            for e_ in rule.get('extra_basis', []):
+                if not any(b.get('quote') == e_['quote'] for b in lb):
+                    lb.append(gap_basis(e_))
             if not lb:
                 # New Mexico Medicaid, second rule: the NMAC page was blocked and the agent saved no quote of its own. The
                 # Health Care Authority page it names in its note is the one the first New Mexico Medicaid rule quotes.
