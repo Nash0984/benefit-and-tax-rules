@@ -401,9 +401,17 @@ class Z3RuleBuilder:
         raise ValueError(f"Unsupported op {op!r} in publish checker")
 
 
+def is_jurisdiction_above(parent: Any, child: Any) -> bool:
+    """True when `parent` is US and `child` is not, or `parent` is the State that `child` sits in (a code 'XX' or 'XX-...')."""
+    if not isinstance(parent, str) or not isinstance(child, str) or parent == child:
+        return False
+    return parent == "US" or (len(parent) == 2 and child.startswith(parent + "-"))
+
+
 def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[str, Any]:
     problems: list[str] = []
     warnings: list[str] = []
+    gaps: list[str] = []
     validator = None
     if schema_path:
         resolved_schema = schema_path.resolve()
@@ -564,14 +572,45 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                         problems.append(f"{rel} version[{idx}]: Z3 expr check could not run, so the formula is unproven ({exc})")
 
         active_windows.sort()
+        found_gaps: list[tuple[str, str]] = []
         for (a_from, a_to), (b_from, _) in zip(active_windows, active_windows[1:]):
             if a_to is None or a_to >= b_from:
                 problems.append(f"{rel}: overlapping active versions ({a_from}..{a_to or 'open'} and {b_from})")
+                continue
+            first_missing = (dt.date.fromisoformat(a_to) + dt.timedelta(days=1)).isoformat()
+            last_missing = (dt.date.fromisoformat(b_from) - dt.timedelta(days=1)).isoformat()
+            if first_missing <= last_missing:
+                found_gaps.append((first_missing, last_missing))
+        # A gap is allowed only when the record declares it with a reason. The engine refuses to answer on those days.
+        declared = [
+            (g.get("from"), g.get("to"), g.get("reason"))
+            for g in record.get("declared_gaps") or []
+            if isinstance(g, dict)
+        ]
+        declared_ranges = {(f, t) for f, t, _ in declared}
+        for first, last in found_gaps:
+            if (first, last) in declared_ranges:
+                reason = next(r for f, t, r in declared if (f, t) == (first, last))
+                gaps.append(f"{rel}: no active version from {first} to {last} (declared: {reason})")
+            else:
+                problems.append(f"{rel}: no active version from {first} to {last}; add a version or declare the gap in declared_gaps with a reason")
+        for f, t, _ in declared:
+            if (f, t) not in set(found_gaps):
+                problems.append(f"{rel}: declared_gaps entry {f}..{t} matches no gap between active versions")
 
         # Governance checks: authority.replaces and bounded_by / limit
         authority = record.get("authority") or {}
-        if isinstance(authority.get("replaces"), str) and authority["replaces"] not in rules_by_id:
-            problems.append(f"{rel}: authority.replaces targets missing rule '{authority['replaces']}'")
+        if isinstance(authority.get("replaces"), str):
+            replaced = rules_by_id.get(authority["replaces"])
+            if replaced is None:
+                problems.append(f"{rel}: authority.replaces targets missing rule '{authority['replaces']}'")
+            elif not is_jurisdiction_above(replaced.get("jurisdiction"), record.get("jurisdiction")):
+                problems.append(
+                    f"{rel}: authority.replaces targets '{authority['replaces']}' of jurisdiction {replaced.get('jurisdiction')!r}, "
+                    f"which is not above {record.get('jurisdiction')!r} (a rule replaces a rule of US or of its own State)"
+                )
+            if not (isinstance(authority.get("type"), str) and authority["type"].strip()):
+                problems.append(f"{rel}: a rule that replaces '{authority['replaces']}' must name its authority type")
         bounded_by = record.get("bounded_by")
         if isinstance(bounded_by, str):
             bound_rec = rules_by_id.get(bounded_by)
@@ -617,6 +656,7 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
         "z3RulesChecked": z3_checked,
         "problems": problems,
         "warnings": warnings,
+        "gaps": gaps,
     }
 
 
@@ -636,6 +676,8 @@ def main() -> int:
         print(f"Z3 rules checked: {report['z3RulesChecked']}")
         for w in report["warnings"]:
             print(f"WARNING: {w}")
+        for g in report["gaps"]:
+            print(f"NOTE: {g}")
         for p in report["problems"]:
             print(f"ERROR: {p}", file=sys.stderr)
     return 0 if report["ok"] else 1

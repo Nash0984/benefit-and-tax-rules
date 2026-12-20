@@ -50,6 +50,7 @@ TOP_LEVEL_KEY_ORDER = (
     'authority',
     'bounded_by',
     'limit',
+    'declared_gaps',
     'versions',
     'tests',
     'origin',
