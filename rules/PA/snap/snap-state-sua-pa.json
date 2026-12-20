@@ -12,13 +12,6 @@
   "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
-  "declared_gaps": [
-    {
-      "from": "2002-10-01",
-      "to": "2004-09-30",
-      "reason": "No primary source found for the Pennsylvania heating and non-heating allowances in federal fiscal years 2003 and 2004. The Handbook history list starts at October 2004, and no Pennsylvania Bulletin notice for 2002 to 2005 was found. The engine refuses to answer on these days. Not a finding that no allowance applied."
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -59,6 +52,74 @@
       },
       "title": "Pennsylvania non-heating utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
       "notes": "Ends 2002-09-30 as of 2026-12-12: the Handbook prints no heating or non-heating figure before October 2004, and Pennsylvania reviews the allowances each year (55 Pa. Code 501.7(a)(2)), so only federal fiscal year 2002 is claimed (SNAP Handbook, Chapter 560 Appendix A, https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm). Days after it and before October 1, 2004 hold no Pennsylvania figure (see declared_gaps); the Handbook rows from October 2004 are in the versions below. Earlier note: This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "effective": {
+        "from": "2002-10-01",
+        "to": "2003-09-30"
+      },
+      "status": "active",
+      "value": 18100,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, Food Stamp Program, Standard Utility Allowances (SUA) Charts, Fiscal Year 2003 (revised 3/31/03); Internet Archive capture of www.fns.usda.gov/fsp/rules/Memo/02/SUAAlpha.htm",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20040809194938/http://www.fns.usda.gov/fsp/rules/Memo/02/SUAAlpha.htm",
+          "locator": "Pennsylvania row",
+          "quote": "Pennsylvania | $333 | $181 | $26 | 10/1/02 | No",
+          "quote_sha256": "fe52c46ca25a5f004c30144a8aa6e0e550c0e1b3973a23a0d2e3c1e8cf8a8488",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills federal fiscal year 2003, which was a declared gap, from the FNS state chart.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "9f139ed5fb893691ae51250edd348b16706bc4b501b3d500ffe4858811996d21"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance (NHSUA)",
+      "notes": "Federal fiscal year 2003 (October 1, 2002 to September 30, 2003). The Handbook history list prints no heating or non-heating figure before October 2004, and no Pennsylvania Bulletin notice after 32 Pa.B. 392 gives one. This figure is the FNS state chart for fiscal year 2003 (revised 3/31/03), read from the Internet Archive capture of the FNS page, which lists Pennsylvania as \"in effect as of 10/1/02\" at the October 2001 figure."
+    },
+    {
+      "effective": {
+        "from": "2003-10-01",
+        "to": "2004-09-30"
+      },
+      "status": "active",
+      "value": 18900,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2004 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2004",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/qcfy2004.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 353 189 28 $45 Single Utility Allowance",
+          "quote_sha256": "90475a801731377550c826d388b0b6b0eeff1ce4ffcadb4ae5f30d8dc15bc54b",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills federal fiscal year 2004, which was a declared gap, from the FNS-sourced QC technical documentation.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "9f139ed5fb893691ae51250edd348b16706bc4b501b3d500ffe4858811996d21"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance (NHSUA)",
+      "notes": "Federal fiscal year 2004 (October 1, 2003 to September 30, 2004). The Handbook history list has no row for October 2003. This figure is the FNS-sourced fiscal year 2004 table of standard utility allowances in the SNAP QC database technical documentation (published by Mathematica for FNS), which prints one Pennsylvania row for the whole fiscal year. The fiscal year 2005 figure in the Handbook history list (row 10/04) is the next change."
     },
     {
       "effective": {
@@ -367,42 +428,50 @@
         "to": "2012-09-30"
       },
       "status": "active",
-      "value": 27600,
+      "value": 27800,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2012 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2012",
           "role": "sets",
-          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
-          "locator": "Standard Utility Allowance table (55 Pa. Code § 501.7(a)(2)), row 10/10",
-          "quote": "10/10 (1–3 persons) | $142 | $524 | $276 | $52",
-          "quote_sha256": "5ce5ab9c9ab84f334f5e3051c75185523c98fff906e810536c710427e5e0aea7",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/FY%202012%20Tech%20Doc.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 536 278 33 53 53 53 53 53",
+          "quote_sha256": "bc9dee1465ce189f6c5a3326ae1c4f6b52a83ea4d1732beedf76cebf27ef001e",
           "retrieved_at": "2026-12-20"
         },
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
           "role": "sets",
           "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
-          "locator": "Standard Utility Allowance table (55 Pa. Code § 501.7(a)(2)), column heads",
-          "quote": "Heating | Non-heating | Limited",
-          "quote_sha256": "5e75eaf7bd266b6628677d0fbec44045688c411c294fc66703cdc256fe27ad28",
+          "locator": "10/12 row",
+          "quote": "10/12 (1–3 persons) | $147 | $536 | $278 | $54",
+          "quote_sha256": "cb26c657e702ccb376649ea64ba30c6aacc20560fb6c11c52711daf29d795586",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS operations memorandum OPS120901, SNAP Mass Grant Changes (September 12, 2012)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2016-6/SNAP/OPS120901.pdf",
+          "quote": "There are no changes to SNAP in the following areas: Minimum Benefit Heating SUA Non-Heating SUA Telephone Allowance Homeless Shelter Deduction $ 16 $ 536 $ 278 $ 33 $ 143",
+          "quote_sha256": "d660f30cc8e2dec3a6f7336ea9cc3ac82030912fad7098e45bca833f2a19cde7",
           "retrieved_at": "2026-12-20"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
         "verified_at": "2026-12-20"
       },
       "change": {
         "by": "Claude, for Graham O'Neill",
         "at": "2026-12-20",
-        "reason": "Adds Pennsylvania's non-heating standard utility allowance for federal fiscal year 2012 from its SNAP Handbook, replacing \"figures not yet entered\".",
+        "reason": "Corrects federal fiscal year 2012: the figure changed on 2011-10-01, not 2012-10-01, per the FNS-sourced fiscal year 2012 table and the September 2012 operations memorandum.",
         "ai_drafted": {
           "model": "claude-sonnet-5-5",
-          "instructions_sha256": "8b535b347a1cc309bc63d34d515aea411d5fc3fc78846cc54dd173f10b643cec"
+          "instructions_sha256": "9f139ed5fb893691ae51250edd348b16706bc4b501b3d500ffe4858811996d21"
         }
       },
       "title": "Pennsylvania non-heating standard utility allowance (NHSUA), two utilities other than heating or cooling",
-      "notes": "Federal fiscal year 2012 (October 1, 2011 to September 30, 2012). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/11; the governing row is the latest one before it, 10/10, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2012 (October 1, 2011 to September 30, 2012). The FNS-sourced fiscal year 2010 and 2011 tables print $524 and $276 for Pennsylvania and the fiscal year 2012 table prints $536 and $278 with no mid-year split, so the change took effect on 2011-10-01. The Handbook history list labels its $536 and $278 row \"10/12\" and has no row for October 2011, but its standard deduction on that row ($147) differs from the October 2012 table ($149) and the September 2012 operations memorandum already lists $536 and $278 as unchanged, so the label is a typing error. Earlier text said no source showed the figure was kept: the fiscal year 2012 table is that source."
     },
     {
       "effective": {

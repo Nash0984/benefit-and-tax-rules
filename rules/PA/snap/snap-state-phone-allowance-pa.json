@@ -264,33 +264,41 @@
         "to": "2010-09-30"
       },
       "status": "active",
-      "value": 3200,
+      "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "citation": "PA DHS operations memorandum OPS-09-09-01, SNAP Mass Grant Changes (September 2009)",
           "role": "sets",
-          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
-          "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
-          "quote": "10/08 | $32",
-          "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/assets/docs/OPS090901.pdf",
+          "quote": "Telephone Allowance $ 33",
+          "quote_sha256": "d6f6c082d568bfcaffd078b76191810d96bd7a117105de0ef88e07755e9ef30d",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2010 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2010",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202010.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 524 276 33 52 52 52 52 52",
+          "quote_sha256": "28d97e66e51022a040f7ea0e7e586c1f53ae88ee9fc19f26f8764158fefb88bc",
           "retrieved_at": "2026-12-20"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
         "verified_at": "2026-12-20"
       },
       "change": {
         "by": "Claude, for Graham O'Neill",
         "at": "2026-12-20",
-        "reason": "Adds Pennsylvania's telephone allowance for federal fiscal year 2010 from its SNAP Handbook, replacing \"figures not yet entered\".",
+        "reason": "Corrects federal fiscal year 2010: the telephone allowance was $33 from October 2009, not $32, per the DHS memorandum and the FNS-sourced table.",
         "ai_drafted": {
           "model": "claude-sonnet-5-5",
-          "instructions_sha256": "8b535b347a1cc309bc63d34d515aea411d5fc3fc78846cc54dd173f10b643cec"
+          "instructions_sha256": "9f139ed5fb893691ae51250edd348b16706bc4b501b3d500ffe4858811996d21"
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2010 (October 1, 2009 to September 30, 2010). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/09; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2010. The DHS operations memorandum OPS-09-09-01 (September 2009) lists a Telephone Allowance of $33 for October 2009. The FNS-sourced fiscal year 2010 table of standard utility allowances prints $33 for Pennsylvania. The Handbook telephone history list has no row between 10/08 ($32) and 10/12 ($33), but the 2009 memorandum and the FNS tables show the $33 figure was already in force from October 2009, so the \"10/12\" label is a typing error."
     },
     {
       "effective": {
@@ -298,33 +306,33 @@
         "to": "2011-09-30"
       },
       "status": "active",
-      "value": 3200,
+      "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2011 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2011",
           "role": "sets",
-          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
-          "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
-          "quote": "10/08 | $32",
-          "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202011.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 524 276 33 52 52 52 52 52",
+          "quote_sha256": "28d97e66e51022a040f7ea0e7e586c1f53ae88ee9fc19f26f8764158fefb88bc",
           "retrieved_at": "2026-12-20"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
         "verified_at": "2026-12-20"
       },
       "change": {
         "by": "Claude, for Graham O'Neill",
         "at": "2026-12-20",
-        "reason": "Adds Pennsylvania's telephone allowance for federal fiscal year 2011 from its SNAP Handbook, replacing \"figures not yet entered\".",
+        "reason": "Corrects federal fiscal year 2011: the telephone allowance was $33 from October 2009, not $32, per the DHS memorandum and the FNS-sourced table.",
         "ai_drafted": {
           "model": "claude-sonnet-5-5",
-          "instructions_sha256": "8b535b347a1cc309bc63d34d515aea411d5fc3fc78846cc54dd173f10b643cec"
+          "instructions_sha256": "9f139ed5fb893691ae51250edd348b16706bc4b501b3d500ffe4858811996d21"
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2011 (October 1, 2010 to September 30, 2011). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/10; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2011. The FNS-sourced fiscal year 2011 table of standard utility allowances prints $33 for Pennsylvania. The Handbook telephone history list has no row between 10/08 ($32) and 10/12 ($33), but the 2009 memorandum and the FNS tables show the $33 figure was already in force from October 2009, so the \"10/12\" label is a typing error."
     },
     {
       "effective": {
@@ -332,33 +340,33 @@
         "to": "2012-09-30"
       },
       "status": "active",
-      "value": 3200,
+      "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2012 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2012",
           "role": "sets",
-          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
-          "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
-          "quote": "10/08 | $32",
-          "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/FY%202012%20Tech%20Doc.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 536 278 33 53 53 53 53 53",
+          "quote_sha256": "bc9dee1465ce189f6c5a3326ae1c4f6b52a83ea4d1732beedf76cebf27ef001e",
           "retrieved_at": "2026-12-20"
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
         "verified_at": "2026-12-20"
       },
       "change": {
         "by": "Claude, for Graham O'Neill",
         "at": "2026-12-20",
-        "reason": "Adds Pennsylvania's telephone allowance for federal fiscal year 2012 from its SNAP Handbook, replacing \"figures not yet entered\".",
+        "reason": "Corrects federal fiscal year 2012: the telephone allowance was $33 from October 2009, not $32, per the DHS memorandum and the FNS-sourced table.",
         "ai_drafted": {
           "model": "claude-sonnet-5-5",
-          "instructions_sha256": "8b535b347a1cc309bc63d34d515aea411d5fc3fc78846cc54dd173f10b643cec"
+          "instructions_sha256": "9f139ed5fb893691ae51250edd348b16706bc4b501b3d500ffe4858811996d21"
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2012 (October 1, 2011 to September 30, 2012). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/11; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2012. The FNS-sourced fiscal year 2012 table of standard utility allowances prints $33 for Pennsylvania. The Handbook telephone history list has no row between 10/08 ($32) and 10/12 ($33), but the 2009 memorandum and the FNS tables show the $33 figure was already in force from October 2009, so the \"10/12\" label is a typing error."
     },
     {
       "effective": {
