@@ -25,6 +25,12 @@ const PUBLISHED_RELEASE_PATHS = {
     responses: { 200: { description: 'The manifest. It never changes.', ...release, content: { 'text/plain': { schema: { type: 'string' } } } }, ...errors(404) },
   } },
   '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The ES module rule-engine/rule-book.js at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
+  '/v1/releases/{commit}/changes': { get: {
+    tags: ['Releases'], summary: 'The rules that differ from another release', operationId: 'getReleaseChanges',
+    parameters: [COMMIT, { name: 'since', in: 'query', required: true, description: 'The 40 hex digit commit of the release to compare with.', schema: { type: 'string' } }],
+    description: 'Read from the two manifests: the rule ids added, removed and changed (with whether the running view changed too) since that release.',
+    responses: { 200: { description: 'The differences. They never change.', ...release, content: { 'application/json': { schema: { type: 'object' } } } }, ...errors(400, 404) },
+  } },
   '/v1/releases/{commit}/pack': { get: {
     tags: ['Releases'], summary: 'The rules a tool needs, by root ids', operationId: 'getPack', parameters: [COMMIT,
       { name: 'roots', in: 'query', description: 'Rule ids separated by commas (at most 300).', schema: { type: 'string' } },
@@ -165,10 +171,10 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       ...(includeComputeBackend ? {
         '/v1/verify-explanation': {
           post: {
-            tags: ['Engine'], summary: 'Verify an AI explanation against a Z3 proof and attested legal quotes', operationId: 'verifyExplanation',
-            description: 'Neurosymbolic AI grounding gate: checks that an explanation is backed by a verified Z3 proof digest and that every quoted excerpt matches an attested SHA-256 legal-basis quote hash.',
-            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['explanation', 'verification'], properties: { explanation: { type: 'string' }, verification: { type: 'object' }, quotedExcerpts: { type: 'array', items: { type: 'string' } } } } } } },
-            responses: { 200: json({ type: 'object' }, 'Whether the explanation passed symbolic grounding.'), ...errors(400, 413, 415, 502, 503) },
+            tags: ['Engine'], summary: 'Check an AI explanation against a rule the server solves itself and attested legal quotes', operationId: 'verifyExplanation',
+            description: 'Gate for an AI explanation. The server solves the named rule with Z3 itself and ignores any result from the caller (a `verification` field is refused with 400). It checks that Z3 found one answer for these facts, that the JavaScript engine agrees, and that every quoted excerpt, at least one, appears in the explanation and matches an attested SHA-256 legal-basis quote hash. The response lists `checked` and `notChecked`. It does not read the explanation\'s claims, and no separate proof checker has read a proof.',
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['explanation', 'rule', 'quotedExcerpts'], properties: { explanation: { type: 'string' }, rule: { type: 'object', required: ['id'], properties: { id: { type: 'string' }, facts: { type: 'object' }, on: { type: 'string', format: 'date' }, overrides: { type: 'object' } } }, quotedExcerpts: { type: 'array', minItems: 1, items: { type: 'string' } } } } } } },
+            responses: { 200: json({ type: 'object' }, 'Whether the explanation passed the checks listed in `checked`, with `reasonCode` when it did not.'), ...errors(400, 413, 415, 502, 503) },
           },
         },
         '/v1/microsimulation/caseload': {

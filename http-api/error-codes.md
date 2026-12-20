@@ -60,14 +60,23 @@ Status 400. `overrides` must be an object mapping rule ids to replacement values
 ## bad_prefixes
 Status 400. `prefixes` must be the starts of rule ids, 3 characters or more each, separated by commas (published releases only).
 
+## bad_quoted_excerpts
+Status 400. `quotedExcerpts` must be an array of strings.
+
 ## bad_roots
 Status 400. `roots` must be rule ids separated by commas (published releases only).
 
 ## bad_roster
 Status 400. `roster` must be an object with a non-empty `members` array of valid person records (and valid `unitId`/`memberId` references if provided).
 
+## bad_rule
+Status 400. `rule` must be an object with the rule `id` and its `facts`, such as `{ "id": "...", "facts": {}, "on": "2026-03-01" }`.
+
 ## bad_simulation
 Status 400. The microsimulation request has invalid rules, households, income range, step size, or limits.
+
+## bad_since
+Status 400. `since` must be the 40 hex digit commit of a published release (the changes route of a published release).
 
 ## bad_view
 Status 400. `view` must be `running` or `full` (published releases only).
@@ -143,6 +152,9 @@ Status 404. No policy authoring change request has that id.
 
 ## unknown_rule
 Status 404. No rule has that id.
+
+## verification_not_accepted
+Status 400. `POST /v1/verify-explanation` solves the rule itself and does not accept a `verification` result from the caller. Send `rule: { id, facts, on }` instead.
 
 ## unsupported_media_type
 Status 415. Send the body as `application/json`.

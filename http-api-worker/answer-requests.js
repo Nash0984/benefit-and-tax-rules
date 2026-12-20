@@ -13,6 +13,21 @@ import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js'
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 
+/**
+ * Whether a browser origin may read the API. An entry is an exact origin, or `https://*.example.com`, which allows any
+ * subdomain of example.com over HTTPS (a preview deployment gets a new subdomain each time) but not example.com itself,
+ * another port or another scheme. A subdomain is letters, digits and hyphens joined by dots.
+ */
+export function originAllowed(origin, allowedOrigins) {
+  if (allowedOrigins.includes(origin)) return true;
+  const match = /^https:\/\/([a-z0-9-]+(?:\.[a-z0-9-]+)*)$/u.exec(origin);
+  if (!match) return false;
+  return allowedOrigins.some((entry) => {
+    const suffix = /^https:\/\/\*\.([a-z0-9-]+(?:\.[a-z0-9-]+)+)$/u.exec(entry)?.[1];
+    return suffix !== undefined && match[1].endsWith(`.${suffix}`) && match[1].length > suffix.length + 1;
+  });
+}
+
 export const DEFAULT_ALLOWED_ORIGINS = ['https://grahamoneill.com', 'https://www.grahamoneill.com', 'https://appliedpolicysystems.com', 'https://www.appliedpolicysystems.com'];
 const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
@@ -90,6 +105,22 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     // The rule texts are sent as stored, so each one's SHA-256 can be checked against the manifest.
     const body = `{"release":${head},"view":"${view}","roots":${JSON.stringify(roots)},"prefixes":${JSON.stringify(prefixes)},"rules":[${rules.map((r) => `{"id":${JSON.stringify(r.id)},"sha256":"${r.sha256}","record":${r.text}}`).join(',')}]}\n`;
     return { status: 200, body, type: 'application/json; charset=utf-8', cache, release };
+  };
+  /**
+   * The rules that differ between the release in the path and the older (or any other) release named by `since`, read from
+   * the two manifests, so a tool can see what a new pin changes. `changed` lists each rule whose record changed and whether
+   * its running view did too (the running view is what a browser tool loads). Both releases never change, so neither does this.
+   */
+  const changes = async (release, params, cache) => {
+    const since = params.get('since') ?? '';
+    if (!/^[0-9a-f]{40}$/u.test(since)) throw new ServiceError(400, 'bad_since', 'Send since as the 40 hex digit commit of the release to compare with.');
+    const before = await named(since);
+    const read = async (commit) => new Map((await store.manifest(commit)).trim().split('\n').map((line) => { const [full, running, id] = line.split(' '); return [id, { full, running }]; }));
+    const [from, to] = await Promise.all([read(before.commit), read(release.commit)]);
+    const added = [...to.keys()].filter((id) => !from.has(id));
+    const removed = [...from.keys()].filter((id) => !to.has(id));
+    const changed = [...to].filter(([id, now]) => from.has(id) && from.get(id).full !== now.full).map(([id, now]) => ({ id, runningChanged: from.get(id).running !== now.running }));
+    return json({ from: before.commit, to: release.commit, counts: { added: added.length, removed: removed.length, changed: changed.length }, added, removed, changed }, { cache, release });
   };
   const releaseIndex = (release) => ({ name: 'rules-jawn', version: release.version, repository: release.repository, commit: release.commit, manifestSha256: release.manifestSha256, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
 
@@ -363,6 +394,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/releases/{commit}/manifest', run: async (m) => { const r = await named(m[1]); return text(await store.manifest(r.commit), 'text/plain; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/engine.js', run: async (m) => { const r = await named(m[1]); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/pack', run: async (m, q) => pack(await named(m[1]), q, FOREVER) },
+    { method: 'GET', path: '/v1/releases/{commit}/changes', run: async (m, q) => changes(await named(m[1]), q, FOREVER) },
   ].map((route) => ({
     ...route,
     pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT).replaceAll('{commit}', COMMIT)}$`, 'u'),
@@ -373,7 +405,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
 
   const corsFor = (request) => {
     const origin = request.headers.get('origin');
-    return origin && allowedOrigins.includes(origin)
+    return origin && originAllowed(origin, allowedOrigins)
       ? { 'access-control-allow-origin': origin, 'access-control-allow-methods': 'GET, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, Rules-Release-Commit, ETag', vary: 'Origin' }
       : { vary: 'Origin' };
   };

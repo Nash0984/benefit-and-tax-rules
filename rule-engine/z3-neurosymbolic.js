@@ -2,8 +2,9 @@
 // Compiles any rule and its active dependency closure to SMT-LIB 2, verifies verbatim legal_basis
 // quote SHA-256 hashes, runs native Python Z3 to compute the result, proves uniqueness (second query
 // returns unsat), cross-verifies against RuleBook's JavaScript evaluation, extracts Z3 unsat-core
-// denial explanations and minimal symbolic counterfactuals, and provides the proof-attested AI
-// explanation grounding gate (verifyProofAttestedExplanation).
+// denial explanations and minimal symbolic counterfactuals, and provides the AI explanation gate
+// (verifyExplanationAgainstRule), which recomputes the rule on the server and never trusts a caller's result.
+// Z3 is asked twice and believed: no separate checker reads a proof, so results say proofChecked: false.
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -1047,7 +1048,9 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
     solver: {
       version: solved.solverVersion ?? 'z3',
       uniqueness: solved.uniqueness,
-      proofVerified: true,
+      // Z3 answered unsat to "can another answer fit these facts?". No separate checker has read a proof.
+      uniquenessChecked: true,
+      proofChecked: false,
       scriptSha256: compiled.scriptSha256,
       proofDigest,
       because: solved.because ?? null,
@@ -1419,7 +1422,8 @@ function finalizeProgramSolvedResult(book, facts, day, compiled, raw) {
       engine: 'z3',
       mode: 'joint_tbox_abox',
       version: solved.solverVersion ?? null,
-      proofVerified: jsAgreement,
+      // Z3 solved the joint program. No separate checker has read a proof, and jsAgreement is reported at the top level.
+      proofChecked: false,
       proofDigest,
       scriptSha256: compiled.scriptSha256,
       smtLib: compiled.script,
@@ -1516,54 +1520,68 @@ export async function solveProgramWithZ3Async(book, options = {}) {
   return finishProgramSolve(book, options.day, scoped, compiled, raw);
 }
 
-/** Neurosymbolic AI grounding gate: an AI explanation is allowed only when backed by a verified Z3 proof and attested legal quote hashes. */
-export function verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts = [] } = {}) {
-  if (
-    !verification
-    || verification.status !== 'resolved'
-    || verification.solver?.proofVerified !== true
-    || verification.solver?.uniqueness !== 'unsat'
-    || verification.jsAgreement !== true
-    || typeof verification.solver?.proofDigest !== 'string'
-    || !/^[0-9a-f]{64}$/.test(verification.solver.proofDigest)
-    || typeof verification.solver?.scriptSha256 !== 'string'
-  ) {
-    return { allowed: false, reasonCode: 'MISSING_VERIFIED_SYMBOLIC_PROOF' };
-  }
-  const recomputedDigest = sha256Hex(JSON.stringify({
-    ruleId: verification.rule?.id,
-    day: verification.rule?.day,
-    value: verification.value,
-    uniqueness: verification.solver.uniqueness,
-    scriptSha256: verification.solver.scriptSha256,
-    quoteHashes: verification.rule?.quoteHashes ?? [],
-  }));
-  if (!crypto.timingSafeEqual(Buffer.from(recomputedDigest, 'hex'), Buffer.from(verification.solver.proofDigest, 'hex'))) {
-    return { allowed: false, reasonCode: 'PROOF_DIGEST_MISMATCH' };
-  }
+const EXPLANATION_CHECKED = ['z3_uniqueness_for_these_facts', 'javascript_engine_agrees', 'quoted_excerpts_match_attested_hashes', 'quoted_excerpts_appear_in_explanation'];
+const EXPLANATION_NOT_CHECKED = ['independent_proof_check', 'explanation_claims_match_the_result', 'rule_matches_the_law'];
+
+/**
+ * Gate for an AI explanation, run on a Z3 result the server computed itself. A caller never supplies the result.
+ * It checks what the result and the text show: Z3 found one answer for these facts, the JavaScript engine agrees,
+ * and every quoted excerpt both appears in the explanation and hashes to an attested legal-basis quote.
+ * It does not read the explanation's claims, and no separate proof checker has read a proof.
+ */
+export function gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts = [] } = {}) {
+  const base = { checked: EXPLANATION_CHECKED, notChecked: EXPLANATION_NOT_CHECKED };
   if (typeof explanation !== 'string' || !explanation.trim()) {
-    return { allowed: false, reasonCode: 'EXPLANATION_EMPTY' };
+    return { allowed: false, reasonCode: 'EXPLANATION_EMPTY', ...base };
+  }
+  if (!solved || solved.status !== 'resolved') {
+    return { allowed: false, reasonCode: solved?.reasonCode ?? 'RULE_RESULT_UNRESOLVED', ...(solved?.message ? { message: solved.message } : {}), ...base };
+  }
+  if (solved.solver?.uniqueness !== 'unsat') {
+    return { allowed: false, reasonCode: 'RULE_RESULT_UNPROVEN', ...base };
+  }
+  if (solved.jsAgreement !== true) {
+    return { allowed: false, reasonCode: 'ENGINES_DISAGREE', ...base };
   }
   if (!Array.isArray(quotedExcerpts)) {
-    return { allowed: false, reasonCode: 'QUOTE_EXCERPTS_INVALID' };
+    return { allowed: false, reasonCode: 'QUOTE_EXCERPTS_INVALID', ...base };
   }
-  const attestedHashes = (verification.rule?.quoteHashes ?? [])
+  if (quotedExcerpts.length === 0) {
+    return { allowed: false, reasonCode: 'QUOTE_EXCERPTS_REQUIRED', ...base };
+  }
+  const attestedHashes = (solved.rule?.quoteHashes ?? [])
     .map((entry) => entry?.quoteSha256)
     .filter((h) => typeof h === 'string' && /^[0-9a-f]{64}$/.test(h));
-
   for (const excerpt of quotedExcerpts) {
     if (typeof excerpt !== 'string' || !excerpt) {
-      return { allowed: false, reasonCode: 'QUOTE_EXCERPT_INVALID' };
+      return { allowed: false, reasonCode: 'QUOTE_EXCERPT_INVALID', ...base };
     }
     const digest = sha256Hex(excerpt);
-    const matched = attestedHashes.some((h) => crypto.timingSafeEqual(Buffer.from(digest, 'hex'), Buffer.from(h, 'hex')));
-    if (!matched) {
-      return { allowed: false, reasonCode: 'UNATTESTED_QUOTE_EXCERPT', digest };
+    if (!attestedHashes.includes(digest)) {
+      return { allowed: false, reasonCode: 'UNATTESTED_QUOTE_EXCERPT', digest, ...base };
+    }
+    if (!explanation.includes(excerpt)) {
+      return { allowed: false, reasonCode: 'QUOTE_EXCERPT_NOT_IN_EXPLANATION', digest, ...base };
     }
   }
   return {
     allowed: true,
-    proofDigest: verification.solver.proofDigest,
+    rule: { id: solved.rule.id, day: solved.rule.day },
+    value: solved.value,
+    proofDigest: solved.solver.proofDigest,
     attestedQuoteCount: quotedExcerpts.length,
+    ...base,
   };
+}
+
+/** Recomputes the rule on the server with Z3, then gates the explanation. Synchronous path for the MCP server and the CLI. */
+export function verifyExplanationAgainstRule(book, { explanation, id, facts = {}, day, quotedExcerpts = [] } = {}) {
+  const solved = solveRuleWithZ3(book, id, { facts, day, explainDenial: false, findCounterfactuals: false });
+  return gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts });
+}
+
+/** Recomputes the rule on the server with the Z3 worker pool, then gates the explanation. */
+export async function verifyExplanationAgainstRuleAsync(book, { explanation, id, facts = {}, day, quotedExcerpts = [] } = {}) {
+  const solved = await solveRuleWithZ3Async(book, id, { facts, day, explainDenial: false, findCounterfactuals: false });
+  return gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts });
 }
