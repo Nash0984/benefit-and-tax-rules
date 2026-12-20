@@ -156,9 +156,10 @@ The public Rules Dashboard is available at `https://rules.appliedpolicysystems.c
 | `GET /v1/releases`, `/v1/releases/latest`, `/v1/releases/{commit}` | Published releases with their manifest SHA-256 |
 | `GET /v1/releases/{commit}/manifest` | The manifest text |
 | `GET /v1/releases/{commit}/engine.js` | The engine at that commit |
+| `GET /v1/releases/{commit}/changes?since={commit}` | The rule ids added, removed and changed since another release, read from the two manifests, with whether each changed rule's running view changed |
 | `GET /v1/releases/{commit}/pack?roots=&prefixes=&view=running` | Every rule the roots (and ids starting with a prefix) read, the roots included, each with the SHA-256 of the record as sent |
 
-Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `/v1/releases/{commit}/` never change and are cached for a year; the others are cached for 5 minutes. Browsers on grahamoneill.com and appliedpolicysystems.com may read every `GET`. A browser fetches a pack, checks each rule's SHA-256 against the manifest, and runs the rules with the engine itself, so no household fact is sent: a pack request names only a release and rule ids. `POST /v1/rules/{id}/evaluate` stays for callers that are not browsers, as in `http-api/`.
+Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `/v1/releases/{commit}/` never change and are cached for a year; the others are cached for 5 minutes. Browsers on grahamoneill.com and appliedpolicysystems.com, and on any HTTPS subdomain of graham-oneill-website.pages.dev (the site's Cloudflare previews), may read every `GET`. The `ALLOWED_ORIGINS` variable in `http-api-worker/wrangler.jsonc` lists the origins; an entry such as `https://*.example.com` allows subdomains of example.com only. A browser fetches a pack, checks each rule's SHA-256 against the manifest, and runs the rules with the engine itself, so no household fact is sent: a pack request names only a release and rule ids. `POST /v1/rules/{id}/evaluate` stays for callers that are not browsers, as in `http-api/`.
 
 Setup that needs the owner (once):
 

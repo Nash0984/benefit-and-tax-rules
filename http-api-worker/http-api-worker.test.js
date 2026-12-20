@@ -502,3 +502,31 @@ test('http api worker: progressive tax bracket rules include their schedule in c
   const body = await evaluated.json();
   assert.equal(body.value, 591400);
 });
+
+test('a wildcard origin allows subdomains over HTTPS only, never the bare domain, another port, another scheme or a look-alike', async () => {
+  const { originAllowed } = await import('./answer-requests.js');
+  const allowed = ['https://grahamoneill.com', 'https://*.graham-oneill-website.pages.dev'];
+  assert.equal(originAllowed('https://grahamoneill.com', allowed), true);
+  assert.equal(originAllowed('https://8c5abdb3.graham-oneill-website.pages.dev', allowed), true);
+  assert.equal(originAllowed('https://claude-screener-rules-pin-20.graham-oneill-website.pages.dev', allowed), true);
+  for (const origin of [
+    'https://graham-oneill-website.pages.dev', 'http://8c5abdb3.graham-oneill-website.pages.dev', 'https://8c5abdb3.graham-oneill-website.pages.dev:8443',
+    'https://evil-graham-oneill-website.pages.dev', 'https://x.graham-oneill-website.pages.dev.evil.example', 'https://other.pages.dev', 'null',
+  ]) assert.equal(originAllowed(origin, allowed), false, origin);
+  const preview = new Request('https://rules.example/v1/programs', { headers: { origin: 'https://abc.graham-oneill-website.pages.dev' } });
+  const wild = createWorkerApi(publishedRulesInMemory([buildRelease({ commit: OLDER }), built]), { allowedOrigins: allowed });
+  assert.equal((await wild.answer(preview)).headers.get('access-control-allow-origin'), 'https://abc.graham-oneill-website.pages.dev');
+});
+
+test('the changes route lists the rules added, removed and changed between two releases and never changes', async () => {
+  const none = await read(`/v1/releases/${NEWER}/changes?since=${OLDER}`);
+  assert.equal(none.status, 200);
+  assert.deepEqual(Object.keys(none.body), ['from', 'to', 'counts', 'added', 'removed', 'changed']);
+  assert.deepEqual([none.body.from, none.body.to], [OLDER, NEWER]);
+  assert.equal(none.body.counts.added, none.body.added.length);
+  assert.equal(none.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+  const same = await read(`/v1/releases/${NEWER}/changes?since=${NEWER}`);
+  assert.deepEqual(same.body.counts, { added: 0, removed: 0, changed: 0 });
+  assert.equal((await read(`/v1/releases/${NEWER}/changes`)).body.error.code, 'bad_since');
+  assert.equal((await read(`/v1/releases/${NEWER}/changes?since=${'3'.repeat(40)}`)).body.error.code, 'unknown_release');
+});

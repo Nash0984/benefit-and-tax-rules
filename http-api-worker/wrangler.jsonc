@@ -25,6 +25,6 @@
   ],
   "observability": { "enabled": true },
   "vars": {
-    "ALLOWED_ORIGINS": "https://grahamoneill.com,https://www.grahamoneill.com,https://appliedpolicysystems.com,https://www.appliedpolicysystems.com"
+    "ALLOWED_ORIGINS": "https://grahamoneill.com,https://www.grahamoneill.com,https://appliedpolicysystems.com,https://www.appliedpolicysystems.com,https://*.graham-oneill-website.pages.dev"
   }
 }

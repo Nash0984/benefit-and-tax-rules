@@ -69,6 +69,9 @@ Status 400. `roster` must be an object with a non-empty `members` array of valid
 ## bad_simulation
 Status 400. The microsimulation request has invalid rules, households, income range, step size, or limits.
 
+## bad_since
+Status 400. `since` must be the 40 hex digit commit of a published release (the changes route of a published release).
+
 ## bad_view
 Status 400. `view` must be `running` or `full` (published releases only).
 
