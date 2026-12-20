@@ -12,6 +12,13 @@
   "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
+  "declared_gaps": [
+    {
+      "from": "2002-10-01",
+      "to": "2025-09-30",
+      "reason": "Pennsylvania figures for these years are not yet entered in this repository, and the engine refuses to answer on them. Not a finding that no allowance applied."
+    }
+  ],
   "versions": [
     {
       "effective": {

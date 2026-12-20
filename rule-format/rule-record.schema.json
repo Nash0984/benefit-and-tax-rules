@@ -189,6 +189,21 @@
       ],
       "description": "Set on a rule that is a floor (min) or ceiling (max) for the jurisdiction rules bounded by it."
     },
+    "declared_gaps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Days between two active versions on which no version applies, each stated with its reason. The engine refuses to answer on those days. A gap that is not declared here fails the publish check.",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "reason"],
+        "additionalProperties": false,
+        "properties": {
+          "from": { "type": "string", "format": "date" },
+          "to": { "type": "string", "format": "date" },
+          "reason": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
     "statement": {
       "type": "string",
       "minLength": 1,
