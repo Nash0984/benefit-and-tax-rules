@@ -79,6 +79,12 @@ LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 
 # 3. Tax credit refund limit (draft), hp: U to S (8 U.S.C. 1641(b)(4) qualifies parole of at least one year).
 FIX = json.loads((VER / 'fixes-2026-12-19.json').read_text(encoding='utf-8'))
 LAW[('rca', 'hp')] = 'S'
+# Graham, 2026-12-20 ("Yes, second PR"), after the check of the 19 rules (answers the sources do not support):
+LAW[('ptc', 'pasy')] = 'S'   # 45 CFR 155.20(11) counts a pending asylum applicant only if under 14 or holding a work permit (item (6))
+LAW[('ptc', 'cat')] = 'S'    # item (12) names withholding under the Convention Against Torture, not deferral of removal
+LAW[('hud', 'ltr')] = 'C'    # 42 U.S.C. 1436a(a)(6) says eligible, the January 2026 HUD letter says ineligible: the same statute-versus-letter conflict that wh carries as C
+LAW[('hud', 't')] = 'U'      # 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible: the notes already say not settled
+LAW[('mcd', 'siv')] = 'W'    # the quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes were not retrieved
 LAW[('l8', 'hp')] = 'S'
 # Graham, 2026-12-20, after the check of the 19 rules: che and cofa are named in 42 U.S.C. 1395mmm(a)(3) and (a)(4) and the CMS rule is effective 2027-01-01,
 # so the Medicare change date is 2027-01-01 again. The 18-month delay in (b)(1) only reaches current enrollees outside the four groups.
@@ -99,6 +105,11 @@ RULE_TEXT = {
            'so the answer is some people. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).'),
 }
 FIX_NOTES = {
+    'ptc': (' Corrected 2026-12-20 after a check against the sources: pasy E to S and cat E to S. 45 CFR 155.20 counts a pending asylum applicant only if under 14 or holding employment authorization (items (11) and (6)), '
+            'and item (12) names withholding of removal under the Convention Against Torture but not deferral of removal.'),
+    'hud': (' Corrected 2026-12-20 after a check against the sources: ltr Y to C and t Y to U. For ltr, 42 U.S.C. 1436a(a)(6) names temporary residents under 8 U.S.C. 1255a while the January 2026 HUD letter lists '
+            'Temporary Resident among ineligible SAVE responses, the same statute-versus-letter conflict this rule carries as C for wh. For t, 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible.'),
+    'mcd': (' Corrected 2026-12-20 after a check against the sources: siv Y to W. The quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) were not retrieved.'),
     'mcr': (' Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) '
             'name both groups, 91 FR 70992 says "These regulations are effective on January 1, 2027.", and the 18 month delay in section 1899C(b)(1) '
             '(2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups '
