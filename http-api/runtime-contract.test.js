@@ -31,7 +31,7 @@ test('runtime contract: optional verification is absent by default and reports u
     status: 'resolved',
     value: false,
     jsAgreement: false,
-    solver: { uniqueness: 'unsat', proofVerified: true },
+    solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false },
   }, true);
   assert.equal(disagreement.status, 'disagreement');
   assert.equal(disagreement.calculatedValue, true);

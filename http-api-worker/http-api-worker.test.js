@@ -122,7 +122,7 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
   const verifyRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/verify-explanation', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: '{"explanation":"ok","verification":{}}',
+    body: '{"explanation":"ok","rule":{"id":"x"},"quotedExcerpts":["q"]}',
   }), env, {});
   assert.equal(verifyRes.status, 201);
   assert.equal(seen[2].url, 'https://backend.example.com/v1/verify-explanation');
@@ -260,7 +260,7 @@ test('published Worker keeps optional checks on evaluate and matches local verif
   const verified = await checked(makeApi({
     status: 'resolved',
     value: true,
-    solver: { uniqueness: 'unsat', proofVerified: true },
+    solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false },
   }));
   assert.equal(verified.verification.status, 'verified');
   assert.equal(verified.verification.uniqueness, 'proven');
@@ -269,7 +269,7 @@ test('published Worker keeps optional checks on evaluate and matches local verif
   const disagreement = await checked(makeApi({
     status: 'resolved',
     value: false,
-    solver: { uniqueness: 'unsat', proofVerified: true },
+    solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false },
   }));
   assert.equal(disagreement.verification.status, 'disagreement');
   assert.equal(disagreement.verification.enginesAgree, false);

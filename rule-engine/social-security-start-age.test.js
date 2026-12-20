@@ -59,7 +59,8 @@ for (const id of [FRA, REDUCTION, CREDIT]) {
       assert.equal(z3.status, 'resolved', `${t.name}: ${JSON.stringify(z3)}`);
       assert.equal(z3.value, t.expect, t.name);
       assert.equal(z3.jsAgreement, true, `${t.name}: Z3 and the JavaScript engine disagree`);
-      assert.equal(z3.solver.proofVerified, true, `${t.name}: Z3 proof not verified`);
+      assert.equal(z3.solver.uniqueness, 'unsat', `${t.name}: Z3 did not find one answer`);
+      assert.equal(z3.solver.proofChecked, false, `${t.name}: no separate checker reads a proof`);
     }
   });
 }
