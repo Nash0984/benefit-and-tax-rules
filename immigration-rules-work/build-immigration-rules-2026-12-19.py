@@ -436,20 +436,32 @@ def build_federal():
 LEFT_OUT = set()  # Graham, 2026-12-19: no jurisdiction is held back; the 11 blocked sources were read with a browser or an official copy
 BROWSER_FILES = ('jurCA2', 'jurTXNM2', 'jurNYDC2')  # the blocked sources, read with Playwright or an archived official copy
 # Graham, 2026-12-20 ("You can split the California roll"): the two DHCS pages disagree, so the California Medi-Cal rule for ref, asy, wh, par, ce, t, vawa and hp was split in two.
-# Settled 2026-12-20 (third round): the DHCS changes page and the chart disagree for every status but ref. Both say a refugee moves to emergency and pregnancy care only on July 1, 2027, so ref stays E.
-# For the other seven the changes page says restricted scope from July 1, 2027, the chart says full Medi-Cal with a premium, and Cal. Welf. & Inst. Code 14007.8 (read in full) gives full scope with a premium
-# to people without satisfactory immigration status who enrolled before January 1, 2026 and restricted scope to those who apply on or after that date, so the status alone does not decide: S.
+# Graham, 2026-12-20 ("Split by group", "Look it up"): California Medi-Cal is split by what the law says for each group. Cal. Welf. & Inst. Code 14007.5(c), as amended by AB 173 (eff. 2026-09-18),
+# limits a person with a status in 8 U.S.C. 1641(b) who is not FFP-eligible (42 U.S.C. 1396b(v)(5)) to emergency and pregnancy care from 2027-07-01. 1641(b) covers ref, asy, par, wh and ce; MEDIL I 26-27 says the same.
+# t and vawa are 1641(c) groups, so (c) does not reach them and the DHCS chart (full Medi-Cal with a premium) stands. hp may or may not hold a parole of one year (1641(b)(4)), so it stays S.
+_CA_EXTRA = SETTLE['ca_extra'] + SETTLE['ca_split']
 SPLIT_RULES = {('ca', 1): [
-    {'statuses': ['ref'], 'answer': 'E', 'former_ids': ['immigration.mcd.status-answer-ref-and-5-more.ca', 'immigration.mcd.status-answer-ref-and-7-more.ca'],
-     'split_note': ' Settled 2026-12-20: ref keeps E. The DHCS changes page names refugees (emergency and pregnancy care only from July 1, 2027) and the DHCS chart moves a refugee to emergency-only Medi-Cal with no premium. '
-                   'asy, wh, par, ce, t, vawa and hp moved to their own rule at S. A DHCS letter of October 2026 (MEDIL I 26-27) also says this group moves to restricted scope on July 1, 2027 unless eligible under another state-funded full scope group; '
-                   'it was seen in a search excerpt only, its page returned a bot wall to scripted reads, so it is not quoted.'},
-    {'statuses': ['asy', 'wh', 'par', 'ce', 't', 'vawa', 'hp'], 'answer': 'S', 'word': 'Some people or some places', 'former_ids': ['immigration.mcd.status-answer-wh-ce.ca'],
-     'rule': 'People in these statuses who lost federal Medicaid on October 1, 2026 keep state-funded full Medi-Cal until June 30, 2027. After that the two Department of Health Care Services pages disagree. The changes page says emergency and pregnancy care only from July 1, 2027. The chart says full Medi-Cal with a premium and emergency-only dental. California law (Welfare and Institutions Code 14007.8) gives full scope with a premium to people without satisfactory immigration status who enrolled before January 1, 2026, and emergency and pregnancy care only to people who apply on or after that date, so the answer depends on more than the status.',
-     'extra_basis': SETTLE['ca_extra'],
-     'split_note': ' Settled 2026-12-20: asy, par, hp, t and vawa moved from E and wh and ce from Y to S. The changes page says restricted scope from July 1, 2027 for these groups; the chart (accurate as of August 2026, valid through June 30, 2027) says full Medi-Cal with a premium and emergency-only dental for asylee, withholding, conditional entrant, parole of one year or more, battered immigrant and trafficking rows; '
-                   'Cal. Welf. & Inst. Code 14007.8(b)(1) and (j)(1)(A) make the outcome turn on whether the person enrolled before January 1, 2026, and ACWDL 26-13 calls a person without a status satisfactory for federal Medicaid UIS. '
-                   'Sections 14011.2 and 14007.5 and the 2026-27 budget provision that DHCS says moves this group to restricted scope were not read (leginfo blocked scripted reads), so this answer is not final; see the PR body.'},
+    {'statuses': ['ref', 'asy', 'par', 'wh', 'ce'], 'answer': 'E',
+     'former_ids': ['immigration.mcd.status-answer-ref.ca', 'immigration.mcd.status-answer-asy-and-6-more.ca', 'immigration.mcd.status-answer-wh-ce.ca',
+                    'immigration.mcd.status-answer-ref-and-5-more.ca', 'immigration.mcd.status-answer-ref-and-7-more.ca'],
+     'rule': 'Refugees, asylees, people paroled for a year or more, people granted withholding of removal and conditional entrants who lost federal Medicaid on October 1, 2026 keep state-funded full Medi-Cal until June 30, 2027. From July 1, 2027 California law (Welfare and Institutions Code 14007.5(c)) limits them to emergency and pregnancy care.',
+     'extra_basis': _CA_EXTRA,
+     'split_note': ' Split by group 2026-12-20 (Graham: "Split by group", "Look it up"). 14007.5(c) names people with a status in 8 U.S.C. 1641(b) who are not FFP-eligible; 1641(b) covers refugee, asylee, parole of a year or more, withholding of removal and conditional entry. '
+                   'DHCS MEDIL I 26-27 says the group moves to restricted scope on July 1, 2027 unless eligible under another state-funded full scope group, and the DHCS changes page says the same for refugees, asylees and parolees. '
+                   'The DHCS chart (accurate as of August 2026, valid through June 30, 2027) shows full Medi-Cal with a premium for asylee, withholding, conditional entrant and parole rows; the statute and the later MEDIL are followed instead. '
+                   'The statute text was confirmed in a search excerpt of the section as amended by AB 173; leginfo and MEDIL I 26-27 returned bot walls to scripted reads in this session, and the MEDIL quote was read by a web fetch tool in another session. '
+                   'WIC 14011.2 was not read. 14007.5(i)(1)(A) also names people in (c) for the premium, which does not fit (c) limiting them to emergency care; not resolved.'},
+    {'statuses': ['t', 'vawa'], 'answer': 'Y', 'word': 'Yes, with a premium',
+     'rule': 'Trafficking survivors with a T visa or HHS letter and VAWA self-petitioners keep full Medi-Cal and pay a premium, per the Department of Health Care Services chart. They are covered by 8 U.S.C. 1641(c), which the emergency-only limit in Welfare and Institutions Code 14007.5(c) does not name.',
+     'extra_basis': _CA_EXTRA,
+     'split_note': ' Split by group 2026-12-20: t and vawa moved from S to Y. The DHCS chart gives full Medi-Cal, emergency-only dental for ages 21 to 59 and a premium for the battered immigrant (I-130 or VAWA) and T visa rows. '
+                   '14007.5(c) reaches only 1641(b) statuses, and these two are 1641(c). The DHCS changes page lists survivors "who have with a pending immigration case" as losing full scope from July 1, 2027, which describes pending cases rather than a granted T visa or an approved VAWA petition. '
+                   'Subdivision (b)(2) of 14007.5, the criteria for full scope from October 1, 2026, and WIC 14011.2 were not read, so this is the chart read against a statute that is silent on these two groups.'},
+    {'statuses': ['hp'], 'answer': 'S', 'word': 'Some people or some places',
+     'rule': 'An Afghan or Ukrainian humanitarian parolee falls under the emergency-only limit of Welfare and Institutions Code 14007.5(c) from July 1, 2027 only if the parole is for a year or more (8 U.S.C. 1641(b)(4)). A shorter parole is not named there.',
+     'extra_basis': _CA_EXTRA,
+     'split_note': ' Split by group 2026-12-20: hp stays S. 14007.5(c) reaches parole only through 1641(b)(4), which needs a year or more, and the statuses of Afghan and Ukrainian parolees do not all meet it. '
+                   'The DHCS changes page lists humanitarian parolees "for at least one year" and the chart lists "Paroled into the United States for one year or more".'},
 ]}
 DROP_QUOTES = {'DC Health Care Alliance for Adults ("Alliance") Program is a'}  # the checker could not find it
 
