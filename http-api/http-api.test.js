@@ -1,3 +1,4 @@
+import { proofCheckerConfig } from '../rule-engine/proof-check.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -230,8 +231,15 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
       quotedExcerpts: [quote],
     });
     assert.equal(gated.status, 200);
-    assert.equal(gated.body.allowed, true);
-    assert.ok(gated.body.notChecked.includes('independent_proof_check'));
+    // The gate allows only after cvc5 and Ethos recheck the proof. Where they are not set up it refuses and says so.
+    if (proofCheckerConfig()) {
+      assert.equal(gated.body.allowed, true, JSON.stringify(gated.body));
+      assert.equal(gated.body.proofCheck.status, 'correct');
+    } else {
+      assert.equal(gated.body.allowed, false);
+      assert.equal(gated.body.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
+    }
+    assert.ok(gated.body.notChecked.includes('smt_script_matches_the_rule'));
     // A caller's own verification result is refused, so it cannot stand in for the server's check.
     const forged = await post('/v1/verify-explanation', { explanation: 'Gross income exceeds 130% FPL.', verification: verified.body, rule: gateRequest, quotedExcerpts: [quote] });
     assert.equal(forged.status, 400);
