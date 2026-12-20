@@ -63,9 +63,9 @@
       "value": 2800,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/03",
           "quote": "10/03 | $28",
           "quote_sha256": "633ebcc1d37f0cbaf34f283305fb18bf5b82a52c27a4eabd2f36e41ef28dab6d",
@@ -73,7 +73,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -86,7 +86,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2004 (October 1, 2003 to September 30, 2004). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2004 (October 1, 2003 to September 30, 2004). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -97,9 +97,9 @@
       "value": 2900,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/04",
           "quote": "10/04 | $29",
           "quote_sha256": "9a18e5a73073666678cbdcd94c570c6ce034fc87b639ab0f5722e311f8399018",
@@ -107,7 +107,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -120,7 +120,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2005 (October 1, 2004 to September 30, 2005). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2005 (October 1, 2004 to September 30, 2005). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -131,9 +131,9 @@
       "value": 2900,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/04",
           "quote": "10/04 | $29",
           "quote_sha256": "9a18e5a73073666678cbdcd94c570c6ce034fc87b639ab0f5722e311f8399018",
@@ -141,7 +141,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -154,7 +154,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2006 (October 1, 2005 to September 30, 2006). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list has no row dated 10/05; the governing row is the latest one before it, 10/04, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2006 (October 1, 2005 to September 30, 2006). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/05; the governing row is the latest one before it, 10/04, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -165,9 +165,9 @@
       "value": 3000,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/06",
           "quote": "10/06 | $30",
           "quote_sha256": "a01ffe6830cf66e35c5156b112e309742685a4a550cdff76ce404677efcde116",
@@ -175,7 +175,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -188,7 +188,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2007 (October 1, 2006 to September 30, 2007). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2007 (October 1, 2006 to September 30, 2007). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -199,9 +199,9 @@
       "value": 3100,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/07",
           "quote": "10/07 | $31",
           "quote_sha256": "c8efada8d7f621438df46233c7cf8829f4d11c575575252bd5545f7b2465deb6",
@@ -209,7 +209,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -222,7 +222,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2008 (October 1, 2007 to September 30, 2008). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2008 (October 1, 2007 to September 30, 2008). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -233,9 +233,9 @@
       "value": 3200,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
           "quote": "10/08 | $32",
           "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
@@ -243,7 +243,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -256,7 +256,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2009 (October 1, 2008 to September 30, 2009). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2009 (October 1, 2008 to September 30, 2009). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -267,9 +267,9 @@
       "value": 3200,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
           "quote": "10/08 | $32",
           "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
@@ -277,7 +277,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -290,7 +290,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2010 (October 1, 2009 to September 30, 2010). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list has no row dated 10/09; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2010 (October 1, 2009 to September 30, 2010). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/09; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -301,9 +301,9 @@
       "value": 3200,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
           "quote": "10/08 | $32",
           "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
@@ -311,7 +311,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -324,7 +324,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2011 (October 1, 2010 to September 30, 2011). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list has no row dated 10/10; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2011 (October 1, 2010 to September 30, 2011). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/10; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -335,9 +335,9 @@
       "value": 3200,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/08",
           "quote": "10/08 | $32",
           "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
@@ -345,7 +345,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -358,7 +358,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2012 (October 1, 2011 to September 30, 2012). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list has no row dated 10/11; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2012 (October 1, 2011 to September 30, 2012). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list has no row dated 10/11; the governing row is the latest one before it, 10/08, and a row holds until the next row, so this year carries that row's figure. No source read says the figure was reviewed and kept; the Handbook only prints changes. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -369,9 +369,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Telephone Standard Allowance table (55 Pa. Code § 501.7(a)(3)), row 10/12",
           "quote": "10/12 | $33",
           "quote_sha256": "24bbe20486343caaff004d116240817b5dce924d51c91df2c361bf56b68d6f11",
@@ -379,7 +379,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -392,7 +392,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2013 (October 1, 2012 to September 30, 2013). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2013 (October 1, 2012 to September 30, 2013). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook's history list prints a row for this October; the figure holds until the next row. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -403,9 +403,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2013, row 1–3, last column (Phone)",
           "quote": "1–3 | $152 | $536 | $278 | $55 | $143 | Actual cost | $478 | $33",
           "quote_sha256": "afc767f1d3ef208b7e06f79e43155747686cdcf8dc051b912db0c4dae8d13dc3",
@@ -413,7 +413,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -426,7 +426,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2014 (October 1, 2013 to September 30, 2014). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2013\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2014 (October 1, 2013 to September 30, 2014). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2013\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -437,9 +437,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2014, row 1–3, last column (Phone)",
           "quote": "1–3 | $155 | $557 | $289 | $55 | $143 | Actual cost | $490 | $33",
           "quote_sha256": "2120765b55a696639b854b5964160d3136ed7cf1fd39331e7422929a8c843471",
@@ -447,7 +447,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -460,7 +460,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2015 (October 1, 2014 to September 30, 2015). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2014\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2015 (October 1, 2014 to September 30, 2015). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2014\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -471,9 +471,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2015, row 1–3, last column (Phone)",
           "quote": "1–3 | $155 | $570 | $296 | $55 | $143 | Actual cost | $504 | $33",
           "quote_sha256": "268ccac07fc0a0dcde41f2d3b5fef84480db9613a829caea8149d28bfa5b12c9",
@@ -481,7 +481,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -494,7 +494,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2016 (October 1, 2015 to September 30, 2016). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2015\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2016 (October 1, 2015 to September 30, 2016). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2015\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -505,9 +505,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2016, row 1–3, last column (Phone)",
           "quote": "1–3 | $157 | $570 | $296 | $55 | $143 | Actual cost | $517 | $33",
           "quote_sha256": "ca883edad5025f2acbcc9fc44869cdc1774f665172211555aac69294b59cefec",
@@ -515,7 +515,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -528,7 +528,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2017 (October 1, 2016 to September 30, 2017). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2016\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2017 (October 1, 2016 to September 30, 2017). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2016\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -539,9 +539,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2017, row 1–3, last column (Phone)",
           "quote": "1–3 | $160 | $580 | $299 | $56 | $143 | Actual cost | $535 | $33",
           "quote_sha256": "769aee7bb89d098618a4a6a92da3fcdca38e6a4055a313bae0a0de4b822086b5",
@@ -549,7 +549,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -562,7 +562,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2018 (October 1, 2017 to September 30, 2018). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2017\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2018 (October 1, 2017 to September 30, 2018). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2017\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -573,9 +573,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2018, row 1–3, last column (Phone)",
           "quote": "1–3 | $164 | $588 | $308 | $57 | $143 | Actual cost | $552 | $33",
           "quote_sha256": "47c56247f177a78b306aaedc489f670554ee2a816796f8f77c91fdcf4e8ce1a2",
@@ -583,7 +583,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -596,7 +596,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2019 (October 1, 2018 to September 30, 2019). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2018\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2019 (October 1, 2018 to September 30, 2019). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2018\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -607,9 +607,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2019, row 1–3, last column (Phone)",
           "quote": "1–3 | $167 | $594 | $308 | $58 | $152 | Actual cost | $569 | $33",
           "quote_sha256": "e5a3346434b590036a7864c6803ef6199938919b3bd1f046b4d997bb0766a6db",
@@ -617,7 +617,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -630,7 +630,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2020 (October 1, 2019 to September 30, 2020). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2019\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2020 (October 1, 2019 to September 30, 2020). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2019\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -641,9 +641,9 @@
       "value": 3300,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2020, row 1–3, last column (Phone)",
           "quote": "1–3 | $167 | $594 | $308 | $59 | $157 | Actual cost | $586 | $33",
           "quote_sha256": "b08741018a5687b957c524535ac1a0b5a8b099bf2d4a7392d227b52918fa5247",
@@ -651,7 +651,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -664,7 +664,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2021 (October 1, 2020 to September 30, 2021). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2020\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2021 (October 1, 2020 to September 30, 2021). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2020\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -675,9 +675,9 @@
       "value": 3400,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2021, row 1–3, last column (Phone)",
           "quote": "1–3 | $177 | $612 | $317 | $60 | $160 | Actual cost | $597 | $34",
           "quote_sha256": "e8389d4985716c0e5856a4f3ce2132c387d22699decf2205c1ef19b0ca14bd67",
@@ -685,7 +685,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -698,7 +698,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2022 (October 1, 2021 to September 30, 2022). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2021\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2022 (October 1, 2021 to September 30, 2022). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2021\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -709,9 +709,9 @@
       "value": 3400,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2022, row 1–3, last column (Phone)",
           "quote": "1–3 | $193 | $679 | $358 | $66 | $167 | Actual cost | $624 | $34",
           "quote_sha256": "1ae5d9d8440a6feb2b08a20468d72d14300d1027e6d8ad0bf2b2ce4e5032b561",
@@ -719,7 +719,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -732,7 +732,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2023 (October 1, 2022 to September 30, 2023). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2022\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2023 (October 1, 2022 to September 30, 2023). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2022\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -743,9 +743,9 @@
       "value": 3400,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2023, row 1–3, last column (Phone)",
           "quote": "1–3 | $198 | $750 | $401 | $70 | $180 | Actual cost | $672 | $34",
           "quote_sha256": "8efbcaed6725f10fd6c1a77b361d4a8e8cd7e198fa0e444e94f8c68ce4151e43",
@@ -753,7 +753,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -766,7 +766,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2024 (October 1, 2023 to September 30, 2024). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2023\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2024 (October 1, 2023 to September 30, 2024). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2023\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
@@ -777,9 +777,9 @@
       "value": 3400,
       "legal_basis": [
         {
-          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (Internet Archive copy captured 2026-06-14, page updated September 9, 2025)",
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)",
           "role": "sets",
-          "url": "https://web.archive.org/web/20260614074113/http://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
           "locator": "Effective: October 1, 2024, row 1–3, last column (Phone)",
           "quote": "1–3 | $204 | $758 | $402 | $72 | $190 | Actual cost | $712 | $34",
           "quote_sha256": "408c1118bb6a0d1cc51af3d91b6f341c3ee4680c42d17b892e47c49837032132",
@@ -787,7 +787,7 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude, primary-text read 2026-12-20 of an Internet Archive copy (captured 2026-06-14) of the PA DHS SNAP Handbook; active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
+        "verified_by": "Claude, primary-text read 2026-12-20 of the live PA DHS SNAP Handbook page (fetched over http, page updated August 27, 2026, server last-modified 2026-12-17); active under Graham O'Neill's message of 2026-12-20: \"We have to fail and resolve any gaps\"",
         "verified_at": "2026-12-20"
       },
       "change": {
@@ -800,7 +800,7 @@
         }
       },
       "title": "Pennsylvania telephone allowance",
-      "notes": "Federal fiscal year 2025 (October 1, 2024 to September 30, 2025). Read 2026-12-20 from an Internet Archive copy of the Handbook page captured 2026-06-14 (the live services.dpw.state.pa.us page could not be reached from this environment on 2026-12-20, and the page text was fetched through a search tool's fetch of the archive URL). The Handbook prints a table headed \"Effective: October 1, 2024\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
+      "notes": "Federal fiscal year 2025 (October 1, 2024 to September 30, 2025). Read 2026-12-20 from the live Handbook page (services.dpw.state.pa.us, fetched over plain http because https is reset by this environment's proxy; page text \"Updated August 27, 2026, replacing September 9, 2025\"). An earlier Internet Archive copy captured 2026-06-14 gave the same figures. The Handbook prints a table headed \"Effective: October 1, 2024\" with no end date; the end date is the end of the federal fiscal year, when the next table starts. Columns of the history rows: standard deduction, Heating, Non-heating and Limited utility allowances; yearly tables add the homeless shelter deduction, dependent care, excess shelter cap and phone."
     },
     {
       "effective": {
