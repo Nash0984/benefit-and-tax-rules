@@ -92,6 +92,13 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 | Navigator quotes migration | draft | tax-benefits-policy-system PR #57 | 8 of 10 pin |
 | VITA boolean_int audit PR | in progress in fix session | not yet opened | Fix session will message the PR number |
 
+## 10a. Update 2026-12-20 01:35 UTC (later than the sections above)
+- Main now holds 51 `immigration.` rules (18 federal, 33 jurisdiction). Latest release `02bef6b66f5688f30491c1f7dc94c2f97e64636a`. Other sessions added the 10 jurisdiction rules first left out (PR #82) and fixed three answers (PRs #85, #86).
+- Merged by this chat after the check of the 19 rules: #93 (Medicare che and cofa Y from 2027-01-01; tanf 208.17 link), #94 (ptc pasy and cat S, hud ltr C and t U, mcd siv W), #95 (California E rule split into ref-and-5-more.ca and wh-ce.ca). Navigator #59 and #60 merged by Graham.
+- Graham asked for the Benefits By Immigration Status tool to move onto the rules release. Session `session_01BtWjvWVGkYgEXj9CgGkLgR` builds one draft PR on graham-oneill-website and one on apsllccode.
+- An agent is re-checking statute quotes against the connected US law databases (output `/tmp/.../checks/out-F.md`, not kept).
+- Open: New York Medicaid rules only partly read; one California daca quote unread (source PDF 404); `policy-system db-sync` after Jan 1.
+
 ## 11. Next steps
 1. **Next action:** wait for the fix session's message with the VITA audit PR number on tax-benefits-policy-system, then tell Graham (he asked: "Tell me when the VITA audit PR is open").
 2. Graham merges #57 and the VITA audit PR; the fix session shows `pin-rules-jawn` against rules-jawn main `ade1241f` leaving out only the CHIP record.
