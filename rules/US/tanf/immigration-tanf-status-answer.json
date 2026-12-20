@@ -175,7 +175,7 @@
                 "cat"
               ]
             },
-            "then": "N",
+            "then": "U",
             "legal_basis": [
               {
                 "citation": "8 CFR 208.16(c)(4)",
@@ -184,6 +184,15 @@
                 "quote": "the adjudicator shall determine whether protection under the Convention Against Torture should be granted either in the form of withholding of removal or in the form of deferral of removal.",
                 "quote_sha256": "7f101695724c4488b0a057bef4f41248cf6a3251d5e706b0b51e858eb9fff06c",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "8 U.S.C. 1641(b)(5)",
+                "role": "sets",
+                "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+                "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+                "quote_sha256": "da01949680bb695f313f27f9d0827f732a613470e8ab2ef1307e02f3ab441fb7",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
               }
             ]
           },
@@ -758,6 +767,15 @@
           "quote": "Does not confer upon the alien any lawful or permanent immigration status in the United States;",
           "quote_sha256": "da62720b3e1501e0377d6a07d382fa04b968abe3fe440605244d305bb9f3eaf7",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "8 U.S.C. 1641(b)(5)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+          "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+          "quote_sha256": "da01949680bb695f313f27f9d0827f732a613470e8ab2ef1307e02f3ab441fb7",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
         }
       ],
       "evidence": {
@@ -773,7 +791,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.tanf-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: hp Y to S, ce W to S. Agent notes: cat: 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding. hp: Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group. ce: Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides. Verification flags: The federal floor stops at the five-year bar and the 1612(b)(2) mandatory periods. After that each state decides (8 U.S.C. 1612(b)(1)), so W and Y mean federal law permits TANF, not that every state pays it. The IM-25-01 page is updated August 31, 2026 and its text is dated July 8, 2025. It cites section 243(h) and 101(a)(15)(T) numbering as in the 1996 Act. Conditional entrants (ce W): the bar cannot run on a pre-1980 entry, so W is not the right word. Treat as state option. CAT protection (cat N) is unsettled for withholding grantees; see answer note. Afghan and Ukrainian parolees (hp Y) have date windows in Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401 that the site omits. Fixed 2026-12-20: the quote \"Does not confer upon the alien any lawful or permanent immigration status\" is 8 CFR 208.17(b)(1)(i), not 208.17(a); the citation now says so. The quote on deferral of removal and withholding is cited as 8 CFR 208.16(c)(4). Answers unchanged."
+      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.tanf-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: hp Y to S, ce W to S, cat N to U. Agent notes: cat: 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding. hp: Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group. ce: Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides. Verification flags: The federal floor stops at the five-year bar and the 1612(b)(2) mandatory periods. After that each state decides (8 U.S.C. 1612(b)(1)), so W and Y mean federal law permits TANF, not that every state pays it. The IM-25-01 page is updated August 31, 2026 and its text is dated July 8, 2025. It cites section 243(h) and 101(a)(15)(T) numbering as in the 1996 Act. Conditional entrants (ce W): the bar cannot run on a pre-1980 entry, so W is not the right word. Treat as state option. CAT protection (cat N) is unsettled for withholding grantees; see answer note. Afghan and Ukrainian parolees (hp Y) have date windows in Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401 that the site omits. Fixed 2026-12-20: the quote \"Does not confer upon the alien any lawful or permanent immigration status\" is 8 CFR 208.17(b)(1)(i), not 208.17(a); the citation now says so. The quote on deferral of removal and withholding is cited as 8 CFR 208.16(c)(4). Answers unchanged. Checked 2026-12-20: cat moved from N to U. The qualified alien list in 8 U.S.C. 1641(b)(5) names withholding under section 241(b)(3), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status, but no text read says whether withholding under the Convention Against Torture (8 CFR 208.16(c)) counts as 241(b)(3) withholding. The earlier N rested on a quote that only describes the two forms of CAT protection, so the law is silent on this status and the answer is not settled. The premium tax credit rule answers S because 45 CFR 155.20(12) names CAT withholding."
     }
   ],
   "tests": [
@@ -800,6 +818,14 @@
         "immigration_status": "ltr"
       },
       "expect": "N"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Not settled",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "U"
     },
     {
       "name": "Afghan or Ukrainian humanitarian parolee: Some people or some places",
