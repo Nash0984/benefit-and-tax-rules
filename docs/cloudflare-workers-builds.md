@@ -1,6 +1,6 @@
 # Cloudflare Workers Builds
 
-Workers Builds replaces the former GitHub Actions workflow for this repository. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. The repository scripts are prepared, but CI is not active until the Worker is connected to GitHub and these settings are saved.
+Workers Builds builds each pull request and deploys the Worker from `main`. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. It runs beside two GitHub Actions workflows: `.github/workflows/checks.yml` runs the rule checks and unit tests on every pull request and push to `main`, and `.github/workflows/publish-rules-to-neon.yml` publishes from `main`.
 
 ## Worker and Git settings
 

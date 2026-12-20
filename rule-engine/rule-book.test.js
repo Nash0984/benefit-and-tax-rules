@@ -217,6 +217,26 @@ test('checkGovernance flags missing authority.replaces and bounded_by violations
   assert.equal(gov.problems.length, 2);
 });
 
+test('checkGovernance needs a replaced rule that sits above and an authority type, as the publish check does', () => {
+  const fed = makeRule('fed.rule', { value: 100 }, { jurisdiction: 'US' });
+  const ok = new RuleBook([fed, makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { type: 'jurisdiction_only', replaces: 'fed.rule' } })]);
+  assert.deepEqual(ok.checkGovernance('2026-03-01'), { ok: true, problems: [] });
+
+  const sideways = new RuleBook([fed,
+    makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { type: 'jurisdiction_only', replaces: 'fed.rule' } }),
+    makeRule('ak.rule', { value: 40 }, { jurisdiction: 'AK', authority: { type: 'jurisdiction_only', replaces: 'al.rule' } })]);
+  const sidewaysResult = sideways.checkGovernance('2026-03-01');
+  assert.equal(sidewaysResult.ok, false);
+  assert.match(sidewaysResult.problems[0], /ak\.rule: authority\.replaces targets al\.rule of jurisdiction AL, which is not above AK/u);
+
+  const noType = new RuleBook([fed, makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { replaces: 'fed.rule' } })]);
+  assert.match(noType.checkGovernance('2026-03-01').problems[0], /must name its authority type/u);
+
+  const county = new RuleBook([makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL' }),
+    makeRule('al-cook.rule', { value: 40 }, { jurisdiction: 'AL-COOK', authority: { type: 'option', replaces: 'al.rule' } })]);
+  assert.equal(county.checkGovernance('2026-03-01').ok, true);
+});
+
 test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfactuals, and AI grounding gate', () => {
   const quote = 'Gross monthly income shall not exceed 130 percent of the federal poverty level.';
   const quoteHash = sha256(quote);
