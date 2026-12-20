@@ -1,7 +1,7 @@
 // The checks that rule-format.md section 4 lists must be the checks the code runs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { basis, checkRules, hasZ3 } from './solver-test-helper.js';
+import { basis, checkRules, hasZ3 } from './solver-test-helper.test.js';
 
 const version = (from, to, value = 1) => ({ effective: { from, ...(to ? { to } : {}) }, status: 'active', value, legal_basis: basis });
 const rule = (id, jurisdiction, versions, extra = {}) => ({ format: 'rule-record/1', id, title: id, jurisdiction, unit: 'count', versions, ...extra });

@@ -1,4 +1,5 @@
 // Shared by the tests that run rule-checks/check-quotes-and-solver.py on small temporary rule folders.
+// The name ends in .test.js so analysis tools treat it as test code. It holds no tests of its own.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';

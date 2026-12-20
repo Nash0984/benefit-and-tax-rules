@@ -1,7 +1,7 @@
 // The publish-time solver check must stop a release when Z3 cannot translate or solve a rule.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { basis, checkRules, hasZ3 } from './solver-test-helper.js';
+import { basis, checkRules, hasZ3 } from './solver-test-helper.test.js';
 
 const rule = (id, unit, logic) => ({
   format: 'rule-record/1', id, title: id, jurisdiction: 'US', unit,
