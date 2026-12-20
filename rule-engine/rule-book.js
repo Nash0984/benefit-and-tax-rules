@@ -513,6 +513,12 @@ function assertIsoDate(value, what = 'day') {
   return value;
 }
 
+/** True when `parent` is US and `child` is not, or `parent` is the State that `child` sits in (a code "XX" or "XX-..."). Same rule as rule-checks/check-quotes-and-solver.py. */
+function jurisdictionIsAbove(parent, child) {
+  if (typeof parent !== 'string' || typeof child !== 'string' || parent === child) return false;
+  return parent === 'US' || (parent.length === 2 && child.startsWith(`${parent}-`));
+}
+
 const isNumber = (value) => typeof value === 'number' && Number.isFinite(value);
 function number(value, what) {
   if (!isNumber(value)) throw new RuleError(`${what} must be a number, not ${JSON.stringify(value)}`);
@@ -1178,8 +1184,17 @@ export class RuleBook {
     assertIsoDate(day, 'day');
     const problems = [];
     for (const [id, rule] of this.rules) {
-      if (rule.authority?.replaces && !this.rules.has(rule.authority.replaces)) {
-        problems.push(`${id}: authority.replaces targets missing rule ${rule.authority.replaces}`);
+      const replaces = rule.authority?.replaces;
+      if (replaces) {
+        const replaced = this.rules.get(replaces);
+        if (!replaced) {
+          problems.push(`${id}: authority.replaces targets missing rule ${replaces}`);
+        } else if (!jurisdictionIsAbove(replaced.jurisdiction, rule.jurisdiction)) {
+          problems.push(`${id}: authority.replaces targets ${replaces} of jurisdiction ${replaced.jurisdiction}, which is not above ${rule.jurisdiction} (a rule replaces a rule of US or of its own State)`);
+        }
+        if (typeof rule.authority.type !== 'string' || !rule.authority.type.trim()) {
+          problems.push(`${id}: a rule that replaces ${replaces} must name its authority type`);
+        }
       }
       if (rule.bounded_by) {
         const boundRule = this.rules.get(rule.bounded_by);
