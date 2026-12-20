@@ -40,10 +40,13 @@
             "then": "W",
             "legal_basis": [
               {
-                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
-                "role": "sets",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
+                "role": "explains",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+                "quote": "OBBB did not make changes to the 5-year waiting period requirement and exceptions, which are established by the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA), 8 USC 1613.",
+                "quote_sha256": "11af7ca0be25acf8b5c5bbc699e68113b9316a42b77883be3bd940cde40eff01",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Q&A 3"
               }
             ]
           },
@@ -61,10 +64,12 @@
             "then": "Y",
             "legal_basis": [
               {
-                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
-                "role": "sets",
+                "citation": "USDA FNA revised memo, Nov. 19, 2026",
+                "role": "explains",
                 "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "FNA reiterates that aliens who adjust status to lawful permanent resident (LPR) from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR to qualify for SNAP.",
+                "quote_sha256": "e0c44b002ee07e3a85a56101f548ef58ca94eeeadce9c075b38d0cdbc12915f5",
+                "retrieved_at": "2026-12-20"
               }
             ]
           },
@@ -105,10 +110,13 @@
             "then": "N",
             "legal_basis": [
               {
-                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
                 "role": "explains",
                 "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+                "quote_sha256": "5479a9cc00940247d9a0df3b286019ebf46aa8225903c0f4ceb96f6459209a4e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Q&A 2"
               }
             ]
           },
@@ -126,10 +134,13 @@
             "then": "N",
             "legal_basis": [
               {
-                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
                 "role": "explains",
                 "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+                "quote_sha256": "5479a9cc00940247d9a0df3b286019ebf46aa8225903c0f4ceb96f6459209a4e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Q&A 2"
               }
             ]
           },
@@ -149,8 +160,11 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Deportation Withheld Eligible immediately Not eligible",
+                "quote_sha256": "e0c6042be6756b2375d9c66162228d2e563a7acd7ddd857c3ad5cd5df85e0ae2",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -193,8 +207,11 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Parolees Eligible after a 5-year waiting period Not eligible",
+                "quote_sha256": "6e062ac453229852f08f37642791eb3012c33d9efbdd87b3edb52f2ca4324e02",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -212,10 +229,13 @@
             "then": "Y",
             "legal_basis": [
               {
-                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
-                "role": "sets",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Cuban and Haitian Entrants (CHE) Eligible immediately Eligible immediately",
+                "quote_sha256": "08fc3c2be8ea8cc1bcc8dae0749d30feec01e85ac50f6c7b46539d641a9c1edb",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -233,10 +253,13 @@
             "then": "Y",
             "legal_basis": [
               {
-                "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
-                "role": "sets",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Compacts of Free Association (COFA) Citizens Eligible immediately Eligible immediately",
+                "quote_sha256": "54aa0ee0d87efa636c7d7d6a2743e385664df7a47c75a08128dd39d083c6aa1a",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -256,8 +279,11 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Victims of Severe Trafficking and Certain Family Members Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+                "quote_sha256": "5dc59033422eb9b40d4938bf2ac863707e7573698c4a92cda8b865629dbc5a49",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -277,8 +303,11 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+                "quote_sha256": "2576e68ddbe3e34017b692d4a54aaa38928493471f891b7961988497e773bd10",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -319,10 +348,21 @@
             "then": "Y",
             "legal_basis": [
               {
-                "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Iraqi and Afghan Special Immigrants (SIV) Eligible immediately See “Post-OBBB Eligibility” for LPR.",
+                "quote_sha256": "dd80feb0540d44daf9491a1736e35e30f33661847fa15cff09ac202d72c1bbe4",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+              },
+              {
+                "citation": "USDA FNA revised memo, Nov. 19, 2026",
+                "role": "explains",
+                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+                "quote": "This includes, but is not limited to, LPRs that are or were members of the following immigration groups: refugees, individuals granted asylum, deportation withheld, certain Afghan nationals granted parole between July 31, 2021, and September 30, 2023, certain Ukrainian nationals granted parole between February 24, 2022, and September 30, 2024, Iraqi and Afghan special immigrants (SIVs), and victims of severe trafficking.",
+                "quote_sha256": "315f2154d0eb58236cc770d7336e53bb9036e13b7260174e76bb21c7b8f31313",
+                "retrieved_at": "2026-12-20"
               }
             ]
           },
@@ -342,8 +382,20 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Certain Afghan Nationals Granted Parole Between July 31, 2021, and September 30, 2023 Eligible immediately Not eligible",
+                "quote_sha256": "ae90da8bd240376ddd84939d3597a0f437726bdb0cebda9e5f5f780eadfd4791",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+              },
+              {
+                "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+                "role": "explains",
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Certain Ukrainian Nationals Granted Parole Between February 24, 2022, and September 30, 2024 Eligible immediately Not eligible",
+                "quote_sha256": "f92e08d828d9cb41d9f9f229c4b25e10ef1f74dceb2b071840c2950c302553f7",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -363,8 +415,11 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Amerasians Eligible immediately Eligible immediately",
+                "quote_sha256": "96646c09f15f7e0d1a1d1073ebec9761a5f7270c6863e30db69304c4d828f87d",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -384,8 +439,11 @@
               {
                 "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
                 "role": "explains",
-                "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-                "retrieved_at": "2026-12-19"
+                "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+                "quote": "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+                "quote_sha256": "000b934e9e2727dfb451be4dd754856f3dbbca8f688007ac75134e0296702247",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
               }
             ]
           },
@@ -564,24 +622,6 @@
           "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
-          "role": "explains",
-          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility.pdf",
-          "retrieved_at": "2026-12-19"
-        },
-        {
-          "citation": "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)",
-          "role": "sets",
-          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
-          "retrieved_at": "2026-12-19"
-        },
-        {
-          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025",
-          "role": "explains",
-          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
-          "retrieved_at": "2026-12-19"
-        },
-        {
           "citation": "New York v. Rollins, No. 6:25-cv-02186-MTK, Op. & Order (D. Or. Sept. 17, 2026), ECF 107",
           "role": "sets",
           "url": "https://www.govinfo.gov/content/pkg/USCOURTS-ord-6_25-cv-02186/pdf/USCOURTS-ord-6_25-cv-02186-0.pdf",
@@ -700,6 +740,139 @@
           "quote": "shall be eligible for benefits and services under any Federal or State program or activity funded or administered by any official or agency described in subparagraph (B) to the same extent as an alien who is admitted to the United States as a refugee under section 1157 of title 8 .",
           "quote_sha256": "2b95c2a86e07eaa0ecec34da62308986a0a661deb348fa0c018dd440f42e99d8",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
+          "role": "explains",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+          "quote": "OBBB did not make changes to the 5-year waiting period requirement and exceptions, which are established by the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA), 8 USC 1613.",
+          "quote_sha256": "11af7ca0be25acf8b5c5bbc699e68113b9316a42b77883be3bd940cde40eff01",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Q&A 3"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026",
+          "role": "explains",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+          "quote": "FNA reiterates that aliens who adjust status to lawful permanent resident (LPR) from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR to qualify for SNAP.",
+          "quote_sha256": "e0c44b002ee07e3a85a56101f548ef58ca94eeeadce9c075b38d0cdbc12915f5",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
+          "role": "explains",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+          "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+          "quote_sha256": "5479a9cc00940247d9a0df3b286019ebf46aa8225903c0f4ceb96f6459209a4e",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Q&A 2"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Deportation Withheld Eligible immediately Not eligible",
+          "quote_sha256": "e0c6042be6756b2375d9c66162228d2e563a7acd7ddd857c3ad5cd5df85e0ae2",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Parolees Eligible after a 5-year waiting period Not eligible",
+          "quote_sha256": "6e062ac453229852f08f37642791eb3012c33d9efbdd87b3edb52f2ca4324e02",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Cuban and Haitian Entrants (CHE) Eligible immediately Eligible immediately",
+          "quote_sha256": "08fc3c2be8ea8cc1bcc8dae0749d30feec01e85ac50f6c7b46539d641a9c1edb",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Compacts of Free Association (COFA) Citizens Eligible immediately Eligible immediately",
+          "quote_sha256": "54aa0ee0d87efa636c7d7d6a2743e385664df7a47c75a08128dd39d083c6aa1a",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Victims of Severe Trafficking and Certain Family Members Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+          "quote_sha256": "5dc59033422eb9b40d4938bf2ac863707e7573698c4a92cda8b865629dbc5a49",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+          "quote_sha256": "2576e68ddbe3e34017b692d4a54aaa38928493471f891b7961988497e773bd10",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+          "quote_sha256": "000b934e9e2727dfb451be4dd754856f3dbbca8f688007ac75134e0296702247",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Iraqi and Afghan Special Immigrants (SIV) Eligible immediately See “Post-OBBB Eligibility” for LPR.",
+          "quote_sha256": "dd80feb0540d44daf9491a1736e35e30f33661847fa15cff09ac202d72c1bbe4",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "USDA FNA revised memo, Nov. 19, 2026",
+          "role": "explains",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+          "quote": "This includes, but is not limited to, LPRs that are or were members of the following immigration groups: refugees, individuals granted asylum, deportation withheld, certain Afghan nationals granted parole between July 31, 2021, and September 30, 2023, certain Ukrainian nationals granted parole between February 24, 2022, and September 30, 2024, Iraqi and Afghan special immigrants (SIVs), and victims of severe trafficking.",
+          "quote_sha256": "315f2154d0eb58236cc770d7336e53bb9036e13b7260174e76bb21c7b8f31313",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Certain Afghan Nationals Granted Parole Between July 31, 2021, and September 30, 2023 Eligible immediately Not eligible",
+          "quote_sha256": "ae90da8bd240376ddd84939d3597a0f437726bdb0cebda9e5f5f780eadfd4791",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Certain Ukrainian Nationals Granted Parole Between February 24, 2022, and September 30, 2024 Eligible immediately Not eligible",
+          "quote_sha256": "f92e08d828d9cb41d9f9f229c4b25e10ef1f74dceb2b071840c2950c302553f7",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
+        },
+        {
+          "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+          "role": "explains",
+          "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+          "quote": "Amerasians Eligible immediately Eligible immediately",
+          "quote_sha256": "96646c09f15f7e0d1a1d1073ebec9761a5f7270c6863e30db69304c4d828f87d",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)"
         }
       ],
       "evidence": {
@@ -715,7 +888,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.snap-eligible-noncitizen-categories-after-sec-10108.us, ontology.snap-citizenship-requirement, snap.alien.absence-interrupts-residency-months, snap.alien.battered-deeming-exempt-months, snap.alien.deeming-applies, snap.alien.deeming-exempt-child-age-under, snap.alien.elderly-born-on-or-before, snap.alien.indigent-deeming-months, snap.alien.indigent-income-pct-poverty, snap.alien.minor-exempt-age-under, snap.alien.pending-investigation-max-months, snap.alien.reasonable-opportunity-min-days, snap.alien.sponsor-resource-deeming-reduction-cents, snap.alien.undocumented-member-classified-ineligible, snap.alien.waiting-period-months, snap.alien.work-quarters-required, snap.elig.member.alien-status-ok, snap.income.sponsored-alien-deemed, snap.opt.ineligible-alien-income-treatment, snap.qc.obbb-alien-misapplication-exclusion-end. Verification flags: Both USDA PDFs (Nov 19 2026 memo, Q&A #1) and the Oct 31 2025 memo returned HTTP 403/503 to curl. I quoted the text the search tool returned for those exact URLs and saved it in three excerpt files. The Oct 31 input URL is dead (redirects to a new host, 404/503); replacement is the guidance-portal copy. I could not read the full Nov 19 2026 memo, so I could not check whether it adds anything beyond the LPR timing and the quality-control exclusionary period it names as superseded. The site's claim about the court ruling holds: the Sept 17 2026 order (D. Or., ECF 107) says the judgment will reflect that LPRs are eligible regardless of prior status and that the five-year wait does not apply to LPRs from humanitarian groups. Entered judgment and appeal status were not checked. Special immigrant (siv Y): the Q&A table says no wait after adjusting. A Pennsylvania agency memo (not primary, not quoted) says SIV categories other than SQ and SI may face the five-year bar. The input lists CQ too. Check CQ against the Nov 19 memo text. The input rule says the no-wait exemption covers 'refugees or asylees'. The Nov 19 memo and Q&A #1 also name deportation withheld, Cuban and Haitian entrants, Amerasians, COFA citizens, special immigrants, trafficking victims and the Afghan and Ukrainian parolee windows. Consider adding them to the rule text."
+      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.snap-eligible-noncitizen-categories-after-sec-10108.us, ontology.snap-citizenship-requirement, snap.alien.absence-interrupts-residency-months, snap.alien.battered-deeming-exempt-months, snap.alien.deeming-applies, snap.alien.deeming-exempt-child-age-under, snap.alien.elderly-born-on-or-before, snap.alien.indigent-deeming-months, snap.alien.indigent-income-pct-poverty, snap.alien.minor-exempt-age-under, snap.alien.pending-investigation-max-months, snap.alien.reasonable-opportunity-min-days, snap.alien.sponsor-resource-deeming-reduction-cents, snap.alien.undocumented-member-classified-ineligible, snap.alien.waiting-period-months, snap.alien.work-quarters-required, snap.elig.member.alien-status-ok, snap.income.sponsored-alien-deemed, snap.opt.ineligible-alien-income-treatment, snap.qc.obbb-alien-misapplication-exclusion-end. Verification flags: Both USDA PDFs (Nov 19 2026 memo, Q&A #1) and the Oct 31 2025 memo returned HTTP 403/503 to curl. I quoted the text the search tool returned for those exact URLs and saved it in three excerpt files. The Oct 31 input URL is dead (redirects to a new host, 404/503); replacement is the guidance-portal copy. I could not read the full Nov 19 2026 memo, so I could not check whether it adds anything beyond the LPR timing and the quality-control exclusionary period it names as superseded. The site's claim about the court ruling holds: the Sept 17 2026 order (D. Or., ECF 107) says the judgment will reflect that LPRs are eligible regardless of prior status and that the five-year wait does not apply to LPRs from humanitarian groups. Entered judgment and appeal status were not checked. Special immigrant (siv Y): the Q&A table says no wait after adjusting. A Pennsylvania agency memo (not primary, not quoted) says SIV categories other than SQ and SI may face the five-year bar. The input lists CQ too. Check CQ against the Nov 19 memo text. The input rule says the no-wait exemption covers 'refugees or asylees'. The Nov 19 memo and Q&A #1 also name deportation withheld, Cuban and Haitian entrants, Amerasians, COFA citizens, special immigrants, trafficking victims and the Afghan and Ukrainian parolee windows. Consider adding them to the rule text. Updated 2026-12-20: the Oct. 31, 2025 memo, the Nov. 19, 2026 memo and Q&A #1 were read in full from the USDA pages on 2026-12-20, so the earlier flag about 403 errors and search excerpts no longer applies to them. Verbatim quotes are added to the 14 cases that carried a citation only: lpr, lprh, ref, asy, wh, par, che, cofa, t, vawa, siv, hp, am, ce."
     }
   ],
   "tests": [

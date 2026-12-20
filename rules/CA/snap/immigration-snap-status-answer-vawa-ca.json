@@ -41,7 +41,17 @@
                 "vawa"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACL 25-92 (Dec 31, 2025)",
+                "role": "implements",
+                "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACLs/2025/25-92.pdf",
+                "quote": "Thus, most lawfully present noncitizens who lose CalFresh eligibility due to H.R. 1 are not eligible for CFAP, with the exception of battered noncitizens per WIC Section 18930(b)(2).",
+                "quote_sha256": "e44fb2c2daf8799666b93f72d8b76afbaa75aa6cb06a7592e5f1be325612fcb3",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

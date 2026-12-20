@@ -41,7 +41,25 @@
                 "ref"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +72,25 @@
                 "asy"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +103,25 @@
                 "wh"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -80,7 +134,25 @@
                 "par"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 5,
@@ -93,7 +165,25 @@
                 "t"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 6,
@@ -106,7 +196,25 @@
                 "vawa"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 7,
@@ -119,7 +227,25 @@
                 "hp"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "As described below, these federal changes do not mean that individuals in these categories will no longer be eligible for health coverage in New York, but rather that federal funding is no longer available.",
+                "quote_sha256": "a9793ccb90c2783f4f853d43227e7686cf010df2a6b11ff37408a523479e5770",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH GIS 26 MA/14 (Sept 29, 2026, eff. Oct 1, 2026)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14.pdf",
+                "quote": "Non-citizens age 21 through 64 who no longer qualify for federally funded Medicaid will be transitioned to the Essential Plan (EP), if eligible, based on their immigration status and other applicable eligibility criteria.",
+                "quote_sha256": "b92fc2139591b03e15f3db809ebac29d61dfafb58a71e3dc85b7ec3fc4bd5e87",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

@@ -112,7 +112,19 @@
                 "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
                 "role": "explains",
                 "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "A refugee who is admitted to the U.S. under section 207 of INA. (8 U.S.C. § 1641(b)(3)) YES NO YES YES",
+                "quote_sha256": "56343e7928f8e08c5f323860b611c4ee1abf14af3c5273ba0031a191349ced09",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
               }
             ]
           },
@@ -133,7 +145,19 @@
                 "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
                 "role": "explains",
                 "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "An individual who is granted asylum under section 208 of the INA. (8 U.S.C. § 1641(b)(2)) YES NO YES YES",
+                "quote_sha256": "c68e16ec80140b1709aeac26ce1546ede5268a999773aed5112c008c3df09a0a",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
               }
             ]
           },
@@ -200,7 +224,19 @@
                 "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
                 "role": "explains",
                 "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "An individual who is paroled into the U.S. under section 212(d)(5) of INA for a period of at least one year. (8 U.S.C. § 1641(b)(4)) YES NO YES YES",
+                "quote_sha256": "da60a64783225d5b0aea1bb370e5c515dc65cd1bd52a6a6d80e37c96edf07d62",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
               }
             ]
           },
@@ -267,7 +303,19 @@
                 "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
                 "role": "explains",
                 "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Noncitizens granted nonimmigrant status as a victim of trafficking (VoT) or who have a pending application that sets forth a prima facie case for eligibility for such immigration status 8 U.S.C. § 1101(a)(15)(T)(i), 22 U.S.C. § 7105(b)(1)(A). (8 U.S.C. § 1641(c)(4)) YES NO YES YES",
+                "quote_sha256": "8e4c6a704ddb0a2ee734fe778e1f451f42d1643673bb68c5817036c5660e55a8",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
               }
             ]
           },
@@ -357,7 +405,28 @@
                 "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
                 "role": "explains",
                 "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
-                "retrieved_at": "2026-12-19"
+                "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+                "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+                "retrieved_at": "2026-12-20",
+                "role_note": "p. 4"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Section 2502 of the Extending Government Funding and Delivering Emergency Assistance Act (P.L. 117-43 as amended, enacted Sept. 30, 2021); as amended by Section 1501 of Title V of Division M of the Consolidated Appropriations Act (CAA), 2023, (P.L. 117-328). YES NO YES YES",
+                "quote_sha256": "90cf977ea9bec15749a61183ba3c7f127f2a8d03c896d5bf237c9be37796a595",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Afghan parolees row)"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Section 401 of the Additional Ukraine Supplemental Appropriations Act (P.L. 117-128 as amended, enacted May 21, 2022); as amended by Section 301 of the Ukraine Security Supplemental Appropriations Act, 2024, (P.L. 118-50). YES NO YES YES",
+                "quote_sha256": "2f29a2a20c2b695eff54706d4be2e1c87fc1ca33a0a85a6a3acdd58bc52ef312",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Ukrainian parolees row)"
               }
             ]
           },
@@ -372,7 +441,7 @@
                 "am"
               ]
             },
-            "then": "Y",
+            "then": "S",
             "legal_basis": [
               {
                 "citation": "8 U.S.C. 1613(a), (b)",
@@ -381,6 +450,33 @@
                 "quote": "An alien admitted to the United States as an Amerasian immigrant",
                 "quote_sha256": "682ad3691c1f4288c2380e445f4a0faebfdca188f7046afa3ebee07b860b9c6c",
                 "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "(8 U.S.C. § 1612(b)(2)(A)(i)(V)) YES NO7 YES YES",
+                "quote_sha256": "6b2310b280bd94bd6e775cfb42120541220806ffcf83580879e23d7ccd0fb391",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Amerasian immigrants row; the second column is FFP for full benefits on and after 10/1/26)"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "This row displays information for Amerasian immigrants who have not adjusted to LPR status since the programs are open indefinitely",
+                "quote_sha256": "1ad8ca4618918558ed028952a00f22e69b3f5c81e64d3bf80af1a776f5b5070c",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Table 1 footnote 7"
+              },
+              {
+                "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+                "role": "explains",
+                "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+                "quote": "Many Amerasian immigrants have been admitted or adjusted to LPR status and thus would be considered FFP-eligible noncitizens under section 1903(v)(5) of the Act, exempt from the five-year waiting period.",
+                "quote_sha256": "56129b70218199e49db11fad915bd2cdcb4030103ce03c616d5b70439de0799c",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Table 1 footnote 7"
               }
             ]
           },
@@ -666,6 +762,96 @@
           "quote": "An individual with deferred action under the Department of Homeland Security's Deferred Action for Childhood Arrivals process, as described at 8 CFR 236.22, shall not be considered to be lawfully present as described in any of the above categories in paragraphs (1) through (13) of this definition.",
           "quote_sha256": "38c3ee58206523816cae8fc7e22efd7811f93f16cb752e93917781902f9b5bd0",
           "retrieved_at": "2026-12-19"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+          "quote_sha256": "7257da0c44306f2c23067de4208ec12054b2e4af80a6ea6b9ade62a501aaf001",
+          "retrieved_at": "2026-12-20",
+          "role_note": "p. 4"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "A refugee who is admitted to the U.S. under section 207 of INA. (8 U.S.C. § 1641(b)(3)) YES NO YES YES",
+          "quote_sha256": "56343e7928f8e08c5f323860b611c4ee1abf14af3c5273ba0031a191349ced09",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "An individual who is granted asylum under section 208 of the INA. (8 U.S.C. § 1641(b)(2)) YES NO YES YES",
+          "quote_sha256": "c68e16ec80140b1709aeac26ce1546ede5268a999773aed5112c008c3df09a0a",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "An individual who is paroled into the U.S. under section 212(d)(5) of INA for a period of at least one year. (8 U.S.C. § 1641(b)(4)) YES NO YES YES",
+          "quote_sha256": "da60a64783225d5b0aea1bb370e5c515dc65cd1bd52a6a6d80e37c96edf07d62",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Noncitizens granted nonimmigrant status as a victim of trafficking (VoT) or who have a pending application that sets forth a prima facie case for eligibility for such immigration status 8 U.S.C. § 1101(a)(15)(T)(i), 22 U.S.C. § 7105(b)(1)(A). (8 U.S.C. § 1641(c)(4)) YES NO YES YES",
+          "quote_sha256": "8e4c6a704ddb0a2ee734fe778e1f451f42d1643673bb68c5817036c5660e55a8",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Section 2502 of the Extending Government Funding and Delivering Emergency Assistance Act (P.L. 117-43 as amended, enacted Sept. 30, 2021); as amended by Section 1501 of Title V of Division M of the Consolidated Appropriations Act (CAA), 2023, (P.L. 117-328). YES NO YES YES",
+          "quote_sha256": "90cf977ea9bec15749a61183ba3c7f127f2a8d03c896d5bf237c9be37796a595",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Afghan parolees row)"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Section 401 of the Additional Ukraine Supplemental Appropriations Act (P.L. 117-128 as amended, enacted May 21, 2022); as amended by Section 301 of the Ukraine Security Supplemental Appropriations Act, 2024, (P.L. 118-50). YES NO YES YES",
+          "quote_sha256": "2f29a2a20c2b695eff54706d4be2e1c87fc1ca33a0a85a6a3acdd58bc52ef312",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Ukrainian parolees row)"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "(8 U.S.C. § 1612(b)(2)(A)(i)(V)) YES NO7 YES YES",
+          "quote_sha256": "6b2310b280bd94bd6e775cfb42120541220806ffcf83580879e23d7ccd0fb391",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Amerasian immigrants row; the second column is FFP for full benefits on and after 10/1/26)"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "This row displays information for Amerasian immigrants who have not adjusted to LPR status since the programs are open indefinitely",
+          "quote_sha256": "1ad8ca4618918558ed028952a00f22e69b3f5c81e64d3bf80af1a776f5b5070c",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Table 1 footnote 7"
+        },
+        {
+          "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+          "quote": "Many Amerasian immigrants have been admitted or adjusted to LPR status and thus would be considered FFP-eligible noncitizens under section 1903(v)(5) of the Act, exempt from the five-year waiting period.",
+          "quote_sha256": "56129b70218199e49db11fad915bd2cdcb4030103ce03c616d5b70439de0799c",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Table 1 footnote 7"
         }
       ],
       "evidence": {
@@ -681,7 +867,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.medicaid-and-chip-alien-eligibility-restriction-start.us, drive.fact-register.p-l-119-21-sec-71109-effective-date-alien-medicaid-eligibility.us, ontology.medicaid-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: siv Y to W. Agent notes: siv: Green card holder, so FFP-eligible. Exemption from the 5-year bar comes from separate statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) that were not retrieved. Verification flags: medicaid.gov blocked live fetch of SHO 26-001 (403). The SHO quotes come from a search excerpt, not a live page. Statute 42 U.S.C. 1396b(v)(5) confirms the Oct. 1, 2026 groups. The Washington injunction covers only qualified noncitizen SSI recipients in Washington. The input says \"qualified noncitizens on SSI in Washington\", which matches. A notice of appeal (Nov. 27, 2026) shows in a search excerpt of the docket, not confirmed live. The input source 8 U.S.C. 1255a(h) concerns lawful temporary residents only. The groups for Oct. 1, 2026 are in 42 U.S.C. 1396b(v)(5), added as an extra source. Afghan and Ukrainian parolees (hp), SIVs and certified trafficking survivors rely on separate refugee-treatment statutes. Not retrieved except 22 U.S.C. 7105 text, which does not override 1903(v)(5). Corrected 2026-12-20 after a check against the sources: siv Y to W. The quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) were not retrieved."
+      "notes": "Existing rules for this program that hold related law and are not copied here: drive.fact-register.medicaid-and-chip-alien-eligibility-restriction-start.us, drive.fact-register.p-l-119-21-sec-71109-effective-date-alien-medicaid-eligibility.us, ontology.medicaid-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: siv Y to W, am Y to S. Agent notes: siv: Green card holder, so FFP-eligible. Exemption from the 5-year bar comes from separate statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) that were not retrieved. Verification flags: medicaid.gov blocked live fetch of SHO 26-001 (403). The SHO quotes come from a search excerpt, not a live page. Statute 42 U.S.C. 1396b(v)(5) confirms the Oct. 1, 2026 groups. The Washington injunction covers only qualified noncitizen SSI recipients in Washington. The input says \"qualified noncitizens on SSI in Washington\", which matches. A notice of appeal (Nov. 27, 2026) shows in a search excerpt of the docket, not confirmed live. The input source 8 U.S.C. 1255a(h) concerns lawful temporary residents only. The groups for Oct. 1, 2026 are in 42 U.S.C. 1396b(v)(5), added as an extra source. Afghan and Ukrainian parolees (hp), SIVs and certified trafficking survivors rely on separate refugee-treatment statutes. Not retrieved except 22 U.S.C. 7105 text, which does not override 1903(v)(5). Corrected 2026-12-20 after a check against the sources: siv Y to W. The quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)) were not retrieved. Changed 2026-12-20: am Y to S. CMS SHO 26-001, Appendix A, Table 1 shows no federal funding for full Medicaid and CHIP benefits from 10/1/26 for Amerasian immigrants who have not adjusted to LPR status; its footnote 7 says many have adjusted to LPR status and are FFP-eligible noncitizens, so the answer is some people. Quotes from SHO 26-001, read in full on 2026-12-20, are added to the cases for ref, asy, par, t, hp and am."
     }
   ],
   "tests": [

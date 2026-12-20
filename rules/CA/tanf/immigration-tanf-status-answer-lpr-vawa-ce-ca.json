@@ -41,7 +41,17 @@
                 "lpr"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+                "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +64,17 @@
                 "vawa"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+                "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +87,17 @@
                 "ce"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS CalWORKs ParaRegs 040-042 (rev. 5/23)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/13/Benefits%20and%20Services/Hearings%20and%20Appeals/ParaRegs%20Text/CalWORKs/ParaRegs-CalWORKs-Citizenship-Immigration-Residency.pdf",
+                "quote": "Noncitizens who entered the U.S. on or after August 22, 1996, may be eligible for state-funded benefits provided that all other CalWORKs eligibility requirements are met.",
+                "quote_sha256": "ccd1afb689faf189d81e18979371fbfb71319ef92ccf06ba5451983148290f65",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

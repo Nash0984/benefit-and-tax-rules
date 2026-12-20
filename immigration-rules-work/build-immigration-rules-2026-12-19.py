@@ -16,6 +16,9 @@ Philadelphia carry no rules of their own (see site-input/jurisdiction-rules.json
 Existing immigration rules (grep immigration|alien in rules/) are not copied. Each federal rule names the ones for its
 program in its version notes, and each jurisdiction rule reads the federal rule by reference.
 
+Second round, 2026-12-20: verification/gaps-2026-12-20.json holds the quotes read on 2026-12-20 (case quotes for the federal rules that carried
+a citation only, new locators and labels, replaced quotes). Every jurisdiction case now carries the rule's quoted legal_basis entries.
+
 Run: python3 immigration-rules-work/build-immigration-rules-2026-12-19.py, then python3 catalogs/generate-catalogs.py.
 A second run gives the same files.
 """
@@ -78,6 +81,7 @@ LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 
 # 2. Refugee cash and medical assistance, hp: N to S (a spouse or child paroled after the main windows is still covered by statute).
 # 3. Tax credit refund limit (draft), hp: U to S (8 U.S.C. 1641(b)(4) qualifies parole of at least one year).
 FIX = json.loads((VER / 'fixes-2026-12-19.json').read_text(encoding='utf-8'))
+GAPS = json.loads((VER / 'gaps-2026-12-20.json').read_text(encoding='utf-8'))
 LAW[('rca', 'hp')] = 'S'
 # Graham, 2026-12-20 ("Yes, second PR"), after the check of the 19 rules (answers the sources do not support):
 LAW[('ptc', 'pasy')] = 'S'   # 45 CFR 155.20(11) counts a pending asylum applicant only if under 14 or holding a work permit (item (6))
@@ -86,6 +90,7 @@ LAW[('hud', 'ltr')] = 'C'    # 42 U.S.C. 1436a(a)(6) says eligible, the January 
 LAW[('hud', 't')] = 'U'      # 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible: the notes already say not settled
 LAW[('mcd', 'siv')] = 'W'    # the quoted 8 U.S.C. 1613 text gives the five-year wait; the SIV exemption statutes were not retrieved
 LAW[('l8', 'hp')] = 'S'
+LAW[('mcd', 'am')] = 'S'     # Graham, 2026-12-20: CMS SHO 26-001 Appendix A, federal funding for full benefits ends 10/1/26 for Amerasians who have not adjusted to LPR
 # Graham, 2026-12-20, after the check of the 19 rules: che and cofa are named in 42 U.S.C. 1395mmm(a)(3) and (a)(4) and the CMS rule is effective 2027-01-01,
 # so the Medicare change date is 2027-01-01 again. The 18-month delay in (b)(1) only reaches current enrollees outside the four groups.
 SPLIT = {}
@@ -121,6 +126,8 @@ FIX_NOTES = {
     'l8': (' Fixed 2026-12-19: hp changed from U to S. 8 U.S.C. 1641(b)(4) makes an alien paroled under section 212(d)(5) for at least 1 year a qualified alien, and the '
            'proposed text adopts 1641(b). No text read says every Afghan or Ukrainian parole is a year or more, so the answer is some people. The rule stays a draft.'),
 }
+for _k, _v in GAPS['program_notes'].items():
+    FIX_NOTES[_k] = FIX_NOTES.get(_k, '') + _v
 HP_ROLE = {
     'rca': 'Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date',
     'l8': 'Parole of at least one year makes a person a qualified alien under 1641(b)(4), which the proposed rule adopts',
@@ -206,7 +213,50 @@ def existing_for(code):
     return sorted(out)
 
 
+def gap_basis(e):
+    d = {'citation': e['citation'], 'role': e['role'], 'url': e['url'], 'quote': e['quote'], 'quote_sha256': sha(e['quote']),
+         'retrieved_at': e['date_read']}
+    if e.get('role_note'):
+        d['role_note'] = e['role_note']
+    return d
+
+
+def basis_lists(rule):
+    """Every legal_basis list of a rule: the versions and the cases of their decision tables."""
+    for v in rule['versions']:
+        yield v
+        for c in (v['logic'].get('cases') or []) if isinstance(v['logic'], dict) else []:
+            yield c
+
+
+def apply_edits(rule):
+    """Edits of verification/gaps-2026-12-20.json to the quotes of one rule, found by the start of the quote."""
+    for spec in GAPS['edits'].get(rule['id'], []):
+        for holder in basis_lists(rule):
+            out, seen = [], set()
+            for b in holder.get('legal_basis') or []:
+                if not b.get('quote', '').startswith(spec['quote_prefix']):
+                    out.append(b)
+                elif spec.get('citation'):
+                    out.append(OrderedDict([*b.items()]) | {'citation': spec['citation']})
+                elif spec.get('replace'):
+                    for r in spec['replace']:
+                        if r['quote'] not in seen and not any(o.get('quote') == r['quote'] for o in out):
+                            seen.add(r['quote'])
+                            out.append(gap_basis(r))
+            if 'legal_basis' in holder:
+                if out:
+                    holder['legal_basis'] = out
+                else:
+                    del holder['legal_basis']
+    extra = GAPS['rule_notes'].get(rule['id'])
+    if extra:
+        rule['versions'][-1]['notes'] = (rule['versions'][-1].get('notes') or '') + extra
+    return rule
+
+
 def write(rule):
+    rule = apply_edits(rule)
     rule = OrderedDict([('format', 'rule-record/1'), *rule.items()])
     folder = REPO / 'rules' / rule['jurisdiction'] / rule['program']
     folder.mkdir(parents=True, exist_ok=True)
@@ -280,10 +330,26 @@ def build_federal():
                 lb.append(basis(s))
         if pid == 'mcr':
             lb += fix_basis('mcr')
+        # 2026-12-20: quotes read in full for the statuses that carried a citation only; they replace the citation-only entries of the same source
+        gap = {k.split('.', 1)[1]: v for k, v in GAPS['cases'].items() if k.split('.', 1)[0] == pid}
+        if gap:
+            gone = {c for ents in gap.values() for e_ in ents for c in e_.get('replaces_citation', [])}
+            lb = [b for b in lb if not ('quote' not in b and b['citation'] in gone)]
+            for ents in gap.values():
+                for e_ in ents:
+                    if not any(b.get('quote') == e_['quote'] and b['url'] == e_['url'] for b in lb):
+                        lb.append(gap_basis(e_))
         if not any('quote' in b for b in lb):
             sys.exit(f'{pid}: no confirmed quote')
 
-        def case_basis(sid, pid=pid, v=v, srcs=srcs, extra=extra):
+        def case_basis(sid, pid=pid, v=v, srcs=srcs, extra=extra, gap=gap):
+            base = case_basis_0(sid, pid, v, srcs, extra)
+            if sid in gap:
+                new = [gap_basis(e_) for e_ in gap[sid]]
+                return new if not base or not any('quote' in b for b in base) else base + [n for n in new if not any(b.get('quote') == n['quote'] for b in base)]
+            return base
+
+        def case_basis_0(sid, pid, v, srcs, extra):
             if (pid, sid) in (('rca', 'hp'), ('l8', 'hp')):
                 if pid == 'rca':
                     return fix_basis('rca_hp', HP_ROLE['rca'])
@@ -446,7 +512,7 @@ def build_jurisdictions():
             jc = jid.upper()
             rid = f'immigration.{pid}.status-answer-{slug_for(rule["statuses"])}.{jid}'
             fed = f'immigration.{pid}.status-answer'
-            logic = table(lambda sid, a=rule['answer']: a, lambda sid: None, rule['statuses'], default={'ref': fed})
+            logic = table(lambda sid, a=rule['answer']: a, lambda sid: [dict(b) for b in lb if 'quote' in b], rule['statuses'], default={'ref': fed})
             notes = (vr.get('note') or '') + note_extra + rule.get('split_note', '')
             if vr['answer_verdict'] != 'supported':
                 notes += ' Verification verdict: ' + vr['answer_verdict'] + '.'

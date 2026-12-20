@@ -41,7 +41,17 @@
                 "lpr"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "LPRs who have not met the five-year waiting period, do not qualify for an exemption, and are not conferred immediate eligibility may be eligible for CFAP, provided they meet all other program eligibility criteria.",
+                "quote_sha256": "754940b9ccd76bb569447238c6f637e61b0fc9b1d949fe009bc90c825123fe76",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

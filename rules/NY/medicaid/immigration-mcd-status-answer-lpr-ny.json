@@ -41,7 +41,17 @@
                 "lpr"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY State of Health, Immigration Changes under H.R.1",
+                "role": "sets",
+                "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+                "quote": "New York State is required under the Aliessa v. Novello Court of Appeals decision to provide state-funded Medicaid to legal immigrants in the federal 5-year ban and some categories of PRUCOL who meet income eligibility requirements, regardless of whether they qualify for federally-funded Medicaid.",
+                "quote_sha256": "6cb6cf5173b33a6e40f3d9e487cdb5ef447d3097b2bb3da7ed04a4e29941a8a6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

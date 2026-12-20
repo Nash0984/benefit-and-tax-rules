@@ -41,7 +41,17 @@
                 "cat"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible.",
+                "quote_sha256": "a12598f20dba72c189e8da0304af141ee4402573574e32659371359a7d32e0a4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +64,17 @@
                 "u"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible.",
+                "quote_sha256": "a12598f20dba72c189e8da0304af141ee4402573574e32659371359a7d32e0a4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +87,17 @@
                 "tps"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible.",
+                "quote_sha256": "a12598f20dba72c189e8da0304af141ee4402573574e32659371359a7d32e0a4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -80,7 +110,17 @@
                 "pasy"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible.",
+                "quote_sha256": "a12598f20dba72c189e8da0304af141ee4402573574e32659371359a7d32e0a4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 5,
@@ -93,7 +133,17 @@
                 "padj"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "PRUCOL immigrants ages of 21 to 64 may be eligible for State funded Medicaid or EP, if otherwise eligible.",
+                "quote_sha256": "a12598f20dba72c189e8da0304af141ee4402573574e32659371359a7d32e0a4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

@@ -41,7 +41,33 @@
                 "lpr"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "In California, QNCs who would meet the eligibility requirements for federal full scope Medicaid but for the five-year bar are granted state-funded full scope Medi-Cal until they are eligible for full scope Medicaid.",
+                "quote_sha256": "a996369d0e14c24214b9349229a1a5b50e78e0ddf6229337aa20ae44cba4a0a1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "California will continue to provide state-funded full scope Medi-Cal to LPRs during their five-year waiting period as long as they meet all other Medi-Cal eligibility requirements (i.e., income, residency, etc.)",
+                "quote_sha256": "223d6a478df12436c3697d9c0e8febd8dcce8a36ff3613688b6b16a3634be358",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "LPR subject to the 5-year waiting period Lawful Permanent Resident (Green Card) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "01b15710fd9aaa79382f3370562b0bb8c64953840103794aceaf17a6e8bfdb79",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

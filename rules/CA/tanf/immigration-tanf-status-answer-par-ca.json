@@ -41,7 +41,17 @@
                 "par"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-15-26 (Apr 24, 2026)",
+                "role": "sets",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-15_26.pdf",
+                "quote": "CalWORKs: In accordance with the Manual of Policies and Procedures (MPP) 42- 431.221(c), individuals paroled into the U.S. under INA § 212(d)(5) meet the qualified noncitizen requirements under CalWORKs and are eligible for assistance if all other program eligibility criteria are met.",
+                "quote_sha256": "ba3dc8022c620dcd831d057d1adeeb617436ca81a9fe1226e445817ded611e59",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

@@ -41,7 +41,17 @@
                 "pasy"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "If otherwise eligible, asylum applicants with or without employment authorization may now receive SNA.",
+                "quote_sha256": "48825342bccbc33d5deebf8f158ab47b0c8a33f90f4ab066fae8c7d162df110f",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

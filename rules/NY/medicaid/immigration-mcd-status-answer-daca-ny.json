@@ -41,7 +41,25 @@
                 "daca"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "Certain categories of PRUCOL, including Deferred Action for Childhood Arrivals (DACAs), Requests for Deferred Action cases that are pending for longer than 15 business days, and Applicants for Asylum without Employment Authorization, are not eligible for federally funded Medicaid (FFP) and are ONLY eligible for State funded Medicaid, if otherwise eligible.",
+                "quote_sha256": "156285e40b5e3729f08c301fd4dc1da03115a2b5c2001ca21e0c1ec84ace94b5",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY State of Health, Immigration Changes under H.R.1",
+                "role": "sets",
+                "url": "https://info.nystateofhealth.ny.gov/sites/default/files/Immigration%20Changes%20Under%20H.R.1.pdf",
+                "quote": "DACA recipients are eligible for state-funded Medicaid.",
+                "quote_sha256": "95298f5f737d3edf14e8f3455d0d998acd9d99485921580034dc5c8a151d0d12",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

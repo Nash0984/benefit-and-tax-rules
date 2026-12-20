@@ -41,7 +41,17 @@
                 "u"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "Noncitizens who filed an application for a U visa or have received a U visa may be eligible for CFAP if they meet all other eligibility criteria.",
+                "quote_sha256": "b718ed8b23f1b1c3c424be1145058f3564e6309b4d0cc5e98fe7648c8f0eb2b4",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

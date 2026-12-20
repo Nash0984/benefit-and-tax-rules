@@ -41,7 +41,65 @@
                 "ltr"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +112,65 @@
                 "ref"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +183,65 @@
                 "asy"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -80,7 +254,65 @@
                 "wh"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 5,
@@ -93,7 +325,65 @@
                 "cat"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 6,
@@ -106,7 +396,65 @@
                 "par"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 7,
@@ -119,7 +467,65 @@
                 "t"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 8,
@@ -132,7 +538,65 @@
                 "vawa"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 9,
@@ -145,7 +609,65 @@
                 "u"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 10,
@@ -158,7 +680,65 @@
                 "hp"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 11,
@@ -171,7 +751,65 @@
                 "tps"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 12,
@@ -184,7 +822,65 @@
                 "pasy"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 13,
@@ -197,7 +893,65 @@
                 "padj"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 14,
@@ -210,7 +964,65 @@
                 "nim"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 15,
@@ -223,7 +1035,65 @@
                 "ce"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 (label says M0220.200)",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Virginia has elected to cover children under the age of 19 and pregnant noncitizens who are lawfully residing in the U.S.",
+                "quote_sha256": "7afd169bbeba2febf3527c6e829fee8257dcba4cb74241f05960de36bff7bf61",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.1",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a qualified noncitizen as defined in section 431 of PRWORA (8 U.S.C § 1641)",
+                "quote_sha256": "5f8e3071ccbc73634c7c650e808d0bb73221bc889119989f3a0422ce5ff40fb9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.4",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens currently in temporary resident status pursuant to section 210 or 245A of the INA",
+                "quote_sha256": "e311f941187a23555d579fa630a65809d567643c255e7561f9c30fade2534f32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Lawfully residing children under age 19 and pregnant women meet Medicaid and FAMIS/FAMIS MOMS noncitizen requirements without regard to their date of arrival or length of time in the U.S.",
+                "quote_sha256": "486909401ee6b9208a5126ef59d8c83a5ee9257c9fcd80f419b7323781fd814f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.301 A",
+                "role": "sets",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "Effective 10-1-26, a noncitizen aged 19 or older who is not pregnant must be a qualifying Lawful Permanent Resident (LPR), Cuban or Haitian Entrant (CHE), or a Compact of Free Association (COFA) migrant to be eligible for full-benefit Medicaid.",
+                "quote_sha256": "08b730242bc5e4e42e41764fdb254fbb2cbbda28973d1898e55d79afbe3e2d63",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "noncitizens whose visa petition has been approved and who have a pending application for adjustment of status.",
+                "quote_sha256": "e50d5d744f1e2927e0ccba983776f76b7474731c5b1f47464cc60f22e416b385",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DMAS Eligibility Manual M0220.314 B.5-6",
+                "role": "explains",
+                "url": "https://www.dmas.virginia.gov/media/ofpg5eul/tndmas-40-final.pdf",
+                "quote": "a noncitizen with a pending applicant for asylum under section 208(a) of the INA (8 U.S.C. § 1158), or for withholding of removal under section 241(b)(3) of the INA (8 U.S.C. § 1231), or under the Convention Against Torture who has been granted employment authorization",
+                "quote_sha256": "d7d0b2dbfb059abf857adb724d26dc462f17f0d70bfceda1fac94df26a2b6aae",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

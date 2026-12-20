@@ -178,7 +178,7 @@
             "then": "N",
             "legal_basis": [
               {
-                "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+                "citation": "8 CFR 208.16(c)(4)",
                 "role": "explains",
                 "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16",
                 "quote": "the adjudicator shall determine whether protection under the Convention Against Torture should be granted either in the form of withholding of removal or in the form of deferral of removal.",
@@ -744,7 +744,7 @@
           "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+          "citation": "8 CFR 208.16(c)(4)",
           "role": "explains",
           "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.16",
           "quote": "the adjudicator shall determine whether protection under the Convention Against Torture should be granted either in the form of withholding of removal or in the form of deferral of removal.",
@@ -752,7 +752,7 @@
           "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "8 CFR 208.16(c)(4), 208.17(a)",
+          "citation": "8 CFR 208.17(b)(1)(i)",
           "role": "explains",
           "url": "https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.17",
           "quote": "Does not confer upon the alien any lawful or permanent immigration status in the United States;",
@@ -773,7 +773,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.tanf-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: hp Y to S, ce W to S. Agent notes: cat: 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding. hp: Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group. ce: Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides. Verification flags: The federal floor stops at the five-year bar and the 1612(b)(2) mandatory periods. After that each state decides (8 U.S.C. 1612(b)(1)), so W and Y mean federal law permits TANF, not that every state pays it. The IM-25-01 page is updated August 31, 2026 and its text is dated July 8, 2025. It cites section 243(h) and 101(a)(15)(T) numbering as in the 1996 Act. Conditional entrants (ce W): the bar cannot run on a pre-1980 entry, so W is not the right word. Treat as state option. CAT protection (cat N) is unsettled for withholding grantees; see answer note. Afghan and Ukrainian parolees (hp Y) have date windows in Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401 that the site omits."
+      "notes": "Existing rules for this program that hold related law and are not copied here: ontology.tanf-citizenship-requirement. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: hp Y to S, ce W to S. Agent notes: cat: 8 U.S.C. 1641(b)(5) names withholding under INA 241(b)(3). CAT withholding (8 CFR 208.16(c)) is a separate form and deferral confers no status. No agency text found that settles CAT withholding. hp: Ukrainians paroled 2/24/2022 to 9/30/2024 get refugee-equivalent benefits. Afghans get them only until the later of 3/31/2023 or the end of the parole term. A flat Y overstates the Afghan group. ce: Conditional entry under 203(a)(7) ended 4/1/1980. The 1613(a) bar covers only aliens who entered on or after 8/22/1996, so no wait applies; the state decides. Verification flags: The federal floor stops at the five-year bar and the 1612(b)(2) mandatory periods. After that each state decides (8 U.S.C. 1612(b)(1)), so W and Y mean federal law permits TANF, not that every state pays it. The IM-25-01 page is updated August 31, 2026 and its text is dated July 8, 2025. It cites section 243(h) and 101(a)(15)(T) numbering as in the 1996 Act. Conditional entrants (ce W): the bar cannot run on a pre-1980 entry, so W is not the right word. Treat as state option. CAT protection (cat N) is unsettled for withholding grantees; see answer note. Afghan and Ukrainian parolees (hp Y) have date windows in Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401 that the site omits. Fixed 2026-12-20: the quote \"Does not confer upon the alien any lawful or permanent immigration status\" is 8 CFR 208.17(b)(1)(i), not 208.17(a); the citation now says so. The quote on deferral of removal and withholding is cited as 8 CFR 208.16(c)(4). Answers unchanged."
     }
   ],
   "tests": [

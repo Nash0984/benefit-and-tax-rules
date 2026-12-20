@@ -41,7 +41,25 @@
                 "par"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
+                "quote_sha256": "5a6b4ad1d55ea89d98e3f10ddf72ebb514399ac6f23e6d10dd024f39766ce7d9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "CDSS ACIN I-29-26E (Sept 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+                "quote": "For example, a UHP who has been granted re-parole receives an extension to their original UHP immigration status (Office of Refugee Settlement (ORR) Policy Letter 24-01); thus, they remain ineligible for CFAP.",
+                "quote_sha256": "7afe9d1a7af48bd455e605a7fe772193707957c63390f8ea5128e916f2c06563",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +72,25 @@
                 "ce"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "CDSS ACIN I-29-26 (June 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26.pdf",
+                "quote": "Parolees and conditional entrants are eligible to CFAP if they have not met the five-year waiting period or qualify for an exemption. However, parolees and conditional entrants who are children under the age of 18 are not eligible for CFAP because they meet the age exemption for CalFresh (7 CFR 273.4(a)(6)(ii)(J)).",
+                "quote_sha256": "5a6b4ad1d55ea89d98e3f10ddf72ebb514399ac6f23e6d10dd024f39766ce7d9",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "CDSS ACIN I-29-26E (Sept 30, 2026)",
+                "role": "implements",
+                "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/ACINs/2026/I-29_26E.pdf",
+                "quote": "For example, a UHP who has been granted re-parole receives an extension to their original UHP immigration status (Office of Refugee Settlement (ORR) Policy Letter 24-01); thus, they remain ineligible for CFAP.",
+                "quote_sha256": "7afe9d1a7af48bd455e605a7fe772193707957c63390f8ea5128e916f2c06563",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {
