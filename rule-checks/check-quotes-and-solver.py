@@ -507,7 +507,10 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                                 s = z3.Solver()
                                 s.set("timeout", 5000)
                                 s.add(z3.Sum([z3.If(w, 1, 0) for _, w, _ in compiled_cases]) >= 2)
-                                if s.check() == z3.sat:
+                                outcome = s.check()
+                                if outcome == z3.unknown:
+                                    problems.append(f"{rel} version[{idx}]: Z3 returned unknown ({s.reason_unknown()}) on the UNIQUE overlap check, so the table is unproven")
+                                if outcome == z3.sat:
                                     model = s.model()
                                     matched_rows = [
                                         i for i, (_, w, _) in enumerate(compiled_cases)
@@ -527,12 +530,16 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                                         s.set("timeout", 2000)
                                         t1_n, t2_n = builder._to_numeric_pair(t1, t2)
                                         s.add(w1, w2, t1_n != t2_n)
-                                        if s.check() == z3.sat:
+                                        outcome = s.check()
+                                        if outcome == z3.unknown:
+                                            problems.append(f"{rel} version[{idx}]: Z3 returned unknown ({s.reason_unknown()}) on the same-priority check of cases[{i}] and cases[{j}], so the pair is unproven")
+                                        if outcome == z3.sat:
                                             problems.append(
                                                 f"{rel} version[{idx}]: Z3 detected same-priority ({p1}) contradiction between cases[{i}] and cases[{j}] (counterexample: {s.model()})"
                                             )
                         except Exception as exc:
-                            warnings.append(f"{rel} version[{idx}]: skipped Z3 cases check ({exc})")
+                            # Fail closed: a table Z3 cannot translate or solve is unproven, so the release stops.
+                            problems.append(f"{rel} version[{idx}]: Z3 cases check could not run, so the table is unproven ({exc})")
                 elif "expr" in logic and record.get("unit") == "bool":
                     try:
                         expr_z3 = builder.expr(logic["expr"], "bool")
@@ -544,12 +551,17 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                             s_false = z3.Solver()
                             s_false.set("timeout", 2000)
                             s_false.add(expr_z3 == False)
-                            if s_true.check() == z3.unsat:
+                            true_outcome, false_outcome = s_true.check(), s_false.check()
+                            for name, outcome, solver in (("true", true_outcome, s_true), ("false", false_outcome, s_false)):
+                                if outcome == z3.unknown:
+                                    problems.append(f"{rel} version[{idx}]: Z3 returned unknown ({solver.reason_unknown()}) on the can-be-{name} check, so the formula is unproven")
+                            if true_outcome == z3.unsat:
                                 problems.append(f"{rel} version[{idx}]: Z3 proved boolean rule can never be true (contradictory)")
-                            if s_false.check() == z3.unsat:
+                            if false_outcome == z3.unsat:
                                 problems.append(f"{rel} version[{idx}]: Z3 proved boolean rule can never be false (tautology)")
                     except Exception as exc:
-                        warnings.append(f"{rel} version[{idx}]: skipped Z3 expr check ({exc})")
+                        # Fail closed: a formula Z3 cannot translate or solve is unproven, so the release stops.
+                        problems.append(f"{rel} version[{idx}]: Z3 expr check could not run, so the formula is unproven ({exc})")
 
         active_windows.sort()
         for (a_from, a_to), (b_from, _) in zip(active_windows, active_windows[1:]):
