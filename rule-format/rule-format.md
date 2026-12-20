@@ -22,7 +22,7 @@ A rule lives under the jurisdiction that issues it, then its program: `rules/<ju
 | `unit` | `cents`, `percent`, `count`, `days`, `months`, `bool`, `code`, `text`, `date` or `json` |
 | `period` | What one value covers: `month`, `year`, `day` or `none`. A monthly income limit and a yearly credit say so |
 | `inputs` | The facts the logic reads, each named in `catalogs/facts.json` with its unit |
-| `authority` | Only when this jurisdiction's rule replaces a rule above it: the kind of authority (State option, waiver, demonstration, jurisdiction-only or federal approval) and the id it replaces |
+| `authority` | Only when this jurisdiction's rule rests on a stated authority: the kind of authority (State option, waiver, demonstration, jurisdiction-only or federal approval), and `replaces` with the id of the rule above it that this rule replaces, when it replaces one. A rule that replaces another must name its authority type |
 | `versions` | The dated history (section 2) |
 | `tests` | Worked examples (section 5) |
 | `origin` | Every place this rule was found before it moved here: repository, commit, file and row |
@@ -63,12 +63,14 @@ Law often states a general rule, then exceptions or stacked deductions. Decision
 - `UNIQUE` — at most one case may match; both evaluators fail closed if multiple rows match at runtime, and Z3 proves pairwise mutual exclusion across all rows before release.
 - `COLLECT` — every matching case fires and its `then` values are combined using `aggregation` (`sum`, `min`, `max`, `count`, or `list`, defaulting to `list`), falling back to `default` when no row matches.
 
-Every formula compiles to SMT-LIB, the standard input language for solvers such as Z3. Before any release, the solver proves:
+Every formula compiles to SMT-LIB, the standard input language for solvers such as Z3. `rule-checks/check-quotes-and-solver.py` runs these checks before any release:
 
-1. Every rule can be met. No rule contradicts itself.
-2. No two cases of the same priority give different answers for the same facts.
-3. A jurisdiction's rule replaces a rule above it only when it names an authority.
-4. The versions of each rule cover their dates with no overlap.
+1. A yes/no formula that reads facts can be true for some facts and false for some facts. A formula that is always true or never true is rejected. Rules that give a figure, and yes/no rules that read no facts, are not checked this way.
+2. In a `FIRST` decision table, no two cases of the same priority give different answers for the same facts. In a `UNIQUE` table, no facts match two cases. `COLLECT` tables have no such check, because every matching case fires by design.
+3. A rule that replaces another (`authority.replaces`) names the kind of authority (`authority.type`), and the rule it replaces exists and sits above it: a rule of `US`, or of the State the replacing rule is in. Replacement is written only this way, so a rule that does not name its authority cannot replace one. The check does not decide whether the authority is real or cites the law.
+4. The active versions of one rule never overlap. Days between two versions are not an error: no version applies on them and the engine refuses to answer. The check lists each such gap as a `NOTE` line so a reviewer sees it.
+
+A table or formula that Z3 cannot translate, or that Z3 answers `unknown` for (for example on a timeout), is not skipped: the check reports a problem and exits 1.
 
 ## 5. Worked examples inside each rule
 
