@@ -1,25 +1,7 @@
 // The checks that rule-format.md section 4 lists must be the checks the code runs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
-import { join } from 'node:path';
-import { REPO_ROOT } from './run-all-checks.js';
-
-const hasZ3 = spawnSync('python3', ['-c', 'import z3'], { cwd: REPO_ROOT }).status === 0;
-const basis = [{ citation: 'Test authority', role: 'sets', url: 'https://example.org/test' }];
-
-function checkRules(records) {
-  const dir = mkdtempSync(join(tmpdir(), 'format-doc-checks-'));
-  try {
-    records.forEach((record, i) => writeFileSync(join(dir, `r${i}.json`), JSON.stringify(record)));
-    const run = spawnSync('python3', ['rule-checks/check-quotes-and-solver.py', dir, '--json'], { cwd: REPO_ROOT, encoding: 'utf8' });
-    return { status: run.status, report: JSON.parse(run.stdout) };
-  } finally {
-    rmSync(dir, { recursive: true, force: true });
-  }
-}
+import { basis, checkRules, hasZ3 } from './solver-test-helper.js';
 
 const version = (from, to, value = 1) => ({ effective: { from, ...(to ? { to } : {}) }, status: 'active', value, legal_basis: basis });
 const rule = (id, jurisdiction, versions, extra = {}) => ({ format: 'rule-record/1', id, title: id, jurisdiction, unit: 'count', versions, ...extra });
