@@ -4,7 +4,8 @@
 // returns unsat), cross-verifies against RuleBook's JavaScript evaluation, extracts Z3 unsat-core
 // denial explanations and minimal symbolic counterfactuals, and provides the AI explanation gate
 // (verifyExplanationAgainstRule), which recomputes the rule on the server and never trusts a caller's result.
-// Z3 is asked twice and believed: no separate checker reads a proof, so results say proofChecked: false.
+// Z3 is asked twice and believed unless checkProof is set: then cvc5 writes a proof and Ethos rechecks it (proof-check.js).
+// Results say proofChecked: false until a checker has returned `correct`.
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -12,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import { join } from 'node:path';
 import { PERIOD_PER_YEAR, RuleError, deriveAssistanceUnits, factsForEntity, isIsoDate, isTypedFact, resolveFactEntry } from './rule-book.js';
 import { findZ3Python, getDefaultZ3Pool } from './z3-worker-pool.js';
+import { checkUniquenessProof, checkUniquenessProofAsync } from './proof-check.js';
 
 const HERE = fileURLToPath(new URL('.', import.meta.url));
 const WORKER_SCRIPT = join(HERE, 'z3-runtime.py');
@@ -1059,6 +1061,16 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
   };
 }
 
+
+// The raw answer Z3 found, before a Code value is turned back into its name. The proof check needs the raw one.
+function rawSolvedValue(raw) {
+  try { return JSON.parse(raw).value; } catch { return undefined; }
+}
+
+function withProofCheck(result, check) {
+  return { ...result, solver: { ...result.solver, ...check } };
+}
+
 function resolveZ3RosterFacts(entity, { facts = {}, roster = null, unitId = null, memberId = null, book = null, day = null } = {}) {
   if (!roster) return { facts, entity, derivedUnit: null };
   const derived = deriveAssistanceUnits(roster);
@@ -1077,7 +1089,7 @@ function defaultEntityForProgram(book, program, jurisdiction) {
   return 'household';
 }
 
-export function solveRuleWithZ3(book, id, { facts = {}, roster = null, unitId = null, memberId = null, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000 } = {}) {
+export function solveRuleWithZ3(book, id, { facts = {}, roster = null, unitId = null, memberId = null, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000, checkProof = false } = {}) {
   let scoped;
   try {
     const rule = book.rule(id);
@@ -1106,12 +1118,13 @@ export function solveRuleWithZ3(book, id, { facts = {}, roster = null, unitId = 
     return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
   }
 
-  const res = finalizeSolvedResult(book, id, scoped.facts, day, compiled, raw);
+  let res = finalizeSolvedResult(book, id, scoped.facts, day, compiled, raw);
+  if (checkProof && res.status === 'resolved') res = withProofCheck(res, checkUniquenessProof(compiled, rawSolvedValue(raw), { timeoutMs }));
   return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
 /** Non-blocking out-of-process Z3 verification using cached SMT-LIB 2 closures and a persistent worker pool. */
-export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null, unitId = null, memberId = null, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000, pool = null } = {}) {
+export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null, unitId = null, memberId = null, day, explainDenial = true, findCounterfactuals = true, timeoutMs = 5000, pool = null, checkProof = false } = {}) {
   let scoped;
   try {
     const rule = book.rule(id);
@@ -1139,7 +1152,8 @@ export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null
     return { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'The Z3 runtime could not complete the independent rule check.' };
   }
 
-  const res = finalizeSolvedResult(book, id, scoped.facts, day, compiled, raw);
+  let res = finalizeSolvedResult(book, id, scoped.facts, day, compiled, raw);
+  if (checkProof && res.status === 'resolved') res = withProofCheck(res, await checkUniquenessProofAsync(compiled, rawSolvedValue(raw), { timeoutMs }));
   return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
@@ -1520,14 +1534,14 @@ export async function solveProgramWithZ3Async(book, options = {}) {
   return finishProgramSolve(book, options.day, scoped, compiled, raw);
 }
 
-const EXPLANATION_CHECKED = ['z3_uniqueness_for_these_facts', 'javascript_engine_agrees', 'quoted_excerpts_match_attested_hashes', 'quoted_excerpts_appear_in_explanation'];
-const EXPLANATION_NOT_CHECKED = ['independent_proof_check', 'explanation_claims_match_the_result', 'rule_matches_the_law'];
+const EXPLANATION_CHECKED = ['z3_uniqueness_for_these_facts', 'uniqueness_proof_rechecked_by_cvc5_and_ethos', 'javascript_engine_agrees', 'quoted_excerpts_match_attested_hashes', 'quoted_excerpts_appear_in_explanation'];
+const EXPLANATION_NOT_CHECKED = ['smt_script_matches_the_rule', 'explanation_claims_match_the_result', 'rule_matches_the_law'];
 
 /**
  * Gate for an AI explanation, run on a Z3 result the server computed itself. A caller never supplies the result.
  * It checks what the result and the text show: Z3 found one answer for these facts, the JavaScript engine agrees,
- * and every quoted excerpt both appears in the explanation and hashes to an attested legal-basis quote.
- * It does not read the explanation's claims, and no separate proof checker has read a proof.
+ * the uniqueness proof was rechecked, and every quoted excerpt both appears in the explanation and hashes to an attested legal-basis quote.
+ * It allows only when cvc5 and Ethos rechecked the uniqueness proof. It does not read the explanation's claims.
  */
 export function gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts = [] } = {}) {
   const base = { checked: EXPLANATION_CHECKED, notChecked: EXPLANATION_NOT_CHECKED };
@@ -1549,6 +1563,10 @@ export function gateExplanationOnSolverResult({ explanation, solved, quotedExcer
   if (quotedExcerpts.length === 0) {
     return { allowed: false, reasonCode: 'QUOTE_EXCERPTS_REQUIRED', ...base };
   }
+  // Fail closed: Z3's own unsat is not enough. A separate checker must have rechecked the proof.
+  if (solved.solver?.proofChecked !== true) {
+    return { allowed: false, reasonCode: solved.solver?.proofCheck?.reasonCode ?? 'PROOF_NOT_CHECKED', proofCheck: solved.solver?.proofCheck ?? null, ...base };
+  }
   const attestedHashes = (solved.rule?.quoteHashes ?? [])
     .map((entry) => entry?.quoteSha256)
     .filter((h) => typeof h === 'string' && /^[0-9a-f]{64}$/.test(h));
@@ -1569,6 +1587,7 @@ export function gateExplanationOnSolverResult({ explanation, solved, quotedExcer
     rule: { id: solved.rule.id, day: solved.rule.day },
     value: solved.value,
     proofDigest: solved.solver.proofDigest,
+    proofCheck: solved.solver.proofCheck,
     attestedQuoteCount: quotedExcerpts.length,
     ...base,
   };
@@ -1576,12 +1595,12 @@ export function gateExplanationOnSolverResult({ explanation, solved, quotedExcer
 
 /** Recomputes the rule on the server with Z3, then gates the explanation. Synchronous path for the MCP server and the CLI. */
 export function verifyExplanationAgainstRule(book, { explanation, id, facts = {}, day, quotedExcerpts = [] } = {}) {
-  const solved = solveRuleWithZ3(book, id, { facts, day, explainDenial: false, findCounterfactuals: false });
+  const solved = solveRuleWithZ3(book, id, { facts, day, explainDenial: false, findCounterfactuals: false, checkProof: true });
   return gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts });
 }
 
 /** Recomputes the rule on the server with the Z3 worker pool, then gates the explanation. */
 export async function verifyExplanationAgainstRuleAsync(book, { explanation, id, facts = {}, day, quotedExcerpts = [] } = {}) {
-  const solved = await solveRuleWithZ3Async(book, id, { facts, day, explainDenial: false, findCounterfactuals: false });
+  const solved = await solveRuleWithZ3Async(book, id, { facts, day, explainDenial: false, findCounterfactuals: false, checkProof: true });
   return gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts });
 }

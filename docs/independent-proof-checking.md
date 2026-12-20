@@ -1,45 +1,64 @@
-# Independent proof checking: design and what it needs
+# Independent proof checking
 
-Status: a plan. No code. cvc5 and Ethos are not installed in this repository's environment and Graham approved only the packages the repository lists, so nothing here has been run.
+Z3 finds a rule's answer and then answers `unsat` to "can another answer fit these facts?". On its own that is Z3 asked twice and believed. A Z3 bug that wrongly answers `unsat` would pass.
 
-## What exists today
+The independent proof check removes that single point of trust for the uniqueness claim. cvc5, a different solver, answers the same question and writes a refutation proof. Ethos, a small separate checker, reads the proof. Only the Ethos output `correct` counts.
 
-For one rule and one set of facts, `rule-engine/z3-runtime.py` asks Z3 two questions about the SMT-LIB script the engine generated:
+## What it does
 
-1. Is the script satisfiable? The model gives the answer.
-2. Is the script plus "the result differs from that answer" satisfiable? `unsat` means the answer is the only one.
+1. Z3 solves the rule for the facts, as before.
+2. `rule-engine/proof-check.py` builds the same SMT-LIB text the Z3 worker used (`rule-engine/smt_text.py`), adds `(assert (not (= rule_result <answer>)))`, and gives it to cvc5 with proofs on (CPC format, `proof-granularity=dsl-rewrite`).
+3. cvc5 must answer `unsat`. If it answers `sat` or `unknown`, no proof exists and the result is `PROOF_SOLVER_DISAGREES` or `PROOF_SOLVER_UNKNOWN`.
+4. Ethos reads the proof with cvc5's CPC signatures. `correct` sets `solver.proofChecked: true`. `incomplete` (the proof has a `trust` step with no justification), any rejection, a timeout or a missing tool leave it `false` with a reason code in `solver.proofCheck.reasonCode`.
 
-Nothing reads a proof. Z3 is asked twice and believed. A Z3 bug that wrongly answers `unsat` would pass. Results say `uniquenessChecked: true` and `proofChecked: false` for that reason. The JavaScript engine and the Python worked-example engine give a second opinion on the answer, not on the uniqueness claim.
+Request a check with `checkProof: true` on `solveRuleWithZ3` and `solveRuleWithZ3Async`. The explanation route always asks for it.
 
-## Standard to follow
+## Where it is used
 
-- cvc5 can print a refutation proof for an `unsat` query (option `--produce-proofs`, printed with `--dump-proofs`, default format CPC, the Cooperating Proof Calculus).
-- Ethos, a separate small checker, reads that proof and the original assertions. It prints `correct` only when every step is justified. It prints `incomplete` when the proof contains a `trust` step, which proves a formula with no justification. Only `correct` counts. `incomplete` is a failure.
-- This is the split Rattle uses: an untrusted generator (cvc5) writes the proof, and a small kernel (Ethos) rechecks it. jawn_the_younger already runs cvc5 and Ethos this way.
-- The `sat` side needs no proof. The model is checked by evaluating the assertions with the JavaScript engine, which the engine already does (`jsAgreement`).
+`POST /v1/verify-explanation` and the `verify_explanation` tool allow an explanation only when `proofChecked` is true. Where the checker is not set up the route refuses with `PROOF_CHECKER_NOT_CONFIGURED`. Z3's own `unsat` is not enough.
 
-## Design
+The per-rule routes (`/v1/rules/{id}/verify`, `evaluate` with `verify: true`) do not run the proof check, so they stay fast. They report `uniquenessChecked: true` and `proofChecked: false`.
 
-1. After Z3 answers `unsat` on question 2, write the same SMT-LIB script with the extra assertion `(assert (distinct rule_result <answer>))` to a temporary file.
-2. Run cvc5 with proofs on. It must answer `unsat` too. If it answers `sat` or `unknown`, `proofChecked` stays `false` and the reason is `PROOF_SOLVER_DISAGREES` or `PROOF_SOLVER_UNKNOWN`.
-3. Run Ethos on the script and the proof. Set `proofChecked: true` only if Ethos prints exactly `correct`. Print `incomplete` as `PROOF_INCOMPLETE`.
-4. Report `proofChecker: { solver: 'cvc5', checker: 'ethos', solverVersion, checkerVersion, proofSha256 }`. Store the proof file with the release so an auditor can recheck it later.
-5. Run the check off the request path. The per-request route returns the Z3 result at once with `proofChecked: false`. A queued job fills in the proof later, and `POST /v1/verify-explanation` allows an explanation only when `proofChecked` is true for the recomputed result. That makes the explanation gate stronger than it is after PR #103, at the cost of latency.
-6. Also run it at publish: for each rule with a worked example, check the example's uniqueness query. That covers rules, not households.
+## Setting it up
 
-## What it does not fix
+The checker is optional at the code level and required for the explanation route to allow anything.
 
-- Ethos checks that the script is unsatisfiable. It does not check that the script says what the rule says. The compiler from JSON formulas to SMT-LIB stays trusted. The three evaluators (Z3 script, JavaScript, Python) agreeing is the check on that compiler.
-- Nothing checks that a rule matches the law. `rule-distribution-and-comparison.md` already says so.
-- cvc5 proofs for non-linear arithmetic and strings can contain `trust` steps. Those results stay `proofChecked: false`.
+| Piece | Version tried | Where it comes from |
+|---|---|---|
+| cvc5 Python package | 1.5.0 | `pip install cvc5` into the Python the engine uses |
+| Ethos | commit `74756fb0c4a8` | build from source with CMake and `libgmp-dev`. The commit is the one cvc5 1.5.0 names in `contrib/get-ethos-checker` |
+| CPC signatures | cvc5 1.5.0 | the `proofs/eo/cpc` folder of the cvc5 1.5.0 source |
 
-## What it needs from Graham
+Set two environment variables where the compute backend runs:
 
-- A yes to install cvc5 (release binary) and Ethos (cvc5's `contrib/get-ethos-checker` script) in CI and in the compute backend image. Both are native binaries. The Cloudflare Worker cannot run them, so this runs only where the Z3 backend runs.
-- A decision on step 5: block the explanation gate on the proof, or report it and let the gate allow without it.
+- `ETHOS_BIN`: the path of the `ethos` binary.
+- `CPC_SIGNATURE_DIR`: the path of the `proofs/eo/cpc` folder (it holds `Cpc.eo`).
 
-## Assumptions to print with each release (Rattle's habit)
+The Ethos build and the signatures must match the cvc5 version. Native binaries cannot run in the Cloudflare Worker, so this runs only on the backend that runs Z3.
 
-Trusted: Z3 and cvc5 for satisfiable answers, Ethos and its CPC signature for refutations, the SMT-LIB compiler in `rule-engine/z3-neurosymbolic.js`, the JSON rule files, the person who encoded each rule. Not covered: that a rule matches the law, solver timeouts (reported as `unknown`), households other than the one asked about.
+Nothing here is in `requirements.txt` or `requirements.lock`. Adding the cvc5 wheel to the hashed lock, and building Ethos in the GitHub Actions workflow, is the step that makes CI run the real proof tests. Until then those tests skip in CI and run wherever the two variables are set.
 
-A soundness log, one line for each time a checker accepted something false (Rattle keeps `soundness-record.md`), would start empty here.
+## What was measured
+
+On 2026-12-20, with cvc5 1.5.0 and the pinned Ethos, one worked example from each of the 293 rules that have worked examples:
+
+- 272 rules: proof `correct`. That is every rule Z3 resolves for its example.
+- 21 rules: Z3 itself gave no result (8 tables Z3 cannot compile, 12 with no version on the example's date, 1 missing fact). None was a proof failure. No `incomplete`, no rejected proof.
+- Time for Z3 plus the proof check: median 175 ms, 95th percentile 237 ms, maximum 664 ms.
+- Ethos rejected a proof whose arithmetic step was changed by hand, and cvc5 found a counter-answer when the answer given was wrong.
+
+One example per rule is a sample, not every household.
+
+## What stays trusted
+
+- cvc5 copies the input into the proof's `assume` steps. Ethos checks the proof against those steps, not against the original script. A cvc5 that printed different assumptions would not be caught.
+- The compiler from JSON formulas to SMT-LIB in `z3-neurosymbolic.js`. The three evaluators agreeing (Z3, JavaScript, Python) is the check on it.
+- Ethos and the CPC signatures. cvc5 documents that Logos, a checker whose soundness is proven in Lean, accepts the same proofs for builds in safe mode. The pip wheel is not necessarily a safe build, so it can produce proofs Logos rejects.
+- Nothing checks that a rule matches the law.
+- A different household needs its own proof. The check covers the facts given.
+
+## Assumptions to print with a release
+
+Trusted: Z3 and cvc5 for satisfiable answers, Ethos and its CPC signature for refutations, the SMT-LIB compiler, the JSON rule files, the person who encoded each rule. Not covered: that a rule matches the law, solver timeouts (reported as `unknown`), households other than the one asked about.
+
+A soundness log, one line for each time a checker accepted something false, would start empty here.

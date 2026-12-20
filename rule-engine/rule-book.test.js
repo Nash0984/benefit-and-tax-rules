@@ -1,4 +1,5 @@
 // Tests for rule-engine/rule-book.js and rule-engine/z3-neurosymbolic.js.
+import { proofCheckerConfig } from './proof-check.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
@@ -259,35 +260,37 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
   assert.equal(incomeCf.to, 195000);
   assert.equal(incomeCf.delta, -55000);
 
-  // AI explanation gate: the server recomputes the rule, a caller never supplies the result.
+  // AI explanation gate. The server recomputes the rule; a caller never supplies the result.
+  // The pure gate runs here on a result whose proof check is stated, so these cases need no cvc5 or Ethos.
   const explanation = `Denied because "${quote}" and gross income ($2,500) exceeds 130% FPL ($1,950).`;
-  const request = { id: 'demo.snap.gross', day: '2026-03-01', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 } };
-  const okGate = verifyExplanationAgainstRule(book, { ...request, explanation, quotedExcerpts: [quote] });
+  const proofChecked = { ...verified, solver: { ...verified.solver, proofChecked: true, proofCheck: { status: 'correct', checker: 'ethos' } } };
+  const gate = (overrides = {}) => gateExplanationOnSolverResult({ explanation, solved: proofChecked, quotedExcerpts: [quote], ...overrides });
+  const okGate = gate();
   assert.equal(okGate.allowed, true);
   assert.equal(okGate.attestedQuoteCount, 1);
-  assert.ok(okGate.checked.includes('z3_uniqueness_for_these_facts'));
-  assert.ok(okGate.notChecked.includes('independent_proof_check'));
+  assert.ok(okGate.checked.includes('uniqueness_proof_rechecked_by_cvc5_and_ethos'));
+  assert.ok(okGate.notChecked.includes('smt_script_matches_the_rule'));
 
-  const badQuote = verifyExplanationAgainstRule(book, { ...request, explanation: 'Denied. Invented statutory quote not in legal_basis.', quotedExcerpts: ['Invented statutory quote not in legal_basis.'] });
-  assert.equal(badQuote.allowed, false);
-  assert.equal(badQuote.reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
+  assert.equal(gate({ explanation: 'Denied. Invented statutory quote not in legal_basis.', quotedExcerpts: ['Invented statutory quote not in legal_basis.'] }).reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
+  assert.equal(gate({ explanation: 'Denied.' }).reasonCode, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION');
+  assert.equal(gate({ quotedExcerpts: [] }).reasonCode, 'QUOTE_EXCERPTS_REQUIRED');
+  assert.equal(gate({ solved: { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT' } }).reasonCode, 'SOLVER_TIMEOUT');
+  assert.equal(gate({ solved: { ...proofChecked, solver: { ...proofChecked.solver, uniqueness: 'sat' } } }).reasonCode, 'RULE_RESULT_UNPROVEN');
+  assert.equal(gate({ solved: { ...proofChecked, jsAgreement: false } }).reasonCode, 'ENGINES_DISAGREE');
+  assert.equal(gate({ explanation: '  ' }).reasonCode, 'EXPLANATION_EMPTY');
 
-  const quoteNotUsed = verifyExplanationAgainstRule(book, { ...request, explanation: 'Denied.', quotedExcerpts: [quote] });
-  assert.equal(quoteNotUsed.reasonCode, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION');
+  // Z3's own unsat is not enough: without a rechecked proof the gate refuses, and says why.
+  const unchecked = gate({ solved: { ...verified, solver: { ...verified.solver, proofChecked: false, proofCheck: { status: 'not_checked', reasonCode: 'PROOF_CHECKER_NOT_CONFIGURED' } } } });
+  assert.equal(unchecked.allowed, false);
+  assert.equal(unchecked.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
+  assert.equal(gate({ solved: { ...verified, solver: { ...verified.solver, proofChecked: false } } }).reasonCode, 'PROOF_NOT_CHECKED');
 
-  const noQuotes = verifyExplanationAgainstRule(book, { ...request, explanation: 'Denied.', quotedExcerpts: [] });
-  assert.equal(noQuotes.allowed, false);
-  assert.equal(noQuotes.reasonCode, 'QUOTE_EXCERPTS_REQUIRED');
-
-  // Missing facts leave the rule unresolved, so nothing is allowed.
-  const noFacts = verifyExplanationAgainstRule(book, { ...request, facts: {}, explanation, quotedExcerpts: [quote] });
-  assert.equal(noFacts.allowed, false);
-
-  // A result that is not proven, or where the engines disagree, is refused whatever the caller claims.
-  assert.equal(gateExplanationOnSolverResult({ explanation: 'x', solved: { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT' }, quotedExcerpts: [quote] }).reasonCode, 'SOLVER_TIMEOUT');
-  assert.equal(gateExplanationOnSolverResult({ explanation: 'x', solved: { ...verified, solver: { ...verified.solver, uniqueness: 'sat' } }, quotedExcerpts: [quote] }).reasonCode, 'RULE_RESULT_UNPROVEN');
-  assert.equal(gateExplanationOnSolverResult({ explanation: 'x', solved: { ...verified, jsAgreement: false }, quotedExcerpts: [quote] }).reasonCode, 'ENGINES_DISAGREE');
-  assert.equal(gateExplanationOnSolverResult({ explanation: '  ', solved: verified, quotedExcerpts: [quote] }).reasonCode, 'EXPLANATION_EMPTY');
+  // The full route: the server solves, checks the proof if the checker is set up, then gates.
+  const request = { id: 'demo.snap.gross', day: '2026-03-01', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 }, explanation, quotedExcerpts: [quote] };
+  const served = verifyExplanationAgainstRule(book, request);
+  if (proofCheckerConfig()) assert.equal(served.allowed, true, JSON.stringify(served));
+  else assert.equal(served.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
+  assert.equal(verifyExplanationAgainstRule(book, { ...request, facts: {} }).allowed, false);
 
   // String (Code) facts do not emit bogus integer counterfactuals
   const codeBook = new RuleBook([
