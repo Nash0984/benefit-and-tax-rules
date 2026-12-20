@@ -76,7 +76,7 @@ LAW = {('tanf', 'hp'): 'S', ('tanf', 'ce'): 'S', ('l8', 'cat'): 'N', ('l8', 'hp'
 LAW.update({('wic', s): 'S' for s in ('ltr', 'cat', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 # Third round, 2026-12-20: the law is silent on whether CAT withholding is 241(b)(3) withholding, so cat is U where the N rested on that (see SETTLE program_notes).
-LAW.update({('tanf', 'cat'): 'U', ('l8', 'cat'): 'U', ('ssi', 'cat'): 'U'})
+LAW.update({('tanf', 'cat'): 'U', ('l8', 'cat'): 'U', ('ssi', 'cat'): 'U', ('liheap', 'cat'): 'U', ('hud', 'cat'): 'U'})
 
 # Graham, 2026-12-19, after the review of PR 82 (verification/fixes-2026-12-19.json): three answers fixed from the primary text.
 # 1. Medicare: the limit reaches current enrollees on the date 18 months after July 4, 2025 (2027-01-04). Reversed for che and cofa on 2026-12-20 (see SPLIT).

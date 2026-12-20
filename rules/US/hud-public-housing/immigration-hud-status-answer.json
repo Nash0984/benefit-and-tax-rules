@@ -175,7 +175,7 @@
                 "cat"
               ]
             },
-            "then": "N",
+            "then": "U",
             "legal_basis": [
               {
                 "citation": "42 U.S.C. 1436a(a)",
@@ -781,7 +781,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: hud.immigration-status.eligible-alien-categories, hud.immigration-status.every-family-member-eligible. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: ltr Y to C, t Y to U. Agent notes: ltr: Statute 214(a)(6) names temporary residents under 1255a, but the Jan. 2026 letter lists Temporary Resident among ineligible SAVE responses. Statute and agency letter conflict. t: 214(a) does not name T status. 22 U.S.C. 7105 gives refugee-level access to federal programs, but the HUD letter lists nonimmigrants as ineligible. Not settled by the sources. Verification flags: Court order confirmed: D. Mass. postponed the Dec. 14, 2026 effective date on Dec. 11, 2026 (Dkt. 80). Read as a PDF copy on courthousenews.com. NLIHC is named only as the input source and was not used. The HUD letter crosswalk is a table. The text does not show which side each row falls on. Withholding, VAWA and temporary resident rows follow the page break and sit under the page-6 \"Ineligible\" label by layout. Check the PDF by eye. Temporary residents: statute 214(a)(6) says eligible, the January 2026 letter lists the Temporary Resident SAVE response as ineligible. The site shows Y. T visa: 214(a) does not list T status. The site shows Y. Sources do not settle it. The Jan. 2026 letter covers Section 8 PBRA only. PIH 2017-02 covers public housing and vouchers. The input rule says every household member is verified under the final rule, and the order says citizens declared by oath cannot be run through SAVE. Both are stayed while the case proceeds. Corrected 2026-12-20 after a check against the sources: ltr Y to C and t Y to U. For ltr, 42 U.S.C. 1436a(a)(6) names temporary residents under 8 U.S.C. 1255a while the January 2026 HUD letter lists Temporary Resident among ineligible SAVE responses, the same statute-versus-letter conflict this rule carries as C for wh. For t, 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible."
+      "notes": "Existing rules for this program that hold related law and are not copied here: hud.immigration-status.eligible-alien-categories, hud.immigration-status.every-family-member-eligible. The verification did not support the website answer for these statuses; where marked changed, the rule gives the answer the law gives (Graham, 2026-12-19). Changed: cat N to U, ltr Y to C, t Y to U. Agent notes: ltr: Statute 214(a)(6) names temporary residents under 1255a, but the Jan. 2026 letter lists Temporary Resident among ineligible SAVE responses. Statute and agency letter conflict. t: 214(a) does not name T status. 22 U.S.C. 7105 gives refugee-level access to federal programs, but the HUD letter lists nonimmigrants as ineligible. Not settled by the sources. Verification flags: Court order confirmed: D. Mass. postponed the Dec. 14, 2026 effective date on Dec. 11, 2026 (Dkt. 80). Read as a PDF copy on courthousenews.com. NLIHC is named only as the input source and was not used. The HUD letter crosswalk is a table. The text does not show which side each row falls on. Withholding, VAWA and temporary resident rows follow the page break and sit under the page-6 \"Ineligible\" label by layout. Check the PDF by eye. Temporary residents: statute 214(a)(6) says eligible, the January 2026 letter lists the Temporary Resident SAVE response as ineligible. The site shows Y. T visa: 214(a) does not list T status. The site shows Y. Sources do not settle it. The Jan. 2026 letter covers Section 8 PBRA only. PIH 2017-02 covers public housing and vouchers. The input rule says every household member is verified under the final rule, and the order says citizens declared by oath cannot be run through SAVE. Both are stayed while the case proceeds. Corrected 2026-12-20 after a check against the sources: ltr Y to C and t Y to U. For ltr, 42 U.S.C. 1436a(a)(6) names temporary residents under 8 U.S.C. 1255a while the January 2026 HUD letter lists Temporary Resident among ineligible SAVE responses, the same statute-versus-letter conflict this rule carries as C for wh. For t, 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible. Checked 2026-12-20: cat moved from N to U. 42 U.S.C. 1436a(a)(5) lists an alien lawfully present as a result of withholding of deportation under section 1231(b)(3) of title 8. It does not name protection under the Convention Against Torture, and no text read says whether that protection counts. The N rested on the lead-in sentence, which names no status, so the law is silent."
     }
   ],
   "tests": [
@@ -802,20 +802,20 @@
       "expect": "C"
     },
     {
-      "name": "Protection under the Convention Against Torture: No",
+      "name": "Protection under the Convention Against Torture: Not settled",
       "on": "2026-12-19",
       "facts": {
         "immigration_status": "cat"
       },
-      "expect": "N"
+      "expect": "U"
     },
     {
-      "name": "Trafficking survivor (T visa or HHS letter): Not settled",
+      "name": "U visa holder (crime survivor): No",
       "on": "2026-12-19",
       "facts": {
-        "immigration_status": "t"
+        "immigration_status": "u"
       },
-      "expect": "U"
+      "expect": "N"
     }
   ],
   "origin": [
