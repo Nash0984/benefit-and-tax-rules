@@ -270,6 +270,7 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
   assert.equal(okGate.attestedQuoteCount, 1);
   assert.ok(okGate.checked.includes('uniqueness_proof_rechecked_by_cvc5_and_ethos'));
   assert.ok(okGate.notChecked.includes('smt_script_matches_the_rule'));
+  assert.ok(!okGate.notChecked.includes('independent_proof_check'));
 
   assert.equal(gate({ explanation: 'Denied. Invented statutory quote not in legal_basis.', quotedExcerpts: ['Invented statutory quote not in legal_basis.'] }).reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
   assert.equal(gate({ explanation: 'Denied.' }).reasonCode, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION');
@@ -279,17 +280,23 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
   assert.equal(gate({ solved: { ...proofChecked, jsAgreement: false } }).reasonCode, 'ENGINES_DISAGREE');
   assert.equal(gate({ explanation: '  ' }).reasonCode, 'EXPLANATION_EMPTY');
 
-  // Z3's own unsat is not enough: without a rechecked proof the gate refuses, and says why.
-  const unchecked = gate({ solved: { ...verified, solver: { ...verified.solver, proofChecked: false, proofCheck: { status: 'not_checked', reasonCode: 'PROOF_CHECKER_NOT_CONFIGURED' } } } });
-  assert.equal(unchecked.allowed, false);
-  assert.equal(unchecked.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
+  // Where the checker is set up it must pass: a failed or missing proof refuses, with the checker's reason.
+  const failedProof = gate({ solved: { ...verified, solver: { ...verified.solver, proofChecked: false, proofCheck: { status: 'not_checked', reasonCode: 'PROOF_REJECTED' } } } });
+  assert.equal(failedProof.allowed, false);
+  assert.equal(failedProof.reasonCode, 'PROOF_REJECTED');
   assert.equal(gate({ solved: { ...verified, solver: { ...verified.solver, proofChecked: false } } }).reasonCode, 'PROOF_NOT_CHECKED');
+
+  // Where it is not set up at all, the gate runs on Z3's answer and says the proof was not rechecked.
+  const notSetUp = gate({ solved: { ...verified, solver: { ...verified.solver, proofChecked: false, proofCheck: { status: 'not_checked', reasonCode: 'PROOF_CHECKER_NOT_CONFIGURED' } } } });
+  assert.equal(notSetUp.allowed, true);
+  assert.ok(notSetUp.notChecked.includes('independent_proof_check'));
+  assert.ok(!notSetUp.checked.includes('uniqueness_proof_rechecked_by_cvc5_and_ethos'));
 
   // The full route: the server solves, checks the proof if the checker is set up, then gates.
   const request = { id: 'demo.snap.gross', day: '2026-03-01', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 }, explanation, quotedExcerpts: [quote] };
   const served = verifyExplanationAgainstRule(book, request);
-  if (proofCheckerConfig()) assert.equal(served.allowed, true, JSON.stringify(served));
-  else assert.equal(served.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
+  assert.equal(served.allowed, true, JSON.stringify(served));
+  assert.equal(served.notChecked.includes('independent_proof_check'), !proofCheckerConfig());
   assert.equal(verifyExplanationAgainstRule(book, { ...request, facts: {} }).allowed, false);
 
   // String (Code) facts do not emit bogus integer counterfactuals
