@@ -4,7 +4,8 @@
 // returns unsat), cross-verifies against RuleBook's JavaScript evaluation, extracts Z3 unsat-core
 // denial explanations and minimal symbolic counterfactuals, and provides the AI explanation gate
 // (verifyExplanationAgainstRule), which recomputes the rule on the server and never trusts a caller's result.
-// Z3 is asked twice and believed: no separate checker reads a proof, so results say proofChecked: false.
+// Z3 is asked twice and believed unless checkProof is set: then cvc5 writes a proof and Ethos rechecks it (proof-check.js).
+// Results say proofChecked: false until a checker has returned `correct`.
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
@@ -1539,8 +1540,8 @@ const EXPLANATION_NOT_CHECKED = ['smt_script_matches_the_rule', 'explanation_cla
 /**
  * Gate for an AI explanation, run on a Z3 result the server computed itself. A caller never supplies the result.
  * It checks what the result and the text show: Z3 found one answer for these facts, the JavaScript engine agrees,
- * and every quoted excerpt both appears in the explanation and hashes to an attested legal-basis quote.
- * It does not read the explanation's claims, and no separate proof checker has read a proof.
+ * the uniqueness proof was rechecked, and every quoted excerpt both appears in the explanation and hashes to an attested legal-basis quote.
+ * It allows only when cvc5 and Ethos rechecked the uniqueness proof. It does not read the explanation's claims.
  */
 export function gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts = [] } = {}) {
   const base = { checked: EXPLANATION_CHECKED, notChecked: EXPLANATION_NOT_CHECKED };
