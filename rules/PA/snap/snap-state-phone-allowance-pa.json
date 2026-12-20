@@ -13,13 +13,6 @@
   "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
-  "declared_gaps": [
-    {
-      "from": "2003-10-01",
-      "to": "2025-09-30",
-      "reason": "Pennsylvania figures for these years are not yet entered in this repository, and the engine refuses to answer on them. Not a finding that no allowance applied."
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -60,6 +53,331 @@
       },
       "title": "Pennsylvania telephone utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
       "notes": "Ends 2003-09-30 as of 2026-12-12: the Handbook's telephone table lists $26 from October 2001 and $28 from October 2003 (SNAP Handbook, Chapter 560 Appendix A, https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm). Days after it and before October 1, 2025 hold no Pennsylvania figure. Earlier note: This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "effective": {
+        "from": "2003-10-01",
+        "to": "2004-09-30"
+      },
+      "status": "active",
+      "value": 2800,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Telephone Standard Allowance 55 Pa. Code § 501.7(a)(3), history list",
+          "quote": "10/03 | $28",
+          "quote_sha256": "633ebcc1d37f0cbaf34f283305fb18bf5b82a52c27a4eabd2f36e41ef28dab6d",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2004 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2004",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/qcfy2004.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 353 189 28 $45 Single Utility Allowance",
+          "quote_sha256": "90475a801731377550c826d388b0b6b0eeff1ce4ffcadb4ae5f30d8dc15bc54b",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2003 to September 2004 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2003 to September 2004",
+      "notes": "The figure is the Handbook history list row for this October. A year with no row keeps the earlier figure."
+    },
+    {
+      "effective": {
+        "from": "2004-10-01",
+        "to": "2006-09-30"
+      },
+      "status": "active",
+      "value": 2900,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Telephone Standard Allowance 55 Pa. Code § 501.7(a)(3), history list",
+          "quote": "10/04 | $29",
+          "quote_sha256": "9a18e5a73073666678cbdcd94c570c6ce034fc87b639ab0f5722e311f8399018",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2004 to September 2006 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2004 to September 2006",
+      "notes": "The figure is the Handbook history list row for this October. A year with no row keeps the earlier figure. There is no row for October 2005, so the figure held until the October 2006 row."
+    },
+    {
+      "effective": {
+        "from": "2006-10-01",
+        "to": "2007-09-30"
+      },
+      "status": "active",
+      "value": 3000,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Telephone Standard Allowance 55 Pa. Code § 501.7(a)(3), history list",
+          "quote": "10/06 | $30",
+          "quote_sha256": "a01ffe6830cf66e35c5156b112e309742685a4a550cdff76ce404677efcde116",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2006 to September 2007 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2006 to September 2007",
+      "notes": "The figure is the Handbook history list row for this October. A year with no row keeps the earlier figure."
+    },
+    {
+      "effective": {
+        "from": "2007-10-01",
+        "to": "2008-09-30"
+      },
+      "status": "active",
+      "value": 3100,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Telephone Standard Allowance 55 Pa. Code § 501.7(a)(3), history list",
+          "quote": "10/07 | $31",
+          "quote_sha256": "c8efada8d7f621438df46233c7cf8829f4d11c575575252bd5545f7b2465deb6",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2008 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2008",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202008.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 466 248 31 49",
+          "quote_sha256": "694b54c80aa4c87ecdfe237d20c5a88bced20fe85c7f925d03eb6d7b6fce8374",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2007 to September 2008 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2007 to September 2008",
+      "notes": "The figure is the Handbook history list row for this October. A year with no row keeps the earlier figure."
+    },
+    {
+      "effective": {
+        "from": "2008-10-01",
+        "to": "2009-09-30"
+      },
+      "status": "active",
+      "value": 3200,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Telephone Standard Allowance 55 Pa. Code § 501.7(a)(3), history list",
+          "quote": "10/08 | $32",
+          "quote_sha256": "7808acadacd45cc90df6eceb9bc5ea8a7ebb7993fa753c138aebe22fa623a9ab",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2008 to September 2009 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2008 to September 2009",
+      "notes": "The figure is the Handbook history list row for this October. A year with no row keeps the earlier figure."
+    },
+    {
+      "effective": {
+        "from": "2009-10-01",
+        "to": "2021-09-30"
+      },
+      "status": "active",
+      "value": 3300,
+      "legal_basis": [
+        {
+          "citation": "PA DHS operations memorandum OPS-09-09-01, SNAP Mass Grant Changes (September 2009)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/assets/docs/OPS090901.pdf",
+          "quote": "Telephone Allowance $ 33",
+          "quote_sha256": "d6f6c082d568bfcaffd078b76191810d96bd7a117105de0ef88e07755e9ef30d",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2010 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2010",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202010.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 524 276 33 52 52 52 52 52",
+          "quote_sha256": "28d97e66e51022a040f7ea0e7e586c1f53ae88ee9fc19f26f8764158fefb88bc",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2011 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2011",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202011.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 524 276 33 52 52 52 52 52",
+          "quote_sha256": "28d97e66e51022a040f7ea0e7e586c1f53ae88ee9fc19f26f8764158fefb88bc",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2012 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2012",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/FY%202012%20Tech%20Doc.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 536 278 33 53 53 53 53 53",
+          "quote_sha256": "bc9dee1465ce189f6c5a3326ae1c4f6b52a83ea4d1732beedf76cebf27ef001e",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS operations memorandum OPS120901, SNAP Mass Grant Changes (September 12, 2012)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2016-6/SNAP/OPS120901.pdf",
+          "quote": "There are no changes to SNAP in the following areas: Minimum Benefit Heating SUA Non-Heating SUA Telephone Allowance Homeless Shelter Deduction $ 16 $ 536 $ 278 $ 33 $ 143",
+          "quote_sha256": "d660f30cc8e2dec3a6f7336ea9cc3ac82030912fad7098e45bca833f2a19cde7",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS operations memorandum OPS130901, SNAP Mass Grant Changes (September 18, 2013)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2016-6/SNAP/OPS130901.pdf",
+          "quote": "Minimum Benefit $ 16 Heating SUA $ 536 Non-Heating SUA $ 278 Telephone Allowance $ 33",
+          "quote_sha256": "ff4bc0d0f6275d1dbea3aa55a10dc16b48b793deae59f74fac159f7898d0c9dd",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2014, row 1–3",
+          "quote": "1–3 | $155 | $557 | $289 | $55 | $143 | Actual cost | $490 | $33",
+          "quote_sha256": "2120765b55a696639b854b5964160d3136ed7cf1fd39331e7422929a8c843471",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2020, row 1–3",
+          "quote": "1–3 | $167 | $594 | $308 | $59 | $157 | Actual cost | $586 | $33",
+          "quote_sha256": "b08741018a5687b957c524535ac1a0b5a8b099bf2d4a7392d227b52918fa5247",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2009 to September 2021 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2009 to September 2021",
+      "notes": "The September 2009 memorandum and the FNS-sourced tables for fiscal years 2010 to 2012 print 33, and every later table through October 2020 prints 33. The Handbook history list labels its $33 row \"10/12\", which the 2009 memorandum shows is a typing error."
+    },
+    {
+      "effective": {
+        "from": "2021-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": 3400,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2021, row 1–3",
+          "quote": "1–3 | $177 | $612 | $317 | $60 | $160 | Actual cost | $597 | $34",
+          "quote_sha256": "e8389d4985716c0e5856a4f3ce2132c387d22699decf2205c1ef19b0ca14bd67",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2024, row 1–3",
+          "quote": "1–3 | $204 | $758 | $402 | $72 | $190 | Actual cost | $712 | $34",
+          "quote_sha256": "408c1118bb6a0d1cc51af3d91b6f341c3ee4680c42d17b892e47c49837032132",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2021 to September 2025 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania telephone allowance, October 2021 to September 2025",
+      "notes": "The tables for October 2021 through October 2024 all print 34."
     },
     {
       "effective": {

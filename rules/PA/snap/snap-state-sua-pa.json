@@ -12,13 +12,6 @@
   "entity": "snap_unit",
   "unit": "cents",
   "period": "none",
-  "declared_gaps": [
-    {
-      "from": "2002-10-01",
-      "to": "2025-09-30",
-      "reason": "Pennsylvania figures for these years are not yet entered in this repository, and the engine refuses to answer on them. Not a finding that no allowance applied."
-    }
-  ],
   "versions": [
     {
       "effective": {
@@ -59,6 +52,683 @@
       },
       "title": "Pennsylvania non-heating utility standard as printed in 55 Pa. Code 501.7 (Oct 1, 2001 figure; current Bulletin notice not yet held)",
       "notes": "Ends 2002-09-30 as of 2026-12-12: the Handbook prints no heating or non-heating figure before October 2004, and Pennsylvania reviews the allowances each year (55 Pa. Code 501.7(a)(2)), so only federal fiscal year 2002 is claimed (SNAP Handbook, Chapter 560 Appendix A, https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm). Days after it and before October 1, 2025 hold no Pennsylvania figure. Earlier note: This is the only Pennsylvania primary source we hold. 55 Pa. Code 501.7 prints this figure effective 2001-10-01 and says later adjustments are issued by notice in the Pennsylvania Bulletin; those notices have not been found, so the figure is probably out of date. Made active on instruction so the utility standard resolves for Pennsylvania; replace it with a later-dated rule when the current notice is stored. Approved by Graham O'Neill 2026-10-14 (rule-change approval given in session)."
+    },
+    {
+      "effective": {
+        "from": "2002-10-01",
+        "to": "2003-09-30"
+      },
+      "status": "active",
+      "value": 18100,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, Food Stamp Program, Standard Utility Allowances (SUA) Charts, Fiscal Year 2003 (revised 3/31/03); Internet Archive capture of www.fns.usda.gov/fsp/rules/Memo/02/SUAAlpha.htm",
+          "role": "sets",
+          "url": "https://web.archive.org/web/20040809194938/http://www.fns.usda.gov/fsp/rules/Memo/02/SUAAlpha.htm",
+          "locator": "Pennsylvania row",
+          "quote": "Pennsylvania | $333 | $181 | $26 | 10/1/02 | No",
+          "quote_sha256": "fe52c46ca25a5f004c30144a8aa6e0e550c0e1b3973a23a0d2e3c1e8cf8a8488",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2002 to September 2003 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2002 to September 2003",
+      "notes": "The Pennsylvania Handbook history table prints no heating or non-heating figure before October 2004, and no Pennsylvania Bulletin notice after 32 Pa.B. 392 gives one. This figure comes from the FNS state chart for fiscal year 2003, which lists Pennsylvania as \"in effect as of 10/1/02\" and equals the October 2001 figure."
+    },
+    {
+      "effective": {
+        "from": "2003-10-01",
+        "to": "2004-09-30"
+      },
+      "status": "active",
+      "value": 18900,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2004 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2004",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/qcfy2004.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 353 189 28 $45 Single Utility Allowance",
+          "quote_sha256": "90475a801731377550c826d388b0b6b0eeff1ce4ffcadb4ae5f30d8dc15bc54b",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2003 to September 2004 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2003 to September 2004",
+      "notes": "The Pennsylvania Handbook history table has no row for October 2003. This figure comes from the FNS-sourced fiscal year 2004 table in the SNAP QC database technical documentation, which prints one Pennsylvania row for the whole fiscal year."
+    },
+    {
+      "effective": {
+        "from": "2004-10-01",
+        "to": "2005-09-30"
+      },
+      "status": "active",
+      "value": 20100,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/04 row",
+          "quote": "10/04 (1–4 persons) | $134 | $374 | $201 | $46",
+          "quote_sha256": "282848fc695559ea5d5de679f3eede7844a06ef7a83410e0e1c6343e2fd92960",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2004 to September 2005 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2004 to September 2005",
+      "notes": "The figure is the first row of the Handbook history table for this October. Every row of that table starts on October 1."
+    },
+    {
+      "effective": {
+        "from": "2005-10-01",
+        "to": "2006-09-30"
+      },
+      "status": "active",
+      "value": 21100,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/05 row",
+          "quote": "10/05 (1–4 persons) | $134 | $397 | $211 | $47",
+          "quote_sha256": "1789898e90eace49d5295ec12694d24805086e51cf39c2415692eb1033848e0d",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2005 to September 2006 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2005 to September 2006",
+      "notes": "The figure is the first row of the Handbook history table for this October. Every row of that table starts on October 1."
+    },
+    {
+      "effective": {
+        "from": "2006-10-01",
+        "to": "2007-09-30"
+      },
+      "status": "active",
+      "value": 24200,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/06 row",
+          "quote": "10/06 (1–3 persons) | $134 | $452 | $242 | $48",
+          "quote_sha256": "dace5cf35bbd948db0bf5acaeadee1b864c289409fded4ecefded9564299d753",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2006 to September 2007 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2006 to September 2007",
+      "notes": "The figure is the first row of the Handbook history table for this October. Every row of that table starts on October 1."
+    },
+    {
+      "effective": {
+        "from": "2007-10-01",
+        "to": "2008-09-30"
+      },
+      "status": "active",
+      "value": 24800,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/07 row",
+          "quote": "10/07 (1-3 persons) | $134 | $466 | $248 | $49",
+          "quote_sha256": "54b2bea697dad3ec41ecbf6d9b68eb50e9302e0d9d69245399c57ba4297c6080",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2008 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2008",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202008.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 466 248 31 49",
+          "quote_sha256": "694b54c80aa4c87ecdfe237d20c5a88bced20fe85c7f925d03eb6d7b6fce8374",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2007 to September 2008 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2007 to September 2008",
+      "notes": "The figure is the first row of the Handbook history table for this October. Every row of that table starts on October 1."
+    },
+    {
+      "effective": {
+        "from": "2008-10-01",
+        "to": "2009-09-30"
+      },
+      "status": "active",
+      "value": 25800,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/08 row",
+          "quote": "10/08 (1-3 persons) | $144 | $491 | $258 | $51",
+          "quote_sha256": "f14049f54bc30d172a80405436cc52350746c7761769e30c15028afe57313ea2",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2008 to September 2009 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2008 to September 2009",
+      "notes": "The figure is the first row of the Handbook history table for this October. Every row of that table starts on October 1."
+    },
+    {
+      "effective": {
+        "from": "2009-10-01",
+        "to": "2011-09-30"
+      },
+      "status": "active",
+      "value": 27600,
+      "legal_basis": [
+        {
+          "citation": "PA DHS operations memorandum OPS-09-09-01, SNAP Mass Grant Changes (September 2009)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/assets/docs/OPS090901.pdf",
+          "quote": "Non-Heating SUA $ 276",
+          "quote_sha256": "88d45cc3d0ff3ec65e3f50c3b82b5808ce08945de7edae8afa313aaceab028f3",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/09 row",
+          "quote": "10/09 (1–3 persons) | $141 | $524 | $276 | $52",
+          "quote_sha256": "f9cfc2ec1e33a61beb54ac6f06333a29512478e341a6f258d953430d93d2b540",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/10 row",
+          "quote": "10/10 (1–3 persons) | $142 | $524 | $276 | $52",
+          "quote_sha256": "5ce5ab9c9ab84f334f5e3051c75185523c98fff906e810536c710427e5e0aea7",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2010 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2010",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202010.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 524 276 33 52 52 52 52 52",
+          "quote_sha256": "28d97e66e51022a040f7ea0e7e586c1f53ae88ee9fc19f26f8764158fefb88bc",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2011 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2011",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/Tech%20Doc%202011.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 524 276 33 52 52 52 52 52",
+          "quote_sha256": "28d97e66e51022a040f7ea0e7e586c1f53ae88ee9fc19f26f8764158fefb88bc",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2009 to September 2011 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2009 to September 2011",
+      "notes": "Covers October 2009 through September 2011: the September 2009 memorandum and the history rows for October 2009 and October 2010 give the figure, and the FNS-sourced fiscal year 2010 and 2011 tables agree."
+    },
+    {
+      "effective": {
+        "from": "2011-10-01",
+        "to": "2014-09-30"
+      },
+      "status": "active",
+      "value": 27800,
+      "legal_basis": [
+        {
+          "citation": "USDA FNS, Technical Documentation for the Fiscal Year 2012 SNAP QC Database and QC Minimodel (Mathematica), Appendix F, Table of Standard Utility Allowances, FY 2012",
+          "role": "sets",
+          "url": "https://snapqcdata.net/sites/default/files/2020-06/FY%202012%20Tech%20Doc.pdf",
+          "locator": "Pennsylvania row; source line \"Source: U.S. Department of Agriculture, FNS.\"",
+          "quote": "Pennsylvania 536 278 33 53 53 53 53 53",
+          "quote_sha256": "bc9dee1465ce189f6c5a3326ae1c4f6b52a83ea4d1732beedf76cebf27ef001e",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Standard Utility Allowance history table",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "10/12 row",
+          "quote": "10/12 (1–3 persons) | $147 | $536 | $278 | $54",
+          "quote_sha256": "cb26c657e702ccb376649ea64ba30c6aacc20560fb6c11c52711daf29d795586",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS operations memorandum OPS120901, SNAP Mass Grant Changes (September 12, 2012)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2016-6/SNAP/OPS120901.pdf",
+          "quote": "There are no changes to SNAP in the following areas: Minimum Benefit Heating SUA Non-Heating SUA Telephone Allowance Homeless Shelter Deduction $ 16 $ 536 $ 278 $ 33 $ 143",
+          "quote_sha256": "d660f30cc8e2dec3a6f7336ea9cc3ac82030912fad7098e45bca833f2a19cde7",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS operations memorandum OPS130901, SNAP Mass Grant Changes (September 18, 2013)",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/OIMPolicyManuals/OIMArchive/2016-6/SNAP/OPS130901.pdf",
+          "quote": "Minimum Benefit $ 16 Heating SUA $ 536 Non-Heating SUA $ 278 Telephone Allowance $ 33",
+          "quote_sha256": "ff4bc0d0f6275d1dbea3aa55a10dc16b48b793deae59f74fac159f7898d0c9dd",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2013, row 1–3",
+          "quote": "1–3 | $152 | $536 | $278 | $55 | $143 | Actual cost | $478 | $33",
+          "quote_sha256": "afc767f1d3ef208b7e06f79e43155747686cdcf8dc051b912db0c4dae8d13dc3",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2011 to September 2014 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2011 to September 2014",
+      "notes": "The FNS-sourced tables for fiscal years 2010 and 2011 both print 524 and 276 for Pennsylvania, and the fiscal year 2012 table prints 536 and 278, so the change took effect on 2011-10-01. The Handbook history table labels its 536 and 278 row \"10/12\", but the September 2012 operations memorandum already lists 536 and 278 as unchanged, so that label is a typing error."
+    },
+    {
+      "effective": {
+        "from": "2014-10-01",
+        "to": "2015-09-30"
+      },
+      "status": "active",
+      "value": 28900,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2014, row 1–3",
+          "quote": "1–3 | $155 | $557 | $289 | $55 | $143 | Actual cost | $490 | $33",
+          "quote_sha256": "2120765b55a696639b854b5964160d3136ed7cf1fd39331e7422929a8c843471",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2014 to September 2015 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2014 to September 2015"
+    },
+    {
+      "effective": {
+        "from": "2015-10-01",
+        "to": "2017-09-30"
+      },
+      "status": "active",
+      "value": 29600,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2015, row 1–3",
+          "quote": "1–3 | $155 | $570 | $296 | $55 | $143 | Actual cost | $504 | $33",
+          "quote_sha256": "268ccac07fc0a0dcde41f2d3b5fef84480db9613a829caea8149d28bfa5b12c9",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2016, row 1–3",
+          "quote": "1–3 | $157 | $570 | $296 | $55 | $143 | Actual cost | $517 | $33",
+          "quote_sha256": "ca883edad5025f2acbcc9fc44869cdc1774f665172211555aac69294b59cefec",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2015 to September 2017 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2015 to September 2017",
+      "notes": "The October 2016 table repeats the October 2015 non-heating figure."
+    },
+    {
+      "effective": {
+        "from": "2017-10-01",
+        "to": "2018-09-30"
+      },
+      "status": "active",
+      "value": 29900,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2017, row 1–3",
+          "quote": "1–3 | $160 | $580 | $299 | $56 | $143 | Actual cost | $535 | $33",
+          "quote_sha256": "769aee7bb89d098618a4a6a92da3fcdca38e6a4055a313bae0a0de4b822086b5",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2017 to September 2018 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2017 to September 2018"
+    },
+    {
+      "effective": {
+        "from": "2018-10-01",
+        "to": "2021-09-30"
+      },
+      "status": "active",
+      "value": 30800,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2018, row 1–3",
+          "quote": "1–3 | $164 | $588 | $308 | $57 | $143 | Actual cost | $552 | $33",
+          "quote_sha256": "47c56247f177a78b306aaedc489f670554ee2a816796f8f77c91fdcf4e8ce1a2",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2019, row 1–3",
+          "quote": "1–3 | $167 | $594 | $308 | $58 | $152 | Actual cost | $569 | $33",
+          "quote_sha256": "e5a3346434b590036a7864c6803ef6199938919b3bd1f046b4d997bb0766a6db",
+          "retrieved_at": "2026-12-20"
+        },
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2020, row 1–3",
+          "quote": "1–3 | $167 | $594 | $308 | $59 | $157 | Actual cost | $586 | $33",
+          "quote_sha256": "b08741018a5687b957c524535ac1a0b5a8b099bf2d4a7392d227b52918fa5247",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2018 to September 2021 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2018 to September 2021",
+      "notes": "The October 2019 and October 2020 tables repeat the October 2018 non-heating figure."
+    },
+    {
+      "effective": {
+        "from": "2021-10-01",
+        "to": "2022-09-30"
+      },
+      "status": "active",
+      "value": 31700,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2021, row 1–3",
+          "quote": "1–3 | $177 | $612 | $317 | $60 | $160 | Actual cost | $597 | $34",
+          "quote_sha256": "e8389d4985716c0e5856a4f3ce2132c387d22699decf2205c1ef19b0ca14bd67",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2021 to September 2022 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2021 to September 2022"
+    },
+    {
+      "effective": {
+        "from": "2022-10-01",
+        "to": "2023-09-30"
+      },
+      "status": "active",
+      "value": 35800,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2022, row 1–3",
+          "quote": "1–3 | $193 | $679 | $358 | $66 | $167 | Actual cost | $624 | $34",
+          "quote_sha256": "1ae5d9d8440a6feb2b08a20468d72d14300d1027e6d8ad0bf2b2ce4e5032b561",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2022 to September 2023 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2022 to September 2023"
+    },
+    {
+      "effective": {
+        "from": "2023-10-01",
+        "to": "2024-09-30"
+      },
+      "status": "active",
+      "value": 40100,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2023, row 1–3",
+          "quote": "1–3 | $198 | $750 | $401 | $70 | $180 | Actual cost | $672 | $34",
+          "quote_sha256": "8efbcaed6725f10fd6c1a77b361d4a8e8cd7e198fa0e444e94f8c68ce4151e43",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2023 to September 2024 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2023 to September 2024"
+    },
+    {
+      "effective": {
+        "from": "2024-10-01",
+        "to": "2025-09-30"
+      },
+      "status": "active",
+      "value": 40200,
+      "legal_basis": [
+        {
+          "citation": "PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions",
+          "role": "sets",
+          "url": "https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm",
+          "locator": "Effective: October 1, 2024, row 1–3",
+          "quote": "1–3 | $204 | $758 | $402 | $72 | $190 | Actual cost | $712 | $34",
+          "quote_sha256": "408c1118bb6a0d1cc51af3d91b6f341c3ee4680c42d17b892e47c49837032132",
+          "retrieved_at": "2026-12-20"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude, primary-text read 2026-12-20; not yet reviewed by Graham O'Neill",
+        "verified_at": "2026-12-20"
+      },
+      "change": {
+        "by": "Claude, for Graham O'Neill",
+        "at": "2026-12-20",
+        "reason": "Fills the October 2024 to September 2025 stretch that was a declared gap, from the sources in legal_basis.",
+        "ai_drafted": {
+          "model": "claude-sonnet-5-5",
+          "instructions_sha256": "6301f7f7151d08cef980285c47a6400fd85cf454ca118669c3d699d6ef97d7ba"
+        }
+      },
+      "title": "Pennsylvania non-heating standard utility allowance, October 2024 to September 2025"
     },
     {
       "effective": {
