@@ -1,5 +1,7 @@
 // Shared by the tests that run rule-checks/check-quotes-and-solver.py on small temporary rule folders.
-// The name ends in .test.js so analysis tools treat it as test code. It holds no tests of its own.
+// The name ends in .test.js so analysis tools treat it as test code, so the file needs a test of its own.
+import test from 'node:test';
+import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -20,3 +22,10 @@ export function checkRules(records) {
     rmSync(dir, { recursive: true, force: true });
   }
 }
+
+test('the runner reports an empty rules folder as checked and clean', { skip: !hasZ3 }, () => {
+  const { status, report } = checkRules([]);
+  assert.equal(status, 0);
+  assert.equal(report.rulesChecked, 0);
+  assert.deepEqual(report.problems, []);
+});
