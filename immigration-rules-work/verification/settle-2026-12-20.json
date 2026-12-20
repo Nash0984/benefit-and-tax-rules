@@ -1,0 +1,141 @@
+{
+ "about": "Quotes and notes read on 2026-12-20 for the third round of immigration-rule checks (SIV in Medicaid, premium tax credit CAT answer, SSI parolee pointers, California Medi-Cal split). Each quote was confirmed by a script in the saved text of its source on 2026-12-20. cases: quote entries added to the decision-table case of that program and status (key program.status). ca_extra: quotes added to the California Medi-Cal rules. program_notes: text appended to the federal rule version notes.",
+ "date_read": "2026-12-20",
+ "cases": {
+  "mcd.siv": [
+   {
+    "citation": "Pub. L. 110-181, sec. 1244(g), 8 U.S.C. 1157 note",
+    "role": "sets",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1157",
+    "quote": "Iraqi aliens granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+    "date_read": "2026-12-20"
+   },
+   {
+    "citation": "Pub. L. 111-8, div. F, title VI, sec. 602(b)(8), 8 U.S.C. 1101 note",
+    "role": "sets",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1101",
+    "quote": "A citizen or national of Afghanistan who is granted special immigrant status described in section 101(a)(27) of the Immigration and Nationality Act ( 8 U.S.C. 1101(a)(27) ) shall be eligible for resettlement assistance, entitlement programs, and other benefits available to refugees admitted under section 207 of such Act ( 8 U.S.C. 1157 ) to the same extent, and for the same periods of time, as such refugees.",
+    "date_read": "2026-12-20"
+   },
+   {
+    "citation": "8 U.S.C. 1613(b)(1)(A)",
+    "role": "explains",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1613",
+    "quote": "(A) An alien who is admitted to the United States as a refugee under section 207 of the Immigration and Nationality Act [ 8 U.S.C. 1157 ].",
+    "date_read": "2026-12-20",
+    "role_note": "Refugees are outside the five-year limit of 1613(a); the two special immigrant statutes give special immigrants refugee treatment in entitlement programs"
+   },
+   {
+    "citation": "42 U.S.C. 1396b(v)(5)(B)(ii)",
+    "role": "sets",
+    "url": "https://www.law.cornell.edu/uscode/text/42/1396b",
+    "quote": "(ii) an alien lawfully admitted for permanent residence as an immigrant as defined by sections 1101(a)(15) and 1101(a)(20) of title 8, excluding, among others, alien visitors, tourists, diplomats, and students who enter the United States temporarily with no intention of abandoning their residence in a foreign country;",
+    "date_read": "2026-12-20",
+    "role_note": "From 2026-10-01 federal payment covers a lawful permanent resident, which a special immigrant admitted on an immigrant visa is"
+   },
+   {
+    "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+    "role": "explains",
+    "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+    "quote": "States must continue to apply relevant eligibility rules in 8 U.S.C. §§ 1613 (for Medicaid and CHIP) and 1612 (for Medicaid, only) to those qualified noncitizens who are also FFP-eligible noncitizens.",
+    "date_read": "2026-12-20",
+    "role_note": "p. 7; the letter does not name special immigrants"
+   },
+   {
+    "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+    "role": "explains",
+    "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+    "quote": "Therefore, on and after October 1, 2026, states must continue to apply the five-year waiting period to LPRs in accordance with 8 U.S.C. § 1613(a), unless an exception provided in 8 U.S.C. §§ 1613(b) or (d)(1) applies",
+    "date_read": "2026-12-20",
+    "role_note": "p. 7"
+   }
+  ],
+  "ptc.cat": [
+   {
+    "citation": "26 U.S.C. 36B(e)(2), as amended by Pub. L. 119-21, sec. 71301 (taxable years beginning after Dec. 31, 2026)",
+    "role": "sets",
+    "url": "https://uscode.house.gov/us/usc/t26/s36B",
+    "quote": "“(B) Eligible aliens “An individual who is an alien and lawfully present shall be treated as an eligible alien if such individual is, and is reasonably expected to be for the entire period of enrollment for which the credit under this section is being claimed— “(i) an alien who is lawfully admitted for permanent residence under the Immigration and Nationality Act ( 8 U.S.C. 1101 et seq.), “(ii) an alien who has been granted the status of Cuban and Haitian entrant, as defined in section 501(e) of the Refugee Education Assistance Act of 1980 ( Public Law 96–422 ); or “(iii) an individual who lawfully resides in the United States in accordance with a Compact of Free Association referred to in section 402(b)(2)(G) of the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 ( 8 U.S.C. 1612(b)(2)(G) ).”",
+    "date_read": "2026-12-20",
+    "role_note": "The statute page is Cornell LII (law.cornell.edu/uscode/text/26/36B), which carries the same note"
+   },
+   {
+    "citation": "CMS Guidance on Noncitizen Eligibility for APTC and CSRs for Plan Year 2027 (Oct. 5, 2026)",
+    "role": "explains",
+    "url": "https://www.cms.gov/files/document/guidance-noncitizen-eligibility-aptc-csr-plan-year-2027.pdf",
+    "quote": "Lawfully present noncitizens who are not eligible noncitizens will remain eligible to enroll in a qualified health plan (QHP) through the Marketplace, if otherwise eligible. However, APTC and CSRs will not be allowed for their coverage beginning in plan year 2027, meaning they will have to pay full price for their QHP.",
+    "date_read": "2026-12-20"
+   }
+  ],
+  "ssi.hp": [
+   {
+    "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+    "role": "explains",
+    "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+    "quote": "For eligibility of humanitarian parolees (e.g., Ukrainian), see SI 00502.112.",
+    "date_read": "2026-12-20",
+    "role_note": "SI 00502.112 returned HTTP 404 on 2026-12-20, so the section it points to was not read"
+   }
+  ],
+  "ssi.siv": [
+   {
+    "citation": "SSA POMS SI 00502.100, TN 76 (10-26), effective 10/15/2026",
+    "role": "explains",
+    "url": "https://secure.ssa.gov/apps10/poms.nsf/lnx/0500502100",
+    "quote": "For eligibility of Special Immigrants (SI) or Non-Special Immigrants (Non-SI) (e.g., Iraqi/Afghan), see SI 00502.109.",
+    "date_read": "2026-12-20",
+    "role_note": "SI 00502.109 returned HTTP 404 on 2026-12-20"
+   }
+  ]
+ },
+ "ca_extra": [
+  {
+   "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+   "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+   "date_read": "2026-12-20"
+  },
+  {
+   "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+   "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+   "date_read": "2026-12-20"
+  },
+  {
+   "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+   "quote": "Disclaimer: The information in the chart above is accurate as of August 2026 and remains valid through June 30, 2027. The chart will be updated in July 2027.",
+   "date_read": "2026-12-20"
+  },
+  {
+   "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1) (as amended by AB 173, eff. Sept. 18, 2026)",
+   "role": "sets",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+   "quote": "(b) (1) No sooner than January 1, 2026, an individual who is 19 years of age or older, who does not have satisfactory immigration status as required by Section 14011.2, who is otherwise eligible for Medi-Cal services pursuant to subdivision (e) of Section 14007.5, and who applies for Medi-Cal on or after January 1, 2026, shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+   "date_read": "2026-12-20"
+  },
+  {
+   "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A) (as amended by AB 173, eff. Sept. 18, 2026)",
+   "role": "sets",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+   "quote": "(j) (1) (A) No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+   "date_read": "2026-12-20"
+  },
+  {
+   "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+   "quote": "If a person does not have an immigration status that is satisfactory for federal full scope Medicaid eligibility, they are considered to have an Unsatisfactory Immigration Status (UIS).",
+   "date_read": "2026-12-20"
+  }
+ ],
+ "program_notes": {
+  "mcd": " Corrected again 2026-12-20: siv W back to Y. Pub. L. 110-181 sec. 1244(g) (Iraqi) and Pub. L. 111-8 sec. 602(b)(8) (Afghan) make a special immigrant eligible for the entitlement programs open to refugees admitted under section 207 'to the same extent, and for the same periods of time', and refugees are outside the five-year limit of 8 U.S.C. 1613(a) (1613(b)(1)(A)). A special immigrant admitted on an immigrant visa is a lawful permanent resident, so federal payment continues after 2026-10-01 (42 U.S.C. 1396b(v)(5)(B)(ii)). CMS SHO 26-001 does not name special immigrants and gives its five-year exceptions as examples, so CMS has not confirmed this reading; the answer rests on the two statutes and 1613(b)(1)(A). Special immigrants who have not become lawful permanent residents hold another status and take that status's answer.",
+  "ptc": " Checked again 2026-12-20 against the statute and CMS guidance: cat stays S. 26 U.S.C. 36B(e)(2) as amended by Pub. L. 119-21 sec. 71301 limits the credit, for taxable years beginning after 2026, to lawful permanent residents, Cuban and Haitian entrants and COFA citizens, and the CMS guidance of October 5, 2026 says APTC and CSRs end in plan year 2027 for every other lawfully present noncitizen, so everyone with protection under the Convention Against Torture loses the credit on 2027-01-01. For 2026 the answer is some people: 45 CFR 155.20 item (12) counts withholding of removal under the Convention Against Torture and no item names deferral of removal. The quoted 155.20 is the October 1, 2025 edition; a search excerpt of the current eCFR text shows the same item (12), but the current text was not read in full.",
+  "ssi": " Checked 2026-12-20: POMS SI 00502.100 (TN 76, effective 10/15/2026) sends the reader to SI 00502.112 for humanitarian parolees and to SI 00502.109 for Iraqi and Afghan special immigrants. Both pages returned HTTP 404 on secure.ssa.gov on 2026-12-20 (the apps10 and poms.nsf paths), and the Internet Archive holds no capture of either. The seven-year clock for Afghan and Ukrainian parolees is therefore not confirmed; the hp answer S rests on the statute quotes."
+ },
+ "rule_notes": {}
+}

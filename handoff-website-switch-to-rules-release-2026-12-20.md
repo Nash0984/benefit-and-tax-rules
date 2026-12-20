@@ -26,6 +26,7 @@ The Benefits By Immigration Status tool (artifacts/personal-portfolio/src/tools/
 - RCA hp N to S (Pub. L. 117-128 and 117-43 spouses and children; main-window parolees still past 12 months).
 - Answers fixed after the check of the 19 rules (PR #94): ptc pasy and cat E to S; hud ltr Y to C and t Y to U; mcd siv Y to W.
 - California Medi-Cal (PR #95): `immigration.mcd.status-answer-ref-and-7-more.ca` is now `immigration.mcd.status-answer-ref-and-5-more.ca` (ref, asy, par, t, vawa, hp = E; old id in `former_ids`) plus `immigration.mcd.status-answer-wh-ce.ca` (wh, ce = Y with a premium).
+- Third round (this PR): mcd siv W back to Y (Pub. L. 110-181 sec. 1244(g), Pub. L. 111-8 sec. 602(b)(8)). California Medi-Cal split again: `immigration.mcd.status-answer-ref.ca` (ref = E; former ids `...ref-and-5-more.ca`, `...ref-and-7-more.ca`) and `immigration.mcd.status-answer-asy-and-6-more.ca` (asy, wh, par, ce, t, vawa, hp = S; former id `...wh-ce.ca`). Load rules by former id too, or re-pin ids.
 - Still open, unchanged from the site: ACA credit and SSI notes in the version `notes`; tanf cat N and l8 cat N rest on a quote that does not say N.
 
 ## Steps for the new session
