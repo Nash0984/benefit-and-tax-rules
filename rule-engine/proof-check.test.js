@@ -13,6 +13,12 @@ const config = proofCheckerConfig();
 const hasCvc5 = spawnSync('python3', ['-c', 'import cvc5']).status === 0;
 const ready = Boolean(config) && hasCvc5;
 
+// CI sets REQUIRE_PROOF_CHECK=1 so a missing cvc5 or Ethos fails the run instead of skipping the proof tests.
+test('the proof checker is set up where it is required', { skip: process.env.REQUIRE_PROOF_CHECK !== '1' }, () => {
+  assert.ok(hasCvc5, 'the cvc5 Python package is not installed');
+  assert.ok(config, 'ETHOS_BIN and CPC_SIGNATURE_DIR must point at Ethos and the cvc5 CPC signatures');
+});
+
 const book = new RuleBook([{
   format: 'rule-record/1', id: 'demo.gross', title: 'Gross income limit', program: 'snap', jurisdiction: 'US', kind: 'test', unit: 'bool', period: 'month',
   inputs: [{ fact: 'income', unit: 'cents' }, { fact: 'limit', unit: 'cents' }],
