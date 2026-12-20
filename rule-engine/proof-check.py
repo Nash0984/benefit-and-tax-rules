@@ -2,7 +2,8 @@
 """Independent proof check of the uniqueness claim for one rule result.
 
 Reads one JSON request from stdin: the same declarations and assertions the Z3 worker used, the result symbol and
-sort, the answer Z3 found, and the paths of the Ethos binary and the CPC signature folder.
+sort, and the answer Z3 found. The Ethos binary and the CPC signature folder come only from the environment
+(ETHOS_BIN and CPC_SIGNATURE_DIR), never from the request.
 
 cvc5 (not Z3) is asked whether the facts and rules allow any answer other than that one. It must answer unsat and
 write a refutation proof in the CPC format. Ethos, a separate small checker, then reads the proof. Only the Ethos
@@ -17,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -74,7 +76,19 @@ def proof_file_text(proof: str, signature_dir: str) -> str:
     return "\n".join(header + lines) + "\n"
 
 
+def checker_paths() -> tuple[str, str]:
+    """The Ethos binary and the CPC signature folder from the environment. Raises OSError when either is missing."""
+    binary = os.environ.get("ETHOS_BIN", "")
+    signatures = os.environ.get("CPC_SIGNATURE_DIR", "")
+    if not (os.path.isabs(binary) and os.access(binary, os.X_OK)):
+        raise OSError("ETHOS_BIN is not an executable absolute path")
+    if not (os.path.isabs(signatures) and os.path.isfile(os.path.join(signatures, "Cpc.eo"))):
+        raise OSError("CPC_SIGNATURE_DIR does not hold Cpc.eo")
+    return binary, signatures
+
+
 def run_request(req: dict[str, Any]) -> dict[str, Any]:
+    ethos_binary, signature_dir = checker_paths()
     started = time.monotonic()
     sort = req["resultSort"]
     symbol = req["resultSymbol"]
@@ -85,10 +99,10 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
         return {"status": "solver_" + result, "solver": version}
     with tempfile.TemporaryDirectory(prefix="proof-check-") as tmp:
         path = Path(tmp) / "proof.cpc"
-        path.write_text(proof_file_text(proof, req["signatureDir"]), encoding="utf-8")
+        path.write_text(proof_file_text(proof, signature_dir), encoding="utf-8")
         try:
             run = subprocess.run(
-                [req["ethosBinary"], str(path)], capture_output=True, text=True, timeout=ETHOS_TIMEOUT_SECONDS, check=False
+                [ethos_binary, str(path)], capture_output=True, text=True, timeout=ETHOS_TIMEOUT_SECONDS, check=False
             )
         except subprocess.TimeoutExpired:
             return {"status": "checker_timeout", "solver": version}

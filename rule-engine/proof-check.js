@@ -28,9 +28,12 @@ export function proofCheckerConfig(env = process.env) {
   return { ethosBinary, signatureDir };
 }
 
+/** The checker settings reach proof-check.py through its environment only, never through the request it reads. */
+const childEnv = (config) => ({ ...process.env, ETHOS_BIN: config.ethosBinary, CPC_SIGNATURE_DIR: config.signatureDir });
+
 const notChecked = (reasonCode, extra = {}) => ({ proofChecked: false, proofCheck: { status: 'not_checked', checker: 'ethos', reasonCode, ...extra } });
 
-function checkRequest(compiled, rawValue, config, timeoutMs) {
+function checkRequest(compiled, rawValue, timeoutMs) {
   return JSON.stringify({
     declarations: compiled.declarations,
     ruleAssertions: compiled.ruleAssertions,
@@ -38,8 +41,6 @@ function checkRequest(compiled, rawValue, config, timeoutMs) {
     resultSymbol: compiled.resultSymbol,
     resultSort: compiled.resultSort,
     value: rawValue,
-    ethosBinary: config.ethosBinary,
-    signatureDir: config.signatureDir,
     timeoutMs,
   });
 }
@@ -58,7 +59,7 @@ export function checkUniquenessProof(compiled, rawValue, { timeoutMs = 5000, env
   const config = proofCheckerConfig(env);
   if (!config) return notChecked('PROOF_CHECKER_NOT_CONFIGURED');
   try {
-    const stdout = execFileSync(findZ3Python(), [CHECK_SCRIPT], { input: checkRequest(compiled, rawValue, config, timeoutMs), encoding: 'utf8', timeout: CHECKER_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024 });
+    const stdout = execFileSync(findZ3Python(), [CHECK_SCRIPT], { input: checkRequest(compiled, rawValue, timeoutMs), encoding: 'utf8', timeout: CHECKER_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024, env: childEnv(config) });
     return interpret(stdout);
   } catch (error) {
     return notChecked(error?.code === 'ETIMEDOUT' ? 'PROOF_CHECKER_TIMEOUT' : 'PROOF_CHECKER_UNAVAILABLE');
@@ -70,10 +71,10 @@ export function checkUniquenessProofAsync(compiled, rawValue, { timeoutMs = 5000
   const config = proofCheckerConfig(env);
   if (!config) return Promise.resolve(notChecked('PROOF_CHECKER_NOT_CONFIGURED'));
   return new Promise((resolve) => {
-    const child = execFile(findZ3Python(), [CHECK_SCRIPT], { encoding: 'utf8', timeout: CHECKER_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024 }, (error, stdout) => {
+    const child = execFile(findZ3Python(), [CHECK_SCRIPT], { encoding: 'utf8', timeout: CHECKER_TIMEOUT_MS, maxBuffer: 8 * 1024 * 1024, env: childEnv(config) }, (error, stdout) => {
       if (error) resolve(notChecked(error.killed ? 'PROOF_CHECKER_TIMEOUT' : 'PROOF_CHECKER_UNAVAILABLE'));
       else resolve(interpret(stdout));
     });
-    child.stdin.end(checkRequest(compiled, rawValue, config, timeoutMs));
+    child.stdin.end(checkRequest(compiled, rawValue, timeoutMs));
   });
 }
