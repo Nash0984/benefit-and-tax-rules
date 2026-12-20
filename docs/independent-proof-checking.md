@@ -9,7 +9,7 @@ The independent proof check removes that single point of trust for the uniquenes
 1. Z3 solves the rule for the facts, as before.
 2. `rule-engine/proof-check.py` builds the same SMT-LIB text the Z3 worker used (`rule-engine/smt_text.py`), adds `(assert (not (= rule_result <answer>)))`, and gives it to cvc5 with proofs on (CPC format, `proof-granularity=dsl-rewrite`).
 3. cvc5 must answer `unsat`. If it answers `sat` or `unknown`, no proof exists and the result is `PROOF_SOLVER_DISAGREES` or `PROOF_SOLVER_UNKNOWN`.
-4. Ethos reads the proof with cvc5's CPC signatures. `correct` sets `solver.proofChecked: true`. `incomplete` (the proof has a `trust` step with no justification), any rejection, a timeout or a missing tool leave it `false` with a reason code in `solver.proofCheck.reasonCode`.
+4. Ethos reads the proof with cvc5's CPC signatures, with the original script as the reference input (`(reference ...)`) and `--require-proof-of-false`. Ethos then checks that every assumption in the proof is an assertion of that script, and that the proof ends in false. `correct` sets `solver.proofChecked: true`. `incomplete` (the proof has a `trust` step with no justification), any rejection, a timeout or a missing tool leave it `false` with a reason code in `solver.proofCheck.reasonCode`.
 
 Request a check with `checkProof: true` on `solveRuleWithZ3` and `solveRuleWithZ3Async`. The explanation route always asks for it.
 
@@ -36,7 +36,7 @@ Set two environment variables where the compute backend runs:
 
 The Ethos build and the signatures must match the cvc5 version. Native binaries cannot run in the Cloudflare Worker, so this runs only on the backend that runs Z3.
 
-Nothing here is in `requirements.txt` or `requirements.lock`. Adding the cvc5 wheel to the hashed lock, and building Ethos in the GitHub Actions workflow, is the step that makes CI run the real proof tests. Until then those tests skip in CI and run wherever the two variables are set.
+`requirements.lock` holds the hashed cvc5 wheel. `scripts/ci/install-proof-checker.sh` builds Ethos and fetches the signatures at pinned commits. Both the pull request workflow (`checks.yml`) and the publish workflow run it, and run the unit tests with `REQUIRE_PROOF_CHECK=1`, so a missing checker fails the run instead of skipping the proof tests.
 
 ## What was measured
 
@@ -45,13 +45,12 @@ On 2026-12-20, with cvc5 1.5.0 and the pinned Ethos, one worked example from eac
 - 272 rules: proof `correct`. That is every rule Z3 resolves for its example.
 - 21 rules: Z3 itself gave no result (8 tables Z3 cannot compile, 12 with no version on the example's date, 1 missing fact). None was a proof failure. No `incomplete`, no rejected proof.
 - Time for Z3 plus the proof check: median 175 ms, 95th percentile 237 ms, maximum 664 ms.
-- Ethos rejected a proof whose arithmetic step was changed by hand, and cvc5 found a counter-answer when the answer given was wrong.
+- Ethos rejected a proof whose arithmetic step was changed by hand, a proof checked against a reference script with a changed fact, and a proof cut before its last step. cvc5 found a counter-answer when the answer given was wrong. The same 272 proofs were `correct` with reference checking on.
 
 One example per rule is a sample, not every household.
 
 ## What stays trusted
 
-- cvc5 copies the input into the proof's `assume` steps. Ethos checks the proof against those steps, not against the original script. A cvc5 that printed different assumptions would not be caught.
 - The compiler from JSON formulas to SMT-LIB in `z3-neurosymbolic.js`. The three evaluators agreeing (Z3, JavaScript, Python) is the check on it.
 - Ethos and the CPC signatures. cvc5 documents that Logos, a checker whose soundness is proven in Lean, accepts the same proofs for builds in safe mode. The pip wheel is not necessarily a safe build, so it can produce proofs Logos rejects.
 - Nothing checks that a rule matches the law.
