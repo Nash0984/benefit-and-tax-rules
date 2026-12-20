@@ -222,12 +222,23 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(verified.body.status, 'resolved');
     assert.equal(verified.body.jsAgreement, true);
 
+    const quote = verified.body.rule.quoteHashes.length ? 'Alabama | All households are eligible (brochure) | No limit on assets | 130%' : null;
+    const gateRequest = { id: 'fr-al-snap-gross-income-130fpl', facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 }, on: '2026-03-01' };
     const gated = await post('/v1/verify-explanation', {
-      explanation: 'Gross income exceeds 130% FPL.',
-      verification: verified.body,
+      explanation: `Gross income exceeds 130% FPL. The rule says: ${quote}`,
+      rule: gateRequest,
+      quotedExcerpts: [quote],
     });
     assert.equal(gated.status, 200);
     assert.equal(gated.body.allowed, true);
+    assert.ok(gated.body.notChecked.includes('independent_proof_check'));
+    // A caller's own verification result is refused, so it cannot stand in for the server's check.
+    const forged = await post('/v1/verify-explanation', { explanation: 'Gross income exceeds 130% FPL.', verification: verified.body, rule: gateRequest, quotedExcerpts: [quote] });
+    assert.equal(forged.status, 400);
+    assert.equal(forged.body.error.code, 'verification_not_accepted');
+    const noQuotes = await post('/v1/verify-explanation', { explanation: 'Denied.', rule: gateRequest });
+    assert.equal(noQuotes.body.allowed, false);
+    assert.equal(noQuotes.body.reasonCode, 'QUOTE_EXCERPTS_REQUIRED');
 
     // Caseload policy-impact microsimulation
     const caseload = await post('/v1/microsimulation/caseload', {

@@ -258,7 +258,7 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
       jsAgreement: true,
       solver: {
         uniqueness: 'unsat',
-        proofVerified: true,
+        uniquenessChecked: true, proofChecked: false,
         because: { facts: ['incomeBelowLimit'], rules: ['snap.income-test'] },
         counterfactuals: [],
         proofDigest: 'a'.repeat(64),
@@ -275,7 +275,7 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
         status: 'resolved',
         value: false,
         jsAgreement: false,
-        solver: { uniqueness: 'unsat', proofVerified: true, counterfactuals: [] },
+        solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false, counterfactuals: [] },
       }, true),
     }, 'boolean', (value) => value ? 'Yes' : 'No');
     assert.match(disagreement.textContent, /Calculated result/u);

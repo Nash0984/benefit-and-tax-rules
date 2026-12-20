@@ -120,7 +120,7 @@ test('rule-browser summarizes unified calculation outcomes without implying a fa
     status: 'resolved',
     value: false,
     jsAgreement: false,
-    solver: { uniqueness: 'unsat', proofVerified: true },
+    solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false },
   }, true);
   assert.equal(disagreement.status, 'disagreement');
   assert.equal(disagreement.uniqueness, 'proven');
