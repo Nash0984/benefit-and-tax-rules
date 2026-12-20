@@ -83,7 +83,7 @@ MCP client setup: `{"mcpServers": {"rules-jawn": {"command": "node", "args": ["m
 | `POST /v1/rules/{id}/trace` | `trace_rule` | Full decision trace of every rule, version, legal citation, and fact read |
 | `POST /v1/rules/{id}/flip-point` | `flip_point_rule` | Smallest upward and downward change in one numeric fact that flips the outcome |
 | `POST /v1/rules/{id}/verify` (local compatibility alias) | `verify_rule_z3` (compatibility tool) | Existing callers can migrate to `evaluate` with `verify: true`; the published Worker does not expose this legacy route |
-| `POST /v1/verify-explanation` | `verify_explanation` | AI explanation grounding gate backed by a Z3 proof and attested legal quotes |
+| `POST /v1/verify-explanation` | `verify_explanation` | AI explanation gate: the server re-solves the named rule with Z3, then checks the engines agree and every quoted excerpt is in the explanation and matches an attested legal quote hash |
 | `POST /v1/microsimulation/income-sweep` | `simulate_income_sweep` | Sweep monthly cents across selected rules. `incomeFactPeriods` maps each changing fact to `month` or `year`; annual inputs receive 12 times the monthly amount. |
 | `POST /v1/microsimulation/caseload` | `simulate_caseload` | Compare selected rules across weighted households and temporary rule overrides. |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |

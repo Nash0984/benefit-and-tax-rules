@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
-import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyProofAttestedExplanation } from '../rule-engine/z3-neurosymbolic.js';
+import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from './program-decisions.js';
@@ -82,6 +82,23 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     const rule = typeof id === 'string' ? rules.get(id) : undefined;
     if (!rule) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${String(id).slice(0, 120)}.`);
     return rule;
+  };
+  // Reads the request of the explanation gate. The caller names a rule and its facts; it never supplies a verification result.
+  const explanationInput = ({ explanation, rule, verification, quotedExcerpts = [] } = {}) => {
+    if (verification !== undefined) {
+      throw new ServiceError(400, 'verification_not_accepted', 'The server solves the rule itself and does not accept a verification result. Send rule: { id, facts, on } instead.');
+    }
+    if (typeof explanation !== 'string') throw new ServiceError(400, 'bad_explanation', 'explanation must be a string.');
+    if (rule === null || typeof rule !== 'object' || Array.isArray(rule)) throw new ServiceError(400, 'bad_rule', 'rule must be an object with the rule id and its facts: { id, facts, on }.');
+    find(rule.id);
+    const facts = rule.facts ?? {};
+    if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
+    const overrides = rule.overrides ?? null;
+    if (overrides !== null && (typeof overrides !== 'object' || Array.isArray(overrides))) {
+      throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+    }
+    if (!Array.isArray(quotedExcerpts)) throw new ServiceError(400, 'bad_quoted_excerpts', 'quotedExcerpts must be an array of strings.');
+    return { explanation, id: rule.id, facts, day: day(rule.on), overrides, quotedExcerpts };
   };
   // The version of a rule in force on a day, or null when none is (a rule may start later or have ended).
   const versionOrNull = (id, d) => { try { return book.versionOn(id, d); } catch (error) { if (error instanceof RuleError) return null; throw error; } };
@@ -329,10 +346,20 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       const result = await solveRuleWithZ3Async(runBook, id, { facts, day: d, explainDenial, findCounterfactuals });
       return { ...result, notice: FACTS_NOTICE };
     },
-    /** Neurosymbolic AI grounding gate: checks that an explanation is backed by a verified Z3 proof and attested legal quotes. */
-    verifyExplanation({ explanation, verification, quotedExcerpts = [] } = {}) {
-      if (explanation !== undefined && typeof explanation !== 'string') throw new ServiceError(400, 'bad_explanation', 'explanation must be a string.');
-      return verifyProofAttestedExplanation({ explanation, verification, quotedExcerpts });
+    /**
+     * Gate for an AI explanation. The server solves the named rule with Z3 itself and checks the explanation against
+     * its own result, so a caller cannot supply a result of its own. Synchronous path for the MCP server.
+     */
+    verifyExplanation(args = {}) {
+      const input = explanationInput(args);
+      const runBook = input.overrides ? book.withOverrides(input.overrides) : book;
+      return { ...verifyExplanationAgainstRule(runBook, input), notice: FACTS_NOTICE };
+    },
+    /** Same gate on the Z3 worker pool, so the HTTP server does not block. */
+    async verifyExplanationAsync(args = {}) {
+      const input = explanationInput(args);
+      const runBook = input.overrides ? book.withOverrides(input.overrides) : book;
+      return { ...(await verifyExplanationAgainstRuleAsync(runBook, input)), notice: FACTS_NOTICE };
     },
     /** Caseload policy-impact microsimulation comparing baseline rules against temporary overrides. */
     simulateCaseload({ rules, households, overrides = {}, on, incomeFact = 'gross_monthly_income', socialSecurityStartAge = null } = {}) {
@@ -410,6 +437,7 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     verifyRule: (args) => current.verifyRule(args),
     verifyRuleAsync: (args) => current.verifyRuleAsync(args),
     verifyExplanation: (args) => current.verifyExplanation(args),
+    verifyExplanationAsync: (args) => current.verifyExplanationAsync(args),
     simulateCaseload: (args) => current.simulateCaseload(args),
     simulateIncomeSweep: (args) => current.simulateIncomeSweep(args),
     reload,

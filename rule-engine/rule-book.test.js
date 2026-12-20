@@ -15,7 +15,8 @@ import {
   solveProgramWithZ3Async,
   solveRuleWithZ3,
   solveRuleWithZ3Async,
-  verifyProofAttestedExplanation,
+  gateExplanationOnSolverResult,
+  verifyExplanationAgainstRule,
   verifyUniqueDecisionTableWithZ3,
 } from './z3-neurosymbolic.js';
 import { Z3WorkerPool } from './z3-worker-pool.js';
@@ -249,44 +250,44 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
   assert.equal(verified.jsValue, false);
   assert.equal(verified.jsAgreement, true);
   assert.equal(verified.solver.uniqueness, 'unsat');
-  assert.equal(verified.solver.proofVerified, true);
+  assert.equal(verified.solver.uniquenessChecked, true);
+  assert.equal(verified.solver.proofChecked, false);
+  assert.equal('proofVerified' in verified.solver, false);
   assert.deepEqual(verified.solver.because.rules, ['demo.snap.gross']);
   assert.deepEqual(verified.solver.because.facts, ['federalPovertyLevel', 'monthlyGrossIncome']);
   const incomeCf = verified.solver.counterfactuals.find((c) => c.fact === 'monthlyGrossIncome');
   assert.equal(incomeCf.to, 195000);
   assert.equal(incomeCf.delta, -55000);
 
-  // Proof-attested AI explanation grounding gate
-  const okGate = verifyProofAttestedExplanation({
-    explanation: 'Denied because gross income ($2,500) exceeds 130% FPL ($1,950).',
-    verification: verified,
-    quotedExcerpts: [quote],
-  });
+  // AI explanation gate: the server recomputes the rule, a caller never supplies the result.
+  const explanation = `Denied because "${quote}" and gross income ($2,500) exceeds 130% FPL ($1,950).`;
+  const request = { id: 'demo.snap.gross', day: '2026-03-01', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 } };
+  const okGate = verifyExplanationAgainstRule(book, { ...request, explanation, quotedExcerpts: [quote] });
   assert.equal(okGate.allowed, true);
   assert.equal(okGate.attestedQuoteCount, 1);
+  assert.ok(okGate.checked.includes('z3_uniqueness_for_these_facts'));
+  assert.ok(okGate.notChecked.includes('independent_proof_check'));
 
-  const badQuote = verifyProofAttestedExplanation({
-    explanation: 'Denied.',
-    verification: verified,
-    quotedExcerpts: ['Invented statutory quote not in legal_basis.'],
-  });
+  const badQuote = verifyExplanationAgainstRule(book, { ...request, explanation: 'Denied. Invented statutory quote not in legal_basis.', quotedExcerpts: ['Invented statutory quote not in legal_basis.'] });
   assert.equal(badQuote.allowed, false);
   assert.equal(badQuote.reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
 
-  const noProof = verifyProofAttestedExplanation({
-    explanation: 'Denied.',
-    verification: { status: 'unresolved' },
-  });
-  assert.equal(noProof.allowed, false);
-  assert.equal(noProof.reasonCode, 'MISSING_VERIFIED_SYMBOLIC_PROOF');
+  const quoteNotUsed = verifyExplanationAgainstRule(book, { ...request, explanation: 'Denied.', quotedExcerpts: [quote] });
+  assert.equal(quoteNotUsed.reasonCode, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION');
 
-  // Tampered proofDigest rejected
-  const tampered = verifyProofAttestedExplanation({
-    explanation: 'Denied.',
-    verification: { ...verified, value: true },
-  });
-  assert.equal(tampered.allowed, false);
-  assert.equal(tampered.reasonCode, 'PROOF_DIGEST_MISMATCH');
+  const noQuotes = verifyExplanationAgainstRule(book, { ...request, explanation: 'Denied.', quotedExcerpts: [] });
+  assert.equal(noQuotes.allowed, false);
+  assert.equal(noQuotes.reasonCode, 'QUOTE_EXCERPTS_REQUIRED');
+
+  // Missing facts leave the rule unresolved, so nothing is allowed.
+  const noFacts = verifyExplanationAgainstRule(book, { ...request, facts: {}, explanation, quotedExcerpts: [quote] });
+  assert.equal(noFacts.allowed, false);
+
+  // A result that is not proven, or where the engines disagree, is refused whatever the caller claims.
+  assert.equal(gateExplanationOnSolverResult({ explanation: 'x', solved: { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT' }, quotedExcerpts: [quote] }).reasonCode, 'SOLVER_TIMEOUT');
+  assert.equal(gateExplanationOnSolverResult({ explanation: 'x', solved: { ...verified, solver: { ...verified.solver, uniqueness: 'sat' } }, quotedExcerpts: [quote] }).reasonCode, 'RULE_RESULT_UNPROVEN');
+  assert.equal(gateExplanationOnSolverResult({ explanation: 'x', solved: { ...verified, jsAgreement: false }, quotedExcerpts: [quote] }).reasonCode, 'ENGINES_DISAGREE');
+  assert.equal(gateExplanationOnSolverResult({ explanation: '  ', solved: verified, quotedExcerpts: [quote] }).reasonCode, 'EXPLANATION_EMPTY');
 
   // String (Code) facts do not emit bogus integer counterfactuals
   const codeBook = new RuleBook([
