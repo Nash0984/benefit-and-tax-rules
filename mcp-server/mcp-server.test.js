@@ -162,8 +162,8 @@ test('mcp server: tools return text and structured content, and refuse with a re
   const gateRule = { id: 'fr-al-snap-gross-income-130fpl', facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 }, on: '2026-03-01' };
   const gated = call('verify_explanation', { explanation: `Denied under 130% FPL. ${gateQuote}`, rule: gateRule, quotedExcerpts: [gateQuote] });
   assert.equal(gated.isError, false);
-  if (proofCheckerConfig()) assert.equal(gated.structuredContent.allowed, true, JSON.stringify(gated.structuredContent));
-  else assert.equal(gated.structuredContent.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
+  assert.equal(gated.structuredContent.allowed, true, JSON.stringify(gated.structuredContent));
+  assert.equal(gated.structuredContent.notChecked.includes('independent_proof_check'), !proofCheckerConfig());
   const forged = call('verify_explanation', { explanation: 'Denied.', rule: gateRule, quotedExcerpts: [gateQuote], verification: verified.structuredContent });
   assert.equal(forged.isError, true);
   const simCase = call('simulate_caseload', {

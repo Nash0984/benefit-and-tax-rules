@@ -1534,17 +1534,24 @@ export async function solveProgramWithZ3Async(book, options = {}) {
   return finishProgramSolve(book, options.day, scoped, compiled, raw);
 }
 
-const EXPLANATION_CHECKED = ['z3_uniqueness_for_these_facts', 'uniqueness_proof_rechecked_by_cvc5_and_ethos', 'javascript_engine_agrees', 'quoted_excerpts_match_attested_hashes', 'quoted_excerpts_appear_in_explanation'];
+const EXPLANATION_CHECKED = ['z3_uniqueness_for_these_facts', 'javascript_engine_agrees', 'quoted_excerpts_match_attested_hashes', 'quoted_excerpts_appear_in_explanation'];
 const EXPLANATION_NOT_CHECKED = ['smt_script_matches_the_rule', 'explanation_claims_match_the_result', 'rule_matches_the_law'];
+const PROOF_CHECKED = 'uniqueness_proof_rechecked_by_cvc5_and_ethos';
+const PROOF_NOT_CHECKED = 'independent_proof_check';
 
 /**
  * Gate for an AI explanation, run on a Z3 result the server computed itself. A caller never supplies the result.
  * It checks what the result and the text show: Z3 found one answer for these facts, the JavaScript engine agrees,
  * the uniqueness proof was rechecked, and every quoted excerpt both appears in the explanation and hashes to an attested legal-basis quote.
- * It allows only when cvc5 and Ethos rechecked the uniqueness proof. It does not read the explanation's claims.
+ * Where the proof checker is set up (ETHOS_BIN and CPC_SIGNATURE_DIR), it allows only when cvc5 and Ethos rechecked the
+ * uniqueness proof, and refuses when they could not. Where it is not set up at all, the gate runs on Z3's own answer and the reply
+ * lists independent_proof_check under notChecked. It does not read the explanation's claims.
  */
 export function gateExplanationOnSolverResult({ explanation, solved, quotedExcerpts = [] } = {}) {
-  const base = { checked: EXPLANATION_CHECKED, notChecked: EXPLANATION_NOT_CHECKED };
+  const proofRechecked = solved?.solver?.proofChecked === true;
+  const base = proofRechecked
+    ? { checked: [...EXPLANATION_CHECKED, PROOF_CHECKED], notChecked: EXPLANATION_NOT_CHECKED }
+    : { checked: EXPLANATION_CHECKED, notChecked: [PROOF_NOT_CHECKED, ...EXPLANATION_NOT_CHECKED] };
   if (typeof explanation !== 'string' || !explanation.trim()) {
     return { allowed: false, reasonCode: 'EXPLANATION_EMPTY', ...base };
   }
@@ -1563,8 +1570,10 @@ export function gateExplanationOnSolverResult({ explanation, solved, quotedExcer
   if (quotedExcerpts.length === 0) {
     return { allowed: false, reasonCode: 'QUOTE_EXCERPTS_REQUIRED', ...base };
   }
-  // Fail closed: Z3's own unsat is not enough. A separate checker must have rechecked the proof.
-  if (solved.solver?.proofChecked !== true) {
+  // A checker that is set up must pass the proof. Fail closed when it is set up but did not pass. Only a checker that is
+  // not set up at all lets the gate run on Z3's answer, so a deployment without it keeps working.
+  const checkerNotSetUp = solved.solver?.proofCheck?.reasonCode === 'PROOF_CHECKER_NOT_CONFIGURED';
+  if (!proofRechecked && !checkerNotSetUp) {
     return { allowed: false, reasonCode: solved.solver?.proofCheck?.reasonCode ?? 'PROOF_NOT_CHECKED', proofCheck: solved.solver?.proofCheck ?? null, ...base };
   }
   const attestedHashes = (solved.rule?.quoteHashes ?? [])

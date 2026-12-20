@@ -15,7 +15,7 @@ Request a check with `checkProof: true` on `solveRuleWithZ3` and `solveRuleWithZ
 
 ## Where it is used
 
-`POST /v1/verify-explanation` and the `verify_explanation` tool allow an explanation only when `proofChecked` is true. Where the checker is not set up the route refuses with `PROOF_CHECKER_NOT_CONFIGURED`. Z3's own `unsat` is not enough.
+`POST /v1/verify-explanation` and the `verify_explanation` tool follow one rule. Where the checker is set up (`ETHOS_BIN` and `CPC_SIGNATURE_DIR`), an explanation is allowed only when `proofChecked` is true, and a proof that could not be rechecked refuses with the checker's reason code. Where the checker is not set up at all (`PROOF_CHECKER_NOT_CONFIGURED`), the gate runs on Z3's own answer, as it did before the checker existed, and the reply lists `independent_proof_check` under `notChecked`. Setting the two variables on the backend turns the proof requirement on.
 
 The per-rule routes (`/v1/rules/{id}/verify`, `evaluate` with `verify: true`) do not run the proof check, so they stay fast. They report `uniquenessChecked: true` and `proofChecked: false`.
 

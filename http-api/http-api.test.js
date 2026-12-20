@@ -231,14 +231,10 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
       quotedExcerpts: [quote],
     });
     assert.equal(gated.status, 200);
-    // The gate allows only after cvc5 and Ethos recheck the proof. Where they are not set up it refuses and says so.
-    if (proofCheckerConfig()) {
-      assert.equal(gated.body.allowed, true, JSON.stringify(gated.body));
-      assert.equal(gated.body.proofCheck.status, 'correct');
-    } else {
-      assert.equal(gated.body.allowed, false);
-      assert.equal(gated.body.reasonCode, 'PROOF_CHECKER_NOT_CONFIGURED');
-    }
+    // Where cvc5 and Ethos are set up the gate allows only after they recheck the proof. Where they are not, it runs on Z3's answer.
+    assert.equal(gated.body.allowed, true, JSON.stringify(gated.body));
+    if (proofCheckerConfig()) assert.equal(gated.body.proofCheck.status, 'correct');
+    else assert.ok(gated.body.notChecked.includes('independent_proof_check'));
     assert.ok(gated.body.notChecked.includes('smt_script_matches_the_rule'));
     // A caller's own verification result is refused, so it cannot stand in for the server's check.
     const forged = await post('/v1/verify-explanation', { explanation: 'Gross income exceeds 130% FPL.', verification: verified.body, rule: gateRequest, quotedExcerpts: [quote] });
