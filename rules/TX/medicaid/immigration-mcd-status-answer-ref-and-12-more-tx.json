@@ -41,7 +41,49 @@
                 "ref"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +96,49 @@
                 "asy"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +151,49 @@
                 "wh"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -80,7 +206,49 @@
                 "cat"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 5,
@@ -93,7 +261,49 @@
                 "par"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 6,
@@ -106,7 +316,49 @@
                 "t"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 7,
@@ -119,7 +371,49 @@
                 "vawa"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 8,
@@ -132,7 +426,49 @@
                 "u"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 9,
@@ -145,7 +481,49 @@
                 "hp"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 10,
@@ -158,7 +536,49 @@
                 "tps"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 11,
@@ -171,7 +591,49 @@
                 "pasy"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 12,
@@ -184,7 +646,49 @@
                 "padj"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 13,
@@ -197,7 +701,49 @@
                 "nim"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Some qualified immigrant and non-immigrant alien children lawfully residing in the U.S. may qualify for Medicaid or CHIP regardless of their date of entry",
+                "quote_sha256": "c9cf320d5b2f510265ff5ef7f77f014a18be1e15eb6cb28fea7f820d49616ee1",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "LPRs who arrived on or after Aug. 22, 1996, are typically subject to a five-year waiting period.",
+                "quote_sha256": "bb4295ab3a71dca5ab23964b87491d3e873da2c10db2c51134a44013f70af9ed",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Texas Medicaid and CHIP Reference Guide, 15th ed. (HHSC, 2024), ch. 1, Residency and Citizenship",
+                "role": "sets",
+                "url": "https://hhs.texas.gov/sites/default/files/documents/texas-medicaid-chip-reference-guide-15th-edition.pdf",
+                "quote": "Allowed states to provide Medicaid and CHIP coverage to qualified immigrant children and pregnant women without the previously required five-year delay.",
+                "quote_sha256": "549a573b9905d40bcc7ef2b81021b22d60787af63823ddd9c395b4c3bd4be0b4",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "A lawfully residing child with a satisfactory immigration status continues to qualify for MAGI Medicaid and CHIP under the CHIPRA 214 option, regardless of their date of entry, if all other eligibility criteria are met on or after Oct. 1, 2026.",
+                "quote_sha256": "3ba6e67d4f0e89f52441438297ede31b542116645f328fbf6094f17a9059ae36",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "HHSC MEPD and TW Bulletin 26-15 (Sept. 8, 2026), H.R. 1 changes to alien Medicaid eligibility",
+                "role": "explains",
+                "url": "https://fhb.hhs.texas.gov/sites/default/files/documents/mepd-and-twh-bulletin-26-15.pdf",
+                "quote": "The Texas Health and Human Services Commission (HHSC) covers lawfully residing children eligible for Modified Adjusted Gross Income (MAGI) Medicaid programs or CHIP under this option.",
+                "quote_sha256": "83f6938475abfcf785eae32c7645aae269813da73dcf8e27b62c36f8060ac6c6",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

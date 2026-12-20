@@ -44,7 +44,105 @@
                 "ref"
               ]
             },
-            "then": "E"
+            "then": "E",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -57,7 +155,105 @@
                 "asy"
               ]
             },
-            "then": "E"
+            "then": "E",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -70,7 +266,105 @@
                 "par"
               ]
             },
-            "then": "E"
+            "then": "E",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -83,7 +377,105 @@
                 "t"
               ]
             },
-            "then": "E"
+            "then": "E",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 5,
@@ -96,7 +488,105 @@
                 "vawa"
               ]
             },
-            "then": "E"
+            "then": "E",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 6,
@@ -109,7 +599,105 @@
                 "hp"
               ]
             },
-            "then": "E"
+            "then": "E",
+            "legal_basis": [
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "These changes affect whether some adults can continue keep federally funded full-scope Medi-Cal. If you are affected, you will get state-funded full-scope Medi-Cal until June 30, 2027.",
+                "quote_sha256": "2bcc5444d4c97cbb0c39574b6f43f877cf61cad995eb0adb4e7f0efa1b439930",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Starting July 1, 2027, people in this group will only be able to get pregnancy-related care and emergency services.",
+                "quote_sha256": "d501f0d09a5e67a7831a45371fd12ece93612cf3adab5ab5b3f0afc4b87f055a",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Refugee and asylees: People who left their home country for safety and don’t yet have a Green Card.",
+                "quote_sha256": "54c004921f3f86651c07e0a8a4d68c5f540a444a73e1d1f899d0606750b48859",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Humanitarian parolees: People allowed into the U.S. for urgent reasons for at least one year.",
+                "quote_sha256": "66c1a669cbd1172fb456138f13b613554198da01bf5449c258739bb126d59009",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Medi-Cal Changes page (Immigration Status Changes)",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/medi-cal/updates/medi-cal-changes",
+                "quote": "Survivors of domestic violence or human trafficking who have with a pending immigration case.",
+                "quote_sha256": "dc6ad401c728848260a3501dd21b9009ce37e1df5ffdd507d9ac5b6ba5153add",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "Beginning October 1, 2026, California will provide state-funded full scope Medi-Cal to QNCs who no longer meet the immigration status criteria for federal full scope Medicaid.",
+                "quote_sha256": "9d875bbfaa77243a17b03119254a6c5ff5c9c820aa2e3705d2a1626f942d62fc",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS ACWDL 26-13 (Letter No. I 26-13, Aug. 21, 2026)",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/09/ACWDL-26-13.pdf",
+                "quote": "QNC Immigration Statuses Eligible to Federal Full Scope Medicaid (Effective October 1, 2026) • LPRs who are exempt from or have met the five-year bar, including Amerasian immigrants • Cuban/Haitian Entrants • COFA migrants",
+                "quote_sha256": "1972a989e798f060b96fe55a64af696f4769e92c2a241f8ce7a00df6b5f5e63b",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Refugee Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Move to emergency only Medi-Cal and dental Don’t pay premium for emergency only Medi-Cal and dental",
+                "quote_sha256": "5808b9edf5c7ebc5d92145f4b1908b36a9a468719d99ef7427987c39c5513325",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Asylee, Granted Withholding of Removal or Deportation, or Conditional entrant (before 1980) Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "56a74911b31584223ebd5178dc21dc40c167dd53903f41d8d4efdf0177322a11",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Paroled into the United States for one year or more Humanitarian Protections Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "83a303d976032855c2153f824e2806a499ea0563e0d2506fffe80b0fc17c05f7",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Granted T visa or certified trafficking survivor (and close family) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "6c8b1f045b26ba59f9f0b651f855bfbf6b58b73c600145a6243efdbebf86c23f",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
+                "role": "explains",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Domestic violence survivor considered “battered immigrant” (I-130 or VAWA) Survivors of Domestic Violence, Trafficking, Serious Crimes Full Medi-Cal + full Dental Move to Fee-for-Service (Age 21 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 21-59 and not pregnant) Must pay premium to keep Medi-Cal",
+                "quote_sha256": "20b739e74e57d244b1af91c843b662af9095e0b64bdfb1173162eca62ea30c13",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

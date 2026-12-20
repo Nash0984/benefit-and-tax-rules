@@ -41,7 +41,25 @@
                 "lpr"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+                "quote_sha256": "d8fbd38959bc101732e25c105f7c2474cc3607c474f82452463510fabe75b365",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "A person is eligible for safety net assistance who is financially needy as determined in accordance with title one of this article and the regulations promulgated thereunder, is not in sanction status for a program authorized by this chapter and:",
+                "quote_sha256": "db41d60ced69438903071f9947a91e5b2ad8baa5d3f2bd06e1f13471da00fb5c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +72,25 @@
                 "par"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+                "quote_sha256": "d8fbd38959bc101732e25c105f7c2474cc3607c474f82452463510fabe75b365",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "A person is eligible for safety net assistance who is financially needy as determined in accordance with title one of this article and the regulations promulgated thereunder, is not in sanction status for a program authorized by this chapter and:",
+                "quote_sha256": "db41d60ced69438903071f9947a91e5b2ad8baa5d3f2bd06e1f13471da00fb5c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +103,25 @@
                 "vawa"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+                "quote_sha256": "d8fbd38959bc101732e25c105f7c2474cc3607c474f82452463510fabe75b365",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "A person is eligible for safety net assistance who is financially needy as determined in accordance with title one of this article and the regulations promulgated thereunder, is not in sanction status for a program authorized by this chapter and:",
+                "quote_sha256": "db41d60ced69438903071f9947a91e5b2ad8baa5d3f2bd06e1f13471da00fb5c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -80,7 +134,25 @@
                 "ce"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "is a qualified alien who is ineligible to receive assistance funded under the temporary assistance for needy families block grant solely because of section four hundred three of the federal personal responsibility and work opportunity reconciliation act of 1996 (P.L. 104-193) or is a noncitizen who is permanently residing under color of law but is not a qualified alien.",
+                "quote_sha256": "d8fbd38959bc101732e25c105f7c2474cc3607c474f82452463510fabe75b365",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "N.Y. Soc. Serv. Law 158(1)(g)",
+                "role": "sets",
+                "url": "https://web.archive.org/web/20250811234146/https://www.nysenate.gov/legislation/laws/SOS/158",
+                "quote": "A person is eligible for safety net assistance who is financially needy as determined in accordance with title one of this article and the regulations promulgated thereunder, is not in sanction status for a program authorized by this chapter and:",
+                "quote_sha256": "db41d60ced69438903071f9947a91e5b2ad8baa5d3f2bd06e1f13471da00fb5c",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

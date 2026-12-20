@@ -41,7 +41,59 @@
                 "daca"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCS MEDIL I 25-27, Questions and Answers enclosure",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/hi/wp-content/uploads/2025/12/I25-27.pdf",
+                "quote": "No. Only individuals 19 and older who are not pregnant with the following immigration statuses are impacted by this change: • No immigration status • Unverified immigration status • Certain non-immigrant visa holders",
+                "quote_sha256": "5193bbcabc6d4f8ae9b3a671f393b49a26ea8f7f162ff5ec58d59688f600c99c",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart, row \"Deferred action (includes DACA)\"",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Full Medi-Cal + full Dental",
+                "quote_sha256": "bb92fad3ba6c9d68ffff8701b01f7d1320198cc04911a60f09ccecdd6130f99e",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Cell in the column headed \"January 2026:\"; page text read in a browser on 2026-12-20; the page says the chart is accurate as of August 2026 and valid through June 30, 2027"
+              },
+              {
+                "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart, row \"Deferred action (includes DACA)\"",
+                "role": "sets",
+                "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+                "quote": "Must pay premium to keep Medi-Cal",
+                "quote_sha256": "df3a8b9e2e8aa85011beeb1d78a606ede31680f0601770e051c8e5d63f5a3bb4",
+                "retrieved_at": "2026-12-20",
+                "role_note": "Cell in the second \"July 2027:\" column, under \"(Age 19-59 and not pregnant)\""
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "No sooner than July 1, 2027, all individuals described in subdivision (a), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for Medi-Cal benefits, if they are otherwise eligible for benefits under this chapter.",
+                "quote_sha256": "f0601ce9e38018655e6770160e96ab1cf3975f778f189c8602e4bb84c2700df2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(ii)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(ii) Individuals over 59 years of age.",
+                "quote_sha256": "3988fe5757f0d7ed2a4a2717fd622384efc5c1ab0667aa6427432eb87346bfb6",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "Cal. Welf. & Inst. Code 14007.8(k)(1)",
+                "role": "sets",
+                "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
+                "quote": "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible for Medi-Cal benefits pursuant to subdivision (a), shall not be eligible for dental services set forth in this chapter, except for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+                "quote_sha256": "287f7a197918ea76f2ecc53949e963c79dc2340b0fa6dd94c14ca372f9dace86",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {
@@ -58,12 +110,22 @@
           "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "DHCS Immigration Status Categories, published July 2025",
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart, row \"Deferred action (includes DACA)\"",
           "role": "sets",
-          "url": "https://web.archive.org/web/20251007215400/https://www.dhcs.ca.gov/Budget/Documents/Final-Budget-Act-25-26/Immigration-Categories.pdf",
-          "quote": "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes",
-          "quote_sha256": "b23ddf0c63b9935c9465744b014f54a43bd72b7b8481c0890f9030a36026b941",
-          "retrieved_at": "2026-12-19"
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Full Medi-Cal + full Dental",
+          "quote_sha256": "bb92fad3ba6c9d68ffff8701b01f7d1320198cc04911a60f09ccecdd6130f99e",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Cell in the column headed \"January 2026:\"; page text read in a browser on 2026-12-20; the page says the chart is accurate as of August 2026 and valid through June 30, 2027"
+        },
+        {
+          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart, row \"Deferred action (includes DACA)\"",
+          "role": "sets",
+          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+          "quote": "Must pay premium to keep Medi-Cal",
+          "quote_sha256": "df3a8b9e2e8aa85011beeb1d78a606ede31680f0601770e051c8e5d63f5a3bb4",
+          "retrieved_at": "2026-12-20",
+          "role_note": "Cell in the second \"July 2027:\" column, under \"(Age 19-59 and not pregnant)\""
         },
         {
           "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
@@ -74,7 +136,7 @@
           "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(ii)",
           "role": "sets",
           "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
           "quote": "(ii) Individuals over 59 years of age.",
@@ -82,19 +144,11 @@
           "retrieved_at": "2026-12-19"
         },
         {
-          "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(A)",
+          "citation": "Cal. Welf. & Inst. Code 14007.8(k)(1)",
           "role": "sets",
           "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.8.",
           "quote": "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible for Medi-Cal benefits pursuant to subdivision (a), shall not be eligible for dental services set forth in this chapter, except for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
           "quote_sha256": "287f7a197918ea76f2ecc53949e963c79dc2340b0fa6dd94c14ca372f9dace86",
-          "retrieved_at": "2026-12-19"
-        },
-        {
-          "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart",
-          "role": "explains",
-          "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
-          "quote": "Deferred action (includes DACA) Permanently Residing Under Color of Law (PRUCOL) Full Medi-Cal + full Dental Move to Fee-for-Service (Age 19 and older and not pregnant) Keep full Medi-Cal and move to emergency only dental (Age 19-59 and not pregnant) Must pay premium to keep Medi-Cal",
-          "quote_sha256": "378ce9d352e80b1c5028886839940e3429365a7bbac49562e84d76a6821b0ce0",
           "retrieved_at": "2026-12-19"
         }
       ],
@@ -111,7 +165,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "MEDIL dated 2025-10-30 (DHCS); chart July 2025 (DHCS, Wayback copy); statute effective 2026-09-18 (Legislature); chart August 2026 (DHCS). Answer Y supported. Flags: DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. Archive.org copy for Immigration Categories gave no response through the proxy. The newer DHCS August 2026 chart names DACA directly (deferred action): full Medi-Cal now, Fee-for-Service from January 2027, then from July 2027 emergency-only dental and a premium for ages 19 to 59. This matches the rule text. Rule text says freeze covers 'adults with no status, an unverified status or some visas'; MEDIL I 25-27 says 'Certain non-immigrant visa holders'. Wording is close, not identical."
+      "notes": "MEDIL dated 2025-10-30 (DHCS); chart July 2025 (DHCS, Wayback copy); statute effective 2026-09-18 (Legislature); chart August 2026 (DHCS). Answer Y supported. Flags: DHCS and leginfo block automated fetch; browser fetch was denied by the permission system. Needs a person to open the documents. Archive.org copy for Immigration Categories gave no response through the proxy. The newer DHCS August 2026 chart names DACA directly (deferred action): full Medi-Cal now, Fee-for-Service from January 2027, then from July 2027 emergency-only dental and a premium for ages 19 to 59. This matches the rule text. Rule text says freeze covers 'adults with no status, an unverified status or some visas'; MEDIL I 25-27 says 'Certain non-immigrant visa holders'. Wording is close, not identical. Fixed 2026-12-20: the DHCS Immigration-Categories.pdf quote (the PDF no longer loads) is replaced by two cells of the current DHCS chart row \"Deferred action (includes DACA)\"; the joined chart quote is replaced by those cells. Cal. Welf. & Inst. Code 14007.8 pin cites now name the subdivision each quote sits in: (j)(1)(A) premium, (j)(1)(B)(ii) over 59, (k)(1) dental. Answer Y unchanged."
     }
   ],
   "tests": [

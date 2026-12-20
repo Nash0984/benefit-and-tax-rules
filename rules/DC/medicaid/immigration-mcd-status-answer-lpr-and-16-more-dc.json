@@ -41,7 +41,65 @@
                 "lpr"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 2,
@@ -54,7 +112,65 @@
                 "ref"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 3,
@@ -67,7 +183,65 @@
                 "asy"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 4,
@@ -80,7 +254,65 @@
                 "wh"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 5,
@@ -93,7 +325,65 @@
                 "cat"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 6,
@@ -106,7 +396,65 @@
                 "par"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 7,
@@ -119,7 +467,65 @@
                 "t"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 8,
@@ -132,7 +538,65 @@
                 "vawa"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 9,
@@ -145,7 +609,65 @@
                 "u"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 10,
@@ -158,7 +680,65 @@
                 "hp"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 11,
@@ -171,7 +751,65 @@
                 "tps"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 12,
@@ -184,7 +822,65 @@
                 "pasy"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 13,
@@ -197,7 +893,65 @@
                 "padj"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 14,
@@ -210,7 +964,65 @@
                 "nim"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 15,
@@ -223,7 +1035,65 @@
                 "ce"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 16,
@@ -236,7 +1106,65 @@
                 "daca"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           },
           {
             "priority": 17,
@@ -249,7 +1177,65 @@
                 "none"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "DHCF Alliance page",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/service/dc-health-care-alliance-adults-alliance",
+                "quote": "DC Health Care Alliance for Adults (\"Alliance\") Program is a locally funded program designed to provide medical assistance to District residents who are not eligible for Medicaid.",
+                "quote_sha256": "9ea355f03dd8b697869dd4fd6b2662f37637fa4c1515906b02437e51af526993",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF MDL 26-03 (Sept 10, 2026)",
+                "role": "sets",
+                "url": "https://dhcf.dc.gov/sites/default/files/2026-09/Medicaid%20Director%20Letter%20-%20MDL%2026-03%20-%20Health%20Care%20Alliance%20Program%20Changes%20Effective%20October%201%2C%202026.pdf",
+                "quote": "Between October 1, 2026, and September 30, 2027, otherwise eligible adults aged 21 and older may apply for enrollment in the Alliance program.",
+                "quote_sha256": "c3ecb05bfdb6f07a8edf812ee541d0a58d42a5ab9ec93fcd1b47b531a0060ece",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF Alliance FAQ",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/page_content/attachments/Alliance%20Program%20Frequently%20Asked%20Questions%20%28English%29.pdf",
+                "quote": "Under Alliance rules, people may not be in the Alliance program if they are eligible for Medicaid.",
+                "quote_sha256": "0af2a1391dc9f51bd0cbfc268197c65d9108474d9a999b3dbbff93b741d7faeb",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "Note for Refugees and Asylees: Under these new rules, refugees and asylees who have not yet transitioned to LPR (Green Card) status will generally lose their eligibility for full federal Medicaid on October 1, 2026.",
+                "quote_sha256": "b812ae830a521324eb55cda5804997fc6dc0002ee302d43b5eac23434d632dc2",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF adult noncitizen eligibility page",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/non-citizen-eligibility",
+                "quote": "The Emergency Medicaid program helps pay the cost of emergency medical services for individuals who do not qualify for Medicaid due to their citizenship/immigration status.",
+                "quote_sha256": "3c07e731401ceae76eccf2b60395e180573e92bb4236c335d7d310a4616de03d",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-09-23",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20092326%20%281%29.pdf",
+                "quote": "Residents who will qualify for the Alliance Program for Adults generally will not qualify for Medicaid or CHIP coverage due to immigration status",
+                "quote_sha256": "cff8b29401f0d8447840ba81ceeb62f2e9bb42f8ea98de4ee882fdbed776c5fe",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "DHCF eligibility meeting slides 2026-10-07",
+                "role": "explains",
+                "url": "https://dhcf.dc.gov/sites/default/files/dc/sites/dhcf/documents/Biweekly%20DHCF%20Eligibility%20Meeting%20100726.pdf",
+                "quote": "Of the 571 beneficiaries who were enrolled in Medicaid and affected by Noncitizen Eligibility Changes on 10/1: • 544 beneficiaries were automatically transitioned to Alliance",
+                "quote_sha256": "02942d75b68d9a8f70e62241e79ae752af2fbb5ae58ba1555759825cb309a042",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

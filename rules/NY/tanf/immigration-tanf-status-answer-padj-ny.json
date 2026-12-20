@@ -41,7 +41,25 @@
                 "padj"
               ]
             },
-            "then": "Y"
+            "then": "Y",
+            "legal_basis": [
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "Effective immediately, OTDA recognizes non-citizens in any of the following categories as PRUCOL for the purposes of SNA eligibility.",
+                "quote_sha256": "e945c8cda32dd13e050a434a28a91250b75a7f7af7c283ce6922863b2903d3b0",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "OTDA GIS 23 TA/DC039 (May 12, 2023)",
+                "role": "sets",
+                "url": "https://otda.ny.gov/policy/gis/2023/23DC039.pdf",
+                "quote": "Applicants for Adjustment of Status to Lawful Permanent Residence (LPR)",
+                "quote_sha256": "26ec99b9854c12359f46c05feb7b9e31fda3eb7c8b28a98726f0340e4bcbb0be",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {

@@ -1,0 +1,525 @@
+{
+  "about": "New quotes and edits read on 2026-12-20 for the second round of immigration-rule checks. Each entry has the citation, URL and date read. cases: quote entries added to the decision-table case of that program and status (key program.status). edits: change to an existing quote of a rule, found by the start of the quote. rule_notes and program_notes: text appended to the version notes.",
+  "date_read": "2026-12-20",
+  "cases": {
+    "mcd.ref": [
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+        "date_read": "2026-12-20",
+        "role_note": "p. 4"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "A refugee who is admitted to the U.S. under section 207 of INA. (8 U.S.C. § 1641(b)(3)) YES NO YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+      }
+    ],
+    "mcd.asy": [
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+        "date_read": "2026-12-20",
+        "role_note": "p. 4"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "An individual who is granted asylum under section 208 of the INA. (8 U.S.C. § 1641(b)(2)) YES NO YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+      }
+    ],
+    "mcd.par": [
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+        "date_read": "2026-12-20",
+        "role_note": "p. 4"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "An individual who is paroled into the U.S. under section 212(d)(5) of INA for a period of at least one year. (8 U.S.C. § 1641(b)(4)) YES NO YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+      }
+    ],
+    "mcd.t": [
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+        "date_read": "2026-12-20",
+        "role_note": "p. 4"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "Noncitizens granted nonimmigrant status as a victim of trafficking (VoT) or who have a pending application that sets forth a prima facie case for eligibility for such immigration status 8 U.S.C. § 1101(a)(15)(T)(i), 22 U.S.C. § 7105(b)(1)(A). (8 U.S.C. § 1641(c)(4)) YES NO YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option"
+      }
+    ],
+    "mcd.hp": [
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "FFP will no longer be available for full Medicaid or CHIP benefits furnished to qualified noncitizens who are not also FFP-eligible noncitizens (e.g., asylees, refugees, parolees, or victims of trafficking)",
+        "date_read": "2026-12-20",
+        "role_note": "p. 4"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "Section 2502 of the Extending Government Funding and Delivering Emergency Assistance Act (P.L. 117-43 as amended, enacted Sept. 30, 2021); as amended by Section 1501 of Title V of Division M of the Consolidated Appropriations Act (CAA), 2023, (P.L. 117-328). YES NO YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Afghan parolees row)"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "Section 401 of the Additional Ukraine Supplemental Appropriations Act (P.L. 117-128 as amended, enacted May 21, 2022); as amended by Section 301 of the Ukraine Security Supplemental Appropriations Act, 2024, (P.L. 118-50). YES NO YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Ukrainian parolees row)"
+      }
+    ],
+    "mcd.am": [
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "(8 U.S.C. § 1612(b)(2)(A)(i)(V)) YES NO7 YES YES",
+        "date_read": "2026-12-20",
+        "role_note": "Appendix A, Table 1: columns are before 10/1/26, on and after 10/1/26, emergency Medicaid, CHIPRA 214 option (Amerasian immigrants row; the second column is FFP for full benefits on and after 10/1/26)"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "This row displays information for Amerasian immigrants who have not adjusted to LPR status since the programs are open indefinitely",
+        "date_read": "2026-12-20",
+        "role_note": "Table 1 footnote 7"
+      },
+      {
+        "citation": "CMS SHO #26-001 (Apr. 8, 2026)",
+        "role": "explains",
+        "url": "https://www.medicaid.gov/federal-policy-guidance/downloads/sho26001.pdf",
+        "quote": "Many Amerasian immigrants have been admitted or adjusted to LPR status and thus would be considered FFP-eligible noncitizens under section 1903(v)(5) of the Act, exempt from the five-year waiting period.",
+        "date_read": "2026-12-20",
+        "role_note": "Table 1 footnote 7"
+      }
+    ],
+    "snap.lpr": [
+      {
+        "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
+        "role": "explains",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+        "quote": "OBBB did not make changes to the 5-year waiting period requirement and exceptions, which are established by the Personal Responsibility and Work Opportunity Reconciliation Act of 1996 (PRWORA), 8 USC 1613.",
+        "date_read": "2026-12-20",
+        "role_note": "Q&A 3",
+        "replaces_citation": [
+          "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025"
+        ]
+      }
+    ],
+    "snap.lprh": [
+      {
+        "citation": "USDA FNA revised memo, Nov. 19, 2026",
+        "role": "explains",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+        "quote": "FNA reiterates that aliens who adjust status to lawful permanent resident (LPR) from one of the groups exempt from the 5-year waiting period in section 403 of PRWORA (8 USC 1613), are not required to wait for 5 years after becoming an LPR to qualify for SNAP.",
+        "date_read": "2026-12-20",
+        "replaces_citation": [
+          "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)"
+        ]
+      }
+    ],
+    "snap.ref": [
+      {
+        "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
+        "role": "explains",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+        "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+        "date_read": "2026-12-20",
+        "role_note": "Q&A 2",
+        "replaces_citation": [
+          "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025"
+        ]
+      }
+    ],
+    "snap.asy": [
+      {
+        "citation": "FNS SNAP OBBB Alien Eligibility Q&A #1 (revised), Dec. 9, 2025",
+        "role": "explains",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-alien-eligibility-qas1.pdf",
+        "quote": "Individuals who have been granted asylum or who are refugees, including individuals under 18 years of age, are not eligible for SNAP by virtue of that status.",
+        "date_read": "2026-12-20",
+        "role_note": "Q&A 2",
+        "replaces_citation": [
+          "FNS SNAP OBBB Alien Eligibility Q&A #1, Dec. 10, 2025"
+        ]
+      }
+    ],
+    "snap.wh": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Deportation Withheld Eligible immediately Not eligible",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.par": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Parolees Eligible after a 5-year waiting period Not eligible",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.che": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Cuban and Haitian Entrants (CHE) Eligible immediately Eligible immediately",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.cofa": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Compacts of Free Association (COFA) Citizens Eligible immediately Eligible immediately",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.t": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Victims of Severe Trafficking and Certain Family Members Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.vawa": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Battered Aliens Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.ce": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Conditional Entrants Eligible immediately Not eligible unless an LPR. See “Post-OBBB Eligibility” for LPR",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.siv": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Iraqi and Afghan Special Immigrants (SIV) Eligible immediately See “Post-OBBB Eligibility” for LPR.",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      },
+      {
+        "citation": "USDA FNA revised memo, Nov. 19, 2026",
+        "role": "explains",
+        "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbAlienEligibility.pdf",
+        "quote": "This includes, but is not limited to, LPRs that are or were members of the following immigration groups: refugees, individuals granted asylum, deportation withheld, certain Afghan nationals granted parole between July 31, 2021, and September 30, 2023, certain Ukrainian nationals granted parole between February 24, 2022, and September 30, 2024, Iraqi and Afghan special immigrants (SIVs), and victims of severe trafficking.",
+        "date_read": "2026-12-20",
+        "replaces_citation": [
+          "USDA FNA revised memo, Nov. 19, 2026 (page: usda.gov guidance portal, issued date November 19, 2026)"
+        ]
+      }
+    ],
+    "snap.hp": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Certain Afghan Nationals Granted Parole Between July 31, 2021, and September 30, 2023 Eligible immediately Not eligible",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      },
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Certain Ukrainian Nationals Granted Parole Between February 24, 2022, and September 30, 2024 Eligible immediately Not eligible",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ],
+    "snap.am": [
+      {
+        "citation": "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)",
+        "role": "explains",
+        "url": "https://www.fns.usda.gov/sites/default/files/resource-files/OBBB-Implementation-Memo-Alien-SNAP-Eligibility-Oct31.pdf",
+        "quote": "Amerasians Eligible immediately Eligible immediately",
+        "date_read": "2026-12-20",
+        "role_note": "Attachment 1 chart (columns Pre-OBBB Eligibility, Post-OBBB Eligibility)",
+        "replaces_citation": [
+          "FNS policy memo, Oct. 31, 2025 (superseded in part by the Nov. 19, 2026 memo)"
+        ]
+      }
+    ]
+  },
+  "edits": {
+    "immigration.tanf.status-answer": [
+      {
+        "quote_prefix": "the adjudicator shall determine whether protection under the Convention",
+        "citation": "8 CFR 208.16(c)(4)"
+      },
+      {
+        "quote_prefix": "Does not confer upon the alien any lawful or permanent immigration status",
+        "citation": "8 CFR 208.17(b)(1)(i)"
+      }
+    ],
+    "immigration.tanf.status-answer-lpr-par-vawa-ce.pa": [
+      {
+        "quote_prefix": "PRWORA allows states the option to provide qualified aliens",
+        "citation": "PA DHS Policy Clarification PCT-18946-122"
+      }
+    ],
+    "immigration.mcd.status-answer-daca.ca": [
+      {
+        "quote_prefix": "Deferred Action for Childhood Arrivals (DACA) Recipients No No Yes Yes",
+        "replace": [
+          {
+            "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart, row \"Deferred action (includes DACA)\"",
+            "role": "sets",
+            "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+            "quote": "Full Medi-Cal + full Dental",
+            "date_read": "2026-12-20",
+            "role_note": "Cell in the column headed \"January 2026:\"; page text read in a browser on 2026-12-20; the page says the chart is accurate as of August 2026 and valid through June 30, 2027"
+          },
+          {
+            "citation": "DHCS Immigration Status and Changes to Medi-Cal Eligibility chart, row \"Deferred action (includes DACA)\"",
+            "role": "sets",
+            "url": "https://www.dhcs.ca.gov/immigration-status-and-changes-to-medi-cal-eligibility/",
+            "quote": "Must pay premium to keep Medi-Cal",
+            "date_read": "2026-12-20",
+            "role_note": "Cell in the second \"July 2027:\" column, under \"(Age 19-59 and not pregnant)\""
+          }
+        ]
+      },
+      {
+        "quote_prefix": "Deferred action (includes DACA) Permanently Residing Under Color of Law",
+        "remove": true
+      },
+      {
+        "quote_prefix": "(ii) Individuals over 59 years of age.",
+        "citation": "Cal. Welf. & Inst. Code 14007.8(j)(1)(B)(ii)"
+      },
+      {
+        "quote_prefix": "(1) No sooner than July 1, 2027, an individual who is 19 years of age or older, who is eligible",
+        "citation": "Cal. Welf. & Inst. Code 14007.8(k)(1)"
+      }
+    ],
+    "immigration.mcd.status-answer-none.ca": [
+      {
+        "quote_prefix": "No sooner than January 1, 2026, an individual who is 19 years of age or older",
+        "citation": "Cal. Welf. & Inst. Code 14007.8(b)(1)"
+      },
+      {
+        "quote_prefix": "(3) Paragraphs (1) and (2) shall not apply to nonminor dependents",
+        "citation": "Cal. Welf. & Inst. Code 14007.8(b)(3)"
+      }
+    ],
+    "immigration.rca.status-answer": [
+      {
+        "quote_prefix": "ORR-eligible individuals whose eligibility date is on or after January 1, 2026, will be eligible for up to 8 m",
+        "remove": true
+      }
+    ],
+    "immigration.mcd.status-answer-cat-and-5-more.nm": [
+      {
+        "quote_prefix": "The following individuals are lawfully present and are exempt from the five-year bar",
+        "replace": [
+          {
+            "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+            "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+          }
+        ]
+      },
+      {
+        "quote_prefix": "(ii) non-citizens granted temporary protected status",
+        "replace": [
+          {
+            "citation": "8.200.410.11(C)(16)(b) NMAC (A, 10/1/2026)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+            "quote": "(b) non-citizens granted temporary protected status (TPS) pursuant to Section 244 of the Immigration and Nationality Act (8 U.S.C. Section 1254a), and pending applicants for TPS who have been granted employment authorization;",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+          }
+        ]
+      },
+      {
+        "quote_prefix": "(vii) non-citizens who have pending or approved visa petitions",
+        "replace": [
+          {
+            "citation": "8.200.410.11(C)(16)(g) NMAC (A, 10/1/2026)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+            "quote": "(g) non-citizens who have pending or approved visa petitions and who have a pending application for adjustment of status;",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+          }
+        ]
+      },
+      {
+        "quote_prefix": "(e) a non-citizen with pending applicants for asylum",
+        "replace": [
+          {
+            "citation": "8.200.410.11(C)(17) NMAC (A, 10/1/2026)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+            "quote": "(17) a non-citizen with pending applicants for asylum under Section 208(a) of the INA (8 U.S.C. Section 1158) or for withholding of removal under Section 241(b)(3) of the INA (8 U.S.C. Section 1231) or under the convention against torture who has been granted employment authorization, or is an applicant under the age of 14;",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+          }
+        ]
+      }
+    ],
+    "immigration.mcd.status-answer-ref-and-6-more.nm": [
+      {
+        "quote_prefix": "The following individuals are lawfully present and are exempt from the five-year bar",
+        "replace": [
+          {
+            "citation": "8.200.410.11(C) NMAC (A, 10/1/2026)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+            "quote": "Children and Pregnant Individuals: Children under age 21 and pregnant individuals under Section 214 of the Children’s Health Insurance Program Reauthorization Act of 2009 (CHIPRA 214 option). A child or pregnant individual is considered lawfully present if they are:",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+          }
+        ]
+      },
+      {
+        "quote_prefix": "A child or pregnant individual is considered lawfully present if they are: (a) a qualified non-citizen",
+        "replace": [
+          {
+            "citation": "8.200.410.11(C)(14) NMAC (A, 10/1/2026)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c200/p410/s11-4e1627",
+            "quote": "(14) a qualified non-citizen as defined in Section 431 of PRWORA (8 USC Section 1641); or",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 10/1/2026) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 9/1/2024 text that day."
+          }
+        ]
+      }
+    ],
+    "immigration.tanf.status-answer-lpr-par-vawa-ce.nm": [
+      {
+        "quote_prefix": "a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies",
+        "replace": [
+          {
+            "citation": "8.102.410.10(E)(9) NMAC (A, 6/1/2025)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+            "quote": "(9) a qualified non-citizen who entered the United States on or after August 22, 1996, to whom the five-year bar applies, may participate in the state-funded TANF program without regard to how long the non-citizen has been residing in the United States.",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+          }
+        ]
+      },
+      {
+        "quote_prefix": "Five-year bar: means the federally imposed prohibition",
+        "replace": [
+          {
+            "citation": "8.102.410.10(B)(3) NMAC (A, 6/1/2025)",
+            "role": "sets",
+            "url": "https://app.midpage.ai/laws/nm-nmac/t8/c102/p410/s10-85cd8b",
+            "quote": "(3) Five-year bar: means the federally imposed prohibition on receiving federal means-tested public benefits for certain qualified non-citizens who entered the United States on or after August 22, 1996, until they have continuously lived in the U.S for five years.",
+            "date_read": "2026-12-20",
+            "role_note": "Current text (amended 6/1/2025) read on Midpage on 2026-12-20; the srca.nm.gov copy of the part still showed the 7/1/2024 text that day."
+          }
+        ]
+      }
+    ]
+  },
+  "rule_notes": {
+    "immigration.tanf.status-answer-lpr-par-vawa-ce.pa": " Fixed 2026-12-20: the quote \"PRWORA allows states the option...\" is wording of Pennsylvania DHS policy clarification PCT-18946-122, not text of 8 U.S.C. 1622(a); the label no longer names the statute. Answer unchanged.",
+    "immigration.mcd.status-answer-daca.ca": " Fixed 2026-12-20: the DHCS Immigration-Categories.pdf quote (the PDF no longer loads) is replaced by two cells of the current DHCS chart row \"Deferred action (includes DACA)\"; the joined chart quote is replaced by those cells. Cal. Welf. & Inst. Code 14007.8 pin cites now name the subdivision each quote sits in: (j)(1)(A) premium, (j)(1)(B)(ii) over 59, (k)(1) dental. Answer Y unchanged.",
+    "immigration.mcd.status-answer-none.ca": " Fixed 2026-12-20: Cal. Welf. & Inst. Code 14007.8 pin cites now name the subdivision each quote sits in: (b)(1) and (b)(3). Answer S unchanged.",
+    "immigration.mcd.status-answer-cat-and-5-more.nm": " Updated 2026-12-20: 8.200.410.11 NMAC was amended effective 10/1/2026. The old intro quote is now in subsection C, and the three other quotes sit under new numbers: C(16)(b), C(16)(g) and C(17). Words of those three are unchanged. Answer S unchanged.",
+    "immigration.mcd.status-answer-ref-and-6-more.nm": " Updated 2026-12-20: 8.200.410.11 NMAC was amended effective 10/1/2026. The old intro quote is now the heading of subsection C and the qualified non-citizen item is C(14). Answer S unchanged.",
+    "immigration.tanf.status-answer-lpr-par-vawa-ce.nm": " Updated 2026-12-20: 8.102.410.10 NMAC was amended effective 6/1/2025. The state-funded TANF sentence is now E(9) (it was E(8)) and the five-year bar definition is B(3). Answer Y unchanged."
+  },
+  "program_notes": {
+    "tanf": " Fixed 2026-12-20: the quote \"Does not confer upon the alien any lawful or permanent immigration status\" is 8 CFR 208.17(b)(1)(i), not 208.17(a); the citation now says so. The quote on deferral of removal and withholding is cited as 8 CFR 208.16(c)(4). Answers unchanged.",
+    "rca": " Fixed 2026-12-20: the quote \"up to 8 months\" from 91 FR 43107 (July 14, 2026) is removed. 91 FR 62534 (Oct. 1, 2026) corrected that notice to 12 months, and the answer text already says 12.",
+    "mcd": " Changed 2026-12-20: am Y to S. CMS SHO 26-001, Appendix A, Table 1 shows no federal funding for full Medicaid and CHIP benefits from 10/1/26 for Amerasian immigrants who have not adjusted to LPR status; its footnote 7 says many have adjusted to LPR status and are FFP-eligible noncitizens, so the answer is some people. Quotes from SHO 26-001, read in full on 2026-12-20, are added to the cases for ref, asy, par, t, hp and am.",
+    "snap": " Updated 2026-12-20: the Oct. 31, 2025 memo, the Nov. 19, 2026 memo and Q&A #1 were read in full from the USDA pages on 2026-12-20, so the earlier flag about 403 errors and search excerpts no longer applies to them. Verbatim quotes are added to the 14 cases that carried a citation only: lpr, lprh, ref, asy, wh, par, che, cofa, t, vawa, siv, hp, am, ce."
+  }
+}

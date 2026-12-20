@@ -41,7 +41,25 @@
                 "none"
               ]
             },
-            "then": "S"
+            "then": "S",
+            "legal_basis": [
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "Undocumented children may be eligible for CHPlus, if otherwise eligible.",
+                "quote_sha256": "da215d00bc70c428f5611fc3f57c0917f93357366f45a63ce4662a48484eba32",
+                "retrieved_at": "2026-12-19"
+              },
+              {
+                "citation": "NY DOH OHIP-0046 (9/26)",
+                "role": "sets",
+                "url": "https://www.health.ny.gov/health_care/medicaid/publications/docs/gis/26ma14_att1.pdf",
+                "quote": "Undocumented consumers aged 65 or older may be eligible for coverage through a Mainstream Medicaid Managed Care Plan.",
+                "quote_sha256": "0498e7af94a7e1347bfa90e44933073c97e45a6945c1c1c7a1c23cfc83d0c0d8",
+                "retrieved_at": "2026-12-19"
+              }
+            ]
           }
         ],
         "default": {
