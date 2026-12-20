@@ -6,10 +6,26 @@ import { basis, checkRules, hasZ3 } from './solver-test-helper.test.js';
 const version = (from, to, value = 1) => ({ effective: { from, ...(to ? { to } : {}) }, status: 'active', value, legal_basis: basis });
 const rule = (id, jurisdiction, versions, extra = {}) => ({ format: 'rule-record/1', id, title: id, jurisdiction, unit: 'count', versions, ...extra });
 
-test('a gap between active versions is listed and does not fail the check', { skip: !hasZ3 }, () => {
-  const { status, report } = checkRules([rule('tmp.gap', 'US', [version('2020-01-01', '2020-12-31'), version('2022-01-01', null, 2)])]);
+const gapped = (extra = {}) => rule('tmp.gap', 'US', [version('2020-01-01', '2020-12-31'), version('2022-01-01', null, 2)], extra);
+const declare = (from, to) => ({ declared_gaps: [{ from, to, reason: 'Figures not yet entered.' }] });
+
+test('an undeclared gap between active versions fails the check', { skip: !hasZ3 }, () => {
+  const { status, report } = checkRules([gapped()]);
+  assert.equal(status, 1);
+  assert.ok(report.problems.some((p) => p.includes('no active version from 2021-01-01 to 2021-12-31')), report.problems.join('\n'));
+});
+
+test('a declared gap passes and is listed with its reason', { skip: !hasZ3 }, () => {
+  const { status, report } = checkRules([gapped(declare('2021-01-01', '2021-12-31'))]);
   assert.equal(status, 0, report.problems.join('\n'));
-  assert.deepEqual(report.gaps, ['r0.json: no active version from 2021-01-01 to 2021-12-31']);
+  assert.equal(report.gaps.length, 1);
+  assert.match(report.gaps[0], /declared: Figures not yet entered\./u);
+});
+
+test('a declared gap that does not match the real gap fails the check', { skip: !hasZ3 }, () => {
+  const { status, report } = checkRules([gapped(declare('2021-01-01', '2021-06-30'))]);
+  assert.equal(status, 1);
+  assert.ok(report.problems.some((p) => p.includes('declared_gaps entry 2021-01-01..2021-06-30 matches no gap')), report.problems.join('\n'));
 });
 
 test('consecutive versions and overlapping versions are told apart', { skip: !hasZ3 }, () => {

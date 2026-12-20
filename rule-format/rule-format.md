@@ -23,11 +23,12 @@ A rule lives under the jurisdiction that issues it, then its program: `rules/<ju
 | `period` | What one value covers: `month`, `year`, `day` or `none`. A monthly income limit and a yearly credit say so |
 | `inputs` | The facts the logic reads, each named in `catalogs/facts.json` with its unit |
 | `authority` | Only when this jurisdiction's rule rests on a stated authority: the kind of authority (State option, waiver, demonstration, jurisdiction-only or federal approval), and `replaces` with the id of the rule above it that this rule replaces, when it replaces one. A rule that replaces another must name its authority type |
+| `declared_gaps` | Only when two active versions leave days between them: each gap with its `from`, `to` and `reason` |
 | `versions` | The dated history (section 2) |
 | `tests` | Worked examples (section 5) |
 | `origin` | Every place this rule was found before it moved here: repository, commit, file and row |
 
-Top-level keys appear in the standard order listed above (`format`, `id`, `former_ids`, `title`, `description`, `statement`, `program`, `agency`, `jurisdiction`, `kind`, `unit`, `period`, `inputs`, `authority`, `bounded_by`, `limit`, `versions`, `tests`, `origin`), with optional fields omitted when unused. `rule-checks/validate-rule-files.py` enforces this key order, rejects self-referential or empty `former_ids`, and rejects legacy `evidence.tier` fields.
+Top-level keys appear in the standard order listed above (`format`, `id`, `former_ids`, `title`, `description`, `statement`, `program`, `agency`, `jurisdiction`, `kind`, `unit`, `period`, `inputs`, `authority`, `bounded_by`, `limit`, `declared_gaps`, `versions`, `tests`, `origin`), with optional fields omitted when unused. `rule-checks/validate-rule-files.py` enforces this key order, rejects self-referential or empty `former_ids`, and rejects legacy `evidence.tier` fields.
 
 ## 2. Each version carries its own law
 
@@ -68,7 +69,7 @@ Every formula compiles to SMT-LIB, the standard input language for solvers such 
 1. A yes/no formula that reads facts can be true for some facts and false for some facts. A formula that is always true or never true is rejected. Rules that give a figure, and yes/no rules that read no facts, are not checked this way.
 2. In a `FIRST` decision table, no two cases of the same priority give different answers for the same facts. In a `UNIQUE` table, no facts match two cases. `COLLECT` tables have no such check, because every matching case fires by design.
 3. A rule that replaces another (`authority.replaces`) names the kind of authority (`authority.type`), and the rule it replaces exists and sits above it: a rule of `US`, or of the State the replacing rule is in. Replacement is written only this way, so a rule that does not name its authority cannot replace one. The check does not decide whether the authority is real or cites the law.
-4. The active versions of one rule never overlap. Days between two versions are not an error: no version applies on them and the engine refuses to answer. The check lists each such gap as a `NOTE` line so a reviewer sees it.
+4. The active versions of one rule never overlap and leave no undeclared gap. A gap is allowed only when the rule lists it in `declared_gaps` (`from`, `to`, `reason`) exactly as it is: no version applies on those days and the engine refuses to answer. A declaration that matches no gap fails too. Declared gaps print as `NOTE` lines.
 
 A table or formula that Z3 cannot translate, or that Z3 answers `unknown` for (for example on a timeout), is not skipped: the check reports a problem and exits 1.
 
