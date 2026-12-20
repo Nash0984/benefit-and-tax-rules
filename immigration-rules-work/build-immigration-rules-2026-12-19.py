@@ -74,20 +74,21 @@ LAW.update({('wic', s): 'S' for s in ('ltr', 'cat', 'u', 'tps', 'daca', 'pasy', 
 LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 
 # Graham, 2026-12-19, after the review of PR 82 (verification/fixes-2026-12-19.json): three answers fixed from the primary text.
-# 1. Medicare: the limit reaches current enrollees on the date 18 months after July 4, 2025 (2027-01-04), not on the CMS rule's 2027-01-01.
+# 1. Medicare: the limit reaches current enrollees on the date 18 months after July 4, 2025 (2027-01-04). Reversed for che and cofa on 2026-12-20 (see SPLIT).
 # 2. Refugee cash and medical assistance, hp: N to S (a spouse or child paroled after the main windows is still covered by statute).
 # 3. Tax credit refund limit (draft), hp: U to S (8 U.S.C. 1641(b)(4) qualifies parole of at least one year).
 FIX = json.loads((VER / 'fixes-2026-12-19.json').read_text(encoding='utf-8'))
 LAW[('rca', 'hp')] = 'S'
 LAW[('l8', 'hp')] = 'S'
-SPLIT = {'mcr': '2027-01-04'}
+# Graham, 2026-12-20, after the check of the 19 rules: che and cofa are named in 42 U.S.C. 1395mmm(a)(3) and (a)(4) and the CMS rule is effective 2027-01-01,
+# so the Medicare change date is 2027-01-01 again. The 18-month delay in (b)(1) only reaches current enrollees outside the four groups.
+SPLIT = {}
 RULE_TEXT = {
     'mcr': ('Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without '
-            'work credits need five years of residence. The statute (section 1899C(b)(1) of the Social Security Act) applies the limit to '
-            'people already enrolled on January 4, 2027, the date 18 months after July 4, 2025, and this rule changes on that date. '
-            'CMS says their entitlement ends at the end of January 2027, so coverage is gone February 1, 2027. Until January 1, 2027, the '
-            'buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS final rule published November 9, 2026 adds Cuban '
-            'and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from January 4, 2027.'),
+            'work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the '
+            'statute\'s 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, '
+            'so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS '
+            'final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.'),
     'rca': ('Up to 12 months from the date a person first became eligible, for dates on or after January 1, 2026. Afghan and Ukrainian '
             'parolees paroled in the main windows (through September 30, 2023 for Afghans, through September 30, 2024 for Ukrainians) have '
             'used their months. A spouse or child paroled after September 30, 2022 (Afghan) or September 30, 2023 (Ukrainian) can still be '
@@ -98,12 +99,10 @@ RULE_TEXT = {
            'so the answer is some people. Trafficking survivors and VAWA petitioners are not settled because the proposed text cites only 1641(b).'),
 }
 FIX_NOTES = {
-    'mcr': (' Fixed 2026-12-19: version 2 starts 2027-01-04, not 2027-01-01. Section 1899C(b)(1) says subsection (a) applies to people entitled or enrolled '
-            'on the enactment date (July 4, 2025) beginning 18 months after that date, which is January 4, 2027. Version 1 ends 2027-01-03. 2027-01-01 is only '
-            'the CMS final rule effective date. CMS states that entitlement ends at the end of January 2027 and coverage is gone February 1, 2027 for people '
-            'enrolled before July 4, 2025 who are outside the four groups. Version 1 answers N for those people as the status test, which also binds anyone '
-            'who enrolled after July 4, 2025. From January 1 to January 3, 2027 the CMS buy-in text already names Cuban and Haitian entrants and COFA citizens, '
-            'and this rule keeps the version 1 answer S for them until January 4.'),
+    'mcr': (' Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) '
+            'name both groups, 91 FR 70992 says "These regulations are effective on January 1, 2027.", and the 18 month delay in section 1899C(b)(1) '
+            '(2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups '
+            'until 2027-01-04; no quoted source ties these two groups to that date.'),
     'rca': (' Fixed 2026-12-19: hp changed from N to S. Pub. L. 117-128 sec. 401 and Pub. L. 117-43 div. C sec. 2502 cover a spouse or child paroled after the '
             'main windows, with no end date for that parole, and give refugee-equivalent benefits. DCL 26-05 gives 12 months to any ORR-eligible person whose '
             'eligibility date is on or after 2026-01-01. Principals paroled in the main windows are past 12 months. 45 CFR 400.94 does not mention parolees and '
@@ -141,8 +140,13 @@ def source_view(s, kind, idx):
             'read': bool(quotes) and not (excerpt or secondary), 'excerpt': excerpt and bool(quotes), 'note': s.get('note') or ''}
 
 
+# A quote from a different section than its source's link (checked 2026-12-20): 8 CFR 208.17(a)(1)(i), not 208.16.
+URL_FOR_QUOTE = {'Does not confer upon the alien any lawful or permanent immigration status': 'https://www.ecfr.gov/current/title-8/chapter-I/subchapter-B/part-208/subpart-B/section-208.17'}
+
+
 def basis(src, quote=None, role_note=None):
-    d = {'citation': src['citation'], 'role': src['role'], 'url': src['url']}
+    url = next((u for k, u in URL_FOR_QUOTE.items() if quote and quote.startswith(k)), src['url'])
+    d = {'citation': src['citation'], 'role': src['role'], 'url': url}
     if quote:
         d.update({'quote': quote, 'quote_sha256': sha(quote)})
     d['retrieved_at'] = TODAY
