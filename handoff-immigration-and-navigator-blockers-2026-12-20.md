@@ -99,7 +99,8 @@ You are continuing work from a previous chat. That chat is gone; this file is th
 
 ## 12. Open questions ⚠️
 - Should the Navigator's CHIP quote (`register.chip-child-magi-limit-bps.default.nm`) be updated to the verbatim SPA 26-0010 quote, so it pins too? Not asked yet.
-- The website channel has not been told about the immigration pack by this session; Graham or the website session must switch the site.
+- The report to `session_01BtWjvXKxSP4gLbqCiyrswJ` (named in `handoff-immigration-build-2026-12-19.md`) could not be delivered: that session has ended. Graham or the website channel must switch the site to the `immigration.` pack.
+- The immigration rules take effect 2026-12-19 (the Medicare second version from 2027-01-01), so a lookup for an earlier date returns no answer. The PR #78 body does not say so.
 
 ## 13. Re-attach checklist
 - [ ] Nothing to attach. The repo `Nash0984/benefit-and-tax-rules` holds `handoff-immigration-build-2026-12-19.md` and `immigration-rules-work/`.
