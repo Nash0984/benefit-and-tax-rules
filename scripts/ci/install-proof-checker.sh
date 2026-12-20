@@ -22,12 +22,13 @@ fetch_commit() { # repository commit directory [sparse path]
   mkdir -p "$dir"
   git -C "$dir" init -q
   git -C "$dir" remote add origin "$repo"
-  if [ -n "$sparse" ]; then
+  if [[ -n "$sparse" ]]; then
     git -C "$dir" sparse-checkout set "$sparse"
   fi
   GIT_LFS_SKIP_SMUDGE=1 git -C "$dir" fetch -q --depth 1 origin "$commit"
   git -C "$dir" checkout -q FETCH_HEAD
-  test "$(git -C "$dir" rev-parse HEAD)" = "$commit"
+  [[ "$(git -C "$dir" rev-parse HEAD)" == "$commit" ]]
+  return 0
 }
 
 fetch_commit https://github.com/cvc5/cvc5 "$CVC5_COMMIT" "$DEST/cvc5" proofs/eo/cpc
@@ -38,12 +39,12 @@ cmake --build "$DEST/ethos/build" --parallel "$(nproc)" > /dev/null
 
 ETHOS_BIN="$DEST/ethos/build/src/ethos"
 CPC_SIGNATURE_DIR="$DEST/cvc5/proofs/eo/cpc"
-test -x "$ETHOS_BIN"
-test -f "$CPC_SIGNATURE_DIR/Cpc.eo"
+[[ -x "$ETHOS_BIN" ]]
+[[ -f "$CPC_SIGNATURE_DIR/Cpc.eo" ]]
 
 echo "ETHOS_BIN=$ETHOS_BIN"
 echo "CPC_SIGNATURE_DIR=$CPC_SIGNATURE_DIR"
-if [ -n "${GITHUB_ENV:-}" ]; then
+if [[ -n "${GITHUB_ENV:-}" ]]; then
   {
     echo "ETHOS_BIN=$ETHOS_BIN"
     echo "CPC_SIGNATURE_DIR=$CPC_SIGNATURE_DIR"
