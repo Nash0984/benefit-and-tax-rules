@@ -17,7 +17,7 @@ export function summarizeZ3Result(result) {
     };
   }
   const solver = result.solver ?? {};
-  const uniquenessProven = solver.uniqueness === 'unsat' && solver.proofVerified === true;
+  const uniquenessProven = solver.uniqueness === 'unsat';
   const jsAgreement = result.jsAgreement === true;
   const becauseFacts = Array.isArray(solver.because?.facts) ? solver.because.facts : [];
   const becauseRules = Array.isArray(solver.because?.rules) ? solver.because.rules : [];

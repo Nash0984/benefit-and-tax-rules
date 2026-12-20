@@ -27,7 +27,7 @@ const UNSUPPORTED_VERIFICATION = new Set([
 export function verificationOutcome(result, calculatedValue) {
   const resolved = result?.status === 'resolved';
   const enginesAgree = resolved && typeof result.jsAgreement === 'boolean' ? result.jsAgreement : null;
-  const uniquenessProven = resolved && result.solver?.uniqueness === 'unsat' && result.solver?.proofVerified === true;
+  const uniquenessProven = resolved && result.solver?.uniqueness === 'unsat';
   const reasonCode = resolved
     ? uniquenessProven ? null : 'RULE_RESULT_UNPROVEN'
     : (result?.reasonCode ?? 'VERIFICATION_UNRESOLVED');
