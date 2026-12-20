@@ -363,6 +363,16 @@ def build_federal():
 # ---------------------------------------------------------------- jurisdiction rules
 LEFT_OUT = set()  # Graham, 2026-12-19: no jurisdiction is held back; the 11 blocked sources were read with a browser or an official copy
 BROWSER_FILES = ('jurCA2', 'jurTXNM2', 'jurNYDC2')  # the blocked sources, read with Playwright or an archived official copy
+# Graham, 2026-12-20 ("You can split the California roll"): the two DHCS pages disagree for wh and ce, so the California Medi-Cal rule for ref, asy, wh, par, ce, t, vawa and hp
+# becomes two rules. The changes page (emergency and pregnancy care only from 2027-07-01) names asy, par, hp, t and vawa, and the chart supports E for ref, so those keep E.
+# The changes page does not name wh or ce, and the chart says they keep full Medi-Cal and pay a premium, so those two answer Y.
+SPLIT_RULES = {('ca', 1): [
+    {'statuses': ['ref', 'asy', 'par', 't', 'vawa', 'hp'], 'answer': 'E', 'former_ids': ['immigration.mcd.status-answer-ref-and-7-more.ca'],
+     'split_note': ' Split 2026-12-20: this rule keeps E for ref, asy, par, t, vawa and hp. The DHCS changes page names asy, par, hp, t and vawa (emergency and pregnancy care only from July 1, 2027) and the chart supports E for ref. wh and ce moved to their own rule.'},
+    {'statuses': ['wh', 'ce'], 'answer': 'Y', 'word': 'Yes, with a premium',
+     'rule': 'Withholding of removal and conditional entry keep full Medi-Cal and pay a premium, per the Department of Health Care Services chart. Its changes page does not name these two statuses.',
+     'split_note': ' Split 2026-12-20: the DHCS chart says wh and ce keep full Medi-Cal and move to emergency-only dental (age 21 to 59) and must pay a premium; the changes page does not name them, so E had no support.'},
+]}
 DROP_QUOTES = {'DC Health Care Alliance for Adults ("Alliance") Program is a'}  # the checker could not find it
 
 
@@ -406,11 +416,15 @@ def build_jurisdictions():
     built = []
     for j in JUR['jurisdictions']:
         jid = j['id']
-        for idx, rule in enumerate(j.get('rules', [])):
+        entries = []
+        for idx, rule0 in enumerate(j.get('rules', [])):
+            for part in SPLIT_RULES.get((jid, idx), [None]):
+                entries.append((idx, {**rule0, **part} if part else rule0, rule0))
+        for idx, rule, rule0 in entries:
             if (jid, idx) in LEFT_OUT:
                 continue
             vr = merged_rule(ver_j, jid, idx)
-            assert vr['program'] == rule['program'] and vr['statuses'] == rule['statuses'], (jid, idx)
+            assert vr['program'] == rule0['program'] and vr['statuses'] == rule0['statuses'], (jid, idx)
             srcs = [source_view(s, 's', i) for i, s in enumerate(vr['sources'])]
             lb = []
             for s in srcs:
@@ -433,7 +447,7 @@ def build_jurisdictions():
             rid = f'immigration.{pid}.status-answer-{slug_for(rule["statuses"])}.{jid}'
             fed = f'immigration.{pid}.status-answer'
             logic = table(lambda sid, a=rule['answer']: a, lambda sid: None, rule['statuses'], default={'ref': fed})
-            notes = (vr.get('note') or '') + note_extra
+            notes = (vr.get('note') or '') + note_extra + rule.get('split_note', '')
             if vr['answer_verdict'] != 'supported':
                 notes += ' Verification verdict: ' + vr['answer_verdict'] + '.'
             if vr.get('flags'):
@@ -446,6 +460,7 @@ def build_jurisdictions():
                               'facts': {'immigration_status': other}, 'expect': LAW.get((pid, other), site_answer[(pid, other)])})
             out = OrderedDict([
                 ('id', rid),
+                *([('former_ids', rule['former_ids'])] if rule.get('former_ids') else []),
                 ('title', f'{j["name"]}: {next(p["name"] for p in CROSS["programs"] if p["id"] == pid)} answer for {len(rule["statuses"])} immigration status' + ('' if len(rule['statuses']) == 1 else 'es')),
                 ('description', f'{j["name"]} answer in {pid.upper()} for the statuses {", ".join(rule["statuses"])}. Any other status takes the federal answer.'),
                 ('statement', f'{rule["rule"]} Answer: {rule["word"]}. {LEGEND_TEXT} Statuses: ' + '; '.join(f'{s} ({status_names[s]})' for s in rule['statuses']) + '. Any other status takes the answer of ' + fed + '.'),
