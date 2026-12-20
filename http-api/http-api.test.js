@@ -596,7 +596,7 @@ test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs
       assert.ok(item.get.responses[200].headers.ETag, `${path} sends ETag`);
       assert.deepEqual(item.get.responses[304], { $ref: '#/components/responses/NotModified' }, `${path} can answer 304`);
     }
-    assert.equal(reads, publishedReleases ? 18 : 15);
+    assert.equal(reads, publishedReleases ? 19 : 15);
     assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
     assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
   }
