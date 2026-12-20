@@ -321,7 +321,9 @@ for rid, cents, cite, url, quote, note, title in fy27_updates:
 # 107). The rules held before this only the October 1, 2001 figures printed in 55 Pa. Code 501.7, open-ended. Those
 # versions stay active for the years their figure is known to hold: the telephone figure until the Handbook's next one
 # (October 2003), and the heating and non-heating figures for federal fiscal year 2002 only, since the Handbook prints
-# none of theirs before October 2004. The years between hold no Pennsylvania figure, so the lookup says none is held.
+# none of theirs before October 2004. This script ran once on 2026-12-12. The years between were entered later, one version
+# per federal fiscal year, directly in the rule files (FNS charts for FY2003 and FY2004, the Handbook from October 2004), so
+# do not run it again over rules/PA/snap.
 PA_APPENDIX = 'https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_Appendix_A.htm'
 PA_SECTION = 'https://services.dpw.state.pa.us/oimpolicymanuals/snap/560_Income_Deductions/560_8_Shelter_Utility_Deduction.htm'
 PA_CITE = 'PA DHS SNAP Handbook, Chapter 560 Appendix A, Tables of Maximum Allowable Deductions (updated August 27, 2026)'
@@ -376,7 +378,7 @@ for rid, column, kind, title, old_end in PA_RULES:
                      if kind == 'phone' else 'the Handbook prints no heating or non-heating figure before October 2004, and '
                      'Pennsylvania reviews the allowances each year (55 Pa. Code 501.7(a)(2)), so only federal fiscal year 2002 is claimed')
             v['notes'] = (f'Ends {old_end} as of 2026-12-12: {known} (SNAP Handbook, Chapter 560 Appendix A, {PA_APPENDIX}). '
-                          'Days after it and before October 1, 2025 hold no Pennsylvania figure. Earlier note: ' + v.get('notes', ''))
+                          'Later years are in the versions after this one. Earlier note: ' + v.get('notes', ''))
     for fy in (FY26, FY27):
         if not any(v['effective']['from'] == fy[0] for v in d['versions']):
             d['versions'].append(pa_version(fy, rid, column, kind, title))

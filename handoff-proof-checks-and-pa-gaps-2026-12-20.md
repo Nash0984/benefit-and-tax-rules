@@ -1,5 +1,7 @@
 # Handoff: proof checks and Pennsylvania date gaps, 2026-12-20
 
+> Resolved 2026-12-20 (#112, #113, #116, #118): `snap-state-sua-pa`, `snap-state-hcsua-pa` and `snap-state-phone-allowance-pa` now hold one version per federal fiscal year from 2001-10-01 to 2027-09-30 and declare no gap. FY2003 and FY2004 heating and non-heating come from FNS (the FY2003 SUA chart and the FY2004 QC documentation), the rest from the DHS SNAP Handbook and operations memoranda. Graham delegated the review of the AI-drafted records to Claude on 2026-12-20.
+
 State at the time of writing, from the Rattle comparison work (doc: https://claude.ai/artifact/JM99LyEu2vZLKyL5XzZVGD).
 
 ## Merged into main
