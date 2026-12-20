@@ -75,6 +75,8 @@ SECONDARY_HOSTS = ('courthousenews.com',)
 LAW = {('tanf', 'hp'): 'S', ('tanf', 'ce'): 'S', ('l8', 'cat'): 'N', ('l8', 'hp'): 'U'}
 LAW.update({('wic', s): 'S' for s in ('ltr', 'cat', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
 LAW.update({('l8', s): 'N' for s in ('ltr', 'u', 'tps', 'daca', 'pasy', 'padj', 'nim', 'none')})
+# Third round, 2026-12-20: the law is silent on whether CAT withholding is 241(b)(3) withholding, so cat is U where the N rested on that (see SETTLE program_notes).
+LAW.update({('tanf', 'cat'): 'U', ('l8', 'cat'): 'U', ('ssi', 'cat'): 'U', ('liheap', 'cat'): 'U', ('hud', 'cat'): 'U'})
 
 # Graham, 2026-12-19, after the review of PR 82 (verification/fixes-2026-12-19.json): three answers fixed from the primary text.
 # 1. Medicare: the limit reaches current enrollees on the date 18 months after July 4, 2025 (2027-01-04). Reversed for che and cofa on 2026-12-20 (see SPLIT).
@@ -313,6 +315,10 @@ def build_federal():
     eff = {}
     for e in CROSS['effective']:
         eff.setdefault(e['program'], []).append(e)
+    # Dated version, 2026-12-20 (Graham: "go through and do each thing"): 26 U.S.C. 36B(e)(2)(B), added by Pub. L. 119-21 sec. 71301, limits the credit to lawful permanent residents,
+    # Cuban and Haitian entrants and COFA citizens for taxable years beginning after 2026, and the CMS guidance of 2026-10-05 says APTC and CSRs end in plan year 2027 for every other lawfully present noncitizen.
+    eff.setdefault('ptc', []).append({'from': '2027-01-01', 'program': 'ptc', 'answer': 'N',
+        'statuses': ['ltr', 'ref', 'asy', 'wh', 'cat', 'par', 't', 'vawa', 'u', 'hp', 'ce', 'tps', 'pasy', 'padj', 'nim']})
     summary = []
     for site_prog in CROSS['programs']:
         pid = site_prog['id']
@@ -447,6 +453,8 @@ SPLIT_RULES = {('ca', 1): [
                     'immigration.mcd.status-answer-ref-and-5-more.ca', 'immigration.mcd.status-answer-ref-and-7-more.ca'],
      'rule': 'Refugees, asylees, people paroled for a year or more, people granted withholding of removal, conditional entrants, trafficking survivors and VAWA self-petitioners who lost federal Medicaid on October 1, 2026 keep state-funded full Medi-Cal until June 30, 2027. From July 1, 2027 California law (Welfare and Institutions Code 14007.5(c)(2)) limits them to emergency and pregnancy care. People who receive SSI, CalWORKs or foster care keep state-funded full scope under a Department of Health Care Services letter (ACWDL 26-13).',
      'extra_basis': _CA_EXTRA,
+     'later': {'from': '2027-07-01', 'answer': 'S',
+               'note': ' From 2027-07-01 the answer is S: 14007.5(c)(2) limits these statuses to emergency and pregnancy care, but 14007.5(b)(2)(B) keeps full scope for people who receive SSI and ACWDL 26-13 keeps it for CalWORKs and foster care recipients, so the answer is some people.'},
      'split_note': ' Split by group 2026-12-20 (Graham: "Split by group", "Look it up"). 14007.5(c)(2) names a person with a status described in 8 U.S.C. 1641 who is not described in 42 U.S.C. 1396b(v)(5); 1641 covers refugee, asylee, parole of a year or more, withholding of removal and conditional entry (1641(b)) and battered noncitizens and trafficking victims (1641(c)). '
                    'DHCS MEDIL I 26-27 says the group moves to restricted scope on July 1, 2027 unless eligible under another state-funded full scope group, and 14007.5(b)(2)(B) keeps full scope for a person who receives SSI; ACWDL 26-13 adds CalWORKs and foster care. '
                    'The DHCS chart (accurate as of August 2026, valid through June 30, 2027) shows full Medi-Cal with a premium for the asylee, withholding, conditional entrant, parole, battered immigrant and trafficking rows; the statute and the later MEDIL are followed instead, and the DHCS changes page agrees for refugees, asylees, parolees and survivors. '
@@ -540,8 +548,17 @@ def build_jurisdictions():
                 notes += ' Verification verdict: ' + vr['answer_verdict'] + '.'
             if vr.get('flags'):
                 notes += ' Flags: ' + ' '.join(vr['flags'])
+            versions = [ver({'from': TODAY}, logic, lb, notes.strip())]
+            later = rule.get('later')
+            if later:
+                day_before = (datetime.date.fromisoformat(later['from']) - datetime.timedelta(days=1)).isoformat()
+                versions = [ver({'from': TODAY, 'to': day_before}, logic, lb, notes.strip()),
+                            ver({'from': later['from']}, table(lambda sid, a=later['answer']: a, lambda sid: [dict(b) for b in lb if 'quote' in b], rule['statuses'], default={'ref': fed}), lb, notes.strip() + later['note'])]
             tests = [{'name': f'{status_names[rule["statuses"][0]]} in {j["name"]}: {legend[rule["answer"]]}', 'on': TODAY,
                       'facts': {'immigration_status': rule['statuses'][0]}, 'expect': rule['answer']}]
+            if later:
+                tests.append({'name': f'{status_names[rule["statuses"][0]]} in {j["name"]} on {later["from"]}: {legend[later["answer"]]}', 'on': later['from'],
+                              'facts': {'immigration_status': rule['statuses'][0]}, 'expect': later['answer']})
             other = next((s for s in status_ids if s not in rule['statuses']), None)
             if other:
                 tests.append({'name': f'{status_names[other]} in {j["name"]}: the federal answer', 'on': TODAY,
@@ -555,7 +572,7 @@ def build_jurisdictions():
                 ('program', code), ('agency', j['agency']), ('jurisdiction', jc), ('kind', 'computation'), ('entity', 'person'),
                 ('unit', 'code'), ('period', 'none'), ('inputs', INPUT),
                 ('authority', OrderedDict([('type', 'jurisdiction_only'), ('replaces', fed)])),
-                ('versions', [ver({'from': TODAY}, logic, lb, notes.strip())]), ('tests', tests), ('origin', ORIGIN)])
+                ('versions', versions), ('tests', tests), ('origin', ORIGIN)])
             write(out)
             built.append((jid, idx, rid))
     return built

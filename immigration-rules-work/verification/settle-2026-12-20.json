@@ -94,6 +94,36 @@
     "date_read": "2026-12-20",
     "role_note": "SI 00502.109 returned HTTP 404 on 2026-12-20"
    }
+  ],
+  "tanf.cat": [
+   {
+    "citation": "8 U.S.C. 1641(b)(5)",
+    "role": "sets",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+    "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+    "date_read": "2026-12-20",
+    "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
+   }
+  ],
+  "l8.cat": [
+   {
+    "citation": "8 U.S.C. 1641(b)(5)",
+    "role": "sets",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+    "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+    "date_read": "2026-12-20",
+    "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
+   }
+  ],
+  "ssi.cat": [
+   {
+    "citation": "8 U.S.C. 1641(b)(5)",
+    "role": "sets",
+    "url": "https://www.law.cornell.edu/uscode/text/8/1641",
+    "quote": "(5) an alien whose deportation is being withheld under section 243(h) of such Act [ 8 U.S.C. 1253 ] (as in effect immediately before the effective date of section 307 of division C of Public Law 104–208 ) or section 241(b)(3) of such Act [ 8 U.S.C. 1231(b)(3) ] (as amended by section 305(a) of division C of Public Law 104–208 ),",
+    "date_read": "2026-12-20",
+    "role_note": "Names withholding under section 241(b)(3) and no other withholding; it does not name withholding under the Convention Against Torture (8 CFR 208.16(c)), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status"
+   }
   ]
  },
  "ca_extra": [
@@ -143,7 +173,11 @@
  "program_notes": {
   "mcd": " Corrected again 2026-12-20: siv W back to Y. Pub. L. 110-181 sec. 1244(g) (Iraqi) and Pub. L. 111-8 sec. 602(b)(8) (Afghan) make a special immigrant eligible for the entitlement programs open to refugees admitted under section 207 'to the same extent, and for the same periods of time', and refugees are outside the five-year limit of 8 U.S.C. 1613(a) (1613(b)(1)(A)). A special immigrant admitted on an immigrant visa is a lawful permanent resident, so federal payment continues after 2026-10-01 (42 U.S.C. 1396b(v)(5)(B)(ii)). CMS SHO 26-001 does not name special immigrants and gives its five-year exceptions as examples, so CMS has not confirmed this reading; the answer rests on the two statutes and 1613(b)(1)(A). Special immigrants who have not become lawful permanent residents hold another status and take that status's answer.",
   "ptc": " Checked again 2026-12-20 against the statute and CMS guidance: cat stays S. 26 U.S.C. 36B(e)(2) as amended by Pub. L. 119-21 sec. 71301 limits the credit, for taxable years beginning after 2026, to lawful permanent residents, Cuban and Haitian entrants and COFA citizens, and the CMS guidance of October 5, 2026 says APTC and CSRs end in plan year 2027 for every other lawfully present noncitizen, so everyone with protection under the Convention Against Torture loses the credit on 2027-01-01. For 2026 the answer is some people: 45 CFR 155.20 item (12) counts withholding of removal under the Convention Against Torture and no item names deferral of removal. The quoted 155.20 is the October 1, 2025 edition; a search excerpt of the current eCFR text shows the same item (12), but the current text was not read in full.",
-  "ssi": " Checked 2026-12-20: POMS SI 00502.100 (TN 76, effective 10/15/2026) sends the reader to SI 00502.112 for humanitarian parolees and to SI 00502.109 for Iraqi and Afghan special immigrants. Both pages returned HTTP 404 (secure.ssa.gov, apps10 and poms.nsf paths), the Internet Archive holds no capture, and SSA's own table of contents for the subchapter (SI 00502.000, effective 10/15/2026) lists neither section, so they are not in the current POMS and the two pointers are stale. SI 00502.106B lists seven time-limited categories: refugee, asylee, withholding, Cuban or Haitian entrant, Amerasian, Iraqi and Afghan special immigrant (item 6) and trafficking victim; humanitarian parolees are not among them. Pub. L. 117-43 sec. 2502(b)(1) and Pub. L. 117-128 sec. 401(b)(1) give these parolees refugee benefits 'to the same extent as such refugees', and a refugee's SSI is limited to seven years from the date of status; no text read says when the clock starts for a parolee, so the seven-year clock is not confirmed and the hp answer S rests on the statute quotes."
+  "ssi": " Checked 2026-12-20: POMS SI 00502.100 (TN 76, effective 10/15/2026) sends the reader to SI 00502.112 for humanitarian parolees and to SI 00502.109 for Iraqi and Afghan special immigrants. Both pages returned HTTP 404 (secure.ssa.gov, apps10 and poms.nsf paths), the Internet Archive holds no capture, and SSA's own table of contents for the subchapter (SI 00502.000, effective 10/15/2026) lists neither section, so they are not in the current POMS and the two pointers are stale. SI 00502.106B lists seven time-limited categories: refugee, asylee, withholding, Cuban or Haitian entrant, Amerasian, Iraqi and Afghan special immigrant (item 6) and trafficking victim; humanitarian parolees are not among them. Pub. L. 117-43 sec. 2502(b)(1) and Pub. L. 117-128 sec. 401(b)(1) give these parolees refugee benefits 'to the same extent as such refugees', and a refugee's SSI is limited to seven years from the date of status; no text read says when the clock starts for a parolee, so the seven-year clock is not confirmed and the hp answer S rests on the statute quotes. Checked 2026-12-20: cat moved from N to U. The qualified alien list in 8 U.S.C. 1641(b)(5) names withholding under section 241(b)(3), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status, but no text read says whether withholding under the Convention Against Torture (8 CFR 208.16(c)) counts as 241(b)(3) withholding. The earlier N rested on a quote that only describes the two forms of CAT protection, so the law is silent on this status and the answer is not settled. The premium tax credit rule answers S because 45 CFR 155.20(12) names CAT withholding.",
+  "tanf": " Checked 2026-12-20: cat moved from N to U. The qualified alien list in 8 U.S.C. 1641(b)(5) names withholding under section 241(b)(3), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status, but no text read says whether withholding under the Convention Against Torture (8 CFR 208.16(c)) counts as 241(b)(3) withholding. The earlier N rested on a quote that only describes the two forms of CAT protection, so the law is silent on this status and the answer is not settled. The premium tax credit rule answers S because 45 CFR 155.20(12) names CAT withholding.",
+  "l8": " Checked 2026-12-20: cat moved from N to U. The qualified alien list in 8 U.S.C. 1641(b)(5) names withholding under section 241(b)(3), and 8 CFR 208.17(b)(1)(i) says deferral of removal confers no lawful status, but no text read says whether withholding under the Convention Against Torture (8 CFR 208.16(c)) counts as 241(b)(3) withholding. The earlier N rested on a quote that only describes the two forms of CAT protection, so the law is silent on this status and the answer is not settled. The premium tax credit rule answers S because 45 CFR 155.20(12) names CAT withholding.",
+  "liheap": " Checked 2026-12-20: cat moved from N to U. 8 U.S.C. 1611(a) bars a person who is not a qualified alien, and whether cat is a qualified alien turns on 8 U.S.C. 1641(b)(5), which names withholding under section 241(b)(3) only (see the TANF note). The N rested on the statute's general bar, not on a text that names cat, so the law is silent on this status.",
+  "hud": " Checked 2026-12-20: cat moved from N to U. 42 U.S.C. 1436a(a)(5) lists an alien lawfully present as a result of withholding of deportation under section 1231(b)(3) of title 8. It does not name protection under the Convention Against Torture, and no text read says whether that protection counts. The N rested on the lead-in sentence, which names no status, so the law is silent."
  },
  "rule_notes": {},
  "ca_split": [

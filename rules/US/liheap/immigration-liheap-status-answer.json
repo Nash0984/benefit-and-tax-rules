@@ -175,7 +175,7 @@
                 "cat"
               ]
             },
-            "then": "N",
+            "then": "U",
             "legal_basis": [
               {
                 "citation": "8 U.S.C. 1611(a)",
@@ -709,7 +709,7 @@
           "instructions_sha256": "ba851b91a6191121257799b1a7107ec30161310a029a84a2875016ffc1e12d3d"
         }
       },
-      "notes": "Existing rules for this program that hold related law and are not copied here: liheap.immigration-status.qualified-alien-test. Verification flags: federalregister.gov returned an access-challenge page. The 1998 notice was read at govinfo.gov (98-20491). The 1998 HHS notice is a notice with comment period. It lists LIHEAP as a Federal public benefit. No later HHS document was checked for a change to that list. The Afghan and Ukrainian parolee statutes (Pub. L. 117-43 sec. 2502, Pub. L. 117-128 sec. 401) were not retrieved. The hp answer rests on the 1-year parole path. LIHEAP is a household benefit. A household with an eligible member can qualify even when another member is barred. Not tested here."
+      "notes": "Existing rules for this program that hold related law and are not copied here: liheap.immigration-status.qualified-alien-test. Verification flags: federalregister.gov returned an access-challenge page. The 1998 notice was read at govinfo.gov (98-20491). The 1998 HHS notice is a notice with comment period. It lists LIHEAP as a Federal public benefit. No later HHS document was checked for a change to that list. The Afghan and Ukrainian parolee statutes (Pub. L. 117-43 sec. 2502, Pub. L. 117-128 sec. 401) were not retrieved. The hp answer rests on the 1-year parole path. LIHEAP is a household benefit. A household with an eligible member can qualify even when another member is barred. Not tested here. Checked 2026-12-20: cat moved from N to U. 8 U.S.C. 1611(a) bars a person who is not a qualified alien, and whether cat is a qualified alien turns on 8 U.S.C. 1641(b)(5), which names withholding under section 241(b)(3) only (see the TANF note). The N rested on the statute's general bar, not on a text that names cat, so the law is silent on this status."
     }
   ],
   "tests": [
@@ -728,6 +728,14 @@
         "immigration_status": "ltr"
       },
       "expect": "N"
+    },
+    {
+      "name": "Protection under the Convention Against Torture: Not settled",
+      "on": "2026-12-19",
+      "facts": {
+        "immigration_status": "cat"
+      },
+      "expect": "U"
     },
     {
       "name": "VAWA self-petitioner (abuse survivor): Some people or some places",
