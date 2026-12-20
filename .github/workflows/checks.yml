@@ -1,0 +1,48 @@
+# Runs the four rule checks and the unit tests on every pull request and on every push to main.
+# No secrets are used here: publishing stays in publish-rules-to-neon.yml, which runs only on main.
+# A failing run blocks the merge once "Rule checks and unit tests" is a required status check on main.
+name: Rule checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: rule-checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Rule checks and unit tests
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Install dependencies
+        run: |
+          PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r requirements.lock
+          npm ci --ignore-scripts
+
+      - name: Check the rules
+        run: npm run check-rules
+
+      - name: Run the unit tests
+        run: npm run test:unit
