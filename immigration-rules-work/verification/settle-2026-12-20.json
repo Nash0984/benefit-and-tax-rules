@@ -137,5 +137,39 @@
   "ptc": " Checked again 2026-12-20 against the statute and CMS guidance: cat stays S. 26 U.S.C. 36B(e)(2) as amended by Pub. L. 119-21 sec. 71301 limits the credit, for taxable years beginning after 2026, to lawful permanent residents, Cuban and Haitian entrants and COFA citizens, and the CMS guidance of October 5, 2026 says APTC and CSRs end in plan year 2027 for every other lawfully present noncitizen, so everyone with protection under the Convention Against Torture loses the credit on 2027-01-01. For 2026 the answer is some people: 45 CFR 155.20 item (12) counts withholding of removal under the Convention Against Torture and no item names deferral of removal. The quoted 155.20 is the October 1, 2025 edition; a search excerpt of the current eCFR text shows the same item (12), but the current text was not read in full.",
   "ssi": " Checked 2026-12-20: POMS SI 00502.100 (TN 76, effective 10/15/2026) sends the reader to SI 00502.112 for humanitarian parolees and to SI 00502.109 for Iraqi and Afghan special immigrants. Both pages returned HTTP 404 on secure.ssa.gov on 2026-12-20 (the apps10 and poms.nsf paths), and the Internet Archive holds no capture of either. The seven-year clock for Afghan and Ukrainian parolees is therefore not confirmed; the hp answer S rests on the statute quotes."
  },
- "rule_notes": {}
+ "rule_notes": {},
+ "ca_split": [
+  {
+   "citation": "DHCS MEDIL I 26-27 (Oct. 1, 2026), enclosure",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/wp-content/uploads/2026/10/MEDIL-I26-27.pdf",
+   "quote": "On July 1, 2027, the Governor’s 2026–2027 state budget will transition this group from state- funded full scope Medi-Cal to restricted scope coverage if they are not eligible under another state-funded full scope coverage group.",
+   "date_read": "2026-12-20",
+   "role_note": "Read by a web fetch tool in another session and confirmed in a search excerpt; \"this group\" is qualified noncitizens no longer eligible for federal full scope Medicaid"
+  },
+  {
+   "citation": "Cal. Welf. & Inst. Code 14007.5(c) (as amended by AB 173, eff. Sept. 18, 2026)",
+   "role": "sets",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+   "quote": "(c) Beginning July 1, 2027, an individual who has an immigration status described in Section 1641(b) of Title 8 of the United States Code, but is not described in Section 1396b(v)(5) of Title 42 of the United States Code shall only be eligible for medically necessary pregnancy-related services, and care and services necessary for the treatment of an emergency medical condition and medical care directly related to the emergency, as defined in federal law.",
+   "date_read": "2026-12-20",
+   "role_note": "Text confirmed in a search excerpt of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026; leginfo returned a bot wall to scripted reads"
+  },
+  {
+   "citation": "Cal. Welf. & Inst. Code 14007.5(d)(2) (as amended by AB 173, eff. Sept. 18, 2026)",
+   "role": "sets",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+   "quote": "(2) An individual who is not described in subdivision (b) or (c), but who is permanently residing in the United States under color of law, shall be eligible for the full scope of Medi-Cal benefits, subject to the service limitations described in subdivision (m).",
+   "date_read": "2026-12-20",
+   "role_note": "Text confirmed in a search excerpt of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026; leginfo returned a bot wall to scripted reads"
+  },
+  {
+   "citation": "Cal. Welf. & Inst. Code 14007.5(i)(1)(A) (as amended by AB 173, eff. Sept. 18, 2026)",
+   "role": "sets",
+   "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=WIC&sectionNum=14007.5.",
+   "quote": "(1)(A)No sooner than July 1, 2027, all individuals described in subdivisions (c) and (d), except for those individuals described in subparagraph (B), shall be required to pay a monthly premium as a condition of eligibility for the full scope of Medi-Cal benefits, subject to the service limitations described in subdivision (p), if they are otherwise eligible for benefits under this chapter.",
+   "date_read": "2026-12-20",
+   "role_note": "Text confirmed in a search excerpt of the section as amended by Stats. 2026, ch. 252, sec. 18 (AB 173), effective Sept. 18, 2026; leginfo returned a bot wall to scripted reads; the premium applies to people in (c) and (d), although (c) limits people to emergency and pregnancy care"
+  }
+ ]
 }
