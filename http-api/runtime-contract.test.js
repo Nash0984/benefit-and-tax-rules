@@ -93,6 +93,50 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     assert.equal(qualifyingEvaluation.status, 200);
     assert.equal((await qualifyingEvaluation.json()).value, true);
   }
+
+  const gracePeriodCases = [
+    ['MD', 'ontology.md-medicaid-work-req-4001', 'ontology.md-medicaid-work-req-adverse-action-4001', {
+      age: 30, medicaidWorkRequirementEnabled: true, medicaid_md_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['NM', 'ontology.nm-medicaid-work-req-4001', 'ontology.nm-medicaid-work-req-adverse-action-4001', {
+      age: 30, medicaid_nm_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['PA', 'ontology.pa-medicaid-work-req-4001', 'ontology.pa-medicaid-work-req-adverse-action-4001', {
+      age: 30, medicaid_pa_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+  ];
+  for (const [state, requirementId, adverseActionId, facts] of gracePeriodCases) {
+    for (const [on, mayEndCoverage] of [
+      ['2027-01-01', false],
+      ['2027-06-30', false],
+      ['2027-07-01', true],
+    ]) {
+      const requirement = service.evaluateRule({ id: requirementId, facts, on });
+      assert.equal(requirement.value, false, `${state}: the work requirement remains unmet on ${on}`);
+
+      const localPermission = service.evaluateRule({ id: adverseActionId, facts, on });
+      assert.equal(localPermission.value, mayEndCoverage, `${state}: separate coverage action result on ${on}`);
+
+      const workerResponse = await worker.answer(new Request(`https://worker.test/v1/rules/${adverseActionId}/evaluate`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ facts, on }),
+      }));
+      assert.equal(workerResponse.status, 200, `${state}: Worker evaluates the separate coverage action rule on ${on}`);
+      assert.equal((await workerResponse.json()).value, mayEndCoverage, `${state}: Worker reports the separate coverage action result on ${on}`);
+    }
+
+    const compliantFacts = { ...facts, work_hours_monthly: 80 };
+    assert.equal(service.evaluateRule({ id: requirementId, facts: compliantFacts, on: '2027-07-01' }).value, true);
+    assert.equal(service.evaluateRule({ id: adverseActionId, facts: compliantFacts, on: '2027-07-01' }).value, false);
+    const workerCompliantResponse = await worker.answer(new Request(`https://worker.test/v1/rules/${adverseActionId}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: compliantFacts, on: '2027-07-01' }),
+    }));
+    assert.equal(workerCompliantResponse.status, 200);
+    assert.equal((await workerCompliantResponse.json()).value, false, `${state}: Worker does not permit action when compliant`);
+  }
 });
 
 test('runtime contract: optional verification is absent by default and reports unresolved outcomes without implying success', () => {
