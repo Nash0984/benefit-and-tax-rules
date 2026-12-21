@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.dc_medicaid_work_req_exemption_4001"
   ],
-  "title": "DC Medicaid community engagement exemptions: pregnancy, verified disability, primary caregiver of a dependent child aged 13 or under, or medically frail certification",
-  "statement": "DC Medicaid community engagement exemptions: pregnancy, verified disability, primary caregiver of a dependent child aged 13 or under, or medically frail certification",
+  "title": "DC Medicaid community engagement does not apply to a federally specified excluded individual",
+  "statement": "DC Medicaid community engagement does not apply to a federally specified excluded individual",
   "program": "medicaid",
   "jurisdiction": "DC",
   "kind": "test",
@@ -14,23 +14,67 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "child_age",
-      "unit": "count"
-    },
-    {
-      "fact": "disability_verified",
+      "fact": "formerFosterCareGroup",
       "unit": "bool"
     },
     {
-      "fact": "is_pregnant",
+      "fact": "meetsIndianDefinition",
       "unit": "bool"
     },
     {
-      "fact": "medically_frail",
+      "fact": "isParentGuardianCaretakerOrFamilyCaregiverExcluded",
       "unit": "bool"
     },
     {
-      "fact": "x_has_primary_responsibility_for_child_care",
+      "fact": "isVeteranRated100PercentTotal",
+      "unit": "bool"
+    },
+    {
+      "fact": "compliantWithSection407Requirements",
+      "unit": "bool"
+    },
+    {
+      "fact": "inSnapHouseholdNotExemptFromWorkRequirement",
+      "unit": "bool"
+    },
+    {
+      "fact": "inDrugOrAlcoholTreatmentProgram",
+      "unit": "bool"
+    },
+    {
+      "fact": "isInmateOfPublicInstitution",
+      "unit": "bool"
+    },
+    {
+      "fact": "isPregnantOrPostpartum",
+      "unit": "bool"
+    },
+    {
+      "fact": "isBlindOrDisabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasSubstanceUseDisorder",
+      "unit": "bool"
+    },
+    {
+      "fact": "inStableRecoveryFiveYearsOrMore",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasDisablingMentalDisorder",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasAdlImpairingDisability",
+      "unit": "bool"
+    },
+    {
+      "fact": "hasSeriousOrComplexMedicalCondition",
+      "unit": "bool"
+    },
+    {
+      "fact": "conditionSignificantlyImpairsCommunityEngagement",
       "unit": "bool"
     }
   ],
@@ -42,148 +86,125 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "or",
-          "args": [
-            {
-              "fact": "is_pregnant"
-            },
-            {
-              "fact": "disability_verified"
-            },
-            {
-              "op": "and",
-              "args": [
-                {
-                  "fact": "x_has_primary_responsibility_for_child_care"
-                },
-                {
-                  "op": "le",
-                  "args": [
-                    {
-                      "fact": "child_age"
-                    },
-                    {
-                      "ref": "drive.parameters-json.medicaid-community-engagement-caregiver-child-age.dc"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "fact": "medically_frail"
-            }
-          ]
+          "ref": "medicaid-community-engagement-specified-excluded-individual"
         }
       },
       "legal_basis": [
         {
-          "citation": "42 U.S.C. 1396a(xx)(9)(A)(ii)(III) (added by P.L. 119-21 sec. 71119)",
+          "citation": "42 U.S.C. 1396a(xx)(9)(A)(ii); P.L. 119-21 sec. 71119",
           "role": "sets",
           "url": "https://uscode.house.gov/us/usc/t42/s1396a"
         },
         {
-          "citation": "42 CFR 435.554 (CMS interim final rule, 91 FR 33348, 33366, June 3, 2026)",
+          "citation": "42 CFR 435.554(b) and (c)",
           "role": "implements",
-          "url": "https://www.ecfr.gov/current/title-42/section-435.554",
-          "quote": "Dependent child means a child 13 years of age or under who relies on another individual for care.",
-          "quote_sha256": "aa5ba1baea6b5570c6cdf4dc28f8d1bc1763951405b7aba02c1979bb8deab26a"
+          "url": "https://www.ecfr.gov/current/title-42/section-435.554"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: reviewed against 42 U.S.C. 1396a(xx)(9) and 42 CFR 435.554 (2026-12-21)",
+        "verified_by": "Graham O'Neill: reviewed against 42 U.S.C. 1396a(xx)(9)(A)(ii), 42 CFR 435.554, and 42 CFR 435.552 (2026-12-21)",
         "verified_at": "2026-12-21"
       },
       "change": {
         "by": "Graham O'Neill",
         "at": "2026-12-21",
-        "reason": "Corrected inverted Z3 implication logic, wired DC caregiver child age parameter (13) using existing Medicaid facts, removed full_time_student from exemptions (half-time education is a compliance activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552), aligned effective date to 2027-01-01, and updated statutory citations to P.L. 119-21 sec. 71119 / 42 U.S.C. 1396a(xx)(9) / 42 CFR 435.554."
+        "reason": "Corrected inverted Z3 implication logic by delegating to the existing federal specified-exclusion rule, which applies the complete federal caregiver definitions rather than inferring caregiver status from primary-care responsibility alone. Removed full_time_student as an exemption because education is a qualifying activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552. Aligned the effective date to 2027-01-01 and cited P.L. 119-21 sec. 71119 / 42 U.S.C. 1396a(xx)(9) / 42 CFR 435.554."
       },
-      "title": "DC Medicaid community engagement exemptions: pregnancy, verified disability, primary caregiver of a dependent child aged 13 or under, or medically frail certification",
-      "notes": "Decides whether an individual qualifies for these core DC Medicaid community engagement exemptions starting January 1, 2027 (matching ontology.dc-medicaid-work-req-4001). References drive.parameters-json.medicaid-community-engagement-caregiver-child-age.dc (13 years of age or under per 42 CFR 435.554). At least half-time educational enrollment is a qualifying community engagement activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552 rather than a categorical exclusion. For all ten federal specified excluded groups under 42 CFR 435.554(c), see medicaid-community-engagement-specified-excluded-individual."
+      "title": "DC Medicaid community engagement does not apply to a federally specified excluded individual",
+      "notes": "Starting January 1, 2027, delegates to medicaid-community-engagement-specified-excluded-individual for all ten groups in 42 CFR 435.554(c), including the statutory parent, guardian, caretaker-relative, and family-caregiver exclusions. This reuses the existing isParentGuardianCaretakerOrFamilyCaregiverExcluded fact, whose caller must apply the complete federal definitions, including the child age limit of 13 years and under. The DC caregiver-child-age parameter remains available to consumers that need the numeric boundary; this rule does not approximate the legal caregiver categories from child age and primary-care responsibility alone. At least half-time education counts as a qualifying activity, not an exclusion, under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552."
     }
   ],
   "tests": [
     {
-      "name": "Non-exempt adult with no qualifying condition",
+      "name": "Person in none of the federal exclusion groups",
       "on": "2027-01-01",
       "facts": {
-        "child_age": 14,
-        "disability_verified": false,
-        "is_pregnant": false,
-        "medically_frail": false,
-        "x_has_primary_responsibility_for_child_care": false
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false
       },
       "expect": false
     },
     {
-      "name": "Pregnant individual is exempt",
+      "name": "A caregiver already qualified under the federal definition is excluded",
       "on": "2027-01-01",
       "facts": {
-        "child_age": 16,
-        "disability_verified": false,
-        "is_pregnant": true,
-        "medically_frail": false,
-        "x_has_primary_responsibility_for_child_care": false
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": true,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false
       },
       "expect": true
     },
     {
-      "name": "Individual with verified disability is exempt",
+      "name": "Pregnant individual is excluded",
       "on": "2027-01-01",
       "facts": {
-        "child_age": 16,
-        "disability_verified": true,
-        "is_pregnant": false,
-        "medically_frail": false,
-        "x_has_primary_responsibility_for_child_care": false
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": true,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false
       },
       "expect": true
     },
     {
-      "name": "Medically frail individual is exempt",
+      "name": "Full-time student alone is not a categorical exclusion",
       "on": "2027-01-01",
       "facts": {
-        "child_age": 16,
-        "disability_verified": false,
-        "is_pregnant": false,
-        "medically_frail": true,
-        "x_has_primary_responsibility_for_child_care": false
-      },
-      "expect": true
-    },
-    {
-      "name": "Primary caregiver of a 13-year-old dependent child is exempt (age boundary inclusive)",
-      "on": "2027-01-01",
-      "facts": {
-        "child_age": 13,
-        "disability_verified": false,
-        "is_pregnant": false,
-        "medically_frail": false,
-        "x_has_primary_responsibility_for_child_care": true
-      },
-      "expect": true
-    },
-    {
-      "name": "Primary caregiver of a 14-year-old child is not exempt under the age-13 boundary",
-      "on": "2027-01-01",
-      "facts": {
-        "child_age": 14,
-        "disability_verified": false,
-        "is_pregnant": false,
-        "medically_frail": false,
-        "x_has_primary_responsibility_for_child_care": true
-      },
-      "expect": false
-    },
-    {
-      "name": "Adult without primary child-care responsibility is not exempt even when a 10-year-old child is present",
-      "on": "2027-01-01",
-      "facts": {
-        "child_age": 10,
-        "disability_verified": false,
-        "is_pregnant": false,
-        "medically_frail": false,
-        "x_has_primary_responsibility_for_child_care": false
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false,
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false,
+        "full_time_student": true
       },
       "expect": false
     }
