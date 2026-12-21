@@ -355,6 +355,47 @@ test('neurosymbolic Z3 runtime verifies a real repository rule end-to-end', () =
   assert.equal(res.solver.uniqueness, 'unsat');
 });
 
+test('federal and state Medicaid exclusion rules return exclusions without reversing eligibility', () => {
+  const book = new RuleBook(readRuleFiles().map((f) => f.rule));
+  const ids = [
+    'fr-fed-medicaid-work-req-exemption-4001',
+    'ontology.ca-medicaid-work-req-exemption-4001',
+    'ontology.in-medicaid-work-req-exemption-4001',
+    'ontology.md-medicaid-work-req-exemption-4001',
+    'ontology.mi-medicaid-work-req-exemption-4001',
+    'ontology.nm-medicaid-work-req-exemption-4001',
+    'ontology.pa-medicaid-work-req-exemption-4001',
+    'ontology.ut-medicaid-work-req-exemption-4001',
+    'ontology.va-medicaid-work-req-exemption-4001',
+  ];
+  const noExclusions = {
+    formerFosterCareGroup: false,
+    meetsIndianDefinition: false,
+    isParentGuardianCaretakerOrFamilyCaregiverExcluded: false,
+    isVeteranRated100PercentTotal: false,
+    compliantWithSection407Requirements: false,
+    inSnapHouseholdNotExemptFromWorkRequirement: false,
+    inDrugOrAlcoholTreatmentProgram: false,
+    isInmateOfPublicInstitution: false,
+    isPregnantOrPostpartum: false,
+    isBlindOrDisabled: false,
+    hasSubstanceUseDisorder: false,
+    inStableRecoveryFiveYearsOrMore: false,
+    hasDisablingMentalDisorder: false,
+    hasAdlImpairingDisability: false,
+    hasSeriousOrComplexMedicalCondition: false,
+    conditionSignificantlyImpairsCommunityEngagement: false,
+  };
+  for (const id of ids) {
+    assert.equal(book.value(id, { ...noExclusions, full_time_student: true }, '2027-01-01'), false, `${id}: education alone is not a categorical exclusion`);
+    assert.equal(
+      book.value(id, { ...noExclusions, isParentGuardianCaretakerOrFamilyCaregiverExcluded: true }, '2027-01-01'),
+      true,
+      `${id}: a caregiver already classified under the federal definition is excluded`,
+    );
+  }
+});
+
 test('typed { value, unit, period } facts succeed on real SNAP, Medicaid, WIC, LIHEAP, and tax rules and fail closed on conflicts', () => {
   const book = new RuleBook(readRuleFiles().map((f) => f.rule));
   const day = '2026-03-01';

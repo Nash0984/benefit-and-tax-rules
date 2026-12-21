@@ -349,6 +349,52 @@ test('published Worker capability reason codes match the OpenAPI contract', asyn
   assert.deepEqual([...new Set(observed)].sort(), [...documentedCodes].sort());
 });
 
+test('http api worker applies federal Medicaid exclusions to the federal and eight state rules', async () => {
+  const ids = [
+    'fr-fed-medicaid-work-req-exemption-4001',
+    'ontology.ca-medicaid-work-req-exemption-4001',
+    'ontology.in-medicaid-work-req-exemption-4001',
+    'ontology.md-medicaid-work-req-exemption-4001',
+    'ontology.mi-medicaid-work-req-exemption-4001',
+    'ontology.nm-medicaid-work-req-exemption-4001',
+    'ontology.pa-medicaid-work-req-exemption-4001',
+    'ontology.ut-medicaid-work-req-exemption-4001',
+    'ontology.va-medicaid-work-req-exemption-4001',
+  ];
+  const noExclusions = {
+    formerFosterCareGroup: false,
+    meetsIndianDefinition: false,
+    isParentGuardianCaretakerOrFamilyCaregiverExcluded: false,
+    isVeteranRated100PercentTotal: false,
+    compliantWithSection407Requirements: false,
+    inSnapHouseholdNotExemptFromWorkRequirement: false,
+    inDrugOrAlcoholTreatmentProgram: false,
+    isInmateOfPublicInstitution: false,
+    isPregnantOrPostpartum: false,
+    isBlindOrDisabled: false,
+    hasSubstanceUseDisorder: false,
+    inStableRecoveryFiveYearsOrMore: false,
+    hasDisablingMentalDisorder: false,
+    hasAdlImpairingDisability: false,
+    hasSeriousOrComplexMedicalCondition: false,
+    conditionSignificantlyImpairsCommunityEngagement: false,
+  };
+  for (const id of ids) {
+    for (const [facts, expected] of [
+      [{ ...noExclusions, full_time_student: true }, false],
+      [{ ...noExclusions, isParentGuardianCaretakerOrFamilyCaregiverExcluded: true }, true],
+    ]) {
+      const response = await api.answer(new Request(`https://rules.example/v1/rules/${id}/evaluate`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ facts, on: '2027-01-01' }),
+      }));
+      assert.equal(response.status, 200, `${id}: ${JSON.stringify(await response.clone().json())}`);
+      assert.equal((await response.json()).value, expected, `${id} with ${JSON.stringify(facts)}`);
+    }
+  }
+});
+
 test('http api worker: a pack holds the roots and every rule they read, each with a SHA-256 the manifest lists', async () => {
   const roots = ['snap.allotment', CONST];
   const { status, headers, body } = await read(`/v1/releases/${NEWER}/pack?roots=${roots.join(',')}&prefixes=medicaid.magi-income-standards.`);

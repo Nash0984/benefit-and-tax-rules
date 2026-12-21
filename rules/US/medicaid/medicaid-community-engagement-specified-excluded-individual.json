@@ -2,8 +2,8 @@
   "format": "rule-record/1",
   "id": "medicaid-community-engagement-specified-excluded-individual",
   "title": "Medicaid community engagement: specified excluded individuals",
-  "description": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum.",
-  "statement": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum.",
+  "description": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, a qualifying parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum. The dependent-child caregiver exclusion applies to a child 13 years of age or under.",
+  "statement": "A person is a specified excluded individual, and community engagement is not a condition of eligibility, if the person is in one of ten groups: former foster care, Indian, a qualifying parent or caregiver, veteran rated 100 percent, medically frail, compliant with section 407 requirements, in a SNAP household not exempt from its work requirement, in a drug or alcohol treatment program, an inmate of a public institution, or pregnant or postpartum. The dependent-child caregiver exclusion applies to a child 13 years of age or under.",
   "program": "medicaid",
   "agency": "HHS Centers for Medicare and Medicaid Services",
   "jurisdiction": "US",
@@ -132,6 +132,16 @@
           "retrieved_at": "2026-12-11",
           "document_sha256": "5ec77b48ae1373f15bd9b02ca9a4d428f07bee842aadc48447f2f7f711ec956c",
           "role_note": "A person in a listed group is not an applicable individual, and community engagement is not a condition of eligibility."
+        },
+        {
+          "citation": "42 CFR 435.554(a), definition of dependent child",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+          "locator": "42 CFR 435.554(a)",
+          "quote": "Dependent child means a child 13 years of age or under who relies on another individual for care.",
+          "document_type": "Regulation",
+          "retrieved_at": "2026-12-21",
+          "role_note": "Defines the child-age boundary used by the parent and caregiver exclusion fact."
         },
         {
           "citation": "42 CFR 435.554 (eCFR, up to date as of 2026-12-02), 42 CFR 435.554(c)(5)",
@@ -307,6 +317,29 @@
         "formerFosterCareGroup": false,
         "meetsIndianDefinition": false,
         "isParentGuardianCaretakerOrFamilyCaregiverExcluded": false,
+        "isVeteranRated100PercentTotal": false,
+        "compliantWithSection407Requirements": false,
+        "inSnapHouseholdNotExemptFromWorkRequirement": false,
+        "inDrugOrAlcoholTreatmentProgram": false,
+        "isInmateOfPublicInstitution": false,
+        "isPregnantOrPostpartum": false
+      },
+      "expect": true
+    },
+    {
+      "name": "A parent or caregiver of a dependent child 13 or under is excluded",
+      "on": "2026-12-11",
+      "facts": {
+        "isBlindOrDisabled": false,
+        "hasSubstanceUseDisorder": false,
+        "inStableRecoveryFiveYearsOrMore": false,
+        "hasDisablingMentalDisorder": false,
+        "hasAdlImpairingDisability": false,
+        "hasSeriousOrComplexMedicalCondition": false,
+        "conditionSignificantlyImpairsCommunityEngagement": false,
+        "formerFosterCareGroup": false,
+        "meetsIndianDefinition": false,
+        "isParentGuardianCaretakerOrFamilyCaregiverExcluded": true,
         "isVeteranRated100PercentTotal": false,
         "compliantWithSection407Requirements": false,
         "inSnapHouseholdNotExemptFromWorkRequirement": false,
