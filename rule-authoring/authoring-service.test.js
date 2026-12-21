@@ -445,3 +445,358 @@ test('Postgres authoring store persists proposals and serialized hash-chained au
   assert.equal(audit.integrity.valid, true);
   assert.equal(audit.integrity.count, 3);
 });
+
+test('SECURITY: createProposal rejects caller-controlled two_level policy for new rules requiring three_level approval', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Attempt to create a new rule with two_level policy (should require three_level)
+    await assert.rejects(
+      () => authoring.createProposal({
+        changeType: 'create',
+        approvalPolicy: 'two_level', // Attacker tries to bypass Level 2 review
+        ruleId: 'snap.caregiver-exemption.bypass-test',
+        program: 'snap',
+        jurisdiction: 'US',
+        kind: 'test',
+        unit: 'bool',
+        period: 'month',
+        title: 'Caregiver exemption test',
+        statement: 'Test rule with logic requiring three-level approval.',
+        rationale: 'Attempting to bypass Level 2 review.',
+        effectiveFrom: '2027-01-01',
+        legalBasis: [{ citation: '7 CFR 273.24', role: 'sets' }],
+        decisionTable: {
+          defaultOutcome: false,
+          rows: [
+            { priority: 10, conditions: [{ fact: 'hasChild', op: 'eq', value: true }], outcome: true },
+          ],
+        },
+        workedExamples: [
+          { name: 'Has child', on: '2027-01-15', facts: { hasChild: true }, expect: true },
+        ],
+        author: AUTHOR,
+      }),
+      (err) => {
+        return err.code === 'bad_proposal' 
+          && err.status === 400 
+          && err.message.includes('three-level approval policy')
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Server must reject two_level policy for new rules with logic',
+    );
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal rejects caller-controlled two_level policy for logic-bearing amendments', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Attempt to amend an existing rule (snap.exp.issue-days) with logic using two_level policy
+    // This should be rejected because adding logic requires three_level approval
+    await assert.rejects(
+      () => authoring.createProposal({
+        changeType: 'amend',
+        approvalPolicy: 'two_level', // Attacker tries to bypass Level 2 review
+        ruleId: 'snap.exp.issue-days', // Existing rule in the repository
+        effectiveFrom: '2027-01-01',
+        logic: {
+          op: 'gte',
+          args: [{ fact: 'daysAfterFiling' }, 7], // Logic-bearing amendment
+        },
+        rationale: 'Attempting to bypass Level 2 review for logic change.',
+        legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+        workedExamples: [
+          { name: 'Seven days', on: '2027-01-15', facts: { daysAfterFiling: 7 }, expect: true },
+        ],
+        author: AUTHOR,
+      }),
+      (err) => {
+        return err.code === 'bad_proposal' 
+          && err.status === 400 
+          && err.message.includes('three-level approval policy')
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Server must reject two_level policy for logic-bearing amendments',
+    );
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal allows two_level policy only for simple parameter amendments without logic', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Simple parameter amendment (no logic) should allow two_level policy
+    const created = await authoring.createProposal({
+      changeType: 'amend',
+      approvalPolicy: 'two_level', // This is allowed for simple parameter changes
+      ruleId: 'snap.exp.issue-days',
+      effectiveFrom: '2027-01-01',
+      value: 5, // Simple value change, no logic
+      rationale: 'Simple parameter update allowed with two-level approval.',
+      legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+      workedExamples: [
+        { name: 'Expedited issuance on 2027-01-15', on: '2027-01-15', facts: {}, expect: 5 },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.proposal.approvalPolicy, 'two_level', 'Simple parameter amendments may use two_level policy');
+    assert.equal(created.validation.passed, true);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: three_level proposals cannot be approved from in_review status, enforcing Level 2 review', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Create a new rule that requires three_level approval
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level',
+      ruleId: 'snap.test-rule.security',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Security test rule',
+      statement: 'Test rule for security validation.',
+      rationale: 'Testing three-level enforcement.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'eligible', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Eligible case', on: '2027-01-15', facts: { eligible: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+
+    // Level 3 Director attempts to approve directly from in_review, bypassing Level 2 review
+    await assert.rejects(
+      () => authoring.decideProposal(created.proposal.id, { actor: DIRECTOR, decision: 'approve' }),
+      (err) => {
+        return err.code === 'invalid_transition' 
+          && err.status === 409 
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Three-level proposals must not be approvable from in_review status',
+    );
+
+    // Verify the proposal is still in_review
+    const proposals = await authoring.listProposals();
+    const proposal = proposals.find(p => p.id === created.proposal.id);
+    assert.equal(proposal.status, 'in_review', 'Proposal remains in_review after rejected approval attempt');
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: Level 4 Platform Owner also cannot bypass Level 2 review for three_level proposals', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level',
+      ruleId: 'snap.test-rule.owner-bypass',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Owner bypass test',
+      statement: 'Test that even Platform Owner cannot bypass Level 2 review.',
+      rationale: 'Testing Level 4 enforcement.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+
+    // Even Level 4 Platform Owner cannot approve from in_review for three_level policy
+    await assert.rejects(
+      () => authoring.decideProposal(created.proposal.id, { actor: OWNER, decision: 'approve' }),
+      (err) => {
+        return err.code === 'invalid_transition' 
+          && err.status === 409 
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Even Platform Owner (Level 4) cannot bypass Level 2 review',
+    );
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal accepts explicit three_level policy when three_level is required', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Explicitly requesting three_level when three_level is required should succeed
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level', // Explicitly requesting the required policy
+      ruleId: 'snap.test-rule.explicit-three',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Explicit three-level test',
+      statement: 'Test that explicit three_level is accepted.',
+      rationale: 'Testing explicit policy acceptance.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.proposal.approvalPolicy, 'three_level');
+    assert.equal(created.validation.passed, true);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal defaults to three_level when no policy specified for new rules', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Omit approvalPolicy entirely - should default to three_level for new rules
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      // approvalPolicy omitted
+      ruleId: 'snap.test-rule.default-policy',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Default policy test',
+      statement: 'Test that new rules default to three_level.',
+      rationale: 'Testing default policy.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.proposal.approvalPolicy, 'three_level', 'New rules default to three_level policy');
+    assert.equal(created.validation.passed, true);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: HTTP endpoint preserves server-enforced approval policy despite client manipulation', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  const authorToken = 'author-token-security-test';
+  const directorToken = 'director-token-security-test';
+
+  const server = createApi(service, {
+    authoringStorageDir: ws.storageDir,
+    authoringTokens: {
+      [authorToken]: AUTHOR,
+      [directorToken]: DIRECTOR,
+    },
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // Client attempts to create a new rule with two_level policy via HTTP
+    const createRes = await fetch(`${base}/v1/authoring/proposals`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authorToken}` },
+      body: JSON.stringify({
+        changeType: 'create',
+        approvalPolicy: 'two_level', // Client tries to bypass Level 2 review
+        ruleId: 'snap.http-bypass-test',
+        program: 'snap',
+        jurisdiction: 'US',
+        kind: 'test',
+        unit: 'bool',
+        period: 'month',
+        title: 'HTTP bypass test',
+        statement: 'Test HTTP endpoint enforcement.',
+        rationale: 'Testing HTTP security.',
+        effectiveFrom: '2027-01-01',
+        legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+        decisionTable: {
+          defaultOutcome: false,
+          rows: [
+            { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+          ],
+        },
+        workedExamples: [
+          { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+        ],
+      }),
+    });
+
+    assert.equal(createRes.status, 400, 'HTTP endpoint rejects two_level policy for new rules');
+    const error = await createRes.json();
+    assert.equal(error.error.code, 'bad_proposal');
+    assert.match(error.error.message, /three-level approval policy/);
+    assert.match(error.error.message, /Level 2 Policy & Legal Review/);
+  } finally {
+    server.close();
+    ws.cleanup();
+  }
+});
