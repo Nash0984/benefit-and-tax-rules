@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.ca_medicaid_work_req_4001"
   ],
-  "title": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.",
-  "statement": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.",
+  "title": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
+  "statement": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
   "program": "medicaid",
   "jurisdiction": "CA",
   "kind": "test",
@@ -33,7 +33,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-01-01"
       },
       "status": "active",
       "logic": {
@@ -93,21 +93,53 @@
       },
       "legal_basis": [
         {
-          "citation": "CA W&IC Sec. 14005 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1 as amended; P.L. 119-21 Sec.4001",
+          "citation": "Social Security Act §1902(xx)(1), added by Pub. L. 119-21 §71119; 91 Fed. Reg. 33348, 33351 (June 3, 2026)",
           "role": "sets",
-          "url": "https://uscode.house.gov/us/usc/t42/s1396a"
+          "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+          "quote": "States that provide Medicaid coverage to applicable individuals as defined in section 1902(xx) of the Act generally must comply with the community engagement requirement no later than January 1, 2027; States may implement the community engagement requirement earlier, provided that certain conditions are met."
+        },
+        {
+          "citation": "California H.R.1 Implementation Plan, California Department of Health Care Services (Jan. 29, 2026)",
+          "role": "implements",
+          "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+          "quote": "The effective date for California's implementation of Medicaid work or community engagement requirements is January 1, 2027."
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Federal Register and California DHCS implementation plan reviewed",
+        "verified_at": "2026-12-21"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-21",
+        "reason": "Corrected the unsupported imported date to the January 1, 2027 federal default, confirmed by California DHCS's implementation plan."
       },
-      "title": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.",
-      "notes": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001. State-only undocumented adult coverage is not subject to the federal work requirement. Decides: medicaid_ca_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Requirement starts no later than the first quarter after Dec 31, 2026 (Jan 1, 2027) unless the State elects earlier; row effective.from is 2025-10-01. 80 hours (1396a(xx)(2)) and ages 19-64 match.. Quote: \"Except as provided in paragraph (11), beginning not later than the first day of the first quarter that begins after December 31, 2026, or, at the option of the State under a waiver or demonstration project under section 1315 of this title or the State plan, such earlier date as the State may specify\" (https://uscode.house.gov/us/usc/t42/s1396a). Value left as loaded until Graham decides."
+      "title": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
+      "notes": "California Medi-Cal federally-funded adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 §71119. State-only undocumented adult coverage is not subject to the federal work requirement. Decides: medicaid_ca_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. California DHCS's January 29, 2026 implementation plan confirms January 1, 2027, the federal default. The federal provision is Social Security Act §1902(xx), 42 U.S.C. §1396a(xx), added by Pub. L. 119-21 §71119."
+    }
+  ],
+  "tests": [
+    {
+      "name": "California work requirement applies on its first effective day",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "federally_funded": true,
+        "medicaid_ca_work_req_exempt": false,
+        "work_hours_monthly": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "California work requirement is met with 80 hours on its first effective day",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "federally_funded": true,
+        "medicaid_ca_work_req_exempt": false,
+        "work_hours_monthly": 80
+      },
+      "expect": true
     }
   ],
   "origin": [

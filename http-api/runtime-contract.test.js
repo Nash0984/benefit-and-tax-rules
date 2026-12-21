@@ -23,6 +23,78 @@ const FACTS = {
   hasMedicalPersonnelStatementOfUnfitness: false,
 };
 
+test('runtime contract: Medicaid work requirements activate on January 1, 2027 across rules and the Worker', async () => {
+  const cases = [
+    ['ontology.ca-medicaid-work-req-4001', {
+      age: 30, federally_funded: true, medicaid_ca_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.in-medicaid-work-req-4001', {
+      age: 30, medicaid_in_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.md-medicaid-work-req-4001', {
+      age: 30, medicaidWorkRequirementEnabled: true, medicaid_md_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.mi-medicaid-work-req-4001', {
+      age: 30, medicaid_mi_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.nm-medicaid-work-req-4001', {
+      age: 30, medicaid_nm_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.pa-medicaid-work-req-4001', {
+      age: 30, medicaid_pa_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.ut-medicaid-work-req-4001', {
+      age: 30, medicaid_ut_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+    ['ontology.va-medicaid-work-req-4001', {
+      age: 30, medicaid_va_work_req_exempt: false, work_hours_monthly: 0,
+    }],
+  ];
+  const release = buildRelease({ commit: '3'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+
+  for (const [id, facts] of cases) {
+    assert.throws(
+      () => service.evaluateRule({ id, facts, on: '2026-12-31' }),
+      (error) => error instanceof Error && /has no version in force on 2026-12-31/u.test(error.message),
+      `${id} must not apply on December 31, 2026`,
+    );
+    assert.equal(service.evaluateRule({ id, facts, on: '2027-01-01' }).value, false, `${id} starts January 1`);
+    assert.equal(service.evaluateRule({
+      id, facts: { ...facts, work_hours_monthly: 80 }, on: '2027-01-01',
+    }).value, true, `${id} accepts 80 hours on January 1`);
+
+    const before = await worker.answer(new Request(`https://worker.test/v1/rules/${id}?on=2026-12-31`));
+    assert.equal(before.status, 200, `${id}: Worker serves rule history before the effective date`);
+    assert.equal((await before.json()).inForceVersion, null, `${id}: Worker reports no active version on December 31`);
+    const beforeEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts, on: '2026-12-31' }),
+    }));
+    assert.equal(beforeEvaluation.status, 422, `${id}: Worker refuses evaluation before the effective date`);
+    const firstDay = await worker.answer(new Request(`https://worker.test/v1/rules/${id}?on=2027-01-01`));
+    assert.equal(firstDay.status, 200, `${id}: Worker serves the first effective day`);
+    const firstDayBody = await firstDay.json();
+    assert.equal(firstDayBody.inForceVersion, 0);
+    assert.equal(firstDayBody.rule.versions[firstDayBody.inForceVersion].effective.from, '2027-01-01');
+    const firstDayEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts, on: '2027-01-01' }),
+    }));
+    assert.equal(firstDayEvaluation.status, 200, `${id}: Worker evaluates on the first effective day`);
+    assert.equal((await firstDayEvaluation.json()).value, false);
+    const qualifyingEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: { ...facts, work_hours_monthly: 80 }, on: '2027-01-01' }),
+    }));
+    assert.equal(qualifyingEvaluation.status, 200);
+    assert.equal((await qualifyingEvaluation.json()).value, true);
+  }
+});
+
 test('runtime contract: optional verification is absent by default and reports unresolved outcomes without implying success', () => {
   const ordinary = service.evaluateRule({ id: RULE_ID, facts: FACTS, on: DAY });
   assert.equal(Object.hasOwn(ordinary, 'verification'), false);
