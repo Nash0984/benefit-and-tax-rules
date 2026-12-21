@@ -24,10 +24,6 @@
     {
       "fact": "magi_income",
       "unit": "cents"
-    },
-    {
-      "fact": "medicaid_de_pregnant_eligible",
-      "unit": "bool"
     }
   ],
   "versions": [
@@ -38,46 +34,33 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "or",
+          "op": "and",
           "args": [
             {
-              "op": "not",
+              "op": "le",
               "args": [
                 {
-                  "op": "and",
+                  "op": "mul",
                   "args": [
                     {
-                      "op": "le",
-                      "args": [
-                        {
-                          "op": "mul",
-                          "args": [
-                            {
-                              "fact": "magi_income"
-                            },
-                            100
-                          ]
-                        },
-                        {
-                          "op": "mul",
-                          "args": [
-                            {
-                              "fact": "federal_poverty_level"
-                            },
-                            212
-                          ]
-                        }
-                      ]
+                      "fact": "magi_income"
                     },
+                    100
+                  ]
+                },
+                {
+                  "op": "mul",
+                  "args": [
                     {
-                      "fact": "is_pregnant"
-                    }
+                      "fact": "federal_poverty_level"
+                    },
+                    212
                   ]
                 }
               ]
             },
             {
-              "fact": "medicaid_de_pregnant_eligible"
+              "fact": "is_pregnant"
             }
           ]
         }
