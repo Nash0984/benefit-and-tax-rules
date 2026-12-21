@@ -16,6 +16,11 @@ const TEST_RULE_ID = 'snap-abawd-medically-unfit-exception';
 const TEST_FACTS = { receivesDisabilityBenefits: true, obviouslyUnfitPerStateAgency: false, hasMedicalPersonnelStatementOfUnfitness: false };
 const TEST_DAY = '2026-12-11';
 
+function firstAttestedQuote() {
+  const legalBasis = service.getRule({ id: TEST_RULE_ID, on: TEST_DAY }).rule.versions[0].legal_basis ?? [];
+  return legalBasis.find((source) => source.quotes?.length > 0)?.quotes[0] ?? null;
+}
+
 test('verify-explanation: rejects caller-supplied verification object', () => {
   // The pentest finding showed that callers could supply a forged verification object
   // with arbitrary proofVerified, uniqueness, and jsAgreement flags.
@@ -114,17 +119,7 @@ test('verify-explanation: server recomputes rule and validates properly', async 
   // the explanation against the actual Z3 result.
   
   // First, get a real rule result to understand what quotes are available
-  const ruleData = service.getRule({ id: TEST_RULE_ID, on: TEST_DAY });
-  const legalBasis = ruleData.rule.versions[0].legal_basis || [];
-  
-  // Find a quote we can use (if any exist)
-  let testQuote = null;
-  for (const source of legalBasis) {
-    if (source.quotes && source.quotes.length > 0) {
-      testQuote = source.quotes[0];
-      break;
-    }
-  }
+  const testQuote = firstAttestedQuote();
 
   // If we have a quote, test with it; otherwise test with empty excerpts
   if (testQuote) {
@@ -180,16 +175,7 @@ test('verify-explanation: rejects unattested quote excerpts', async () => {
 
 test('verify-explanation: validates explanation contains quoted excerpts', async () => {
   // Even if a quote is attested, it must appear in the explanation text
-  const ruleData = service.getRule({ id: TEST_RULE_ID, on: TEST_DAY });
-  const legalBasis = ruleData.rule.versions[0].legal_basis || [];
-  
-  let testQuote = null;
-  for (const source of legalBasis) {
-    if (source.quotes && source.quotes.length > 0) {
-      testQuote = source.quotes[0];
-      break;
-    }
-  }
+  const testQuote = firstAttestedQuote();
 
   if (testQuote) {
     // Provide an attested quote but don't include it in the explanation
