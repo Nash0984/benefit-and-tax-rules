@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1498,
+  "count": 1497,
   "facts": [
     {
       "id": "a_allot",
@@ -626,7 +626,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 10
+      "ruleCount": 9
     },
     {
       "id": "caretaker_included_in_unit",
@@ -1090,7 +1090,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "computedEitcCents",
@@ -1106,7 +1106,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "conditionsListIsAuditableAndConsistent",
@@ -1482,7 +1482,7 @@
         "medicaid",
         "snap"
       ],
-      "ruleCount": 11
+      "ruleCount": 10
     },
     {
       "id": "discrepancyCents",
@@ -2064,7 +2064,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "former_foster_care",
@@ -2313,7 +2313,7 @@
         "medicaid",
         "tax-credits"
       ],
-      "ruleCount": 12
+      "ruleCount": 11
     },
     {
       "id": "fvoWaiverActive",
@@ -2460,7 +2460,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "hasCertifiedDisability",
@@ -2476,7 +2476,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "hasInfant",
@@ -2508,7 +2508,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "hasSubstanceUseDisorder",
@@ -2516,7 +2516,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "hasWaterSewerAccount",
@@ -3140,7 +3140,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "inEtProgram",
@@ -3156,7 +3156,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "inStableRecoveryFiveYearsOrMore",
@@ -3164,7 +3164,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "in_approved_training",
@@ -3502,7 +3502,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "isBreastfeeding",
@@ -3544,7 +3544,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "isOwnerOccupied",
@@ -3570,7 +3570,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "isPhiladelphiaResident",
@@ -3596,7 +3596,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "isVeteranRated100PercentTotal",
@@ -3604,7 +3604,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "is_abawd",
@@ -3674,7 +3674,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 74
+      "ruleCount": 73
     },
     {
       "id": "is_primary_residence",
@@ -5152,7 +5152,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_de_adult_eligible",
@@ -5164,14 +5164,6 @@
     },
     {
       "id": "medicaid_de_children_eligible",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "medicaid_de_pregnant_eligible",
       "unit": "bool",
       "programs": [
         "medicaid"
@@ -5993,7 +5985,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 10
+      "ruleCount": 9
     },
     {
       "id": "medically_needy_income_level",
@@ -6025,7 +6017,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "meets_relationship_test",
