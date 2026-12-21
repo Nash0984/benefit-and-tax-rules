@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1498,
+  "count": 1497,
   "facts": [
     {
       "id": "a_allot",
@@ -621,20 +621,12 @@
       "ruleCount": 1
     },
     {
-      "id": "caretaker_child_6_to_13",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "caretaker_child_under_6",
       "unit": "bool",
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 10
+      "ruleCount": 9
     },
     {
       "id": "caretaker_included_in_unit",
@@ -744,7 +736,7 @@
         "tax-credits",
         "wic"
       ],
-      "ruleCount": 10
+      "ruleCount": 11
     },
     {
       "id": "child_certified_for_free_or_reduced_price_meals",
@@ -2321,7 +2313,7 @@
         "medicaid",
         "tax-credits"
       ],
-      "ruleCount": 12
+      "ruleCount": 11
     },
     {
       "id": "fvoWaiverActive",
@@ -5160,7 +5152,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_de_adult_eligible",
@@ -5172,14 +5164,6 @@
     },
     {
       "id": "medicaid_de_children_eligible",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "medicaid_de_pregnant_eligible",
       "unit": "bool",
       "programs": [
         "medicaid"
@@ -11926,7 +11910,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "x_is_breastfeeding",

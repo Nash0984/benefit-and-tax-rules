@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.dc_medicaid_work_req_exemption_4001"
   ],
-  "title": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
-  "statement": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
+  "title": "DC Medicaid community engagement exemptions: pregnancy, verified disability, primary caregiver of a dependent child aged 13 or under, or medically frail certification",
+  "statement": "DC Medicaid community engagement exemptions: pregnancy, verified disability, primary caregiver of a dependent child aged 13 or under, or medically frail certification",
   "program": "medicaid",
   "jurisdiction": "DC",
   "kind": "test",
@@ -14,19 +14,11 @@
   "period": "none",
   "inputs": [
     {
-      "fact": "caretaker_child_6_to_13",
-      "unit": "bool"
-    },
-    {
-      "fact": "caretaker_child_under_6",
-      "unit": "bool"
+      "fact": "child_age",
+      "unit": "count"
     },
     {
       "fact": "disability_verified",
-      "unit": "bool"
-    },
-    {
-      "fact": "full_time_student",
       "unit": "bool"
     },
     {
@@ -34,18 +26,18 @@
       "unit": "bool"
     },
     {
-      "fact": "medicaid_dc_work_req_exempt",
+      "fact": "medically_frail",
       "unit": "bool"
     },
     {
-      "fact": "medically_frail",
+      "fact": "x_has_primary_responsibility_for_child_care",
       "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2027-01-01"
       },
       "status": "active",
       "logic": {
@@ -59,40 +51,141 @@
               "fact": "disability_verified"
             },
             {
-              "fact": "full_time_student"
-            },
-            {
-              "fact": "caretaker_child_under_6"
-            },
-            {
-              "fact": "caretaker_child_6_to_13"
+              "op": "and",
+              "args": [
+                {
+                  "fact": "x_has_primary_responsibility_for_child_care"
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "fact": "child_age"
+                    },
+                    {
+                      "ref": "drive.parameters-json.medicaid-community-engagement-caregiver-child-age.dc"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "fact": "medically_frail"
-            },
-            {
-              "fact": "medicaid_dc_work_req_exempt"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 9033 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1(b) as amended; 42 CFR 440.315",
+          "citation": "42 U.S.C. 1396a(xx)(9)(A)(ii)(III) (added by P.L. 119-21 sec. 71119)",
           "role": "sets",
           "url": "https://uscode.house.gov/us/usc/t42/s1396a"
+        },
+        {
+          "citation": "42 CFR 435.554 (CMS interim final rule, 91 FR 33348, 33366, June 3, 2026)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.554",
+          "quote": "Dependent child means a child 13 years of age or under who relies on another individual for care.",
+          "quote_sha256": "aa5ba1baea6b5570c6cdf4dc28f8d1bc1763951405b7aba02c1979bb8deab26a"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Graham O'Neill: reviewed against 42 U.S.C. 1396a(xx)(9) and 42 CFR 435.554 (2026-12-21)",
+        "verified_at": "2026-12-21"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Graham O'Neill",
+        "at": "2026-12-21",
+        "reason": "Corrected inverted Z3 implication logic, wired DC caregiver child age parameter (13) using existing Medicaid facts, removed full_time_student from exemptions (half-time education is a compliance activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552), aligned effective date to 2027-01-01, and updated statutory citations to P.L. 119-21 sec. 71119 / 42 U.S.C. 1396a(xx)(9) / 42 CFR 435.554."
       },
-      "title": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification",
-      "notes": "DC Medicaid work requirement exemptions: pregnancy, verified disability, full-time student, primary caretaker of child under 6, or medically frail certification Decides: medicaid_dc_work_req_exempt. Modality: permission; domain: eligibility. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows. Proof task, 2026-12-06: the source differs. Source: Parent or caretaker exclusion covers a dependent child 13 and under (or a disabled individual), not under 6; half-time school enrollment counts as meeting the requirement, not an exemption.. Quote: \"(III) who is the parent, guardian, caretaker relative, or family caregiver (as defined in section 2 of the RAISE Family Caregivers Act) of a dependent child 13 years of age and under or a disabled individual;\" (https://uscode.house.gov/us/usc/t42/s1396a). Value left as loaded until Graham decides."
+      "title": "DC Medicaid community engagement exemptions: pregnancy, verified disability, primary caregiver of a dependent child aged 13 or under, or medically frail certification",
+      "notes": "Decides whether an individual qualifies for these core DC Medicaid community engagement exemptions starting January 1, 2027 (matching ontology.dc-medicaid-work-req-4001). References drive.parameters-json.medicaid-community-engagement-caregiver-child-age.dc (13 years of age or under per 42 CFR 435.554). At least half-time educational enrollment is a qualifying community engagement activity under 42 U.S.C. 1396a(xx)(2)(D) and 42 CFR 435.552 rather than a categorical exclusion. For all ten federal specified excluded groups under 42 CFR 435.554(c), see medicaid-community-engagement-specified-excluded-individual."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Non-exempt adult with no qualifying condition",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 14,
+        "disability_verified": false,
+        "is_pregnant": false,
+        "medically_frail": false,
+        "x_has_primary_responsibility_for_child_care": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Pregnant individual is exempt",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 16,
+        "disability_verified": false,
+        "is_pregnant": true,
+        "medically_frail": false,
+        "x_has_primary_responsibility_for_child_care": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Individual with verified disability is exempt",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 16,
+        "disability_verified": true,
+        "is_pregnant": false,
+        "medically_frail": false,
+        "x_has_primary_responsibility_for_child_care": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Medically frail individual is exempt",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 16,
+        "disability_verified": false,
+        "is_pregnant": false,
+        "medically_frail": true,
+        "x_has_primary_responsibility_for_child_care": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Primary caregiver of a 13-year-old dependent child is exempt (age boundary inclusive)",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 13,
+        "disability_verified": false,
+        "is_pregnant": false,
+        "medically_frail": false,
+        "x_has_primary_responsibility_for_child_care": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Primary caregiver of a 14-year-old child is not exempt under the age-13 boundary",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 14,
+        "disability_verified": false,
+        "is_pregnant": false,
+        "medically_frail": false,
+        "x_has_primary_responsibility_for_child_care": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Adult without primary child-care responsibility is not exempt even when a 10-year-old child is present",
+      "on": "2027-01-01",
+      "facts": {
+        "child_age": 10,
+        "disability_verified": false,
+        "is_pregnant": false,
+        "medically_frail": false,
+        "x_has_primary_responsibility_for_child_care": false
+      },
+      "expect": false
     }
   ],
   "origin": [
