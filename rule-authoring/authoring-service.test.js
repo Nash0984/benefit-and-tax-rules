@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from '../http-api/server.js';
 import { compileDecisionTable, createAuthoringService, dayBefore } from './authoring-service.js';
-import { createPostgresAuthoringStore } from './authoring-store.js';
+import { auditEntryDigest, canonicalJson, createPostgresAuthoringStore } from './authoring-store.js';
 
 const AUTHOR = { id: 'maya.patel', name: 'Maya Patel', role: 'policy_author' };
 const REVIEWER = { id: 'david.chen', name: 'David Chen', role: 'policy_reviewer' };
@@ -19,6 +20,145 @@ function makeTempWorkspace() {
     dir,
     storageDir: join(dir, '.authoring'),
     cleanup: () => rmSync(dir, { recursive: true, force: true }),
+  };
+}
+
+function makeAuditProposal(rationale = 'Test the audit log.') {
+  return {
+    changeType: 'amend',
+    approvalPolicy: 'two_level',
+    ruleId: 'snap.exp.issue-days',
+    effectiveFrom: '2027-01-01',
+    value: 5,
+    rationale,
+    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+    workedExamples: [{ name: 'Expedited issuance', on: '2027-01-15', facts: {}, expect: 5 }],
+    author: AUTHOR,
+  };
+}
+
+function makeLogicProposal(overrides = {}) {
+  return {
+    changeType: 'create',
+    ruleId: 'snap.test-rule.security',
+    program: 'snap',
+    jurisdiction: 'US',
+    kind: 'test',
+    unit: 'bool',
+    period: 'month',
+    title: 'Security test rule',
+    statement: 'Test rule for security validation.',
+    rationale: 'Testing three-level enforcement.',
+    effectiveFrom: '2027-01-01',
+    legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+    decisionTable: {
+      defaultOutcome: false,
+      rows: [{ priority: 10, conditions: [{ fact: 'eligible', op: 'eq', value: true }], outcome: true }],
+    },
+    workedExamples: [{ name: 'Eligible case', on: '2027-01-15', facts: { eligible: true }, expect: true }],
+    author: AUTHOR,
+    ...overrides,
+  };
+}
+
+function makeLogicAmendment(overrides = {}) {
+  return {
+    changeType: 'amend',
+    ruleId: 'snap.exp.issue-days',
+    effectiveFrom: '2027-01-01',
+    logic: { op: 'gte', args: [{ fact: 'daysAfterFiling' }, 7] },
+    rationale: 'Testing three-level enforcement for logic-bearing amendments.',
+    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+    workedExamples: [{ name: 'Seven days', on: '2027-01-15', facts: { daysAfterFiling: 7 }, expect: true }],
+    author: AUTHOR,
+    ...overrides,
+  };
+}
+
+async function withTempAuthoring(run) {
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({
+      ruleService: loadRuleService(),
+      root: ws.dir,
+      storageDir: ws.storageDir,
+    });
+    return await run(authoring);
+  } finally {
+    ws.cleanup();
+  }
+}
+
+function isThreeLevelPolicyRequired(error) {
+  return error.code === 'bad_proposal'
+    && error.status === 400
+    && error.message.includes('three-level approval policy')
+    && error.message.includes('Level 2 Policy & Legal Review');
+}
+
+function isLevel2ReviewRequired(error) {
+  return error.code === 'invalid_transition'
+    && error.status === 409
+    && error.message.includes('Level 2 Policy & Legal Review');
+}
+
+function reorderObjectKeys(value) {
+  if (Array.isArray(value)) return value.map(reorderObjectKeys);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.keys(value).reverse().map((key) => [key, reorderObjectKeys(value[key])]));
+}
+
+function createFakePostgresPool({ reorderAuditEntries = false } = {}) {
+  const proposalRows = new Map();
+  const auditRows = [];
+  const executedSql = [];
+  const handleQuery = async (text, params = []) => {
+    executedSql.push(text.trim().split('\n')[0]);
+    if (text.includes('INSERT INTO authoring.proposals')) {
+      const record = JSON.parse(params[6]);
+      proposalRows.set(params[0], { record });
+      return { rows: [] };
+    }
+    if (text.includes('FROM authoring.proposals WHERE id = $1')) {
+      const row = proposalRows.get(params[0]);
+      return { rows: row ? [{ record: row.record }] : [] };
+    }
+    if (text.includes('FROM authoring.proposals')) {
+      return { rows: [...proposalRows.values()].map((row) => ({ record: row.record })) };
+    }
+    if (text.includes('SELECT seq, entry_sha256 FROM authoring.audit_log')) {
+      const last = auditRows.at(-1);
+      return { rows: last ? [{ seq: last.seq, entry_sha256: last.entry_sha256 }] : [] };
+    }
+    if (text.includes('INSERT INTO authoring.audit_log')) {
+      const entry = JSON.parse(params[4]);
+      auditRows.push({
+        seq: params[0],
+        proposal_id: params[1],
+        action: params[2],
+        timestamp: params[3],
+        entry: reorderAuditEntries ? reorderObjectKeys(entry) : entry,
+        previous_sha256: params[5],
+        entry_sha256: params[6],
+      });
+      return { rows: [] };
+    }
+    if (text.includes('FROM authoring.audit_log WHERE proposal_id = $1')) {
+      return { rows: auditRows.filter((row) => row.proposal_id === params[0]).map((row) => ({ entry: row.entry })) };
+    }
+    if (text.includes('FROM authoring.audit_log')) {
+      return { rows: auditRows.map((row) => ({ entry: row.entry })) };
+    }
+    return { rows: [] };
+  };
+  return {
+    pool: {
+      query: handleQuery,
+      async connect() {
+        return { query: handleQuery, release() {} };
+      },
+    },
+    executedSql,
   };
 }
 
@@ -351,66 +491,7 @@ test('HTTP authoring fails closed when unconfigured and enforces server-verified
 
 test('Postgres authoring store persists proposals and serialized hash-chained audit logs without touching container disk', async () => {
   const service = loadRuleService();
-  const proposalRows = new Map();
-  const auditRows = [];
-  const executedSql = [];
-
-  const handleQuery = async (text, params = []) => {
-    executedSql.push(text.trim().split('\n')[0]);
-    if (text.includes('INSERT INTO authoring.proposals')) {
-      const record = JSON.parse(params[6]);
-      proposalRows.set(params[0], {
-        id: params[0],
-        status: params[1],
-        change_type: params[2],
-        rule_id: params[3],
-        program: params[4],
-        jurisdiction: params[5],
-        record,
-        created_at: params[7],
-        updated_at: params[8],
-      });
-      return { rows: [] };
-    }
-    if (text.includes('FROM authoring.proposals WHERE id = $1')) {
-      const row = proposalRows.get(params[0]);
-      return { rows: row ? [{ record: row.record }] : [] };
-    }
-    if (text.includes('FROM authoring.proposals')) {
-      return { rows: [...proposalRows.values()].map((row) => ({ record: row.record })) };
-    }
-    if (text.includes('SELECT seq, entry_sha256 FROM authoring.audit_log')) {
-      const last = auditRows.at(-1);
-      return { rows: last ? [{ seq: last.seq, entry_sha256: last.entry_sha256 }] : [] };
-    }
-    if (text.includes('INSERT INTO authoring.audit_log')) {
-      auditRows.push({
-        seq: params[0],
-        proposal_id: params[1],
-        action: params[2],
-        timestamp: params[3],
-        entry: JSON.parse(params[4]),
-        previous_sha256: params[5],
-        entry_sha256: params[6],
-      });
-      return { rows: [] };
-    }
-    if (text.includes('FROM authoring.audit_log WHERE proposal_id = $1')) {
-      return { rows: auditRows.filter((row) => row.proposal_id === params[0]).map((row) => ({ entry: row.entry })) };
-    }
-    if (text.includes('FROM authoring.audit_log')) {
-      return { rows: auditRows.map((row) => ({ entry: row.entry })) };
-    }
-    return { rows: [] };
-  };
-
-  const fakePool = {
-    query: handleQuery,
-    async connect() {
-      return { query: handleQuery, release() {} };
-    },
-  };
-
+  const { pool: fakePool, executedSql } = createFakePostgresPool();
   const store = createPostgresAuthoringStore({ pool: fakePool });
   const authoring = createAuthoringService({
     ruleService: service,
@@ -418,17 +499,7 @@ test('Postgres authoring store persists proposals and serialized hash-chained au
     writeActivatedRuleToDisk: false,
   });
 
-  const created = await authoring.createProposal({
-    changeType: 'amend',
-    approvalPolicy: 'two_level',
-    ruleId: 'snap.exp.issue-days',
-    effectiveFrom: '2027-01-01',
-    value: 5,
-    rationale: 'Persist proposal and approved rule durably in Neon PostgreSQL.',
-    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
-    workedExamples: [{ name: 'Expedited issuance on 2027-01-15', on: '2027-01-15', facts: {}, expect: 5 }],
-    author: AUTHOR,
-  });
+  const created = await authoring.createProposal(makeAuditProposal('Persist proposal and audit history in PostgreSQL.'));
   await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
   const approved = await authoring.decideProposal(created.proposal.id, {
     actor: OWNER,
@@ -444,4 +515,227 @@ test('Postgres authoring store persists proposals and serialized hash-chained au
   const audit = await authoring.getAuditLog();
   assert.equal(audit.integrity.valid, true);
   assert.equal(audit.integrity.count, 3);
+});
+
+test('SECURITY: caller-controlled two_level policy is rejected when logic requires three levels', async () => {
+  await withTempAuthoring(async (authoring) => {
+    const scenarios = [
+      {
+        label: 'new logic rule',
+        proposal: makeLogicProposal({
+          approvalPolicy: 'two_level',
+          ruleId: 'snap.caregiver-exemption.bypass-test',
+          title: 'Caregiver exemption test',
+          statement: 'Test rule with logic requiring three-level approval.',
+          rationale: 'Attempting to bypass Level 2 review.',
+          legalBasis: [{ citation: '7 CFR 273.24', role: 'sets' }],
+          decisionTable: {
+            defaultOutcome: false,
+            rows: [{ priority: 10, conditions: [{ fact: 'hasChild', op: 'eq', value: true }], outcome: true }],
+          },
+          workedExamples: [{ name: 'Has child', on: '2027-01-15', facts: { hasChild: true }, expect: true }],
+        }),
+      },
+      {
+        label: 'logic-bearing amendment',
+        proposal: makeLogicAmendment({
+          approvalPolicy: 'two_level',
+          rationale: 'Attempting to bypass Level 2 review for logic change.',
+        }),
+      },
+    ];
+
+    for (const { label, proposal } of scenarios) {
+      await assert.rejects(
+        () => authoring.createProposal(proposal),
+        isThreeLevelPolicyRequired,
+        `Server must reject two_level policy for ${label}`,
+      );
+    }
+  });
+});
+
+test('SECURITY: createProposal allows two_level policy only for simple parameter amendments without logic', async () => {
+  await withTempAuthoring(async (authoring) => {
+    const created = await authoring.createProposal(
+      makeAuditProposal('Simple parameter update allowed with two-level approval.'),
+    );
+    assert.equal(created.proposal.approvalPolicy, 'two_level', 'Simple parameter amendments may use two_level policy');
+    assert.equal(created.validation.passed, true);
+  });
+});
+
+test('SECURITY: approval cannot bypass Level 2 review for three_level proposals', async () => {
+  await withTempAuthoring(async (authoring) => {
+    const approvers = [
+      { actor: DIRECTOR, ruleId: 'snap.test-rule.security', label: 'Program Director' },
+      { actor: OWNER, ruleId: 'snap.test-rule.owner-bypass', label: 'Platform Owner' },
+    ];
+
+    for (const { actor, ruleId, label } of approvers) {
+      const created = await authoring.createProposal(makeLogicProposal({ ruleId, approvalPolicy: 'three_level' }));
+      await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+      await assert.rejects(
+        () => authoring.decideProposal(created.proposal.id, { actor, decision: 'approve' }),
+        isLevel2ReviewRequired,
+        `${label} cannot approve directly from in_review`,
+      );
+      const proposal = (await authoring.listProposals()).find((item) => item.id === created.proposal.id);
+      assert.equal(proposal.status, 'in_review', 'Proposal remains in_review after rejected approval attempt');
+    }
+  });
+});
+
+test('SECURITY: new logic rules require three_level explicitly or by default', async () => {
+  await withTempAuthoring(async (authoring) => {
+    const cases = [
+      { ruleId: 'snap.test-rule.explicit-three', approvalPolicy: 'three_level' },
+      { ruleId: 'snap.test-rule.default-policy' },
+    ];
+    for (const proposal of cases) {
+      const created = await authoring.createProposal(makeLogicProposal(proposal));
+      assert.equal(created.proposal.approvalPolicy, 'three_level');
+      assert.equal(created.validation.passed, true);
+    }
+  });
+});
+
+test('SECURITY: HTTP endpoint preserves server-enforced approval policy despite client manipulation', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  const authorToken = 'author-token-security-test';
+  const directorToken = 'director-token-security-test';
+
+  const server = createApi(service, {
+    authoringStorageDir: ws.storageDir,
+    authoringTokens: {
+      [authorToken]: AUTHOR,
+      [directorToken]: DIRECTOR,
+    },
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // Client attempts to create a new rule with two_level policy via HTTP
+    const createRes = await fetch(`${base}/v1/authoring/proposals`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authorToken}` },
+      body: JSON.stringify({
+        changeType: 'create',
+        approvalPolicy: 'two_level', // Client tries to bypass Level 2 review
+        ruleId: 'snap.http-bypass-test',
+        program: 'snap',
+        jurisdiction: 'US',
+        kind: 'test',
+        unit: 'bool',
+        period: 'month',
+        title: 'HTTP bypass test',
+        statement: 'Test HTTP endpoint enforcement.',
+        rationale: 'Testing HTTP security.',
+        effectiveFrom: '2027-01-01',
+        legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+        decisionTable: {
+          defaultOutcome: false,
+          rows: [
+            { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+          ],
+        },
+        workedExamples: [
+          { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+        ],
+      }),
+    });
+
+    assert.equal(createRes.status, 400, 'HTTP endpoint rejects two_level policy for new rules');
+    const error = await createRes.json();
+    assert.equal(error.error.code, 'bad_proposal');
+    assert.match(error.error.message, /three-level approval policy/);
+    assert.match(error.error.message, /Level 2 Policy & Legal Review/);
+  } finally {
+    server.close();
+    ws.cleanup();
+  }
+});
+
+test('canonical audit digests ignore object key order and preserve JSON values', () => {
+  const first = {
+    actor: { role: 'policy_author', id: 'maya.patel' },
+    details: [1, undefined, null],
+    rationale: null,
+  };
+  const reordered = {
+    rationale: null,
+    details: [1, null, null],
+    actor: { id: 'maya.patel', role: 'policy_author' },
+  };
+
+  assert.equal(canonicalJson(first), canonicalJson(reordered));
+  assert.equal(auditEntryDigest(first), auditEntryDigest(reordered));
+  assert.deepEqual(JSON.parse(canonicalJson(first)), reordered);
+});
+
+test('PostgreSQL JSONB key reordering leaves the audit chain valid', async () => {
+  const { pool } = createFakePostgresPool({ reorderAuditEntries: true });
+  const authoring = createAuthoringService({
+    ruleService: loadRuleService(),
+    store: createPostgresAuthoringStore({ pool }),
+    writeActivatedRuleToDisk: false,
+  });
+
+  const created = await authoring.createProposal(makeAuditProposal());
+  await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+  await authoring.decideProposal(created.proposal.id, {
+    actor: OWNER,
+    decision: 'approve',
+    rationale: 'Approved for the JSONB round-trip check.',
+  });
+
+  const audit = await authoring.getAuditLog();
+  assert.equal(audit.integrity.valid, true);
+  assert.equal(audit.integrity.count, 3);
+  for (let index = 0; index < audit.entries.length - 1; index += 1) {
+    assert.equal(audit.entries[index].previousSha256, audit.entries[index + 1].entrySha256);
+  }
+  assert.equal(audit.entries.at(-1).previousSha256, '0'.repeat(64));
+});
+
+test('legacy audit digests remain valid and tampering is detected', async () => {
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({
+      ruleService: loadRuleService(),
+      root: ws.dir,
+      storageDir: ws.storageDir,
+    });
+    const created = await authoring.createProposal(makeAuditProposal());
+    const auditPath = join(ws.storageDir, 'audit-log.jsonl');
+    const entries = readFileSync(auditPath, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+    const legacyBody = {
+      seq: 2,
+      timestamp: new Date().toISOString(),
+      proposalId: created.proposal.id,
+      action: 'legacy_test',
+      actor: { id: AUTHOR.id, name: AUTHOR.name, role: AUTHOR.role, level: 1 },
+      rationale: 'Legacy insertion-order digest.',
+      proposalSha256: 'a'.repeat(64),
+      previousSha256: entries[0].entrySha256,
+    };
+    const legacyDigest = createHash('sha256').update(JSON.stringify(legacyBody), 'utf8').digest('hex');
+    entries.push({ ...legacyBody, entrySha256: legacyDigest });
+    writeFileSync(auditPath, `${entries.map((entry) => JSON.stringify(entry)).join('\n')}\n`, 'utf8');
+
+    let audit = await authoring.getAuditLog();
+    assert.equal(audit.integrity.valid, true);
+    assert.equal(audit.integrity.count, 2);
+
+    entries[0].rationale = 'Changed after signing.';
+    writeFileSync(auditPath, `${entries.map((entry) => JSON.stringify(entry)).join('\n')}\n`, 'utf8');
+    audit = await authoring.getAuditLog();
+    assert.equal(audit.integrity.valid, false);
+    assert.equal(audit.integrity.brokenAt, 1);
+  } finally {
+    ws.cleanup();
+  }
 });

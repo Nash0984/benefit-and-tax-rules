@@ -9,6 +9,25 @@ import pg from 'pg';
 export const GENESIS_HASH = '0'.repeat(64);
 const sha256 = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value), 'utf8').digest('hex');
 
+/**
+ * Deterministic JSON serialization with recursively sorted object keys, so that a digest does not
+ * depend on property order (PostgreSQL jsonb does not preserve key order).
+ */
+export function canonicalJson(value) {
+  if (Array.isArray(value)) return `[${value.map((item) => canonicalJson(item === undefined ? null : item)).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const parts = Object.keys(value)
+      .filter((key) => value[key] !== undefined)
+      .sort((left, right) => left.localeCompare(right, 'en'))
+      .map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`);
+    return `{${parts.join(',')}}`;
+  }
+  return JSON.stringify(value) ?? 'null';
+}
+
+/** Digest of an audit entry body (the entry without `entrySha256`) over its canonical serialization. */
+export const auditEntryDigest = (body) => sha256(canonicalJson(body));
+
 function buildAuditEntry({ seq, previousSha256, proposalId, action, actor, rationale = '', proposalSnapshot }) {
   const payload = {
     seq,
@@ -20,7 +39,7 @@ function buildAuditEntry({ seq, previousSha256, proposalId, action, actor, ratio
     proposalSha256: sha256(proposalSnapshot),
     previousSha256,
   };
-  return { ...payload, entrySha256: sha256(payload) };
+  return { ...payload, entrySha256: auditEntryDigest(payload) };
 }
 
 function loadJsonFile(filePath, fallback) {

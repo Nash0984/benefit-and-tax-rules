@@ -172,6 +172,27 @@ async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
   }
 }
 
+async function loadRuleDetailsPage(base, nativeFetch, availabilityResponse) {
+  const fetcher = (input, init) => {
+    const url = new URL(input, base);
+    if (url.pathname === '/v1') return availabilityResponse();
+    return nativeFetch(`${base}${url.pathname}${url.search}`, init);
+  };
+  return loadRuleBrowserInDom({
+    origin: base,
+    fetcher,
+    hash: '#/rule/snap-abawd-medically-unfit-exception?on=2026-10-15',
+  });
+}
+
+async function waitForApp(app, predicate, label, { attempts = 100 } = {}) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    if (predicate()) return;
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+  assert.fail(`Timed out waiting for ${label}: ${app.textContent.slice(0, 400)}`);
+}
+
 async function getJson(base, path) {
   const res = await fetch(`${base}${path}`);
   assert.equal(res.status, 200, `GET ${path} should succeed`);
@@ -446,25 +467,9 @@ test('rule details and local calculation render while check availability is dela
     const nativeFetch = globalThis.fetch;
     let resolveRelease;
     const releaseResponse = new Promise((resolve) => { resolveRelease = resolve; });
-    const fetcher = (input, init) => {
-      const url = new URL(input, base);
-      if (url.pathname === '/v1') return releaseResponse;
-      return nativeFetch(`${base}${url.pathname}${url.search}`, init);
-    };
-    const { app, FakeNode, cleanup } = await loadRuleBrowserInDom({
-      origin: base,
-      fetcher,
-      hash: '#/rule/snap-abawd-medically-unfit-exception?on=2026-10-15',
-    });
-    const waitFor = async (predicate) => {
-      for (let attempt = 0; attempt < 100; attempt += 1) {
-        if (predicate()) return;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-      assert.fail(`The rule page did not reach the expected state: ${app.textContent}`);
-    };
+    const { app, cleanup } = await loadRuleDetailsPage(base, nativeFetch, () => releaseResponse);
     try {
-      await waitFor(() => app.textContent.includes('Calculate this rule'));
+      await waitForApp(app, () => app.textContent.includes('Calculate this rule'), 'rule page');
       assert.match(app.textContent, /snap-abawd-medically-unfit-exception/u);
       assert.match(app.textContent, /Checking whether an independent rule check is available/u);
       const checkbox = app.findAll((node) => node.getAttribute('id') === 'request-z3-check')[0];
@@ -473,7 +478,7 @@ test('rule details and local calculation render while check availability is dela
       resolveRelease(new Response(JSON.stringify({
         capabilities: { ruleCalculation: { optionalZ3Verification: { available: true } } },
       }), { status: 200, headers: { 'content-type': 'application/json' } }));
-      await waitFor(() => !checkbox.disabled);
+      await waitForApp(app, () => !checkbox.disabled, 'optional check availability');
       assert.match(app.textContent, /The check runs only after you select this option/u);
     } finally {
       cleanup();
@@ -484,26 +489,14 @@ test('rule details and local calculation render while check availability is dela
 test('rule details and local calculation remain available when check availability fails', async () => {
   await withLiveServer(async (base) => {
     const nativeFetch = globalThis.fetch;
-    const fetcher = (input, init) => {
-      const url = new URL(input, base);
-      if (url.pathname === '/v1') return Promise.reject(new Error('release endpoint unavailable'));
-      return nativeFetch(`${base}${url.pathname}${url.search}`, init);
-    };
-    const { app, FakeNode, cleanup } = await loadRuleBrowserInDom({
-      origin: base,
-      fetcher,
-      hash: '#/rule/snap-abawd-medically-unfit-exception?on=2026-10-15',
-    });
-    const waitFor = async (predicate) => {
-      for (let attempt = 0; attempt < 100; attempt += 1) {
-        if (predicate()) return;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-      assert.fail(`The rule page did not reach the expected state: ${app.textContent}`);
-    };
+    const { app, cleanup } = await loadRuleDetailsPage(
+      base,
+      nativeFetch,
+      () => Promise.reject(new Error('release endpoint unavailable')),
+    );
     try {
-      await waitFor(() => app.textContent.includes('Calculate this rule'));
-      await waitFor(() => app.textContent.includes('temporarily unavailable'));
+      await waitForApp(app, () => app.textContent.includes('Calculate this rule'), 'rule page');
+      await waitForApp(app, () => app.textContent.includes('temporarily unavailable'), 'availability error');
       assert.match(app.textContent, /snap-abawd-medically-unfit-exception/u);
       const checkbox = app.findAll((node) => node.getAttribute('id') === 'request-z3-check')[0];
       assert.ok(checkbox?.disabled, 'a failed availability request cannot enable the optional check');
@@ -727,15 +720,8 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
       fetcher: (input, init) => nativeFetch(input, init),
       hash: '#/roster',
     });
-    const waitFor = async (predicate, label) => {
-      for (let attempt = 0; attempt < 150; attempt += 1) {
-        if (predicate()) return;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-      assert.fail(`Timed out waiting for ${label}: ${app.textContent.slice(0, 400)}`);
-    };
     try {
-      await waitFor(() => app.textContent.includes('Household roster screening'), 'roster heading');
+      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading', { attempts: 150 });
 
       // Initially renders 1 member; clicking "Add household member" adds a second member card
       assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 1);
@@ -755,7 +741,12 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
       assert.ok(form, 'Roster screening form exists');
       form.dispatchEvent('submit');
 
-      await waitFor(() => app.textContent.includes('Derived assistance units and legal citations'), 'roster evaluation results');
+      await waitForApp(
+        app,
+        () => app.textContent.includes('Derived assistance units and legal citations'),
+        'roster evaluation results',
+        { attempts: 150 },
+      );
 
       assert.ok(
         requests.some(({ method, path }) => method === 'POST' && path === '/v1/roster/evaluate'),
@@ -855,15 +846,8 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       },
       hash: '#/roster',
     });
-    const waitFor = async (predicate, label) => {
-      for (let attempt = 0; attempt < 150; attempt += 1) {
-        if (predicate()) return;
-        await new Promise((resolve) => setTimeout(resolve, 10));
-      }
-      assert.fail(`Timed out waiting for ${label}: ${app.textContent.slice(0, 400)}`);
-    };
     try {
-      await waitFor(() => app.textContent.includes('Household roster screening'), 'roster heading');
+      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading', { attempts: 150 });
 
       // Expandable optional SNAP housing and deduction section is present
       const snapDetails = app.findAll((n) => n.getAttribute('id') === 'roster-snap-facts-details')[0];
@@ -907,10 +891,15 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       const form = app.findAll((n) => n.getAttribute('id') === 'roster-screening-form')[0];
       form.dispatchEvent('submit');
 
-      await waitFor(() => {
-        const snapCard = app.findAll((n) => n.getAttribute('data-program') === 'snap')[0];
-        return Boolean(snapCard && snapCard.textContent.includes('Estimated monthly allotment'));
-      }, 'resolved SNAP decision and allotment');
+      await waitForApp(
+        app,
+        () => {
+          const snapCard = app.findAll((n) => n.getAttribute('data-program') === 'snap')[0];
+          return Boolean(snapCard && snapCard.textContent.includes('Estimated monthly allotment'));
+        },
+        'resolved SNAP decision and allotment',
+        { attempts: 150 },
+      );
 
       // Entered facts were forwarded in the facts object to POST /v1/roster/evaluate
       assert.equal(postedPayloads.length, 1);
@@ -942,7 +931,12 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       includeToggle.dispatchEvent('change');
       form.dispatchEvent('submit');
 
-      await waitFor(() => postedPayloads.length === 2 && app.findAll((n) => n.getAttribute('data-program') === 'snap')[0]?.textContent.includes('Additional facts needed'), 'roster-only SNAP fallback');
+      await waitForApp(
+        app,
+        () => postedPayloads.length === 2 && app.findAll((n) => n.getAttribute('data-program') === 'snap')[0]?.textContent.includes('Additional facts needed'),
+        'roster-only SNAP fallback',
+        { attempts: 150 },
+      );
       assert.equal(postedPayloads[1].facts, undefined, 'unchecking inclusion omits facts from POST /v1/roster/evaluate');
     } finally {
       cleanup();

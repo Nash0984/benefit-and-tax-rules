@@ -269,29 +269,33 @@ class SmtCompiler {
     return resolved;
   }
 
-  lookupTerm(id, node) {
-    const table = this.lookupTableEntries(id);
-    const entries = Object.entries(table).map(([k, v]) => [Number(k), v]).sort((a, b) => a[0] - b[0]);
-    if (!entries.length || entries.some(([k, v]) => !Number.isSafeInteger(k) || !Number.isFinite(v))) {
-      throw new SmtCompileError('RULE_TABLE_INVALID', `Rule table "${id}" has invalid numeric entries.`);
+  numericMapTerm(table, keyNode, clamp, label, operator) {
+    const entries = Object.entries(table).map(([key, value]) => [Number(key), value]).sort((a, b) => a[0] - b[0]);
+    if (!entries.length || entries.some(([key, value]) => !Number.isSafeInteger(key) || !Number.isFinite(value))) {
+      throw new SmtCompileError('RULE_TABLE_INVALID', `${label} has invalid numeric entries.`);
     }
-    const key = this.expression(node.key);
+    const key = this.expression(keyNode);
     let keyTerm = key.term;
-    if (node.clamp !== undefined) {
-      const clampLit = integerLiteral(node.clamp);
+    if (clamp !== undefined) {
+      const clampLit = integerLiteral(clamp);
       keyTerm = `(ite (<= ${keyTerm} ${clampLit}) ${keyTerm} ${clampLit})`;
     }
-    const cases = entries.map(([k, v]) => [k, this.numberTerm(v)]);
+    const cases = entries.map(([keyValue, value]) => [keyValue, this.numberTerm(value)]);
     let term = cases[cases.length - 1][1].term;
     let sort = cases[cases.length - 1][1].sort;
-    for (let i = cases.length - 2; i >= 0; i -= 1) {
-      const pair = cases[i][1].sort === sort
-        ? { left: cases[i][1].term, right: term, sort }
-        : this.numericPair(cases[i][1], { sort, term, smtSort: sort }, 'lookup');
+    for (let index = cases.length - 2; index >= 0; index -= 1) {
+      const pair = cases[index][1].sort === sort
+        ? { left: cases[index][1].term, right: term, sort }
+        : this.numericPair(cases[index][1], { sort, term, smtSort: sort }, operator);
       sort = pair.sort;
-      term = `(ite (= ${keyTerm} ${cases[i][0]}) ${pair.left} ${pair.right})`;
+      term = `(ite (= ${keyTerm} ${cases[index][0]}) ${pair.left} ${pair.right})`;
     }
     return { sort, smtSort: sort, term };
+  }
+
+  lookupTerm(id, node) {
+    const table = this.lookupTableEntries(id);
+    return this.numericMapTerm(table, node.key, node.clamp, `Rule table "${id}"`, 'lookup');
   }
 
   geoLookupTerm(node) {
@@ -321,27 +325,13 @@ class SmtCompiler {
     if (!matched || typeof matched !== 'object' || Array.isArray(matched)) {
       throw new SmtCompileError('RULE_TABLE_INVALID', `geoLookup "${node.table}" entry is not a nested map for subKey.`);
     }
-    const entries = Object.entries(matched).map(([k, v]) => [Number(k), v]).sort((a, b) => a[0] - b[0]);
-    if (!entries.length || entries.some(([k, v]) => !Number.isSafeInteger(k) || !Number.isFinite(v))) {
-      throw new SmtCompileError('RULE_TABLE_INVALID', `geoLookup "${node.table}" nested subKey table has invalid numeric entries.`);
-    }
-    const key = this.expression(node.subKey);
-    let keyTerm = key.term;
-    if (node.clamp !== undefined) {
-      const clampLit = integerLiteral(node.clamp);
-      keyTerm = `(ite (<= ${keyTerm} ${clampLit}) ${keyTerm} ${clampLit})`;
-    }
-    const cases = entries.map(([k, v]) => [k, this.numberTerm(v)]);
-    let term = cases[cases.length - 1][1].term;
-    let sort = cases[cases.length - 1][1].sort;
-    for (let i = cases.length - 2; i >= 0; i -= 1) {
-      const pair = cases[i][1].sort === sort
-        ? { left: cases[i][1].term, right: term, sort }
-        : this.numericPair(cases[i][1], { sort, term, smtSort: sort }, 'geoLookup');
-      sort = pair.sort;
-      term = `(ite (= ${keyTerm} ${cases[i][0]}) ${pair.left} ${pair.right})`;
-    }
-    return { sort, smtSort: sort, term };
+    return this.numericMapTerm(
+      matched,
+      node.subKey,
+      node.clamp,
+      `geoLookup "${node.table}" nested subKey table`,
+      'geoLookup',
+    );
   }
 
   bracketsTerm(node) {
