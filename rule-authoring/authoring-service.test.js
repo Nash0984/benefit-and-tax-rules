@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,6 +20,80 @@ function makeTempWorkspace() {
     dir,
     storageDir: join(dir, '.authoring'),
     cleanup: () => rmSync(dir, { recursive: true, force: true }),
+  };
+}
+
+function makeAuditProposal(rationale = 'Test the audit log.') {
+  return {
+    changeType: 'amend',
+    approvalPolicy: 'two_level',
+    ruleId: 'snap.exp.issue-days',
+    effectiveFrom: '2027-01-01',
+    value: 5,
+    rationale,
+    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+    workedExamples: [{ name: 'Expedited issuance', on: '2027-01-15', facts: {}, expect: 5 }],
+    author: AUTHOR,
+  };
+}
+
+function reorderObjectKeys(value) {
+  if (Array.isArray(value)) return value.map(reorderObjectKeys);
+  if (!value || typeof value !== 'object') return value;
+  return Object.fromEntries(Object.keys(value).reverse().map((key) => [key, reorderObjectKeys(value[key])]));
+}
+
+function createFakePostgresPool({ reorderAuditEntries = false } = {}) {
+  const proposalRows = new Map();
+  const auditRows = [];
+  const executedSql = [];
+  const handleQuery = async (text, params = []) => {
+    executedSql.push(text.trim().split('\n')[0]);
+    if (text.includes('INSERT INTO authoring.proposals')) {
+      const record = JSON.parse(params[6]);
+      proposalRows.set(params[0], { record });
+      return { rows: [] };
+    }
+    if (text.includes('FROM authoring.proposals WHERE id = $1')) {
+      const row = proposalRows.get(params[0]);
+      return { rows: row ? [{ record: row.record }] : [] };
+    }
+    if (text.includes('FROM authoring.proposals')) {
+      return { rows: [...proposalRows.values()].map((row) => ({ record: row.record })) };
+    }
+    if (text.includes('SELECT seq, entry_sha256 FROM authoring.audit_log')) {
+      const last = auditRows.at(-1);
+      return { rows: last ? [{ seq: last.seq, entry_sha256: last.entry_sha256 }] : [] };
+    }
+    if (text.includes('INSERT INTO authoring.audit_log')) {
+      const entry = JSON.parse(params[4]);
+      auditRows.push({
+        seq: params[0],
+        proposal_id: params[1],
+        action: params[2],
+        timestamp: params[3],
+        entry: reorderAuditEntries ? reorderObjectKeys(entry) : entry,
+        previous_sha256: params[5],
+        entry_sha256: params[6],
+      });
+      return { rows: [] };
+    }
+    if (text.includes('FROM authoring.audit_log WHERE proposal_id = $1')) {
+      return { rows: auditRows.filter((row) => row.proposal_id === params[0]).map((row) => ({ entry: row.entry })) };
+    }
+    if (text.includes('FROM authoring.audit_log')) {
+      return { rows: auditRows.map((row) => ({ entry: row.entry })) };
+    }
+    return { rows: [] };
+  };
+  return {
+    pool: {
+      query: handleQuery,
+      async connect() {
+        return { query: handleQuery, release() {} };
+      },
+    },
+    executedSql,
   };
 }
 
@@ -351,66 +426,7 @@ test('HTTP authoring fails closed when unconfigured and enforces server-verified
 
 test('Postgres authoring store persists proposals and serialized hash-chained audit logs without touching container disk', async () => {
   const service = loadRuleService();
-  const proposalRows = new Map();
-  const auditRows = [];
-  const executedSql = [];
-
-  const handleQuery = async (text, params = []) => {
-    executedSql.push(text.trim().split('\n')[0]);
-    if (text.includes('INSERT INTO authoring.proposals')) {
-      const record = JSON.parse(params[6]);
-      proposalRows.set(params[0], {
-        id: params[0],
-        status: params[1],
-        change_type: params[2],
-        rule_id: params[3],
-        program: params[4],
-        jurisdiction: params[5],
-        record,
-        created_at: params[7],
-        updated_at: params[8],
-      });
-      return { rows: [] };
-    }
-    if (text.includes('FROM authoring.proposals WHERE id = $1')) {
-      const row = proposalRows.get(params[0]);
-      return { rows: row ? [{ record: row.record }] : [] };
-    }
-    if (text.includes('FROM authoring.proposals')) {
-      return { rows: [...proposalRows.values()].map((row) => ({ record: row.record })) };
-    }
-    if (text.includes('SELECT seq, entry_sha256 FROM authoring.audit_log')) {
-      const last = auditRows.at(-1);
-      return { rows: last ? [{ seq: last.seq, entry_sha256: last.entry_sha256 }] : [] };
-    }
-    if (text.includes('INSERT INTO authoring.audit_log')) {
-      auditRows.push({
-        seq: params[0],
-        proposal_id: params[1],
-        action: params[2],
-        timestamp: params[3],
-        entry: JSON.parse(params[4]),
-        previous_sha256: params[5],
-        entry_sha256: params[6],
-      });
-      return { rows: [] };
-    }
-    if (text.includes('FROM authoring.audit_log WHERE proposal_id = $1')) {
-      return { rows: auditRows.filter((row) => row.proposal_id === params[0]).map((row) => ({ entry: row.entry })) };
-    }
-    if (text.includes('FROM authoring.audit_log')) {
-      return { rows: auditRows.map((row) => ({ entry: row.entry })) };
-    }
-    return { rows: [] };
-  };
-
-  const fakePool = {
-    query: handleQuery,
-    async connect() {
-      return { query: handleQuery, release() {} };
-    },
-  };
-
+  const { pool: fakePool, executedSql } = createFakePostgresPool();
   const store = createPostgresAuthoringStore({ pool: fakePool });
   const authoring = createAuthoringService({
     ruleService: service,
@@ -418,17 +434,7 @@ test('Postgres authoring store persists proposals and serialized hash-chained au
     writeActivatedRuleToDisk: false,
   });
 
-  const created = await authoring.createProposal({
-    changeType: 'amend',
-    approvalPolicy: 'two_level',
-    ruleId: 'snap.exp.issue-days',
-    effectiveFrom: '2027-01-01',
-    value: 5,
-    rationale: 'Persist proposal and approved rule durably in Neon PostgreSQL.',
-    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
-    workedExamples: [{ name: 'Expedited issuance on 2027-01-15', on: '2027-01-15', facts: {}, expect: 5 }],
-    author: AUTHOR,
-  });
+  const created = await authoring.createProposal(makeAuditProposal('Persist proposal and audit history in PostgreSQL.'));
   await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
   const approved = await authoring.decideProposal(created.proposal.id, {
     actor: OWNER,
@@ -446,342 +452,437 @@ test('Postgres authoring store persists proposals and serialized hash-chained au
   assert.equal(audit.integrity.count, 3);
 });
 
-// ============================================================================
-// Security Tests: PostgreSQL JSONB round-trip vulnerability mitigation
-// ============================================================================
-
-test('canonicalJson produces order-independent serialization for objects', () => {
-  // Objects with same keys in different orders should produce identical canonical JSON
-  const obj1 = { seq: 1, action: 'create', proposalId: 'abc-123', timestamp: '2026-01-01T00:00:00Z' };
-  const obj2 = { timestamp: '2026-01-01T00:00:00Z', proposalId: 'abc-123', action: 'create', seq: 1 };
-  const obj3 = { proposalId: 'abc-123', seq: 1, timestamp: '2026-01-01T00:00:00Z', action: 'create' };
-
-  const canonical1 = canonicalJson(obj1);
-  const canonical2 = canonicalJson(obj2);
-  const canonical3 = canonicalJson(obj3);
-
-  assert.equal(canonical1, canonical2, 'Different property orders produce same canonical JSON');
-  assert.equal(canonical2, canonical3, 'All permutations produce same canonical JSON');
-  
-  // Verify keys are sorted alphabetically in output
-  assert.ok(canonical1.includes('"action"'), 'Contains action key');
-  assert.ok(canonical1.indexOf('"action"') < canonical1.indexOf('"proposalId"'), 'Keys are sorted');
-  assert.ok(canonical1.indexOf('"proposalId"') < canonical1.indexOf('"seq"'), 'Keys are sorted');
-  assert.ok(canonical1.indexOf('"seq"') < canonical1.indexOf('"timestamp"'), 'Keys are sorted');
-});
-
-test('canonicalJson handles nested objects and arrays deterministically', () => {
-  const nested1 = {
-    actor: { role: 'policy_author', name: 'Maya Patel', id: 'maya.patel', level: 1 },
-    metadata: { tags: ['snap', 'federal'], version: 2 },
-  };
-  const nested2 = {
-    metadata: { version: 2, tags: ['snap', 'federal'] },
-    actor: { id: 'maya.patel', level: 1, name: 'Maya Patel', role: 'policy_author' },
-  };
-
-  const canonical1 = canonicalJson(nested1);
-  const canonical2 = canonicalJson(nested2);
-
-  assert.equal(canonical1, canonical2, 'Nested objects with different key orders produce same canonical JSON');
-  
-  // Verify nested keys are sorted
-  assert.ok(canonical1.includes('"actor"'), 'Contains actor');
-  assert.ok(canonical1.includes('"metadata"'), 'Contains metadata');
-  assert.ok(canonical1.indexOf('"actor"') < canonical1.indexOf('"metadata"'), 'Top-level keys sorted');
-});
-
-test('canonicalJson filters undefined values but preserves null', () => {
-  const withUndefined = { a: 1, b: undefined, c: null, d: 'text' };
-  const withoutUndefined = { a: 1, c: null, d: 'text' };
-
-  const canonical1 = canonicalJson(withUndefined);
-  const canonical2 = canonicalJson(withoutUndefined);
-
-  assert.equal(canonical1, canonical2, 'undefined values are filtered out');
-  assert.ok(canonical1.includes('null'), 'null values are preserved');
-  assert.ok(!canonical1.includes('undefined'), 'undefined is not in output');
-});
-
-test('auditEntryDigest produces identical hashes for differently-ordered audit entry payloads', () => {
-  const payload1 = {
-    seq: 1,
-    timestamp: '2026-01-01T12:00:00.000Z',
-    proposalId: 'prop-001',
-    action: 'create',
-    actor: { id: 'maya.patel', name: 'Maya Patel', role: 'policy_author', level: 1 },
-    rationale: 'Initial proposal',
-    proposalSha256: 'a'.repeat(64),
-    previousSha256: '0'.repeat(64),
-  };
-
-  // Same payload with keys in different order (simulating PostgreSQL JSONB reordering)
-  const payload2 = {
-    previousSha256: '0'.repeat(64),
-    proposalSha256: 'a'.repeat(64),
-    rationale: 'Initial proposal',
-    actor: { level: 1, role: 'policy_author', name: 'Maya Patel', id: 'maya.patel' },
-    action: 'create',
-    proposalId: 'prop-001',
-    timestamp: '2026-01-01T12:00:00.000Z',
-    seq: 1,
-  };
-
-  const digest1 = auditEntryDigest(payload1);
-  const digest2 = auditEntryDigest(payload2);
-
-  assert.equal(digest1, digest2, 'Audit entry digests are identical regardless of property order');
-  assert.match(digest1, /^[0-9a-f]{64}$/, 'Digest is a valid SHA-256 hex string');
-});
-
-test('PostgreSQL JSONB round-trip simulation: audit chain remains valid after key reordering', async () => {
-  const service = loadRuleService();
-  const proposalRows = new Map();
-  const auditRows = [];
-
-  const handleQuery = async (text, params = []) => {
-    if (text.includes('INSERT INTO authoring.proposals')) {
-      const record = JSON.parse(params[6]);
-      proposalRows.set(params[0], {
-        id: params[0],
-        status: params[1],
-        change_type: params[2],
-        rule_id: params[3],
-        program: params[4],
-        jurisdiction: params[5],
-        record,
-        created_at: params[7],
-        updated_at: params[8],
-      });
-      return { rows: [] };
-    }
-    if (text.includes('FROM authoring.proposals WHERE id = $1')) {
-      const row = proposalRows.get(params[0]);
-      return { rows: row ? [{ record: row.record }] : [] };
-    }
-    if (text.includes('FROM authoring.proposals')) {
-      return { rows: [...proposalRows.values()].map((row) => ({ record: row.record })) };
-    }
-    if (text.includes('SELECT seq, entry_sha256 FROM authoring.audit_log')) {
-      const last = auditRows.at(-1);
-      return { rows: last ? [{ seq: last.seq, entry_sha256: last.entry_sha256 }] : [] };
-    }
-    if (text.includes('INSERT INTO authoring.audit_log')) {
-      const entryJson = JSON.parse(params[4]);
-      
-      // SIMULATE PostgreSQL JSONB behavior: reorder keys alphabetically (recursively)
-      // This mimics what happens when PostgreSQL stores and retrieves JSONB
-      const reorderKeys = (obj) => {
-        if (Array.isArray(obj)) return obj.map(reorderKeys);
-        if (obj && typeof obj === 'object') {
-          const sorted = {};
-          Object.keys(obj).sort().forEach((key) => {
-            sorted[key] = reorderKeys(obj[key]);
-          });
-          return sorted;
-        }
-        return obj;
-      };
-      const reorderedEntry = reorderKeys(entryJson);
-      
-      auditRows.push({
-        seq: params[0],
-        proposal_id: params[1],
-        action: params[2],
-        timestamp: params[3],
-        entry: reorderedEntry, // Store the reordered version (simulating JSONB)
-        previous_sha256: params[5],
-        entry_sha256: params[6],
-      });
-      return { rows: [] };
-    }
-    if (text.includes('FROM authoring.audit_log WHERE proposal_id = $1')) {
-      return { rows: auditRows.filter((row) => row.proposal_id === params[0]).map((row) => ({ entry: row.entry })) };
-    }
-    if (text.includes('FROM authoring.audit_log')) {
-      return { rows: auditRows.map((row) => ({ entry: row.entry })) };
-    }
-    return { rows: [] };
-  };
-
-  const fakePool = {
-    query: handleQuery,
-    async connect() {
-      return { query: handleQuery, release() {} };
-    },
-  };
-
-  const store = createPostgresAuthoringStore({ pool: fakePool });
-  const authoring = createAuthoringService({
-    ruleService: service,
-    store,
-    writeActivatedRuleToDisk: false,
-  });
-
-  // Create and approve a proposal, generating audit entries
-  const created = await authoring.createProposal({
-    changeType: 'amend',
-    approvalPolicy: 'two_level',
-    ruleId: 'snap.exp.issue-days',
-    effectiveFrom: '2027-01-01',
-    value: 5,
-    rationale: 'Test JSONB round-trip with canonical digest',
-    legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
-    workedExamples: [{ name: 'Test case', on: '2027-01-15', facts: {}, expect: 5 }],
-    author: AUTHOR,
-  });
-
-  await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
-  await authoring.decideProposal(created.proposal.id, {
-    actor: OWNER,
-    decision: 'approve',
-    rationale: 'Approved for JSONB test',
-  });
-
-  // Verify audit chain integrity despite JSONB key reordering
-  const audit = await authoring.getAuditLog();
-  assert.equal(audit.integrity.valid, true, 'Audit chain is valid after PostgreSQL JSONB round-trip simulation');
-  assert.equal(audit.integrity.count, 3, 'All three audit entries are present');
-  assert.equal(audit.entries.length, 3, 'All entries retrieved successfully');
-  
-  // Verify each entry has the expected structure
-  for (const entry of audit.entries) {
-    assert.match(entry.entrySha256, /^[0-9a-f]{64}$/, 'Entry has valid SHA-256 digest');
-    assert.match(entry.previousSha256, /^[0-9a-f]{64}$/, 'Entry has valid previous SHA-256 digest');
-    assert.ok(entry.seq > 0, 'Entry has valid sequence number');
-  }
-});
-
-test('Audit verification accepts both canonical and legacy insertion-order digests for backward compatibility', async () => {
+test('SECURITY: createProposal rejects caller-controlled two_level policy for new rules requiring three_level approval', async () => {
   const service = loadRuleService();
   const ws = makeTempWorkspace();
-  
   try {
-    const authoring = createAuthoringService({
-      ruleService: service,
-      root: ws.dir,
-      storageDir: ws.storageDir,
-    });
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
 
-    // Create a proposal to generate audit entries with canonical digests
-    const created = await authoring.createProposal({
-      changeType: 'create',
-      approvalPolicy: 'two_level',
-      ruleId: 'test.backward-compat',
-      program: 'snap',
-      jurisdiction: 'US',
-      kind: 'parameter',
-      unit: 'count',
-      period: 'month',
-      title: 'Backward compatibility test',
-      statement: 'Test that old and new digests both verify',
-      effectiveFrom: '2026-01-01',
-      value: 100,
-      rationale: 'Testing backward compatibility',
-      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
-      workedExamples: [{ name: 'Test', on: '2026-01-15', facts: {}, expect: 100 }],
-      author: AUTHOR,
-    });
-
-    // Verify the audit chain is valid with canonical digests
-    let audit = await authoring.getAuditLog();
-    assert.equal(audit.integrity.valid, true, 'Audit chain with canonical digests is valid');
-    assert.equal(audit.integrity.count, 1, 'One audit entry created');
-
-    // Now manually create a legacy-style entry with insertion-order digest
-    // and verify it still validates (backward compatibility)
-    const auditPath = join(ws.storageDir, 'audit-log.jsonl');
-    const existingEntries = readFileSync(auditPath, 'utf8')
-      .split('\n')
-      .filter((line) => line.trim())
-      .map((line) => JSON.parse(line));
-
-    // Create a second entry with insertion-order digest (legacy format)
-    const { createHash } = await import('node:crypto');
-    const sha256Legacy = (value) => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value), 'utf8').digest('hex');
-    
-    const legacyPayload = {
-      seq: 2,
-      timestamp: new Date().toISOString(),
-      proposalId: created.proposal.id,
-      action: 'test_legacy',
-      actor: { id: AUTHOR.id, name: AUTHOR.name, role: AUTHOR.role, level: 1 },
-      rationale: 'Legacy digest test',
-      proposalSha256: sha256Legacy({ test: 'data' }),
-      previousSha256: existingEntries[0].entrySha256,
-    };
-    const legacyEntry = { ...legacyPayload, entrySha256: sha256Legacy(legacyPayload) };
-    
-    // Append the legacy entry
-    writeFileSync(
-      auditPath,
-      existingEntries.concat(legacyEntry).map((e) => JSON.stringify(e)).join('\n') + '\n',
-      'utf8'
+    // Attempt to create a new rule with two_level policy (should require three_level)
+    await assert.rejects(
+      () => authoring.createProposal({
+        changeType: 'create',
+        approvalPolicy: 'two_level', // Attacker tries to bypass Level 2 review
+        ruleId: 'snap.caregiver-exemption.bypass-test',
+        program: 'snap',
+        jurisdiction: 'US',
+        kind: 'test',
+        unit: 'bool',
+        period: 'month',
+        title: 'Caregiver exemption test',
+        statement: 'Test rule with logic requiring three-level approval.',
+        rationale: 'Attempting to bypass Level 2 review.',
+        effectiveFrom: '2027-01-01',
+        legalBasis: [{ citation: '7 CFR 273.24', role: 'sets' }],
+        decisionTable: {
+          defaultOutcome: false,
+          rows: [
+            { priority: 10, conditions: [{ fact: 'hasChild', op: 'eq', value: true }], outcome: true },
+          ],
+        },
+        workedExamples: [
+          { name: 'Has child', on: '2027-01-15', facts: { hasChild: true }, expect: true },
+        ],
+        author: AUTHOR,
+      }),
+      (err) => {
+        return err.code === 'bad_proposal' 
+          && err.status === 400 
+          && err.message.includes('three-level approval policy')
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Server must reject two_level policy for new rules with logic',
     );
-
-    // Verify the chain still validates with mixed digest types
-    audit = await authoring.getAuditLog();
-    assert.equal(audit.integrity.valid, true, 'Audit chain with mixed canonical and legacy digests is valid');
-    assert.equal(audit.integrity.count, 2, 'Both entries validate');
   } finally {
     ws.cleanup();
   }
 });
 
-test('Tampered audit entry is detected even with canonical digest', async () => {
+test('SECURITY: createProposal rejects caller-controlled two_level policy for logic-bearing amendments', async () => {
   const service = loadRuleService();
   const ws = makeTempWorkspace();
-  
   try {
-    const authoring = createAuthoringService({
-      ruleService: service,
-      root: ws.dir,
-      storageDir: ws.storageDir,
-    });
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
 
-    // Create a proposal to generate audit entries
-    await authoring.createProposal({
-      changeType: 'create',
-      approvalPolicy: 'two_level',
-      ruleId: 'test.tamper-detection',
-      program: 'snap',
-      jurisdiction: 'US',
-      kind: 'parameter',
-      unit: 'count',
-      period: 'month',
-      title: 'Tamper detection test',
-      statement: 'Test that tampering is detected',
-      effectiveFrom: '2026-01-01',
-      value: 100,
-      rationale: 'Testing tamper detection',
-      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
-      workedExamples: [{ name: 'Test', on: '2026-01-15', facts: {}, expect: 100 }],
+    // Attempt to amend an existing rule (snap.exp.issue-days) with logic using two_level policy
+    // This should be rejected because adding logic requires three_level approval
+    await assert.rejects(
+      () => authoring.createProposal({
+        changeType: 'amend',
+        approvalPolicy: 'two_level', // Attacker tries to bypass Level 2 review
+        ruleId: 'snap.exp.issue-days', // Existing rule in the repository
+        effectiveFrom: '2027-01-01',
+        logic: {
+          op: 'gte',
+          args: [{ fact: 'daysAfterFiling' }, 7], // Logic-bearing amendment
+        },
+        rationale: 'Attempting to bypass Level 2 review for logic change.',
+        legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+        workedExamples: [
+          { name: 'Seven days', on: '2027-01-15', facts: { daysAfterFiling: 7 }, expect: true },
+        ],
+        author: AUTHOR,
+      }),
+      (err) => {
+        return err.code === 'bad_proposal' 
+          && err.status === 400 
+          && err.message.includes('three-level approval policy')
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Server must reject two_level policy for logic-bearing amendments',
+    );
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal allows two_level policy only for simple parameter amendments without logic', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Simple parameter amendment (no logic) should allow two_level policy
+    const created = await authoring.createProposal({
+      changeType: 'amend',
+      approvalPolicy: 'two_level', // This is allowed for simple parameter changes
+      ruleId: 'snap.exp.issue-days',
+      effectiveFrom: '2027-01-01',
+      value: 5, // Simple value change, no logic
+      rationale: 'Simple parameter update allowed with two-level approval.',
+      legalBasis: [{ citation: '7 CFR 273.2(i)(3)(i)', role: 'changes' }],
+      workedExamples: [
+        { name: 'Expedited issuance on 2027-01-15', on: '2027-01-15', facts: {}, expect: 5 },
+      ],
       author: AUTHOR,
     });
 
-    // Verify the audit chain is initially valid
-    let audit = await authoring.getAuditLog();
-    assert.equal(audit.integrity.valid, true, 'Initial audit chain is valid');
+    assert.equal(created.proposal.approvalPolicy, 'two_level', 'Simple parameter amendments may use two_level policy');
+    assert.equal(created.validation.passed, true);
+  } finally {
+    ws.cleanup();
+  }
+});
 
-    // Tamper with the audit log by modifying the rationale
-    const auditPath = join(ws.storageDir, 'audit-log.jsonl');
-    const entries = readFileSync(auditPath, 'utf8')
-      .split('\n')
-      .filter((line) => line.trim())
-      .map((line) => JSON.parse(line));
+test('SECURITY: three_level proposals cannot be approved from in_review status, enforcing Level 2 review', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
 
-    entries[0].rationale = 'TAMPERED RATIONALE';
-    
-    writeFileSync(
-      auditPath,
-      entries.map((e) => JSON.stringify(e)).join('\n') + '\n',
-      'utf8'
+    // Create a new rule that requires three_level approval
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level',
+      ruleId: 'snap.test-rule.security',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Security test rule',
+      statement: 'Test rule for security validation.',
+      rationale: 'Testing three-level enforcement.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'eligible', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Eligible case', on: '2027-01-15', facts: { eligible: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+
+    // Level 3 Director attempts to approve directly from in_review, bypassing Level 2 review
+    await assert.rejects(
+      () => authoring.decideProposal(created.proposal.id, { actor: DIRECTOR, decision: 'approve' }),
+      (err) => {
+        return err.code === 'invalid_transition' 
+          && err.status === 409 
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Three-level proposals must not be approvable from in_review status',
     );
 
-    // Verify the tampered chain is detected as invalid
+    // Verify the proposal is still in_review
+    const proposals = await authoring.listProposals();
+    const proposal = proposals.find(p => p.id === created.proposal.id);
+    assert.equal(proposal.status, 'in_review', 'Proposal remains in_review after rejected approval attempt');
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: Level 4 Platform Owner also cannot bypass Level 2 review for three_level proposals', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level',
+      ruleId: 'snap.test-rule.owner-bypass',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Owner bypass test',
+      statement: 'Test that even Platform Owner cannot bypass Level 2 review.',
+      rationale: 'Testing Level 4 enforcement.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+
+    // Even Level 4 Platform Owner cannot approve from in_review for three_level policy
+    await assert.rejects(
+      () => authoring.decideProposal(created.proposal.id, { actor: OWNER, decision: 'approve' }),
+      (err) => {
+        return err.code === 'invalid_transition' 
+          && err.status === 409 
+          && err.message.includes('Level 2 Policy & Legal Review');
+      },
+      'Even Platform Owner (Level 4) cannot bypass Level 2 review',
+    );
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal accepts explicit three_level policy when three_level is required', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Explicitly requesting three_level when three_level is required should succeed
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      approvalPolicy: 'three_level', // Explicitly requesting the required policy
+      ruleId: 'snap.test-rule.explicit-three',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Explicit three-level test',
+      statement: 'Test that explicit three_level is accepted.',
+      rationale: 'Testing explicit policy acceptance.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.proposal.approvalPolicy, 'three_level');
+    assert.equal(created.validation.passed, true);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: createProposal defaults to three_level when no policy specified for new rules', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({ ruleService: service, root: ws.dir, storageDir: ws.storageDir });
+
+    // Omit approvalPolicy entirely - should default to three_level for new rules
+    const created = await authoring.createProposal({
+      changeType: 'create',
+      // approvalPolicy omitted
+      ruleId: 'snap.test-rule.default-policy',
+      program: 'snap',
+      jurisdiction: 'US',
+      kind: 'test',
+      unit: 'bool',
+      period: 'month',
+      title: 'Default policy test',
+      statement: 'Test that new rules default to three_level.',
+      rationale: 'Testing default policy.',
+      effectiveFrom: '2027-01-01',
+      legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+      decisionTable: {
+        defaultOutcome: false,
+        rows: [
+          { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+        ],
+      },
+      workedExamples: [
+        { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+      ],
+      author: AUTHOR,
+    });
+
+    assert.equal(created.proposal.approvalPolicy, 'three_level', 'New rules default to three_level policy');
+    assert.equal(created.validation.passed, true);
+  } finally {
+    ws.cleanup();
+  }
+});
+
+test('SECURITY: HTTP endpoint preserves server-enforced approval policy despite client manipulation', async () => {
+  const service = loadRuleService();
+  const ws = makeTempWorkspace();
+  const authorToken = 'author-token-security-test';
+  const directorToken = 'director-token-security-test';
+
+  const server = createApi(service, {
+    authoringStorageDir: ws.storageDir,
+    authoringTokens: {
+      [authorToken]: AUTHOR,
+      [directorToken]: DIRECTOR,
+    },
+  });
+
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  try {
+    // Client attempts to create a new rule with two_level policy via HTTP
+    const createRes = await fetch(`${base}/v1/authoring/proposals`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${authorToken}` },
+      body: JSON.stringify({
+        changeType: 'create',
+        approvalPolicy: 'two_level', // Client tries to bypass Level 2 review
+        ruleId: 'snap.http-bypass-test',
+        program: 'snap',
+        jurisdiction: 'US',
+        kind: 'test',
+        unit: 'bool',
+        period: 'month',
+        title: 'HTTP bypass test',
+        statement: 'Test HTTP endpoint enforcement.',
+        rationale: 'Testing HTTP security.',
+        effectiveFrom: '2027-01-01',
+        legalBasis: [{ citation: '7 CFR 273.1', role: 'sets' }],
+        decisionTable: {
+          defaultOutcome: false,
+          rows: [
+            { priority: 10, conditions: [{ fact: 'test', op: 'eq', value: true }], outcome: true },
+          ],
+        },
+        workedExamples: [
+          { name: 'Test case', on: '2027-01-15', facts: { test: true }, expect: true },
+        ],
+      }),
+    });
+
+    assert.equal(createRes.status, 400, 'HTTP endpoint rejects two_level policy for new rules');
+    const error = await createRes.json();
+    assert.equal(error.error.code, 'bad_proposal');
+    assert.match(error.error.message, /three-level approval policy/);
+    assert.match(error.error.message, /Level 2 Policy & Legal Review/);
+  } finally {
+    server.close();
+    ws.cleanup();
+  }
+});
+
+test('canonical audit digests ignore object key order and preserve JSON values', () => {
+  const first = {
+    actor: { role: 'policy_author', id: 'maya.patel' },
+    details: [1, undefined, null],
+    rationale: null,
+  };
+  const reordered = {
+    rationale: null,
+    details: [1, null, null],
+    actor: { id: 'maya.patel', role: 'policy_author' },
+  };
+
+  assert.equal(canonicalJson(first), canonicalJson(reordered));
+  assert.equal(auditEntryDigest(first), auditEntryDigest(reordered));
+  assert.deepEqual(JSON.parse(canonicalJson(first)), reordered);
+});
+
+test('PostgreSQL JSONB key reordering leaves the audit chain valid', async () => {
+  const { pool } = createFakePostgresPool({ reorderAuditEntries: true });
+  const authoring = createAuthoringService({
+    ruleService: loadRuleService(),
+    store: createPostgresAuthoringStore({ pool }),
+    writeActivatedRuleToDisk: false,
+  });
+
+  const created = await authoring.createProposal(makeAuditProposal());
+  await authoring.submitProposal(created.proposal.id, { actor: AUTHOR });
+  await authoring.decideProposal(created.proposal.id, {
+    actor: OWNER,
+    decision: 'approve',
+    rationale: 'Approved for the JSONB round-trip check.',
+  });
+
+  const audit = await authoring.getAuditLog();
+  assert.equal(audit.integrity.valid, true);
+  assert.equal(audit.integrity.count, 3);
+  for (let index = 0; index < audit.entries.length - 1; index += 1) {
+    assert.equal(audit.entries[index].previousSha256, audit.entries[index + 1].entrySha256);
+  }
+  assert.equal(audit.entries.at(-1).previousSha256, '0'.repeat(64));
+});
+
+test('legacy audit digests remain valid and tampering is detected', async () => {
+  const ws = makeTempWorkspace();
+  try {
+    const authoring = createAuthoringService({
+      ruleService: loadRuleService(),
+      root: ws.dir,
+      storageDir: ws.storageDir,
+    });
+    const created = await authoring.createProposal(makeAuditProposal());
+    const auditPath = join(ws.storageDir, 'audit-log.jsonl');
+    const entries = readFileSync(auditPath, 'utf8').trim().split('\n').map((line) => JSON.parse(line));
+    const legacyBody = {
+      seq: 2,
+      timestamp: new Date().toISOString(),
+      proposalId: created.proposal.id,
+      action: 'legacy_test',
+      actor: { id: AUTHOR.id, name: AUTHOR.name, role: AUTHOR.role, level: 1 },
+      rationale: 'Legacy insertion-order digest.',
+      proposalSha256: 'a'.repeat(64),
+      previousSha256: entries[0].entrySha256,
+    };
+    const legacyDigest = createHash('sha256').update(JSON.stringify(legacyBody), 'utf8').digest('hex');
+    entries.push({ ...legacyBody, entrySha256: legacyDigest });
+    writeFileSync(auditPath, `${entries.map((entry) => JSON.stringify(entry)).join('\n')}\n`, 'utf8');
+
+    let audit = await authoring.getAuditLog();
+    assert.equal(audit.integrity.valid, true);
+    assert.equal(audit.integrity.count, 2);
+
+    entries[0].rationale = 'Changed after signing.';
+    writeFileSync(auditPath, `${entries.map((entry) => JSON.stringify(entry)).join('\n')}\n`, 'utf8');
     audit = await authoring.getAuditLog();
-    assert.equal(audit.integrity.valid, false, 'Tampered audit chain is detected as invalid');
-    assert.equal(audit.integrity.brokenAt, 1, 'Tamper detected at first entry');
+    assert.equal(audit.integrity.valid, false);
+    assert.equal(audit.integrity.brokenAt, 1);
   } finally {
     ws.cleanup();
   }

@@ -18,7 +18,7 @@ export function canonicalJson(value) {
   if (value && typeof value === 'object') {
     const parts = Object.keys(value)
       .filter((key) => value[key] !== undefined)
-      .sort()
+      .sort((left, right) => left.localeCompare(right, 'en'))
       .map((key) => `${JSON.stringify(key)}:${canonicalJson(value[key])}`);
     return `{${parts.join(',')}}`;
   }

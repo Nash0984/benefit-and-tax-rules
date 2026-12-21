@@ -93,10 +93,12 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     find(rule.id);
     const facts = rule.facts ?? {};
     if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
-    const overrides = rule.overrides ?? null;
-    if (overrides !== null && (typeof overrides !== 'object' || Array.isArray(overrides))) {
-      throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
+    // The gate attests the published rules. A caller-supplied override would let the caller choose the rule logic that Z3
+    // solves and that the attestation is issued for, so overrides are refused here, before any solving starts.
+    if (rule.overrides !== undefined && rule.overrides !== null) {
+      throw new ServiceError(400, 'bad_overrides', 'verify-explanation attests the published rules and does not accept overrides. Remove rule.overrides.');
     }
+    const overrides = null;
     if (!Array.isArray(quotedExcerpts)) throw new ServiceError(400, 'bad_quoted_excerpts', 'quotedExcerpts must be an array of strings.');
     return { explanation, id: rule.id, facts, day: day(rule.on), overrides, quotedExcerpts };
   };
