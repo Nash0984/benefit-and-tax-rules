@@ -621,6 +621,14 @@
       "ruleCount": 1
     },
     {
+      "id": "caretaker_child_6_to_13",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "caretaker_child_under_6",
       "unit": "bool",
       "programs": [
