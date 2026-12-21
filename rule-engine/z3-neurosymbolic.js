@@ -1192,19 +1192,21 @@ export function selectProgramAxioms(book, {
   if (!isIsoDate(day)) return { status: 'unresolved', reasonCode: 'INVALID_EFFECTIVE_DATE' };
   if (!facts || typeof facts !== 'object' || Array.isArray(facts)) return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID' };
 
+  if (ruleIds !== null && (!Array.isArray(ruleIds) || ruleIds.some((id) => typeof id !== 'string'))) {
+    return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: 'ruleIds must be an array of rule identifier strings.' };
+  }
+
   const allRecords = [];
   const allIds = typeof book.ids === 'function' ? book.ids() : book.rules.keys();
   for (const id of allIds) {
     const record = book.rule(id);
-    if (ruleIds !== null) {
-      if (!ruleIds.includes(id)) continue;
-    } else {
-      if (record.program !== program) continue;
-      const matchesJurisdiction = record.jurisdiction === jurisdiction
-        || (includeFederalFloor && jurisdiction !== 'US' && record.jurisdiction === 'US');
-      if (!matchesJurisdiction) continue;
-      if (scope === 'formal' && !id.startsWith('fr-')) continue;
-    }
+    // Explicit rule IDs may only narrow the selection; they must never widen it beyond the requested program and jurisdiction.
+    if (ruleIds !== null && !ruleIds.includes(id)) continue;
+    if (record.program !== program) continue;
+    const matchesJurisdiction = record.jurisdiction === jurisdiction
+      || (includeFederalFloor && jurisdiction !== 'US' && record.jurisdiction === 'US');
+    if (!matchesJurisdiction) continue;
+    if (ruleIds === null && scope === 'formal' && !id.startsWith('fr-')) continue;
     if (record.unit !== 'bool') continue;
     let version;
     try {
