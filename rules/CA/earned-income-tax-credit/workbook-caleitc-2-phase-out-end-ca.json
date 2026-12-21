@@ -19,7 +19,7 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 3095000,
+      "value": 3290100,
       "legal_basis": [
         {
           "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 4, column phaseOutEndCents (no citation in the source row)",
@@ -36,7 +36,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "CalEITC TY2025, 2 children: phaseOutEndCents",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Proof task, 2026-12-06: the source differs. Source: $32,900 income limit (credit ends above $32,900), TY2025. Quote: \"| 2 | $32,900 | $3,339 | $1,189 | $1,189 | $7,152 |\" (https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html). Value left as loaded until Graham decides."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Proof task, 2026-12-06: the source differs. Source: $32,900 income limit (credit ends above $32,900), TY2025. Quote: \"| 2 | $32,900 | $3,339 | $1,189 | $1,189 | $7,152 |\" (https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html). Value corrected from 3095000 to 3290100 (first cent amount at which the credit is zero, i.e. $32,901) so that the inclusive zero-credit cutoff (earnedIncomeCents >= phaseOutEndCents) no longer zeroes eligible incomes up to and including $32,900."
     }
   ],
   "origin": [

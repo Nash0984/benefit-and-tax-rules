@@ -15,7 +15,8 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-09-30"
       },
       "status": "active",
       "value": true,
@@ -35,7 +36,7 @@
         "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
       },
       "title": "California CalFresh ABAWD Statewide Waiver: isActive",
-      "notes": "waiverName: California CalFresh ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in California are exempt from the 3-month time limit due to documented insufficient job availability statewide. BBCE gross income limit 200% FPL (Cal. Welf. & Inst. Code Sec. 18901.3).. Workbook source file: seedJurisdictionWaivers.ts. Proof task, 2026-12-06: the source differs. Source: Statewide waiver in effect Oct 1, 2025 but ended; as of Oct 1, 2026 California has only a partial (county) waiver.. Quote: \"States and Territories approved for Statewide time limit waivers - (0) ... States and Territories approved for partial time limit waivers - (12) ... Alaska Arizona California Kentucky ... Updated to show waivers in effect as of October 1, 2026.\" (https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf). Value left as loaded until Graham decides."
+      "notes": "waiverName: California CalFresh ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in California are exempt from the 3-month time limit due to documented insufficient job availability statewide. BBCE gross income limit 200% FPL (Cal. Welf. & Inst. Code Sec. 18901.3).. Workbook source file: seedJurisdictionWaivers.ts. Proof task, 2026-12-06: the source differs. Source: Statewide waiver in effect Oct 1, 2025 but ended; as of Oct 1, 2026 California has only a partial (county) waiver.. Quote: \"States and Territories approved for Statewide time limit waivers - (0) ... States and Territories approved for partial time limit waivers - (12) ... Alaska Arizona California Kentucky ... Updated to show waivers in effect as of October 1, 2026.\" (https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf). The statewide waiver is not in effect as of 2026-10-01, so this version is closed on 2026-09-30 and no longer applies to later dates."
     }
   ],
   "origin": [
