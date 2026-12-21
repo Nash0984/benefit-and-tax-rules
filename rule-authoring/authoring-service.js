@@ -6,7 +6,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
-import { createFileAuthoringStore, GENESIS_HASH } from './authoring-store.js';
+import { auditEntryDigest, createFileAuthoringStore, GENESIS_HASH } from './authoring-store.js';
 
 export const STAFF_ROLES = Object.freeze({
   policy_author: { id: 'policy_author', label: 'Policy Author / Analyst', level: 1 },
@@ -293,8 +293,10 @@ export function createAuthoringService({
     for (let i = 0; i < entries.length; i += 1) {
       const entry = entries[i];
       const { entrySha256, ...rest } = entry;
-      const expected = sha256(rest);
-      if (entry.previousSha256 !== prev || entrySha256 !== expected || entry.seq !== i + 1) {
+      // Canonical digest is order-independent; the legacy insertion-order digest is still accepted
+      // so file-store entries written before canonicalization continue to verify.
+      const matches = entrySha256 === auditEntryDigest(rest) || entrySha256 === sha256(rest);
+      if (entry.previousSha256 !== prev || !matches || entry.seq !== i + 1) {
         return { valid: false, count: entries.length, headSha256: prev, brokenAt: i + 1 };
       }
       prev = entrySha256;

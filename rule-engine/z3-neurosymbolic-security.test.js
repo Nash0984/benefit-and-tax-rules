@@ -71,32 +71,31 @@ test('selectProgramAxioms: explicit ruleIds must not bypass jurisdiction validat
   assert.ok(!allRuleIds.includes(paSnapRuleId), 'PA rule should not appear in any result list');
 });
 
-test('selectProgramAxioms: explicit ruleIds can narrow selection within the same program and jurisdiction', () => {
-  // Verify that legitimate use of ruleIds (narrowing within the correct program/jurisdiction) still works
+test('selectProgramAxioms: explicit in-scope ruleIds remain selectable across scope filters', () => {
   const alMedicaidRuleId = 'fr-al-medicaid-children-146fpl';
-  const program = 'medicaid';
-  const jurisdiction = 'AL';
-  
   const facts = {
     magi_income: { value: 200000, unit: 'cents', period: 'month' },
     federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
   };
 
-  const result = selectProgramAxioms(book, {
-    program,
-    jurisdiction,
-    day,
-    facts,
-    ruleIds: [alMedicaidRuleId],
-    includeFederalFloor: false,
-    scope: 'all',
-  });
+  for (const scope of ['all', 'formal']) {
+    const result = selectProgramAxioms(book, {
+      program: 'medicaid',
+      jurisdiction: 'AL',
+      day,
+      facts,
+      ruleIds: [alMedicaidRuleId],
+      includeFederalFloor: false,
+      scope,
+    });
 
-  assert.equal(result.status, 'ready', 'Selection should complete successfully');
-  
-  // The rule should be selected because it matches program, jurisdiction, and is in ruleIds
-  const applicableIds = result.applicable.map(r => r.ruleId);
-  assert.ok(applicableIds.includes(alMedicaidRuleId), 'Medicaid rule should be selected for Medicaid program in AL');
+    assert.equal(result.status, 'ready', `Selection should complete with scope=${scope}`);
+    const applicableIds = result.applicable.map((rule) => rule.ruleId);
+    assert.ok(
+      applicableIds.includes(alMedicaidRuleId),
+      `Explicit in-scope rule should remain selected with scope=${scope}`,
+    );
+  }
 });
 
 test('selectProgramAxioms: cross-program rule injection attempt is blocked', () => {
@@ -266,36 +265,4 @@ test('selectProgramAxioms: multiple out-of-scope rules are all rejected', () => 
   const allRuleIds = [...result.applicable, ...result.unverified].map(r => r.ruleId);
   assert.ok(!allRuleIds.includes(medicaidRuleId), 'Medicaid rule should be rejected');
   assert.ok(!allRuleIds.includes(tanfRuleId), 'TANF rule should be rejected');
-});
-
-test('selectProgramAxioms: scope filtering still applies when ruleIds is provided', () => {
-  // When ruleIds is provided, scope filtering should still be respected for narrowing
-  // However, the fix changes behavior: scope='formal' is only applied when ruleIds is null
-  const alMedicaidRuleId = 'fr-al-medicaid-children-146fpl'; // This is a formal rule (starts with 'fr-')
-  const program = 'medicaid';
-  const jurisdiction = 'AL';
-  
-  const facts = {
-    magi_income: { value: 200000, unit: 'cents', period: 'month' },
-    federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
-  };
-
-  // With ruleIds provided and scope='formal', the rule should still be selected
-  // because the fix only applies scope filtering when ruleIds is null
-  const result = selectProgramAxioms(book, {
-    program,
-    jurisdiction,
-    day,
-    facts,
-    ruleIds: [alMedicaidRuleId],
-    includeFederalFloor: false,
-    scope: 'formal',
-  });
-
-  assert.equal(result.status, 'ready', 'Selection should complete successfully');
-  
-  // The formal rule should be selected because it matches program and jurisdiction
-  const applicableIds = result.applicable.map(r => r.ruleId);
-  assert.ok(applicableIds.includes(alMedicaidRuleId), 
-    'Formal rule should be selected when explicitly requested via ruleIds');
 });
