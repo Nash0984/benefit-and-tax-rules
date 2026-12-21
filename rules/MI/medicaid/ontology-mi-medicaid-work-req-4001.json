@@ -96,19 +96,37 @@
           "role": "implements",
           "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Assistance-Programs/Medicaid-BPHASA/2026-Bulletins/Final-Bulletin-MMP-26-57-Eligbility-final.pdf?rev=69076cb242f44265ae52bbc433d09472",
           "quote": "The effective date for Healthy Michigan Plan work requirements is January 1, 2027."
+        },
+        {
+          "citation": "MDHHS Provider Letter L 26-73, Healthy Michigan Plan Work Requirement Implementation Update (Dec. 15, 2026)",
+          "role": "explains",
+          "url": "https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Assistance-Programs/Medicaid-BPHASA/2026-L-Letters/Numbered-Letter-L-26-73-Work-Requirements---FINAL.pdf",
+          "role_note": "Confirms Michigan's hold-harmless implementation from January 1 through June 30, 2027 and does not report a CMS good-faith exemption decision."
+        },
+        {
+          "citation": "MDHHS, New Healthy Michigan Plan Work Requirements (updated Dec. 9, 2026)",
+          "role": "explains",
+          "url": "https://www.michigan.gov/healthymiplan/new-medicaid-work-requirements",
+          "role_note": "States that work requirements begin January 1, 2027, while the state's hold-harmless period prevents denial or loss of coverage solely for noncompliance through June 30, 2027."
+        },
+        {
+          "citation": "State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
+          "role": "explains",
+          "url": "https://www.medicaid.gov/Federal-Policy-Guidance/Downloads/smd26006.pdf",
+          "role_note": "Makes the hold-harmless period available through June 30, 2027, subject to CMS approval of a state mitigation plan."
         }
       ],
       "evidence": {
-        "verified_by": "Federal Register and Michigan MDHHS bulletin reviewed",
+        "verified_by": "Federal Register, Michigan MDHHS notices, and CMS SMD 26-006 reviewed",
         "verified_at": "2026-12-21"
       },
       "change": {
         "by": "Rules Jawn legal-source review",
         "at": "2026-12-21",
-        "reason": "Corrected the unsupported imported date to the January 1, 2027 federal default, confirmed by Michigan MDHHS."
+        "reason": "Kept the January 1, 2027 rule effective date and recorded Michigan's exemption-request status and separately announced hold-harmless protection."
       },
       "title": "Michigan Healthy Michigan Plan adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
-      "notes": "Michigan Healthy Michigan Plan adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 §71119. Decides: medicaid_mi_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Michigan MDHHS Bulletin MMP 26-57 confirms January 1, 2027, the federal default. The federal provision is Social Security Act §1902(xx), 42 U.S.C. §1396a(xx), added by Pub. L. 119-21 §71119."
+      "notes": "Michigan Healthy Michigan Plan adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 §71119. Decides: medicaid_mi_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Michigan MDHHS Bulletin MMP 26-57 confirms January 1, 2027, the federal default. The federal provision is Social Security Act §1902(xx), 42 U.S.C. §1396a(xx), added by Pub. L. 119-21 §71119.\n\nImplementation timing and temporary protections are tracked separately from the rule's January 1, 2027 effective date. MDHHS Bulletin MMP 26-57 (December 1, 2026) says Michigan requested a good-faith effort exemption and federal review and discussions were ongoing. No CMS decision document or CMS-published state decision was located as of December 21, 2026. MDHHS Provider Letter L 26-73 (December 15) confirms Michigan is implementing the hold-harmless option but does not state a CMS good-faith exemption decision. The Michigan State Medical Society reported on December 17 that CMS denied the request, but did not link to a CMS decision; that report conflicts with the last explicit official status and is not treated as a verified CMS decision. Michigan's state agency has announced that, while the work requirement takes effect January 1, 2027, otherwise eligible people will not be denied or lose coverage solely for not meeting it from January 1 through June 30, 2027; beginning July 1, 2027, work compliance may again affect eligibility. CMS SMD 26-006 requires CMS approval of a mitigation plan, but no separate CMS approval document was located."
     }
   ],
   "tests": [
