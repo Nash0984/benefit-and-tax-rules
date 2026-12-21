@@ -714,9 +714,14 @@ export function createAuthoringService({
 
     const workedExamples = normalizeWorkedExamples(input.workedExamples);
     const defaultPolicy = (changeType === 'amend' && !logic) ? 'two_level' : 'three_level';
-    const approvalPolicy = typeof input.approvalPolicy === 'string' && APPROVAL_POLICIES.has(input.approvalPolicy)
+    const requestedPolicy = typeof input.approvalPolicy === 'string' && APPROVAL_POLICIES.has(input.approvalPolicy)
       ? input.approvalPolicy
       : defaultPolicy;
+    // The required policy is derived server-side; a caller may only request an equal or stricter policy.
+    if (defaultPolicy === 'three_level' && requestedPolicy !== 'three_level') {
+      throw new ServiceError(400, 'bad_proposal', 'This change requires the three-level approval policy, including Level 2 Policy & Legal Review.');
+    }
+    const approvalPolicy = requestedPolicy;
 
     const targetFile = existing?.file ?? `rules/${jurisdiction}/${program}/${ruleId}.json`;
     resolveRulePath(root, targetFile);
