@@ -18,6 +18,86 @@
       ]
     },
     {
+      "program": "medicaid",
+      "jurisdiction": "AK",
+      "ruleId": "ontology.ak-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule; Alaska's approved exemption means the requirement does not apply through June 30, 2027. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "CA",
+      "ruleId": "ontology.ca-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medi-Cal eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, continuous eligibility, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "DC",
+      "ruleId": "ontology.dc-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, District exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "IN",
+      "ruleId": "ontology.in-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "MD",
+      "ruleId": "ontology.md-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "MI",
+      "ruleId": "ontology.mi-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "NM",
+      "ruleId": "ontology.nm-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "PA",
+      "ruleId": "ontology.pa-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medical Assistance eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, continuous eligibility, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "UT",
+      "ruleId": "ontology.ut-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
+      "program": "medicaid",
+      "jurisdiction": "VA",
+      "ruleId": "ontology.va-medicaid-work-req-4001",
+      "limitations": [
+        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+      ]
+    },
+    {
       "program": "tanf",
       "jurisdiction": "PA",
       "ruleId": "tanf.screen.income-under-limit.pa",
@@ -274,11 +354,27 @@
       ]
     },
     {
+      "program": "liheap",
+      "jurisdiction": "PA",
+      "ruleId": "fr-pa-liheap-income-60smi",
+      "limitations": [
+        "Pennsylvania annual gross-income limit screen only, using 150% of the HHS poverty guideline for household size and the rule version effective on the supplied date. Does not determine crisis eligibility, heating assistance amount, utility shutoff or emergency status, household composition beyond the supplied size, or other application and program requirements."
+      ]
+    },
+    {
       "program": "medicaid",
       "jurisdiction": "US",
       "ruleId": "fr-us-medicaid-overall-eligible-gate",
       "limitations": [
         "Federal gate only; category, income, and residency determinations must be supplied as facts, and state-specific rules are not evaluated."
+      ]
+    },
+    {
+      "program": "snap",
+      "jurisdiction": "CA",
+      "ruleId": "fr-ca-snap-bbce-200fpl",
+      "limitations": [
+        "California CalFresh BBCE gross-income screen only, using a supplied monthly poverty guideline and the 200% threshold. Does not determine household composition, countable income, deductions, net-income test, resource treatment, categorical eligibility, work rules, immigration status, or other federal and state requirements."
       ]
     },
     {

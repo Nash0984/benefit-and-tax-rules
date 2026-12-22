@@ -55,7 +55,10 @@ test('http api: program decisions include every pair and accept case-insensitive
     const catalog = await json(await fetch(`${base}/v1/decisions`));
     assert.equal(catalog.body.length, service.listPrograms().length * service.listJurisdictions().length);
     assert.deepEqual(catalog.body, service.listProgramDecisions());
-    assert.ok(catalog.body.some((entry) => entry.program === 'snap' && entry.jurisdiction === 'CA' && entry.status === 'unsupported'));
+    assert.ok(catalog.body.some((entry) => entry.program === 'snap'
+      && entry.jurisdiction === 'CA'
+      && entry.status === 'partial'
+      && entry.ruleId === 'fr-ca-snap-bbce-200fpl'));
 
     const metadata = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('uNiTeD sTaTeS')}`));
     assert.equal(metadata.body.jurisdiction, 'US');

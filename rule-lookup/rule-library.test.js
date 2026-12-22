@@ -63,7 +63,23 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
     ruleId: 'fr-us-ccdf-overall-eligible-gate',
     limitations: ['Federal gate only; state-specific income limits and other state-plan requirements are not evaluated.'],
   });
-  assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).status, 'unsupported');
+  for (const [program, jurisdiction, ruleId] of [
+    ['medicaid', 'AK', 'ontology.ak-medicaid-work-req-4001'],
+    ['medicaid', 'CA', 'ontology.ca-medicaid-work-req-4001'],
+    ['medicaid', 'DC', 'ontology.dc-medicaid-work-req-4001'],
+    ['medicaid', 'IN', 'ontology.in-medicaid-work-req-4001'],
+    ['medicaid', 'MD', 'ontology.md-medicaid-work-req-4001'],
+    ['medicaid', 'MI', 'ontology.mi-medicaid-work-req-4001'],
+    ['medicaid', 'NM', 'ontology.nm-medicaid-work-req-4001'],
+    ['medicaid', 'PA', 'ontology.pa-medicaid-work-req-4001'],
+    ['medicaid', 'UT', 'ontology.ut-medicaid-work-req-4001'],
+    ['medicaid', 'VA', 'ontology.va-medicaid-work-req-4001'],
+    ['liheap', 'PA', 'fr-pa-liheap-income-60smi'],
+    ['snap', 'CA', 'fr-ca-snap-bbce-200fpl'],
+  ]) {
+    assert.equal(service.getProgramDecision({ program, jurisdiction }).ruleId, ruleId, `${program}/${jurisdiction} is wired to its cited state rule`);
+  }
+  assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).ruleId, 'fr-ca-snap-bbce-200fpl');
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'nyc' }).jurisdiction, 'NYC');
   assert.throws(() => service.getProgramDecision({ program: 'snap', jurisdiction: 'Atlantis' }), { status: 404, code: 'unknown_jurisdiction' });
 });
