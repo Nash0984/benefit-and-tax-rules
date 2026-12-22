@@ -1077,6 +1077,14 @@
       "ruleCount": 11
     },
     {
+      "id": "community_service_hours_monthly",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
+    },
+    {
       "id": "compatThresholdPercent",
       "unit": "percent",
       "programs": [
@@ -1578,6 +1586,22 @@
         "snap"
       ],
       "ruleCount": 6
+    },
+    {
+      "id": "education_enrolled_half_time",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
+    },
+    {
+      "id": "education_program_hours_monthly",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
     },
     {
       "id": "eitc_agi_phaseout_cents",
@@ -3432,6 +3456,14 @@
       "ruleCount": 1
     },
     {
+      "id": "individual_monthly_income_cents",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
+    },
+    {
       "id": "infantAgeMonths",
       "unit": "months",
       "programs": [
@@ -3721,6 +3753,14 @@
         "volunteer-income-tax-assistance"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "is_seasonal_worker",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
     },
     {
       "id": "is_uninsured",
@@ -7247,6 +7287,14 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "seasonal_worker_average_monthly_income_previous_six_months_cents",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
     },
     {
       "id": "services_performed_by_an_alien",
@@ -11718,7 +11766,15 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 9
+      "ruleCount": 10
+    },
+    {
+      "id": "work_program_hours_monthly",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
     },
     {
       "id": "work_registered",

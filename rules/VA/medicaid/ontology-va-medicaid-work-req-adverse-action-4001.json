@@ -22,7 +22,7 @@
           "citation": "Office of Governor Abigail Spanberger, Governor Announces Action to Protect Medicaid Coverage for Virginians (Nov. 25, 2026)",
           "role": "implements",
           "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/november-releases/name-1130208-en.html",
-          "quote": "By electing to participate in a six-month federal “hold harmless” period through June 30, 2027, Virginia will have additional time to contend with deep federal cuts before Virginians are at risk of losing Medicaid coverage."
+          "quote": "By electing to participate in a six-month federal \u201chold harmless\u201d period through June 30, 2027, Virginia will have additional time to contend with deep federal cuts before Virginians are at risk of losing Medicaid coverage."
         },
         {
           "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
@@ -58,7 +58,7 @@
           "citation": "Office of Governor Abigail Spanberger, Governor Announces Action to Protect Medicaid Coverage for Virginians (Nov. 25, 2026)",
           "role": "implements",
           "url": "https://www.governor.virginia.gov/newsroom/news-releases/2026/november-releases/name-1130208-en.html",
-          "quote": "By electing to participate in a six-month federal “hold harmless” period through June 30, 2027, Virginia will have additional time to contend with deep federal cuts before Virginians are at risk of losing Medicaid coverage."
+          "quote": "By electing to participate in a six-month federal \u201chold harmless\u201d period through June 30, 2027, Virginia will have additional time to contend with deep federal cuts before Virginians are at risk of losing Medicaid coverage."
         },
         {
           "citation": "CMS State Medicaid Director Letter 26-006, Optional Hold Harmless Period for Community Engagement Implementation (Nov. 13, 2026)",
@@ -82,7 +82,14 @@
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     },
@@ -92,7 +99,14 @@
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     },
@@ -102,7 +116,14 @@
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": true
     },
@@ -112,7 +133,31 @@
       "facts": {
         "age": 30,
         "medicaid_va_work_req_exempt": false,
-        "work_hours_monthly": 80
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Virginia may not end coverage for a half-time student after the protection period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_va_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     }

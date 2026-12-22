@@ -85,7 +85,14 @@
       "facts": {
         "age": 30,
         "medicaid_pa_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     },
@@ -95,7 +102,14 @@
       "facts": {
         "age": 30,
         "medicaid_pa_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     },
@@ -105,7 +119,14 @@
       "facts": {
         "age": 30,
         "medicaid_pa_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": true
     },
@@ -115,7 +136,31 @@
       "facts": {
         "age": 30,
         "medicaid_pa_work_req_exempt": false,
-        "work_hours_monthly": 80
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Pennsylvania may not end coverage for a half-time student after the protection period",
+      "on": "2027-07-01",
+      "facts": {
+        "age": 30,
+        "medicaid_pa_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     }

@@ -24,6 +24,34 @@
     {
       "fact": "work_hours_monthly",
       "unit": "count"
+    },
+    {
+      "fact": "community_service_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "work_program_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "education_enrolled_half_time",
+      "unit": "bool"
+    },
+    {
+      "fact": "education_program_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "individual_monthly_income_cents",
+      "unit": "cents"
+    },
+    {
+      "fact": "is_seasonal_worker",
+      "unit": "bool"
+    },
+    {
+      "fact": "seasonal_worker_average_monthly_income_previous_six_months_cents",
+      "unit": "cents"
     }
   ],
   "versions": [
@@ -73,20 +101,14 @@
               ]
             },
             {
-              "op": "ge",
-              "args": [
-                {
-                  "fact": "work_hours_monthly"
-                },
-                80
-              ]
+              "ref": "medicaid-community-engagement-qualifying-activities"
             }
           ]
         }
       },
       "legal_basis": [
         {
-          "citation": "Social Security Act §1902(xx)(1), added by Pub. L. 119-21 §71119; 91 Fed. Reg. 33348, 33351 (June 3, 2026)",
+          "citation": "Social Security Act \u00a71902(xx)(1), added by Pub. L. 119-21 \u00a771119; 91 Fed. Reg. 33348, 33351 (June 3, 2026)",
           "role": "sets",
           "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
           "quote": "States that provide Medicaid coverage to applicable individuals as defined in section 1902(xx) of the Act generally must comply with the community engagement requirement no later than January 1, 2027; States may implement the community engagement requirement earlier, provided that certain conditions are met."
@@ -96,19 +118,26 @@
           "role": "implements",
           "url": "https://www.in.gov/fssa/hip/hip-work-requirements/info-for-hip-members",
           "quote": "Beginning January 1, 2027, Indiana Medicaid will implement work requirements for new applicants and existing Medicaid members eligible under the Healthy Indiana Plan (HIP)."
+        },
+        {
+          "citation": "42 U.S.C. 1396a(xx)(2); P.L. 119-21 sec. 71119; 42 CFR 435.552(a)-(g)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.552",
+          "quote": "(a) General rule. An applicable individual demonstrates community engagement for a month if the individual meets one or more of the following conditions: (1) The individual works not less than 80 hours. (2) The individual completes not less than 80 hours of community service. (3) The individual participates in a work program for not less than 80 hours. (4) The individual is enrolled in an educational program at least half-time. (5) The individual engages in any combination of the activities described in paragraphs (a)(1) through (4) of this section, for a total of not less than 80 hours; however, States are not permitted to combine educational program hours with another activity if the individual is enrolled in an educational program at least half-time. (6) The individual has a monthly income that is not less than the applicable minimum wage requirement under section 6 of the Fair Labor Standards Act of 1938 (29 U.S.C. 206(a)(1)(C)), multiplied by 80 hours. (7) The individual had an average monthly income over the preceding 6 months that is not less than the applicable minimum wage requirement under 29 U.S.C. 206(a)(1)(C) multiplied by 80 hours, and is a seasonal worker, as described in section 45R(d)(5)(B) of the Internal Revenue Code of 1986 (26 U.S.C. 45R(d)(5)(B)).",
+          "quote_sha256": "963be698847a41fa7ea30eccf28beed93913b991a7d77fb0635283f61d6703c5"
         }
       ],
       "evidence": {
-        "verified_by": "Federal Register and Indiana FSSA implementation materials reviewed",
+        "verified_by": "Replit Agent: verified against current eCFR 42 CFR 435.552 (issue date 2026-12-18) on 2026-12-21",
         "verified_at": "2026-12-21"
       },
       "change": {
-        "by": "Rules Jawn legal-source review",
+        "by": "Replit Agent",
         "at": "2026-12-21",
-        "reason": "Corrected the unsupported imported date to the January 1, 2027 federal default, confirmed by Indiana FSSA."
+        "reason": "Delegated community engagement compliance check to medicaid-community-engagement-qualifying-activities so all seven 42 CFR 435.552(a) pathways (work, community service, work program, half-time education, combined hours, monthly income, and seasonal-worker income) are evaluated."
       },
       "title": "Indiana HIP/Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
-      "notes": "Indiana HIP/Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 §71119. Decides: medicaid_in_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Indiana FSSA confirms January 1, 2027, the federal default. The federal provision is Social Security Act §1902(xx), 42 U.S.C. §1396a(xx), added by Pub. L. 119-21 §71119."
+      "notes": "Indiana HIP/Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 \u00a771119. Decides: medicaid_in_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Indiana FSSA confirms January 1, 2027, the federal default. The federal provision is Social Security Act \u00a71902(xx), 42 U.S.C. \u00a71396a(xx), added by Pub. L. 119-21 \u00a771119."
     }
   ],
   "tests": [
@@ -118,7 +147,14 @@
       "facts": {
         "age": 30,
         "medicaid_in_work_req_exempt": false,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": false
     },
@@ -128,7 +164,48 @@
       "facts": {
         "age": 30,
         "medicaid_in_work_req_exempt": false,
-        "work_hours_monthly": 80
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Indiana HIP community engagement is met by half-time educational enrollment with zero work hours",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "medicaid_in_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 0,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Indiana HIP community engagement is met by qualifying monthly income ($580.00)",
+      "on": "2027-01-01",
+      "facts": {
+        "age": 30,
+        "medicaid_in_work_req_exempt": false,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_program_hours_monthly": 0,
+        "individual_monthly_income_cents": 58000,
+        "is_seasonal_worker": false,
+        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
       },
       "expect": true
     }

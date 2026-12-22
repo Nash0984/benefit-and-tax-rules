@@ -24,30 +24,43 @@ const FACTS = {
 };
 
 test('runtime contract: Medicaid work requirements activate on January 1, 2027 across rules and the Worker', async () => {
+  const noActivities = {
+    work_hours_monthly: 0,
+    community_service_hours_monthly: 0,
+    work_program_hours_monthly: 0,
+    education_enrolled_half_time: false,
+    education_program_hours_monthly: 0,
+    individual_monthly_income_cents: 0,
+    is_seasonal_worker: false,
+    seasonal_worker_average_monthly_income_previous_six_months_cents: 0,
+  };
   const cases = [
     ['ontology.ca-medicaid-work-req-4001', {
-      age: 30, federally_funded: true, medicaid_ca_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, federally_funded: true, medicaid_ca_work_req_exempt: false, ...noActivities,
+    }],
+    ['ontology.dc-medicaid-work-req-4001', {
+      age: 30, federally_funded: true, medicaid_dc_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.in-medicaid-work-req-4001', {
-      age: 30, medicaid_in_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_in_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.md-medicaid-work-req-4001', {
-      age: 30, medicaidWorkRequirementEnabled: true, medicaid_md_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaidWorkRequirementEnabled: true, medicaid_md_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.mi-medicaid-work-req-4001', {
-      age: 30, medicaid_mi_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_mi_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.nm-medicaid-work-req-4001', {
-      age: 30, medicaid_nm_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_nm_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.pa-medicaid-work-req-4001', {
-      age: 30, medicaid_pa_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_pa_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.ut-medicaid-work-req-4001', {
-      age: 30, medicaid_ut_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_ut_work_req_exempt: false, ...noActivities,
     }],
     ['ontology.va-medicaid-work-req-4001', {
-      age: 30, medicaid_va_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_va_work_req_exempt: false, ...noActivities,
     }],
   ];
   const release = buildRelease({ commit: '3'.repeat(40) });
@@ -63,6 +76,32 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     assert.equal(service.evaluateRule({
       id, facts: { ...facts, work_hours_monthly: 80 }, on: '2027-01-01',
     }).value, true, `${id} accepts 80 hours on January 1`);
+    assert.equal(service.evaluateRule({
+      id, facts: { ...facts, education_enrolled_half_time: true }, on: '2027-01-01',
+    }).value, true, `${id} accepts half-time educational enrollment with zero work hours`);
+    assert.equal(service.evaluateRule({
+      id,
+      facts: {
+        ...facts,
+        work_hours_monthly: 20,
+        community_service_hours_monthly: 20,
+        work_program_hours_monthly: 20,
+        education_program_hours_monthly: 20,
+      },
+      on: '2027-01-01',
+    }).value, true, `${id} accepts combined qualifying activities totaling 80 hours`);
+    assert.equal(service.evaluateRule({
+      id, facts: { ...facts, individual_monthly_income_cents: 58000 }, on: '2027-01-01',
+    }).value, true, `${id} accepts monthly income of 80 times FLSA minimum wage`);
+    assert.equal(service.evaluateRule({
+      id,
+      facts: {
+        ...facts,
+        is_seasonal_worker: true,
+        seasonal_worker_average_monthly_income_previous_six_months_cents: 58000,
+      },
+      on: '2027-01-01',
+    }).value, true, `${id} accepts seasonal worker 6-month average monthly income`);
 
     const before = await worker.answer(new Request(`https://worker.test/v1/rules/${id}?on=2026-12-31`));
     assert.equal(before.status, 200, `${id}: Worker serves rule history before the effective date`);
@@ -92,17 +131,59 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     }));
     assert.equal(qualifyingEvaluation.status, 200);
     assert.equal((await qualifyingEvaluation.json()).value, true);
+    const studentEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: { ...facts, education_enrolled_half_time: true }, on: '2027-01-01' }),
+    }));
+    assert.equal(studentEvaluation.status, 200);
+    assert.equal((await studentEvaluation.json()).value, true, `${id}: Worker accepts half-time educational enrollment`);
   }
 
+  // Federal rule also honors all seven 42 CFR 435.552(a) pathways
+  const federalNoActivities = {
+    medicaidWorkRequirementEnabled: true,
+    medicaidWorkHoursCurrentMonth: 0,
+    community_service_hours_monthly: 0,
+    work_program_hours_monthly: 0,
+    education_enrolled_half_time: false,
+    education_program_hours_monthly: 0,
+    individual_monthly_income_cents: 0,
+    is_seasonal_worker: false,
+    seasonal_worker_average_monthly_income_previous_six_months_cents: 0,
+  };
+  assert.equal(service.evaluateRule({ id: 'fr-fed-medicaid-work-req-4001', facts: federalNoActivities, on: '2027-01-01' }).value, false);
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, education_enrolled_half_time: true },
+    on: '2027-01-01',
+  }).value, true);
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, individual_monthly_income_cents: 58000 },
+    on: '2027-01-01',
+  }).value, true);
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, individual_monthly_income_cents: 57999 },
+    on: '2027-01-01',
+  }).value, false);
+
   const gracePeriodCases = [
+    ['DC', 'ontology.dc-medicaid-work-req-4001', 'ontology.dc-medicaid-work-req-adverse-action-4001', {
+      age: 30, federally_funded: true, medicaid_dc_work_req_exempt: false, ...noActivities,
+    }],
     ['MD', 'ontology.md-medicaid-work-req-4001', 'ontology.md-medicaid-work-req-adverse-action-4001', {
-      age: 30, medicaidWorkRequirementEnabled: true, medicaid_md_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaidWorkRequirementEnabled: true, medicaid_md_work_req_exempt: false, ...noActivities,
     }],
     ['NM', 'ontology.nm-medicaid-work-req-4001', 'ontology.nm-medicaid-work-req-adverse-action-4001', {
-      age: 30, medicaid_nm_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_nm_work_req_exempt: false, ...noActivities,
     }],
     ['PA', 'ontology.pa-medicaid-work-req-4001', 'ontology.pa-medicaid-work-req-adverse-action-4001', {
-      age: 30, medicaid_pa_work_req_exempt: false, work_hours_monthly: 0,
+      age: 30, medicaid_pa_work_req_exempt: false, ...noActivities,
+    }],
+    ['VA', 'ontology.va-medicaid-work-req-4001', 'ontology.va-medicaid-work-req-adverse-action-4001', {
+      age: 30, medicaid_va_work_req_exempt: false, ...noActivities,
     }],
   ];
   for (const [state, requirementId, adverseActionId, facts] of gracePeriodCases) {
@@ -136,6 +217,9 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     }));
     assert.equal(workerCompliantResponse.status, 200);
     assert.equal((await workerCompliantResponse.json()).value, false, `${state}: Worker does not permit action when compliant`);
+
+    const studentFacts = { ...facts, education_enrolled_half_time: true };
+    assert.equal(service.evaluateRule({ id: adverseActionId, facts: studentFacts, on: '2027-07-01' }).value, false, `${state}: does not permit action against half-time student`);
   }
 });
 
