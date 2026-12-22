@@ -233,6 +233,14 @@ export const parseFact = (text) => {
   const trimmed = text.trim();
   if (trimmed === 'true') return true;
   if (trimmed === 'false') return false;
+  if (trimmed.startsWith('[')) {
+    try {
+      const value = JSON.parse(trimmed);
+      if (Array.isArray(value)) return value;
+    } catch {
+      // Leave malformed arrays as text so the rule service returns its input validation error.
+    }
+  }
   return /^-?\d+(\.\d+)?$/.test(trimmed) ? Number(trimmed) : trimmed;
 };
 
@@ -253,10 +261,18 @@ function renderTrace(trace) {
 function tryThisRule(rule, day, closure, factCatalog, verificationCapability) {
   const out = el('div', { id: 'try-result', 'aria-live': 'polite' });
   const checkOut = el('div', { id: 'calculation-check-result', 'aria-live': 'polite' });
+  const inputDescriptions = new Map(
+    closure.records.flatMap((record) => record.inputs ?? [])
+      .filter((input) => typeof input.description === 'string' && input.description.trim())
+      .map((input) => [input.fact, input.description]),
+  );
   const inputs = closure.facts.map((fact) => {
     const unit = factCatalog.get(fact)?.unit;
+    const description = inputDescriptions.get(fact);
+    const helpId = `fact-help-${fact}`;
     return el('div', {}, el('label', { class: 'usa-label', for: `fact-${fact}` }, fact, unit && unit !== 'unspecified' ? ` (${unit})` : ''),
-      el('input', { class: 'usa-input', id: `fact-${fact}`, name: fact, type: 'text', autocomplete: 'off' }));
+      el('input', { class: 'usa-input', id: `fact-${fact}`, name: fact, type: 'text', autocomplete: 'off', ...(description ? { 'aria-describedby': helpId } : {}) }),
+      description ? el('p', { class: 'usa-hint', id: helpId }, description) : '');
   });
   const readFacts = () => Object.fromEntries([...new FormData(form)].filter(([, value]) => value.trim() !== '').map(([name, value]) => [name, parseFact(value)]));
   const form = el('form', { class: 'usa-form rule-facts', onsubmit: (event) => {

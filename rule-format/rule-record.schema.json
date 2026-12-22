@@ -104,6 +104,10 @@
           },
           "unit": {
             "$ref": "#/$defs/unit"
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
           }
         }
       }

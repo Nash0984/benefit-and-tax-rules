@@ -284,6 +284,12 @@ class Z3RuleBuilder:
             return self.expr(resolved_map[node["key"]])
 
         op = node.get("op")
+        if op == "lookback":
+            if node.get("agg", "sum") != "sum":
+                raise ValueError("Only sum lookbacks are supported in publish-time Z3 checks")
+            # The source array is reduced to a symbolic total. Worked-example checks validate
+            # the window length and calculation against concrete monthly values.
+            return self._fact(node["fact"], expected)
         if op in {"and", "or"}:
             args = [self.expr(a, "bool") for a in node["args"]]
             return z3.And(*args) if op == "and" else z3.Or(*args)

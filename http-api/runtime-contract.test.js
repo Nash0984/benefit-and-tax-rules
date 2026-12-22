@@ -29,10 +29,12 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     community_service_hours_monthly: 0,
     work_program_hours_monthly: 0,
     education_enrolled_half_time: false,
-    education_program_hours_monthly: 0,
-    individual_monthly_income_cents: 0,
+    education_uses_credit_hours: false,
+    education_credit_hours: 0,
+    education_activity_hours_monthly: 0,
+    magi_income: 0,
     is_seasonal_worker: false,
-    seasonal_worker_average_monthly_income_previous_six_months_cents: 0,
+    magi_income_monthly_history_cents: [0, 0, 0, 0, 0, 0],
   };
   const cases = [
     ['ontology.ca-medicaid-work-req-4001', {
@@ -86,19 +88,19 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
         work_hours_monthly: 20,
         community_service_hours_monthly: 20,
         work_program_hours_monthly: 20,
-        education_program_hours_monthly: 20,
+        education_activity_hours_monthly: 20,
       },
       on: '2027-01-01',
     }).value, true, `${id} accepts combined qualifying activities totaling 80 hours`);
     assert.equal(service.evaluateRule({
-      id, facts: { ...facts, individual_monthly_income_cents: 58000 }, on: '2027-01-01',
+      id, facts: { ...facts, magi_income: 58000 }, on: '2027-01-01',
     }).value, true, `${id} accepts monthly income of 80 times FLSA minimum wage`);
     assert.equal(service.evaluateRule({
       id,
       facts: {
         ...facts,
         is_seasonal_worker: true,
-        seasonal_worker_average_monthly_income_previous_six_months_cents: 58000,
+        magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000, 58000],
       },
       on: '2027-01-01',
     }).value, true, `${id} accepts seasonal worker 6-month average monthly income`);
@@ -157,7 +159,7 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
   assert.equal(dcVerified.value, true);
   assert.equal(dcVerified.verification.status, 'verified');
   assert.ok(dcVerified.verification.result.unprovidedFacts.includes('community_service_hours_monthly'));
-  assert.ok(dcVerified.verification.result.unprovidedFacts.includes('seasonal_worker_average_monthly_income_previous_six_months_cents'));
+  assert.ok(dcVerified.verification.result.unprovidedFacts.includes('magi_income_monthly_history_cents'));
 
   const dcNoWork = {
     age: 30,
@@ -177,7 +179,7 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
   assert.ok(dcUnresolved.unprovidedFacts.includes('community_service_hours_monthly'));
   assert.throws(
     () => service.evaluateRule({ id: 'ontology.dc-medicaid-work-req-4001', facts: dcNoWork, on: '2027-01-01', verify: true }),
-    (error) => error.status === 422 && error.extra?.missingFacts?.includes('individual_monthly_income_cents'),
+    (error) => error.status === 422 && error.extra?.missingFacts?.includes('magi_income'),
     'zero work hours alone must not be reported as a noncompliant determination',
   );
 
@@ -188,10 +190,12 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     community_service_hours_monthly: 0,
     work_program_hours_monthly: 0,
     education_enrolled_half_time: false,
-    education_program_hours_monthly: 0,
-    individual_monthly_income_cents: 0,
+    education_uses_credit_hours: false,
+    education_credit_hours: 0,
+    education_activity_hours_monthly: 0,
+    magi_income: 0,
     is_seasonal_worker: false,
-    seasonal_worker_average_monthly_income_previous_six_months_cents: 0,
+    magi_income_monthly_history_cents: [0, 0, 0, 0, 0, 0],
   };
   assert.equal(service.evaluateRule({ id: 'fr-fed-medicaid-work-req-4001', facts: federalNoActivities, on: '2027-01-01' }).value, false);
   assert.equal(service.evaluateRule({
@@ -201,14 +205,53 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
   }).value, true);
   assert.equal(service.evaluateRule({
     id: 'fr-fed-medicaid-work-req-4001',
-    facts: { ...federalNoActivities, individual_monthly_income_cents: 58000 },
+    facts: { ...federalNoActivities, magi_income: 58000 },
     on: '2027-01-01',
   }).value, true);
   assert.equal(service.evaluateRule({
     id: 'fr-fed-medicaid-work-req-4001',
-    facts: { ...federalNoActivities, individual_monthly_income_cents: 57999 },
+    facts: { ...federalNoActivities, magi_income: 57999 },
     on: '2027-01-01',
   }).value, false);
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, education_uses_credit_hours: true, education_credit_hours: 6 },
+    on: '2027-01-01',
+  }).value, false, 'six credit hours convert to less than 80 monthly hours');
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, education_uses_credit_hours: true, education_credit_hours: 7 },
+    on: '2027-01-01',
+  }).value, true, 'seven credit hours convert to more than 80 monthly hours');
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, is_seasonal_worker: true, magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000, 58000] },
+    on: '2027-01-01',
+  }).value, true, 'the six-month MAGI history reaches the threshold');
+  const seasonalVerified = service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, is_seasonal_worker: true, magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000, 58000] },
+    on: '2027-01-01',
+    verify: true,
+    explainDenial: false,
+    findCounterfactuals: false,
+  });
+  assert.equal(seasonalVerified.value, true);
+  assert.equal(seasonalVerified.verification.status, 'verified', 'Z3 verifies the computed seasonal-income pathway');
+  assert.equal(service.evaluateRule({
+    id: 'fr-fed-medicaid-work-req-4001',
+    facts: { ...federalNoActivities, is_seasonal_worker: true, magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000, 57999] },
+    on: '2027-01-01',
+  }).value, false, 'one cent below the six-month threshold does not qualify');
+  assert.throws(
+    () => service.evaluateRule({
+      id: 'fr-fed-medicaid-work-req-4001',
+      facts: { ...federalNoActivities, is_seasonal_worker: true, magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000] },
+      on: '2027-01-01',
+    }),
+    (error) => error.status === 422 && /requires 6 values/u.test(error.message),
+    'a five-month history cannot stand in for the required six months',
+  );
 
   const gracePeriodCases = [
     ['DC', 'ontology.dc-medicaid-work-req-4001', 'ontology.dc-medicaid-work-req-adverse-action-4001', {

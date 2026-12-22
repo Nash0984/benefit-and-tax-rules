@@ -89,10 +89,12 @@
         "community_service_hours_monthly": 0,
         "work_program_hours_monthly": 0,
         "education_enrolled_half_time": false,
-        "education_program_hours_monthly": 0,
-        "individual_monthly_income_cents": 0,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
         "is_seasonal_worker": false,
-        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": false
     },
@@ -106,10 +108,12 @@
         "community_service_hours_monthly": 0,
         "work_program_hours_monthly": 0,
         "education_enrolled_half_time": false,
-        "education_program_hours_monthly": 0,
-        "individual_monthly_income_cents": 0,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
         "is_seasonal_worker": false,
-        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": false
     },
@@ -123,10 +127,12 @@
         "community_service_hours_monthly": 0,
         "work_program_hours_monthly": 0,
         "education_enrolled_half_time": false,
-        "education_program_hours_monthly": 0,
-        "individual_monthly_income_cents": 0,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
         "is_seasonal_worker": false,
-        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": true
     },
@@ -140,10 +146,12 @@
         "community_service_hours_monthly": 0,
         "work_program_hours_monthly": 0,
         "education_enrolled_half_time": false,
-        "education_program_hours_monthly": 0,
-        "individual_monthly_income_cents": 0,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
         "is_seasonal_worker": false,
-        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": false
     },
@@ -157,10 +165,12 @@
         "community_service_hours_monthly": 0,
         "work_program_hours_monthly": 0,
         "education_enrolled_half_time": true,
-        "education_program_hours_monthly": 0,
-        "individual_monthly_income_cents": 0,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
         "is_seasonal_worker": false,
-        "seasonal_worker_average_monthly_income_previous_six_months_cents": 0
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": false
     }

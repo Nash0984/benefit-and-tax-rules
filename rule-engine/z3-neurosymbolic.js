@@ -388,6 +388,69 @@ class SmtCompiler {
     return { sort: 'Int', smtSort: 'Int', term: `(ite (<= ${amount.term} 0) 0 ${sum})` };
   }
 
+  lookbackTerm(node) {
+    if (this.symbolicOnly) {
+      throw new SmtCompileError('RULE_DYNAMIC_LOOKBACK', 'lookback depends on a runtime monthly history.');
+    }
+    if ((node.agg ?? 'sum') !== 'sum') {
+      throw new SmtCompileError('RULE_EXPRESSION_UNSUPPORTED', 'The runtime SMT-LIB compiler supports sum lookbacks only.');
+    }
+    const periodsTerm = this.expression(node.periods);
+    if (periodsTerm.sort !== 'Int' || !/^(0|[1-9]\d*)$/u.test(periodsTerm.term)) {
+      throw new SmtCompileError('RULE_LOOKUP_INVALID', 'lookback periods must resolve to a positive whole number.');
+    }
+    const periods = Number(periodsTerm.term);
+    if (!Number.isSafeInteger(periods) || periods < 1) {
+      throw new SmtCompileError('RULE_LOOKUP_INVALID', 'lookback periods must resolve to a positive whole number.');
+    }
+
+    const missingTotal = () => {
+      this.missingFacts.add(node.fact);
+      const symbol = identifier('lookback', `${node.fact}:${periods}:sum`);
+      this.declare(`(declare-const ${symbol} Real)`);
+      return { sort: 'Real', smtSort: 'Real', term: symbol };
+    };
+    let resolved;
+    try {
+      resolved = resolveFactEntry(this.facts, node.fact);
+    } catch (error) {
+      if (error instanceof RuleError) {
+        if (error.code === 'fact_type_conflict') throw new SmtCompileError('FACT_TYPE_CONFLICT', error.message);
+        if (error.code === 'fact_period_conflict') throw new SmtCompileError('FACT_PERIOD_CONFLICT', error.message);
+        throw new SmtCompileError('RULE_FACTS_INVALID', error.message);
+      }
+      throw error;
+    }
+    if (!resolved.found || resolved.raw === undefined || resolved.raw === null) return missingTotal();
+
+    let series = resolved.raw;
+    const unit = this.factUnits.get(node.fact);
+    if (isTypedFact(series)) {
+      if (series.value === undefined || series.value === null) return missingTotal();
+      if (series.unit !== undefined && unit && unit !== 'unspecified' && series.unit !== unit) {
+        throw new SmtCompileError('FACT_TYPE_CONFLICT', `Fact "${node.fact}" unit "${series.unit}" does not match expected unit "${unit}".`);
+      }
+      if (series.period !== undefined && this.rulePeriod && this.rulePeriod !== 'none' && series.period !== 'none' && series.period !== this.rulePeriod) {
+        throw new SmtCompileError('FACT_PERIOD_CONFLICT', `Fact "${node.fact}" period "${series.period}" does not match rule period "${this.rulePeriod}".`);
+      }
+      series = series.value;
+    }
+    if (!Array.isArray(series)) {
+      throw new SmtCompileError('RULE_VALUE_UNSUPPORTED', `Lookback fact "${node.fact}" must be a monthly numeric array.`);
+    }
+    if (series.length < periods) return missingTotal();
+    const values = series.slice(-periods);
+    if (values.some((value) => typeof value !== 'number' || !Number.isFinite(value))) {
+      throw new SmtCompileError('RULE_NUMBER_INVALID', `Lookback fact "${node.fact}" contains a non-finite or non-numeric value.`);
+    }
+    if (values.every(Number.isSafeInteger)) {
+      const total = values.reduce((sum, value) => sum + BigInt(value), 0n);
+      const term = total < 0n ? `(- ${-total})` : String(total);
+      return { sort: 'Int', smtSort: 'Int', term };
+    }
+    return this.numberTerm(values.reduce((sum, value) => sum + value, 0));
+  }
+
   expression(node) {
     if (typeof node === 'number' || typeof node === 'boolean' || typeof node === 'string') return this.valueTerm(node);
     if (!node || typeof node !== 'object' || Array.isArray(node)) {
@@ -402,6 +465,7 @@ class SmtCompiler {
     }
     const op = node.op;
     if (op === 'pct') return this.pctTerm(this.expression(node.of), this.expression(node.rate), node.mode ?? 'half-up', node.step ?? 1);
+    if (op === 'lookback') return this.lookbackTerm(node);
     if (op === 'lookup') return this.lookupTerm(node.table, node);
     if (op === 'geoLookup') return this.geoLookupTerm(node);
     if (op === 'lookupAddl') {
@@ -636,7 +700,7 @@ export function compileRuleClosure(book, id, day) {
   try {
     result = compiler.versionTerm(record, version);
   } catch (error) {
-    if (error?.code === 'RULE_DYNAMIC_BRACKETS' || error?.code === 'RULE_DYNAMIC_GEO_LOOKUP' || error?.code === 'RULE_EXPRESSION_TYPE_INVALID') {
+    if (error?.code === 'RULE_DYNAMIC_BRACKETS' || error?.code === 'RULE_DYNAMIC_GEO_LOOKUP' || error?.code === 'RULE_DYNAMIC_LOOKBACK' || error?.code === 'RULE_EXPRESSION_TYPE_INVALID') {
       const dyn = { status: 'dynamic', ruleId: id, day };
       bucket.entries.set(cacheKey, dyn);
       return dyn;

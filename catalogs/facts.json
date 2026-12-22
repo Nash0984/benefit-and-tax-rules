@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1504,
+  "count": 1502,
   "facts": [
     {
       "id": "a_allot",
@@ -621,14 +621,6 @@
       "ruleCount": 1
     },
     {
-      "id": "caretaker_child_under_6",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 9
-    },
-    {
       "id": "caretaker_included_in_unit",
       "unit": "bool",
       "programs": [
@@ -1098,7 +1090,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "computedEitcCents",
@@ -1114,7 +1106,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "conditionsListIsAuditableAndConsistent",
@@ -1487,10 +1479,9 @@
       "id": "disability_verified",
       "unit": "bool",
       "programs": [
-        "medicaid",
         "snap"
       ],
-      "ruleCount": 10
+      "ruleCount": 1
     },
     {
       "id": "discrepancyCents",
@@ -1588,6 +1579,22 @@
       "ruleCount": 6
     },
     {
+      "id": "education_activity_hours_monthly",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
+    },
+    {
+      "id": "education_credit_hours",
+      "unit": "count",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
+    },
+    {
       "id": "education_enrolled_half_time",
       "unit": "bool",
       "programs": [
@@ -1596,8 +1603,8 @@
       "ruleCount": 11
     },
     {
-      "id": "education_program_hours_monthly",
-      "unit": "count",
+      "id": "education_uses_credit_hours",
+      "unit": "bool",
       "programs": [
         "medicaid"
       ],
@@ -2088,7 +2095,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "former_foster_care",
@@ -2334,10 +2341,9 @@
       "id": "full_time_student",
       "unit": "bool",
       "programs": [
-        "medicaid",
         "tax-credits"
       ],
-      "ruleCount": 11
+      "ruleCount": 2
     },
     {
       "id": "fvoWaiverActive",
@@ -2484,7 +2490,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "hasCertifiedDisability",
@@ -2500,7 +2506,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "hasInfant",
@@ -2532,7 +2538,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "hasSubstanceUseDisorder",
@@ -2540,7 +2546,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "hasWaterSewerAccount",
@@ -3164,7 +3170,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "inEtProgram",
@@ -3180,7 +3186,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "inStableRecoveryFiveYearsOrMore",
@@ -3188,7 +3194,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "in_approved_training",
@@ -3456,14 +3462,6 @@
       "ruleCount": 1
     },
     {
-      "id": "individual_monthly_income_cents",
-      "unit": "cents",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 11
-    },
-    {
       "id": "infantAgeMonths",
       "unit": "months",
       "programs": [
@@ -3534,7 +3532,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "isBreastfeeding",
@@ -3576,7 +3574,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "isOwnerOccupied",
@@ -3602,7 +3600,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "isPhiladelphiaResident",
@@ -3628,7 +3626,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "isVeteranRated100PercentTotal",
@@ -3636,7 +3634,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "is_abawd",
@@ -3706,7 +3704,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 73
+      "ruleCount": 64
     },
     {
       "id": "is_primary_residence",
@@ -4870,7 +4868,15 @@
         "chip",
         "medicaid"
       ],
-      "ruleCount": 143
+      "ruleCount": 154
+    },
+    {
+      "id": "magi_income_monthly_history_cents",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 11
     },
     {
       "id": "marketplaceEligible",
@@ -4987,14 +4993,6 @@
       "ruleCount": 2
     },
     {
-      "id": "medicaidWorkRequirementExempt",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "medicaid_adult_expansion_eligible",
       "unit": "bool",
       "programs": [
@@ -5104,7 +5102,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_category_ok",
@@ -5344,7 +5342,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_income_ok",
@@ -5440,7 +5438,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_me_adult_eligible",
@@ -5520,7 +5518,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_mt_adult_eligible",
@@ -5672,7 +5670,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_pa_adult_eligible",
@@ -5712,7 +5710,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_pregnancy_eligible",
@@ -5880,7 +5878,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_va_adult_eligible",
@@ -5912,7 +5910,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "medicaid_vt_adult_eligible",
@@ -6020,14 +6018,6 @@
       "ruleCount": 1
     },
     {
-      "id": "medically_frail",
-      "unit": "bool",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 9
-    },
-    {
       "id": "medically_needy_income_level",
       "unit": "cents",
       "programs": [
@@ -6057,7 +6047,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "meets_relationship_test",
@@ -7287,14 +7277,6 @@
         "tanf"
       ],
       "ruleCount": 2
-    },
-    {
-      "id": "seasonal_worker_average_monthly_income_previous_six_months_cents",
-      "unit": "cents",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 11
     },
     {
       "id": "services_performed_by_an_alien",

@@ -1125,6 +1125,7 @@ export class RuleBook {
       }
       if (op === 'lookback') {
         if (isFactMissing(node.fact)) missing.add(node.fact);
+        if (node.periods && typeof node.periods === 'object') walkExpr(node.periods, stack, rule);
         return;
       }
       for (const [k, v] of Object.entries(node)) {
@@ -1413,10 +1414,12 @@ export class RuleBook {
     if (name === 'lookback') {
       const series = arrayValue(this._readFact(e.fact, env), `lookback fact ${e.fact}`);
       if (env.reads) env.reads[`fact:${e.fact}`] = series;
-      const periods = whole(e.periods, 'lookback periods');
+      const periods = whole(ev(e.periods), 'lookback periods');
       if (periods < 1) throw new RuleError('lookback periods must be at least 1');
+      if (series.length < periods) {
+        throw new RuleError(`lookback fact ${e.fact} requires ${periods} values; received ${series.length}`);
+      }
       const slice = series.slice(-periods).map((v) => number(v, `lookback ${e.fact} entry`));
-      if (slice.length === 0) throw new RuleError(`lookback fact ${e.fact} has no entries`);
       const agg = e.agg ?? 'sum';
       if (agg === 'sum') return slice.reduce((a, b) => a + b, 0);
       if (agg === 'avg') return divRound(slice.reduce((a, b) => a + b, 0), slice.length, e.mode ?? 'half-up');

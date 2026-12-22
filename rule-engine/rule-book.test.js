@@ -112,8 +112,9 @@ test('date math, period conversion, and multi-period lookbacks', () => {
     makeRule('d.age', { unit: 'count', logic: { expr: { op: 'ageYears', args: [{ fact: 'dob' }] } } }),
     makeRule('p.week-to-month', { logic: { expr: { op: 'convertPeriod', amount: { fact: 'weekly' }, from: 'week', to: 'month' } } }),
     makeRule('p.month-to-year', { logic: { expr: { op: 'convertPeriod', amount: { fact: 'monthly' }, from: 'month', to: 'year' } } }),
+    makeRule('lb.periods', { value: { months: 2 } }, { unit: 'json', kind: 'parameter', period: 'none' }),
     makeRule('lb.avg3', { logic: { expr: { op: 'lookback', fact: 'history', periods: 3, agg: 'avg' } } }),
-    makeRule('lb.sum2', { logic: { expr: { op: 'lookback', fact: 'history', periods: 2, agg: 'sum' } } }),
+    makeRule('lb.sum2', { logic: { expr: { op: 'lookback', fact: 'history', periods: { field: { ref: 'lb.periods' }, key: 'months' }, agg: 'sum' } } }),
   ]);
   const facts = { start: '2026-01-31', end: '2026-03-01', dob: '2000-03-02', weekly: 10000, monthly: 10000, history: [100, 200, 300, 400] };
   assert.equal(book.value('d.plus10', facts, '2026-03-01'), '2026-02-10');
@@ -125,6 +126,7 @@ test('date math, period conversion, and multi-period lookbacks', () => {
   assert.equal(book.value('p.month-to-year', facts, '2026-03-01'), 120000);
   assert.equal(book.value('lb.avg3', facts, '2026-03-01'), 300); // avg(200,300,400)
   assert.equal(book.value('lb.sum2', facts, '2026-03-01'), 700); // sum(300,400)
+  assert.throws(() => book.value('lb.sum2', { ...facts, history: [100] }, '2026-03-01'), /requires 2 values/);
 });
 
 test('progressive tax brackets (percent and filing-status schedule)', () => {

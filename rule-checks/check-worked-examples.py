@@ -588,9 +588,11 @@ class Rules:
             series = facts[e['fact']]
             if not isinstance(series, list) or not series:
                 raise RuleError(f'lookback fact {e["fact"]} must be a non-empty list')
-            periods = whole(e['periods'], 'lookback periods')
+            periods = whole(ev(e['periods']), 'lookback periods')
             if periods < 1:
                 raise RuleError('lookback periods must be at least 1')
+            if len(series) < periods:
+                raise RuleError(f'lookback fact {e["fact"]} requires {periods} values; received {len(series)}')
             sl = [number(v, 'lookback entry') for v in series[-periods:]]
             agg = e.get('agg', 'sum')
             if agg == 'sum':
