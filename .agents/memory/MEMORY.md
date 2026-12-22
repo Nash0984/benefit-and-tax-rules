@@ -8,3 +8,4 @@
 - [Plain-language public interface](plain-language-public-interface.md) — use everyday labels for public and specialist screens; expand technical terms or keep them in clearly marked implementation details.
 - [API reason-code standards](api-reason-code-standards.md) — model successful-response reason codes as documented OpenAPI enums; reserve RFC 9457 Problem Details for HTTP errors.
 - [Rules Jawn distribution patterns](rules-jawn-distribution-patterns.md) — do not require downstream apps to pin commits; compare established API, package, bundle, and staged-release models.
+- [Medicaid hold-harmless decisions](medicaid-hold-harmless-decisions.md) — track state elections and CMS mitigation-plan approval as separate facts.
