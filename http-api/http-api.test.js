@@ -81,6 +81,7 @@ test('HTTP API requires the Worker secret when configured and keeps only compute
     assert.deepEqual(documentedRoutes.sort(), [...(await (await fetch(`${base}/v1`, { headers: auth })).json()).endpoints].sort());
   }, { workerBackendSecret: secret, apiMode: 'compute-only', authoringTokens: null });
 
+  assert.throws(() => createApi(service, { workerBackendSecret: null, apiMode: 'compute-only' }), /WORKER_BACKEND_SHARED_SECRET is required/u);
   assert.throws(() => createApi(service, { workerBackendSecret: 'too-short' }), /at least 32 bytes/u);
   assert.throws(() => createApi(service, { apiMode: 'unknown' }), /HTTP_API_MODE/u);
 });

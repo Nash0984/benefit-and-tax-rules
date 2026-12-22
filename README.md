@@ -112,7 +112,7 @@ Deploy the same image to Railway, Google Cloud Run, Fly.io, Render, or any OCI c
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header. Every successful `GET` answer also carries an `ETag`: send it back in `If-None-Match` and an unchanged answer comes back as `304` with no body. Every error carries a `docs_url` that links to its paragraph in `http-api/error-codes.md`.
 
-Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, evaluation accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. This is not end-user sign-in. When `WORKER_BACKEND_SHARED_SECRET` is configured, the HTTP API requires it on every route except `/healthz`; compute requests are also limited per client address. Anything that calls `evaluate`, `evaluate_rule`, or `evaluate_program_decision` sends its facts to the service, and every answer says so.
+Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, evaluation accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. This is not end-user sign-in. When `WORKER_BACKEND_SHARED_SECRET` is configured, the HTTP API requires it on every route except `/healthz`; `compute-only` mode refuses to start without it. Compute requests are also limited per client address. Anything that calls `evaluate`, `evaluate_rule`, or `evaluate_program_decision` sends its facts to the service, and every answer says so.
 
 Microsimulation uses `POST` endpoints and sends household facts to this service for calculation; it is not an on-device calculation. The current service does not persist those request facts. Worker-to-backend authentication does not sign in individual users, so do not send identifiable household records to an exposed compute endpoint unless that is acceptable for this deployment.
 
@@ -125,7 +125,7 @@ The same repository deploys to two hosts. Each host takes the part it fits.
 | Public read API: catalogs, rules, decisions, release packs, `engine.js` | Cloudflare Worker (`http-api-worker/`) | It serves immutable published releases from Neon, caches answers at the edge, and needs no server. Browsers fetch packs and evaluate on the device, so household facts stay local. |
 | Independent Z3 check, compute, and the proposal authoring workflow | Railway (`Dockerfile`, `npm run http-api`) | Z3 needs Python and `z3-solver`, which a Worker cannot run. Authoring needs a long-lived Node server with a database. The Worker reaches the service through `COMPUTE_BACKEND_ORIGIN` and authenticates with `WORKER_BACKEND_SHARED_SECRET`. |
 
-Do not run the full API on both hosts for public traffic. That duplicates the public catalog API. Railway can run in `compute-only` mode so it exposes only `/healthz`, the release handshake, compute/Z3 endpoints, and authoring endpoints.
+Do not run the full API on both hosts for public traffic. That duplicates the public catalog API. Railway can run in `compute-only` mode so it exposes only `/healthz`, the release handshake, compute/Z3 endpoints, and authoring endpoints. This mode requires the shared secret at startup and rejects requests that do not present it; `/healthz` remains public.
 
 To require Worker-only access to Railway, generate one random secret of at least 32 bytes with a password manager. Set the same value as the `WORKER_BACKEND_SHARED_SECRET` secret in Cloudflare Workers and as the `WORKER_BACKEND_SHARED_SECRET` variable in Railway. The Worker sends it in the `X-Rules-Worker-Secret` header for both proxied requests and its Z3 release checks. Do not reuse `RULES_AUTHORING_TOKENS`; authoring still requires its separate staff Bearer token. `/healthz` remains public for Railway's health check.
 
@@ -133,7 +133,7 @@ Optional Railway settings:
 
 | Variable | Default | Effect |
 |---|---:|---|
-| `HTTP_API_MODE` | `full` | Set to `compute-only` to hide public catalogs and browser assets from Railway. |
+| `HTTP_API_MODE` | `full` | Set to `compute-only` to hide public catalogs and browser assets from Railway; this mode requires `WORKER_BACKEND_SHARED_SECRET`. |
 | `COMPUTE_RATE_LIMIT_POINTS` | `30` | Allowed compute requests per client address in the window. |
 | `COMPUTE_RATE_LIMIT_WINDOW_SECONDS` | `60` | Rate-limit window length in whole seconds. |
 

@@ -10,7 +10,7 @@ Every error answer is JSON in this shape. Branch on `code`, never on `message`. 
 Status 401. Send a valid server-issued Bearer token in the `Authorization` header to call policy authoring endpoints.
 
 ## backend_authentication_required
-Status 401. The HTTP API requires the Worker-to-backend shared secret. Send a valid `X-Rules-Worker-Secret` header from the Cloudflare Worker; `/healthz` does not require it.
+Status 401. The HTTP API requires the Worker-to-backend shared secret when configured. `compute-only` mode cannot start without it. Send a valid `X-Rules-Worker-Secret` header from the Cloudflare Worker; `/healthz` does not require it.
 
 ## rate_limit_exceeded
 Status 429. The per-client compute request limit was exceeded. Wait the number of seconds in `Retry-After` before retrying. The default is 30 requests per 60 seconds; configure it with `COMPUTE_RATE_LIMIT_POINTS` and `COMPUTE_RATE_LIMIT_WINDOW_SECONDS`.

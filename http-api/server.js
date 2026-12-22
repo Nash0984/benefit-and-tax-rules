@@ -311,6 +311,9 @@ export function createApi(service, {
     throw new TypeError('WORKER_BACKEND_SHARED_SECRET must be a string.');
   }
   const backendSecret = workerBackendSecret || null;
+  if (apiMode === 'compute-only' && !backendSecret) {
+    throw new Error('WORKER_BACKEND_SHARED_SECRET is required when HTTP_API_MODE=compute-only.');
+  }
   if (backendSecret && Buffer.byteLength(backendSecret) < MIN_BACKEND_SECRET_BYTES) {
     throw new RangeError(`WORKER_BACKEND_SHARED_SECRET must be at least ${MIN_BACKEND_SECRET_BYTES} bytes.`);
   }

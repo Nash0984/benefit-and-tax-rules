@@ -425,7 +425,7 @@ export function buildOpenApiDocument({
   }
   if (computeOnly) {
     document.paths = Object.fromEntries(Object.entries(document.paths).filter(([path]) => isComputeOnlyRoute(path)));
-    document.info.description += ' This service is in compute-only mode: it exposes the release handshake, compute and Z3 routes, policy authoring, and /healthz, but not public catalogs or browser assets.';
+    document.info.description += ' This service is in compute-only mode: it requires the Worker-to-backend shared secret on every route except /healthz, and exposes the release handshake, compute and Z3 routes, policy authoring, and /healthz, but not public catalogs or browser assets.';
   }
   for (const [path, operations] of Object.entries(document.paths)) {
     for (const [method, operation] of Object.entries(operations)) {
