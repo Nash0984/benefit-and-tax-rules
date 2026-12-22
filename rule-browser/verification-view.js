@@ -124,6 +124,9 @@ export function renderRuleVerification(result, unit, formatValue) {
     const missingFacts = Array.isArray(verification.result?.missingFacts)
       ? verification.result.missingFacts.filter((fact) => typeof fact === 'string')
       : [];
+    const unprovidedFacts = Array.isArray(verification.result?.unprovidedFacts)
+      ? verification.result.unprovidedFacts.filter((fact) => typeof fact === 'string')
+      : [];
     const z3Result = verification.z3Value === null || verification.z3Value === undefined
       ? 'Not confirmed'
       : formatValue(verification.z3Value, unit);
@@ -131,6 +134,11 @@ export function renderRuleVerification(result, unit, formatValue) {
       el('div', { class: 'usa-alert__body' },
         el('p', { class: 'usa-alert__text' }, verificationMessage(verification.reasonCode, verification.status)),
         missingFacts.length ? el('p', {}, 'Facts to supply or review: ', missingFacts.join(', ')) : '',
+        unprovidedFacts.length
+          ? el('p', {}, verification.status === 'verified'
+            ? 'The result stays the same for any values of these facts, which were not supplied: '
+            : 'Facts not supplied to the independent check: ', unprovidedFacts.join(', '))
+          : '',
         el('p', {}, 'Check status: ', verificationStatusLabel(verification.status)),
         el('dl', { class: 'definition-list' },
           el('div', {}, el('dt', {}, 'Calculated result'), el('dd', {}, formatValue(verification.calculatedValue, unit))),

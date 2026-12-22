@@ -256,10 +256,14 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
     }),
   ]);
 
-  // Missing facts returns unresolved with sorted missingFacts
+  // Missing inputs remain symbolic so the solver can test whether they affect the result.
   const missing = compileRuleToSmtLib(book, 'demo.snap.gross', { day: '2026-03-01', facts: {} });
-  assert.equal(missing.status, 'unresolved');
-  assert.deepEqual(missing.missingFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
+  assert.equal(missing.status, 'ready');
+  assert.deepEqual(missing.unprovidedFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
+  const notDetermined = solveRuleWithZ3(book, 'demo.snap.gross', { day: '2026-03-01', facts: {} });
+  assert.equal(notDetermined.status, 'unresolved');
+  assert.equal(notDetermined.reasonCode, 'RULE_RESULT_UNPROVEN');
+  assert.deepEqual(notDetermined.unprovidedFacts, ['federalPovertyLevel', 'monthlyGrossIncome']);
 
   // Denied household: Z3 proves false, proves uniqueness (unsat), extracts unsat core, and finds minimal counterfactual
   const verified = solveRuleWithZ3(book, 'demo.snap.gross', {

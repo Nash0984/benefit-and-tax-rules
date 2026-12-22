@@ -140,6 +140,47 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     assert.equal((await studentEvaluation.json()).value, true, `${id}: Worker accepts half-time educational enrollment`);
   }
 
+  const dcWorkOnly = {
+    age: 30,
+    federally_funded: true,
+    medicaid_dc_work_req_exempt: false,
+    work_hours_monthly: 80,
+  };
+  const dcVerified = service.evaluateRule({
+    id: 'ontology.dc-medicaid-work-req-4001',
+    facts: dcWorkOnly,
+    on: '2027-01-01',
+    verify: true,
+    explainDenial: false,
+    findCounterfactuals: false,
+  });
+  assert.equal(dcVerified.value, true);
+  assert.equal(dcVerified.verification.status, 'verified');
+  assert.ok(dcVerified.verification.result.unprovidedFacts.includes('community_service_hours_monthly'));
+  assert.ok(dcVerified.verification.result.unprovidedFacts.includes('seasonal_worker_average_monthly_income_previous_six_months_cents'));
+
+  const dcNoWork = {
+    age: 30,
+    federally_funded: true,
+    medicaid_dc_work_req_exempt: false,
+    work_hours_monthly: 0,
+  };
+  const dcUnresolved = service.verifyRule({
+    id: 'ontology.dc-medicaid-work-req-4001',
+    facts: dcNoWork,
+    on: '2027-01-01',
+    explainDenial: false,
+    findCounterfactuals: false,
+  });
+  assert.equal(dcUnresolved.status, 'unresolved');
+  assert.equal(dcUnresolved.reasonCode, 'RULE_RESULT_UNPROVEN');
+  assert.ok(dcUnresolved.unprovidedFacts.includes('community_service_hours_monthly'));
+  assert.throws(
+    () => service.evaluateRule({ id: 'ontology.dc-medicaid-work-req-4001', facts: dcNoWork, on: '2027-01-01', verify: true }),
+    (error) => error.status === 422 && error.extra?.missingFacts?.includes('individual_monthly_income_cents'),
+    'zero work hours alone must not be reported as a noncompliant determination',
+  );
+
   // Federal rule also honors all seven 42 CFR 435.552(a) pathways
   const federalNoActivities = {
     medicaidWorkRequirementEnabled: true,
@@ -282,8 +323,8 @@ test('runtime contract: documented reason codes cover actual HTTP API and Worker
       },
     },
     {
-      name: 'missing checker fact',
-      expected: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+      name: 'omitted fact that cannot change the result',
+      expectedStatus: 'verified',
       body: {
         facts: {},
         overrides: { [RULE_ID]: { logic: { expr: { op: 'or', args: [true, { op: 'eq', args: [{ fact: 'unusedMissingFact' }, 0] }] } } } },
@@ -308,8 +349,13 @@ test('runtime contract: documented reason codes cover actual HTTP API and Worker
       assert.equal(workerResponse.status, 200, scenario.name);
       for (const [source, body] of [['HTTP API', httpBody], ['Worker', workerBody]]) {
         const outcome = body.verification;
-        assert.equal(outcome.reasonCode, scenario.expected, `${source}: ${scenario.name}`);
-        assert.ok(documentedCodes.has(outcome.reasonCode), `${source}: ${outcome.reasonCode} is documented`);
+        if (scenario.expectedStatus) {
+          assert.equal(outcome.status, scenario.expectedStatus, `${source}: ${scenario.name}`);
+          assert.ok(outcome.result.unprovidedFacts.includes('unusedMissingFact'));
+        } else {
+          assert.equal(outcome.reasonCode, scenario.expected, `${source}: ${scenario.name}`);
+          assert.ok(documentedCodes.has(outcome.reasonCode), `${source}: ${outcome.reasonCode} is documented`);
+        }
       }
       assert.deepEqual(workerBody.verification, httpBody.verification, `${scenario.name}: HTTP API and Worker outcomes agree`);
     }
@@ -336,7 +382,7 @@ test('runtime contract: an unsupported encoded operation is reported with the ca
   assert.equal(response.verification.enginesAgree, null);
 });
 
-test('runtime contract: missing facts needed only by Z3 stay unresolved rather than passing verification', () => {
+test('runtime contract: Z3 proves a result when an omitted fact cannot change it', () => {
   const response = service.evaluateRule({
     id: RULE_ID,
     facts: {},
@@ -347,10 +393,11 @@ test('runtime contract: missing facts needed only by Z3 stay unresolved rather t
     },
   });
   assert.equal(response.calculatedValue, true);
-  assert.equal(response.verification.status, 'unresolved');
-  assert.equal(response.verification.reasonCode, 'REQUIRED_FACTS_MISSING_OR_INVALID');
-  assert.equal(response.verification.z3Value, null);
-  assert.equal(response.verification.uniqueness, 'not_checked');
+  assert.equal(response.verification.status, 'verified');
+  assert.equal(response.verification.reasonCode, null);
+  assert.equal(response.verification.z3Value, true);
+  assert.equal(response.verification.uniqueness, 'proven');
+  assert.ok(response.verification.result.unprovidedFacts.includes('unusedMissingFact'));
 });
 
 test('runtime contract: HTTP API, MCP server, Cloudflare Worker, and RuleBook agree on evaluate, trace, and explain', async () => {

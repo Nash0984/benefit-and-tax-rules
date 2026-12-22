@@ -148,6 +148,28 @@ class SmtCompiler {
     throw new SmtCompileError('RULE_VALUE_UNSUPPORTED', `Unsupported value type ${typeof value} for SMT-LIB compilation.`);
   }
 
+  unprovidedFactTerm(name, unit) {
+    const symbol = identifier('fact', name);
+    const sort = expectedFactSort(unit) ?? 'Int';
+    const smtSort = sort === 'Code' ? 'Int' : sort;
+    if (!this.factSpecs.has(name)) {
+      this.factSpecs.set(name, {
+        name,
+        symbol,
+        unit: unit ?? null,
+        rulePeriod: this.rulePeriod ?? null,
+        sort,
+        smtSort,
+      });
+    }
+    if (!this.factDeclared.has(name)) {
+      this.factDeclared.add(name);
+      this.declare(`(declare-const ${symbol} ${smtSort})`);
+    }
+    const spec = this.factSpecs.get(name);
+    return { sort: spec.sort, smtSort: spec.smtSort, term: symbol };
+  }
+
   numericPair(left, right, op) {
     const isNum = (t) => t.sort === 'Int' || t.sort === 'Real';
     if (!isNum(left) || !isNum(right)) throw new SmtCompileError('RULE_EXPRESSION_TYPE_INVALID', `Operation "${op}" requires numeric operands.`);
@@ -159,16 +181,8 @@ class SmtCompiler {
   factTerm(name) {
     const symbol = identifier('fact', name);
     const unit = this.factUnits.get(name);
-    const declaredSort = expectedFactSort(unit);
     if (this.symbolicOnly) {
-      const sort = declaredSort ?? 'Int';
-      const smtSort = sort === 'Code' ? 'Int' : sort;
-      if (!this.factSpecs.has(name)) {
-        this.factSpecs.set(name, { name, symbol, unit: unit ?? null, rulePeriod: this.rulePeriod ?? null, sort, smtSort });
-        this.declare(`(declare-const ${symbol} ${smtSort})`);
-      }
-      const spec = this.factSpecs.get(name);
-      return { sort: spec.sort, smtSort: spec.smtSort, term: symbol };
+      return this.unprovidedFactTerm(name, unit);
     }
     let resolved;
     try {
@@ -183,13 +197,13 @@ class SmtCompiler {
     }
     if (!resolved.found || resolved.raw === undefined || resolved.raw === null) {
       this.missingFacts.add(name);
-      return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
+      return this.unprovidedFactTerm(name, unit);
     }
     let raw = resolved.raw;
     if (isTypedFact(raw)) {
       if (raw.value === undefined || raw.value === null) {
         this.missingFacts.add(name);
-        return { sort: declaredSort === 'Bool' ? 'Bool' : 'Int', smtSort: declaredSort === 'Bool' ? 'Bool' : 'Int', term: declaredSort === 'Bool' ? 'false' : '0' };
+        return this.unprovidedFactTerm(name, unit);
       }
       if (raw.unit !== undefined && unit && unit !== 'unspecified' && raw.unit !== unit) {
         throw new SmtCompileError('FACT_TYPE_CONFLICT', `Fact "${name}" unit "${raw.unit}" does not match expected unit "${unit}".`);
@@ -686,7 +700,7 @@ export function precompileSmtLibClosures(book, day) {
 }
 
 function bindFactsToClosure(closure, facts) {
-  const missingFacts = [];
+  const unprovidedFacts = [];
   const factAssertions = [];
   const stringCodes = new Map(Object.entries(closure.stringCodes));
 
@@ -703,13 +717,13 @@ function bindFactsToClosure(closure, facts) {
       throw error;
     }
     if (!resolved.found || resolved.raw === undefined || resolved.raw === null) {
-      missingFacts.push(spec.name);
+      unprovidedFacts.push(spec.name);
       continue;
     }
     let raw = resolved.raw;
     if (isTypedFact(raw)) {
       if (raw.value === undefined || raw.value === null) {
-        missingFacts.push(spec.name);
+        unprovidedFacts.push(spec.name);
         continue;
       }
       if (raw.unit !== undefined && spec.unit && spec.unit !== 'unspecified' && raw.unit !== spec.unit) {
@@ -750,14 +764,6 @@ function bindFactsToClosure(closure, facts) {
     });
   }
 
-  if (missingFacts.length > 0) {
-    return {
-      status: 'unresolved',
-      reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
-      missingFacts: missingFacts.sort((a, b) => a.localeCompare(b)),
-    };
-  }
-
   const script = [
     '(set-logic ALL)',
     ...closure.declarations,
@@ -777,6 +783,7 @@ function bindFactsToClosure(closure, facts) {
     declarations: closure.declarations,
     ruleAssertions: closure.ruleAssertions,
     factAssertions,
+    unprovidedFacts: unprovidedFacts.sort((a, b) => a.localeCompare(b)),
     quoteHashes: closure.quoteHashes,
     rulesUsed: closure.rulesUsed,
     axiomSha256: closure.axiomSha256,
@@ -923,14 +930,6 @@ export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
     compiler.activeRules.delete(id);
   }
 
-  if (compiler.missingFacts.size > 0) {
-    return {
-      status: 'unresolved',
-      reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID',
-      missingFacts: [...compiler.missingFacts].sort((a, b) => a.localeCompare(b)),
-    };
-  }
-
   compiler.declare(`(declare-const rule_result ${result.smtSort})`);
   compiler.ruleAssertions.push({ label: `rule:${id}`, expr: `(= rule_result ${result.term})` });
 
@@ -953,6 +952,7 @@ export function compileRuleToSmtLib(book, id, { facts = {}, day } = {}) {
     declarations: compiler.declarations,
     ruleAssertions: compiler.ruleAssertions,
     factAssertions: compiler.factAssertions,
+    unprovidedFacts: [...compiler.missingFacts].sort((a, b) => a.localeCompare(b)),
     quoteHashes: compiler.quoteHashes,
     rulesUsed: [...compiler.rulesUsed].sort((a, b) => a.localeCompare(b)),
     script,
@@ -997,6 +997,7 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
       reasonCode: timedOut ? 'SOLVER_TIMEOUT' : solved.status === 'sat' ? 'RULE_RESULT_UNPROVEN' : 'RULE_SOLVER_NO_RESULT',
       solverStatus: solved.status,
       uniqueness: solved.uniqueness ?? null,
+      ...(compiled.unprovidedFacts?.length ? { unprovidedFacts: compiled.unprovidedFacts } : {}),
       ...(timedOut ? { message: 'The independent rule check exceeded its time limit.' } : {}),
     };
   }
@@ -1037,6 +1038,7 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
     value,
     jsValue,
     jsAgreement,
+    ...(compiled.unprovidedFacts?.length ? { unprovidedFacts: compiled.unprovidedFacts } : {}),
     solver: {
       version: solved.solverVersion ?? 'z3',
       uniqueness: solved.uniqueness,

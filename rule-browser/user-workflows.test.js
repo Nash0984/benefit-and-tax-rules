@@ -305,6 +305,18 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
     assert.match(disagreement.textContent, /different result/u);
     assert.match(disagreement.textContent, /No/u);
 
+    const partialFacts = renderRuleVerification({
+      verification: verificationOutcome({
+        status: 'resolved',
+        value: true,
+        jsAgreement: true,
+        unprovidedFacts: ['seasonal_income_history'],
+        solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false, counterfactuals: [] },
+      }, true),
+    }, 'boolean', (value) => value ? 'Yes' : 'No');
+    assert.match(partialFacts.textContent, /result stays the same for any values of these facts/u);
+    assert.match(partialFacts.textContent, /seasonal_income_history/u);
+
     for (const [reasonCode, status, message] of [
       ['RULE_LOGIC_UNSUPPORTED', 'Rule not supported', /Rule limitation:.*does not support this rule logic/u],
       ['Z3_NOT_CONFIGURED', 'Unavailable', /not configured for this service/u],

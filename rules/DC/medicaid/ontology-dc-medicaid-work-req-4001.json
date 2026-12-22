@@ -115,7 +115,7 @@
       },
       "legal_basis": [
         {
-          "citation": "29 DCMR Sec. 9033 (as amended per P.L. 119-21 Sec.4001); 42 U.S.C. Sec.1396o-1 as amended; P.L. 119-21 Sec.4001",
+          "citation": "Social Security Act §1902(xx); 42 U.S.C. §1396a(xx), added by Pub. L. 119-21 §71119",
           "role": "sets",
           "url": "https://uscode.house.gov/us/usc/t42/s1396a"
         },
@@ -134,10 +134,10 @@
       "change": {
         "by": "Replit Agent",
         "at": "2026-12-21",
-        "reason": "Delegated community engagement compliance check to medicaid-community-engagement-qualifying-activities so all seven 42 CFR 435.552(a) pathways (work, community service, work program, half-time education, combined hours, monthly income, and seasonal-worker income) are evaluated."
+        "reason": "Removed the unrelated 29 DCMR supported-employment citation and corrected the federal authority to Social Security Act section 1902(xx), 42 U.S.C. 1396a(xx), Public Law 119-21 section 71119, and 42 CFR 435.552."
       },
       "title": "DC Medicaid community-engagement requirement (effective January 1, 2027)",
-      "notes": "DC Medicaid federally-matched adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.4001 Decides: medicaid_dc_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts January 1, 2027, the statutory default start date. Security correction: the version previously began October 1, 2025, which preceded the statutory start date; no DC election of an earlier date is modeled, so the rule must not be active before January 1, 2027. Source: Requirement starts no later than the first quarter after Dec 31, 2026 (Jan 1, 2027) unless the State elects earlier. 80 hours (1396a(xx)(2)) and ages 19-64 match.. Quote: \"Except as provided in paragraph (11), beginning not later than the first day of the first quarter that begins after December 31, 2026, or, at the option of the State under a waiver or demonstration project under section 1315 of this title or the State plan, such earlier date as the State may specify\" (https://uscode.house.gov/us/usc/t42/s1396a). An earlier start date may be added as a separate version only when a DC election is documented."
+      "notes": "For DC, the federal requirement begins January 1, 2027, absent a documented earlier state election. For a covered individual who is not exempt, 42 CFR 435.552(a) recognizes seven qualifying paths: at least 80 hours of work; at least 80 hours of community service; at least 80 hours in a work program; enrollment at least half-time in a covered educational program; a qualifying combination totaling at least 80 hours (education hours cannot be combined when enrolled at least half-time); monthly income based on MAGI household income at least 80 times the applicable FLSA minimum wage; or, for a seasonal worker, average monthly income over the preceding six months at that threshold. For less-than-half-time education, §435.552(d) calculates credit-hour programs as credit hours multiplied by 3 and then by 4.33; non-credit programs count actual class and educational-activity hours. The income test uses MAGI-based income for the individual's MAGI household and the applicable month under §§435.552(f)(2) and 435.556. This rule returns true when a person is outside the covered group or exempt; that does not mean the person completed an activity. No separate DC implementation date or CMS-approved hold-harmless plan is modeled here."
     }
   ],
   "tests": [
