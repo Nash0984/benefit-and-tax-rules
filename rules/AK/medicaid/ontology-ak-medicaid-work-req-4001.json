@@ -1,0 +1,145 @@
+{
+  "format": "rule-record/1",
+  "id": "ontology.ak-medicaid-work-req-4001",
+  "title": "Alaska Medicaid community engagement requirement compliance",
+  "statement": "The Alaska Medicaid work and community engagement requirement does not apply through June 30, 2027 under CMS's approved good-faith exemption. Starting July 1, 2027, applicable individuals must meet 80 hours of qualifying activities each month.",
+  "program": "medicaid",
+  "jurisdiction": "AK",
+  "kind": "test",
+  "entity": "medicaid_household",
+  "unit": "bool",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "medicaidWorkRequirementEnabled",
+      "unit": "bool"
+    },
+    {
+      "fact": "work_hours_monthly",
+      "unit": "count"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": true,
+      "legal_basis": [
+        {
+          "citation": "CMS, Approval for Community Engagement Good Faith Effort Exemption for Alaska",
+          "role": "implements",
+          "url": "https://health.alaska.gov/media/nzsplwvy/alaska-medicaid-work-and-community-engagement-good-faith-exemption-approval.pdf",
+          "quote": "As such, CMS is granting a good faith effort exemption for Alaska through June 30, 2027."
+        },
+        {
+          "citation": "Alaska Department of Health, H.R. 1 Medicaid Frequently Asked Questions, Work and Community Engagement update (Dec. 21, 2026)",
+          "role": "explains",
+          "url": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+          "quote": "The current federal approval delays the requirements through June 30, 2027. Under this approval, the requirements will begin July 1, 2027."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-22",
+        "reason": "Kept Alaska's approved delay of the requirement itself separate from the optional hold-harmless protection."
+      },
+      "title": "Requirement does not apply during approved exemption",
+      "notes": "A passing result means the community engagement condition is not applicable during this period. It does not mean Alaska elected hold-harmless protection."
+    },
+    {
+      "effective": {
+        "from": "2027-07-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "or",
+          "args": [
+            {
+              "op": "not",
+              "args": [
+                {
+                  "fact": "medicaidWorkRequirementEnabled"
+                }
+              ]
+            },
+            {
+              "op": "ge",
+              "args": [
+                {
+                  "fact": "work_hours_monthly"
+                },
+                80
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Social Security Act §1902(xx)(1), added by Pub. L. 119-21 §71119",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2026/06/03/2026-11094/medicaid-program-community-engagement-requirement-for-certain-individuals",
+          "quote": "States that provide Medicaid coverage to applicable individuals as defined in section 1902(xx) of the Act generally must comply with the community engagement requirement no later than January 1, 2027; States may implement the community engagement requirement earlier, provided that certain conditions are met."
+        },
+        {
+          "citation": "Alaska Department of Health, H.R. 1 Medicaid Frequently Asked Questions, Work and Community Engagement update (Dec. 21, 2026)",
+          "role": "implements",
+          "url": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+          "quote": "The current federal approval delays the requirements through June 30, 2027. Under this approval, the requirements will begin July 1, 2027."
+        }
+      ],
+      "change": {
+        "by": "Rules Jawn legal-source review",
+        "at": "2026-12-22",
+        "reason": "Applied the 80-hour monthly requirement beginning on Alaska's CMS-approved July 1, 2027 start date."
+      },
+      "title": "Requirement applies beginning July 1, 2027",
+      "notes": "medicaidWorkRequirementEnabled identifies a person to whom the federal requirement applies. This rule checks compliance; it does not decide whether denial or termination is permitted."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Alaska's work requirement does not apply on June 30, 2027",
+      "on": "2027-06-30",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "work_hours_monthly": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "Alaska's work requirement applies on July 1, 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "work_hours_monthly": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "Alaska's work requirement is met with 80 hours on July 1, 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "work_hours_monthly": 80
+      },
+      "expect": true
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Alaska Department of Health",
+      "path": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
+      "locator": "Work and community engagement update: December 21, 2026"
+    },
+    {
+      "repository": "Centers for Medicare & Medicaid Services",
+      "path": "https://health.alaska.gov/media/nzsplwvy/alaska-medicaid-work-and-community-engagement-good-faith-exemption-approval.pdf",
+      "locator": "Approval for Community Engagement Good Faith Effort Exemption for Alaska"
+    }
+  ]
+}
