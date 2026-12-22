@@ -6,6 +6,7 @@ import { createWorkerApi, DEFAULT_ALLOWED_ORIGINS, notModifiedFor } from './answ
 import { publishedRulesInPostgres } from './published-rules-in-postgres.js';
 import { createZ3SolverApi } from './z3-solver-api.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
+import { WORKER_BACKEND_SECRET_HEADER, WORKER_CLIENT_IP_HEADER } from '../http-api/backend-auth.js';
 
 let api;
 let apiFor;
@@ -83,6 +84,15 @@ export async function forwardComputeBackendRequest(request, env, fetcher = fetch
 
   const upstreamUrl = new URL(`${incoming.pathname}${incoming.search}`, origin);
   const headers = new Headers(request.headers);
+  // Never trust client-supplied backend credentials or address metadata.
+  headers.delete(WORKER_BACKEND_SECRET_HEADER);
+  headers.delete(WORKER_CLIENT_IP_HEADER);
+  headers.delete('cf-connecting-ip');
+  const clientAddress = request.headers.get('cf-connecting-ip');
+  if (clientAddress) headers.set(WORKER_CLIENT_IP_HEADER, clientAddress);
+  if (typeof env.WORKER_BACKEND_SHARED_SECRET === 'string' && env.WORKER_BACKEND_SHARED_SECRET) {
+    headers.set(WORKER_BACKEND_SECRET_HEADER, env.WORKER_BACKEND_SHARED_SECRET);
+  }
   // Never forward browser cookies or incoming host. Forward staff Bearer tokens only on /v1/authoring/*.
   headers.delete('cookie');
   headers.delete('host');
@@ -117,6 +127,8 @@ export async function forwardComputeBackendRequest(request, env, fetcher = fetch
     'access-control-allow-headers',
     'access-control-allow-methods',
     'access-control-expose-headers',
+    WORKER_BACKEND_SECRET_HEADER,
+    WORKER_CLIENT_IP_HEADER,
     'etag',
     'last-modified',
     'set-cookie',
@@ -143,6 +155,7 @@ function apiOf(env, requestOrigin = null) {
   const config = {
     databaseUrl: env.RULES_READING_DATABASE_URL,
     backendOrigin: backendOrigin ?? '',
+    backendSecretConfigured: Boolean(env.WORKER_BACKEND_SHARED_SECRET),
     allowedOrigins,
   };
   const key = JSON.stringify(config);
@@ -150,7 +163,7 @@ function apiOf(env, requestOrigin = null) {
     const sql = neon(env.RULES_READING_DATABASE_URL);
     api = createWorkerApi(publishedRulesInPostgres((text, params) => sql.query(text, params)), {
       allowedOrigins,
-      solver: createZ3SolverApi({ url: backendOrigin }),
+      solver: createZ3SolverApi({ url: backendOrigin, sharedSecret: env.WORKER_BACKEND_SHARED_SECRET ?? null }),
       computeBackend: Boolean(backendOrigin),
     });
     apiFor = key;

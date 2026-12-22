@@ -19,6 +19,7 @@ const CONST = 'snap.exp.issue-days';
 const TEST = 'snap-abawd-medically-unfit-exception';
 const FACTS = { receivesDisabilityBenefits: true, obviouslyUnfitPerStateAgency: false, hasMedicalPersonnelStatementOfUnfitness: false };
 const SITE = 'https://grahamoneill.com';
+const WORKER_TEST_SECRET = Buffer.alloc(32, 0x5a).toString('hex');
 
 const get = (path, headers = {}) => api.answer(new Request(`https://rules.example${path}`, { headers }));
 const read = async (path, headers) => { const res = await get(path, headers); return { status: res.status, headers: res.headers, body: await res.json() }; };
@@ -67,6 +68,8 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
       method: request.method,
       authorization: request.headers.get('authorization'),
       cookie: request.headers.get('cookie'),
+      backendSecret: request.headers.get('x-rules-worker-secret'),
+      clientAddress: request.headers.get('x-rules-client-ip'),
       body: await request.text(),
       options,
     });
@@ -77,11 +80,15 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
         'cache-control': 'public, max-age=300',
         etag: '"upstream-tag"',
         'access-control-allow-origin': '*',
+        'x-rules-worker-secret': WORKER_TEST_SECRET,
       },
     });
   });
 
-  const env = { COMPUTE_BACKEND_ORIGIN: 'https://backend.example.com' };
+  const env = {
+    COMPUTE_BACKEND_ORIGIN: 'https://backend.example.com',
+    WORKER_BACKEND_SHARED_SECRET: WORKER_TEST_SECRET,
+  };
 
   const authoringRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/authoring/proposals?status=draft', {
     method: 'POST',
@@ -89,6 +96,9 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
       authorization: 'Bearer staff-token',
       'content-type': 'application/json',
       cookie: 'browser-session=ignored',
+      'x-rules-worker-secret': 'client-controlled',
+      'x-rules-client-ip': '192.0.2.99',
+      'cf-connecting-ip': '203.0.113.7',
     },
     body: '{"title":"Draft"}',
   }), env, {});
@@ -98,11 +108,14 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
   assert.equal(seen[0].url, 'https://backend.example.com/v1/authoring/proposals?status=draft');
   assert.equal(seen[0].authorization, 'Bearer staff-token');
   assert.equal(seen[0].cookie, null);
+  assert.equal(seen[0].backendSecret, WORKER_TEST_SECRET);
+  assert.equal(seen[0].clientAddress, '203.0.113.7', 'the Worker replaces client-controlled address metadata');
   assert.equal(seen[0].body, '{"title":"Draft"}');
   assert.deepEqual(seen[0].options, { cf: { cacheTtl: 0, cacheEverything: false } });
   assert.equal(authoringRes.headers.get('cache-control'), 'no-store');
   assert.equal(authoringRes.headers.get('etag'), null);
   assert.equal(authoringRes.headers.get('access-control-allow-origin'), null);
+  assert.equal(authoringRes.headers.get('x-rules-worker-secret'), null, 'backend credentials never return to the browser');
 
   // Public compute routes forward to the same unified backend, stripping both Cookie and Authorization headers.
   const simRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/microsimulation/caseload', {
@@ -118,6 +131,7 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
   assert.equal(seen[1].url, 'https://backend.example.com/v1/microsimulation/caseload');
   assert.equal(seen[1].authorization, null);
   assert.equal(seen[1].cookie, null);
+  assert.equal(seen[1].backendSecret, WORKER_TEST_SECRET);
 
   const verifyRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/verify-explanation', {
     method: 'POST',
@@ -384,6 +398,42 @@ test('published Worker capability reason codes match the OpenAPI contract', asyn
   assert.deepEqual([...new Set(observed)].sort(), [...documentedCodes].sort());
 });
 
+test('Z3 release checks and evaluations attach the Worker credential and visitor address', async () => {
+  const seen = [];
+  const solver = createZ3SolverApi({
+    url: 'https://solver.example',
+    sharedSecret: WORKER_TEST_SECRET,
+    fetcher: async (input, init) => {
+      const url = new URL(input);
+      const headers = new Headers(init.headers);
+      seen.push({ path: url.pathname, secret: headers.get('x-rules-worker-secret'), address: headers.get('x-rules-client-ip') });
+      if (url.pathname === '/v1') {
+        return Response.json({
+          version: built.version,
+          manifestSha256: built.manifestSha256,
+          capabilities: { ruleCalculation: { optionalZ3Verification: { available: true } } },
+        });
+      }
+      return Response.json({ verification: { result: { status: 'resolved', value: true } } });
+    },
+  });
+
+  await solver.verifyRule({
+    id: TEST,
+    facts: FACTS,
+    on: '2026-12-11',
+    release: built,
+    origin: 'https://rules.example',
+    calculatedValue: true,
+    clientAddress: '203.0.113.8',
+  });
+
+  assert.deepEqual(seen, [
+    { path: '/v1', secret: WORKER_TEST_SECRET, address: '203.0.113.8' },
+    { path: `/v1/rules/${TEST}/evaluate`, secret: WORKER_TEST_SECRET, address: '203.0.113.8' },
+  ]);
+});
+
 test('http api worker applies federal Medicaid exclusions to the federal and eight state rules', async () => {
   const ids = [
     'fr-fed-medicaid-work-req-exemption-4001',
@@ -495,6 +545,9 @@ test('published Worker documents and lists the unified compute and authoring rou
   assert.ok(body.endpoints.includes('POST /v1/microsimulation/caseload'));
   assert.ok(body.endpoints.includes('POST /v1/microsimulation/income-sweep'));
   assert.ok(body.endpoints.includes('POST /v1/verify-explanation'));
+  assert.ok(document.paths['/v1/microsimulation/caseload'].post.responses['429']);
+  assert.ok(document.paths['/v1/verify-explanation'].post.responses['429']);
+  assert.equal(document.paths['/v1/rules/{id}/evaluate'].post.responses['429'], undefined, 'public Worker calculations do not expose the backend rate limit as their own HTTP status');
   assert.deepEqual((await proxiedApi.answer(new Request('https://rules.example/v1/openapi.json')).then((response) => response.json())), document);
 });
 

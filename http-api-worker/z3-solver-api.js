@@ -1,4 +1,5 @@
 import { verificationOutcome } from '../rule-lookup/rule-answers.js';
+import { WORKER_BACKEND_SECRET_HEADER, WORKER_CLIENT_IP_HEADER } from '../http-api/backend-auth.js';
 
 const DEFAULT_CAPABILITY_TIMEOUT_MS = 1500;
 const DEFAULT_SOLVER_TIMEOUT_MS = 12_000;
@@ -61,6 +62,7 @@ export function createZ3SolverApi({
   fetcher = fetch,
   capabilityTimeoutMs = DEFAULT_CAPABILITY_TIMEOUT_MS,
   solverTimeoutMs = DEFAULT_SOLVER_TIMEOUT_MS,
+  sharedSecret = null,
 } = {}) {
   let endpoint = null;
   let configurationError = false;
@@ -77,7 +79,14 @@ export function createZ3SolverApi({
     }
   }
 
-  async function inspect({ release, origin }) {
+  const backendHeaders = (clientAddress, contentType = null) => ({
+    accept: 'application/json',
+    ...(contentType ? { 'content-type': contentType } : {}),
+    ...(sharedSecret ? { [WORKER_BACKEND_SECRET_HEADER]: sharedSecret } : {}),
+    ...(typeof clientAddress === 'string' && clientAddress ? { [WORKER_CLIENT_IP_HEADER]: clientAddress } : {}),
+  });
+
+  async function inspect({ release, origin, clientAddress }) {
     if (configurationError) {
       return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'The configured rule-check service URL is invalid.' };
     }
@@ -89,7 +98,7 @@ export function createZ3SolverApi({
     }
     try {
       const response = await fetcher(new URL('/v1', endpoint), {
-        headers: { accept: 'application/json' },
+        headers: backendHeaders(clientAddress),
         signal: AbortSignal.timeout(capabilityTimeoutMs),
       });
       if (!response.ok) return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'The configured rule-check service did not answer its capability check.' };
@@ -119,15 +128,15 @@ export function createZ3SolverApi({
 
   return {
     availability: inspect,
-    async verifyRule({ id, facts, on, overrides, release, origin, calculatedValue }) {
-      const capability = await inspect({ release, origin });
+    async verifyRule({ id, facts, on, overrides, release, origin, calculatedValue, clientAddress }) {
+      const capability = await inspect({ release, origin, clientAddress });
       if (!capability.available) return unavailable(calculatedValue, capability.reasonCode, capability.message);
 
       let response;
       try {
         response = await fetcher(new URL(`/v1/rules/${encodeURIComponent(id)}/evaluate`, endpoint), {
           method: 'POST',
-          headers: { accept: 'application/json', 'content-type': 'application/json' },
+          headers: backendHeaders(clientAddress, 'application/json'),
           body: JSON.stringify({
             facts,
             on,

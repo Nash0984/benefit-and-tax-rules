@@ -500,7 +500,7 @@ test('runtime contract: HTTP, MCP, and the published Worker return the same prog
   const release = buildRelease({ commit: 'b'.repeat(40) });
   const worker = createWorkerApi(publishedRulesInMemory([release]));
   const mcp = createHandler(service);
-  const server = createApi(service);
+  const server = createApi(service, { computeRateLimitPoints: 1000 });
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;

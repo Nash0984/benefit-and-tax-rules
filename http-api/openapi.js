@@ -1,6 +1,7 @@
 // The OpenAPI 3.1 description of the HTTP API, built from the release version. It is served at GET /v1/openapi.json.
 // http-api/http-api.test.js checks that it lists exactly the routes the server answers, so the two cannot drift apart.
 import { verificationReasonCodeSchema } from '../rule-lookup/verification-reasons.js';
+import { isComputeOnlyRoute, isRateLimitedComputeRoute, isRateLimitedWorkerProxyRoute } from './route-modes.js';
 
 const RULE_ID = { name: 'id', in: 'path', required: true, description: 'A rule id from /v1/rules.', schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,200}$' } };
 const PROGRAM_ID = { name: 'program', in: 'path', required: true, description: 'A program code from /v1/programs.', schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,200}$' } };
@@ -46,7 +47,16 @@ const PUBLISHED_RELEASE_PATHS = {
 };
 
 /** The OpenAPI document. publishedReleases adds the routes the HTTP API worker answers; runtimeZ3 adds local-only routes; computeBackend documents the Railway compute and authoring paths forwarded by the public Worker. */
-export function buildOpenApiDocument({ version, publishedReleases = false, runtimeZ3 = !publishedReleases, computeBackend = false }) {
+export function buildOpenApiDocument({
+  version,
+  publishedReleases = false,
+  runtimeZ3 = !publishedReleases,
+  computeBackend = false,
+  computeOnly = false,
+  backendAuthEnabled = false,
+  computeRateLimitPoints = 30,
+  computeRateLimitDurationSeconds = 60,
+}) {
   const includeComputeBackend = runtimeZ3 || computeBackend;
   const document = {
     openapi: '3.1.0',
@@ -289,7 +299,8 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
       responses: {
         NotModified: { description: 'The answer has not changed since the ETag in If-None-Match. No body.', headers: { ETag: { $ref: '#/components/headers/ETag' } } },
         Error400: { description: 'A parameter or the body is not valid. The code says which.', content: { 'application/json': { schema: ref('Error') } } },
-        Error401: { description: 'Missing or invalid server-verified staff Bearer token.', content: { 'application/json': { schema: ref('Error') } } },
+        Error401: { description: 'A required Worker-to-backend credential or staff Bearer token is missing or invalid.', content: { 'application/json': { schema: ref('Error') } } },
+        Error429: { description: 'The caller exceeded the configured compute request limit. Retry-After gives the wait in seconds.', headers: { 'Retry-After': { schema: { type: 'integer', minimum: 1 } } }, content: { 'application/json': { schema: ref('Error') } } },
         Error502: { description: 'The policy authoring service could not be reached.', content: { 'application/json': { schema: ref('Error') } } },
         Error403: { description: 'Forbidden by role level or separation-of-duties policy.', content: { 'application/json': { schema: ref('Error') } } },
         Error404: { description: 'No such rule, proposal, or version in force on that day.', content: { 'application/json': { schema: ref('Error') } } },
@@ -411,6 +422,24 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
   if (publishedReleases) {
     Object.assign(document.paths, PUBLISHED_RELEASE_PATHS);
     document.info.description += ' This deployment reads immutable releases from a database. Unversioned routes use the production channel by default; add ?channel=staging to inspect or test the staging release. GET /v1/channels lists current pointers, and /v1/releases/{commit}/ routes stay fixed to one release.';
+  }
+  if (computeOnly) {
+    document.paths = Object.fromEntries(Object.entries(document.paths).filter(([path]) => isComputeOnlyRoute(path)));
+    document.info.description += ' This service is in compute-only mode: it exposes the release handshake, compute and Z3 routes, policy authoring, and /healthz, but not public catalogs or browser assets.';
+  }
+  for (const [path, operations] of Object.entries(document.paths)) {
+    for (const [method, operation] of Object.entries(operations)) {
+      if (backendAuthEnabled && path !== '/healthz') {
+        operation.responses[401] ??= { $ref: '#/components/responses/Error401' };
+      }
+      const isRateLimitedPath = publishedReleases
+        ? computeBackend && isRateLimitedWorkerProxyRoute(method.toUpperCase(), path)
+        : isRateLimitedComputeRoute(method.toUpperCase(), path);
+      if (isRateLimitedPath) {
+        operation.responses[429] = { $ref: '#/components/responses/Error429' };
+        operation.description = `${operation.description ? `${operation.description} ` : ''}Limited to ${computeRateLimitPoints} requests per ${computeRateLimitDurationSeconds} seconds per client address.`;
+      }
+    }
   }
   // Every GET answer carries an ETag and takes If-None-Match, so each GET route can answer 304.
   for (const operations of Object.values(document.paths)) {

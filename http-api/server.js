@@ -1,19 +1,47 @@
 // Read-only HTTP API over rule-lookup/rule-library.js. JSON in and out. Browsers may read any GET from any site, but the CORS
 // answer allows GET and OPTIONS only, so a page cannot send household facts to this service across origins.
 import { createServer } from 'node:http';
-import { createHash, randomUUID } from 'node:crypto';
+import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
+import { isIP } from 'node:net';
 import { extname, join } from 'node:path';
+import { RateLimiterMemory, RateLimiterRes } from 'rate-limiter-flexible';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 import { isZ3RuntimeAvailable } from '../rule-engine/z3-neurosymbolic.js';
 import { createAuthoringAuthenticator, createAuthoringService } from '../rule-authoring/authoring-service.js';
 import { buildOpenApiDocument } from './openapi.js';
 import { entityTag, sameEntity } from './entity-tags.js';
 import { errorDocsUrl } from './error-links.js';
+import { WORKER_BACKEND_SECRET_HEADER, WORKER_CLIENT_IP_HEADER } from './backend-auth.js';
+import { isComputeOnlyRoute, isRateLimitedComputeRoute } from './route-modes.js';
 
 const MAX_BODY = 64 * 1024;
+const MIN_BACKEND_SECRET_BYTES = 32;
 const ID = '([A-Za-z0-9._-]{1,200})';
 const JURISDICTION_SEGMENT = '([^/]{1,300})';
+function positiveIntegerSetting(value, name, fallback, maximum) {
+  if (value === undefined || value === null || value === '') return fallback;
+  const parsed = typeof value === 'number' ? value : Number(value);
+  if (!Number.isSafeInteger(parsed) || parsed < 1 || parsed > maximum) {
+    throw new RangeError(`${name} must be a whole number from 1 to ${maximum}.`);
+  }
+  return parsed;
+}
+
+function matchesSharedSecret(expected, presented) {
+  const expectedBytes = Buffer.from(expected);
+  const presentedBytes = Buffer.from(typeof presented === 'string' ? presented : '');
+  const paddedPresented = Buffer.alloc(expectedBytes.length);
+  presentedBytes.copy(paddedPresented, 0, 0, paddedPresented.length);
+  const equal = timingSafeEqual(expectedBytes, paddedPresented);
+  return equal && presentedBytes.length === expectedBytes.length;
+}
+
+function clientRateLimitKey(req, trustWorkerAddress) {
+  const forwardedAddress = trustWorkerAddress ? req.headers[WORKER_CLIENT_IP_HEADER] : null;
+  if (typeof forwardedAddress === 'string' && isIP(forwardedAddress)) return forwardedAddress;
+  return typeof req.socket.remoteAddress === 'string' ? req.socket.remoteAddress : 'unknown';
+}
 const decodedSegment = (value, field) => {
   try { return decodeURIComponent(value); } catch { throw new ServiceError(400, `bad_${field}`, `${field} must be a valid URL path segment.`); }
 };
@@ -52,7 +80,7 @@ function send(res, status, body, headers = {}, version = '') {
   // A successful GET/HEAD answer carries an ETag. A caller that sends it back in If-None-Match gets 304 and no body while the answer is unchanged.
   // no-cache lets a cache keep the answer but makes it ask first; errors, POST answers, and authenticated authoring answers are never kept.
   const etag = status === 200 && isRead && !isPrivateAuthoring ? entityTag(createHash('sha256').update(text).digest('hex')) : null;
-  const authChallenge = status === 401 ? { 'www-authenticate': 'Bearer realm="rules-jawn-authoring"' } : {};
+  const authChallenge = status === 401 && isPrivateAuthoring ? { 'www-authenticate': 'Bearer realm="rules-jawn-authoring"' } : {};
   const common = { ...cors, ...authChallenge, 'rules-release-version': version, 'x-content-type-options': 'nosniff', ...(etag ? { etag, 'cache-control': 'no-cache' } : { 'cache-control': 'no-store' }), ...headers };
   if (etag && sameEntity(res.req.headers['if-none-match'], etag)) { res.writeHead(304, common); res.end(); return; }
   res.writeHead(status, {
@@ -259,11 +287,40 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
   ].map((route) => ({
     ...route,
+    rateLimited: isRateLimitedComputeRoute(route.method, route.path),
     pattern: new RegExp(`^${route.path.replace(/[.]/g, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT)}$`),
   }));
 }
 
-export function createApi(service, { root = ROOT, log = null, authoringStorageDir = undefined, authoringStore = null, onRuleActivated = null, authoringTokens = undefined } = {}) {
+export function createApi(service, {
+  root = ROOT,
+  log = null,
+  authoringStorageDir = undefined,
+  authoringStore = null,
+  onRuleActivated = null,
+  authoringTokens = undefined,
+  workerBackendSecret = process.env.WORKER_BACKEND_SHARED_SECRET,
+  apiMode = process.env.HTTP_API_MODE ?? 'full',
+  computeRateLimitPoints = positiveIntegerSetting(process.env.COMPUTE_RATE_LIMIT_POINTS, 'COMPUTE_RATE_LIMIT_POINTS', 30, 1_000_000),
+  computeRateLimitDurationSeconds = positiveIntegerSetting(process.env.COMPUTE_RATE_LIMIT_WINDOW_SECONDS, 'COMPUTE_RATE_LIMIT_WINDOW_SECONDS', 60, 86_400),
+} = {}) {
+  if (!['full', 'compute-only'].includes(apiMode)) {
+    throw new RangeError('HTTP_API_MODE must be full or compute-only.');
+  }
+  if (workerBackendSecret !== undefined && workerBackendSecret !== null && typeof workerBackendSecret !== 'string') {
+    throw new TypeError('WORKER_BACKEND_SHARED_SECRET must be a string.');
+  }
+  const backendSecret = workerBackendSecret || null;
+  if (backendSecret && Buffer.byteLength(backendSecret) < MIN_BACKEND_SECRET_BYTES) {
+    throw new RangeError(`WORKER_BACKEND_SHARED_SECRET must be at least ${MIN_BACKEND_SECRET_BYTES} bytes.`);
+  }
+  computeRateLimitPoints = positiveIntegerSetting(computeRateLimitPoints, 'COMPUTE_RATE_LIMIT_POINTS', 30, 1_000_000);
+  computeRateLimitDurationSeconds = positiveIntegerSetting(computeRateLimitDurationSeconds, 'COMPUTE_RATE_LIMIT_WINDOW_SECONDS', 60, 86_400);
+  const rateLimiter = new RateLimiterMemory({
+    points: computeRateLimitPoints,
+    duration: computeRateLimitDurationSeconds,
+    keyPrefix: 'rules-jawn-compute',
+  });
   const z3Available = isZ3RuntimeAvailable();
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const version = service.release().version;
@@ -286,7 +343,22 @@ export function createApi(service, { root = ROOT, log = null, authoringStorageDi
     return actor;
   };
   const pages = listPages(root).map(([path, file, type]) => [path, readFileSync(join(root, file), type === 'font/woff2' ? undefined : 'utf8'), type]);
-  const routes = routeTable(service, authoring, requireAuthoringActor, engine, buildOpenApiDocument({ version }), pages, z3Available);
+  const allRoutes = routeTable(
+    service,
+    authoring,
+    requireAuthoringActor,
+    engine,
+    buildOpenApiDocument({
+      version,
+      computeOnly: apiMode === 'compute-only',
+      backendAuthEnabled: Boolean(backendSecret),
+      computeRateLimitPoints,
+      computeRateLimitDurationSeconds,
+    }),
+    pages,
+    z3Available,
+  );
+  const routes = apiMode === 'compute-only' ? allRoutes.filter((route) => isComputeOnlyRoute(route.path)) : allRoutes;
   const emitLog = typeof log === 'function' ? log : null;
   const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
   const server = createServer(async (req, res) => {
@@ -310,16 +382,28 @@ export function createApi(service, { root = ROOT, log = null, authoringStorageDi
     }
     try {
       const url = new URL(req.url ?? '/', 'http://localhost');
-      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'rules-release-version': version }); return res.end(); }
       let end = url.pathname.length;
       while (end > 1 && url.pathname[end - 1] === '/') end -= 1;
       const path = url.pathname.slice(0, end);
       loggedPath = path;
+      if (backendSecret && path !== '/healthz' && !matchesSharedSecret(backendSecret, req.headers[WORKER_BACKEND_SECRET_HEADER])) {
+        return fail(res, 401, 'backend_authentication_required', 'This service requires an authenticated Worker request.');
+      }
+      if (req.method === 'OPTIONS') { res.writeHead(204, { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'rules-release-version': version }); return res.end(); }
       const matching = routes.filter((r) => r.pattern.test(path));
       if (matching.length === 0) return fail(res, 404, 'not_found', 'No such route. GET /v1 lists them.');
       const route = matching.find((r) => r.method === req.method) ?? (req.method === 'HEAD' ? matching.find((r) => r.method === 'GET') : undefined);
       if (!route) return fail(res, 405, 'method_not_allowed', `Use ${matching.map((r) => r.method).join(' or ')} here.`, { allow: matching.map((r) => r.method).join(', ') });
       loggedPath = route.path;
+      if (route.rateLimited) {
+        try {
+          await rateLimiter.consume(clientRateLimitKey(req, Boolean(backendSecret)));
+        } catch (error) {
+          if (!(error instanceof RateLimiterRes)) throw error;
+          const retryAfterSeconds = Math.max(1, Math.ceil(error.msBeforeNext / 1000));
+          return fail(res, 429, 'rate_limit_exceeded', 'Too many compute requests. Retry after the time in Retry-After.', { 'retry-after': String(retryAfterSeconds) }, { retry_after: retryAfterSeconds });
+        }
+      }
       const result = await route.run(route.pattern.exec(path), url.searchParams, req, res, routes);
       if (result?.redirect) { res.writeHead(302, { location: result.redirect, 'rules-release-version': version }); return res.end(); }
       return send(res, 200, result, {}, version);

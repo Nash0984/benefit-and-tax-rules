@@ -17,8 +17,8 @@ const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
 const TEST = 'snap-abawd-medically-unfit-exception'; // a test on three facts
 const FACTS = { receivesDisabilityBenefits: true, obviouslyUnfitPerStateAgency: false, hasMedicalPersonnelStatementOfUnfitness: false };
 
-async function withApi(fn) {
-  const server = createApi(service);
+async function withApi(fn, options = {}) {
+  const server = createApi(service, options);
   server.listen(0, '127.0.0.1');
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -48,6 +48,58 @@ test('http api: reads, search, rule, explain and evaluate', async () => {
     assert.equal(evaluated.status, 200);
     assert.equal(evaluated.body.value, true);
   });
+});
+
+test('HTTP API requires the Worker secret when configured and keeps only compute and authoring routes in restricted mode', async () => {
+  const secret = Buffer.alloc(32, 0x6b).toString('hex');
+  await withApi(async (base) => {
+    assert.equal((await fetch(`${base}/healthz`)).status, 200, 'health checks remain public');
+
+    const missing = await json(await fetch(`${base}/v1`));
+    assert.equal(missing.status, 401);
+    assert.equal(missing.body.error.code, 'backend_authentication_required');
+    assert.equal(missing.headers.get('www-authenticate'), null, 'the response does not advertise the staff Bearer scheme');
+
+    const wrong = await json(await fetch(`${base}/v1`, { headers: { 'x-rules-worker-secret': 'wrong-secret' } }));
+    assert.equal(wrong.status, 401);
+    assert.equal(wrong.body.error.code, 'backend_authentication_required');
+    assert.doesNotMatch(JSON.stringify(wrong.body), new RegExp(secret));
+    assert.equal((await fetch(`${base}/v1`, { method: 'OPTIONS' })).status, 401, 'the credential gate also covers preflight requests');
+
+    const auth = { 'x-rules-worker-secret': secret };
+    assert.equal((await fetch(`${base}/v1`, { headers: auth })).status, 200);
+    assert.equal((await fetch(`${base}/v1/programs`, { headers: auth })).status, 404, 'public catalogs are not exposed');
+    assert.equal((await fetch(`${base}/rule-browser/`, { headers: auth })).status, 404, 'browser assets are not exposed');
+
+    const specResponse = await json(await fetch(`${base}/v1/openapi.json`, { headers: auth }));
+    assert.equal(specResponse.status, 200);
+    assert.ok(specResponse.body.paths['/v1/rules/{id}/evaluate'].post.responses['429']);
+    assert.ok(specResponse.body.paths['/v1/authoring/proposals'].get);
+    assert.equal(specResponse.body.paths['/v1/programs'], undefined);
+    const documentedRoutes = Object.entries(specResponse.body.paths)
+      .flatMap(([path, methods]) => Object.keys(methods).map((method) => `${method.toUpperCase()} ${path}`));
+    assert.deepEqual(documentedRoutes.sort(), [...(await (await fetch(`${base}/v1`, { headers: auth })).json()).endpoints].sort());
+  }, { workerBackendSecret: secret, apiMode: 'compute-only', authoringTokens: null });
+
+  assert.throws(() => createApi(service, { workerBackendSecret: 'too-short' }), /at least 32 bytes/u);
+  assert.throws(() => createApi(service, { apiMode: 'unknown' }), /HTTP_API_MODE/u);
+});
+
+test('HTTP API limits compute requests with a documented 429 and Retry-After', async () => {
+  await withApi(async (base) => {
+    const request = () => fetch(`${base}/v1/rules/${TEST}/evaluate`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }),
+    });
+    assert.equal((await request()).status, 200);
+    const limited = await json(await request());
+    assert.equal(limited.status, 429);
+    assert.equal(limited.body.error.code, 'rate_limit_exceeded');
+    assert.equal(limited.body.error.docs_url, errorDocsUrl('rate_limit_exceeded'));
+    assert.match(limited.headers.get('retry-after') ?? '', /^[1-9]\d*$/u);
+    assert.equal(limited.body.error.retry_after, Number(limited.headers.get('retry-after')));
+  }, { computeRateLimitPoints: 1, computeRateLimitDurationSeconds: 60 });
 });
 
 test('http api: program decisions include every pair and accept case-insensitive jurisdiction aliases', async () => {

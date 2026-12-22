@@ -112,9 +112,9 @@ Deploy the same image to Railway, Google Cloud Run, Fly.io, Render, or any OCI c
 
 Every HTTP answer, errors included, carries the release of the rules in a `Rules-Release-Version` header. Every successful `GET` answer also carries an `ETag`: send it back in `If-None-Match` and an unchanged answer comes back as `304` with no body. Every error carries a `docs_url` that links to its paragraph in `http-api/error-codes.md`.
 
-Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, evaluation accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. That guard does not authenticate anyone: any program that can reach the service can post facts to it. Anything that calls `evaluate`, `evaluate_rule`, or `evaluate_program_decision` sends its facts to the service, and every answer says so. The service has no sign-in and no rate limit, so run it behind the host's own access controls.
+Household facts stay on the person's device when the browser reads rules with `GET` and runs `rule-engine/rule-book.js` itself. As a guard for browsers, evaluation accepts only `Content-Type: application/json` (anything else gets 415), the CORS answer allows `GET` and `OPTIONS` only, and `POST` answers carry no CORS header, so a page on another site can neither send facts that get evaluated nor read the answer. This is not end-user sign-in. When `WORKER_BACKEND_SHARED_SECRET` is configured, the HTTP API requires it on every route except `/healthz`; compute requests are also limited per client address. Anything that calls `evaluate`, `evaluate_rule`, or `evaluate_program_decision` sends its facts to the service, and every answer says so.
 
-Microsimulation uses `POST` endpoints and sends household facts to this service for calculation; it is not an on-device calculation. The current service does not persist those request facts, but it has no sign-in, so do not send identifiable household records to an exposed instance.
+Microsimulation uses `POST` endpoints and sends household facts to this service for calculation; it is not an on-device calculation. The current service does not persist those request facts. Worker-to-backend authentication does not sign in individual users, so do not send identifiable household records to an exposed compute endpoint unless that is acceptable for this deployment.
 
 ## Where each part runs
 
@@ -123,13 +123,21 @@ The same repository deploys to two hosts. Each host takes the part it fits.
 | Part | Host | Why |
 |---|---|---|
 | Public read API: catalogs, rules, decisions, release packs, `engine.js` | Cloudflare Worker (`http-api-worker/`) | It serves immutable published releases from Neon, caches answers at the edge, and needs no server. Browsers fetch packs and evaluate on the device, so household facts stay local. |
-| Independent Z3 check, and the proposal authoring workflow | Railway (`Dockerfile`, `npm run http-api`) | Z3 needs Python and `z3-solver`, which a Worker cannot run. Authoring needs a long-lived Node server with a database. The Worker reaches the Z3 service through the `Z3_SOLVER_API_URL` secret, with no credential. |
+| Independent Z3 check, compute, and the proposal authoring workflow | Railway (`Dockerfile`, `npm run http-api`) | Z3 needs Python and `z3-solver`, which a Worker cannot run. Authoring needs a long-lived Node server with a database. The Worker reaches the service through `COMPUTE_BACKEND_ORIGIN` and authenticates with `WORKER_BACKEND_SHARED_SECRET`. |
 
-Do not run the full API on both hosts for public traffic. That duplicates every route, and the API has no sign-in and no rate limit, so every exposed copy needs the host's own access controls.
+Do not run the full API on both hosts for public traffic. That duplicates the public catalog API. Railway can run in `compute-only` mode so it exposes only `/healthz`, the release handshake, compute/Z3 endpoints, and authoring endpoints.
 
-Access to the Railway service has two limits today. The authoring routes check their own Bearer credential. The Z3 verify route takes no credential, and the Worker sends none (`http-api-worker/z3-solver-api.js` sets only `accept` and `content-type`). A generic gate on the Railway origin, such as an IP rule or a login page, would make the Worker's check report "unavailable". Gating the Z3 route needs code on both sides: the Worker sends a shared-secret header and the service rejects requests without it. That code is not written.
+To require Worker-only access to Railway, generate one random secret of at least 32 bytes with a password manager. Set the same value as the `WORKER_BACKEND_SHARED_SECRET` secret in Cloudflare Workers and as the `WORKER_BACKEND_SHARED_SECRET` variable in Railway. The Worker sends it in the `X-Rules-Worker-Secret` header for both proxied requests and its Z3 release checks. Do not reuse `RULES_AUTHORING_TOKENS`; authoring still requires its separate staff Bearer token. `/healthz` remains public for Railway's health check.
 
-Current state on 2026-12-18: the Railway project `benefit-and-tax-rules` (service `rules-jawn-api`) deploys on each merge to `main` and still runs the full HTTP API. Narrowing it to Z3 and authoring is a decision for the owner and is not done.
+Optional Railway settings:
+
+| Variable | Default | Effect |
+|---|---:|---|
+| `HTTP_API_MODE` | `full` | Set to `compute-only` to hide public catalogs and browser assets from Railway. |
+| `COMPUTE_RATE_LIMIT_POINTS` | `30` | Allowed compute requests per client address in the window. |
+| `COMPUTE_RATE_LIMIT_WINDOW_SECONDS` | `60` | Rate-limit window length in whole seconds. |
+
+Limited requests return `429` with a `Retry-After` header. The limit uses process memory and is not shared across Railway replicas; use one API process for a single per-address quota, or add shared storage before scaling the API horizontally. The Worker forwards Cloudflare's visitor address for this purpose; the HTTP API only trusts that forwarded value when the shared secret is configured. These code changes do not modify Cloudflare or Railway settings or secrets.
 
 ## Published releases in Neon and the HTTP API worker
 

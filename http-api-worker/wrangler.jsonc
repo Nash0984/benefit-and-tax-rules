@@ -1,12 +1,14 @@
 // Cloudflare Workers settings for the HTTP API worker. Deploy with `npx wrangler deploy --config http-api-worker/wrangler.jsonc`
 // from the repository root after `npm ci`, or let Cloudflare Workers Builds deploy it after the main-branch checks pass.
 // The local HTTP API can provide native Z3 checks through the same evaluate route.
-// Set the HTTPS origin with `npx wrangler secret put Z3_SOLVER_API_URL`; leave it unset to report the check unavailable.
+// Set COMPUTE_BACKEND_ORIGIN to the HTTPS origin. Z3_SOLVER_API_URL remains a legacy origin fallback.
 // The read-only Neon login is a Worker secret, never a value here:
 //   npx wrangler secret put RULES_READING_DATABASE_URL --config http-api-worker/wrangler.jsonc
 // The public Worker keeps rules.appliedpolicysystems.com and forwards Z3 verification, microsimulation,
 // explanation verification, and /v1/authoring/* to the unified Railway compute & authoring backend:
 //   npx wrangler secret put COMPUTE_BACKEND_ORIGIN --config http-api-worker/wrangler.jsonc
+// Set the same password-manager-generated WORKER_BACKEND_SHARED_SECRET in Cloudflare and Railway.
+// Cloudflare command: npx wrangler secret put WORKER_BACKEND_SHARED_SECRET --config http-api-worker/wrangler.jsonc
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "benefit-and-tax-rules-api",

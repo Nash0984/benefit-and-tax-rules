@@ -135,7 +135,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1', run: async (m, q, request) => {
       const r = await latest(q);
       const verification = solver
-        ? await solver.availability({ release: r, origin: new URL(request.url).origin })
+        ? await solver.availability({ release: r, origin: new URL(request.url).origin, clientAddress: request.headers.get('cf-connecting-ip') })
         : { available: false, reasonCode: 'Z3_NOT_CONFIGURED' };
       return json({
         ...releaseIndex(r),
@@ -344,7 +344,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         answer.verification = solver
           ? await solver.verifyRule({
             id: m[1], facts: effectiveFacts, on: d, overrides: body.overrides ?? null, release: r,
-            origin: new URL(request.url).origin, calculatedValue: value,
+            origin: new URL(request.url).origin, calculatedValue: value, clientAddress: request.headers.get('cf-connecting-ip'),
           })
           : unavailableVerification(value);
       }
