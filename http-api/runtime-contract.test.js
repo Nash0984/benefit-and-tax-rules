@@ -644,7 +644,10 @@ test('portable operations: port validation, /healthz readiness, graceful shutdow
   assert.ok(logs.some((l) => l.event === 'http_request' && l.requestId === 'req-privacy-check' && l.path === '/v1/rules/{id}/evaluate' && l.status === 200));
   assert.doesNotMatch(serializedLogs, /secretHouseholdMarker|987654321|receivesDisabilityBenefits/, 'household facts must never appear in server logs');
 
-  shutdown('SIGTERM');
-  await once(server, 'close');
+  await shutdown('SIGTERM');
+  assert.equal(server.listening, false);
+  assert.ok(logs.some((l) => l.event === 'server_shutdown_started' && l.signal === 'SIGTERM'));
   assert.ok(logs.some((l) => l.event === 'server_shutdown_complete' && l.signal === 'SIGTERM'));
+  await shutdown('SIGTERM');
+  assert.equal(logs.filter((l) => l.event === 'server_shutdown_started').length, 1, 'repeated shutdown calls must be idempotent');
 });

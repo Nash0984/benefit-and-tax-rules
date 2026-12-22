@@ -43,29 +43,32 @@ export function startServer({
     ? createPostgresAuthoringStore({ connectionString: authoringDatabaseUrl })
     : null;
   const server = createApi(service, { log, authoringStore });
-  let shuttingDown = false;
+  let shutdownPromise = null;
 
   const shutdown = (signal) => {
-    if (shuttingDown) return;
-    shuttingDown = true;
+    if (shutdownPromise) return shutdownPromise;
     log({ event: 'server_shutdown_started', signal });
-    const forceTimer = setTimeout(() => {
-      log({ event: 'server_shutdown_forced', signal });
-      server.closeAllConnections?.();
-      process.exit(0);
-    }, shutdownTimeoutMs);
-    forceTimer.unref?.();
-    server.close(() => {
-      clearTimeout(forceTimer);
-      if (watching) service.close();
-      void Promise.allSettled([
-        Promise.resolve(authoringStore?.close()),
-        shutdownDefaultZ3Pool(),
-      ]).finally(() => {
-        log({ event: 'server_shutdown_complete', signal });
+    shutdownPromise = new Promise((resolve) => {
+      const forceTimer = setTimeout(() => {
+        log({ event: 'server_shutdown_forced', signal });
+        server.closeAllConnections?.();
+        process.exit(0);
+      }, shutdownTimeoutMs);
+      forceTimer.unref?.();
+      server.close(() => {
+        if (watching) service.close();
+        void Promise.allSettled([
+          Promise.resolve().then(() => authoringStore?.close()),
+          Promise.resolve().then(() => shutdownDefaultZ3Pool()),
+        ]).finally(() => {
+          clearTimeout(forceTimer);
+          log({ event: 'server_shutdown_complete', signal });
+          resolve();
+        });
       });
+      server.closeIdleConnections?.();
     });
-    server.closeIdleConnections?.();
+    return shutdownPromise;
   };
 
   server.listen(port, host, () => {
