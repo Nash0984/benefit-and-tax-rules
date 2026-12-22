@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.ut_medicaid_work_req_4001"
   ],
-  "title": "Utah Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
-  "statement": "Utah Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
+  "title": "Utah Medicaid community-engagement requirement (effective January 1, 2027)",
+  "statement": "From January 1, 2027, this rule treats the requirement as met when the person is outside the covered group, is exempt, or meets a pathway in 42 CFR 435.552: 80 hours of work, community service, or work-program participation; enrollment at least half-time in a covered education program; an allowed combination totaling 80 hours (education hours count only when enrolled less than half-time); monthly MAGI-based income at least 80 times the applicable FLSA section 6 minimum wage; or, for a seasonal worker, average monthly income at that threshold over the preceding six months.",
   "program": "medicaid",
   "jurisdiction": "UT",
   "kind": "test",
@@ -136,7 +136,7 @@
         "at": "2026-12-21",
         "reason": "Delegated community engagement compliance check to medicaid-community-engagement-qualifying-activities so all seven 42 CFR 435.552(a) pathways (work, community service, work program, half-time education, combined hours, monthly income, and seasonal-worker income) are evaluated."
       },
-      "title": "Utah Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 per H.R. 1 Sec.71119",
+      "title": "Utah Medicaid community-engagement requirement (effective January 1, 2027)",
       "notes": "Utah Medicaid adults aged 19-64 (including the 55-64 cohort) must complete 80 hours/month of qualifying community engagement activities effective January 1, 2027 under H.R. 1 \u00a771119. Decides: medicaid_ut_work_req_compliant. Modality: obligation; domain: work_requirements. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The imported source row gave no start date; October 1, 2025 was copied from unrelated FY2026 rows and was unsupported. Utah DHHS confirms January 1, 2027, the federal default. The federal provision is Social Security Act \u00a71902(xx), 42 U.S.C. \u00a71396a(xx), added by Pub. L. 119-21 \u00a771119."
     }
   ],
