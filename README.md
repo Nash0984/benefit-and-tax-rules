@@ -51,12 +51,12 @@ The qc_platform converter is for records that have not yet been brought into `ru
 
 Apps can use the shared rules in either of two supported ways:
 
-1. **Call the live API.** The unversioned routes answer from the newest published release. Published responses identify the release used. This avoids copying a rule set into the app, but each request depends on the API being reachable.
-2. **Run rules locally from release packs.** Resolve `GET /v1/releases/latest`, then fetch the pack and engine under that exact release's commit. Verify the pack's rule hashes against its manifest before evaluating. A consumer that needs updates must refresh its selected release; this repository does not currently provide a general client updater or a staging channel.
+1. **Call the live API.** Unversioned routes use the production release by default; add `?channel=staging` to inspect or test the staging release. Published responses identify the release used. This avoids copying a rule set into the app, but each request depends on the API being reachable.
+2. **Run rules locally from release packs.** Resolve `GET /v1/releases/latest` (or add `?channel=staging`), then fetch the pack and engine under that exact release's commit. Verify the pack's rule hashes against its manifest before evaluating. A consumer that needs updates must refresh its selected release; this repository does not currently provide a general client updater.
 
 Use an exact-release route when a test, replay, or audit needs a fixed historical release. That is different from requiring every app to hard-code a commit for routine policy updates. In either mode, `RuleBook.value(id, facts, day)` evaluates a rule and `explain(id, day)` returns its title, effective version, and sources. App code maps its own screens to facts and presents the results; it does not decide eligibility or figures independently.
 
-An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`). The current published Worker does not provide named staging and production channels or approval-gated release promotion. See [Rule distribution and architecture comparison](docs/rule-distribution-and-comparison.md) for the documented reference patterns and the current limits.
+An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`). The published Worker code now supports named staging and production channels and a hash-verified CLI promotion; it does not provide a promotion dashboard or a role-separated approval workflow. See [Rule distribution and architecture comparison](docs/rule-distribution-and-comparison.md) for reference patterns and remaining limits.
 
 ## Reading the rules from other things: the API and the MCP server
 
@@ -133,33 +133,39 @@ Current state on 2026-12-18: the Railway project `benefit-and-tax-rules` (servic
 
 ## Published releases in Neon and the HTTP API worker
 
-When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published as a release into the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`), and the HTTP API Worker will serve those releases. The rule files in this repository stay the source of truth: nothing edits Neon by hand, and a published release never changes.
+When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published to the `staging` channel in the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`). The public API continues to serve the separately selected `production` release until an authorized promotion. The rule files in this repository stay the source of truth: release content is not edited by hand, and a published release never changes.
 
 A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md).
 
 Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Workers Builds is connected: it builds each pull request and reports the result as a comment on it. Two GitHub Actions workflows also run from this repository: `.github/workflows/checks.yml` (the rule checks and unit tests, on every pull request and every push to `main`) and `.github/workflows/publish-rules-to-neon.yml` (publishing, on `main` only).
 
-How a release will be published after all checks pass on `main`:
+How a release is staged after all checks pass on `main`:
 
 1. `rule-publishing/build-release.js` reads the checkout: each rule record, the SHA-256 of `JSON.stringify(record)`, its running view (the record without legal quotes, worked examples and change notes) and that view's SHA-256, the rules it reads, the catalogs and the engine. The manifest lists every rule as `<sha256> <running sha256> <id>`, one line each in id order; the release's manifest SHA-256 is the SHA-256 of that text.
-2. `rule-publishing/publish-release-to-neon.js` inserts the release in one transaction with the `rules_publishing_workflow` login (insert only), stores each distinct record once, then reads the release back and has Postgres recompute every hash. Publishing the same commit again changes nothing.
-3. The Worker deploys with Wrangler. The build verifies that `/v1` serves the expected commit and that `/v1/releases/{commit}/manifest` matches the generated manifest. That immutable API endpoint is the release record; the pipeline no longer creates GitHub Releases. If configured, the build also asks Cloudflare Pages to rebuild grahamoneill.com.
+2. `rule-publishing/publish-release-to-neon.js` inserts the release in one transaction with the `rules_publishing_workflow` login, stores each distinct record once, then has Postgres recompute the manifest and rule hashes. Publishing the same commit again can safely advance `staging` without moving `production`.
+3. The Worker deploys with Wrangler. The build verifies `/v1/channels/staging` and the exact release manifest. It also checks that the default `/v1` route matches the `production` pointer. If configured, the build asks Cloudflare Pages to rebuild grahamoneill.com.
 
-Tables (`rule-publishing/neon-schema.sql`, schema `published`): `releases` (commit, version, manifest and its SHA-256, counts, catalogs, engine), `rule_records` (one row per distinct record, keyed by SHA-256, with its running view, the rules it reads and its search summary) and `release_rules` (which record each rule id has in each release). Roles (`rule-publishing/neon-roles.sql`): `rules_publisher` may select and insert, `rules_reader` may only select; their logins `rules_publishing_workflow` and `rules_api_worker` stay NOLOGIN until a password is set.
+Tables (`rule-publishing/neon-schema.sql`, schema `published`): immutable `releases`, content-addressed `rule_records`, per-release `release_rules`, mutable `release_channels` pointers, and append-only `promotion_history`. Roles (`rule-publishing/neon-roles.sql`): `rules_publisher` may select and insert release data, and may update only channel pointers; a protected database trigger appends production history. `rules_reader` may only select. Neither role can update or delete immutable releases or change promotion history. Their logins `rules_publishing_workflow` and `rules_api_worker` stay NOLOGIN until credentials are configured.
 
-The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the newest published release, plus:
+Before enabling the new pipeline, apply the updated `neon-schema.sql` and `neon-roles.sql` once as the Neon database owner. This code change does not alter the live database.
+
+The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the production channel by default, plus:
 
 The public Rules Dashboard is available at `https://rules.appliedpolicysystems.com/`. The published API remains available under `/v1`; its route index is `GET /v1`, its health check is `GET /healthz`, and its catalogs include `/v1/programs` and `/v1/decisions`. For example, `GET /v1/decisions/child-care-assistance-ccdf/US` looks up a program decision.
 
 | HTTP | What it gives |
 |---|---|
 | `GET /v1/releases`, `/v1/releases/latest`, `/v1/releases/{commit}` | Published releases with their manifest SHA-256 |
+| `GET /v1/channels`, `/v1/channels/{channel}` | Current `staging` and `production` pointers |
+| `?channel=staging` on unversioned API routes | Inspect or evaluate against staging; production remains the default |
 | `GET /v1/releases/{commit}/manifest` | The manifest text |
 | `GET /v1/releases/{commit}/engine.js` | The engine at that commit |
 | `GET /v1/releases/{commit}/changes?since={commit}` | The rule ids added, removed and changed since another release, read from the two manifests, with whether each changed rule's running view changed |
 | `GET /v1/releases/{commit}/pack?roots=&prefixes=&view=running` | Every rule the roots (and ids starting with a prefix) read, the roots included, each with the SHA-256 of the record as sent |
 
 Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `/v1/releases/{commit}/` never change and are cached for a year; the others are cached for 5 minutes. Browsers on grahamoneill.com and appliedpolicysystems.com, and on any HTTPS subdomain of graham-oneill-website.pages.dev (the site's Cloudflare previews), may read every `GET`. The `ALLOWED_ORIGINS` variable in `http-api-worker/wrangler.jsonc` lists the origins; an entry such as `https://*.example.com` allows subdomains of example.com only. A browser fetches a pack, checks each rule's SHA-256 against the manifest, and runs the rules with the engine itself, so no household fact is sent: a pack request names only a release and rule ids. `POST /v1/rules/{id}/evaluate` stays for callers that are not browsers, as in `http-api/`.
+
+To promote a specific staged release, read its `commit` and `manifestSha256` from `GET /v1/channels/staging`, review or test that release, then run `npm run promote-release -- --commit "$STAGING_COMMIT" --manifest-sha256 "$STAGING_MANIFEST_SHA256"` with the publisher database secret configured. The command refuses promotion if staging has moved or if the manifest hash does not match the database contents.
 
 Setup that needs the owner (once):
 

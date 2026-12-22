@@ -2,8 +2,8 @@
 // from the published schema in Neon instead of the files of a checkout, plus routes for each published release and
 // for a pack (the rules a tool needs, by root ids, with each rule's SHA-256).
 //
-// Unversioned routes (/v1/rules and the rest) answer from the newest published release and may be cached for 5
-// minutes. Routes under /v1/releases/{commit}/ never change, so they may be cached for a year.
+// Unversioned routes answer from production by default (or a validated ?channel= choice) and may be cached for
+// 5 minutes. Routes under /v1/releases/{commit}/ never change, so they may be cached for a year.
 // Browsers on the allowed origins may read every GET. POST /v1/rules/{id}/evaluate stays for callers that are not
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RosterError, RuleBook, RuleError, SOCIAL_SECURITY_FEED_RULE_IDS, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
@@ -33,6 +33,8 @@ const MAX_BODY = 64 * 1024;
 const ID = '([A-Za-z0-9._-]{1,200})';
 const JURISDICTION_SEGMENT = '([^/]{1,300})';
 const COMMIT = '([0-9a-f]{40})';
+const CHANNEL = '(staging|production)';
+const CHANNELS = new Set(['staging', 'production']);
 const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/u;
 const PREFIX = /^[A-Za-z0-9._-]{3,200}$/u;
 const decodeJurisdiction = (value) => {
@@ -82,7 +84,11 @@ export function notModifiedFor(request, response) {
 
 /** Builds the API over `store` (published-rules-in-postgres.js or published-rules-in-memory.js). */
 export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGINS, solver = null, computeBackend = false } = {}) {
-  const latest = async () => (await store.latestRelease()) ?? (() => { throw noRelease(); })();
+  const latest = async (params) => {
+    const channel = params?.get('channel') ?? 'production';
+    if (!CHANNELS.has(channel)) throw new ServiceError(400, 'bad_channel', 'channel must be staging or production.');
+    return (await store.latestRelease(channel)) ?? (() => { throw noRelease(); })();
+  };
   const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
   const book = async (commit, id) => {
     const rules = (await store.closure(commit, { roots: [id, ...SOCIAL_SECURITY_FEED_RULE_IDS] })).map((r) => JSON.parse(r.text));
@@ -127,7 +133,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
   const routes = [
     { method: 'GET', path: '/healthz', run: async () => json({ ok: true }, { cache: 'no-store' }) },
     { method: 'GET', path: '/v1', run: async (m, q, request) => {
-      const r = await latest();
+      const r = await latest(q);
       const verification = solver
         ? await solver.availability({ release: r, origin: new URL(request.url).origin })
         : { available: false, reasonCode: 'Z3_NOT_CONFIGURED' };
@@ -137,12 +143,12 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         endpoints: publicRoutes,
       }, { release: r, cache: 'no-store' });
     } },
-    { method: 'GET', path: '/v1/openapi.json', run: async () => { const r = await latest(); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true, computeBackend }), { release: r }); } },
-    { method: 'GET', path: '/v1/programs', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
-    { method: 'GET', path: '/v1/jurisdictions', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
-    { method: 'GET', path: '/v1/facts', run: async () => { const r = await latest(); return json((await store.catalogs(r.commit)).facts.facts, { release: r }); } },
-    { method: 'GET', path: '/v1/decisions', run: async () => {
-      const r = await latest();
+    { method: 'GET', path: '/v1/openapi.json', run: async (m, q) => { const r = await latest(q); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true, computeBackend }), { release: r }); } },
+    { method: 'GET', path: '/v1/programs', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
+    { method: 'GET', path: '/v1/jurisdictions', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
+    { method: 'GET', path: '/v1/facts', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit)).facts.facts, { release: r }); } },
+    { method: 'GET', path: '/v1/decisions', run: async (m, q) => {
+      const r = await latest(q);
       const catalogs = await store.catalogs(r.commit);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
@@ -151,8 +157,8 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
       }), { release: r });
     } },
-    { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: async (m) => {
-      const r = await latest();
+    { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: async (m, q) => {
+      const r = await latest(q);
       const catalogs = await store.catalogs(r.commit);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
@@ -163,7 +169,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     } },
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, request) => {
       const body = await readJsonBody(request);
-      const r = await latest();
+      const r = await latest(q);
       const catalogs = await store.catalogs(r.commit);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
@@ -189,7 +195,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     } },
     { method: 'POST', path: '/v1/roster/evaluate', run: async (m, q, request) => {
       const body = await readJsonBody(request);
-      const r = await latest();
+      const r = await latest(q);
       const d = day(body.on);
       const facts = body.facts ?? {};
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) {
@@ -254,14 +260,14 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       }, { release: r, cache: 'no-store' });
     } },
     { method: 'GET', path: '/v1/rules', run: async (m, q) => {
-      const r = await latest();
+      const r = await latest(q);
       const { limit, offset } = page(q.get('limit') ?? 25, q.get('offset') ?? 0);
       const words = (q.get('q') ?? '').toLowerCase().split(/\s+/u).filter(Boolean);
       const found = await store.searchRules(r.commit, { program: q.get('program') || null, jurisdiction: q.get('jurisdiction') || null, kind: q.get('kind') || null, words, limit, offset });
       return json({ total: found.total, limit, offset, rules: found.rules }, { release: r });
     } },
     { method: 'GET', path: '/v1/rules/{id}', run: async (m, q) => {
-      const r = await latest();
+      const r = await latest(q);
       const d = day(q.get('on') ?? undefined);
       const rules = await book(r.commit, m[1]);
       const rule = rules.rule(m[1]);
@@ -269,7 +275,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       return json({ day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, file: await store.rulePath(r.commit, m[1]), rule }, { release: r });
     } },
     { method: 'GET', path: '/v1/rules/{id}/explain', run: async (m, q) => {
-      const r = await latest();
+      const r = await latest(q);
       const d = day(q.get('on') ?? undefined);
       const rules = await book(r.commit, m[1]);
       try { return json(rules.explain(m[1], d), { release: r }); } catch (error) {
@@ -279,7 +285,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     } },
     { method: 'POST', path: '/v1/rules/{id}/evaluate', run: async (m, q, request) => {
       const body = await readJsonBody(request);
-      const r = await latest();
+      const r = await latest(q);
       const d = day(body.on);
       const facts = body.facts ?? {};
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
@@ -346,7 +352,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     } },
     { method: 'POST', path: '/v1/rules/{id}/trace', run: async (m, q, request) => {
       const body = await readJsonBody(request);
-      const r = await latest();
+      const r = await latest(q);
       const d = day(body.on);
       const facts = body.facts ?? {};
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
@@ -369,7 +375,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     } },
     { method: 'POST', path: '/v1/rules/{id}/flip-point', run: async (m, q, request) => {
       const body = await readJsonBody(request);
-      const r = await latest();
+      const r = await latest(q);
       const d = day(body.on);
       const facts = body.facts ?? {};
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
@@ -387,9 +393,15 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         throw error;
       }
     } },
-    { method: 'GET', path: '/v1/engine.js', run: async () => { const r = await latest(); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: LATEST, release: r }); } },
+    { method: 'GET', path: '/v1/engine.js', run: async (m, q) => { const r = await latest(q); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: LATEST, release: r }); } },
     { method: 'GET', path: '/v1/releases', run: async () => { const list = await store.listReleases(100); return json(list, { release: list[0], cache: 'no-store' }); } },
-    { method: 'GET', path: '/v1/releases/latest', run: async () => { const r = await latest(); return json(r, { release: r, cache: 'no-store' }); } },
+    { method: 'GET', path: '/v1/releases/latest', run: async (m, q) => { const r = await latest(q); return json(r, { release: r, cache: 'no-store' }); } },
+    { method: 'GET', path: '/v1/channels', run: async () => json(await store.listChannels(), { cache: 'no-store' }) },
+    { method: 'GET', path: '/v1/channels/{channel}', run: async (m) => {
+      const current = await store.channelRelease(m[1]);
+      if (!current) throw new ServiceError(404, 'empty_release_channel', `The ${m[1]} channel does not have a release.`);
+      return json(current, { cache: 'no-store', release: current });
+    } },
     { method: 'GET', path: '/v1/releases/{commit}', run: async (m) => { const r = await named(m[1]); return json(r, { release: r, cache: FOREVER }); } },
     { method: 'GET', path: '/v1/releases/{commit}/manifest', run: async (m) => { const r = await named(m[1]); return text(await store.manifest(r.commit), 'text/plain; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/engine.js', run: async (m) => { const r = await named(m[1]); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: FOREVER, release: r }); } },
@@ -397,7 +409,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/releases/{commit}/changes', run: async (m, q) => changes(await named(m[1]), q, FOREVER) },
   ].map((route) => ({
     ...route,
-    pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT).replaceAll('{commit}', COMMIT)}$`, 'u'),
+    pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT).replaceAll('{commit}', COMMIT).replaceAll('{channel}', CHANNEL)}$`, 'u'),
   }));
   const publicRoutes = computeBackend
     ? listOpenApiRoutes(buildOpenApiDocument({ version: '0.0.0', publishedReleases: true, computeBackend: true }))

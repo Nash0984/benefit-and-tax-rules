@@ -1,6 +1,6 @@
 # Cloudflare Workers Builds
 
-Workers Builds builds each pull request and deploys the Worker from `main`. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. It runs beside two GitHub Actions workflows: `.github/workflows/checks.yml` runs the rule checks and unit tests on every pull request and push to `main`, and `.github/workflows/publish-rules-to-neon.yml` publishes from `main`.
+Workers Builds builds each pull request and deploys the Worker code from `main`. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. On `main`, the deploy command publishes the immutable rules to `staging`; the public API continues using its `production` pointer until a separate promotion. It runs beside two GitHub Actions workflows: `.github/workflows/checks.yml` runs the rule checks and unit tests on every pull request and push to `main`, and `.github/workflows/publish-rules-to-neon.yml` also publishes from `main` to staging.
 
 ## Worker and Git settings
 
@@ -29,11 +29,11 @@ Set these in the production build environment only:
 
 | Name | Type | Value |
 |---|---|---|
-| `RULES_PUBLISHING_DATABASE_URL` | Secret | Production Neon connection string for the insert-only `rules_publishing_workflow` login |
+| `RULES_PUBLISHING_DATABASE_URL` | Secret | Neon connection string for the restricted `rules_publishing_workflow` login |
 | `RULES_API_ORIGIN` | Variable | HTTPS origin of the public Rules API |
 | `SITE_DEPLOY_HOOK_URL` | Secret, optional | Cloudflare Pages deploy hook for the portfolio site |
 
-The production Neon publisher credential is never used by preview builds. Locally or in CI with a PostgreSQL server that grants `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), `npm run test:db` creates and drops a fresh temporary database per run. In Workers Builds without a local PostgreSQL server, `PUBLISHING_TEST_DATABASE_URL` points to the isolated `rules_ci_sandbox` database on the dedicated CI branch; the test verifies the expected database and login, acquires a PostgreSQL advisory lock so concurrent builds serialize cleanly, and resets only the `published` schema. Browser download tests live in `npm run test:browser` and require Chromium.
+Before using the updated Worker or either publishing path, apply `rule-publishing/neon-schema.sql` and then `rule-publishing/neon-roles.sql` as the Neon database owner. This is a one-time schema change; this code does not apply it to the live database. The production Neon publisher credential is never used by preview builds. Locally or in CI with a PostgreSQL server that grants `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), `npm run test:db` creates and drops a fresh temporary database per run. In Workers Builds without a local PostgreSQL server, `PUBLISHING_TEST_DATABASE_URL` points to the isolated `rules_ci_sandbox` database on the dedicated CI branch; the test verifies the expected database and login, acquires a PostgreSQL advisory lock so concurrent builds serialize cleanly, and resets only the `published` schema. Browser download tests live in `npm run test:browser` and require Chromium.
 
 Workers Builds supplies `WORKERS_CI`, `WORKERS_CI_BRANCH`, and `WORKERS_CI_COMMIT_SHA`. The build script checks that the commit supplied by Cloudflare matches the checked-out commit. The deploy script additionally refuses to run unless the branch is `main`.
 
@@ -43,4 +43,4 @@ Cloudflare reports preview-build results on pull requests. This private reposito
 
 ## Release record
 
-The immutable release manifest is served from `GET /v1/releases/{commit}/manifest`. After deploying, the build verifies the live API commit and compares the served manifest with the one generated from the checked-out source. GitHub Releases are not used as a second copy of the release record.
+The immutable release manifest is served from `GET /v1/releases/{commit}/manifest`. After deploying, the build verifies the staging pointer and compares that release's served manifest with the one generated from the checked-out source. It also checks that unversioned `/v1` still matches the production pointer. Promote an inspected staging release with the documented `npm run promote-release` command; GitHub Releases are not used as a second copy of the release record.

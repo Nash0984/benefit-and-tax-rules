@@ -20,9 +20,65 @@ CREATE TABLE IF NOT EXISTS published.releases (
   fact_count          integer NOT NULL,
   catalogs            text NOT NULL,                 -- JSON: programs, jurisdictions (with aliases), facts and decision rules
   engine              text NOT NULL,                 -- rule-engine/rule-book.js at that commit
-  engine_sha256       text NOT NULL CHECK (engine_sha256 ~ '^[0-9a-f]{64}$')
+  engine_sha256       text NOT NULL CHECK (engine_sha256 ~ '^[0-9a-f]{64}$'),
+  UNIQUE (commit, manifest_sha256)
 );
 CREATE INDEX IF NOT EXISTS releases_by_published_at ON published.releases (published_at DESC);
+
+-- Mutable pointers select one immutable release for each delivery channel. Only the publisher role
+-- may advance a pointer; the promotion history below remains append-only.
+CREATE TABLE IF NOT EXISTS published.release_channels (
+  channel             text PRIMARY KEY CHECK (channel IN ('staging', 'production')),
+  release_commit      text NOT NULL,
+  manifest_sha256     text NOT NULL CHECK (manifest_sha256 ~ '^[0-9a-f]{64}$'),
+  updated_at          timestamptz NOT NULL DEFAULT now(),
+  FOREIGN KEY (release_commit, manifest_sha256) REFERENCES published.releases (commit, manifest_sha256)
+);
+
+-- Records each production pointer change, including initial backfills from the legacy latest-release model.
+CREATE TABLE IF NOT EXISTS published.promotion_history (
+  event_id                bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  event_type              text NOT NULL CHECK (event_type IN ('bootstrap', 'publish', 'promotion')),
+  from_commit             text,
+  from_manifest_sha256    text CHECK (from_manifest_sha256 IS NULL OR from_manifest_sha256 ~ '^[0-9a-f]{64}$'),
+  to_commit               text NOT NULL,
+  to_manifest_sha256      text NOT NULL CHECK (to_manifest_sha256 ~ '^[0-9a-f]{64}$'),
+  promoted_at             timestamptz NOT NULL DEFAULT now(),
+  promoted_by             text NOT NULL DEFAULT current_user,
+  FOREIGN KEY (from_commit, from_manifest_sha256) REFERENCES published.releases (commit, manifest_sha256),
+  FOREIGN KEY (to_commit, to_manifest_sha256) REFERENCES published.releases (commit, manifest_sha256)
+);
+CREATE INDEX IF NOT EXISTS promotion_history_by_time ON published.promotion_history (promoted_at DESC, event_id DESC);
+
+CREATE OR REPLACE FUNCTION published.record_production_channel_change()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = pg_catalog, published
+AS $$
+BEGIN
+  IF NEW.channel = 'production'
+     AND (TG_OP = 'INSERT' OR OLD.release_commit IS DISTINCT FROM NEW.release_commit
+          OR OLD.manifest_sha256 IS DISTINCT FROM NEW.manifest_sha256) THEN
+    INSERT INTO published.promotion_history
+      (event_type, from_commit, from_manifest_sha256, to_commit, to_manifest_sha256, promoted_by)
+    VALUES (
+      coalesce(nullif(current_setting('published.promotion_event_type', true), ''),
+               CASE WHEN TG_OP = 'INSERT' THEN 'bootstrap' ELSE 'publish' END),
+      CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE OLD.release_commit END,
+      CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE OLD.manifest_sha256 END,
+      NEW.release_commit,
+      NEW.manifest_sha256,
+      session_user
+    );
+  END IF;
+  RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS record_production_channel_change ON published.release_channels;
+CREATE TRIGGER record_production_channel_change
+  AFTER INSERT OR UPDATE ON published.release_channels
+  FOR EACH ROW EXECUTE FUNCTION published.record_production_channel_change();
 
 CREATE TABLE IF NOT EXISTS published.rule_records (
   sha256          text PRIMARY KEY CHECK (sha256 ~ '^[0-9a-f]{64}$'),   -- SHA-256 of record

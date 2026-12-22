@@ -6,6 +6,8 @@ const RULE_ID = { name: 'id', in: 'path', required: true, description: 'A rule i
 const PROGRAM_ID = { name: 'program', in: 'path', required: true, description: 'A program code from /v1/programs.', schema: { type: 'string', pattern: '^[A-Za-z0-9._-]{1,200}$' } };
 const JURISDICTION_ID = { name: 'jurisdiction', in: 'path', required: true, description: 'A jurisdiction code or explicit case-insensitive alias from /v1/jurisdictions.', schema: { type: 'string', minLength: 1, maxLength: 300 } };
 const ON = { name: 'on', in: 'query', required: false, description: 'The day the question is about, YYYY-MM-DD. Defaults to today (UTC).', schema: { type: 'string', format: 'date' } };
+const CHANNEL = { name: 'channel', in: 'query', required: false, description: 'Release channel for unversioned routes. Defaults to production.', schema: { type: 'string', enum: ['production', 'staging'], default: 'production' } };
+const CHANNEL_ID = { name: 'channel', in: 'path', required: true, description: 'The release channel to inspect.', schema: { type: 'string', enum: ['production', 'staging'] } };
 const ref = (name) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema, description) => ({ description, headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'application/json': { schema } } });
 const errors = (...codes) => Object.fromEntries(codes.map((code) => [String(code), { $ref: `#/components/responses/Error${code}` }]));
@@ -17,7 +19,9 @@ const releaseJson = (schema, description) => ({ description, ...release, content
 // The routes only the HTTP API worker (http-api-worker/) answers: published releases in Neon and packs of rules.
 const PUBLISHED_RELEASE_PATHS = {
   '/v1/releases': { get: { tags: ['Releases'], summary: 'The published releases, newest first (at most 100)', operationId: 'listReleases', responses: { 200: releaseJson({ type: 'array', items: ref('PublishedRelease') }, 'The releases.') } } },
-  '/v1/releases/latest': { get: { tags: ['Releases'], summary: 'The newest published release', operationId: 'getLatestRelease', responses: { 200: releaseJson(ref('PublishedRelease'), 'The newest release.'), ...errors(503) } } },
+  '/v1/releases/latest': { get: { tags: ['Releases'], summary: 'The current release for a channel', operationId: 'getLatestRelease', parameters: [CHANNEL], responses: { 200: releaseJson(ref('PublishedRelease'), 'The selected channel release.'), ...errors(400, 503) } } },
+  '/v1/channels': { get: { tags: ['Releases'], summary: 'The configured release-channel pointers', operationId: 'listReleaseChannels', responses: { 200: { description: 'The staging and production channel pointers.', content: { 'application/json': { schema: { type: 'array', items: ref('ReleaseChannel') } } } } } } },
+  '/v1/channels/{channel}': { get: { tags: ['Releases'], summary: 'One current release-channel pointer', operationId: 'getReleaseChannel', parameters: [CHANNEL_ID], responses: { 200: releaseJson(ref('ReleaseChannel'), 'The release selected by this channel.'), ...errors(404) } } },
   '/v1/releases/{commit}': { get: { tags: ['Releases'], summary: 'One published release', operationId: 'getPublishedRelease', parameters: [COMMIT], responses: { 200: releaseJson(ref('PublishedRelease'), 'The release. It never changes.'), ...errors(404) } } },
   '/v1/releases/{commit}/manifest': { get: {
     tags: ['Releases'], summary: 'The release manifest', operationId: 'getReleaseManifest', parameters: [COMMIT],
@@ -392,6 +396,11 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
         PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
           commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },
           rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
+        ReleaseChannel: { type: 'object', required: ['channel', 'updatedAt', 'commit', 'manifestSha256'], properties: {
+          channel: { type: 'string', enum: ['production', 'staging'] }, updatedAt: { type: 'string', format: 'date-time' }, commit: { type: 'string', pattern: '^[0-9a-f]{40}$' },
+          manifestSha256: { type: 'string', pattern: '^[0-9a-f]{64}$' }, version: { type: 'string' }, repository: { type: ['string', 'null'] },
+          publishedAt: { type: 'string', format: 'date-time' }, engineSha256: { type: 'string' },
+          rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
         Pack: { type: 'object', required: ['release', 'view', 'roots', 'prefixes', 'rules'], properties: {
           release: { type: 'object', required: ['commit', 'version', 'manifestSha256', 'engineSha256'], properties: { commit: { type: 'string' }, version: { type: 'string' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' } } },
           view: { type: 'string', enum: ['running', 'full'] }, roots: { type: 'array', items: { type: 'string' } }, prefixes: { type: 'array', items: { type: 'string' } },
@@ -401,7 +410,7 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
   };
   if (publishedReleases) {
     Object.assign(document.paths, PUBLISHED_RELEASE_PATHS);
-    document.info.description += ' This deployment reads published releases from a database: unversioned routes answer from the newest release, and /v1/releases/{commit}/ routes from one release that never changes.';
+    document.info.description += ' This deployment reads immutable releases from a database. Unversioned routes use the production channel by default; add ?channel=staging to inspect or test the staging release. GET /v1/channels lists current pointers, and /v1/releases/{commit}/ routes stay fixed to one release.';
   }
   // Every GET answer carries an ETag and takes If-None-Match, so each GET route can answer 304.
   for (const operations of Object.values(document.paths)) {
@@ -410,6 +419,17 @@ export function buildOpenApiDocument({ version, publishedReleases = false, runti
     get.parameters = [...(get.parameters ?? []), { $ref: '#/components/parameters/IfNoneMatch' }];
     get.responses[200].headers = { ...get.responses[200].headers, ETag: { $ref: '#/components/headers/ETag' } };
     get.responses[304] = { $ref: '#/components/responses/NotModified' };
+  }
+  if (publishedReleases) {
+    for (const [path, operations] of Object.entries(document.paths)) {
+      const channelSelectable = (path === '/v1' || path.startsWith('/v1/')) && !path.startsWith('/v1/releases/') && !path.startsWith('/v1/channels');
+      if (channelSelectable) {
+        for (const operation of Object.values(operations)) {
+          operation.parameters = [...(operation.parameters ?? []), CHANNEL];
+          if (!operation.responses['400']) operation.responses = { ...operation.responses, ...errors(400) };
+        }
+      }
+    }
   }
   return document;
 }

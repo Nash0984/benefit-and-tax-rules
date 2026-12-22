@@ -1,9 +1,9 @@
 // Publishes the release of this checkout into the published schema (neon-schema.sql) of a Postgres database:
-// Neon in the Cloudflare Workers Builds deploy command, a dedicated test database in the tests. It only inserts, in one transaction, and
-// publishing a commit that is already there changes nothing. Afterwards it reads the release back and checks, in
-// Postgres, that every stored rule record still has the SHA-256 the manifest lists.
+// Neon in the Cloudflare Workers Builds deploy command, a dedicated test database in the tests. It inserts
+// immutable release content and advances one channel in a transaction. Re-publishing an existing commit may move
+// that channel but never changes release data. The manifest and every stored rule record are checked in Postgres.
 //
-//   RULES_PUBLISHING_DATABASE_URL=postgresql://... node rule-publishing/publish-release-to-neon.js --commit <40-character commit> [--manifest-out <file>]
+//   node rule-publishing/publish-release-to-neon.js --commit <40-character commit> [--channel staging|production] [--manifest-out <file>]
 //
 // The connection string is read from the environment only, never from the command line, so it stays out of logs.
 import { writeFileSync } from 'node:fs';
@@ -11,47 +11,144 @@ import { pathToFileURL } from 'node:url';
 import { buildRelease, sha256 } from './build-release.js';
 
 const CHUNK = 500;
+const CHANNELS = new Set(['staging', 'production']);
 
-/** Inserts `release` (from buildRelease) through `client` (a connected pg.Client). Returns what it did. */
-export async function publishRelease(client, release) {
+async function verifyStoredManifest(client, commit, expectedManifestSha256) {
+  const { rows: [stored] } = await client.query(
+    `SELECT r.manifest_sha256, r.manifest, r.rule_count,
+            encode(sha256(convert_to(r.manifest, 'UTF8')), 'hex') AS manifest_hash,
+            (SELECT count(*)::int FROM published.release_rules rr WHERE rr.release_commit = r.commit) AS rules,
+            (SELECT count(*)::int FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+             WHERE rr.release_commit = r.commit
+               AND (encode(sha256(convert_to(rec.record, 'UTF8')), 'hex') <> rec.sha256
+                 OR encode(sha256(convert_to(rec.running_record, 'UTF8')), 'hex') <> rec.running_sha256)) AS changed,
+            (SELECT string_agg(rec.sha256 || ' ' || rec.running_sha256 || ' ' || rr.rule_id || E'\\n', '' ORDER BY rr.rule_id COLLATE "C")
+             FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+             WHERE rr.release_commit = r.commit) AS rebuilt_manifest
+     FROM published.releases r WHERE r.commit = $1`,
+    [commit],
+  );
+  if (!stored) throw new Error(`Release ${commit} is not in the database.`);
+  if (stored.manifest_sha256 !== expectedManifestSha256 || stored.manifest_hash !== stored.manifest_sha256) {
+    throw new Error(`Release ${commit}: the stored manifest SHA-256 does not match.`);
+  }
+  if (stored.changed || stored.rules !== stored.rule_count || (stored.rebuilt_manifest ?? '') !== stored.manifest) {
+    throw new Error(`Release ${commit}: the stored rules do not match the manifest.`);
+  }
+  return { commit, manifestSha256: stored.manifest_sha256 };
+}
+
+async function setChannel(client, channel, target, eventType = null) {
+  const current = (await client.query(
+    'SELECT release_commit, manifest_sha256 FROM published.release_channels WHERE channel = $1',
+    [channel],
+  )).rows[0];
+  if (current?.release_commit === target.commit && current.manifest_sha256 === target.manifestSha256) return false;
+  if (channel === 'production' && eventType) {
+    await client.query("SELECT set_config('published.promotion_event_type', $1, true)", [eventType]);
+  }
+  await client.query(
+    `INSERT INTO published.release_channels (channel, release_commit, manifest_sha256, updated_at)
+     VALUES ($1, $2, $3, now())
+     ON CONFLICT (channel) DO UPDATE
+       SET release_commit = EXCLUDED.release_commit, manifest_sha256 = EXCLUDED.manifest_sha256, updated_at = now()`,
+    [channel, target.commit, target.manifestSha256],
+  );
+  return true;
+}
+
+async function seedLegacyProduction(client) {
+  const production = (await client.query("SELECT release_commit FROM published.release_channels WHERE channel = 'production'")).rows[0];
+  if (production) return true;
+  const anyChannel = (await client.query('SELECT EXISTS (SELECT 1 FROM published.release_channels) AS present')).rows[0].present;
+  if (anyChannel) return false;
+  const legacy = (await client.query(
+    `SELECT commit, manifest_sha256 FROM published.releases ORDER BY published_at DESC, commit LIMIT 1`,
+  )).rows[0];
+  if (!legacy) return false;
+  const target = await verifyStoredManifest(client, legacy.commit, legacy.manifest_sha256);
+  await setChannel(client, 'production', target, 'bootstrap');
+  return true;
+}
+
+/** Inserts `release` and advances one named channel in the same transaction. */
+export async function publishRelease(client, release, { channel = 'staging' } = {}) {
+  if (!CHANNELS.has(channel)) throw new Error('channel must be staging or production.');
   await client.query('BEGIN');
   try {
+    await client.query("SELECT pg_advisory_xact_lock(hashtextextended('rules-jawn-release-channels', 0))");
     const existing = await client.query('SELECT manifest_sha256 FROM published.releases WHERE commit = $1', [release.commit]);
-    if (existing.rows.length) {
-      await client.query('ROLLBACK');
-      if (existing.rows[0].manifest_sha256 !== release.manifestSha256) throw new Error(`Release ${release.commit} is already published with another manifest. Published releases never change.`);
-      return { commit: release.commit, manifestSha256: release.manifestSha256, alreadyPublished: true, newRecords: 0 };
+    if (existing.rows.length && existing.rows[0].manifest_sha256 !== release.manifestSha256) {
+      throw new Error(`Release ${release.commit} is already published with another manifest. Published releases never change.`);
     }
-    const known = new Set((await client.query('SELECT sha256 FROM published.rule_records WHERE sha256 = ANY($1::text[])', [release.rules.map((r) => r.sha256)])).rows.map((r) => r.sha256));
-    const fresh = [...new Map(release.rules.filter((r) => !known.has(r.sha256)).map((r) => [r.sha256, r])).values()];
-    for (let i = 0; i < fresh.length; i += CHUNK) {
-      const rows = fresh.slice(i, i + CHUNK);
-      const column = (key) => rows.map((r) => r[key]);
+    await seedLegacyProduction(client);
+
+    let newRecords = 0;
+    if (!existing.rows.length) {
+      const known = new Set((await client.query('SELECT sha256 FROM published.rule_records WHERE sha256 = ANY($1::text[])', [release.rules.map((r) => r.sha256)])).rows.map((r) => r.sha256));
+      const fresh = [...new Map(release.rules.filter((r) => !known.has(r.sha256)).map((r) => [r.sha256, r])).values()];
+      for (let i = 0; i < fresh.length; i += CHUNK) {
+        const rows = fresh.slice(i, i + CHUNK);
+        const column = (key) => rows.map((r) => r[key]);
+        await client.query(
+          `INSERT INTO published.rule_records (sha256, rule_id, jurisdiction, program, kind, record, running_sha256, running_record, reads, summary, search_text)
+           SELECT r.sha256, r.rule_id, r.jurisdiction, r.program, r.kind, r.record, r.running_sha256, r.running_record, ARRAY(SELECT json_array_elements_text(r.reads::json)), r.summary, r.search_text
+           FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[], $8::text[], $9::text[], $10::text[], $11::text[])
+             AS r(sha256, rule_id, jurisdiction, program, kind, record, running_sha256, running_record, reads, summary, search_text)
+           ON CONFLICT (sha256) DO NOTHING`,
+          [column('sha256'), column('id'), column('jurisdiction'), column('program'), column('kind'), column('record'), column('runningSha256'), column('running'), rows.map((r) => JSON.stringify(r.reads)), column('summary'), column('searchText')],
+        );
+      }
+      const c = release.counts;
       await client.query(
-        `INSERT INTO published.rule_records (sha256, rule_id, jurisdiction, program, kind, record, running_sha256, running_record, reads, summary, search_text)
-         SELECT r.sha256, r.rule_id, r.jurisdiction, r.program, r.kind, r.record, r.running_sha256, r.running_record, ARRAY(SELECT json_array_elements_text(r.reads::json)), r.summary, r.search_text
-         FROM unnest($1::text[], $2::text[], $3::text[], $4::text[], $5::text[], $6::text[], $7::text[], $8::text[], $9::text[], $10::text[], $11::text[])
-           AS r(sha256, rule_id, jurisdiction, program, kind, record, running_sha256, running_record, reads, summary, search_text)
-         ON CONFLICT (sha256) DO NOTHING`,
-        [column('sha256'), column('id'), column('jurisdiction'), column('program'), column('kind'), column('record'), column('runningSha256'), column('running'), rows.map((r) => JSON.stringify(r.reads)), column('summary'), column('searchText')],
+        `INSERT INTO published.releases (commit, version, repository, manifest_sha256, manifest, rule_count, version_count, program_count, jurisdiction_count, fact_count, catalogs, engine, engine_sha256)
+         VALUES ($1, $2, $13, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
+        [release.commit, release.version, release.manifestSha256, release.manifest, c.rules, c.versions, c.programs, c.jurisdictions, c.facts, release.catalogs, release.engine, release.engineSha256, release.repository],
       );
+      for (let i = 0; i < release.rules.length; i += CHUNK) {
+        const rows = release.rules.slice(i, i + CHUNK);
+        await client.query(
+          `INSERT INTO published.release_rules (release_commit, rule_id, position, path, sha256)
+           SELECT $1, r.rule_id, r.position, r.path, r.sha256 FROM unnest($2::text[], $3::int[], $4::text[], $5::text[]) AS r(rule_id, position, path, sha256)`,
+          [release.commit, rows.map((r) => r.id), rows.map((r) => r.position), rows.map((r) => r.path), rows.map((r) => r.sha256)],
+        );
+      }
+      newRecords = fresh.length;
     }
-    const c = release.counts;
-    await client.query(
-      `INSERT INTO published.releases (commit, version, repository, manifest_sha256, manifest, rule_count, version_count, program_count, jurisdiction_count, fact_count, catalogs, engine, engine_sha256)
-       VALUES ($1, $2, $13, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
-      [release.commit, release.version, release.manifestSha256, release.manifest, c.rules, c.versions, c.programs, c.jurisdictions, c.facts, release.catalogs, release.engine, release.engineSha256, release.repository],
-    );
-    for (let i = 0; i < release.rules.length; i += CHUNK) {
-      const rows = release.rules.slice(i, i + CHUNK);
-      await client.query(
-        `INSERT INTO published.release_rules (release_commit, rule_id, position, path, sha256)
-         SELECT $1, r.rule_id, r.position, r.path, r.sha256 FROM unnest($2::text[], $3::int[], $4::text[], $5::text[]) AS r(rule_id, position, path, sha256)`,
-        [release.commit, rows.map((r) => r.id), rows.map((r) => r.position), rows.map((r) => r.path), rows.map((r) => r.sha256)],
-      );
+    await checkPublishedRelease(client, release);
+    const hasProduction = (await client.query("SELECT EXISTS (SELECT 1 FROM published.release_channels WHERE channel = 'production') AS present")).rows[0].present;
+    const hasAnyChannel = (await client.query('SELECT EXISTS (SELECT 1 FROM published.release_channels) AS present')).rows[0].present;
+    if (channel === 'staging' && !hasProduction && !hasAnyChannel) {
+      await setChannel(client, 'production', { commit: release.commit, manifestSha256: release.manifestSha256 }, 'bootstrap');
     }
+    const advanced = await setChannel(client, channel, { commit: release.commit, manifestSha256: release.manifestSha256 });
     await client.query('COMMIT');
-    return { commit: release.commit, manifestSha256: release.manifestSha256, alreadyPublished: false, newRecords: fresh.length };
+    return { commit: release.commit, manifestSha256: release.manifestSha256, channel, channelAdvanced: advanced, alreadyPublished: existing.rows.length > 0, newRecords };
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    throw error;
+  }
+}
+
+/** Promotes only the current staging release after matching its immutable, database-recomputed manifest hash. */
+export async function promoteRelease(client, { commit, manifestSha256 }) {
+  if (!/^[0-9a-f]{40}$/u.test(commit ?? '')) throw new Error('Provide the full 40-character staging commit.');
+  if (!/^[0-9a-f]{64}$/u.test(manifestSha256 ?? '')) throw new Error('Provide the expected 64-character manifest SHA-256.');
+  await client.query('BEGIN');
+  try {
+    await client.query("SELECT pg_advisory_xact_lock(hashtextextended('rules-jawn-release-channels', 0))");
+    const staged = (await client.query(
+      `SELECT c.release_commit, c.manifest_sha256
+       FROM published.release_channels c WHERE c.channel = 'staging' FOR UPDATE`,
+    )).rows[0];
+    if (!staged) throw new Error('The staging channel has no release to promote.');
+    if (staged.release_commit !== commit) throw new Error(`Staging now points to ${staged.release_commit}; review that release before promoting it.`);
+    if (staged.manifest_sha256 !== manifestSha256) throw new Error(`The supplied manifest SHA-256 does not match staging release ${commit}.`);
+    const verified = await verifyStoredManifest(client, commit, manifestSha256);
+    await client.query("SELECT set_config('published.promotion_event_type', 'promotion', true)");
+    const changed = await setChannel(client, 'production', verified, 'promotion');
+    await client.query('COMMIT');
+    return { ...verified, channel: 'production', alreadyCurrent: !changed };
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;
@@ -92,6 +189,8 @@ export async function checkPublishedRelease(client, release) {
 async function main() {
   const args = process.argv.slice(2);
   const value = (name) => { const i = args.indexOf(name); return i >= 0 ? args[i + 1] : undefined; };
+  const channel = value('--channel') ?? 'staging';
+  if (!CHANNELS.has(channel)) throw new Error('--channel must be staging or production.');
   const url = process.env.RULES_PUBLISHING_DATABASE_URL;
   if (!url) throw new Error('Set RULES_PUBLISHING_DATABASE_URL.');
   const release = buildRelease({ commit: value('--commit') });
@@ -99,11 +198,11 @@ async function main() {
   const client = new pg.Client({ connectionString: url });
   await client.connect();
   try {
-    const result = await publishRelease(client, release);
+    const result = await publishRelease(client, release, { channel });
     await checkPublishedRelease(client, release);
     const out = value('--manifest-out');
     if (out) writeFileSync(out, release.manifest);
-    process.stdout.write(`${result.alreadyPublished ? 'Already published' : 'Published'} ${release.commit}: ${release.counts.rules} rules, ${result.newRecords} new records, manifest SHA-256 ${release.manifestSha256}\n`);
+    process.stdout.write(`${result.alreadyPublished ? 'Already published' : 'Published'} ${release.commit} to ${channel}${result.channelAdvanced ? '' : ' (channel unchanged)'}: ${release.counts.rules} rules, ${result.newRecords} new records, manifest SHA-256 ${release.manifestSha256}\n`);
   } finally {
     await client.end();
   }

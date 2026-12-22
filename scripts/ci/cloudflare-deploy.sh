@@ -60,6 +60,7 @@ index_file="$temporary_directory/index.json"
 
 node rule-publishing/publish-release-to-neon.js \
   --commit "$WORKERS_CI_COMMIT_SHA" \
+  --channel staging \
   --manifest-out "$manifest_file"
 
 npx --no-install wrangler deploy --config http-api-worker/wrangler.jsonc
@@ -75,12 +76,12 @@ curl --fail --silent --show-error --retry 10 --retry-all-errors --retry-delay 6 
 verified_index=false
 for attempt in {1..10}; do
   if curl --fail --silent --show-error --max-time 20 \
-    "$api_origin/v1" --output "$index_file" 2>/dev/null; then
+    "$api_origin/v1/channels/staging" --output "$index_file" 2>/dev/null; then
     if node --input-type=module - "$index_file" <<'NODE'
 import { readFileSync } from 'node:fs';
 
-const index = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-if (index.commit !== process.env.EXPECTED_COMMIT) {
+const channel = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+if (channel.commit !== process.env.EXPECTED_COMMIT || channel.channel !== 'staging') {
   process.exit(1);
 }
 NODE
@@ -93,7 +94,7 @@ NODE
 done
 
 if [[ "$verified_index" != "true" ]]; then
-  echo "The live Rules API did not serve the expected commit after deployment." >&2
+  echo "The staging channel did not serve the expected commit after deployment." >&2
   exit 1
 fi
 
@@ -105,7 +106,23 @@ if ! cmp --silent "$manifest_file" "$remote_manifest_file"; then
 fi
 
 manifest_hash="$(sha256sum "$manifest_file" | cut -d' ' -f1)"
-echo "Verified deployed commit $WORKERS_CI_COMMIT_SHA and its Neon manifest ($manifest_hash)."
+production_channel_file="$temporary_directory/production-channel.json"
+production_index_file="$temporary_directory/production-index.json"
+curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 \
+  "$api_origin/v1/channels/production" --output "$production_channel_file"
+curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 3 \
+  "$api_origin/v1" --output "$production_index_file"
+node --input-type=module - "$production_channel_file" "$production_index_file" <<'NODE'
+import { readFileSync } from 'node:fs';
+
+const channel = JSON.parse(readFileSync(process.argv[2], 'utf8'));
+const index = JSON.parse(readFileSync(process.argv[3], 'utf8'));
+if (channel.channel !== 'production' || index.commit !== channel.commit) {
+  throw new Error('The default API route does not match the production channel.');
+}
+NODE
+
+echo "Published and verified staging commit $WORKERS_CI_COMMIT_SHA and its Neon manifest ($manifest_hash); production remains selected by its own pointer."
 
 if [[ -n "${SITE_DEPLOY_HOOK_URL:-}" ]]; then
   if ! curl --fail --silent --show-error --max-time 30 \

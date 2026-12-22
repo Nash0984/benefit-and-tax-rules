@@ -14,7 +14,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { buildRelease } from './build-release.js';
-import { checkPublishedRelease, publishRelease } from './publish-release-to-neon.js';
+import { checkPublishedRelease, promoteRelease, publishRelease } from './publish-release-to-neon.js';
 import { createApi } from '../http-api/server.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createWorkerApi } from '../http-api-worker/answer-requests.js';
@@ -135,16 +135,37 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     }
 
     const older = buildRelease({ commit: OLDER });
-    const first = await publishRelease(client, older);
+    const first = await publishRelease(client, older, { channel: 'staging' });
     assert.equal(first.alreadyPublished, false);
     assert.equal(first.newRecords, new Set(older.rules.map((r) => r.sha256)).size);
-    assert.equal((await publishRelease(client, older)).alreadyPublished, true);
+    assert.equal((await publishRelease(client, older, { channel: 'staging' })).alreadyPublished, true);
     await checkPublishedRelease(client, older);
     await assert.rejects(publishRelease(client, { ...older, manifestSha256: '0'.repeat(64) }), /already published with another manifest/u);
 
     const newer = buildRelease({ commit: NEWER });
-    assert.equal((await publishRelease(client, newer)).newRecords, 0, 'an unchanged rule is stored once');
+    const staged = await publishRelease(client, newer, { channel: 'staging' });
+    assert.equal(staged.newRecords, 0, 'an unchanged rule is stored once');
+    assert.equal(staged.channelAdvanced, true);
     await checkPublishedRelease(client, newer);
+    const prePromotionStore = publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows);
+    assert.equal((await prePromotionStore.latestRelease('production')).commit, OLDER, 'publishing to staging leaves production unchanged');
+    assert.equal((await prePromotionStore.latestRelease('staging')).commit, NEWER);
+    const prePromotionApi = createWorkerApi(prePromotionStore);
+    assert.equal((await (await prePromotionApi.answer(new Request('https://rules.example/v1'))).json()).commit, OLDER);
+    assert.equal((await (await prePromotionApi.answer(new Request('https://rules.example/v1?channel=staging'))).json()).commit, NEWER);
+    await assert.rejects(promoteRelease(client, { commit: OLDER, manifestSha256: older.manifestSha256 }), /Staging now points/u);
+    await assert.rejects(promoteRelease(client, { commit: NEWER, manifestSha256: '0'.repeat(64) }), /does not match staging/u);
+    const promoted = await promoteRelease(client, { commit: NEWER, manifestSha256: newer.manifestSha256 });
+    assert.equal(promoted.channel, 'production');
+    assert.equal(promoted.alreadyCurrent, false);
+    assert.equal((await prePromotionStore.latestRelease('production')).commit, NEWER);
+    const { rows: history } = await client.query(
+      "SELECT event_type, from_commit, to_commit FROM published.promotion_history ORDER BY event_id",
+    );
+    assert.deepEqual(history, [
+      { event_type: 'bootstrap', from_commit: null, to_commit: OLDER },
+      { event_type: 'promotion', from_commit: OLDER, to_commit: NEWER },
+    ]);
 
     // The reading role may read but not write.
     const localServer = createApi(loadRuleService());
@@ -162,7 +183,9 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
         assert.ok(usJurisdiction?.aliases?.includes('United States') && usJurisdiction.aliases.includes('U.S.'), 'published release includes jurisdiction aliases');
 
         const fromPostgres = createWorkerApi(postgresStore);
-        const fromMemory = createWorkerApi(publishedRulesInMemory([older, newer]));
+        const fromMemory = createWorkerApi(publishedRulesInMemory([older, newer], {
+          channels: { production: NEWER, staging: NEWER },
+        }));
         for (const path of ['/v1/facts', '/v1/jurisdictions', '/v1/decisions', `/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`,
           '/v1/decisions/snap/Pennsylvania', '/v1/rules?program=snap&q=allotment&limit=7&offset=1', '/v1/rules?kind=parameter&jurisdiction=US&limit=200&offset=400', '/v1/rules?q=zzzz-none',
           '/v1/rules/snap.allotment?on=2026-12-12', '/v1/rules/snap.allotment/explain?on=2026-12-12', `/v1/releases/${OLDER}/manifest`,
@@ -208,12 +231,28 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
 
         assert.equal((await (await fromPostgres.answer(new Request('https://rules.example/v1'))).json()).commit, NEWER);
         await assert.rejects(client.query('INSERT INTO published.releases (commit) VALUES ($1)', ['c'.repeat(40)]), /permission denied/u);
+        await assert.rejects(client.query("UPDATE published.release_channels SET release_commit = $1 WHERE channel = 'production'", [OLDER]), /permission denied/u);
+        await assert.rejects(client.query('DELETE FROM published.promotion_history'), /permission denied/u);
       });
     } finally {
       await new Promise((resolve) => localServer.close(resolve));
     }
     await asRole(client, 'rules_publishing_workflow', async () => {
       await assert.rejects(client.query('DELETE FROM published.release_rules'), /permission denied/u);
+      await assert.rejects(client.query('UPDATE published.releases SET version = $1', ['changed']), /permission denied/u);
+      await assert.rejects(client.query('UPDATE published.promotion_history SET event_type = $1', ['publish']), /permission denied/u);
+      await assert.rejects(client.query('INSERT INTO published.promotion_history (event_type, to_commit, to_manifest_sha256) VALUES ($1, $2, $3)', ['promotion', NEWER, newer.manifestSha256]), /permission denied/u);
+      await client.query("UPDATE published.release_channels SET release_commit = $1, manifest_sha256 = $2 WHERE channel = 'production'", [OLDER, older.manifestSha256]);
     });
+    const { rows: [auditedChange] } = await client.query(
+      'SELECT event_type, from_commit, to_commit FROM published.promotion_history ORDER BY event_id DESC LIMIT 1',
+    );
+    assert.deepEqual(auditedChange, { event_type: 'publish', from_commit: NEWER, to_commit: OLDER }, 'the database records pointer changes even when issued directly');
+    await client.query('DELETE FROM published.release_channels');
+    assert.equal(
+      (await publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows).latestRelease()).commit,
+      NEWER,
+      'legacy databases with no channel pointers continue to serve the newest release',
+    );
   });
 });

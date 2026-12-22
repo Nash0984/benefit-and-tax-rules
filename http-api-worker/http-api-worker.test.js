@@ -223,6 +223,41 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(plain.status, 415);
 });
 
+test('published Worker defaults to production and lets callers inspect and test staging', async () => {
+  const older = buildRelease({ commit: OLDER });
+  const stage = buildRelease({ commit: NEWER });
+  const channelsApi = createWorkerApi(publishedRulesInMemory([older, stage], {
+    channels: { production: OLDER, staging: NEWER },
+  }));
+  const production = await channelsApi.answer(new Request('https://rules.example/v1'));
+  const staging = await channelsApi.answer(new Request('https://rules.example/v1?channel=staging'));
+  assert.equal((await production.json()).commit, OLDER);
+  assert.equal((await staging.json()).commit, NEWER);
+  assert.equal(production.headers.get('rules-release-commit'), OLDER);
+  assert.equal(staging.headers.get('rules-release-commit'), NEWER);
+
+  const currentStage = await channelsApi.answer(new Request('https://rules.example/v1/channels/staging'));
+  assert.equal(currentStage.status, 200);
+  assert.equal((await currentStage.json()).manifestSha256, stage.manifestSha256);
+  assert.equal((await channelsApi.answer(new Request(`https://rules.example/v1/releases/latest?channel=staging`)).then((r) => r.json())).commit, NEWER);
+  const stagedRule = await channelsApi.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate?channel=staging`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }),
+  }));
+  assert.equal(stagedRule.status, 200);
+  assert.equal(stagedRule.headers.get('rules-release-commit'), NEWER);
+  const channelList = await channelsApi.answer(new Request('https://rules.example/v1/channels'));
+  assert.deepEqual((await channelList.json()).map((item) => item.channel), ['production', 'staging']);
+  assert.equal((await channelsApi.answer(new Request('https://rules.example/v1/rules?channel=other'))).status, 400);
+  assert.equal((await (await channelsApi.answer(new Request('https://rules.example/v1/rules?channel=other'))).json()).error.code, 'bad_channel');
+  const specification = await channelsApi.answer(new Request('https://rules.example/v1/openapi.json')).then((response) => response.json());
+  assert.deepEqual(specification.paths['/v1/rules'].get.parameters.find((parameter) => parameter.name === 'channel').schema.enum, ['production', 'staging']);
+  assert.ok(specification.paths['/v1/releases/latest'].get.responses['400']);
+  const stagingOnly = createWorkerApi(publishedRulesInMemory([stage], { channels: { staging: NEWER } }));
+  assert.equal((await stagingOnly.answer(new Request('https://rules.example/v1'))).status, 503, 'a staging-only pointer never becomes production by fallback');
+});
+
 test('published Worker keeps optional checks on evaluate and matches local verification outcomes', async () => {
   const makeApi = (result, { timeout = false, available = true, version = built.version, manifestSha256 = built.manifestSha256 } = {}) => {
     const fetcher = async (input, init = {}) => {

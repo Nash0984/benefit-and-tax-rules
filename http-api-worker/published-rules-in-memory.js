@@ -2,13 +2,23 @@
 // rule-publishing/build-release.js. The tests run the worker on it, and on Postgres, and expect the same answers.
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 
-export function publishedRulesInMemory(releases) {
+export function publishedRulesInMemory(releases, { channels = {} } = {}) {
   const stored = releases.map((built, i) => ({ built, publishedAt: new Date(Date.UTC(2026, 0, 1) + i * 1000).toISOString(), byId: new Map(built.rules.map((r) => [r.id, r])) }));
   const find = (commit) => stored.find((s) => s.built.commit === commit);
   const release = (s) => s && ({ commit: s.built.commit, version: s.built.version, repository: s.built.repository, publishedAt: s.publishedAt, manifestSha256: s.built.manifestSha256, engineSha256: s.built.engineSha256, ...s.built.counts });
+  const channelRelease = (channel) => {
+    const selected = channels[channel];
+    const storedRelease = selected && find(selected.commit ?? selected);
+    return storedRelease && { channel, updatedAt: selected.updatedAt ?? storedRelease.publishedAt, ...release(storedRelease) };
+  };
   const newestFirst = () => [...stored].reverse();
   return {
-    async latestRelease() { return release(newestFirst()[0]); },
+    async latestRelease(channel = 'production') {
+      if (Object.keys(channels).length > 0) return channelRelease(channel);
+      return release(newestFirst()[0]);
+    },
+    async channelRelease(channel) { return channelRelease(channel); },
+    async listChannels() { return Object.keys(channels).sort().map(channelRelease).filter(Boolean); },
     async release(commit) { return release(find(commit)); },
     async listReleases(limit) { return newestFirst().slice(0, limit).map(release); },
     async catalogs(commit) { return JSON.parse(find(commit).built.catalogs); },

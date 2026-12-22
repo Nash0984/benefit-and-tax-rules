@@ -6,11 +6,42 @@ const release = (row) => row && ({
   commit: row.commit, version: row.version, repository: row.repository, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256,
   rules: row.rule_count, versions: row.version_count, programs: row.program_count, jurisdictions: row.jurisdiction_count, facts: row.fact_count,
 });
+const channelRelease = (row) => row && ({ channel: row.channel, updatedAt: new Date(row.updated_at).toISOString(), ...release(row) });
 
 export function publishedRulesInPostgres(query) {
   const one = async (text, params) => (await query(text, params))[0];
   return {
-    async latestRelease() { return release(await one(`SELECT ${RELEASE_COLUMNS} FROM published.releases ORDER BY published_at DESC, commit LIMIT 1`, [])); },
+    async latestRelease(channel = 'production') {
+      return release(await one(
+        `SELECT ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}
+         FROM published.releases r
+         WHERE r.commit = (
+           SELECT c.release_commit FROM published.release_channels c WHERE c.channel = $1
+           UNION ALL
+           SELECT legacy.commit FROM published.releases legacy
+           WHERE NOT EXISTS (SELECT 1 FROM published.release_channels)
+           ORDER BY 1 DESC LIMIT 1
+         )
+         LIMIT 1`,
+        [channel],
+      ));
+    },
+    async channelRelease(channel) {
+      return channelRelease(await one(
+        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}
+         FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit
+         WHERE c.channel = $1`,
+        [channel],
+      ));
+    },
+    async listChannels() {
+      return (await query(
+        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}
+         FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit
+         ORDER BY c.channel`,
+        [],
+      )).map(channelRelease);
+    },
     async release(commit) { return release(await one(`SELECT ${RELEASE_COLUMNS} FROM published.releases WHERE commit = $1`, [commit])); },
     async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
     async catalogs(commit) { return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs); },

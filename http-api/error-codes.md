@@ -18,6 +18,9 @@ Status 400. `actor` or `author` must include a non-empty staff `id`, `name`, and
 ## bad_body
 Status 400. The body of an evaluate request must be a JSON object, not `null`, a list or a string.
 
+## bad_channel
+Status 400. `channel` must be `staging` or `production` on a published API route.
+
 ## bad_verification
 Status 400. `verify` must be `true` or `false`.
 
@@ -86,6 +89,9 @@ Status 413. The body is over 65,536 bytes.
 
 ## compute_backend_not_configured
 Status 503. The Cloudflare Worker does not have `COMPUTE_BACKEND_ORIGIN` configured for compute and authoring routes.
+
+## empty_release_channel
+Status 404. The named release channel does not currently point to a published release.
 
 ## insufficient_approval_level
 Status 403. The staff member's designated role level is below the authority level required for this review or approval step.
