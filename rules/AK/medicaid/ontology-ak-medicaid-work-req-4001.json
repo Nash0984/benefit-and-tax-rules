@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "ontology.ak-medicaid-work-req-4001",
   "title": "Alaska Medicaid community engagement requirement compliance",
-  "statement": "The Alaska Medicaid work and community engagement requirement does not apply through June 30, 2027 under CMS's approved good-faith exemption. Starting July 1, 2027, applicable individuals must meet 80 hours of qualifying activities each month.",
+  "statement": "The Alaska Medicaid work and community engagement requirement does not apply through June 30, 2027 under CMS's approved good-faith exemption. Starting July 1, 2027, an applicable individual meets the requirement through any pathway in 42 CFR 435.552: 80 hours of work, community service, or work-program participation; enrollment at least half-time in a covered education program; an allowed combination totaling 80 hours (education hours count only when enrolled less than half-time); monthly MAGI-based income at least 80 times the applicable FLSA section 6 minimum wage; or, for a seasonal worker, average monthly income at that threshold over the preceding six months.",
   "program": "medicaid",
   "jurisdiction": "AK",
   "kind": "test",
@@ -17,6 +17,47 @@
     {
       "fact": "work_hours_monthly",
       "unit": "count"
+    },
+    {
+      "fact": "community_service_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "work_program_hours_monthly",
+      "unit": "count"
+    },
+    {
+      "fact": "education_enrolled_half_time",
+      "unit": "bool"
+    },
+    {
+      "fact": "education_uses_credit_hours",
+      "unit": "bool",
+      "description": "True when the educational program determines enrollment using credit hours."
+    },
+    {
+      "fact": "education_credit_hours",
+      "unit": "count",
+      "description": "Credit hours for the current term, used when the program uses credit hours."
+    },
+    {
+      "fact": "education_activity_hours_monthly",
+      "unit": "count",
+      "description": "Actual monthly class and educational-activity hours for programs that do not use credit hours."
+    },
+    {
+      "fact": "magi_income",
+      "unit": "cents",
+      "description": "Agency-calculated monthly MAGI income for the individual's MAGI household."
+    },
+    {
+      "fact": "is_seasonal_worker",
+      "unit": "bool"
+    },
+    {
+      "fact": "magi_income_monthly_history_cents",
+      "unit": "cents",
+      "description": "Array of at least six monthly MAGI amounts from the preceding six months, oldest to newest, in cents."
     }
   ],
   "versions": [
@@ -67,13 +108,7 @@
               ]
             },
             {
-              "op": "ge",
-              "args": [
-                {
-                  "fact": "work_hours_monthly"
-                },
-                80
-              ]
+              "ref": "medicaid-community-engagement-qualifying-activities"
             }
           ]
         }
@@ -90,15 +125,22 @@
           "role": "implements",
           "url": "https://health.alaska.gov/en/education/hr-1-ak-impacts/hr-1-medicaid-frequently-asked-questions/",
           "quote": "The current federal approval delays the requirements through June 30, 2027. Under this approval, the requirements will begin July 1, 2027."
+        },
+        {
+          "citation": "42 U.S.C. 1396a(xx)(2); P.L. 119-21 sec. 71119; 42 CFR 435.552(a)-(g)",
+          "role": "implements",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.552",
+          "quote": "(a) General rule. An applicable individual demonstrates community engagement for a month if the individual meets one or more of the following conditions: (1) The individual works not less than 80 hours. (2) The individual completes not less than 80 hours of community service. (3) The individual participates in a work program for not less than 80 hours. (4) The individual is enrolled in an educational program at least half-time. (5) The individual engages in any combination of the activities described in paragraphs (a)(1) through (4) of this section, for a total of not less than 80 hours; however, States are not permitted to combine educational program hours with another activity if the individual is enrolled in an educational program at least half-time. (6) The individual has a monthly income that is not less than the applicable minimum wage requirement under section 6 of the Fair Labor Standards Act of 1938 (29 U.S.C. 206(a)(1)(C)), multiplied by 80 hours. (7) The individual had an average monthly income over the preceding 6 months that is not less than the applicable minimum wage requirement under 29 U.S.C. 206(a)(1)(C) multiplied by 80 hours, and is a seasonal worker, as described in section 45R(d)(5)(B) of the Internal Revenue Code of 1986 (26 U.S.C. 45R(d)(5)(B)).",
+          "quote_sha256": "963be698847a41fa7ea30eccf28beed93913b991a7d77fb0635283f61d6703c5"
         }
       ],
       "change": {
-        "by": "Rules Jawn legal-source review",
+        "by": "Replit Agent",
         "at": "2026-12-22",
-        "reason": "Applied the 80-hour monthly requirement beginning on Alaska's CMS-approved July 1, 2027 start date."
+        "reason": "Delegated Alaska's July 1, 2027 compliance check to medicaid-community-engagement-qualifying-activities so all seven 42 CFR 435.552(a) pathways apply instead of a hard-coded 80-hour work-only check."
       },
       "title": "Requirement applies beginning July 1, 2027",
-      "notes": "medicaidWorkRequirementEnabled identifies a person to whom the federal requirement applies. This rule checks compliance; it does not decide whether denial or termination is permitted."
+      "notes": "medicaidWorkRequirementEnabled identifies a person to whom the federal requirement applies. Starting July 1, 2027, this rule delegates to medicaid-community-engagement-qualifying-activities for all seven 42 CFR 435.552(a) pathways. It checks compliance; it does not decide whether denial or termination is permitted."
     }
   ],
   "tests": [
@@ -107,7 +149,16 @@
       "on": "2027-06-30",
       "facts": {
         "medicaidWorkRequirementEnabled": true,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": true
     },
@@ -116,7 +167,16 @@
       "on": "2027-07-01",
       "facts": {
         "medicaidWorkRequirementEnabled": true,
-        "work_hours_monthly": 0
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
       },
       "expect": false
     },
@@ -125,7 +185,70 @@
       "on": "2027-07-01",
       "facts": {
         "medicaidWorkRequirementEnabled": true,
-        "work_hours_monthly": 80
+        "work_hours_monthly": 80,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Alaska's community engagement is met by half-time educational enrollment on July 1, 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": true,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Alaska's community engagement is met by qualifying monthly MAGI income ($580.00) on July 1, 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 58000,
+        "is_seasonal_worker": false,
+        "magi_income_monthly_history_cents": [0, 0, 0, 0, 0, 0]
+      },
+      "expect": true
+    },
+    {
+      "name": "Alaska's community engagement is met by seasonal worker 6-month MAGI history on July 1, 2027",
+      "on": "2027-07-01",
+      "facts": {
+        "medicaidWorkRequirementEnabled": true,
+        "work_hours_monthly": 0,
+        "community_service_hours_monthly": 0,
+        "work_program_hours_monthly": 0,
+        "education_enrolled_half_time": false,
+        "education_uses_credit_hours": false,
+        "education_credit_hours": 0,
+        "education_activity_hours_monthly": 0,
+        "magi_income": 0,
+        "is_seasonal_worker": true,
+        "magi_income_monthly_history_cents": [58000, 58000, 58000, 58000, 58000, 58000]
       },
       "expect": true
     }

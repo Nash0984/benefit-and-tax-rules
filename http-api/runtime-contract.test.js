@@ -305,6 +305,19 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     const studentFacts = { ...facts, education_enrolled_half_time: true };
     assert.equal(service.evaluateRule({ id: adverseActionId, facts: studentFacts, on: '2027-07-01' }).value, false, `${state}: does not permit action against half-time student`);
   }
+
+  // Alaska has a CMS-approved good-faith exemption through June 30, 2027; starting July 1, 2027 all seven pathways apply.
+  const akFacts = { medicaidWorkRequirementEnabled: true, ...noActivities };
+  assert.equal(service.evaluateRule({ id: 'ontology.ak-medicaid-work-req-4001', facts: akFacts, on: '2027-06-30' }).value, true);
+  assert.equal(service.evaluateRule({ id: 'ontology.ak-medicaid-work-req-4001', facts: akFacts, on: '2027-07-01' }).value, false);
+  assert.equal(service.evaluateRule({ id: 'ontology.ak-medicaid-work-req-4001', facts: { ...akFacts, work_hours_monthly: 80 }, on: '2027-07-01' }).value, true);
+  assert.equal(service.evaluateRule({ id: 'ontology.ak-medicaid-work-req-4001', facts: { ...akFacts, education_enrolled_half_time: true }, on: '2027-07-01' }).value, true);
+  assert.equal(service.evaluateRule({ id: 'ontology.ak-medicaid-work-req-4001', facts: { ...akFacts, magi_income: 58000 }, on: '2027-07-01' }).value, true);
+  assert.equal(service.evaluateRule({
+    id: 'ontology.ak-medicaid-work-req-4001',
+    facts: { ...akFacts, is_seasonal_worker: true, magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000, 58000] },
+    on: '2027-07-01',
+  }).value, true);
 });
 
 test('runtime contract: optional verification is absent by default and reports unresolved outcomes without implying success', () => {

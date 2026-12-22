@@ -98,8 +98,8 @@ test('mcp server contract: documented reasons cover actual unsupported-rule and 
       },
     },
     {
-      name: 'fact required only by the checker',
-      expected: 'REQUIRED_FACTS_MISSING_OR_INVALID',
+      name: 'omitted fact that cannot change the result',
+      expectedStatus: 'verified',
       args: {
         id: TEST,
         facts: {},
@@ -116,10 +116,27 @@ test('mcp server contract: documented reasons cover actual unsupported-rule and 
   for (const scenario of scenarios) {
     const evaluated = call('evaluate_rule', { ...scenario.args, verify: true }).structuredContent.verification;
     const verified = call('verify_rule_z3', scenario.args).structuredContent;
-    assert.equal(evaluated.reasonCode, scenario.expected, `evaluate_rule: ${scenario.name}`);
-    assert.equal(verified.reasonCode, scenario.expected, `verify_rule_z3: ${scenario.name}`);
-    assert.ok(documentedCodes.has(evaluated.reasonCode), `${scenario.expected} is documented`);
+    if (scenario.expectedStatus) {
+      assert.equal(evaluated.status, scenario.expectedStatus, `evaluate_rule: ${scenario.name}`);
+      assert.equal(evaluated.reasonCode, null, `evaluate_rule: ${scenario.name}`);
+      assert.ok(evaluated.result.unprovidedFacts.includes('unusedMissingFact'));
+      assert.equal(verified.status, 'resolved', `verify_rule_z3: ${scenario.name}`);
+      assert.ok(verified.unprovidedFacts.includes('unusedMissingFact'));
+    } else {
+      assert.equal(evaluated.reasonCode, scenario.expected, `evaluate_rule: ${scenario.name}`);
+      assert.equal(verified.reasonCode, scenario.expected, `verify_rule_z3: ${scenario.name}`);
+      assert.ok(documentedCodes.has(evaluated.reasonCode), `${scenario.expected} is documented`);
+    }
   }
+  const unresolvedPartial = call('verify_rule_z3', {
+    id: TEST,
+    facts: {},
+    on: '2026-12-11',
+    overrides: { [TEST]: { logic: { expr: { op: 'or', args: [false, { op: 'eq', args: [{ fact: 'requiredMissingFact' }, 0] }] } } } },
+  }).structuredContent;
+  assert.equal(unresolvedPartial.status, 'unresolved');
+  assert.equal(unresolvedPartial.reasonCode, 'RULE_RESULT_UNPROVEN');
+  assert.ok(documentedCodes.has(unresolvedPartial.reasonCode), 'RULE_RESULT_UNPROVEN is documented');
 });
 
 test('mcp server: tools return text and structured content, and refuse with a reason', () => {
