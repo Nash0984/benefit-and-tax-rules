@@ -44,10 +44,18 @@ jobs:
           PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r requirements.lock
           npm ci --ignore-scripts
 
+      - name: Build the independent proof checker (Ethos and the cvc5 CPC signatures)
+        run: |
+          sudo apt-get install -y --no-install-recommends libgmp-dev
+          scripts/ci/install-proof-checker.sh "$RUNNER_TEMP/proof-checker"
+
       - name: Check the rules
         run: npm run check-rules
 
+      # REQUIRE_PROOF_CHECK makes the proof tests fail, not skip, when cvc5 or Ethos is missing. A release is not published then.
       - name: Run the unit tests
+        env:
+          REQUIRE_PROOF_CHECK: '1'
         run: npm run test:unit
 
       - name: Publish the release to staging

@@ -74,3 +74,32 @@ test('incomplete, rejected and silent checker outputs are never a pass', { skip:
     }
   }
 });
+
+test('Ethos rejects a proof when the reference script differs from what cvc5 was given', { skip: !ready }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'reference-check-'));
+  try {
+    const harness = `
+import importlib.util, json, subprocess, sys
+sys.path.insert(0, 'rule-engine')
+spec = importlib.util.spec_from_file_location('proof_check', 'rule-engine/proof-check.py')
+mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+script = '(set-logic ALL)\\n(declare-const x Int)\\n(assert (= x 5))\\n(assert (not (= x 5)))\\n(check-sat)\\n'
+result, proof, _ = mod.prove_unsat(script, 5000)
+assert result == 'unsat', result
+def check(reference_text):
+    problem = sys.argv[1] + '/problem.smt2'
+    open(problem, 'w').write(reference_text)
+    open(sys.argv[1] + '/proof.cpc', 'w').write(mod.proof_file_text(proof, sys.argv[3], problem))
+    run = subprocess.run([sys.argv[2], '--require-proof-of-false', sys.argv[1] + '/proof.cpc'], capture_output=True, text=True)
+    return run.stdout.strip()
+print(json.dumps({'same': check(script), 'altered': check(script.replace('(= x 5))\\n(assert', '(= x 6))\\n(assert', 1))}))
+`;
+    const run = spawnSync('python3', ['-c', harness, dir, config.ethosBinary, config.signatureDir], { cwd: process.cwd(), encoding: 'utf8' });
+    assert.equal(run.status, 0, run.stderr);
+    const out = JSON.parse(run.stdout);
+    assert.equal(out.same, 'correct');
+    assert.notEqual(out.altered, 'correct');
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

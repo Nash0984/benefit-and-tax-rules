@@ -7,10 +7,11 @@ sort, and the answer Z3 found. The Ethos binary and the CPC signature folder com
 
 cvc5 (not Z3) is asked whether the facts and rules allow any answer other than that one. It must answer unsat and
 write a refutation proof in the CPC format. Ethos, a separate small checker, then reads the proof. Only the Ethos
-output `correct` counts. `incomplete` means the proof holds a `trust` step with no justification, and is not a pass.
+output `correct` counts. Ethos also checks that every assumption in the proof is an assertion of the original script
+(the reference input) and that the proof ends in false. `incomplete` means the proof holds a `trust` step with no
+justification, and is not a pass.
 
-Not covered: that cvc5 copied the input faithfully into the proof's `assume` steps, and that the SMT-LIB script
-says what the rule says. Both stay trusted.
+Not covered: that the SMT-LIB script says what the rule says. That stays trusted.
 
 Writes one JSON object to stdout: status, and details when it is not `correct`.
 """
@@ -63,8 +64,10 @@ def prove_unsat(script: str, timeout_ms: int) -> tuple[str, str | None, str]:
     return result, proof, version
 
 
-def proof_file_text(proof: str, signature_dir: str) -> str:
-    """The text Ethos reads: the CPC signatures, then the proof without the outer parentheses cvc5 prints."""
+def proof_file_text(proof: str, signature_dir: str, reference_path: str) -> str:
+    """The text Ethos reads: the CPC signatures, the original problem as the reference input, then the proof
+    without the outer parentheses cvc5 prints. With the reference, Ethos checks that every assumption in the proof
+    is an assertion of the original script, so a cvc5 that changed the input is caught."""
     lines = proof.split("\n")
     if lines and lines[0].strip() == "(":
         lines = lines[1:]
@@ -72,7 +75,14 @@ def proof_file_text(proof: str, signature_dir: str) -> str:
         lines.pop()
     if lines and lines[-1].strip() == ")":
         lines = lines[:-1]
-    header = [f'(include "{signature_dir}/Cpc.eo")', f'(include "{signature_dir}/expert/CpcExpert.eo")']
+    # The reference file already declares the symbols. A second declaration in the proof makes new symbols, so none of
+    # the proof's assumptions would match a reference assertion.
+    lines = [line for line in lines if not line.startswith("(declare-const ")]
+    header = [
+        f'(include "{signature_dir}/Cpc.eo")',
+        f'(include "{signature_dir}/expert/CpcExpert.eo")',
+        f'(reference "{reference_path}")',
+    ]
     return "\n".join(header + lines) + "\n"
 
 
@@ -99,10 +109,12 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
         return {"status": "solver_" + result, "solver": version}
     with tempfile.TemporaryDirectory(prefix="proof-check-") as tmp:
         path = Path(tmp) / "proof.cpc"
-        path.write_text(proof_file_text(proof, signature_dir), encoding="utf-8")
+        problem = Path(tmp) / "problem.smt2"
+        problem.write_text(script, encoding="utf-8")
+        path.write_text(proof_file_text(proof, signature_dir, str(problem)), encoding="utf-8")
         try:
             run = subprocess.run(
-                [ethos_binary, str(path)], capture_output=True, text=True, timeout=ETHOS_TIMEOUT_SECONDS, check=False
+                [ethos_binary, "--require-proof-of-false", str(path)], capture_output=True, text=True, timeout=ETHOS_TIMEOUT_SECONDS, check=False
             )
         except subprocess.TimeoutExpired:
             return {"status": "checker_timeout", "solver": version}
