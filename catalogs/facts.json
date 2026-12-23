@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1511,
+  "count": 1516,
   "facts": [
     {
       "id": "a_allot",
@@ -5222,7 +5222,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 9
     },
     {
       "id": "medicaid_dc_adult_eligible",
@@ -5479,6 +5479,46 @@
         "medicaid"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "medicaid_non_magi_income_test_met",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "medicaid_non_magi_ltc_level_of_care_met",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "medicaid_non_magi_other_eligibility_met",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "medicaid_non_magi_resource_test_met",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 6
+    },
+    {
+      "id": "medicaid_non_magi_spenddown_met",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 6
     },
     {
       "id": "medicaid_md_pregnant_eligible",
@@ -5862,7 +5902,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 9
     },
     {
       "id": "medicaid_ssi_eligible",

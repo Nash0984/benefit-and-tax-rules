@@ -65,15 +65,15 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
   });
   for (const [program, jurisdiction, ruleId] of [
     ['medicaid', 'AK', 'ontology.ak-medicaid-work-req-4001'],
-    ['medicaid', 'CA', 'medicaid.magi-coverage-group-work-screen.ca'],
+    ['medicaid', 'CA', 'medicaid.coverage-group-pathways.ca'],
     ['medicaid', 'DC', 'ontology.dc-medicaid-work-req-4001'],
     ['medicaid', 'IN', 'ontology.in-medicaid-work-req-4001'],
     ['medicaid', 'MD', 'ontology.md-medicaid-work-req-4001'],
     ['medicaid', 'MI', 'ontology.mi-medicaid-work-req-4001'],
     ['medicaid', 'NM', 'ontology.nm-medicaid-work-req-4001'],
-    ['medicaid', 'PA', 'medicaid.magi-coverage-group-work-screen.pa'],
+    ['medicaid', 'PA', 'medicaid.coverage-group-pathways.pa'],
     ['medicaid', 'UT', 'ontology.ut-medicaid-work-req-4001'],
-    ['medicaid', 'VA', 'medicaid.magi-coverage-group-work-screen.va'],
+    ['medicaid', 'VA', 'medicaid.coverage-group-pathways.va'],
     ['liheap', 'AZ', 'fr-az-liheap-30-day-income-limit'],
     ['liheap', 'PA', 'fr-pa-liheap-income-60smi'],
     ['snap', 'CA', 'fr-ca-snap-calfresh-financial-abawd-eligibility'],
@@ -87,9 +87,9 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
 
 test('Medicaid state screens keep group, income, and exemption facts unresolved until provided', () => {
   const expected = {
-    CA: 'medicaid.magi-coverage-group-work-screen.ca',
-    PA: 'medicaid.magi-coverage-group-work-screen.pa',
-    VA: 'medicaid.magi-coverage-group-work-screen.va',
+    CA: 'medicaid.coverage-group-pathways.ca',
+    PA: 'medicaid.coverage-group-pathways.pa',
+    VA: 'medicaid.coverage-group-pathways.va',
   };
   for (const [jurisdiction, ruleId] of Object.entries(expected)) {
     assert.throws(
@@ -153,6 +153,78 @@ test('Medicaid state screens keep group, income, and exemption facts unresolved 
   assert.equal(wrongThreshold.status, 'resolved');
   assert.equal(wrongThreshold.result.value, false,
     'Pennsylvania uses its separately recorded 133% standard for children ages 6-18, not 157%');
+});
+
+test('non-MAGI Medicaid pathways ask only for facts relevant to the selected state group', () => {
+  const rules = {
+    CA: 'medicaid.coverage-group-pathways.ca',
+    PA: 'medicaid.coverage-group-pathways.pa',
+    VA: 'medicaid.coverage-group-pathways.va',
+  };
+  for (const [jurisdiction, ruleId] of Object.entries(rules)) {
+    const longTermCare = service.evaluateProgramDecision({
+      program: 'medicaid',
+      jurisdiction,
+      on: '2027-01-01',
+      facts: {
+        medicaid_coverage_group: 'institutional_ltc',
+        medicaid_selected_group_fits: true,
+      },
+    });
+    assert.equal(longTermCare.status, 'needs_facts', `${jurisdiction}: missing long-term-care facts stay unresolved`);
+    for (const fact of [
+      'medicaid_non_magi_income_test_met',
+      'medicaid_non_magi_resource_test_met',
+      'medicaid_non_magi_ltc_level_of_care_met',
+      'medicaid_non_magi_other_eligibility_met',
+    ]) {
+      assert.ok(longTermCare.requiredFacts.includes(fact), `${jurisdiction}: disclose missing ${fact}`);
+    }
+    for (const irrelevant of [
+      'medicaid_non_magi_spenddown_met',
+      'income_standard_percent_fpl',
+      'magi_income',
+      `medicaid_${jurisdiction.toLowerCase()}_work_req_exempt`,
+    ]) {
+      assert.ok(!longTermCare.requiredFacts.includes(irrelevant), `${jurisdiction}: do not request irrelevant ${irrelevant}`);
+    }
+    assert.equal(longTermCare.ruleId, ruleId);
+    assert.equal(longTermCare.result, null);
+
+    const medicallyNeedy = service.evaluateProgramDecision({
+      program: 'medicaid',
+      jurisdiction,
+      on: '2027-01-01',
+      facts: {
+        medicaid_coverage_group: 'medically_needy',
+        medicaid_selected_group_fits: true,
+        medicaid_non_magi_income_test_met: false,
+        medicaid_non_magi_resource_test_met: true,
+        medicaid_non_magi_other_eligibility_met: true,
+      },
+    });
+    assert.equal(medicallyNeedy.status, 'needs_facts');
+    assert.deepEqual(medicallyNeedy.requiredFacts, ['medicaid_non_magi_spenddown_met']);
+
+    const resolved = service.evaluateProgramDecision({
+      program: 'medicaid',
+      jurisdiction,
+      on: '2027-01-01',
+      facts: {
+        medicaid_coverage_group: 'institutional_ltc',
+        medicaid_selected_group_fits: true,
+        medicaid_non_magi_income_test_met: true,
+        medicaid_non_magi_resource_test_met: true,
+        medicaid_non_magi_ltc_level_of_care_met: true,
+        medicaid_non_magi_other_eligibility_met: true,
+      },
+    });
+    assert.equal(resolved.status, 'resolved');
+    assert.equal(resolved.result.value, true);
+    assert.ok(resolved.trace.some((entry) => entry.id === `medicaid.non-magi-pathway.${jurisdiction.toLowerCase()}`));
+    assert.ok(!resolved.trace.some((entry) => entry.id.includes('work-req')),
+      `${jurisdiction}: non-MAGI long-term-care path never evaluates expansion-adult community engagement`);
+  }
 });
 
 test('program decisions: partial results carry missing facts, trace, release, sources, and explicit limits', () => {

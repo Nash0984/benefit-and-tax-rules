@@ -28,9 +28,9 @@
     {
       "program": "medicaid",
       "jurisdiction": "CA",
-      "ruleId": "medicaid.magi-coverage-group-work-screen.ca",
+      "ruleId": "medicaid.coverage-group-pathways.ca",
       "limitations": [
-        "Partial MAGI screen for the explicitly selected adult expansion, infant, child age-band, pregnant, or parent/caretaker group. The caller must supply the group-fit result and facts needed for the MAGI calculation; the supplied percentage must match the state's recorded group standard. This screen does not decide which group a person fits or cover non-MAGI groups, CHIP, residency, immigration/citizenship, or all other eligibility conditions. CMS's listed California thresholds are as of December 1, 2023; its CHIP limits have age and county variations and are outside this Medicaid screen. From January 1, 2027, community engagement is checked only for adult_expansion; the California exemption fact must be established. A pass is not a Medi-Cal eligibility decision or permission to deny coverage; DHCS reported its hold-harmless request, but no CMS approval was verified."
+        "Partial decision screen for a supplied Medi-Cal group. Since December 23, 2026, it routes non-MAGI groups aged_65_plus, blind, disabled, ssi_recipient, medically_needy (including the California MN/MI program), working_disabled, institutional_ltc, or hcbs_waiver through explicit verified facts for group fit, income or share of cost, resources, applicable level of care, and other eligibility. It does not calculate those determinations or infer eligibility when facts are missing. The non-MAGI path does not apply expansion-adult community engagement. MAGI thresholds use the CMS California values dated December 1, 2023; CHIP, residency, immigration/citizenship, and other unmodeled conditions remain outside this screen. A pass is not an agency determination or permission to deny coverage."
       ]
     },
     {
@@ -76,9 +76,9 @@
     {
       "program": "medicaid",
       "jurisdiction": "PA",
-      "ruleId": "medicaid.magi-coverage-group-work-screen.pa",
+      "ruleId": "medicaid.coverage-group-pathways.pa",
       "limitations": [
-        "Partial MAGI screen for the explicitly selected adult expansion, infant, child age-band, pregnant, or parent/caretaker group. The caller must supply the group-fit result and facts needed for the MAGI calculation; the supplied percentage must match the state's recorded group standard. This screen does not decide which group a person fits or cover non-MAGI groups, CHIP, residency, immigration/citizenship, or all other eligibility conditions. CMS's listed Pennsylvania thresholds are as of December 1, 2023. From January 1, 2027, community engagement is checked only for adult_expansion; the Pennsylvania exemption fact must be established. A pass is not a Medical Assistance eligibility decision or permission to deny coverage; Pennsylvania reports a hold-harmless period through June 30, 2027."
+        "Partial decision screen for a supplied Medical Assistance group. Since December 23, 2026, it routes non-MAGI groups aged_65_plus, blind, disabled, ssi_recipient, medically_needy, working_disabled, institutional_ltc, or hcbs_waiver through explicit verified facts for group fit, income or spenddown, resources, applicable level of care, and other eligibility. It does not calculate those determinations or infer eligibility when facts are missing. The non-MAGI path does not apply expansion-adult community engagement. MAGI thresholds use the CMS Pennsylvania values dated December 1, 2023; CHIP, residency, immigration/citizenship, and other unmodeled conditions remain outside this screen. A pass is not an agency determination or permission to deny coverage."
       ]
     },
     {
@@ -92,9 +92,9 @@
     {
       "program": "medicaid",
       "jurisdiction": "VA",
-      "ruleId": "medicaid.magi-coverage-group-work-screen.va",
+      "ruleId": "medicaid.coverage-group-pathways.va",
       "limitations": [
-        "Partial MAGI screen for the explicitly selected adult expansion, infant, child age-band, pregnant, or parent/caretaker group. The caller must supply the group-fit result and facts needed for the MAGI calculation; the supplied percentage must match the state's recorded group standard. This screen does not decide which group a person fits or cover non-MAGI groups, CHIP, residency, immigration/citizenship, or all other eligibility conditions. CMS's listed Virginia thresholds are as of December 1, 2023; its parent/caretaker figure is a dollar amount converted by CMS. From January 1, 2027, community engagement is checked only for adult_expansion; the Virginia exemption fact must be established. A pass is not a Medicaid eligibility decision."
+        "Partial decision screen for a supplied Medicaid group. Since December 23, 2026, it routes non-MAGI groups aged_65_plus, blind, disabled, ssi_recipient, medically_needy, working_disabled, institutional_ltc, or hcbs_waiver through explicit verified facts for group fit, income or spenddown, resources, applicable level of care, and other eligibility. It does not calculate those determinations or infer eligibility when facts are missing. The non-MAGI path does not apply expansion-adult community engagement. MAGI thresholds use the CMS Virginia values dated December 1, 2023; CHIP, residency, immigration/citizenship, and other unmodeled conditions remain outside this screen. A pass is not an agency determination or permission to deny coverage."
       ]
     },
     {

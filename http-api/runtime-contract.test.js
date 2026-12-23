@@ -735,6 +735,102 @@ test('runtime contract: CalFresh evaluates every selected member identically and
   }
 });
 
+test('runtime contract: non-MAGI Medicaid results and missing facts match across HTTP, MCP, and Worker', async () => {
+  const release = buildRelease({ commit: 'd'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+  const mcp = createHandler(service);
+  const server = createApi(service, { computeRateLimitPoints: 1000 });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const cases = [
+    ['CA', {
+      medicaid_coverage_group: 'medically_needy',
+      medicaid_selected_group_fits: true,
+      medicaid_non_magi_income_test_met: false,
+      medicaid_non_magi_spenddown_met: true,
+      medicaid_non_magi_resource_test_met: true,
+      medicaid_non_magi_other_eligibility_met: true,
+    }],
+    ['PA', {
+      medicaid_coverage_group: 'institutional_ltc',
+      medicaid_selected_group_fits: true,
+      medicaid_non_magi_income_test_met: true,
+      medicaid_non_magi_resource_test_met: true,
+      medicaid_non_magi_ltc_level_of_care_met: true,
+      medicaid_non_magi_other_eligibility_met: true,
+    }],
+    ['VA', {
+      medicaid_coverage_group: 'hcbs_waiver',
+      medicaid_selected_group_fits: true,
+      medicaid_non_magi_income_test_met: true,
+      medicaid_non_magi_resource_test_met: true,
+      medicaid_non_magi_ltc_level_of_care_met: true,
+      medicaid_non_magi_other_eligibility_met: true,
+    }],
+  ];
+  try {
+    for (const [jurisdiction, facts] of cases) {
+      for (const [name, requestFacts] of [
+        ['resolved non-MAGI path', facts],
+        ['missing non-MAGI financial and eligibility facts', {
+          medicaid_coverage_group: 'institutional_ltc',
+          medicaid_selected_group_fits: true,
+        }],
+      ]) {
+        const args = { program: 'medicaid', jurisdiction, facts: requestFacts, on: '2027-01-01' };
+        const expected = service.evaluateProgramDecision(args);
+        const path = `/v1/decisions/medicaid/${jurisdiction}/evaluate`;
+        const options = {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ facts: requestFacts, on: args.on }),
+        };
+        const http = await (await fetch(`${base}${path}`, options)).json();
+        const published = await (await worker.answer(new Request(`https://worker.test${path}`, options))).json();
+        const reply = mcp.handleMessage({
+          jsonrpc: '2.0',
+          id: 155,
+          method: 'tools/call',
+          params: { name: 'evaluate_program_decision', arguments: args },
+        });
+        const mcpResult = reply.result.structuredContent;
+        assert.deepEqual(http, expected, `${jurisdiction} ${name}: HTTP`);
+        assert.deepEqual(published, expected, `${jurisdiction} ${name}: Worker`);
+        assert.deepEqual(mcpResult, expected, `${jurisdiction} ${name}: MCP`);
+      }
+    }
+
+    const resolved = service.evaluateProgramDecision({
+      program: 'medicaid',
+      jurisdiction: 'CA',
+      on: '2027-01-01',
+      facts: cases[0][1],
+    });
+    assert.equal(resolved.result.value, true);
+    assert.ok(resolved.trace.some((entry) => entry.id === 'medicaid.non-magi-pathway.ca'));
+    assert.ok(!resolved.trace.some((entry) => entry.id === 'ontology.ca-medicaid-work-req-4001'),
+      'the non-MAGI path does not evaluate expansion-adult community engagement');
+
+    const missing = service.evaluateProgramDecision({
+      program: 'medicaid',
+      jurisdiction: 'VA',
+      on: '2027-01-01',
+      facts: { medicaid_coverage_group: 'institutional_ltc', medicaid_selected_group_fits: true },
+    });
+    assert.equal(missing.status, 'needs_facts');
+    assert.deepEqual(missing.requiredFacts, [
+      'medicaid_non_magi_income_test_met',
+      'medicaid_non_magi_ltc_level_of_care_met',
+      'medicaid_non_magi_other_eligibility_met',
+      'medicaid_non_magi_resource_test_met',
+    ]);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
 test('runtime contract: typed { value, unit, period } facts succeed when matching and fail closed on unit or period conflict', () => {
   const sampleRule = {
     format: 'rule-record/1',
