@@ -2,8 +2,10 @@
 // one parameterized statement and resolves to its rows: neon(url).query in the worker, pg's client.query (wrapped)
 // in the tests. Every statement is read-only and takes its values as parameters, never as SQL text.
 const RELEASE_COLUMNS = `commit, version, repository, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count`;
+const RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE = `${RELEASE_COLUMNS}, catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source`;
 const release = (row) => row && ({
   commit: row.commit, version: row.version, repository: row.repository, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256,
+  jurisdictionSource: row.jurisdiction_source,
   rules: row.rule_count, versions: row.version_count, programs: row.program_count, jurisdictions: row.jurisdiction_count, facts: row.fact_count,
 });
 const channelRelease = (row) => row && ({ channel: row.channel, updatedAt: new Date(row.updated_at).toISOString(), ...release(row) });
@@ -13,7 +15,7 @@ export function publishedRulesInPostgres(query) {
   return {
     async latestRelease(channel = 'production') {
       return release(await one(
-        `SELECT ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}
+        `SELECT ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.releases r
          WHERE r.commit = (
            SELECT c.release_commit FROM published.release_channels c WHERE c.channel = $1
@@ -28,7 +30,7 @@ export function publishedRulesInPostgres(query) {
     },
     async channelRelease(channel) {
       return channelRelease(await one(
-        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}
+        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit
          WHERE c.channel = $1`,
         [channel],
@@ -36,14 +38,14 @@ export function publishedRulesInPostgres(query) {
     },
     async listChannels() {
       return (await query(
-        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}
+        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit
          ORDER BY c.channel`,
         [],
       )).map(channelRelease);
     },
-    async release(commit) { return release(await one(`SELECT ${RELEASE_COLUMNS} FROM published.releases WHERE commit = $1`, [commit])); },
-    async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
+    async release(commit) { return release(await one(`SELECT ${RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE} FROM published.releases WHERE commit = $1`, [commit])); },
+    async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
     async catalogs(commit) { return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs); },
     async engine(commit) { return (await one('SELECT engine FROM published.releases WHERE commit = $1', [commit])).engine; },
     async rulePath(commit, id) { return (await one('SELECT path FROM published.release_rules WHERE release_commit = $1 AND rule_id = $2', [commit, id]))?.path ?? null; },

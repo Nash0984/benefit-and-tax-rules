@@ -150,9 +150,12 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     const prePromotionStore = publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows);
     assert.equal((await prePromotionStore.latestRelease('production')).commit, OLDER, 'publishing to staging leaves production unchanged');
     assert.equal((await prePromotionStore.latestRelease('staging')).commit, NEWER);
+    assert.deepEqual((await prePromotionStore.latestRelease('staging')).jurisdictionSource, newer.jurisdictionSource);
     const prePromotionApi = createWorkerApi(prePromotionStore);
     assert.equal((await (await prePromotionApi.answer(new Request('https://rules.example/v1'))).json()).commit, OLDER);
-    assert.equal((await (await prePromotionApi.answer(new Request('https://rules.example/v1?channel=staging'))).json()).commit, NEWER);
+    const stagedIndex = await (await prePromotionApi.answer(new Request('https://rules.example/v1/releases/latest?channel=staging'))).json();
+    assert.equal(stagedIndex.commit, NEWER);
+    assert.deepEqual(stagedIndex.jurisdictionSource, newer.jurisdictionSource);
     await assert.rejects(promoteRelease(client, { commit: OLDER, manifestSha256: older.manifestSha256 }), /Staging now points/u);
     await assert.rejects(promoteRelease(client, { commit: NEWER, manifestSha256: '0'.repeat(64) }), /does not match staging/u);
     const promoted = await promoteRelease(client, { commit: NEWER, manifestSha256: newer.manifestSha256 });

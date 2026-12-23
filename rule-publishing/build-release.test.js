@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { buildRelease, rulesRead, runningView, sha256 } from './build-release.js';
-import { loadRuleService } from '../rule-lookup/rule-library.js';
+import { ROOT, loadRuleService } from '../rule-lookup/rule-library.js';
 
 const release = buildRelease({ commit: 'f'.repeat(40) });
 
@@ -18,6 +20,14 @@ test('build release: every rule is listed once in the manifest with hashes anyon
     assert.equal(running, sha256(JSON.stringify(runningView(JSON.parse(rule.record)))));
   }
   assert.throws(() => buildRelease({ commit: 'main' }), /40-character commit/u);
+});
+
+test('build release: publishes the verified jurisdiction hierarchy source identity', () => {
+  const source = JSON.parse(release.catalogs).jurisdictionSource;
+  assert.deepEqual(release.jurisdictionSource, source);
+  assert.equal(source.repository, 'Nash0984/qc_platform');
+  assert.equal(source.path, 'reference_data/jurisdictions.json');
+  assert.equal(source.sha256, sha256(readFileSync(join(ROOT, 'catalogs', 'jurisdiction-hierarchy.json'))));
 });
 
 test('build release: the running view keeps what the engine and a citation need and drops the quotes', () => {

@@ -525,7 +525,10 @@ test('http api worker: pinned packs vary by origin and grant only approved origi
 test('http api worker: releases are listed newest first, and each release keeps its own answers', async () => {
   const list = await read('/v1/releases');
   assert.deepEqual(list.body.map((r) => r.commit), [NEWER, OLDER]);
-  assert.equal((await read('/v1/releases/latest')).body.commit, NEWER);
+  const latest = (await read('/v1/releases/latest')).body;
+  assert.equal(latest.commit, NEWER);
+  assert.deepEqual(latest.jurisdictionSource, built.jurisdictionSource);
+  assert.deepEqual(list.body[0].jurisdictionSource, built.jurisdictionSource);
   assert.equal((await read(`/v1/releases/${OLDER}`)).body.manifestSha256, built.manifestSha256);
   const engine = await get(`/v1/releases/${OLDER}/engine.js`);
   assert.equal(sha256(await engine.text()), built.engineSha256);

@@ -432,8 +432,12 @@ export function buildOpenApiDocument({
           calculatedValue: { description: 'Present when verify is true; the ordinary rule-engine result.' },
           verification: ref('VerificationResult'),
           unit: { type: 'string' }, period: { type: 'string' }, explanation: ref('RuleExplanation'), notice: { type: 'string', description: 'A reminder that the facts sent reach this service.' } } },
-        PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
+        JurisdictionSource: { type: 'object', required: ['repository', 'revision', 'path', 'sha256'], properties: {
+          repository: { type: 'string', pattern: '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' }, revision: { type: 'string', pattern: '^[a-f0-9]{40}$' },
+          path: { type: 'string', const: 'reference_data/jurisdictions.json' }, sha256: { type: 'string', pattern: '^[a-f0-9]{64}$' } } },
+        PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'jurisdictionSource', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
           commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },
+          jurisdictionSource: ref('JurisdictionSource'),
           rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
         ReleaseChannel: { type: 'object', required: ['channel', 'updatedAt', 'commit', 'manifestSha256'], properties: {
           channel: { type: 'string', enum: ['production', 'staging'] }, updatedAt: { type: 'string', format: 'date-time' }, commit: { type: 'string', pattern: '^[0-9a-f]{40}$' },

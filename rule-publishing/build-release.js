@@ -55,11 +55,35 @@ export function buildRelease({ root = ROOT, commit }) {
     };
   });
   const catalogs = readCatalogs(root);
+  const hierarchyBytes = readFileSync(join(root, 'catalogs', 'jurisdiction-hierarchy.json'));
+  const hierarchy = JSON.parse(hierarchyBytes.toString('utf8'));
+  if (!hierarchy || typeof hierarchy !== 'object' || Array.isArray(hierarchy)
+    || !Array.isArray(hierarchy.jurisdictions) || !hierarchy.jurisdictions.length) {
+    throw new Error('The published jurisdiction hierarchy is invalid.');
+  }
+  const hierarchyIds = new Set(hierarchy.jurisdictions.map((entry) => entry?.id));
+  const catalogJurisdictionIds = catalogs.jurisdictions.jurisdictions.map(({ id }) => id);
+  if (hierarchyIds.size !== hierarchy.jurisdictions.length
+    || catalogJurisdictionIds.length !== hierarchyIds.size
+    || catalogJurisdictionIds.some((id) => !hierarchyIds.has(id))
+    || rules.some(({ jurisdiction }) => !hierarchyIds.has(jurisdiction))) {
+    throw new Error('The published rules and jurisdiction catalog do not match the jurisdiction hierarchy.');
+  }
+  const source = JSON.parse(readFileSync(join(root, 'catalogs', 'jurisdiction-source.json'), 'utf8'));
+  if (!source || typeof source !== 'object' || Array.isArray(source)
+    || Object.keys(source).some((key) => !['repository', 'revision', 'path'].includes(key))
+    || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u.test(source.repository ?? '')
+    || !/^[a-f0-9]{40}$/u.test(source.revision ?? '')
+    || source.path !== 'reference_data/jurisdictions.json') {
+    throw new Error('The published jurisdiction hierarchy source identity is invalid.');
+  }
+  const jurisdictionSource = { ...source, sha256: sha256(hierarchyBytes.toString('utf8')) };
+  catalogs.jurisdictionSource = jurisdictionSource;
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
   const manifest = manifestText(rules);
   return {
     commit, version, repository: readRepository(root), rules, manifest, manifestSha256: sha256(manifest),
-    catalogs: JSON.stringify(catalogs), engine, engineSha256: sha256(engine),
+    catalogs: JSON.stringify(catalogs), jurisdictionSource, engine, engineSha256: sha256(engine),
     counts: {
       rules: rules.length, versions: rules.reduce((n, r) => n + r.versions, 0),
       programs: new Set(rules.map((r) => r.program)).size, jurisdictions: new Set(rules.map((r) => r.jurisdiction)).size, facts: catalogs.facts.count,
