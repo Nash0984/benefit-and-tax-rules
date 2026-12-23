@@ -462,6 +462,16 @@ export function factsForEntity(derived, entity, { unitId = null, memberId = null
   return { unit, facts, socialSecurity: feeds };
 }
 
+/** Returns normalized person-level facts for a member already selected into an assistance unit. */
+export function factsForMember(derived, memberId) {
+  if (typeof memberId !== 'string' || !memberId) {
+    throw new RosterError('member id must be a non-empty string.');
+  }
+  const memberUnit = derived.units.person?.find((unit) => unit.memberIds.includes(memberId));
+  if (!memberUnit) throw new RosterError(`member ${JSON.stringify(memberId)} is not in this roster.`);
+  return { memberId, facts: { ...memberUnit.facts } };
+}
+
 export class RuleError extends Error {
   constructor(message, { code = null, missingFacts = null, ruleId = null } = {}) {
     super(message);

@@ -615,6 +615,125 @@ test('runtime contract: HTTP, MCP, and the published Worker return the same prog
   }
 });
 
+test('runtime contract: CalFresh evaluates every selected member identically and exposes missing member facts', async () => {
+  const release = buildRelease({ commit: 'c'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+  const mcp = createHandler(service);
+  const server = createApi(service, { computeRateLimitPoints: 1000 });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const on = '2026-12-12';
+  const rootFacts = {
+    ...service.getRule({ id: 'fr-ca-snap-calfresh-financial-abawd-eligibility', on }).rule.tests[0].facts,
+    hh: 2,
+    // Roster-derived results must replace caller-computed household summaries.
+    all_members_abawd_eligible: true,
+    all_members_general_work_eligible: true,
+    all_members_student_eligible: true,
+  };
+  const memberFacts = (overrides = {}) => ({
+    'm.countable_months_in_window': 0,
+    'm.meets_abawd_work_or_program': false,
+    'm.california_indian': false,
+    'm.exempt_under_general_work_rules': false,
+    'm.indian_or_urban_indian': false,
+    'm.medically_certified_unfit': false,
+    'm.pregnant': false,
+    'm.responsible_for_dependent_child': false,
+    'm.youngest_dependent_child_age': 18,
+    'm.fails_sec_2029_requirements': false,
+    'm.physically_mentally_fit': true,
+    'm.quit_job_without_good_cause': false,
+    'm.reduced_work_below_30_hours_without_good_cause': false,
+    'm.refuses_employment_information': false,
+    'm.refuses_employment_training': false,
+    'm.refuses_suitable_job_offer': false,
+    'm.refuses_to_register': false,
+    'm.age_16_17_not_head_or_in_school': false,
+    'm.bona_fide_student_half_time': false,
+    'm.cares_for_child_under_6_or_incapacitated_person': false,
+    'm.complying_with_tanf_or_ui_work_registration': false,
+    'm.in_drug_alcohol_treatment': false,
+    'm.works_30_hours_or_equivalent': false,
+    'm.employed_20_hours_or_work_study': false,
+    'm.enrolled_half_time_higher_ed': false,
+    'm.enrolled_through_work_incentive_program': false,
+    'm.not_physically_mentally_fit': false,
+    'm.parent_of_child_6_to_11_without_child_care': false,
+    'm.parent_of_child_under_6': false,
+    'm.placed_in_school_by_qualifying_program': false,
+    'm.receives_tanf': false,
+    'm.single_parent_full_time_student_child_under_12': false,
+    ...overrides,
+  });
+  const rosterWith = (secondFacts) => ({
+    members: [
+      { id: 'worker', age: 30, relationship: 'self', facts: memberFacts() },
+      { id: 'student', age: 35, relationship: 'spouse', facts: secondFacts },
+    ],
+  });
+  const evaluateEverywhere = async (input) => {
+    const path = `/v1/decisions/snap/CA/evaluate`;
+    const options = {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ facts: input.facts, roster: input.roster, on: input.on }),
+    };
+    const http = await (await fetch(`${base}${path}`, options)).json();
+    const published = await (await worker.answer(new Request(`https://worker.test${path}`, options))).json();
+    const reply = mcp.handleMessage({
+      jsonrpc: '2.0', id: 17, method: 'tools/call',
+      params: { name: 'evaluate_program_decision', arguments: input },
+    });
+    const mcpResult = reply.result.structuredContent;
+    const expected = service.evaluateProgramDecision(input);
+    assert.deepEqual(http, expected);
+    assert.deepEqual(published, expected);
+    assert.deepEqual(mcpResult, expected);
+    return http;
+  };
+  try {
+    const mixed = await evaluateEverywhere({ program: 'snap', jurisdiction: 'CA', facts: rootFacts, roster: rosterWith(memberFacts({
+      'm.countable_months_in_window': 3,
+      'm.refuses_to_register': true,
+      'm.enrolled_half_time_higher_ed': true,
+    })), on });
+    assert.equal(mixed.status, 'resolved');
+    assert.equal(mixed.result.value, false);
+    assert.deepEqual(mixed.memberEvaluations.map(({ memberId }) => memberId), ['worker', 'student']);
+    assert.deepEqual(mixed.memberEvaluations[0].rules.map(({ value }) => value), [true, true, true]);
+    assert.deepEqual(mixed.memberEvaluations[1].rules.map(({ value }) => value), [false, false, false]);
+    const rosterDecision = service.evaluateRoster({
+      roster: rosterWith(memberFacts({
+        'm.countable_months_in_window': 3,
+        'm.refuses_to_register': true,
+        'm.enrolled_half_time_higher_ed': true,
+      })),
+      programs: [{ program: 'snap', jurisdiction: 'CA' }],
+      facts: rootFacts,
+      on,
+    }).decisions[0];
+    assert.deepEqual(rosterDecision.memberEvaluations, mixed.memberEvaluations);
+    assert.ok(mixed.legalSources.some((source) => source.ruleId === 'snap.elig.member.abawd-ok'));
+    assert.ok(mixed.legalSources.some((source) => source.ruleId === 'snap.elig.member.work-requirements-ok'));
+    assert.ok(mixed.legalSources.some((source) => source.ruleId === 'snap.elig.member.student-ok'));
+
+    const incompleteMemberFacts = memberFacts();
+    delete incompleteMemberFacts['m.countable_months_in_window'];
+    const missing = await evaluateEverywhere({ program: 'snap', jurisdiction: 'CA', facts: rootFacts, roster: rosterWith(incompleteMemberFacts), on });
+    assert.equal(missing.status, 'needs_facts');
+    assert.equal(missing.result, null);
+    assert.equal(missing.memberEvaluations[1].status, 'needs_facts');
+    assert.ok(missing.requiredFacts.includes('members.student.m.countable_months_in_window'));
+    assert.ok(!missing.requiredFacts.includes('all_members_abawd_eligible'));
+    assert.equal(missing.memberEvaluations[0].rules.every(({ status }) => status === 'resolved'), true);
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
 test('runtime contract: typed { value, unit, period } facts succeed when matching and fail closed on unit or period conflict', () => {
   const sampleRule = {
     format: 'rule-record/1',

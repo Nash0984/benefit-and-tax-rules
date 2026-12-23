@@ -8,7 +8,7 @@
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RosterError, RuleBook, RuleError, SOCIAL_SECURITY_FEED_RULE_IDS, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
-import { describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from '../rule-lookup/program-decisions.js';
+import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
@@ -91,7 +91,8 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
   };
   const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
   const book = async (commit, id) => {
-    const rules = (await store.closure(commit, { roots: [id, ...SOCIAL_SECURITY_FEED_RULE_IDS] })).map((r) => JSON.parse(r.text));
+    const additionalRoots = id === CALIFORNIA_SNAP_DECISION_RULE_ID ? CALIFORNIA_SNAP_MEMBER_RULE_IDS : [];
+    const rules = (await store.closure(commit, { roots: [id, ...additionalRoots, ...SOCIAL_SECURITY_FEED_RULE_IDS] })).map((r) => JSON.parse(r.text));
     if (!rules.some((r) => r.id === id)) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${id}.`);
     return new RuleBook(rules);
   };

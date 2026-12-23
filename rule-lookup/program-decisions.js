@@ -1,8 +1,15 @@
-import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
+import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity, factsForMember } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
 const UNSUPPORTED_LIMITATION = 'No program decision rule is registered for this program and jurisdiction.';
+export const CALIFORNIA_SNAP_DECISION_RULE_ID = 'fr-ca-snap-calfresh-financial-abawd-eligibility';
+export const CALIFORNIA_SNAP_MEMBER_CHECKS = Object.freeze([
+  { fact: 'all_members_abawd_eligible', ruleId: 'snap.elig.member.abawd-ok' },
+  { fact: 'all_members_general_work_eligible', ruleId: 'snap.elig.member.work-requirements-ok' },
+  { fact: 'all_members_student_eligible', ruleId: 'snap.elig.member.student-ok' },
+]);
+export const CALIFORNIA_SNAP_MEMBER_RULE_IDS = Object.freeze(CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ ruleId }) => ruleId));
 
 function pairKey(program, jurisdiction) {
   return `${program}\u0000${jurisdiction}`;
@@ -145,6 +152,81 @@ function traceLegalSources(trace) {
   return sources;
 }
 
+function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
+  const memberEvaluations = unit.memberIds.map((memberId) => {
+    const { facts: rawFacts } = factsForMember(derived, memberId);
+    const rules = CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ ruleId }) => {
+      const memberFacts = {};
+      const ruleIds = reachableRules(book, ruleId);
+      const memberFactNames = new Set(ruleIds.flatMap((id) => book.rule(id).inputs ?? [])
+        .map(({ fact }) => fact)
+        .filter((fact) => fact.startsWith('m.')));
+      for (const fact of memberFactNames) {
+        const unprefixed = fact.slice(2);
+        if (Object.hasOwn(rawFacts, fact)) memberFacts[fact] = rawFacts[fact];
+        else if (Object.hasOwn(rawFacts, unprefixed)) memberFacts[fact] = rawFacts[unprefixed];
+      }
+      let requiredFacts;
+      try {
+        requiredFacts = book.missingFacts(ruleId, memberFacts, on);
+      } catch (error) {
+        if (error instanceof RuleError) {
+          if (error.code === 'no_version_in_force' || error.code === 'ambiguous_version') {
+            throw new ServiceError(404, error.code, error.message);
+          }
+          throw new ServiceError(422, 'rule_refused', error.message);
+        }
+        throw error;
+      }
+      if (requiredFacts.length) {
+        return {
+          ruleId,
+          status: 'needs_facts',
+          value: null,
+          requiredFacts,
+          trace: [],
+          legalSources: possibleLegalSources(book, ruleId, on),
+        };
+      }
+      try {
+        const evaluated = book.trace(ruleId, memberFacts, on);
+        return {
+          ruleId,
+          status: 'resolved',
+          value: evaluated.value,
+          requiredFacts: [],
+          trace: evaluated.trace,
+          legalSources: traceLegalSources(evaluated.trace),
+        };
+      } catch (error) {
+        if (error instanceof RuleError) {
+          throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
+        }
+        throw error;
+      }
+    });
+    const requiredFacts = rules.flatMap((result) => result.requiredFacts);
+    return {
+      memberId,
+      status: requiredFacts.length ? 'needs_facts' : 'resolved',
+      requiredFacts,
+      rules,
+    };
+  });
+
+  const aggregateFacts = {};
+  for (const { fact, ruleId } of CALIFORNIA_SNAP_MEMBER_CHECKS) {
+    const results = memberEvaluations.map((member) => member.rules.find((result) => result.ruleId === ruleId));
+    if (results.every((result) => result.status === 'resolved')) {
+      aggregateFacts[fact] = results.every((result) => result.value === true);
+    }
+  }
+
+  const requiredFacts = memberEvaluations.flatMap((member) => member.requiredFacts.map((fact) => `members.${member.memberId}.${fact}`));
+  const legalSources = memberEvaluations.flatMap((member) => member.rules.flatMap((result) => result.legalSources));
+  return { memberEvaluations, aggregateFacts, requiredFacts, legalSources };
+}
+
 /** Shared HTTP, MCP, and Worker decision response contract. */
 export function evaluateProgramDecision({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, catalogs, decisionIndex, book, release }) {
   const description = describeProgramDecision({ program, jurisdiction, programs: catalogs.programs, jurisdictions: catalogs.jurisdictions, decisionIndex });
@@ -183,11 +265,18 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
   const entity = rootRule.entity ?? 'household';
   let effectiveFacts = facts;
   let derivedUnit = null;
+  let memberEvaluation = null;
   if (derived) {
     try {
       const scoped = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts, book, day: evaluatedOn });
       effectiveFacts = scoped.facts;
       derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
+      if (program === 'snap' && description.jurisdiction === 'CA' && ruleId === CALIFORNIA_SNAP_DECISION_RULE_ID) {
+        memberEvaluation = evaluateCaliforniaSnapMembers({ derived, unit: scoped.unit, book, on: evaluatedOn });
+        effectiveFacts = { ...effectiveFacts };
+        for (const { fact } of CALIFORNIA_SNAP_MEMBER_CHECKS) delete effectiveFacts[fact];
+        Object.assign(effectiveFacts, memberEvaluation.aggregateFacts);
+      }
     } catch (error) {
       if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
       throw error;
@@ -225,6 +314,21 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
   } else {
     legalSources = possibleLegalSources(book, ruleId, evaluatedOn);
   }
+  if (memberEvaluation) {
+    const memberFactNames = new Set(CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ fact }) => fact));
+    requiredFacts = [...new Set([
+      ...requiredFacts.filter((fact) => !memberFactNames.has(fact)),
+      ...memberEvaluation.requiredFacts,
+    ])].sort((a, b) => a.localeCompare(b));
+    const seenSources = new Set(legalSources.map((source) => `${source.ruleId}\u0000${source.citation}\u0000${source.url ?? ''}`));
+    for (const source of memberEvaluation.legalSources) {
+      const key = `${source.ruleId}\u0000${source.citation}\u0000${source.url ?? ''}`;
+      if (!seenSources.has(key)) {
+        seenSources.add(key);
+        legalSources.push(source);
+      }
+    }
+  }
 
   return {
     ...description,
@@ -240,6 +344,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     trace,
     legalSources,
     ...(derived ? { derivedUnit, derivedUnits: derived.units, unitTrace: derived.trace } : {}),
+    ...(memberEvaluation ? { memberEvaluations: memberEvaluation.memberEvaluations } : {}),
     notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
   };
 }
@@ -253,6 +358,7 @@ export function summarizeRosterDecision(res) {
     entity: res.entity ?? null,
     status: res.status,
     derivedUnit: res.derivedUnit ?? null,
+    ...(res.memberEvaluations ? { memberEvaluations: res.memberEvaluations } : {}),
     result: res.result,
     requiredFacts: res.requiredFacts,
     legalSources: res.legalSources,

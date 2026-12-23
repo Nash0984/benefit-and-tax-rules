@@ -87,7 +87,7 @@ export function buildOpenApiDocument({
       '/v1/decisions/{program}/{jurisdiction}/evaluate': {
         post: {
           tags: ['Rules'], summary: 'Run the registered decision rule for a program and jurisdiction', operationId: 'evaluateProgramDecision',
-          description: 'Uses the platform-registered rule, reports partial or unsupported coverage and required facts, and never represents the result as an official agency determination.',
+          description: 'Uses the platform-registered rule, reports partial or unsupported coverage and required facts, and never represents the result as an official agency determination. For California SNAP, supplying a roster evaluates each selected SNAP-unit member with the active ABAWD, general work, and student rules; unresolved member facts are returned by member.',
           parameters: [PROGRAM_ID, JURISDICTION_ID],
           requestBody: { required: false, content: { 'application/json': { schema: ref('ProgramDecisionRequest') } } },
           responses: { 200: json(ref('ProgramDecisionResult'), 'The decision result, required facts, trace, legal sources, and coverage limits.'), ...errors(400, 404, 413, 415, 422) },
@@ -339,7 +339,7 @@ export function buildOpenApiDocument({
           limitations: { type: 'array', items: { type: 'string' }, description: 'Coverage limits for partial rules; empty when unsupported.' } } },
         ProgramDecisionRequest: { type: 'object', properties: {
           facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
-          roster: { type: 'object', description: 'Optional person-level household roster used to derive entity-scoped assistance units.' },
+          roster: { type: 'object', description: 'Optional person-level household roster used to derive entity-scoped assistance units. For California SNAP, each member may include a facts object with that member’s m.* rule facts.' },
           unitId: { type: 'string' },
           memberId: { type: 'string' },
           on: { type: 'string', format: 'date' } } },
@@ -352,6 +352,34 @@ export function buildOpenApiDocument({
           effectiveDate: { type: ['string', 'null'], format: 'date' }, coverage: { type: 'string', enum: ['partial', 'unsupported'] },
           result: { type: ['object', 'null'], properties: { value: { type: ['number', 'boolean', 'string', 'object'] }, unit: { type: 'string' }, period: { type: 'string' } } },
           requiredFacts: { type: 'array', items: { type: 'string' } }, trace: { type: 'array', items: { type: 'object' } },
+          memberEvaluations: {
+            type: 'array',
+            description: 'Present for roster-based California SNAP decisions; one entry per member in the selected SNAP unit, with the three member-rule outcomes and missing facts.',
+            items: {
+              type: 'object',
+              required: ['memberId', 'status', 'requiredFacts', 'rules'],
+              properties: {
+                memberId: { type: 'string' },
+                status: { type: 'string', enum: ['resolved', 'needs_facts'] },
+                requiredFacts: { type: 'array', items: { type: 'string' } },
+                rules: {
+                  type: 'array',
+                  items: {
+                    type: 'object',
+                    required: ['ruleId', 'status', 'value', 'requiredFacts', 'trace'],
+                    properties: {
+                      ruleId: { type: 'string' },
+                      status: { type: 'string', enum: ['resolved', 'needs_facts'] },
+                      value: { type: ['boolean', 'null'] },
+                      requiredFacts: { type: 'array', items: { type: 'string' } },
+                      trace: { type: 'array', items: { type: 'object' } },
+                      legalSources: { type: 'array', items: { type: 'object' } },
+                    },
+                  },
+                },
+              },
+            },
+          },
           legalSources: { type: 'array', items: { type: 'object', required: ['ruleId', 'title', 'citation', 'url', 'role', 'effectiveFrom', 'effectiveTo'], properties: {
             ruleId: { type: 'string' }, title: { type: 'string' }, citation: { type: 'string' }, url: { type: ['string', 'null'] }, role: { type: 'string' },
             effectiveFrom: { type: 'string', format: 'date' }, effectiveTo: { type: ['string', 'null'], format: 'date' } } } },
