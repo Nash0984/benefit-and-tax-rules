@@ -2,7 +2,7 @@ modules = ["python-3.12", "web", "nodejs-26"]
 
 [nix]
 channel = "stable-25_05"
-packages = ["chromium", "glib", "nspr", "nss", "atk", "at-spi2-core", "cups", "dbus", "libdrm", "libxkbcommon", "mesa", "alsa-lib", "xorg.libX11", "xorg.libXcomposite", "xorg.libXdamage", "xorg.libXext", "xorg.libXfixes", "xorg.libXrandr", "xorg.libxcb", "cmake", "gmp"]
+packages = ["alsa-lib", "at-spi2-core", "atk", "chromium", "cmake", "cups", "dbus", "glib", "gmp", "libdrm", "libxkbcommon", "mesa", "nspr", "nss", "xorg.libX11", "xorg.libXcomposite", "xorg.libXdamage", "xorg.libXext", "xorg.libXfixes", "xorg.libXrandr", "xorg.libxcb"]
 
 [agent]
 expertMode = true
