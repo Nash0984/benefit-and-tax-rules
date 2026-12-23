@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1504,
+  "count": 1506,
   "facts": [
     {
       "id": "a_allot",
@@ -5177,6 +5177,14 @@
       "ruleCount": 1
     },
     {
+      "id": "medicaid_coverage_group",
+      "unit": "code",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "medicaid_dc_adult_eligible",
       "unit": "bool",
       "programs": [
@@ -5807,6 +5815,14 @@
         "medicaid"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "medicaid_selected_group_fits",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "medicaid_ssi_eligible",

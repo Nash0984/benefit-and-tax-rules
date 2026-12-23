@@ -28,9 +28,9 @@
     {
       "program": "medicaid",
       "jurisdiction": "CA",
-      "ruleId": "ontology.ca-medicaid-work-req-4001",
+      "ruleId": "medicaid.magi-coverage-group-work-screen.ca",
       "limitations": [
-        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medi-Cal eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, continuous eligibility, or whether adverse action is permitted."
+        "Partial MAGI screen for the explicitly selected adult expansion, infant, child age-band, pregnant, or parent/caretaker group. The caller must supply the group-fit result and facts needed for the MAGI calculation; the supplied percentage must match the state's recorded group standard. This screen does not decide which group a person fits or cover non-MAGI groups, CHIP, residency, immigration/citizenship, or all other eligibility conditions. CMS's listed California thresholds are as of December 1, 2023; its CHIP limits have age and county variations and are outside this Medicaid screen. From January 1, 2027, community engagement is checked only for adult_expansion; the California exemption fact must be established. A pass is not a Medi-Cal eligibility decision or permission to deny coverage; DHCS reported its hold-harmless request, but no CMS approval was verified."
       ]
     },
     {
@@ -76,9 +76,9 @@
     {
       "program": "medicaid",
       "jurisdiction": "PA",
-      "ruleId": "ontology.pa-medicaid-work-req-4001",
+      "ruleId": "medicaid.magi-coverage-group-work-screen.pa",
       "limitations": [
-        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medical Assistance eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, continuous eligibility, or whether adverse action is permitted."
+        "Partial MAGI screen for the explicitly selected adult expansion, infant, child age-band, pregnant, or parent/caretaker group. The caller must supply the group-fit result and facts needed for the MAGI calculation; the supplied percentage must match the state's recorded group standard. This screen does not decide which group a person fits or cover non-MAGI groups, CHIP, residency, immigration/citizenship, or all other eligibility conditions. CMS's listed Pennsylvania thresholds are as of December 1, 2023. From January 1, 2027, community engagement is checked only for adult_expansion; the Pennsylvania exemption fact must be established. A pass is not a Medical Assistance eligibility decision or permission to deny coverage; Pennsylvania reports a hold-harmless period through June 30, 2027."
       ]
     },
     {
@@ -92,9 +92,9 @@
     {
       "program": "medicaid",
       "jurisdiction": "VA",
-      "ruleId": "ontology.va-medicaid-work-req-4001",
+      "ruleId": "medicaid.magi-coverage-group-work-screen.va",
       "limitations": [
-        "Community-engagement requirement only for the dates and population covered by the rule. This is not a general Medicaid eligibility decision and does not establish all federal exclusions, state exemptions, coverage groups, income, residency, citizenship, verification, or whether adverse action is permitted."
+        "Partial MAGI screen for the explicitly selected adult expansion, infant, child age-band, pregnant, or parent/caretaker group. The caller must supply the group-fit result and facts needed for the MAGI calculation; the supplied percentage must match the state's recorded group standard. This screen does not decide which group a person fits or cover non-MAGI groups, CHIP, residency, immigration/citizenship, or all other eligibility conditions. CMS's listed Virginia thresholds are as of December 1, 2023; its parent/caretaker figure is a dollar amount converted by CMS. From January 1, 2027, community engagement is checked only for adult_expansion; the Virginia exemption fact must be established. A pass is not a Medicaid eligibility decision."
       ]
     },
     {

@@ -65,15 +65,15 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
   });
   for (const [program, jurisdiction, ruleId] of [
     ['medicaid', 'AK', 'ontology.ak-medicaid-work-req-4001'],
-    ['medicaid', 'CA', 'ontology.ca-medicaid-work-req-4001'],
+    ['medicaid', 'CA', 'medicaid.magi-coverage-group-work-screen.ca'],
     ['medicaid', 'DC', 'ontology.dc-medicaid-work-req-4001'],
     ['medicaid', 'IN', 'ontology.in-medicaid-work-req-4001'],
     ['medicaid', 'MD', 'ontology.md-medicaid-work-req-4001'],
     ['medicaid', 'MI', 'ontology.mi-medicaid-work-req-4001'],
     ['medicaid', 'NM', 'ontology.nm-medicaid-work-req-4001'],
-    ['medicaid', 'PA', 'ontology.pa-medicaid-work-req-4001'],
+    ['medicaid', 'PA', 'medicaid.magi-coverage-group-work-screen.pa'],
     ['medicaid', 'UT', 'ontology.ut-medicaid-work-req-4001'],
-    ['medicaid', 'VA', 'ontology.va-medicaid-work-req-4001'],
+    ['medicaid', 'VA', 'medicaid.magi-coverage-group-work-screen.va'],
     ['liheap', 'AZ', 'fr-az-liheap-30-day-income-limit'],
     ['liheap', 'PA', 'fr-pa-liheap-income-60smi'],
     ['snap', 'CA', 'fr-ca-snap-bbce-200fpl'],
@@ -83,6 +83,76 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).ruleId, 'fr-ca-snap-bbce-200fpl');
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'nyc' }).jurisdiction, 'NYC');
   assert.throws(() => service.getProgramDecision({ program: 'snap', jurisdiction: 'Atlantis' }), { status: 404, code: 'unknown_jurisdiction' });
+});
+
+test('Medicaid state screens keep group, income, and exemption facts unresolved until provided', () => {
+  const expected = {
+    CA: 'medicaid.magi-coverage-group-work-screen.ca',
+    PA: 'medicaid.magi-coverage-group-work-screen.pa',
+    VA: 'medicaid.magi-coverage-group-work-screen.va',
+  };
+  for (const [jurisdiction, ruleId] of Object.entries(expected)) {
+    assert.throws(
+      () => service.evaluateRule({ id: ruleId, on: '2026-01-12' }),
+      /has no version in force on 2026-01-12/u,
+      `${jurisdiction}: the screen does not predate its guideline data`,
+    );
+    const unresolved = service.evaluateProgramDecision({ program: 'medicaid', jurisdiction, on: '2027-01-01' });
+    assert.equal(unresolved.status, 'needs_facts');
+    assert.equal(unresolved.result, null);
+    for (const fact of [
+      'medicaid_coverage_group',
+      'medicaid_selected_group_fits',
+      'income_standard_percent_fpl',
+      'group_has_highest_income_standard',
+      'medicaid_' + jurisdiction.toLowerCase() + '_work_req_exempt',
+    ]) {
+      assert.ok(unresolved.requiredFacts.includes(fact), `${jurisdiction}: reports missing ${fact}`);
+    }
+  }
+
+  const children = service.evaluateProgramDecision({
+    program: 'medicaid',
+    jurisdiction: 'PA',
+    on: '2027-01-01',
+    facts: {
+      medicaid_coverage_group: 'children_1_to_5',
+      medicaid_selected_group_fits: true,
+      group_has_highest_income_standard: true,
+      income_standard_percent_fpl: 157,
+      household_size: 2,
+      magi_income: 0,
+      x_is_pregnant: false,
+      x_children_expected_to_deliver: 0,
+      lives_in_alaska: false,
+      lives_in_hawaii: false,
+    },
+  });
+  assert.equal(children.status, 'resolved');
+  assert.equal(children.result.value, true);
+  assert.ok(!children.trace.some((entry) => entry.id === 'ontology.pa-medicaid-work-req-4001'),
+    'a non-expansion MAGI group must not evaluate the adult community-engagement rule');
+
+  const wrongThreshold = service.evaluateProgramDecision({
+    program: 'medicaid',
+    jurisdiction: 'PA',
+    on: '2027-01-01',
+    facts: {
+      medicaid_coverage_group: 'children_6_to_18',
+      medicaid_selected_group_fits: true,
+      group_has_highest_income_standard: true,
+      income_standard_percent_fpl: 157,
+      household_size: 2,
+      magi_income: 0,
+      x_is_pregnant: false,
+      x_children_expected_to_deliver: 0,
+      lives_in_alaska: false,
+      lives_in_hawaii: false,
+    },
+  });
+  assert.equal(wrongThreshold.status, 'resolved');
+  assert.equal(wrongThreshold.result.value, false,
+    'Pennsylvania uses its separately recorded 133% standard for children ages 6-18, not 157%');
 });
 
 test('program decisions: partial results carry missing facts, trace, release, sources, and explicit limits', () => {
