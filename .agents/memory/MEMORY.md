@@ -10,3 +10,4 @@
 - [Rules Jawn distribution patterns](rules-jawn-distribution-patterns.md) — do not require downstream apps to pin commits; compare established API, package, bundle, and staged-release models.
 - [Medicaid hold-harmless decisions](medicaid-hold-harmless-decisions.md) — track state elections and CMS mitigation-plan approval as separate facts.
 - [CMS good-faith exemptions](medicaid-good-faith-exemptions.md) — a CMS-approved good-faith exemption delays the requirement itself; do not model it as hold-harmless protection.
+- [Rule-verification jurisdiction scope](rule-verification-jurisdiction-scope.md) — use the pinned jurisdiction graph to admit ancestor and in-area local rules; do not infer scope from code prefixes.
