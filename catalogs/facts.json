@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1506,
+  "count": 1509,
   "facts": [
     {
       "id": "a_allot",
@@ -295,6 +295,30 @@
       "unit": "bool",
       "programs": [
         "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "all_members_abawd_eligible",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "all_members_general_work_eligible",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "all_members_student_eligible",
+      "unit": "bool",
+      "programs": [
+        "snap"
       ],
       "ruleCount": 1
     },

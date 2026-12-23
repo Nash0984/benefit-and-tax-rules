@@ -380,9 +380,9 @@
     {
       "program": "snap",
       "jurisdiction": "CA",
-      "ruleId": "fr-ca-snap-bbce-200fpl",
+      "ruleId": "fr-ca-snap-calfresh-financial-abawd-eligibility",
       "limitations": [
-        "California CalFresh BBCE gross-income screen only, using a supplied monthly poverty guideline and the 200% threshold. Does not determine household composition, countable income, deductions, net-income test, resource treatment, categorical eligibility, work rules, immigration status, or other federal and state requirements."
+        "Partial financial and member-work screen for October 1, 2026 through September 30, 2027. It composes California's 200% FPL BBCE rule, the federal SNAP financial worksheet and deductions, a selected California utility allowance, and BBCE resource treatment. The calling app must provide consistent facts and aggregate the existing ABAWD, general-work, and student rule results for every member; it must separately account for applicable county ABAWD waivers. The general-work rule does not model every regulatory exemption. The screen does not determine household composition, citizenship or immigration status, residency, application verification, or all individual exclusions; the agency decides eligibility."
       ]
     },
     {

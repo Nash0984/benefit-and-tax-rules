@@ -111,7 +111,7 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.ok(catalog.body.some((entry) => entry.program === 'snap'
       && entry.jurisdiction === 'CA'
       && entry.status === 'partial'
-      && entry.ruleId === 'fr-ca-snap-bbce-200fpl'));
+      && entry.ruleId === 'fr-ca-snap-calfresh-financial-abawd-eligibility'));
 
     const metadata = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('uNiTeD sTaTeS')}`));
     assert.equal(metadata.body.jurisdiction, 'US');

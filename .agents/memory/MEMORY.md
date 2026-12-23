@@ -11,3 +11,4 @@
 - [Medicaid hold-harmless decisions](medicaid-hold-harmless-decisions.md) — track state elections and CMS mitigation-plan approval as separate facts.
 - [CMS good-faith exemptions](medicaid-good-faith-exemptions.md) — a CMS-approved good-faith exemption delays the requirement itself; do not model it as hold-harmless protection.
 - [Rule-verification jurisdiction scope](rule-verification-jurisdiction-scope.md) — use the pinned jurisdiction graph to admit ancestor and in-area local rules; do not infer scope from code prefixes.
+- [California ABAWD rule direction](california-abawd-rule-direction.md) — distinguish ABAWD obligation signals from member-level pass/fail outcomes before composing a CalFresh decision.

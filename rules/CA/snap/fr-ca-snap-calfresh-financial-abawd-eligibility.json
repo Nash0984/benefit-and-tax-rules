@@ -1,0 +1,288 @@
+{
+  "format": "rule-record/1",
+  "id": "fr-ca-snap-calfresh-financial-abawd-eligibility",
+  "title": "California CalFresh financial and work eligibility screen",
+  "statement": "California CalFresh financial and work eligibility screen",
+  "program": "snap",
+  "jurisdiction": "CA",
+  "kind": "gate",
+  "entity": "snap_unit",
+  "unit": "bool",
+  "period": "none",
+  "inputs": [
+    { "fact": "all_members_abawd_eligible", "unit": "bool" },
+    { "fact": "all_members_general_work_eligible", "unit": "bool" },
+    { "fact": "all_members_student_eligible", "unit": "bool" },
+    { "fact": "bbce_eligible", "unit": "bool" },
+    { "fact": "cat", "unit": "bool" },
+    { "fact": "child", "unit": "cents" },
+    { "fact": "depcare", "unit": "cents" },
+    { "fact": "ed", "unit": "bool" },
+    { "fact": "earned", "unit": "cents" },
+    { "fact": "federal_poverty_level", "unit": "cents" },
+    { "fact": "gross_monthly_income", "unit": "cents" },
+    { "fact": "hh", "unit": "count" },
+    { "fact": "homeless", "unit": "bool" },
+    { "fact": "homeless_actual", "unit": "bool" },
+    { "fact": "jurisdiction_code", "unit": "code" },
+    { "fact": "lives_in_nassau_or_suffolk", "unit": "bool" },
+    { "fact": "medical", "unit": "cents" },
+    { "fact": "rent", "unit": "cents" },
+    { "fact": "snap_ca_asset_exempt", "unit": "bool" },
+    { "fact": "snap_utility_allowance_kind", "unit": "code" },
+    { "fact": "unearned", "unit": "cents" },
+    { "fact": "util", "unit": "cents" },
+    { "fact": "alaska_utility_area", "unit": "code" }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01",
+        "to": "2027-09-30"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "and",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                { "fact": "gross_monthly_income" },
+                {
+                  "op": "add",
+                  "args": [
+                    { "fact": "earned" },
+                    { "fact": "unearned" }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                { "fact": "cat" },
+                { "ref": "fr-ca-snap-bbce-200fpl" }
+              ]
+            },
+            {
+              "op": "eq",
+              "args": [
+                { "fact": "bbce_eligible" },
+                { "fact": "cat" }
+              ]
+            },
+            { "ref": "ontology.ca-snap-no-asset-test" },
+            {
+              "op": "eq",
+              "args": [
+                { "fact": "util" },
+                { "ref": "snap.standard-utility-allowance" }
+              ]
+            },
+            { "ref": "snap.eligible" },
+            { "fact": "all_members_abawd_eligible" },
+            { "fact": "all_members_general_work_eligible" },
+            { "fact": "all_members_student_eligible" }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "MPP Sec. 63-402.212; 7 CFR 273.2(j); CDSS ACL 20-119",
+          "role": "sets",
+          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
+        },
+        {
+          "citation": "7 CFR 273.9(d); 7 CFR 273.10",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9"
+        },
+        {
+          "citation": "7 U.S.C. 2015(o); 7 CFR 273.24",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2015"
+        },
+        {
+          "citation": "7 U.S.C. 2015(d)(1)-(2); 7 CFR 273.7",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.7"
+        },
+        {
+          "citation": "7 U.S.C. 2015(e); 7 CFR 273.5",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.5"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Composed from active, dated California and federal rule records in this rule library",
+        "verified_at": "2026-12-23"
+      },
+      "change": {
+        "by": "Rules Jawn",
+        "at": "2026-12-23",
+      "reason": "Compose the existing California BBCE, federal financial worksheet, California utility, resource-waiver, and member-level work-rule outputs for a bounded current decision."
+      },
+      "notes": "This is a partial rules-engine screen, not an agency determination. The California 200% FPL BBCE result is passed into the existing federal worksheet as its categorical-eligibility input, so the gross-income screen and worksheet use the same gross income and the regular gross/net limits are not incorrectly imposed on a categorically eligible household. The federal worksheet applies countable earned and unearned income, deductions, shelter costs, utility costs, and its benefit calculation. The selected California utility allowance must match the household's actual utility situation; this rule checks the published amount, not whether the selected allowance category applies. BBCE asset treatment is evaluated without imposing the ordinary federal resource limit. The three member-status inputs must be calculated for every person in the CalFresh unit using the active federal member rules: snap.elig.member.abawd-ok, snap.elig.member.work-requirements-ok, and snap.elig.member.student-ok. The general work rule does not include every regulatory exemption, and the ABAWD rule does not apply county waivers. California's statewide ABAWD waiver ended September 30, 2026; the caller must account for any applicable county waiver before supplying the member results. This root does not calculate those member results or determine household composition, citizenship or immigration status, state residency, application verification, or other individual-specific exclusions. Supplied facts are not independently verified. Supported only from October 1, 2026 through September 30, 2027, the California utility-allowance period represented by the referenced records."
+    }
+  ],
+  "tests": [
+        {
+          "name": "At exactly 200% FPL with a matching California heating allowance and passing member work results",
+          "on": "2026-12-12",
+          "facts": {
+            "all_members_abawd_eligible": true,
+            "all_members_general_work_eligible": true,
+            "all_members_student_eligible": true,
+            "alaska_utility_area": "central",
+            "bbce_eligible": true,
+            "cat": true,
+            "child": 0,
+            "depcare": 0,
+            "ed": false,
+            "earned": 200000,
+            "federal_poverty_level": 100000,
+            "gross_monthly_income": 200000,
+            "hh": 1,
+            "homeless": false,
+            "homeless_actual": false,
+            "jurisdiction_code": "CA",
+            "lives_in_nassau_or_suffolk": false,
+            "medical": 0,
+            "rent": 80000,
+            "snap_ca_asset_exempt": true,
+            "snap_utility_allowance_kind": "heating-and-cooling",
+            "unearned": 0,
+            "util": 68600
+          },
+          "expect": true
+        },
+        {
+          "name": "One cent above the California 200% FPL limit fails the BBCE screen",
+          "on": "2026-12-12",
+          "facts": {
+            "all_members_abawd_eligible": true,
+            "all_members_general_work_eligible": true,
+            "all_members_student_eligible": true,
+            "alaska_utility_area": "central",
+            "bbce_eligible": false,
+            "cat": false,
+            "child": 0,
+            "depcare": 0,
+            "ed": false,
+            "earned": 200001,
+            "federal_poverty_level": 100000,
+            "gross_monthly_income": 200001,
+            "hh": 1,
+            "homeless": false,
+            "homeless_actual": false,
+            "jurisdiction_code": "CA",
+            "lives_in_nassau_or_suffolk": false,
+            "medical": 0,
+            "rent": 80000,
+            "snap_ca_asset_exempt": false,
+            "snap_utility_allowance_kind": "heating-and-cooling",
+            "unearned": 0,
+            "util": 68600
+          },
+          "expect": false
+        },
+        {
+          "name": "A household fails when at least one member fails the ABAWD rule",
+          "on": "2026-12-12",
+          "facts": {
+            "all_members_abawd_eligible": false,
+            "all_members_general_work_eligible": true,
+            "all_members_student_eligible": true,
+            "alaska_utility_area": "central",
+            "bbce_eligible": true,
+            "cat": true,
+            "child": 0,
+            "depcare": 0,
+            "ed": false,
+            "earned": 200000,
+            "federal_poverty_level": 100000,
+            "gross_monthly_income": 200000,
+            "hh": 1,
+            "homeless": false,
+            "homeless_actual": false,
+            "jurisdiction_code": "CA",
+            "lives_in_nassau_or_suffolk": false,
+            "medical": 0,
+            "rent": 80000,
+            "snap_ca_asset_exempt": true,
+            "snap_utility_allowance_kind": "heating-and-cooling",
+            "unearned": 0,
+            "util": 68600
+          },
+          "expect": false
+        },
+        {
+          "name": "Every member passes the verified ABAWD, general work, and student checks",
+          "on": "2026-12-12",
+          "facts": {
+            "all_members_abawd_eligible": true,
+            "all_members_general_work_eligible": true,
+            "all_members_student_eligible": true,
+            "alaska_utility_area": "central",
+            "bbce_eligible": true,
+            "cat": true,
+            "child": 0,
+            "depcare": 0,
+            "ed": false,
+            "earned": 200000,
+            "federal_poverty_level": 100000,
+            "gross_monthly_income": 200000,
+            "hh": 1,
+            "homeless": false,
+            "homeless_actual": false,
+            "jurisdiction_code": "CA",
+            "lives_in_nassau_or_suffolk": false,
+            "medical": 0,
+            "rent": 80000,
+            "snap_ca_asset_exempt": true,
+            "snap_utility_allowance_kind": "heating-and-cooling",
+            "unearned": 0,
+            "util": 68600
+          },
+          "expect": true
+        },
+        {
+          "name": "A utility amount different from the published California standard fails closed",
+          "on": "2026-12-12",
+          "facts": {
+            "all_members_abawd_eligible": true,
+            "all_members_general_work_eligible": true,
+            "all_members_student_eligible": true,
+            "alaska_utility_area": "central",
+            "bbce_eligible": true,
+            "cat": true,
+            "child": 0,
+            "depcare": 0,
+            "ed": false,
+            "earned": 200000,
+            "federal_poverty_level": 100000,
+            "gross_monthly_income": 200000,
+            "hh": 1,
+            "homeless": false,
+            "homeless_actual": false,
+            "jurisdiction_code": "CA",
+            "lives_in_nassau_or_suffolk": false,
+            "medical": 0,
+            "rent": 80000,
+            "snap_ca_asset_exempt": true,
+            "snap_utility_allowance_kind": "heating-and-cooling",
+            "unearned": 0,
+            "util": 68601
+          },
+          "expect": false
+        }
+  ],
+  "origin": [
+    {
+      "repository": "Rules Jawn",
+      "path": "rules/CA/snap/fr-ca-snap-calfresh-financial-abawd-eligibility.json",
+      "locator": "composed from cited active rule records"
+    }
+  ]
+}

@@ -76,11 +76,11 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
     ['medicaid', 'VA', 'medicaid.magi-coverage-group-work-screen.va'],
     ['liheap', 'AZ', 'fr-az-liheap-30-day-income-limit'],
     ['liheap', 'PA', 'fr-pa-liheap-income-60smi'],
-    ['snap', 'CA', 'fr-ca-snap-bbce-200fpl'],
+    ['snap', 'CA', 'fr-ca-snap-calfresh-financial-abawd-eligibility'],
   ]) {
     assert.equal(service.getProgramDecision({ program, jurisdiction }).ruleId, ruleId, `${program}/${jurisdiction} is wired to its cited state rule`);
   }
-  assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).ruleId, 'fr-ca-snap-bbce-200fpl');
+  assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).ruleId, 'fr-ca-snap-calfresh-financial-abawd-eligibility');
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'nyc' }).jurisdiction, 'NYC');
   assert.throws(() => service.getProgramDecision({ program: 'snap', jurisdiction: 'Atlantis' }), { status: 404, code: 'unknown_jurisdiction' });
 });
@@ -212,6 +212,81 @@ test('program decisions: every registered root has cited active versions and pas
       assert.equal(answer.trace.at(-1).id, rule.id);
       assert.ok(answer.legalSources.length, `${rule.id}: trace must include legal sources`);
     }
+  }
+});
+
+test('CalFresh member ABAWD results honor the 80-hour and three-month boundaries', () => {
+  const day = '2026-12-12';
+  const memberFacts = {
+    'm.age': 30,
+    'm.california_indian': false,
+    'm.exempt_under_general_work_rules': false,
+    'm.indian_or_urban_indian': false,
+    'm.medically_certified_unfit': false,
+    'm.pregnant': false,
+    'm.responsible_for_dependent_child': false,
+    'm.youngest_dependent_child_age': 18,
+    'm.countable_months_in_window': 3,
+  };
+  const workRule = (hours) => service.evaluateRule({
+    id: 'snap.abawd.work-requirement-met',
+    on: day,
+    facts: { abawd_combined_work_and_program_hours_month: hours, abawd_complying_with_workfare: false },
+  }).value;
+  const memberRule = (months, meetsWorkRequirement) => service.evaluateRule({
+    id: 'snap.elig.member.abawd-ok',
+    on: day,
+    facts: {
+      ...memberFacts,
+      'm.countable_months_in_window': months,
+      'm.meets_abawd_work_or_program': meetsWorkRequirement,
+    },
+  }).value;
+
+  assert.equal(workRule(79), false);
+  assert.equal(workRule(80), true);
+  assert.equal(memberRule(2, false), true);
+  assert.equal(memberRule(3, false), false);
+  assert.equal(memberRule(3, workRule(80)), true);
+});
+
+test('CalFresh decision lists its required member facts, active authorities, and supported dates', () => {
+  const answer = service.evaluateProgramDecision({
+    program: 'snap',
+    jurisdiction: 'CA',
+    on: '2026-12-12',
+  });
+  assert.equal(answer.status, 'needs_facts');
+  assert.equal(answer.effectiveDate, '2026-10-01');
+  for (const fact of [
+    'all_members_abawd_eligible',
+    'all_members_general_work_eligible',
+    'all_members_student_eligible',
+    'federal_poverty_level',
+    'gross_monthly_income',
+    'snap_ca_asset_exempt',
+    'snap_utility_allowance_kind',
+    'util',
+  ]) {
+    assert.ok(answer.requiredFacts.includes(fact), `${fact} is disclosed as required`);
+  }
+  for (const ruleId of [
+    'fr-ca-snap-bbce-200fpl',
+    'ontology.ca-snap-no-asset-test',
+    'snap.eligible',
+    'snap.standard-utility-allowance',
+  ]) {
+    assert.ok(answer.legalSources.some((source) => source.ruleId === ruleId), `${ruleId} is cited in the source trace`);
+  }
+  assert.ok(answer.legalSources.some((source) => source.ruleId === 'snap.standard-utility-allowance'
+    && source.effectiveFrom === '2026-10-01'
+    && source.effectiveTo === '2027-09-30'));
+  for (const on of ['2026-09-30', '2027-10-01']) {
+    assert.throws(
+      () => service.evaluateProgramDecision({ program: 'snap', jurisdiction: 'CA', on }),
+      { status: 404, code: 'no_version_in_force' },
+      `${on} is outside the verified California utility period`,
+    );
   }
 });
 
