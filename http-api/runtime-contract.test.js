@@ -634,6 +634,7 @@ test('runtime contract: CalFresh evaluates every selected member identically and
   };
   const memberFacts = (overrides = {}) => ({
     'm.countable_months_in_window': 0,
+    'm.county_abawd_waived': false,
     'm.meets_abawd_work_or_program': false,
     'm.california_indian': false,
     'm.exempt_under_general_work_rules': false,
