@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1502,
+  "count": 1504,
   "facts": [
     {
       "id": "a_allot",
@@ -481,6 +481,22 @@
       "unit": "bool",
       "programs": [
         "title-iv-hea-student-aid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "az_liheap_30_day_gross_income",
+      "unit": "cents",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "az_liheap_eligible_household_size",
+      "unit": "count",
+      "programs": [
+        "liheap"
       ],
       "ruleCount": 1
     },

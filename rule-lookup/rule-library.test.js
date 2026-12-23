@@ -74,6 +74,7 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
     ['medicaid', 'PA', 'ontology.pa-medicaid-work-req-4001'],
     ['medicaid', 'UT', 'ontology.ut-medicaid-work-req-4001'],
     ['medicaid', 'VA', 'ontology.va-medicaid-work-req-4001'],
+    ['liheap', 'AZ', 'fr-az-liheap-30-day-income-limit'],
     ['liheap', 'PA', 'fr-pa-liheap-income-60smi'],
     ['snap', 'CA', 'fr-ca-snap-bbce-200fpl'],
   ]) {
@@ -161,6 +162,7 @@ test('program decisions: state and multi-step roots expose missing facts and res
   for (const [program, jurisdiction, on] of [
     ['chip', 'AL', '2026-01-31'],
     ['chip', 'AL', '2027-01-01'],
+    ['liheap', 'AZ', '2027-07-01'],
     ['earned-income-tax-credit', 'PA', '2027-01-01'],
     ['national-school-lunch-program', 'US', '2026-06-30'],
     ['summer-ebt', 'US', '2026-06-30'],

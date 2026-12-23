@@ -355,6 +355,14 @@
     },
     {
       "program": "liheap",
+      "jurisdiction": "AZ",
+      "ruleId": "fr-az-liheap-30-day-income-limit",
+      "limitations": [
+        "Arizona 30-day gross-income limit screen for eligible household sizes 1–12 under the SFY 2027 limits. Income must be counted using Arizona DES LIHEAP policy, including its household-member and income exclusions. This does not determine categorical eligibility, crisis need, other application requirements, or a benefit amount; household sizes above 12 are not covered."
+      ]
+    },
+    {
+      "program": "liheap",
       "jurisdiction": "PA",
       "ruleId": "fr-pa-liheap-income-60smi",
       "limitations": [
