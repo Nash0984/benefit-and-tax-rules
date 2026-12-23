@@ -13,3 +13,4 @@
 - [Rule-verification jurisdiction scope](rule-verification-jurisdiction-scope.md) — use the pinned jurisdiction graph to admit ancestor and in-area local rules; do not infer scope from code prefixes.
 - [California ABAWD rule direction](california-abawd-rule-direction.md) — distinguish ABAWD obligation signals from member-level pass/fail outcomes before composing a CalFresh decision.
 - [Non-MAGI Medicaid routing](medicaid-non-magi-routing.md) — require verified group and applicable eligibility results; keep expansion-adult community engagement out of these pathways.
+- [Program citation links](program-citation-links.md) — only label an authority as supporting a result when its normalized citation or exact authority-and-section reference matches.
