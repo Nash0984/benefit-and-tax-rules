@@ -435,6 +435,187 @@ test('California county ABAWD waivers use the county and benefit-month date befo
     'three countable months still fail the member rule in an unwaived county');
 });
 
+test('SNAP general work exemptions cover every federal pathway and its boundaries', () => {
+  const baseline = {
+    'm.federal_minimum_wage_cents_per_hour': 725,
+    'm.age': 30,
+    'm.alaska_designated_area_subsistence_hours_weekly_average': 0,
+    'm.applied_for_unemployment_compensation': false,
+    'm.cares_for_dependent_child': false,
+    'm.cares_for_incapacitated_person': false,
+    'm.child_turned_6_during_current_certification_period': false,
+    'm.complying_with_title_iv_work_requirement': false,
+    'm.complying_with_unemployment_compensation_application_work_requirements': false,
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': false,
+    'm.has_employer_or_crew_chief_agreement_to_start_work_within_30_days': false,
+    'm.is_head_of_household': true,
+    'm.is_higher_education_student': false,
+    'm.meets_snap_higher_education_student_eligibility': false,
+    'm.migrant_or_seasonal_farm_worker': false,
+    'm.physically_mentally_fit': true,
+    'm.next_scheduled_recertification_occurred_after_age_birthday': false,
+    'm.next_scheduled_recertification_occurred_after_child_turns_6': false,
+    'm.receives_unemployment_compensation': false,
+    'm.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program': false,
+    'm.resides_in_designated_alaska_subsistence_area': false,
+    'm.subject_to_title_iv_work_requirement': false,
+    'm.turns_16_during_current_certification_period': false,
+    'm.turns_18_during_current_certification_period': false,
+    'm.on_normal_vacation_or_recess_from_half_time_school_or_training_program': false,
+    'm.employment_or_self_employment_weekly_earnings_cents': 0,
+    'm.employment_or_self_employment_hours_weekly': 0,
+    'm.youngest_dependent_child_in_member_care_age': 18,
+    'm.was_exempt_under_age_16_17_clause_before_turning_18': false,
+  };
+  const evaluate = (changes = {}) => service.evaluateRule({
+    id: 'snap.elig.member.work-exempt',
+    on: '2026-12-23',
+    facts: { ...baseline, ...changes },
+  }).value;
+
+  assert.equal(evaluate(), false, 'a working-age, fit person with no exemption does not pass');
+  assert.equal(evaluate({ 'm.age': 15 }), true, 'under 16 is exempt');
+  assert.equal(evaluate({
+    'm.age': 16,
+    'm.turns_16_during_current_certification_period': true,
+  }), true, 'a member who turns 16 stays exempt until the next scheduled recertification');
+  assert.equal(evaluate({
+    'm.age': 16,
+    'm.turns_16_during_current_certification_period': true,
+    'm.next_scheduled_recertification_occurred_after_age_birthday': true,
+  }), false, 'the age-16 exemption ends at the next scheduled recertification');
+  assert.equal(evaluate({ 'm.age': 16 }), false, 'a 16-year-old household head not in school is not exempt');
+  assert.equal(evaluate({ 'm.age': 16, 'm.is_head_of_household': false }), true, 'a 16-year-old who is not head is exempt');
+  assert.equal(evaluate({
+    'm.age': 17,
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': true,
+  }), true, 'a 17-year-old enrolled at least half-time is exempt');
+  assert.equal(evaluate({ 'm.age': 18, 'm.is_head_of_household': false }), false, 'the special minor exemption ends at 18');
+  assert.equal(evaluate({
+    'm.age': 18,
+    'm.turns_18_during_current_certification_period': true,
+    'm.was_exempt_under_age_16_17_clause_before_turning_18': true,
+  }), true, 'a formerly exempt 18-year-old stays exempt until the next scheduled recertification');
+  assert.equal(evaluate({
+    'm.age': 18,
+    'm.turns_18_during_current_certification_period': true,
+    'm.was_exempt_under_age_16_17_clause_before_turning_18': true,
+    'm.next_scheduled_recertification_occurred_after_age_birthday': true,
+  }), false, 'the age-18 exemption ends at the next scheduled recertification');
+  assert.equal(evaluate({
+    'm.age': 18,
+    'm.turns_18_during_current_certification_period': true,
+  }), false, 'the age-18 transition does not cover a member who was not exempt under the 16–17 clause');
+  assert.equal(evaluate({ 'm.age': 59 }), false, 'age 59 remains in the general work age range');
+  assert.equal(evaluate({ 'm.age': 60 }), true, 'age 60 is exempt');
+  assert.equal(evaluate({ 'm.physically_mentally_fit': false }), true, 'physical or mental unfitness is exempt');
+
+  assert.equal(evaluate({
+    'm.subject_to_title_iv_work_requirement': true,
+    'm.complying_with_title_iv_work_requirement': true,
+  }), true, 'both being subject to and complying with Title IV work requirements are necessary');
+  assert.equal(evaluate({
+    'm.subject_to_title_iv_work_requirement': false,
+    'm.complying_with_title_iv_work_requirement': true,
+  }), false, 'compliance alone does not satisfy the Title IV exemption');
+  assert.equal(evaluate({
+    'm.subject_to_title_iv_work_requirement': true,
+    'm.complying_with_title_iv_work_requirement': false,
+  }), false, 'failure to comply does not satisfy the Title IV exemption');
+
+  assert.equal(evaluate({
+    'm.cares_for_dependent_child': true,
+    'm.youngest_dependent_child_in_member_care_age': 5,
+  }), true, 'care of a dependent child under six is exempt');
+  assert.equal(evaluate({
+    'm.cares_for_dependent_child': true,
+    'm.youngest_dependent_child_in_member_care_age': 6,
+  }), false, 'a child on the sixth birthday does not satisfy the under-six test');
+  assert.equal(evaluate({
+    'm.cares_for_dependent_child': true,
+    'm.youngest_dependent_child_in_member_care_age': 6,
+    'm.child_turned_6_during_current_certification_period': true,
+  }), true, 'the caregiver exemption continues until the next recertification after the child turns six');
+  assert.equal(evaluate({
+    'm.cares_for_dependent_child': true,
+    'm.youngest_dependent_child_in_member_care_age': 6,
+    'm.child_turned_6_during_current_certification_period': true,
+    'm.next_scheduled_recertification_occurred_after_child_turns_6': true,
+  }), false, 'the caregiver exemption ends at the next scheduled recertification');
+  assert.equal(evaluate({ 'm.cares_for_incapacitated_person': true }), true, 'care of an incapacitated person is a separate exemption');
+
+  assert.equal(evaluate({ 'm.receives_unemployment_compensation': true }), true, 'receiving unemployment compensation is exempt');
+  assert.equal(evaluate({
+    'm.applied_for_unemployment_compensation': true,
+    'm.complying_with_unemployment_compensation_application_work_requirements': true,
+  }), true, 'a pending claim qualifies while its work requirements are met');
+  assert.equal(evaluate({
+    'm.applied_for_unemployment_compensation': true,
+    'm.complying_with_unemployment_compensation_application_work_requirements': false,
+  }), false, 'a pending claim without compliance is not exempt');
+  assert.equal(evaluate({
+    'm.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program': true,
+  }), true, 'regular treatment participation is exempt');
+
+  assert.equal(evaluate({ 'm.employment_or_self_employment_hours_weekly': 29 }), false, '29 weekly work hours are below the threshold');
+  assert.equal(evaluate({ 'm.employment_or_self_employment_hours_weekly': 30 }), true, '30 weekly work hours meet the threshold');
+  assert.equal(evaluate({ 'm.employment_or_self_employment_weekly_earnings_cents': 21749 }), false, 'one cent below 30 times the $7.25 federal minimum wage does not qualify');
+  assert.equal(evaluate({ 'm.employment_or_self_employment_weekly_earnings_cents': 21750 }), true, 'weekly earnings equal to 30 times the federal minimum wage qualify');
+  assert.equal(evaluate({
+    'm.migrant_or_seasonal_farm_worker': true,
+    'm.has_employer_or_crew_chief_agreement_to_start_work_within_30_days': true,
+  }), true, 'covered migrant and seasonal farm workers qualify when work starts within 30 days');
+  assert.equal(evaluate({
+    'm.migrant_or_seasonal_farm_worker': true,
+    'm.has_employer_or_crew_chief_agreement_to_start_work_within_30_days': false,
+  }), false, 'future farm work without an agreement to start within 30 days is not exempt');
+  assert.equal(evaluate({
+    'm.resides_in_designated_alaska_subsistence_area': true,
+    'm.alaska_designated_area_subsistence_hours_weekly_average': 29,
+  }), false, '29 average weekly subsistence hours do not qualify');
+  assert.equal(evaluate({
+    'm.resides_in_designated_alaska_subsistence_area': true,
+    'm.alaska_designated_area_subsistence_hours_weekly_average': 30,
+  }), true, '30 average weekly subsistence hours in a designated Alaska area qualify');
+  assert.equal(evaluate({
+    'm.alaska_designated_area_subsistence_hours_weekly_average': 30,
+  }), false, 'subsistence activity outside a designated Alaska area does not qualify');
+
+  assert.equal(evaluate({
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': true,
+  }), true, 'half-time enrollment in a recognized non-higher-education program qualifies');
+  assert.equal(evaluate({
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': true,
+    'm.is_higher_education_student': true,
+    'm.meets_snap_higher_education_student_eligibility': true,
+  }), true, 'higher-education students must also meet SNAP student eligibility');
+  assert.equal(evaluate({
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': true,
+    'm.is_higher_education_student': true,
+    'm.meets_snap_higher_education_student_eligibility': false,
+  }), false, 'higher-education enrollment alone is insufficient');
+  assert.equal(evaluate({
+    'm.on_normal_vacation_or_recess_from_half_time_school_or_training_program': true,
+  }), true, 'normal vacations and recesses preserve the student exemption');
+  assert.equal(evaluate({
+    'm.is_higher_education_student': true,
+    'm.meets_snap_higher_education_student_eligibility': true,
+  }), false, 'no half-time enrollment or normal recess means no student exemption');
+
+  assert.throws(
+    () => service.evaluateRule({ id: 'snap.elig.member.work-exempt', on: '2026-12-23', facts: {} }),
+    (error) => error.status === 422 && error.extra?.missingFacts?.includes('m.age'),
+    'missing exemption facts must fail closed',
+  );
+  assert.equal(service.getRule({ id: 'snap.elig.member.work-exempt', on: '2002-08-18' }).inForceVersion, null);
+  assert.equal(service.getRule({ id: 'snap.elig.member.work-exempt', on: '2002-08-19' }).inForceVersion, 0);
+  const citations = service.getRule({ id: 'snap.elig.member.work-exempt', on: '2026-12-23' }).rule.versions[0].legal_basis;
+  for (const subparagraph of ['i', 'ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii']) {
+    assert.ok(citations.some((source) => source.citation === `7 CFR 273.7(b)(1)(${subparagraph})`),
+      `the current rule cites exemption paragraph (${subparagraph})`);
+  }
+});
+
 test('CalFresh decision lists its required member facts, active authorities, and supported dates', () => {
   const answer = service.evaluateProgramDecision({
     program: 'snap',

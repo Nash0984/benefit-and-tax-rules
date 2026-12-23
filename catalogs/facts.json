@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1517,
+  "count": 1544,
   "facts": [
     {
       "id": "a_allot",
@@ -1978,6 +1978,14 @@
         "ssi"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "m.federal_minimum_wage_cents_per_hour",
+      "unit": "cents",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "federal_eitc",
@@ -4291,7 +4299,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "m.age_16_17_not_head_or_in_school",
@@ -4299,11 +4307,19 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 0
     },
     {
       "id": "m.age_59_on_application",
       "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.alaska_designated_area_subsistence_hours_weekly_average",
+      "unit": "count",
       "programs": [
         "snap"
       ],
@@ -4331,6 +4347,14 @@
       "programs": [
         "snap"
       ],
+      "ruleCount": 0
+    },
+    {
+      "id": "m.applied_for_unemployment_compensation",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
       "ruleCount": 1
     },
     {
@@ -4343,6 +4367,30 @@
     },
     {
       "id": "m.cares_for_child_under_6_or_incapacitated_person",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 0
+    },
+    {
+      "id": "m.cares_for_dependent_child",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.cares_for_incapacitated_person",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.child_turned_6_during_current_certification_period",
       "unit": "bool",
       "programs": [
         "snap"
@@ -4383,6 +4431,22 @@
     },
     {
       "id": "m.complying_with_tanf_or_ui_work_registration",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 0
+    },
+    {
+      "id": "m.complying_with_title_iv_work_requirement",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.complying_with_unemployment_compensation_application_work_requirements",
       "unit": "bool",
       "programs": [
         "snap"
@@ -4518,6 +4582,22 @@
       "ruleCount": 1
     },
     {
+      "id": "m.enrolled_half_time_in_recognized_school_training_program_or_institution",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.is_higher_education_student",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "m.enrolled_through_work_incentive_program",
       "unit": "bool",
       "programs": [
@@ -4550,6 +4630,14 @@
       "ruleCount": 1
     },
     {
+      "id": "m.has_employer_or_crew_chief_agreement_to_start_work_within_30_days",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "m.in_battered_women_shelter",
       "unit": "bool",
       "programs": [
@@ -4571,7 +4659,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 0
     },
     {
       "id": "m.in_drug_alcohol_treatment_facility",
@@ -4630,6 +4718,14 @@
       "ruleCount": 1
     },
     {
+      "id": "m.is_head_of_household",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "m.law_enforcement_actively_seeking",
       "unit": "bool",
       "programs": [
@@ -4678,7 +4774,47 @@
       "ruleCount": 1
     },
     {
+      "id": "m.meets_snap_higher_education_student_eligibility",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.migrant_or_seasonal_farm_worker",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.next_scheduled_recertification_occurred_after_age_birthday",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.next_scheduled_recertification_occurred_after_child_turns_6",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "m.not_physically_mentally_fit",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.on_normal_vacation_or_recess_from_half_time_school_or_training_program",
       "unit": "bool",
       "programs": [
         "snap"
@@ -4715,7 +4851,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "m.placed_in_school_by_qualifying_program",
@@ -4751,6 +4887,22 @@
     },
     {
       "id": "m.receives_tanf",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.receives_unemployment_compensation",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program",
       "unit": "bool",
       "programs": [
         "snap"
@@ -4806,6 +4958,14 @@
       "ruleCount": 1
     },
     {
+      "id": "m.resides_in_designated_alaska_subsistence_area",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "m.serving_ipv_disqualification",
       "unit": "bool",
       "programs": [
@@ -4854,6 +5014,30 @@
       "ruleCount": 1
     },
     {
+      "id": "m.subject_to_title_iv_work_requirement",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.turns_16_during_current_certification_period",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.turns_18_during_current_certification_period",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "m.turns_60_in_application_month",
       "unit": "bool",
       "programs": [
@@ -4886,16 +5070,48 @@
       "ruleCount": 1
     },
     {
-      "id": "m.works_30_hours_or_equivalent",
-      "unit": "bool",
+      "id": "m.employment_or_self_employment_weekly_earnings_cents",
+      "unit": "cents",
       "programs": [
         "snap"
       ],
       "ruleCount": 1
     },
     {
+      "id": "m.employment_or_self_employment_hours_weekly",
+      "unit": "count",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.works_30_hours_or_equivalent",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 0
+    },
+    {
       "id": "m.youngest_dependent_child_age",
       "unit": "count",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.youngest_dependent_child_in_member_care_age",
+      "unit": "count",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.was_exempt_under_age_16_17_clause_before_turning_18",
+      "unit": "bool",
       "programs": [
         "snap"
       ],

@@ -23,6 +23,102 @@ const FACTS = {
   hasMedicalPersonnelStatementOfUnfitness: false,
 };
 
+test('runtime contract: SNAP federal work exemptions behave the same over HTTP and Worker', async () => {
+  const id = 'snap.elig.member.work-exempt';
+  const baseFacts = {
+    'm.federal_minimum_wage_cents_per_hour': 725,
+    'm.age': 30,
+    'm.alaska_designated_area_subsistence_hours_weekly_average': 0,
+    'm.applied_for_unemployment_compensation': false,
+    'm.cares_for_dependent_child': false,
+    'm.cares_for_incapacitated_person': false,
+    'm.child_turned_6_during_current_certification_period': false,
+    'm.complying_with_title_iv_work_requirement': false,
+    'm.complying_with_unemployment_compensation_application_work_requirements': false,
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': false,
+    'm.has_employer_or_crew_chief_agreement_to_start_work_within_30_days': false,
+    'm.is_head_of_household': true,
+    'm.is_higher_education_student': false,
+    'm.meets_snap_higher_education_student_eligibility': false,
+    'm.migrant_or_seasonal_farm_worker': false,
+    'm.next_scheduled_recertification_occurred_after_age_birthday': false,
+    'm.next_scheduled_recertification_occurred_after_child_turns_6': false,
+    'm.on_normal_vacation_or_recess_from_half_time_school_or_training_program': false,
+    'm.physically_mentally_fit': true,
+    'm.receives_unemployment_compensation': false,
+    'm.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program': false,
+    'm.resides_in_designated_alaska_subsistence_area': false,
+    'm.subject_to_title_iv_work_requirement': false,
+    'm.turns_16_during_current_certification_period': false,
+    'm.turns_18_during_current_certification_period': false,
+    'm.employment_or_self_employment_weekly_earnings_cents': 0,
+    'm.employment_or_self_employment_hours_weekly': 0,
+    'm.youngest_dependent_child_in_member_care_age': 18,
+    'm.was_exempt_under_age_16_17_clause_before_turning_18': false,
+  };
+  const scenarios = [
+    { name: 'no exemption', facts: baseFacts, expect: false },
+    {
+      name: 'unemployment compensation received',
+      facts: { ...baseFacts, 'm.receives_unemployment_compensation': true },
+      expect: true,
+    },
+    {
+      name: 'child age-six boundary',
+      facts: { ...baseFacts, 'm.cares_for_dependent_child': true, 'm.youngest_dependent_child_in_member_care_age': 6 },
+      expect: false,
+    },
+    {
+      name: 'weekly earnings threshold',
+      facts: { ...baseFacts, 'm.employment_or_self_employment_weekly_earnings_cents': 21750 },
+      expect: true,
+    },
+    {
+      name: 'Alaska hours without designated residence',
+      facts: { ...baseFacts, 'm.alaska_designated_area_subsistence_hours_weekly_average': 30 },
+      expect: false,
+    },
+    { name: 'missing facts', facts: {}, expectStatus: 422 },
+  ];
+  const release = buildRelease({ commit: 'd'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    for (const scenario of scenarios) {
+      const body = JSON.stringify({ facts: scenario.facts, on: '2026-12-23' });
+      const httpResponse = await fetch(`${base}/v1/rules/${id}/evaluate`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body,
+      });
+      const workerResponse = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body,
+      }));
+      const httpBody = await httpResponse.json();
+      const workerBody = await workerResponse.json();
+      const expectedStatus = scenario.expectStatus ?? 200;
+      assert.equal(httpResponse.status, expectedStatus, `HTTP API: ${scenario.name}`);
+      assert.equal(workerResponse.status, expectedStatus, `Worker: ${scenario.name}`);
+      if (scenario.expectStatus) {
+        assert.ok(httpBody.error?.missingFacts?.includes('m.age'), 'HTTP API exposes the missing required fact');
+        assert.ok(workerBody.error?.missingFacts?.includes('m.age'), 'Worker exposes the missing required fact');
+      } else {
+        assert.equal(httpBody.value, scenario.expect, `HTTP API: ${scenario.name}`);
+        assert.equal(workerBody.value, scenario.expect, `Worker: ${scenario.name}`);
+        assert.equal(workerBody.value, httpBody.value, `${scenario.name}: both runtimes agree`);
+      }
+    }
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
 test('runtime contract: Medicaid work requirements activate on January 1, 2027 across rules and the Worker', async () => {
   const noActivities = {
     work_hours_monthly: 0,
@@ -633,18 +729,44 @@ test('runtime contract: CalFresh evaluates every selected member identically and
     all_members_student_eligible: true,
   };
   const memberFacts = (overrides = {}) => ({
+    federal_minimum_wage_cents_per_hour: 725,
     'm.countable_months_in_window': 0,
     'm.county_abawd_waived': false,
     'm.meets_abawd_work_or_program': false,
+    'm.alaska_designated_area_subsistence_hours_weekly_average': 0,
+    'm.applied_for_unemployment_compensation': false,
+    'm.cares_for_dependent_child': false,
+    'm.cares_for_incapacitated_person': false,
+    'm.child_turned_6_during_current_certification_period': false,
     'm.california_indian': false,
+    'm.complying_with_title_iv_work_requirement': false,
+    'm.complying_with_unemployment_compensation_application_work_requirements': false,
+    'm.employment_or_self_employment_weekly_earnings_cents': 0,
+    'm.employment_or_self_employment_hours_weekly': 0,
     'm.exempt_under_general_work_rules': false,
+    'm.enrolled_half_time_in_recognized_school_training_program_or_institution': false,
+    'm.has_employer_or_crew_chief_agreement_to_start_work_within_30_days': false,
     'm.indian_or_urban_indian': false,
+    'm.is_head_of_household': false,
+    'm.is_higher_education_student': false,
+    'm.meets_snap_higher_education_student_eligibility': false,
+    'm.migrant_or_seasonal_farm_worker': false,
     'm.medically_certified_unfit': false,
+    'm.next_scheduled_recertification_occurred_after_age_birthday': false,
+    'm.next_scheduled_recertification_occurred_after_child_turns_6': false,
+    'm.on_normal_vacation_or_recess_from_half_time_school_or_training_program': false,
+    'm.physically_mentally_fit': true,
     'm.pregnant': false,
+    'm.receives_unemployment_compensation': false,
+    'm.regular_participant_in_drug_addiction_or_alcoholic_treatment_and_rehabilitation_program': false,
     'm.responsible_for_dependent_child': false,
+    'm.resides_in_designated_alaska_subsistence_area': false,
+    'm.subject_to_title_iv_work_requirement': false,
+    'm.turns_16_during_current_certification_period': false,
+    'm.turns_18_during_current_certification_period': false,
+    'm.youngest_dependent_child_in_member_care_age': 18,
     'm.youngest_dependent_child_age': 18,
     'm.fails_sec_2029_requirements': false,
-    'm.physically_mentally_fit': true,
     'm.quit_job_without_good_cause': false,
     'm.reduced_work_below_30_hours_without_good_cause': false,
     'm.refuses_employment_information': false,
@@ -657,6 +779,7 @@ test('runtime contract: CalFresh evaluates every selected member identically and
     'm.complying_with_tanf_or_ui_work_registration': false,
     'm.in_drug_alcohol_treatment': false,
     'm.works_30_hours_or_equivalent': false,
+    'm.was_exempt_under_age_16_17_clause_before_turning_18': false,
     'm.employed_20_hours_or_work_study': false,
     'm.enrolled_half_time_higher_ed': false,
     'm.enrolled_through_work_incentive_program': false,
@@ -700,7 +823,7 @@ test('runtime contract: CalFresh evaluates every selected member identically and
       'm.refuses_to_register': true,
       'm.enrolled_half_time_higher_ed': true,
     })), on });
-    assert.equal(mixed.status, 'resolved');
+    assert.equal(mixed.status, 'resolved', `unresolved member facts: ${mixed.requiredFacts.join(', ')}`);
     assert.equal(mixed.result.value, false);
     assert.deepEqual(mixed.memberEvaluations.map(({ memberId }) => memberId), ['worker', 'student']);
     assert.deepEqual(mixed.memberEvaluations[0].rules.map(({ value }) => value), [true, true, true]);
