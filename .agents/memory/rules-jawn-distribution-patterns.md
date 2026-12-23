@@ -5,9 +5,11 @@ description: User direction and established patterns for releasing shared Rules 
 
 Do not require downstream JAWN apps to pin a static Git commit for routine policy updates. Compare established, documented delivery models rather than inventing bespoke guidance. Preserve exact release identity for audit and rollback; staging is a risk control before production promotion, not an alternative to automatic updates.
 
-**Why:** The user said downstream apps should not be pinned to static commits, asked whether staging mitigates the risk of immediate rule changes, requested durable context, and said “No bespoke guidance.”
+Keep Rules Jawn explanation-verification consumers consistent: identify the active release, fetch the rule from that release, send only declared rule facts and caller-provided quoted excerpts, compare release headers, and report `allowed` separately from the independent-proof check.
 
-**How to apply:** When evaluating distribution, compare central APIs, versioned engine/rule packages, automatically refreshed policy bundles, and environment/channel promotion of immutable releases. Cite the reference implementation and distinguish its actual capabilities from proposed practices. Do not treat this direction as approval to implement one specific model.
+**Why:** The user said downstream apps should not be pinned to static commits, asked whether staging mitigates the risk of immediate rule changes, requested durable context, said “No bespoke guidance,” and emphasized that all Rules Jawn consumers should behave consistently.
+
+**How to apply:** When evaluating distribution, compare central APIs, versioned engine/rule packages, automatically refreshed policy bundles, and environment/channel promotion of immutable releases. Cite the reference implementation and distinguish its actual capabilities from proposed practices. For explanation checks, reuse the established consumer contract instead of creating a new request or status model. Do not treat this direction as approval to implement a different release model.
 
 Reference material reviewed:
 
