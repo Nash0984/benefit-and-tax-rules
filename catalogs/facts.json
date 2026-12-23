@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1516,
+  "count": 1517,
   "facts": [
     {
       "id": "a_allot",
@@ -2489,7 +2489,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "guardian_consent_present",
@@ -3129,7 +3129,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 33
+      "ruleCount": 34
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -4222,7 +4222,7 @@
         "summer-ebt",
         "wic"
       ],
-      "ruleCount": 20
+      "ruleCount": 21
     },
     {
       "id": "lives_in_another_household",
@@ -4243,7 +4243,7 @@
         "summer-ebt",
         "wic"
       ],
-      "ruleCount": 20
+      "ruleCount": 21
     },
     {
       "id": "lives_in_nassau_or_suffolk",
@@ -4924,7 +4924,7 @@
         "chip",
         "medicaid"
       ],
-      "ruleCount": 158
+      "ruleCount": 159
     },
     {
       "id": "magi_income_monthly_history_cents",
@@ -5223,6 +5223,14 @@
         "medicaid"
       ],
       "ruleCount": 9
+    },
+    {
+      "id": "va_medicaid_parent_locality_group",
+      "unit": "code",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "medicaid_dc_adult_eligible",
@@ -11948,7 +11956,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 6
+      "ruleCount": 7
     },
     {
       "id": "x_claimed_by_one_parent_living_with_both_parents",
@@ -12120,7 +12128,7 @@
         "medicaid",
         "wic"
       ],
-      "ruleCount": 15
+      "ruleCount": 16
     },
     {
       "id": "x_is_spouse_or_child_of_claimer",

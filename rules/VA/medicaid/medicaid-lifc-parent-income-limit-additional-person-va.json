@@ -1,0 +1,38 @@
+{
+  "format": "rule-record/1",
+  "id": "medicaid.va.lifc-income-limit.each-additional-person",
+  "title": "Virginia LIFC parent income limit for each additional person",
+  "statement": "Virginia's monthly LIFC parent/caretaker income limit increases by the listed amount for each household member beyond size eight.",
+  "program": "medicaid",
+  "agency": "Virginia Department of Medical Assistance Services",
+  "jurisdiction": "VA",
+  "kind": "parameter",
+  "entity": "medicaid_household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": { "from": "2025-07-01" },
+      "status": "active",
+      "value": {
+        "1": 13900,
+        "2": 15500,
+        "3": 18800
+      },
+      "legal_basis": [
+        {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M04, Appendix 3, LIFC Income Limits (effective July 1, 2025)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/0aynyhxk/m04-1-1-26a.pdf",
+          "locator": "Appendix 3, additional-person amounts for Groups I, II, and III",
+          "document_type": "manual"
+        }
+      ],
+      "evidence": { "verified_by": "Replit Agent: official Virginia DMAS Chapter M04 checked", "verified_at": "2026-12-23" },
+      "change": { "by": "Replit Agent", "at": "2026-12-23", "reason": "Record the official additional-person increments for the Virginia LIFC income schedules." }
+    }
+  ],
+  "origin": [
+    { "repository": "Virginia Department of Medical Assistance Services", "path": "Medical Assistance Eligibility Manual, Chapter M04, Appendix 3", "locator": "LIFC Income Limits, additional-person amounts" }
+  ]
+}

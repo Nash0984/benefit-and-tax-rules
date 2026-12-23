@@ -155,6 +155,63 @@ test('Medicaid state screens keep group, income, and exemption facts unresolved 
     'Pennsylvania uses its separately recorded 133% standard for children ages 6-18, not 157%');
 });
 
+test('Virginia parent/caretaker income uses the exact LIFC dollar schedule and conditional disregard', () => {
+  const evaluate = ({ group, size, income, highest = false }) => service.evaluateRule({
+    id: 'medicaid.va.lifc-parent-caretaker-income-test',
+    on: '2027-01-01',
+    facts: {
+      va_medicaid_parent_locality_group: group,
+      household_size: size,
+      magi_income: income,
+      group_has_highest_income_standard: highest,
+      x_is_pregnant: false,
+      x_children_expected_to_deliver: 0,
+      lives_in_alaska: false,
+      lives_in_hawaii: false,
+    },
+  }).value;
+
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 49500 }), true,
+    'Group I size two passes at its exact $495 monthly limit');
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 49501 }), false,
+    'Group I size two fails one cent above its exact limit when the disregard is unavailable');
+  assert.equal(evaluate({ group: 'group_ii', size: 3, income: 76700 }), true,
+    'Group II size three uses its exact $767 monthly limit');
+  assert.equal(evaluate({ group: 'group_ii', size: 3, income: 76701 }), false);
+  assert.equal(evaluate({ group: 'group_iii', size: 9, income: 217100 }), true,
+    'Group III adds the published $188 for the ninth household member');
+  assert.equal(evaluate({ group: 'group_iii', size: 9, income: 217101 }), false);
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 58516, highest: true }), true,
+    'the highest group adds five percent of the 2026 size-two FPL without rounding the intermediate amount');
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 58517, highest: true }), false,
+    'the next cent exceeds the exact disregard boundary');
+  assert.equal(evaluate({ group: 'not_a_dmas_group', size: 2, income: 0 }), false,
+    'an unrecognized locality group does not fall through to a real group schedule');
+});
+
+test('Virginia parent/caretaker decisions request a locality group, not the converted CMS percentage', () => {
+  for (const on of ['2026-12-31', '2027-01-01']) {
+    const answer = service.evaluateProgramDecision({
+      program: 'medicaid',
+      jurisdiction: 'VA',
+      on,
+      facts: {
+        medicaid_coverage_group: 'parents_caretaker',
+        medicaid_selected_group_fits: true,
+        group_has_highest_income_standard: false,
+        household_size: 2,
+        magi_income: 0,
+        x_is_pregnant: false,
+        x_children_expected_to_deliver: 0,
+        lives_in_alaska: false,
+        lives_in_hawaii: false,
+      },
+    });
+    assert.equal(answer.status, 'needs_facts');
+    assert.deepEqual(answer.requiredFacts, ['va_medicaid_parent_locality_group']);
+  }
+});
+
 test('non-MAGI Medicaid pathways ask only for facts relevant to the selected state group', () => {
   const rules = {
     CA: 'medicaid.coverage-group-pathways.ca',
