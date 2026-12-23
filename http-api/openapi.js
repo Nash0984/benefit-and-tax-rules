@@ -36,6 +36,12 @@ const PUBLISHED_RELEASE_PATHS = {
     description: 'Read from the two manifests: the rule ids added, removed and changed (with whether the running view changed too) since that release.',
     responses: { 200: { description: 'The differences. They never change.', ...release, content: { 'application/json': { schema: { type: 'object' } } } }, ...errors(400, 404) },
   } },
+  '/v1/releases/{commit}/jurisdiction-changes': { get: {
+    tags: ['Releases'], summary: 'The jurisdiction parent links that differ from another release', operationId: 'getReleaseJurisdictionChanges',
+    parameters: [COMMIT, { name: 'since', in: 'query', required: true, description: 'The 40 hex digit commit of the release to compare with.', schema: { type: 'string', pattern: '^[0-9a-f]{40}$' } }],
+    description: 'Compare the jurisdiction ids and parent links stored in each release. The result lists added and removed jurisdictions, added and removed parent links, and jurisdictions whose parent lists changed.',
+    responses: { 200: { description: 'The hierarchy differences. They never change.', ...release, content: { 'application/json': { schema: { type: 'object' } } } }, ...errors(400, 404, 503) },
+  } },
   '/v1/releases/{commit}/pack': { get: {
     tags: ['Releases'], summary: 'The rules a tool needs, by root ids', operationId: 'getPack', parameters: [COMMIT,
       { name: 'roots', in: 'query', description: 'Rule ids separated by commas (at most 300).', schema: { type: 'string' } },

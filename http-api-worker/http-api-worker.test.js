@@ -680,3 +680,77 @@ test('the changes route lists the rules added, removed and changed between two r
   assert.equal((await read(`/v1/releases/${NEWER}/changes`)).body.error.code, 'bad_since');
   assert.equal((await read(`/v1/releases/${NEWER}/changes?since=${'3'.repeat(40)}`)).body.error.code, 'unknown_release');
 });
+
+test('jurisdiction changes identify added, removed, and reassigned locality parent links', async () => {
+  const older = buildRelease({ commit: OLDER });
+  const newer = buildRelease({ commit: NEWER });
+  const oldCatalogs = JSON.parse(older.catalogs);
+  const newCatalogs = JSON.parse(newer.catalogs);
+  newCatalogs.jurisdictionHierarchy.jurisdictions = newCatalogs.jurisdictionHierarchy.jurisdictions
+    .filter(({ id }) => id !== 'CHI')
+    .map((row) => row.id === 'NYC' ? { ...row, parents: ['NJ'] } : row);
+  newCatalogs.jurisdictionHierarchy.jurisdictions.push({
+    id: 'NEW-LOCALITY', name: 'New locality', type: 'city', parents: ['CA'],
+  });
+  newer.catalogs = JSON.stringify(newCatalogs);
+  const api = createWorkerApi(publishedRulesInMemory([older, newer]));
+  const response = await api.answer(new Request(
+    `https://rules.example/v1/releases/${NEWER}/jurisdiction-changes?since=${OLDER}`,
+  ));
+  const result = await response.json();
+
+  assert.equal(response.status, 200);
+  assert.deepEqual([result.from, result.to], [OLDER, NEWER]);
+  assert.deepEqual(result.addedJurisdictions, ['NEW-LOCALITY']);
+  assert.deepEqual(result.removedJurisdictions, ['CHI']);
+  assert.deepEqual(result.addedRelationships, [
+    { jurisdictionId: 'NEW-LOCALITY', parentId: 'CA' },
+    { jurisdictionId: 'NYC', parentId: 'NJ' },
+  ]);
+  assert.deepEqual(result.removedRelationships, [
+    { jurisdictionId: 'CHI', parentId: 'IL' },
+    { jurisdictionId: 'NYC', parentId: 'NY' },
+  ]);
+  assert.deepEqual(result.changedRelationships, [
+    { jurisdictionId: 'NYC', fromParents: ['NY'], toParents: ['NJ'] },
+  ]);
+  assert.deepEqual(result.counts, {
+    jurisdictionsAdded: 1,
+    jurisdictionsRemoved: 1,
+    relationshipsAdded: 2,
+    relationshipsRemoved: 2,
+    jurisdictionsWithChangedParents: 1,
+  });
+  assert.equal(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+  assert.equal(oldCatalogs.jurisdictionHierarchy.jurisdictions.some(({ id }) => id === 'NEW-LOCALITY'), false);
+});
+
+test('jurisdiction changes report an unchanged hierarchy and require two identified releases', async () => {
+  const same = await read(`/v1/releases/${NEWER}/jurisdiction-changes?since=${NEWER}`);
+  assert.equal(same.status, 200);
+  assert.deepEqual(same.body.counts, {
+    jurisdictionsAdded: 0,
+    jurisdictionsRemoved: 0,
+    relationshipsAdded: 0,
+    relationshipsRemoved: 0,
+    jurisdictionsWithChangedParents: 0,
+  });
+  assert.deepEqual(same.body.addedJurisdictions, []);
+  assert.deepEqual(same.body.removedRelationships, []);
+  assert.equal((await read(`/v1/releases/${NEWER}/jurisdiction-changes`)).body.error.code, 'bad_since');
+  assert.equal((await read(`/v1/releases/${NEWER}/jurisdiction-changes?since=${'3'.repeat(40)}`)).body.error.code, 'unknown_release');
+});
+
+test('jurisdiction changes fail visibly when a historical release has no saved hierarchy', async () => {
+  const older = buildRelease({ commit: OLDER });
+  const olderCatalogs = JSON.parse(older.catalogs);
+  delete olderCatalogs.jurisdictionHierarchy;
+  older.catalogs = JSON.stringify(olderCatalogs);
+  const api = createWorkerApi(publishedRulesInMemory([older, buildRelease({ commit: NEWER })]));
+  const response = await api.answer(new Request(
+    `https://rules.example/v1/releases/${NEWER}/jurisdiction-changes?since=${OLDER}`,
+  ));
+
+  assert.equal(response.status, 503);
+  assert.equal((await response.json()).error.code, 'jurisdiction_hierarchy_unavailable');
+});

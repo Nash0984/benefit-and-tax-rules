@@ -62,13 +62,22 @@ export function buildRelease({ root = ROOT, commit }) {
     throw new Error('The published jurisdiction hierarchy is invalid.');
   }
   const hierarchyIds = new Set(hierarchy.jurisdictions.map((entry) => entry?.id));
-  const catalogJurisdictionIds = catalogs.jurisdictions.jurisdictions.map(({ id }) => id);
   if (hierarchyIds.size !== hierarchy.jurisdictions.length
-    || catalogJurisdictionIds.length !== hierarchyIds.size
+    || hierarchy.jurisdictions.some((entry) => !entry || typeof entry.id !== 'string' || !entry.id.trim()
+      || !Array.isArray(entry.parents)
+      || entry.parents.some((parent) => typeof parent !== 'string' || !parent.trim()))
+    || hierarchy.jurisdictions.some((entry) => entry.parents.some((parent) => !hierarchyIds.has(parent)))) {
+    throw new Error('The published jurisdiction hierarchy has invalid ids or parent links.');
+  }
+  const catalogJurisdictionIds = catalogs.jurisdictions.jurisdictions.map(({ id }) => id);
+  if (catalogJurisdictionIds.length !== hierarchyIds.size
     || catalogJurisdictionIds.some((id) => !hierarchyIds.has(id))
     || rules.some(({ jurisdiction }) => !hierarchyIds.has(jurisdiction))) {
     throw new Error('The published rules and jurisdiction catalog do not match the jurisdiction hierarchy.');
   }
+  // Preserve the hierarchy with this immutable release. The summary jurisdiction catalog has no parent links,
+  // so it cannot be used later to explain a hierarchy digest difference.
+  catalogs.jurisdictionHierarchy = { jurisdictions: hierarchy.jurisdictions };
   const source = JSON.parse(readFileSync(join(root, 'catalogs', 'jurisdiction-source.json'), 'utf8'));
   if (!source || typeof source !== 'object' || Array.isArray(source)
     || Object.keys(source).some((key) => !['repository', 'revision', 'path'].includes(key))

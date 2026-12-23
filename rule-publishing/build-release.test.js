@@ -28,6 +28,10 @@ test('build release: publishes the verified jurisdiction hierarchy source identi
   assert.equal(source.repository, 'Nash0984/qc_platform');
   assert.equal(source.path, 'reference_data/jurisdictions.json');
   assert.equal(source.sha256, sha256(readFileSync(join(ROOT, 'catalogs', 'jurisdiction-hierarchy.json'))));
+  assert.deepEqual(
+    JSON.parse(release.catalogs).jurisdictionHierarchy.jurisdictions,
+    JSON.parse(readFileSync(join(ROOT, 'catalogs', 'jurisdiction-hierarchy.json'), 'utf8')).jurisdictions,
+  );
 });
 
 test('build release: the running view keeps what the engine and a citation need and drops the quotes', () => {

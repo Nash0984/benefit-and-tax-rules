@@ -37,6 +37,7 @@ const CHANNEL = '(staging|production)';
 const CHANNELS = new Set(['staging', 'production']);
 const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/u;
 const PREFIX = /^[A-Za-z0-9._-]{3,200}$/u;
+const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 const decodeJurisdiction = (value) => {
   try { return decodeURIComponent(value); } catch { throw new ServiceError(400, 'bad_jurisdiction', 'jurisdiction must be a valid URL path segment.'); }
 };
@@ -128,6 +129,62 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     const removed = [...from.keys()].filter((id) => !to.has(id));
     const changed = [...to].filter(([id, now]) => from.has(id) && from.get(id).full !== now.full).map(([id, now]) => ({ id, runningChanged: from.get(id).running !== now.running }));
     return json({ from: before.commit, to: release.commit, counts: { added: added.length, removed: removed.length, changed: changed.length }, added, removed, changed }, { cache, release });
+  };
+  const jurisdictionChanges = async (release, params, cache) => {
+    const since = params.get('since') ?? '';
+    if (!/^[0-9a-f]{40}$/u.test(since)) throw new ServiceError(400, 'bad_since', 'Send since as the 40 hex digit commit of the release to compare with.');
+    const before = await named(since);
+    const read = async (commit) => {
+      const hierarchy = (await store.catalogs(commit)).jurisdictionHierarchy;
+      const rows = hierarchy?.jurisdictions;
+      if (!Array.isArray(rows) || !rows.length) {
+        throw new ServiceError(503, 'jurisdiction_hierarchy_unavailable', 'This release does not contain its jurisdiction parent links.');
+      }
+      const ids = new Set(rows.map((row) => row?.id));
+      if (ids.size !== rows.length || rows.some((row) => typeof row?.id !== 'string' || !row.id.trim()
+        || !Array.isArray(row.parents) || row.parents.some((parent) => typeof parent !== 'string' || !ids.has(parent)))) {
+        throw new ServiceError(503, 'jurisdiction_hierarchy_unavailable', 'This release has invalid jurisdiction parent links.');
+      }
+      return new Map(rows.map(({ id, parents }) => [id, [...new Set(parents)].sort(byCodeUnit)]));
+    };
+    const [from, to] = await Promise.all([read(before.commit), read(release.commit)]);
+    const addedJurisdictions = [...to.keys()].filter((id) => !from.has(id)).sort(byCodeUnit);
+    const removedJurisdictions = [...from.keys()].filter((id) => !to.has(id)).sort(byCodeUnit);
+    const addedRelationships = [];
+    const removedRelationships = [];
+    for (const [id, parents] of to) {
+      for (const parent of parents) {
+        if (!from.get(id)?.includes(parent)) addedRelationships.push({ jurisdictionId: id, parentId: parent });
+      }
+    }
+    for (const [id, parents] of from) {
+      for (const parent of parents) {
+        if (!to.get(id)?.includes(parent)) removedRelationships.push({ jurisdictionId: id, parentId: parent });
+      }
+    }
+    const byRelationship = (a, b) => byCodeUnit(a.jurisdictionId, b.jurisdictionId) || byCodeUnit(a.parentId, b.parentId);
+    addedRelationships.sort(byRelationship);
+    removedRelationships.sort(byRelationship);
+    const changedRelationships = [...to]
+      .filter(([id, parents]) => from.has(id) && JSON.stringify(from.get(id)) !== JSON.stringify(parents))
+      .map(([id, parents]) => ({ jurisdictionId: id, fromParents: from.get(id), toParents: parents }))
+      .sort((a, b) => byCodeUnit(a.jurisdictionId, b.jurisdictionId));
+    return json({
+      from: before.commit,
+      to: release.commit,
+      counts: {
+        jurisdictionsAdded: addedJurisdictions.length,
+        jurisdictionsRemoved: removedJurisdictions.length,
+        relationshipsAdded: addedRelationships.length,
+        relationshipsRemoved: removedRelationships.length,
+        jurisdictionsWithChangedParents: changedRelationships.length,
+      },
+      addedJurisdictions,
+      removedJurisdictions,
+      addedRelationships,
+      removedRelationships,
+      changedRelationships,
+    }, { cache, release });
   };
   const releaseIndex = (release) => ({ name: 'rules-jawn', version: release.version, repository: release.repository, commit: release.commit, manifestSha256: release.manifestSha256, rules: release.rules, versions: release.versions, programs: release.programs, jurisdictions: release.jurisdictions, facts: release.facts, today: day() });
 
@@ -408,6 +465,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/releases/{commit}/engine.js', run: async (m) => { const r = await named(m[1]); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/pack', run: async (m, q) => pack(await named(m[1]), q, FOREVER) },
     { method: 'GET', path: '/v1/releases/{commit}/changes', run: async (m, q) => changes(await named(m[1]), q, FOREVER) },
+    { method: 'GET', path: '/v1/releases/{commit}/jurisdiction-changes', run: async (m, q) => jurisdictionChanges(await named(m[1]), q, FOREVER) },
   ].map((route) => ({
     ...route,
     pattern: new RegExp(`^${route.path.replace(/[.]/gu, '\\.').replaceAll('{id}', ID).replaceAll('{program}', ID).replaceAll('{jurisdiction}', JURISDICTION_SEGMENT).replaceAll('{commit}', COMMIT).replaceAll('{channel}', CHANNEL)}$`, 'u'),

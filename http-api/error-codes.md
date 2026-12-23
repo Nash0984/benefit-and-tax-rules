@@ -33,6 +33,9 @@ Status 400. `verify` must be `true` or `false`.
 ## bad_jurisdiction
 Status 400. `jurisdiction` must be a non-empty ID or explicit alias; URL path aliases must be properly encoded.
 
+## jurisdiction_hierarchy_unavailable
+Status 503. One of the selected releases does not contain a valid saved jurisdiction parent map, so the API cannot compare locality relationships.
+
 ## bad_program
 Status 400. `program` must be a non-empty program code.
 
