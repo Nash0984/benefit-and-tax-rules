@@ -5,7 +5,7 @@
     {
       "id": "AK",
       "geoLevel": "state",
-      "ruleCount": 62,
+      "ruleCount": 63,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -72,7 +72,7 @@
     {
       "id": "AZ",
       "geoLevel": "state",
-      "ruleCount": 97,
+      "ruleCount": 98,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -89,7 +89,7 @@
     {
       "id": "CA",
       "geoLevel": "state",
-      "ruleCount": 199,
+      "ruleCount": 202,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -827,7 +827,7 @@
     {
       "id": "PA",
       "geoLevel": "state",
-      "ruleCount": 216,
+      "ruleCount": 217,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1098,7 +1098,7 @@
     {
       "id": "VA",
       "geoLevel": "state",
-      "ruleCount": 155,
+      "ruleCount": 156,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

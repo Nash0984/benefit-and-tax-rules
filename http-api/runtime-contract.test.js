@@ -438,6 +438,70 @@ test('runtime contract: an unsupported encoded operation is reported with the ca
   assert.equal(response.verification.enginesAgree, null);
 });
 
+test('runtime contract: California county waiver lookup feeds member ABAWD outcomes in HTTP and Worker', async () => {
+  const release = buildRelease({ commit: 'd'.repeat(40) });
+  const worker = createWorkerApi(publishedRulesInMemory([release]));
+  const server = createApi(service);
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  const countyCases = [
+    { countyFips: '06031', on: '2026-11-01', expected: true },
+    { countyFips: '06003', on: '2026-11-01', expected: false },
+    { countyFips: '06037', on: '2026-11-01', expected: false },
+  ];
+
+  try {
+    for (const { countyFips, on, expected } of countyCases) {
+      const waiverRequest = {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ facts: { 'm.county_fips': countyFips }, on }),
+      };
+      const [httpWaiverResponse, workerWaiverResponse] = await Promise.all([
+        fetch(`${base}/v1/rules/snap.ca.abawd.county-waiver-active/evaluate`, waiverRequest),
+        worker.answer(new Request('https://worker.test/v1/rules/snap.ca.abawd.county-waiver-active/evaluate', waiverRequest)),
+      ]);
+      assert.equal(httpWaiverResponse.status, 200);
+      assert.equal(workerWaiverResponse.status, 200);
+      const [httpWaiver, workerWaiver] = await Promise.all([httpWaiverResponse.json(), workerWaiverResponse.json()]);
+      assert.equal(httpWaiver.value, expected, `${countyFips}: HTTP county waiver result`);
+      assert.deepEqual(workerWaiver, httpWaiver, `${countyFips}: Worker and HTTP county waiver results agree`);
+
+      const memberFacts = {
+        'm.age': 30,
+        'm.california_indian': false,
+        'm.exempt_under_general_work_rules': false,
+        'm.indian_or_urban_indian': false,
+        'm.medically_certified_unfit': false,
+        'm.pregnant': false,
+        'm.responsible_for_dependent_child': false,
+        'm.youngest_dependent_child_age': 18,
+        'm.countable_months_in_window': 3,
+        'm.meets_abawd_work_or_program': false,
+        'm.county_abawd_waived': expected,
+      };
+      const memberRequest = {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ facts: memberFacts, on }),
+      };
+      const [httpMemberResponse, workerMemberResponse] = await Promise.all([
+        fetch(`${base}/v1/rules/snap.elig.member.abawd-ok/evaluate`, memberRequest),
+        worker.answer(new Request('https://worker.test/v1/rules/snap.elig.member.abawd-ok/evaluate', memberRequest)),
+      ]);
+      assert.equal(httpMemberResponse.status, 200);
+      assert.equal(workerMemberResponse.status, 200);
+      const [httpMember, workerMember] = await Promise.all([httpMemberResponse.json(), workerMemberResponse.json()]);
+      assert.equal(httpMember.value, expected, `${countyFips}: member result follows the waiver lookup`);
+      assert.deepEqual(workerMember, httpMember, `${countyFips}: Worker and HTTP member results agree`);
+    }
+  } finally {
+    server.close();
+    server.closeAllConnections();
+  }
+});
+
 test('runtime contract: Z3 proves a result when an omitted fact cannot change it', () => {
   const response = service.evaluateRule({
     id: RULE_ID,

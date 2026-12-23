@@ -227,6 +227,7 @@ test('CalFresh member ABAWD results honor the 80-hour and three-month boundaries
     'm.responsible_for_dependent_child': false,
     'm.youngest_dependent_child_age': 18,
     'm.countable_months_in_window': 3,
+    'm.county_abawd_waived': false,
   };
   const workRule = (hours) => service.evaluateRule({
     id: 'snap.abawd.work-requirement-met',
@@ -248,6 +249,61 @@ test('CalFresh member ABAWD results honor the 80-hour and three-month boundaries
   assert.equal(memberRule(2, false), true);
   assert.equal(memberRule(3, false), false);
   assert.equal(memberRule(3, workRule(80)), true);
+});
+
+test('California county ABAWD waivers use the county and benefit-month date before the member time limit', () => {
+  const waiverRule = 'snap.ca.abawd.county-waiver-active';
+  const memberRule = (waived) => service.evaluateRule({
+    id: 'snap.elig.member.abawd-ok',
+    on: '2026-11-01',
+    facts: {
+      'm.age': 30,
+      'm.california_indian': false,
+      'm.exempt_under_general_work_rules': false,
+      'm.indian_or_urban_indian': false,
+      'm.medically_certified_unfit': false,
+      'm.pregnant': false,
+      'm.responsible_for_dependent_child': false,
+      'm.youngest_dependent_child_age': 18,
+      'm.countable_months_in_window': 3,
+      'm.meets_abawd_work_or_program': false,
+      'm.county_abawd_waived': waived,
+    },
+  }).value;
+  const countyWaiver = (countyFips, on) => service.evaluateRule({
+    id: waiverRule,
+    facts: { 'm.county_fips': countyFips },
+    on,
+  }).value;
+
+  assert.throws(
+    () => countyWaiver('06003', '2025-10-31'),
+    /has no version in force on 2025-10-31/u,
+    'the historical county waiver has no coverage before November 1, 2025',
+  );
+  for (const countyFips of ['06003', '06011', '06025', '06047', '06053', '06063', '06107']) {
+    assert.equal(countyWaiver(countyFips, '2025-11-01'), true, `${countyFips} starts on November 1, 2025`);
+    assert.equal(countyWaiver(countyFips, '2026-10-31'), true, `${countyFips} remains covered through October 31, 2026`);
+  }
+  assert.equal(countyWaiver('06037', '2026-10-31'), false, 'Los Angeles has no county waiver');
+  assert.equal(countyWaiver('06003', '2026-10-31'), true, 'Alpine is waived through the final historical day');
+  assert.equal(countyWaiver('06003', '2026-11-01'), false, 'Alpine is not covered after October 31, 2026');
+  assert.equal(countyWaiver('06031', '2026-10-31'), false, 'Kings is not covered in the historical period');
+  assert.equal(countyWaiver('06031', '2026-11-01'), true, 'Kings starts on November 1, 2026');
+  for (const countyFips of ['06011', '06025', '06031', '06047', '06053', '06063', '06107']) {
+    assert.equal(countyWaiver(countyFips, '2027-10-31'), true, `${countyFips} remains covered through October 31, 2027`);
+  }
+  assert.equal(countyWaiver('06037', '2027-10-31'), false, 'a county outside the approved list remains uncovered');
+  assert.throws(
+    () => countyWaiver('06031', '2027-11-01'),
+    /has no version in force on 2027-11-01/u,
+    'the current approval does not extend beyond October 31, 2027',
+  );
+
+  assert.equal(memberRule(countyWaiver('06031', '2026-11-01')), true,
+    'the member remains within CalFresh limits when the county waiver is active');
+  assert.equal(memberRule(countyWaiver('06037', '2026-11-01')), false,
+    'three countable months still fail the member rule in an unwaived county');
 });
 
 test('CalFresh decision lists its required member facts, active authorities, and supported dates', () => {

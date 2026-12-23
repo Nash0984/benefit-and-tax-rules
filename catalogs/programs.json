@@ -600,7 +600,7 @@
     },
     {
       "id": "liheap",
-      "ruleCount": 410,
+      "ruleCount": 411,
       "jurisdictions": [
         "AK",
         "AL",
@@ -668,7 +668,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 831,
+      "ruleCount": 835,
       "jurisdictions": [
         "AK",
         "AL",
@@ -947,7 +947,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2593,
+      "ruleCount": 2595,
       "jurisdictions": [
         "AK",
         "AL",

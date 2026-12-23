@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1509,
+  "count": 1511,
   "facts": [
     {
       "id": "a_allot",
@@ -246,7 +246,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 111
+      "ruleCount": 114
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -280,7 +280,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "alien_lawfully_present_for_entire_enrollment_period",
@@ -315,7 +315,7 @@
       "ruleCount": 1
     },
     {
-      "id": "all_members_student_eligible",
+      "id": "all_members_ssi",
       "unit": "bool",
       "programs": [
         "snap"
@@ -323,7 +323,7 @@
       "ruleCount": 1
     },
     {
-      "id": "all_members_ssi",
+      "id": "all_members_student_eligible",
       "unit": "bool",
       "programs": [
         "snap"
@@ -509,6 +509,14 @@
       "ruleCount": 1
     },
     {
+      "id": "azEmpowerCountableMonths",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "az_liheap_30_day_gross_income",
       "unit": "cents",
       "programs": [
@@ -523,14 +531,6 @@
         "liheap"
       ],
       "ruleCount": 1
-    },
-    {
-      "id": "azEmpowerCountableMonths",
-      "unit": "months",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 2
     },
     {
       "id": "b_allot",
@@ -562,7 +562,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 9
+      "ruleCount": 10
     },
     {
       "id": "birth_year",
@@ -682,7 +682,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "center_acts_as_authorized_representative",
@@ -746,7 +746,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "childSupportCooperationExempt",
@@ -1114,7 +1114,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "compatThresholdPercent",
@@ -1473,7 +1473,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "dependent_care_costs",
@@ -1586,7 +1586,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "earned_income",
@@ -1616,7 +1616,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 6
+      "ruleCount": 7
     },
     {
       "id": "education_activity_hours_monthly",
@@ -1624,7 +1624,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "education_credit_hours",
@@ -1632,7 +1632,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "education_enrolled_half_time",
@@ -1640,7 +1640,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "education_uses_credit_hours",
@@ -1648,7 +1648,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "eitc_agi_phaseout_cents",
@@ -2005,7 +2005,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 375
+      "ruleCount": 376
     },
     {
       "id": "federally_funded",
@@ -2013,7 +2013,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "fep_months_received",
@@ -2481,7 +2481,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 301
+      "ruleCount": 302
     },
     {
       "id": "group_has_highest_income_standard",
@@ -2489,7 +2489,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 4
     },
     {
       "id": "guardian_consent_present",
@@ -2770,7 +2770,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "hh.all_adults_elderly_or_disabled",
@@ -3002,7 +3002,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "homeless_actual",
@@ -3010,7 +3010,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "homesteadExemptionCents",
@@ -3129,7 +3129,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 30
+      "ruleCount": 33
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -3466,7 +3466,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 5
     },
     {
       "id": "income_verified",
@@ -3798,7 +3798,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "is_uninsured",
@@ -3825,7 +3825,7 @@
         "snap",
         "tanf"
       ],
-      "ruleCount": 13
+      "ruleCount": 14
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -4222,7 +4222,7 @@
         "summer-ebt",
         "wic"
       ],
-      "ruleCount": 17
+      "ruleCount": 20
     },
     {
       "id": "lives_in_another_household",
@@ -4243,7 +4243,7 @@
         "summer-ebt",
         "wic"
       ],
-      "ruleCount": 17
+      "ruleCount": 20
     },
     {
       "id": "lives_in_nassau_or_suffolk",
@@ -4251,7 +4251,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "lives_in_others_household",
@@ -4408,6 +4408,22 @@
     {
       "id": "m.countable_months_in_window",
       "unit": "months",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.county_abawd_waived",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "m.county_fips",
+      "unit": "code",
       "programs": [
         "snap"
       ],
@@ -4908,7 +4924,7 @@
         "chip",
         "medicaid"
       ],
-      "ruleCount": 154
+      "ruleCount": 158
     },
     {
       "id": "magi_income_monthly_history_cents",
@@ -4916,7 +4932,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "marketplaceEligible",
@@ -5030,7 +5046,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "medicaid_adult_expansion_eligible",
@@ -5142,7 +5158,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "medicaid_category_ok",
@@ -5758,7 +5774,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "medicaid_pregnancy_eligible",
@@ -5966,7 +5982,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "medicaid_vt_adult_eligible",
@@ -6046,7 +6062,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "medical_deduction",
@@ -7146,7 +7162,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "rental_mgmt_hours_per_week",
@@ -7496,7 +7512,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "snap_ca_bbce_eligible",
@@ -8216,7 +8232,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "snap_va_abawd_eligible",
@@ -10107,7 +10123,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "unearned_monthly_income",
@@ -10162,7 +10178,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "utility_allowance",
@@ -11804,7 +11820,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 10
+      "ruleCount": 14
     },
     {
       "id": "work_program_hours_monthly",
@@ -11812,7 +11828,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 11
+      "ruleCount": 15
     },
     {
       "id": "work_registered",
@@ -11892,7 +11908,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 6
     },
     {
       "id": "x_claimed_by_one_parent_living_with_both_parents",
@@ -12064,7 +12080,7 @@
         "medicaid",
         "wic"
       ],
-      "ruleCount": 12
+      "ruleCount": 15
     },
     {
       "id": "x_is_spouse_or_child_of_claimer",
