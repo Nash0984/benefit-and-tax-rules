@@ -509,6 +509,19 @@ test('http api worker: a pack holds the roots and every rule they read, each wit
   assert.equal((await read(`/v1/releases/${'3'.repeat(40)}/pack?roots=${CONST}`)).body.error.code, 'unknown_release');
 });
 
+test('http api worker: pinned packs vary by origin and grant only approved origins', async () => {
+  const path = `/v1/releases/${NEWER}/pack?roots=${CONST}`;
+  const allowed = await get(path, { origin: SITE });
+  assert.equal(allowed.status, 200);
+  assert.equal(allowed.headers.get('vary'), 'Origin');
+  assert.equal(allowed.headers.get('access-control-allow-origin'), SITE);
+
+  const unapproved = await get(path, { origin: 'https://other.example' });
+  assert.equal(unapproved.status, 200);
+  assert.equal(unapproved.headers.get('vary'), 'Origin');
+  assert.equal(unapproved.headers.get('access-control-allow-origin'), null);
+});
+
 test('http api worker: releases are listed newest first, and each release keeps its own answers', async () => {
   const list = await read('/v1/releases');
   assert.deepEqual(list.body.map((r) => r.commit), [NEWER, OLDER]);
