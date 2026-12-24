@@ -15,6 +15,7 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { runner as runMigrations } from 'node-pg-migrate';
+import { assertMigrationHistory } from './assert-migration-history.js';
 import { buildRelease } from './build-release.js';
 import { checkPublishedRelease, promoteRelease, publishRelease } from './publish-release-to-neon.js';
 import { createApi } from '../http-api/server.js';
@@ -138,8 +139,31 @@ async function asRole(client, role, fn) {
 test('publishing: a release loads once, reads back unchanged, and the worker answers from it as from memory', async () => {
   const url = resolveTestDatabaseUrl();
   await withIsolatedDatabase(url, async (client, { ephemeralDatabase }) => {
+    await assert.rejects(
+      () => assertMigrationHistory(client),
+      /public\.pgmigrations is missing/u,
+    );
+    const { rows: [emptyHistory] } = await client.query(
+      `SELECT to_regclass('public.pgmigrations') AS table_name`,
+    );
+    assert.equal(emptyHistory.table_name, null, 'plan preflight must not create migration history');
+    await client.query('CREATE TABLE public.pgmigrations (name text, run_on timestamptz)');
+    await assert.rejects(
+      () => assertMigrationHistory(client),
+      /public\.pgmigrations has no primary key/u,
+    );
+    const { rows: [malformedHistory] } = await client.query(`
+      SELECT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conrelid = 'public.pgmigrations'::regclass AND contype = 'p'
+      ) AS has_primary_key
+    `);
+    assert.equal(malformedHistory.has_primary_key, false, 'plan preflight must not repair migration history');
+    await client.query('DROP TABLE public.pgmigrations');
+
     await applyMigrations(client);
     await applyMigrations(client);
+    await assertMigrationHistory(client);
     const { rows: [migrationCount] } = await client.query('SELECT count(*)::int AS count FROM public.pgmigrations');
     assert.equal(migrationCount.count, 2, 'both versioned migrations should be recorded exactly once');
 
@@ -164,8 +188,13 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
         repository text
       );
     `);
+    await assert.rejects(
+      () => assertMigrationHistory(client),
+      /public\.pgmigrations is missing/u,
+    );
     await applyMigrations(client);
     await applyMigrations(client);
+    await assertMigrationHistory(client);
     const { rows: [legacyMigrationCount] } = await client.query('SELECT count(*)::int AS count FROM public.pgmigrations');
     assert.equal(legacyMigrationCount.count, 2, 'migrations should adopt a legacy releases table exactly once');
     const { rows: [foreignKeyIndex] } = await client.query(

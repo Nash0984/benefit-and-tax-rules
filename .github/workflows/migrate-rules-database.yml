@@ -1,6 +1,7 @@
 # Applies versioned rules-database migrations only when manually dispatched from main.
-# Configure the rules-db-migrations GitHub Environment with required reviewers and
-# an environment-scoped RULES_MIGRATION_DATABASE_URL secret before using apply mode.
+# The rules-db-migrations environment is restricted to main and holds the migration secret.
+# GitHub Pro does not offer required-reviewer protection for private repositories.
+# Review plan output before applying to an initialized database; bootstrap is explicit.
 name: Migrate rules database
 
 on:
@@ -42,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --ignore-scripts
 
-      - name: Preview pending migrations
+      - name: Check the migration credential is configured
         env:
           DATABASE_URL: ${{ secrets.RULES_MIGRATION_DATABASE_URL }}
         run: |
@@ -50,6 +51,18 @@ jobs:
             echo "::error::Configure RULES_MIGRATION_DATABASE_URL as a secret in the rules-db-migrations environment."
             exit 1
           fi
+
+      - name: Check the existing migration history without writing
+        if: inputs.mode == 'plan'
+        env:
+          DATABASE_URL: ${{ secrets.RULES_MIGRATION_DATABASE_URL }}
+        run: node rule-publishing/assert-migration-history.js
+
+      - name: Preview pending migrations
+        if: inputs.mode == 'plan'
+        env:
+          DATABASE_URL: ${{ secrets.RULES_MIGRATION_DATABASE_URL }}
+        run: |
           npm run db:migrate -- up --dry-run --migrations-dir rule-publishing/migrations
 
       - name: Apply pending migrations

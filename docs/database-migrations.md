@@ -24,23 +24,30 @@ The `Migrate rules database` workflow is manual and only runs from `main`.
 Before using it:
 
 1. In GitHub repository settings, create the `rules-db-migrations` environment.
-2. Require an authorized reviewer for deployments to that environment and restrict
-   deployments to `main`.
+2. Restrict deployments to the `main` branch. This is configured for the repository's
+   environment.
 3. Add the environment secret `RULES_MIGRATION_DATABASE_URL` with the direct
    (not pooled) Neon connection for the database owner or a dedicated migration
    login with the required schema and role-management privileges.
 4. Do not reuse `RULES_PUBLISHING_DATABASE_URL`. That login is restricted to release
    publishing and must not receive schema-owner privileges.
 
-Run the workflow in `plan` mode first. The preview is read-only and prints the SQL
-that would run. Review it before starting a separate run in `apply` mode. The
-environment reviewer gate applies to both modes because both use the migration
-credential; the plan mode itself does not write. The apply step runs pending
-migrations transactionally and records them in `public.pgmigrations`.
+For a database that already has migration history, run the workflow in `plan`
+mode first. A read-only check confirms `public.pgmigrations` exists and is valid
+before the migration tool prints pending SQL. Review that output before a separate
+`apply` run. If the history table is absent, plan mode stops without creating it;
+the first bootstrap must be reviewed and run in `apply` mode.
 
-The repository does not contain a database URL or migration credential. Adding this
-workflow does not change Neon; it only runs when an authorized operator dispatches
-the workflow and approves the protected environment.
+The workflow is manual, defaults to `plan`, and runs only from `main`. GitHub Pro
+does not support required-reviewer rules for private repositories, so there is no
+separate approval pause: only someone with repository write access can dispatch the
+workflow. The repository's active ruleset still requires the `Rule checks and unit
+tests` check before changes reach `main`. Apply runs pending migrations
+transactionally and records them in `public.pgmigrations`.
+
+The database URL is stored only as an environment secret, not in the repository.
+Plan mode makes no persistent database changes. Apply mode changes the selected
+Neon branch when an authorized repository writer manually dispatches it.
 
 ## Local commands
 
