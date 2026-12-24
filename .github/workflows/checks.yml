@@ -55,7 +55,20 @@ jobs:
       - name: Install dependencies
         run: |
           PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r requirements.lock
-          npm ci --ignore-scripts --no-audit --no-fund
+          if npm ci --ignore-scripts --no-audit --no-fund; then
+            :
+          else
+            install_status=$?
+            log_file="$(find "$HOME/.npm/_logs" -maxdepth 1 -type f -name '*-debug-0.log' -printf '%T@ %p\n' | sort -nr | sed -n '1s/^[^ ]* //p')"
+            if [ -n "$log_file" ]; then
+              echo "::group::Filtered npm install diagnostics"
+              grep -Ei 'ERR|error|timed out|ECONN|EAI_AGAIN|fetch|reify' "$log_file" \
+                | sed -E 's#(https?://)[^/@[:space:]]+:[^/@[:space:]]+@#\1[redacted]@#g; s#(Authorization: Bearer )[[:graph:]]+#\1[redacted]#gi; s#([?&](token|key|password|auth)=)[^&[:space:]]+#\1[redacted]#gi; s#(_authToken=)[^[:space:]]+#\1[redacted]#gi' \
+                || true
+              echo "::endgroup::"
+            fi
+            exit "$install_status"
+          fi
 
       - name: Audit dependency advisories
         run: npm audit --audit-level=high
