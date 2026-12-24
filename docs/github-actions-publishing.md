@@ -11,15 +11,17 @@
 
 It runs on every push to `main` and on manual runs (Actions tab, "Publish rules to Neon", "Run workflow"). A manual run from any other branch is skipped, so the secret is never used there. Pull requests do not trigger it.
 
-## One-time database setup and secret
+## Database migrations and publisher secret
 
-Before the first channel-based publish, apply `rule-publishing/neon-schema.sql` and then `rule-publishing/neon-roles.sql` as the Neon database owner. This creates channel pointers and the automatic, append-only production history trigger. The workflow cannot create or migrate production schema.
+Before the first channel-based publish, apply pending migrations using the protected, manual workflow described in [`database-migrations.md`](database-migrations.md). The publisher workflow cannot create or migrate production schema. Keep migration credentials separate from the restricted publisher credential.
 
 | Name | Value |
 |---|---|
 | `RULES_PUBLISHING_DATABASE_URL` | The Neon connection string of the restricted login `rules_publishing_workflow` |
 
 Add it in the GitHub repository: Settings, Secrets and variables, Actions, "New repository secret". Use the same name and value as the Cloudflare Workers Builds secret in `docs/cloudflare-workers-builds.md`. Take the string from the Neon Console (project `benefit-and-tax-rules`, Connect, role `rules_publishing_workflow`, database as in the Worker). Prefer the direct (not pooled) host. Never use the owner login here: this login can only read and insert release data and update channel pointers; a protected database trigger appends history.
+
+The separate migration credential belongs in the `rules-db-migrations` GitHub Environment as `RULES_MIGRATION_DATABASE_URL`; configure required reviewers and restrict that environment to `main` before using its apply mode. Do not add the migration credential as a repository secret.
 
 ## Promotion to production
 

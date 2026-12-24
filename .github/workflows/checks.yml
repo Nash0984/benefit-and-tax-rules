@@ -19,6 +19,22 @@ jobs:
   checks:
     name: Rule checks and unit tests
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_DB: postgres
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      TEST_DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
     permissions:
       contents: read
     timeout-minutes: 20
@@ -39,7 +55,23 @@ jobs:
       - name: Install dependencies
         run: |
           PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r requirements.lock
-          npm ci --ignore-scripts
+          if npm ci --ignore-scripts --no-audit --no-fund; then
+            :
+          else
+            install_status=$?
+            log_file="$(find "$HOME/.npm/_logs" -maxdepth 1 -type f -name '*-debug-0.log' -printf '%T@ %p\n' | sort -nr | sed -n '1s/^[^ ]* //p')"
+            if [ -n "$log_file" ]; then
+              echo "::group::Filtered npm install diagnostics"
+              grep -Ei 'ERR|error|timed out|ECONN|EAI_AGAIN|fetch|reify' "$log_file" \
+                | sed -E 's#(https?://)[^/@[:space:]]+:[^/@[:space:]]+@#\1[redacted]@#g; s#(Authorization: Bearer )[[:graph:]]+#\1[redacted]#gi; s#([?&](token|key|password|auth)=)[^&[:space:]]+#\1[redacted]#gi; s#(_authToken=)[^[:space:]]+#\1[redacted]#gi' \
+                || true
+              echo "::endgroup::"
+            fi
+            exit "$install_status"
+          fi
+
+      - name: Audit dependency advisories
+        run: npm audit --audit-level=high
 
       - name: Build the independent proof checker (Ethos and the cvc5 CPC signatures)
         run: |
@@ -54,3 +86,6 @@ jobs:
         env:
           REQUIRE_PROOF_CHECK: '1'
         run: npm run test:unit
+
+      - name: Run the PostgreSQL migration and publishing tests
+        run: npm run test:db
