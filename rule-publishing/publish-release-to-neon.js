@@ -1,4 +1,4 @@
-// Publishes the release of this checkout into the published schema (neon-schema.sql) of a Postgres database:
+// Publishes the release of this checkout into the published schema managed by rule-publishing/migrations:
 // Neon in the Cloudflare Workers Builds deploy command, a dedicated test database in the tests. It inserts
 // immutable release content and advances one channel in a transaction. Re-publishing an existing commit may move
 // that channel but never changes release data. The manifest and every stored rule record are checked in Postgres.

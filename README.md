@@ -145,7 +145,7 @@ When Cloudflare Workers Builds is connected, each commit of `main` that passes i
 
 A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md).
 
-Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Workers Builds is connected: it builds each pull request and reports the result as a comment on it. Two GitHub Actions workflows also run from this repository: `.github/workflows/checks.yml` (the rule checks and unit tests, on every pull request and every push to `main`) and `.github/workflows/publish-rules-to-neon.yml` (publishing, on `main` only).
+Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Workers Builds is connected: it builds each pull request and reports the result as a comment on it. Three GitHub Actions workflows also run from this repository: `.github/workflows/checks.yml` (rule, unit, and PostgreSQL integration tests on pull requests and pushes to `main`), `.github/workflows/publish-rules-to-neon.yml` (publishing on `main` only), and `.github/workflows/migrate-rules-database.yml` (manual migration preview or apply from `main`).
 
 How a release is staged after all checks pass on `main`:
 
@@ -153,9 +153,9 @@ How a release is staged after all checks pass on `main`:
 2. `rule-publishing/publish-release-to-neon.js` inserts the release in one transaction with the `rules_publishing_workflow` login, stores each distinct record once, then has Postgres recompute the manifest and rule hashes. Publishing the same commit again can safely advance `staging` without moving `production`.
 3. The Worker deploys with Wrangler. The build verifies `/v1/channels/staging` and the exact release manifest. It also checks that the default `/v1` route matches the `production` pointer. If configured, the build asks Cloudflare Pages to rebuild grahamoneill.com.
 
-Tables (`rule-publishing/neon-schema.sql`, schema `published`): immutable `releases`, content-addressed `rule_records`, per-release `release_rules`, mutable `release_channels` pointers, and append-only `promotion_history`. Roles (`rule-publishing/neon-roles.sql`): `rules_publisher` may select and insert release data, and may update only channel pointers; a protected database trigger appends production history. `rules_reader` may only select. Neither role can update or delete immutable releases or change promotion history. Their logins `rules_publishing_workflow` and `rules_api_worker` stay NOLOGIN until credentials are configured.
+The versioned migrations in `rule-publishing/migrations/` create the `published` schema: immutable `releases`, content-addressed `rule_records`, per-release `release_rules`, mutable `release_channels` pointers, append-only `promotion_history`, and the release-reader and publisher roles. The publisher may select and insert release data and update channel pointers; a protected database trigger records production history. The reader may only select. Neither role can update or delete immutable releases or change promotion history. See [`docs/database-migrations.md`](docs/database-migrations.md) for the migration history, preview/apply workflow, and required GitHub environment setup.
 
-Before enabling the new pipeline, apply the updated `neon-schema.sql` and `neon-roles.sql` once as the Neon database owner. This code change does not alter the live database.
+The migration workflow is manual and uses a separate, environment-scoped migration credential. It does not run automatically on pushes and this repository change does not alter the live database.
 
 The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the production channel by default, plus:
 
@@ -175,17 +175,18 @@ Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `
 
 To promote a specific staged release, read its `commit` and `manifestSha256` from `GET /v1/channels/staging`, review or test that release, then run `npm run promote-release -- --commit "$STAGING_COMMIT" --manifest-sha256 "$STAGING_MANIFEST_SHA256"` with the publisher database secret configured. The command refuses promotion if staging has moved or if the manifest hash does not match the database contents.
 
-Setup that needs the owner (once):
+Setup that needs the owner:
 
-1. Confirm the production `rules_publishing_workflow` and `rules_api_worker` logins have credentials in the Neon project.
-2. Connect the Worker to this private GitHub repository through Cloudflare Workers Builds and authorize the Cloudflare Workers & Pages GitHub App for the repository. Configure the build and deploy settings in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md).
-3. After the first deploy, add the Worker secret `RULES_READING_DATABASE_URL` (the `rules_api_worker` pooled connection string) under Workers & Pages, `benefit-and-tax-rules-api`, Settings, Variables and Secrets.
-4. To offer independent checks on the published Worker, add `Z3_SOLVER_API_URL` as a Worker secret containing the HTTPS origin of the matching local HTTP API. The Worker leaves the option unavailable when this secret is absent, the service is unavailable, or its release fingerprint differs.
+1. Configure the protected GitHub environment and apply migrations using the plan/apply steps in [`docs/database-migrations.md`](docs/database-migrations.md).
+2. Confirm the production `rules_publishing_workflow` and `rules_api_worker` logins have credentials in the Neon project.
+3. Connect the Worker to this private GitHub repository through Cloudflare Workers Builds and authorize the Cloudflare Workers & Pages GitHub App for the repository. Configure the build and deploy settings in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md).
+4. After the first deploy, add the Worker secret `RULES_READING_DATABASE_URL` (the `rules_api_worker` pooled connection string) under Workers & Pages, `benefit-and-tax-rules-api`, Settings, Variables and Secrets.
+5. To offer independent checks on the published Worker, add `Z3_SOLVER_API_URL` as a Worker secret containing the HTTPS origin of the matching local HTTP API. The Worker leaves the option unavailable when this secret is absent, the service is unavailable, or its release fingerprint differs.
 
 Test suites are separated by runtime dependency and fail loudly instead of silently skipping:
 
 - `npm run test:unit` runs all self-contained unit and contract tests (no database or browser required).
-- `npm run test:db` runs the PostgreSQL publishing and Worker read-path integration test. Against local or CI PostgreSQL with `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), each run creates and drops its own temporary database so parallel runs never collide. Against Neon's branch-only `rules_ci_sandbox` (`PUBLISHING_TEST_DATABASE_URL` without `CREATEDB`), it verifies the database and role safety fence and serializes runs with a PostgreSQL advisory lock.
+- `npm run test:db` runs the PostgreSQL migration, publishing, and Worker read-path integration test. Against local or CI PostgreSQL with `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), each run creates and drops its own temporary database so parallel runs never collide. Against Neon's branch-only `rules_ci_sandbox` (`PUBLISHING_TEST_DATABASE_URL` without `CREATEDB`), it verifies the database and role safety fence, resets only the isolated published schema and migration-history table, and serializes runs with a PostgreSQL advisory lock.
 - `npm run test:browser` runs the real-Chromium Playwright browser tests (microsimulation downloads and household roster screening).
 - `npm test` runs `test:unit` and `test:db`; `npm run test:all` runs `test:unit`, `test:db`, and `test:browser`.
 

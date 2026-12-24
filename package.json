@@ -14,6 +14,7 @@
     "mcp-server": "node mcp-server/start.js",
     "publish-release": "node rule-publishing/publish-release-to-neon.js",
     "promote-release": "node rule-publishing/promote-release-channel.js",
+    "db:migrate": "node-pg-migrate",
     "check-rules": "node rule-checks/run-all-checks.js",
     "readme-counts": "node rule-checks/readme-counts.js",
     "sonar:report": "node scripts/read-sonar-report.mjs",
@@ -29,6 +30,7 @@
     "rate-limiter-flexible": "^11.9.0"
   },
   "devDependencies": {
+    "node-pg-migrate": "^9.0.1",
     "playwright-core": "^1.66.0",
     "wrangler": "4.173.1"
   }

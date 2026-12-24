@@ -13,6 +13,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { runner as runMigrations } from 'node-pg-migrate';
 import { buildRelease } from './build-release.js';
 import { checkPublishedRelease, promoteRelease, publishRelease } from './publish-release-to-neon.js';
 import { createApi } from '../http-api/server.js';
@@ -25,8 +27,21 @@ const OLDER = 'a'.repeat(40);
 const NEWER = 'b'.repeat(40);
 const SANDBOX_LOCK_ID = 7461782026;
 const LOCAL_POSTGRES_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'helium']);
-
+const MIGRATIONS_DIR = fileURLToPath(new URL('./migrations/', import.meta.url));
 const sql = (relativePath) => readFileSync(new URL(relativePath, import.meta.url), 'utf8');
+
+function applyMigrations(client) {
+  return runMigrations({
+    dbClient: client,
+    dir: MIGRATIONS_DIR,
+    direction: 'up',
+    migrationsTable: 'pgmigrations',
+    migrationsSchema: 'public',
+    schema: 'public',
+    checkOrder: true,
+    singleTransaction: true,
+  });
+}
 
 function resolveTestDatabaseUrl() {
   if (process.env.TEST_DATABASE_URL) return process.env.TEST_DATABASE_URL;
@@ -78,6 +93,7 @@ async function withIsolatedDatabase(baseUrl, run) {
     await admin.query('SELECT pg_advisory_lock($1)', [SANDBOX_LOCK_ID]);
     lockedSandbox = true;
     await admin.query('DROP SCHEMA IF EXISTS published CASCADE');
+    await admin.query('DROP TABLE IF EXISTS public.pgmigrations');
     return await run(admin, { ephemeralDatabase: false });
   } finally {
     if (testClient) {
@@ -122,10 +138,41 @@ async function asRole(client, role, fn) {
 test('publishing: a release loads once, reads back unchanged, and the worker answers from it as from memory', async () => {
   const url = resolveTestDatabaseUrl();
   await withIsolatedDatabase(url, async (client, { ephemeralDatabase }) => {
-    for (let i = 0; i < 2; i += 1) {
-      await client.query(sql('./neon-schema.sql'));
-      await client.query(sql('./neon-roles.sql'));
-    }
+    await applyMigrations(client);
+    await applyMigrations(client);
+    const { rows: [migrationCount] } = await client.query('SELECT count(*)::int AS count FROM public.pgmigrations');
+    assert.equal(migrationCount.count, 2, 'both versioned migrations should be recorded exactly once');
+
+    await client.query('DROP SCHEMA IF EXISTS published CASCADE');
+    await client.query('DROP TABLE IF EXISTS public.pgmigrations');
+    await client.query(`
+      CREATE SCHEMA published;
+      CREATE TABLE published.releases (
+        commit text PRIMARY KEY CHECK (commit ~ '^[0-9a-f]{40}$'),
+        version text NOT NULL,
+        published_at timestamptz NOT NULL DEFAULT now(),
+        manifest_sha256 text NOT NULL CHECK (manifest_sha256 ~ '^[0-9a-f]{64}$'),
+        manifest text NOT NULL,
+        rule_count integer NOT NULL,
+        version_count integer NOT NULL,
+        program_count integer NOT NULL,
+        jurisdiction_count integer NOT NULL,
+        fact_count integer NOT NULL,
+        catalogs text NOT NULL,
+        engine text NOT NULL,
+        engine_sha256 text NOT NULL CHECK (engine_sha256 ~ '^[0-9a-f]{64}$'),
+        repository text
+      );
+    `);
+    await applyMigrations(client);
+    await applyMigrations(client);
+    const { rows: [legacyMigrationCount] } = await client.query('SELECT count(*)::int AS count FROM public.pgmigrations');
+    assert.equal(legacyMigrationCount.count, 2, 'migrations should adopt a legacy releases table exactly once');
+    const { rows: [foreignKeyIndex] } = await client.query(
+      `SELECT indexdef FROM pg_indexes
+       WHERE schemaname = 'published' AND indexname = 'releases_commit_manifest_unique'`,
+    );
+    assert.match(foreignKeyIndex.indexdef, /UNIQUE INDEX .*\(commit, manifest_sha256\)/u);
 
     if (ephemeralDatabase) {
       for (let i = 0; i < 2; i += 1) {
