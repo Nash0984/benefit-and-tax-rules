@@ -55,7 +55,10 @@ jobs:
       - name: Install dependencies
         run: |
           PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: --require-hashes -r requirements.lock
-          npm ci --ignore-scripts
+          npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Audit dependency advisories
+        run: npm audit --audit-level=high
 
       - name: Build the independent proof checker (Ethos and the cvc5 CPC signatures)
         run: |

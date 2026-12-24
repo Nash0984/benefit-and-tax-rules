@@ -33,7 +33,7 @@ python3 -m venv "$temporary_directory/python"
 export PATH="$temporary_directory/python/bin:$PATH"
 PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --only-binary :all: -r requirements.txt
 
-npm ci --ignore-scripts
+npm ci --ignore-scripts --no-audit --no-fund
 npm run check-rules
 npm test
 
