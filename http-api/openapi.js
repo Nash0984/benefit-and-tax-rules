@@ -358,11 +358,11 @@ export function buildOpenApiDocument({
           ruleMaterials: ref('ProgramRuleMaterials'),
           limitations: { type: 'array', items: { type: 'string' }, description: 'Known limits of a partial decision; empty when no decision rule is registered.' } } },
         ProgramRuleMaterials: { type: 'object', required: ['totalRuleCount', 'byJurisdiction'], properties: {
-          totalRuleCount: { type: 'integer', minimum: 0, description: 'Number of rule records located at this jurisdiction or an ancestor. This is a material inventory, not a claim that every rule is active or decides the whole program.' },
+          totalRuleCount: { type: 'integer', minimum: 0, description: 'Number of records at this jurisdiction or its ancestors; state lookups also include in-area local records. This is a material inventory, not a claim that every rule is active or decides the whole program.' },
           byJurisdiction: { type: 'array', items: ref('ProgramRuleMaterialSource') } } },
         ProgramRuleMaterialSource: { type: 'object', required: ['sourceJurisdiction', 'relationship', 'ruleCount'], properties: {
           sourceJurisdiction: { type: 'string', description: 'Jurisdiction where these rule records are maintained.' },
-          relationship: { type: 'string', enum: ['direct', 'inherited'], description: 'Direct means the requested jurisdiction issued the records; inherited means the records are from an ancestor jurisdiction.' },
+          relationship: { type: 'string', enum: ['direct', 'inherited', 'in_area_local'], description: 'Direct means the requested jurisdiction issued the records; inherited means an ancestor issued them; in_area_local means a local government within a state issued them. Local records are listed as material, not treated as statewide rules.' },
           ruleCount: { type: 'integer', minimum: 1 },
           ruleIds: { type: 'array', items: { type: 'string' }, description: 'Included on a single program/jurisdiction lookup; use get_rule for each record. Omitted from catalog lists to keep them compact.' } } },
         ValidationEvidence: { type: 'object', required: ['kind', 'reference'], properties: {

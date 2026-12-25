@@ -84,7 +84,7 @@ function indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex 
   return index;
 }
 
-function indexJurisdictionAncestors(jurisdictions, hierarchy) {
+function indexJurisdictionScope(jurisdictions, hierarchy) {
   const ids = new Set(jurisdictions.map(({ id }) => id));
   const parents = new Map(jurisdictions.map(({ id }) => [id, []]));
   if (hierarchy !== undefined) {
@@ -112,6 +112,11 @@ function indexJurisdictionAncestors(jurisdictions, hierarchy) {
   };
   for (const id of ids) visit(id);
 
+  const children = new Map(jurisdictions.map(({ id }) => [id, []]));
+  for (const [child, parentIds] of parents) {
+    for (const parent of parentIds) children.get(parent).push(child);
+  }
+
   const ancestors = new Map();
   for (const id of ids) {
     const result = [];
@@ -129,7 +134,29 @@ function indexJurisdictionAncestors(jurisdictions, hierarchy) {
     }
     ancestors.set(id, [id, ...result]);
   }
-  return ancestors;
+
+  // A state-level material inventory also includes local governments within that state.
+  // These sources remain explicitly labeled local; they are not statewide applicability findings.
+  const inAreaLocalJurisdictions = new Map();
+  for (const { id, geoLevel } of jurisdictions) {
+    const result = [];
+    if (geoLevel === 'state') {
+      const visited = new Set([id]);
+      let frontier = [...(children.get(id) ?? [])];
+      while (frontier.length) {
+        const level = [...new Set(frontier)].sort(byCodeUnit);
+        frontier = [];
+        for (const child of level) {
+          if (visited.has(child)) continue;
+          visited.add(child);
+          result.push(child);
+          frontier.push(...(children.get(child) ?? []));
+        }
+      }
+    }
+    inAreaLocalJurisdictions.set(id, result);
+  }
+  return { ancestors, inAreaLocalJurisdictions };
 }
 
 /** Validate the explicit decision-rule register and build its pair lookup. */
@@ -215,7 +242,7 @@ export function indexProgramDecisions({
   const knownPrograms = new Map(programs.map((entry) => [entry.id, entry]));
   const jurisdictionNames = indexJurisdictionNames(jurisdictions);
   const materialIndex = indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex });
-  const jurisdictionAncestors = indexJurisdictionAncestors(jurisdictions, jurisdictionHierarchy);
+  const jurisdictionScope = indexJurisdictionScope(jurisdictions, jurisdictionHierarchy);
   const index = new Map();
   for (const decision of decisionRules.decisions) {
     if (!knownPrograms.has(decision.program)) throw new Error(`decision rule names unknown program ${decision.program}`);
@@ -263,18 +290,23 @@ export function indexProgramDecisions({
   }
   index.coverageDefaults = { registered: registeredDefaults, unregistered: unregisteredDefaults };
   index.ruleMaterialIndex = materialIndex;
-  index.jurisdictionAncestors = jurisdictionAncestors;
+  index.jurisdictionAncestors = jurisdictionScope.ancestors;
+  index.inAreaLocalJurisdictions = jurisdictionScope.inAreaLocalJurisdictions;
   return index;
 }
 
 function ruleMaterialsFor({ program, jurisdiction, decisionIndex, includeRuleIds = false }) {
   const byJurisdiction = [];
-  for (const sourceJurisdiction of decisionIndex.jurisdictionAncestors.get(jurisdiction) ?? [jurisdiction]) {
+  const ancestors = decisionIndex.jurisdictionAncestors.get(jurisdiction) ?? [jurisdiction];
+  const inAreaLocal = decisionIndex.inAreaLocalJurisdictions.get(jurisdiction) ?? [];
+  for (const sourceJurisdiction of [...ancestors, ...inAreaLocal]) {
     const ruleIds = decisionIndex.ruleMaterialIndex.get(pairKey(program, sourceJurisdiction));
     if (!ruleIds?.length) continue;
     byJurisdiction.push({
       sourceJurisdiction,
-      relationship: sourceJurisdiction === jurisdiction ? 'direct' : 'inherited',
+      relationship: sourceJurisdiction === jurisdiction
+        ? 'direct'
+        : ancestors.includes(sourceJurisdiction) ? 'inherited' : 'in_area_local',
       ruleCount: ruleIds.length,
       ...(includeRuleIds ? { ruleIds } : {}),
     });

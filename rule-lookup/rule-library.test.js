@@ -99,6 +99,15 @@ test('program decisions: every catalog pair separates unknown applicability from
   assert.ok(federalSource.ruleIds.length > 0, 'single-pair lookups expose exact source rule IDs');
   assert.equal(federalSource.ruleCount, federalSource.ruleIds.length);
 
+  const illinoisLocalMaterial = service.getProgramDecision({ program: 'chicago-citykey', jurisdiction: 'IL' });
+  assert.equal(illinoisLocalMaterial.applicability, 'unknown', 'local rule material does not invent a statewide applicability assessment');
+  const chicagoSource = illinoisLocalMaterial.ruleMaterials.byJurisdiction.find(({ sourceJurisdiction }) => sourceJurisdiction === 'CHI');
+  assert.equal(chicagoSource.relationship, 'in_area_local');
+  assert.ok(chicagoSource.ruleIds.length > 0);
+  const nationalLocalMaterial = service.getProgramDecision({ program: 'chicago-citykey', jurisdiction: 'US' });
+  assert.ok(!nationalLocalMaterial.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction }) => sourceJurisdiction === 'CHI'),
+    'a federal-level lookup does not treat one city’s rules as national material');
+
   const ccdfUs = service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'uNiTeD sTaTeS' });
   assert.equal(ccdfUs.jurisdiction, 'US');
   assert.equal(ccdfUs.status, 'partial');

@@ -161,6 +161,10 @@ test('mcp server: tools return text and structured content, and refuse with a re
   assert.ok(newYorkCitySnap.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, ruleIds }) => (
     sourceJurisdiction === 'US' && ruleIds.length > 0
   )));
+  const illinoisLocalMaterial = call('get_program_decision', { program: 'chicago-citykey', jurisdiction: 'IL' }).structuredContent;
+  assert.ok(illinoisLocalMaterial.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, relationship, ruleIds }) => (
+    sourceJurisdiction === 'CHI' && relationship === 'in_area_local' && ruleIds.length > 0
+  )));
   const programDecision = call('evaluate_program_decision', {
     program: 'child-care-assistance-ccdf',
     jurisdiction: 'United States',

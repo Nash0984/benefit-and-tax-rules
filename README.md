@@ -73,7 +73,7 @@ MCP client setup: `{"mcpServers": {"rules-jawn": {"command": "node", "args": ["m
 |---|---|---|
 | `GET /v1` | | Version, repository, counts and the list of routes |
 | `GET /v1/programs`, `/v1/jurisdictions`, `/v1/facts` | `list_programs`, `list_jurisdictions`, `list_facts` | The three catalogs |
-| `GET /v1/decisions` | `list_program_decisions` | Every pair with separate applicability, coverage, lifecycle, validation evidence, and compact direct/inherited rule-material counts; MCP pages include total and offset |
+| `GET /v1/decisions` | `list_program_decisions` | Every pair with separate applicability, coverage, lifecycle, validation evidence, and compact direct/inherited counts; state rows also list in-area local material separately. MCP pages include total and offset |
 | `GET /v1/decisions/{program}/{jurisdiction}` | `get_program_decision` | The coverage assessment and rule IDs grouped by the jurisdiction that issued each record |
 | `POST /v1/decisions/{program}/{jurisdiction}/evaluate` | `evaluate_program_decision` | Result, release, effective date, missing facts, full trace, legal sources, and coverage notice |
 | `GET /v1/rules?program=&jurisdiction=&kind=&q=&limit=&offset=` | `search_rules` | Rule summaries, one page at a time |

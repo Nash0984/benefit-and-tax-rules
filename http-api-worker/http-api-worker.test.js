@@ -249,6 +249,13 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.ok(detailedFederalRules.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, ruleIds }) => (
     sourceJurisdiction === 'US' && ruleIds.length > 0
   )));
+  const illinoisLocalMaterial = (await read('/v1/decisions/chicago-citykey/IL')).body;
+  assert.ok(illinoisLocalMaterial.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, relationship, ruleIds }) => (
+    sourceJurisdiction === 'CHI' && relationship === 'in_area_local' && ruleIds.length > 0
+  )));
+  assert.ok(!(await read('/v1/decisions/chicago-citykey/US')).body.ruleMaterials.byJurisdiction.some(
+    ({ sourceJurisdiction }) => sourceJurisdiction === 'CHI',
+  ));
   assert.deepEqual(
     (await read(`/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`)).body,
     service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'United States' }),
