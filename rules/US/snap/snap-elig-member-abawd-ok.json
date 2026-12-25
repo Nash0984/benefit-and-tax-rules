@@ -90,7 +90,7 @@
         "reason": "Imported from Nash0984/qc_platform settings/rules at e2b2e7e7."
       },
       "title": "Individual has not used up the ABAWD time limit",
-      "notes": "countable_months_in_window is the count of months in the preceding 36 where benefits were received without working or participating 20 hours, without an exception, and not under a (o)(2)(D) month. For California, evaluate snap.ca.abawd.county-waiver-active for the member's county and benefit month, then pass that result as m.county_abawd_waived. The statewide California waiver ended September 30, 2026; it does not replace this county-and-month check. Start date is enactment because the exceptions changed then; the 3-in-36 rule itself is older."
+      "notes": "countable_months_in_window is the count of months in the preceding 36 where benefits were received without working or participating 20 hours, without an exception, and not under a (o)(2)(D) month. For California, evaluate snap.ca.abawd.county-waiver-active for the member's county and benefit month, then pass that result as m.county_abawd_waived. The statewide California waiver ended January 31, 2026; it does not replace this county-and-month check. Start date is enactment because the exceptions changed then; the 3-in-36 rule itself is older."
     }
   ],
   "origin": [
