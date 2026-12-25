@@ -47,19 +47,22 @@
           "citation": "FNS response to the New Mexico time limit waiver request (Oct. 23, 2025)",
           "role": "sets",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/nm-abawd-response-fy2026.pdf",
-          "quote": "The State agency requested to waive the ABAWD time limit in one county and four reservation areas from January 1, 2026, to December 31, 2026."
+          "quote": "The State agency requested to waive the ABAWD time limit in one county and four reservation areas from January 1, 2026, to December 31, 2026.",
+          "quote_sha256": "3017d9058fc86e45d5d28db0529d65f85c201fb03840ce01188eceded6306907"
         },
         {
           "citation": "USDA Food and Nutrition Administration, Status of State ABAWD Time Limit Waivers, Fiscal Year 2026, 1st Quarter",
           "role": "explains",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY26-Quarter-1-ABAWD-Waiver-Status.pdf",
-          "quote": "States and Territories approved for partial time limit waivers — (15) ... New Mexico ... Updated to show waivers in effect as of October 1, 2025."
+          "quote": "States and Territories approved for partial time limit waivers — (15) ... New Mexico ... Updated to show waivers in effect as of October 1, 2025.",
+          "quote_sha256": "2a71d63e71f2018834e616a581e47924a216715e7c71382d5d12b2a3d6b90814"
         },
         {
           "citation": "USDA Food and Nutrition Administration, Status of State ABAWD Time Limit Waivers, Fiscal Year 2027, 1st Quarter",
           "role": "explains",
           "url": "https://www.fna.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf",
-          "quote": "States and Territories approved for Statewide time limit waivers — (0) ... Updated to show waivers in effect as of October 1, 2026."
+          "quote": "States and Territories approved for Statewide time limit waivers — (0) ... Updated to show waivers in effect as of October 1, 2026.",
+          "quote_sha256": "e7020bc005d978ded641068f69aa015ae7942e5387cc6a40877924cea9b74678"
         }
       ],
       "evidence": {

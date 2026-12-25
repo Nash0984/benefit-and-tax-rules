@@ -29,3 +29,8 @@ test('the runner reports an empty rules folder as checked and clean', { skip: !h
   assert.equal(report.rulesChecked, 0);
   assert.deepEqual(report.problems, []);
 });
+
+// GitHub sets REQUIRE_PROOF_CHECK=1, so a missing Z3 fails the run there instead of skipping every test that needs it.
+test('Z3 is set up where it is required', { skip: process.env.REQUIRE_PROOF_CHECK !== '1' }, () => {
+  assert.equal(hasZ3, true, 'python3 cannot import z3');
+});

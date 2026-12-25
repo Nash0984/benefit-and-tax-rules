@@ -9,7 +9,7 @@ import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep a
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
-import { describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from './program-decisions.js';
+import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 
@@ -155,7 +155,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
       const decisions = programs.map((spec) => {
         const prog = typeof spec === 'string' ? spec : spec?.program;
         const juris = typeof spec === 'string' ? jurisdiction : (spec?.jurisdiction ?? jurisdiction);
-        return summarizeRosterDecision(evaluateProgramDecision({
+        return evaluateRosterDecision({
           program: prog,
           jurisdiction: juris,
           facts,
@@ -167,7 +167,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
           decisionIndex,
           book,
           release: { version },
-        }));
+        });
       });
       const ruleResults = ruleIds.map((rid) => evaluateRosterRule({
         ruleId: rid, rule: find(rid), book, derived, evaluatedOn: d, memberId, facts,

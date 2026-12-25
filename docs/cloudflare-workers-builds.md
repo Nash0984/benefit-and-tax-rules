@@ -38,7 +38,7 @@ Workers Builds supplies `WORKERS_CI`, `WORKERS_CI_BRANCH`, and `WORKERS_CI_COMMI
 
 ## GitHub merge behavior
 
-Cloudflare reports preview-build results on pull requests. This private repository's current GitHub plan does not allow required branch-protection checks, so GitHub cannot block a merge when a preview build fails. The GitHub Actions workflow `.github/workflows/checks.yml` runs the four rule checks and the unit tests on every pull request, so a failing rule shows as a red check on the pull request. Graham decides whether to merge when it is red. The `main` build runs the rule checks and unit tests again before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
+Cloudflare reports preview-build results on pull requests. This private repository's current GitHub plan does not allow required branch-protection checks, so GitHub cannot block a merge when a preview build fails. The GitHub Actions workflow `.github/workflows/checks.yml` runs the rule checks, the unit and database tests and the browser tests on every pull request, so a failing rule shows as a red check on the pull request. Graham decides whether to merge when it is red. The `main` build runs the rule checks and unit tests again before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
 
 ## Release record
 

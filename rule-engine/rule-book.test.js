@@ -100,6 +100,9 @@ test('multi-entity household list operators: sum, count, any, all, filter, map, 
   assert.equal(book.value('hh.children', facts, '2026-03-01'), 1);
   assert.equal(book.value('hh.has-elderly', facts, '2026-03-01'), true);
   assert.equal(book.value('hh.all-citizens', facts, '2026-03-01'), true);
+  const mixed = { ...facts, members: [...facts.members, { age: 40, wages: 0, citizen: false }] };
+  assert.equal(book.value('hh.all-citizens', mixed, '2026-03-01'), false, 'one member who does not match makes all false');
+  assert.equal(book.value('hh.all-citizens', { ...facts, members: [] }, '2026-03-01'), true);
   assert.deepEqual(book.value('hh.adult-wages', facts, '2026-03-01'), [200000, 50000]);
   assert.equal(book.value('hh.head-age', facts, '2026-03-01'), 34);
 });
@@ -422,11 +425,15 @@ test('typed { value, unit, period } facts succeed on real SNAP, Medicaid, WIC, L
     }, day),
     (err) => err instanceof RuleError && err.code === 'fact_type_conflict',
   );
-  assert.equal(book.value('ontology.ak-snap-net-income-100fpl', {
-    net_monthly_income: { value: 140000, unit: 'cents', period: 'month' },
+  // The rule reads "income within the limit means eligible". Marked not eligible, it is broken at the limit and kept one cent over it,
+  // so the answer comes from the two amounts. Marked eligible, it would be true at any income.
+  const alaskaNet = (cents) => book.value('ontology.ak-snap-net-income-100fpl', {
+    net_monthly_income: { value: cents, unit: 'cents', period: 'month' },
     federal_poverty_level: { value: 150000, unit: 'cents', period: 'month' },
-    snap_ak_net_income_eligible: { value: true, unit: 'bool', period: 'none' },
-  }, day), true);
+    snap_ak_net_income_eligible: { value: false, unit: 'bool', period: 'none' },
+  }, day);
+  assert.equal(alaskaNet(150000), false);
+  assert.equal(alaskaNet(150001), true);
   assert.throws(
     () => book.value('ontology.ak-snap-net-income-100fpl', {
       net_monthly_income: { value: 1680000, unit: 'cents', period: 'year' },
@@ -593,6 +600,13 @@ test('rule-book engine hardening: prototype-safe lookups/facts, typed flipPoint 
 
   // Typed null/undefined facts count as missing in missingFacts (matching _readFact)
   assert.deepEqual(book.missingFacts('test.typedFlip', { magi_income: { value: null, unit: 'cents', period: 'month' } }, day), ['magi_income']);
+  for (const value of [null, undefined]) {
+    assert.throws(
+      () => book.value('test.typedFlip', { magi_income: { value, unit: 'cents', period: 'month' } }, day),
+      (e) => e instanceof RuleError && e.code === 'missing_fact' && e.missingFacts[0] === 'magi_income',
+      'a typed fact with no value is missing, never a zero',
+    );
+  }
 
   // flipPoint supports typed facts
   const flipTyped = book.flipPoint('test.typedFlip', { magi_income: { value: 199000, unit: 'cents', period: 'month' } }, day, 'magi_income', { step: 500 });
@@ -1420,4 +1434,226 @@ test('entity and assistance-unit layer derives legally distinct units from one h
   } finally {
     rmSync(tmpRoot, { recursive: true, force: true });
   }
+});
+
+test('explanation gate names only the checks it reached, and says why it refused', () => {
+  // The gate reads a finished solver result, so this needs no Z3, cvc5 or Ethos.
+  const quote = 'Gross monthly income shall not exceed 130 percent of the federal poverty level.';
+  const solved = {
+    status: 'resolved',
+    rule: { id: 'demo.gross', day: '2026-03-01', quoteHashes: [{ quoteSha256: sha256(quote) }] },
+    value: false,
+    jsAgreement: true,
+    solver: { uniqueness: 'unsat', proofDigest: 'a'.repeat(64), proofChecked: true, proofCheck: { status: 'correct' } },
+  };
+  const UNIQUE = 'z3_uniqueness_for_these_facts';
+  const AGREES = 'javascript_engine_agrees';
+  const HASHES = 'quoted_excerpts_match_attested_hashes';
+  const APPEARS = 'quoted_excerpts_appear_in_explanation';
+  const PROOF = 'uniqueness_proof_rechecked_by_cvc5_and_ethos';
+  const NEVER = ['smt_script_matches_the_rule', 'explanation_claims_match_the_result', 'rule_matches_the_law'];
+  const gate = (overrides = {}) => gateExplanationOnSolverResult({ explanation: `Denied: "${quote}"`, solved, quotedExcerpts: [quote], ...overrides });
+  const notConfigured = { ...solved.solver, proofChecked: false, proofCheck: { reasonCode: 'PROOF_CHECKER_NOT_CONFIGURED' } };
+  const rejected = { ...solved.solver, proofChecked: false, proofCheck: { reasonCode: 'PROOF_REJECTED' } };
+
+  for (const [label, request, reasonCode, checked] of [
+    ['everything passes', {}, undefined, [UNIQUE, AGREES, HASHES, APPEARS, PROOF]],
+    ['no proof checker is set up', { solved: { ...solved, solver: notConfigured } }, undefined, [UNIQUE, AGREES, HASHES, APPEARS]],
+    ['the solver never ran', { solved: { status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE' } }, 'SOLVER_UNAVAILABLE', []],
+    ['the solver ran out of time', { solved: { status: 'unresolved', reasonCode: 'SOLVER_TIMEOUT', uniqueness: 'unknown' } }, 'SOLVER_TIMEOUT', []],
+    ['two answers fit', { solved: { status: 'unresolved', reasonCode: 'RULE_RESULT_UNPROVEN', uniqueness: 'sat' } }, 'RULE_RESULT_UNPROVEN', [UNIQUE]],
+    ['the engines disagree', { solved: { ...solved, jsAgreement: false, solver: notConfigured } }, 'ENGINES_DISAGREE', [UNIQUE, AGREES]],
+    ['the proof was rejected', { solved: { ...solved, solver: rejected } }, 'PROOF_REJECTED', [UNIQUE, AGREES]],
+    ['no excerpt was sent', { quotedExcerpts: [] }, 'QUOTE_EXCERPTS_REQUIRED', [UNIQUE, AGREES, PROOF]],
+    ['the excerpts are not a list', { quotedExcerpts: quote }, 'QUOTE_EXCERPTS_INVALID', [UNIQUE, AGREES, PROOF]],
+    ['the excerpt is made up', { explanation: 'Denied: made up', quotedExcerpts: ['made up'] }, 'UNATTESTED_QUOTE_EXCERPT', [UNIQUE, AGREES, HASHES, PROOF]],
+    ['the excerpt is not in the text', { explanation: 'Denied.' }, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION', [UNIQUE, AGREES, HASHES, APPEARS, PROOF]],
+  ]) {
+    const reply = gate(request);
+    assert.equal(reply.allowed, reasonCode === undefined, label);
+    assert.equal(reply.reasonCode, reasonCode, label);
+    assert.deepEqual(reply.checked, checked, label);
+    const all = [UNIQUE, AGREES, HASHES, APPEARS, ...NEVER];
+    assert.deepEqual(reply.notChecked, [...(checked.includes(PROOF) ? [] : ['independent_proof_check']), ...all.filter((name) => !checked.includes(name))], label);
+  }
+  const nothing = gateExplanationOnSolverResult({ explanation: 'Denied.', quotedExcerpts: [quote] });
+  assert.equal(nothing.reasonCode, 'RULE_RESULT_UNRESOLVED');
+  assert.deepEqual(nothing.checked, []);
+});
+
+test('period conversion covers every pay period and each rounding mode', () => {
+  const convert = (amount, from, to, mode) => new RuleBook([
+    makeRule('p.convert', { logic: { expr: { op: 'convertPeriod', amount: { fact: 'amount' }, from, to, ...(mode ? { mode } : {}) } } }),
+  ]).value('p.convert', { amount }, '2026-03-01');
+  assert.equal(convert(120000, 'semimonth', 'month'), 240000, 'twice a month is 24 a year');
+  assert.equal(convert(120000, 'biweek', 'month'), 260000, 'every two weeks is 26 a year');
+  assert.equal(convert(10000, 'week', 'year'), 520000);
+  assert.equal(convert(1000, 'day', 'year'), 365000);
+  assert.equal(convert(1200000, 'year', 'month'), 100000);
+  assert.equal(convert(10000, 'week', 'month', 'floor'), 43333);
+  assert.equal(convert(10000, 'week', 'month', 'ceil'), 43334);
+  assert.equal(convert(10001, 'biweek', 'month'), 21669, '21668.83 rounds half up');
+  assert.equal(convert(10001, 'biweek', 'month', 'floor'), 21668);
+  assert.throws(() => convert(100, 'fortnight', 'month'), /unknown period/);
+});
+
+test('age in years counts the birthday month as well as the day', () => {
+  const book = new RuleBook([makeRule('d.age', { unit: 'count', logic: { expr: { op: 'ageYears', args: [{ fact: 'dob' }, { fact: 'asOf' }] } } })]);
+  const age = (dob, asOf) => book.value('d.age', { dob, asOf }, '2026-03-01');
+  assert.equal(age('2000-08-01', '2026-03-15'), 25, 'the birthday month has not come, though the day of the month has');
+  assert.equal(age('2000-02-28', '2026-03-15'), 26);
+  assert.equal(age('2000-02-20', '2026-03-15'), 26, 'the birthday month has passed, though the day of the month has not');
+  assert.equal(age('2000-03-15', '2026-03-15'), 26);
+  assert.equal(age('2000-03-16', '2026-03-15'), 25);
+});
+
+test('lookback min, max, latest and count read only the last periods asked for', () => {
+  const read = (agg) => new RuleBook([makeRule('lb', { logic: { expr: { op: 'lookback', fact: 'history', periods: 3, agg } } })])
+    .value('lb', { history: [50, 900, 300, 700, 400] }, '2026-03-01');
+  assert.equal(read('min'), 300);
+  assert.equal(read('max'), 700);
+  assert.equal(read('latest'), 400);
+  assert.equal(read('count'), 3);
+  assert.throws(() => read('median'), /unknown lookback aggregation/);
+});
+
+test('percentages round down, up and half up on both sides of zero, and refuse rates finer than 4 decimals', () => {
+  const pct = (of, rate, mode, step) => new RuleBook([makeRule('p', { logic: { expr: { op: 'pct', of, rate, mode, ...(step ? { step } : {}) } } })]).value('p', {}, '2026-03-01');
+  assert.equal(pct(101, 50, 'floor'), 50);
+  assert.equal(pct(101, 50, 'ceil'), 51);
+  assert.equal(pct(101, 50, 'half-up'), 51);
+  assert.equal(pct(-101, 50, 'floor'), -51, 'floor goes down, away from zero, for an amount below zero');
+  assert.equal(pct(-101, 50, 'ceil'), -50);
+  assert.equal(pct(12345, 10, 'floor', 100), 1200);
+  assert.equal(pct(1000000, 7.6543, 'half-up'), 76543);
+  assert.throws(() => pct(1000000, 7.65432, 'half-up'), /more than 4 decimal places/);
+});
+
+test('tax brackets read the schedule of the filing status given, and decimal rates as decimals', () => {
+  const tax = (extra, schedule) => new RuleBook([
+    makeRule('tax.schedule', { value: schedule }, { unit: 'json', kind: 'parameter' }),
+    makeRule('tax.owed', { logic: { expr: { op: 'brackets', amount: { fact: 'taxable' }, schedule: 'tax.schedule', ...extra } } }),
+  ]);
+  const byStatus = tax({ filingStatus: { fact: 'status' } }, {
+    single: [{ upTo: 1000000, rate: 10 }, { upTo: null, rate: 20 }],
+    married_filing_jointly: [{ upTo: 2000000, rate: 10 }, { upTo: null, rate: 20 }],
+  });
+  assert.equal(byStatus.value('tax.owed', { taxable: 3000000, status: 'single' }, '2026-03-01'), 500000);
+  assert.equal(byStatus.value('tax.owed', { taxable: 3000000, status: 'married_filing_jointly' }, '2026-03-01'), 400000);
+  assert.throws(() => byStatus.value('tax.owed', { taxable: 3000000, status: 'head_of_household' }, '2026-03-01'), /no entry for filingStatus "head_of_household"/);
+
+  const decimal = tax({ rateUnit: 'decimal' }, [{ upTo: 1000000, rate: 0.1 }, { upTo: null, rate: 0.055 }]);
+  assert.equal(decimal.value('tax.owed', { taxable: 3000000 }, '2026-03-01'), 210000, '10 percent of $10,000 and 5.5 percent of $20,000');
+});
+
+test('comparisons and yes-or-no operators refuse the wrong type of fact', () => {
+  const book = new RuleBook([
+    makeRule('t.le', { unit: 'bool', logic: { expr: { op: 'le', args: [{ fact: 'income' }, 200000] } } }),
+    makeRule('t.not', { unit: 'bool', logic: { expr: { op: 'not', args: [{ fact: 'answer' }] } } }),
+    makeRule('t.eq', { unit: 'bool', logic: { expr: { op: 'eq', args: [{ fact: 'answer' }, 1] } } }),
+  ]);
+  const value = (id, facts) => book.value(id, facts, '2026-03-01');
+  assert.throws(() => value('t.le', { income: '150000' }), /must be a number/);
+  assert.throws(() => value('t.le', { income: NaN }), /must be a number/);
+  for (const answer of [0, 1, 'yes', null]) assert.throws(() => value('t.not', { answer }), /must be true or false/);
+  assert.equal(value('t.eq', { answer: 1 }), true);
+  assert.equal(value('t.eq', { answer: '1' }), false, 'text is not equal to a number');
+  assert.equal(value('t.eq', { answer: true }), false, 'yes is not equal to 1');
+});
+
+test('a later override wins over an earlier one, and an override can replace a formula', () => {
+  const book = new RuleBook([
+    makeRule('limit', { value: 200000 }),
+    makeRule('test.eligible', { unit: 'bool', logic: { expr: { op: 'le', args: [{ fact: 'income' }, { ref: 'limit' }] } } }),
+  ]);
+  const first = book.withOverrides({ limit: 250000 });
+  const second = first.withOverrides({ limit: 300000 });
+  assert.equal(second.value('limit', {}, '2026-03-01'), 300000);
+  assert.equal(first.value('limit', {}, '2026-03-01'), 250000, 'the first copy is unchanged');
+
+  const both = first.withOverrides({ 'test.eligible': { logic: { expr: { op: 'lt', args: [{ fact: 'income' }, { ref: 'limit' }] } } } });
+  assert.equal(both.value('limit', {}, '2026-03-01'), 250000, 'an earlier override stays when a later one names another rule');
+  assert.equal(both.value('test.eligible', { income: 250000 }, '2026-03-01'), false, 'the replaced formula answers');
+  assert.equal(first.value('test.eligible', { income: 250000 }, '2026-03-01'), true);
+  assert.equal(book.withOverrides({ limit: { value: 1 } }).value('limit', {}, '2026-03-01'), 1);
+});
+
+test('uprating starts from the newest version that has ended', () => {
+  const version = (from, to, value) => ({
+    effective: { from, to }, status: 'active', value,
+    uprating: { index: 'index', base_date: from, rounding_step: 1 },
+    legal_basis: [{ citation: 'Test Cite', role: 'sets' }], change: { by: 'test', at: from, reason: 'test' },
+  });
+  const index = makeRule('index', { value: 100 }, { unit: 'count' });
+  index.versions = [['2024', 100], ['2025', 110], ['2026', 121]].map(([year, value]) => ({ ...index.versions[0], effective: { from: `${year}-01-01`, to: `${year}-12-31` }, value }));
+  const versions = [version('2024-01-01', '2024-12-31', 10000), version('2025-01-01', '2025-12-31', 20000)];
+  for (const order of [versions, [...versions].reverse()]) {
+    const book = new RuleBook([index, { ...makeRule('amount', {}), versions: order }]);
+    assert.equal(book.value('amount', {}, '2026-06-01'), 22000);
+  }
+});
+
+test('checkGovernance checks a minimum limit and each entry of a table', () => {
+  const problems = (limit, bound, value) => new RuleBook([
+    makeRule('fed.limit', { value: bound }, { limit }),
+    makeRule('state.value', { value }, { jurisdiction: 'AL', bounded_by: 'fed.limit' }),
+  ]).checkGovernance('2026-03-01').problems;
+  assert.deepEqual(problems('min', 100, 100), []);
+  assert.deepEqual(problems('min', 100, 150), []);
+  assert.match(problems('min', 100, 99)[0], /value 99 violates min bound 100/);
+  assert.match(problems('max', 100, 101)[0], /value 101 violates max bound 100/);
+  assert.deepEqual(problems('max', { 1: 100, 2: 200 }, { 1: 100, 2: 200, 3: 999 }), []);
+  const table = problems('max', { 1: 100, 2: 200 }, { 1: 100, 2: 201 });
+  assert.equal(table.length, 1);
+  assert.match(table[0], /state\.value\[2\]: value 201 violates max bound 200/);
+  assert.match(problems('min', { 1: 100 }, { 1: 99 })[0], /violates min bound 100/);
+});
+
+test('the in-force date is the newest start among a rule and every rule it reads', () => {
+  const from = (date, version) => ({ effective: { from: date }, ...version });
+  const book = new RuleBook([
+    makeRule('table', from('2026-02-01', { value: { 1: 100 } })),
+    makeRule('limit', from('2025-10-01', { value: 200000 })),
+    makeRule('middle', from('2025-03-01', { logic: { expr: { op: 'lookup', table: 'table', key: 1 } } })),
+    makeRule('test', from('2025-01-01', { logic: { expr: { op: 'add', args: [{ ref: 'limit' }, { ref: 'middle' }] } } })),
+    makeRule('newest', from('2026-02-15', { logic: { expr: { ref: 'limit' } } })),
+  ]);
+  assert.equal(book.inForceFrom('test', '2026-03-01'), '2026-02-01', 'a table two rules away sets the date');
+  assert.equal(book.explain('test', '2026-03-01').inForceFrom, '2026-02-01');
+  assert.equal(book.explain('test', '2026-03-01').versionFrom, '2025-01-01');
+  assert.equal(book.inForceFrom('newest', '2026-03-01'), '2026-02-15');
+});
+
+test('assistance units: ages, spouses, disability and separate returns follow the regulations', async () => {
+  const { deriveAssistanceUnits } = await import('./assistance-units.js');
+  const units = (members) => deriveAssistanceUnits({ members }).units;
+  const alone = { purchases_and_prepares_meals_together: false };
+
+  // 7 CFR 273.1(b)(1)(i) and (ii): spouses, and children under 22 with a parent, are one SNAP household even with separate meals.
+  const spouses = units([{ id: 'a', age: 40, spouse_id: 'b' }, { id: 'b', age: 41, relationship: 'spouse', ...alone }]);
+  assert.deepEqual(spouses.snap_unit.map((u) => u.memberIds), [['a', 'b']]);
+  const parentAnd = (age) => units([{ id: 'p', age: 45 }, { id: 'c', age, relationship: 'child', parent_ids: ['p'], ...alone }]).snap_unit.map((u) => u.memberIds);
+  assert.deepEqual(parentAnd(21), [['p', 'c']]);
+  assert.deepEqual(parentAnd(22), [['p'], ['c']]);
+
+  // 7 CFR 271.2: an elderly member is 60 or older, and a disabled member counts the same at any age.
+  const elderlyOrDisabled = (member) => units([{ id: 'a', ...member }]).snap_unit[0].facts.ed;
+  assert.equal(elderlyOrDisabled({ age: 59 }), false);
+  assert.equal(elderlyOrDisabled({ age: 60 }), true);
+  assert.equal(elderlyOrDisabled({ age: 30, is_disabled: true }), true);
+
+  // 26 U.S.C. 152(c)(3): a qualifying child is under 19, or a student under 24.
+  const children = (child) => units([{ id: 'p', age: 50 }, { id: 'c', relationship: 'child', claimed_as_dependent_by: 'p', ...child }]).tax_unit[0].facts.qualifying_children_count;
+  assert.equal(children({ age: 18 }), 1);
+  assert.equal(children({ age: 19 }), 0);
+  assert.equal(children({ age: 23, is_student: true }), 1);
+  assert.equal(children({ age: 24, is_student: true }), 0);
+
+  const joint = units([{ id: 'a', age: 40, spouse_id: 'b' }, { id: 'b', age: 41, relationship: 'spouse' }]).tax_unit;
+  assert.deepEqual(joint.map((u) => [u.memberIds, u.facts.filing_status]), [[['a', 'b'], 'married_filing_jointly']]);
+  const separate = units([
+    { id: 'a', age: 40, spouse_id: 'b', tax_filing_status: 'married_filing_separately' },
+    { id: 'b', age: 41, relationship: 'spouse', tax_filing_status: 'married_filing_separately' },
+  ]).tax_unit;
+  assert.deepEqual(separate.map((u) => [u.memberIds, u.facts.filing_status]), [[['a'], 'married_filing_separately'], [['b'], 'married_filing_separately']]);
 });

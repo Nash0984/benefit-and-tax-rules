@@ -1099,7 +1099,7 @@
     {
       "id": "VA",
       "geoLevel": "state",
-      "ruleCount": 166,
+      "ruleCount": 167,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

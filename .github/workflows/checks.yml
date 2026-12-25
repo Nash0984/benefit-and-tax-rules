@@ -1,4 +1,6 @@
-# Runs the four rule checks and the unit tests on every pull request and on every push to main.
+# Runs the rule checks and every test on every pull request and on every push to main.
+# Two jobs run side by side: the rules with the unit and database tests, and the pages in a real browser.
+# "Rule checks and unit tests" is the one result to look at: it is green only when both jobs ran and passed.
 # No secrets are used here: publishing stays in publish-rules-to-neon.yml, which runs only on main.
 # A failing run blocks the merge once "Rule checks and unit tests" is a required status check on main.
 name: Rule checks
@@ -16,8 +18,8 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  checks:
-    name: Rule checks and unit tests
+  rules-and-tests:
+    name: Rules, unit tests and database tests
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -89,3 +91,45 @@ jobs:
 
       - name: Run the PostgreSQL migration and publishing tests
         run: npm run test:db
+
+  browser-tests:
+    name: Browser tests
+    runs-on: ubuntu-latest
+    env:
+      # The Chrome that GitHub's Ubuntu image already has. The tests fail, not skip, when it is not there.
+      CHROMIUM_PATH: /usr/bin/google-chrome
+    permissions:
+      contents: read
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Run the browser tests
+        run: npm run test:browser
+
+  # always() keeps this job from being skipped when another one fails: GitHub counts a skipped required check as passed.
+  checks:
+    name: Rule checks and unit tests
+    if: always()
+    needs: [rules-and-tests, browser-tests]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Require every job to have run and passed
+        env:
+          RULES_AND_TESTS: ${{ needs.rules-and-tests.result }}
+          BROWSER_TESTS: ${{ needs.browser-tests.result }}
+        run: |
+          echo "Rules, unit tests and database tests: $RULES_AND_TESTS. Browser tests: $BROWSER_TESTS."
+          test "$RULES_AND_TESTS" = success
+          test "$BROWSER_TESTS" = success

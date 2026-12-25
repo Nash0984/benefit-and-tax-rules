@@ -95,12 +95,12 @@ export function approvedChanges(log) {
 }
 
 /** The changes on main after `from`, up to `to`, newest first; null when this checkout does not hold both commits. */
-export function changesSince(from, to) {
+export function changesSince(from, to, root = ROOT) {
   if (!COMMIT.test(from) || !COMMIT.test(to)) return null;
   try {
     return approvedChanges(execFileSync(
       'git', ['log', '--first-parent', '--format=%H%x1f%s%x1f%b%x1e', `${from}..${to}`],
-      { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
+      { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] },
     ));
   } catch {
     return null;
@@ -241,8 +241,8 @@ async function readJson(url, headers = {}) {
   return response.json();
 }
 
-function requiredEnvironment(...names) {
-  const missing = names.filter((name) => !process.env[name]);
+function requiredEnvironment(environment, ...names) {
+  const missing = names.filter((name) => !environment[name]);
   if (missing.length) {
     throw new ReleaseStopped(
       `This run is missing ${missing.join(', ')}.`,
@@ -251,7 +251,7 @@ function requiredEnvironment(...names) {
         : 'Start it from the Actions tab on GitHub with Run workflow.',
     );
   }
-  return names.map((name) => process.env[name]);
+  return names.map((name) => environment[name]);
 }
 
 async function connect(connectionString) {
@@ -272,26 +272,32 @@ async function connect(connectionString) {
   }
 }
 
-async function main() {
+/** One press of the button, from start to finish. The readers and the waits can be replaced, so a test can press it too. */
+export async function pressTheButton({
+  environment = process.env, fetchJson = readJson, connectTo = connect, readChanges = changesSince, waiting = {}, liveCheck,
+  say = (text) => process.stdout.write(`${workflowCommand('notice', 'Waiting', text)}\n`),
+} = {}) {
   const [databaseUrl, token, repository, startedFrom, apiUrl, serverUrl, rulesOrigin] = requiredEnvironment(
+    environment,
     'RULES_PUBLISHING_DATABASE_URL', 'GITHUB_TOKEN', 'GITHUB_REPOSITORY', 'GITHUB_SHA', 'GITHUB_API_URL', 'GITHUB_SERVER_URL', 'RULES_API_ORIGIN',
   );
-  const readPublishRuns = async () => (await readJson(
+  const readPublishRuns = async () => (await fetchJson(
     `${apiUrl}/repos/${repository}/actions/workflows/${PUBLISH_WORKFLOW}/runs?branch=main&per_page=30`,
     { accept: 'application/vnd.github+json', authorization: `Bearer ${token}` },
   )).workflow_runs;
   // A database address that cannot be used stops the run now, not after the wait. No connection stays open while waiting.
-  await (await connect(databaseUrl)).end();
-  await waitForPublishing(readPublishRuns, startedFrom, { say: (text) => process.stdout.write(`${workflowCommand('notice', 'Waiting', text)}\n`) });
-  const client = await connect(databaseUrl);
+  await (await connectTo(databaseUrl)).end();
+  await waitForPublishing(readPublishRuns, startedFrom, { ...waiting, say });
+  const client = await connectTo(databaseUrl);
   try {
     const result = await releaseApprovedRules({
       client,
       startedFrom,
       readPublishRuns,
-      readLive: () => readJson(`${rulesOrigin}/v1/channels/production`),
-      readChanges: changesSince,
-      readCounts: async (from, to) => (await readJson(`${rulesOrigin}/v1/releases/${to}/changes?since=${from}`)).counts,
+      readLive: () => fetchJson(`${rulesOrigin}/v1/channels/production`),
+      readChanges: (from, to) => readChanges(from, to),
+      readCounts: async (from, to) => (await fetchJson(`${rulesOrigin}/v1/releases/${to}/changes?since=${from}`)).counts,
+      liveCheck,
     });
     return {
       summary: renderSummary(result, { repositoryUrl: `${serverUrl}/${repository}` }),
@@ -304,7 +310,7 @@ async function main() {
 
 if (import.meta.url === pathToFileURL(process.argv[1] ?? '').href) {
   const writeSummary = (text) => { if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, text); };
-  main().then(({ summary, notice }) => {
+  pressTheButton().then(({ summary, notice }) => {
     writeSummary(summary);
     process.stdout.write(`${workflowCommand('notice', 'Done', notice)}\n`);
   }).catch((error) => {

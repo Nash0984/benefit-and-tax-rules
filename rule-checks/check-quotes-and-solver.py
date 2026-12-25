@@ -8,9 +8,11 @@ Checks:
 1. Optional JSON Schema 2020-12 validation when --schema is provided.
 2. Required rule-record/1 structure, IDs unique across every jurisdiction (the engine finds a rule by id alone),
    and non-overlapping active dates.
-3. Standard Rules-as-Code legal citation check on every active version, plus SHA-256 verification whenever quote_sha256 is supplied alongside a quote.
+3. Standard Rules-as-Code legal citation check on every active version, plus SHA-256 verification of every quote. A quote
+   without its hash is counted apart, never as verified (rule-checks/check-rule-coverage.js keeps that count from rising).
 4. Reference integrity across ref, lookup table, and lookupAddl addl targets (flags underscore/hyphen drift).
-5. Native Python Z3 checks:
+5. Native Python Z3 checks, on the day a version starts and on every later day a rule it reads changes:
+   - Every formula and table translates, also one that gives a figure.
    - Detects same-priority `cases` contradictions (two conditions simultaneously satisfiable with different outputs).
    - Detects always-true or always-false boolean `expr` rules (dead/contradictory logic).
 """
@@ -62,6 +64,37 @@ def collect_refs(node: Any, refs: set[str]) -> None:
         refs.add(node["schedule"])
     for value in node.values():
         collect_refs(value, refs)
+
+
+def rules_read(record: dict[str, Any], rules_by_id: dict[str, dict[str, Any]]) -> list[dict[str, Any]]:
+    """Every rule that `record` reads, directly or through another rule."""
+    seen: set[str] = set()
+    todo = [record]
+    while todo:
+        found: set[str] = set()
+        for version in todo.pop().get("versions") or []:
+            collect_refs(version.get("logic") or {}, found)
+        for rid in found - seen:
+            seen.add(rid)
+            if rid in rules_by_id:
+                todo.append(rules_by_id[rid])
+    return [rules_by_id[rid] for rid in sorted(seen) if rid in rules_by_id]
+
+
+def days_to_prove(version: dict[str, Any], read: list[dict[str, Any]]) -> list[str]:
+    """The day the version starts, and each later day in its period on which a rule it reads starts a new version."""
+    start, end = version["effective"]["from"], version["effective"].get("to") or "9999-12-31"
+    changes = {
+        v["effective"]["from"]
+        for rule in read
+        for v in rule.get("versions") or []
+        if v.get("status") == "active" and start < v["effective"]["from"] <= end
+    }
+    return [start, *sorted(changes)]
+
+
+class NotInForce(ValueError):
+    """A rule that is read has no version on the day. The engine refuses to answer then, so there is nothing to prove."""
 
 
 class Z3RuleBuilder:
@@ -196,6 +229,73 @@ class Z3RuleBuilder:
             out = z3.If(key == k, val, out)
         return out
 
+    def _table(self, rule_id: str, what: str) -> dict[str, Any]:
+        target = self._resolve(rule_id)
+        if not target:
+            raise ValueError(f"Unresolved {what} {rule_id}")
+        ver = self._active_version(target)
+        if not ver:
+            raise NotInForce(f"No active version for {rule_id} on {self.effective_on}")
+        if not isinstance(ver.get("value"), dict):
+            raise ValueError(f"{what.capitalize()} {rule_id} has no active map value")
+        return self._resolve_uprated_value(ver)
+
+    def _pct(self, amount: Any, rate: Any, mode: str, step: int) -> Any:
+        scaled = rate * 10000 if z3.is_int(rate) else z3.ToInt(rate * 10000)
+        num = amount * scaled
+        denom = 1_000_000 * step
+        if mode not in {"half-up", "floor", "ceil"}:
+            raise ValueError(f"Unsupported pct rounding mode: {mode!r}")
+        if mode == "floor":
+            q = num / denom
+        elif mode == "ceil":
+            q = -((-num) / denom)
+        else:
+            q = z3.If(num >= 0, (2 * num + denom) / (2 * denom), -((-2 * num + denom) / (2 * denom)))
+        return q * step
+
+    def _brackets(self, node: dict[str, Any]) -> Any:
+        """The tax on an amount from a bracket schedule: each slice times its rate, rounded, then added, as rule-book.js does."""
+        schedule_id = node["schedule"]
+        target = self._resolve(schedule_id) if isinstance(schedule_id, str) else None
+        if not target:
+            raise ValueError(f"Unresolved bracket schedule {schedule_id!r}")
+        ver = self._active_version(target)
+        if not ver:
+            raise NotInForce(f"No active version for {schedule_id} on {self.effective_on}")
+        schedule = self._resolve_uprated_value(ver)
+        amount = self.expr(node["amount"], "int")
+        mode, step = node.get("mode", "half-up"), int(node.get("step", 1))
+        percent = 100 if node.get("rateUnit", "percent") == "decimal" else 1
+
+        def tax(tiers: Any) -> Any:
+            if not isinstance(tiers, list) or not tiers:
+                raise ValueError(f"Bracket schedule {schedule_id} must be a non-empty list")
+            total: Any = z3.IntVal(0)
+            floor = 0
+            for tier in tiers:
+                upper = tier["upTo"] if "upTo" in tier else tier.get("upperLimit")
+                if upper is not None and upper < floor:
+                    raise ValueError(f"Bracket schedule {schedule_id} has upper limits that go down")
+                top = amount if upper is None else z3.If(amount <= upper, amount, z3.IntVal(upper))
+                part = z3.If(top > floor, top - floor, z3.IntVal(0))
+                total = total + self._pct(part, z3.RealVal(str(tier["rate"] * percent)), mode, step)
+                if upper is None:
+                    break
+                floor = upper
+            return z3.If(amount <= 0, z3.IntVal(0), total)
+
+        if not isinstance(schedule, dict):
+            return tax(schedule)
+        if "filingStatus" not in node:
+            raise ValueError(f"Bracket schedule {schedule_id} needs a filingStatus")
+        status = self.expr(node["filingStatus"])
+        choices = [(self._string_code(name), tax(tiers)) for name, tiers in schedule.items()]
+        out = choices[-1][1]
+        for code, amount_of_tax in reversed(choices[:-1]):
+            out = z3.If(status == code, amount_of_tax, out)
+        return out
+
     def expr(self, node: Any, expected: str | None = None) -> Any:
         if isinstance(node, bool):
             return z3.BoolVal(node)
@@ -219,7 +319,7 @@ class Z3RuleBuilder:
             self.register_inputs(target)
             ver = self._active_version(target)
             if not ver:
-                raise ValueError(f"No active version for {rid} on {self.effective_on}")
+                raise NotInForce(f"No active version for {rid} on {self.effective_on}")
             self.active_stack.add(rid)
             try:
                 if "value" in ver and not isinstance(ver["value"], dict):
@@ -272,13 +372,7 @@ class Z3RuleBuilder:
             finally:
                 self.active_stack.discard(rid)
         if "field" in node and isinstance(node["field"], dict) and "ref" in node["field"]:
-            target = self._resolve(node["field"]["ref"])
-            if not target:
-                raise ValueError(f"Unresolved rule reference {node['field']['ref']}")
-            ver = self._active_version(target)
-            if not ver or not isinstance(ver.get("value"), dict):
-                raise ValueError(f"Rule {node['field']['ref']} has no field {node['key']!r}")
-            resolved_map = self._resolve_uprated_value(ver)
+            resolved_map = self._table(node["field"]["ref"], "rule reference")
             if node["key"] not in resolved_map:
                 raise ValueError(f"Rule {node['field']['ref']} has no field {node['key']!r}")
             return self.expr(resolved_map[node["key"]])
@@ -314,20 +408,9 @@ class Z3RuleBuilder:
         if op == "pct":
             amount = self.expr(node["of"], "int")
             rate = self.expr(node["rate"], "real")
-            step = int(node.get("step", 1))
-            scaled = rate * 10000 if z3.is_int(rate) else z3.ToInt(rate * 10000)
-            num = amount * scaled
-            denom = 1_000_000 * step
-            mode = node.get("mode", "half-up")
-            if mode not in {"half-up", "floor", "ceil"}:
-                raise ValueError(f"Unsupported pct rounding mode: {mode!r}")
-            if mode == "floor":
-                q = num / denom
-            elif mode == "ceil":
-                q = -((-num) / denom)
-            else:
-                q = z3.If(num >= 0, (2 * num + denom) / (2 * denom), -((-2 * num + denom) / (2 * denom)))
-            return q * step
+            return self._pct(amount, rate, node.get("mode", "half-up"), int(node.get("step", 1)))
+        if op == "brackets":
+            return self._brackets(node)
         if op in {"min", "max"}:
             args = [self.expr(a, "int") for a in node["args"]]
             acc = args[0]
@@ -340,39 +423,21 @@ class Z3RuleBuilder:
             t_val, f_val = self._to_numeric_pair(self.expr(node["args"][1]), self.expr(node["args"][2]))
             return z3.If(cond, t_val, f_val)
         if op == "lookup":
-            target = self._resolve(node["table"])
-            if not target:
-                raise ValueError(f"Unresolved table {node['table']}")
-            ver = self._active_version(target)
-            if not ver or not isinstance(ver.get("value"), dict):
-                raise ValueError(f"Table {node['table']} has no active map value")
-            table_map = self._resolve_uprated_value(ver)
+            table_map = self._table(node["table"], "table")
             key = self.expr(node["key"], "int")
             if "clamp" in node:
                 clamp = int(node["clamp"])
                 key = z3.If(key <= clamp, key, clamp)
             return self._table_chain(table_map, key)
         if op == "lookupAddl":
-            target = self._resolve(node["table"])
-            if not target:
-                raise ValueError(f"Unresolved table {node['table']}")
-            ver = self._active_version(target)
-            if not ver or not isinstance(ver.get("value"), dict):
-                raise ValueError(f"Table {node['table']} has no active map value")
-            table_map = self._resolve_uprated_value(ver)
+            table_map = self._table(node["table"], "table")
             key = self.expr(node["key"], "int")
             base_from = int(node["from"])
             base_val = int(table_map[str(base_from)])
             addl = self.expr({"ref": node["addl"]}, "int")
             return z3.If(key <= base_from, self._table_chain(table_map, key), base_val + (key - base_from) * addl)
         if op == "geoLookup":
-            target = self._resolve(node["table"])
-            if not target:
-                raise ValueError(f"Unresolved geo table {node['table']}")
-            ver = self._active_version(target)
-            if not ver or not isinstance(ver.get("value"), dict):
-                raise ValueError(f"Geo table {node['table']} has no active map value")
-            table_map = self._resolve_uprated_value(ver)
+            table_map = self._table(node["table"], "geo table")
             geo_ns = {"zip", "municipality", "county_fips", "metro_area", "rating_area", "state"}
             is_ns = any(k in geo_ns and isinstance(v, dict) for k, v in table_map.items())
             leaves: list[Any] = []
@@ -412,6 +477,116 @@ def is_jurisdiction_above(parent: Any, child: Any) -> bool:
     if not isinstance(parent, str) or not isinstance(child, str) or parent == child:
         return False
     return parent == "US" or (len(parent) == 2 and child.startswith(parent + "-"))
+
+
+def prove_logic(record: dict[str, Any], logic: dict[str, Any], builder: Z3RuleBuilder) -> tuple[list[str], bool]:
+    """The problems Z3 finds in one version's logic on the builder's day, and whether Z3 could translate it."""
+    problems: list[str] = []
+    builder.register_inputs(record)
+    if "cases" in logic and isinstance(logic["cases"], list):
+        hit_policy = logic.get("hitPolicy")
+        if hit_policy not in {"FIRST", "UNIQUE", "COLLECT"}:
+            return ["decision table missing valid hitPolicy (expected FIRST, UNIQUE, or COLLECT)"], False
+        try:
+            compiled_cases = [
+                (int(c["priority"]), builder.expr(c["when"], "bool"), builder.expr(c["then"]))
+                for c in logic["cases"]
+            ]
+            if hit_policy == "UNIQUE" and len(compiled_cases) >= 2:
+                s = z3.Solver()
+                s.set("timeout", 5000)
+                s.add(z3.Sum([z3.If(w, 1, 0) for _, w, _ in compiled_cases]) >= 2)
+                outcome = s.check()
+                if outcome == z3.unknown:
+                    problems.append(f"Z3 returned unknown ({s.reason_unknown()}) on the UNIQUE overlap check, so the table is unproven")
+                if outcome == z3.sat:
+                    model = s.model()
+                    matched_rows = [
+                        i for i, (_, w, _) in enumerate(compiled_cases)
+                        if z3.is_true(model.evaluate(w, model_completion=True))
+                    ]
+                    problems.append(f"Z3 detected UNIQUE decision-table overlap across cases {matched_rows} (counterexample: {model})")
+            elif hit_policy == "FIRST":
+                for i, (p1, w1, t1) in enumerate(compiled_cases):
+                    for j in range(i + 1, len(compiled_cases)):
+                        p2, w2, t2 = compiled_cases[j]
+                        if p1 != p2:
+                            continue
+                        s = z3.Solver()
+                        s.set("timeout", 2000)
+                        t1_n, t2_n = builder._to_numeric_pair(t1, t2)
+                        s.add(w1, w2, t1_n != t2_n)
+                        outcome = s.check()
+                        if outcome == z3.unknown:
+                            problems.append(f"Z3 returned unknown ({s.reason_unknown()}) on the same-priority check of cases[{i}] and cases[{j}], so the pair is unproven")
+                        if outcome == z3.sat:
+                            problems.append(f"Z3 detected same-priority ({p1}) contradiction between cases[{i}] and cases[{j}] (counterexample: {s.model()})")
+        except NotInForce:
+            raise
+        except Exception as exc:
+            # Fail closed: a table Z3 cannot translate or solve is unproven, so the release stops.
+            return [*problems, f"Z3 cases check could not run, so the table is unproven ({exc})"], False
+        return problems, True
+    if "expr" not in logic:
+        return problems, False
+    yes_or_no = record.get("unit") == "bool"
+    try:
+        expr_z3 = builder.expr(logic["expr"], "bool" if yes_or_no else None)
+        # A formula that gives a figure has no true or false to prove. Translating it shows that every part can be solved.
+        if yes_or_no and builder.facts:
+            for name, wanted, verdict in (("true", True, "true (contradictory)"), ("false", False, "false (tautology)")):
+                solver = z3.Solver()
+                solver.set("timeout", 2000)
+                solver.add(expr_z3 == wanted)
+                outcome = solver.check()
+                if outcome == z3.unknown:
+                    problems.append(f"Z3 returned unknown ({solver.reason_unknown()}) on the can-be-{name} check, so the formula is unproven")
+                if outcome == z3.unsat:
+                    problems.append(f"Z3 proved boolean rule can never be {verdict}")
+    except NotInForce:
+        raise
+    except Exception as exc:
+        # Fail closed: a formula Z3 cannot translate or solve is unproven, so the release stops.
+        return [*problems, f"Z3 expr check could not run, so the formula is unproven ({exc})"], False
+    return problems, True
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def compare_with_limit(record: dict[str, Any], bound: dict[str, Any]) -> tuple[int, list[str]]:
+    """Compares each active figure with every version of its limit that is in force on some day of the figure's period."""
+    compared = 0
+    violations: list[str] = []
+    kind = bound["limit"]
+
+    def breaks(value: Any, limit: Any) -> bool:
+        return value > limit if kind == "max" else value < limit
+
+    def period(version: dict[str, Any]) -> tuple[str, str] | None:
+        effective = version.get("effective") or {}
+        if version.get("status") != "active" or "value" not in version or not is_valid_date(effective.get("from")):
+            return None
+        return effective["from"], effective.get("to") or "9999-12-31"
+
+    for version in record.get("versions") or []:
+        own = period(version)
+        for limit_version in bound.get("versions") or []:
+            other = period(limit_version)
+            if own is None or other is None or own[0] > other[1] or other[0] > own[1]:
+                continue
+            day = max(own[0], other[0])
+            value, limit = version["value"], limit_version["value"]
+            pairs = [("", value, limit)]
+            if isinstance(value, dict) and isinstance(limit, dict):
+                pairs = [(f"[{key}]", value[key], limit[key]) for key in value if key in limit]
+            for key, a, b in pairs:
+                if _is_number(a) and _is_number(b):
+                    compared += 1
+                    if breaks(a, b):
+                        violations.append(f"{key}: value {a} violates {kind} bound {b} of '{bound['id']}' on {day}")
+    return compared, violations
 
 
 def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[str, Any]:
@@ -456,24 +631,27 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
         records.append((rel, data))
 
     z3_checked = 0
+    z3_later_days = 0
     quotes_verified = 0
+    quotes_without_hash = 0
+    bounds_checked = 0
 
     for rel, record in records:
         active_windows: list[tuple[str, str | None]] = []
         for idx, version in enumerate(record.get("versions") or []):
             # Quote SHA-256 verification
             basis = version.get("legal_basis") or []
-            version_quotes = 0
             for item in basis:
                 quote = item.get("quote")
                 if quote is not None:
                     expected = item.get("quote_sha256")
                     actual = hashlib.sha256(quote.encode("utf-8")).hexdigest()
-                    if expected is not None and actual != expected:
+                    if expected is None:
+                        quotes_without_hash += 1
+                    elif actual != expected:
                         problems.append(f"{rel} version[{idx}]: quote_sha256 mismatch")
                     else:
                         quotes_verified += 1
-                        version_quotes += 1
             version_citations = sum(1 for item in basis if isinstance(item.get("citation"), str) and item.get("citation").strip())
             if version.get("status") == "active" and version_citations == 0:
                 problems.append(f"{rel} version[{idx}]: active version requires at least one valid citation in legal_basis")
@@ -503,79 +681,20 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
 
             # Native Python Z3 publish-time checks
             if version.get("status") == "active" and is_valid_date((version.get("effective") or {}).get("from")):
-                eff_date = version["effective"]["from"]
-                builder = Z3RuleBuilder(rules_by_id, normalized_map, eff_date)
-                builder.register_inputs(record)
-                if "cases" in logic and isinstance(logic["cases"], list):
-                    hit_policy = logic.get("hitPolicy")
-                    if hit_policy not in {"FIRST", "UNIQUE", "COLLECT"}:
-                        problems.append(f"{rel} version[{idx}]: decision table missing valid hitPolicy (expected FIRST, UNIQUE, or COLLECT)")
-                    else:
-                        try:
-                            compiled_cases = [
-                                (int(c["priority"]), builder.expr(c["when"], "bool"), builder.expr(c["then"]))
-                                for c in logic["cases"]
-                            ]
-                            z3_checked += 1
-                            if hit_policy == "UNIQUE" and len(compiled_cases) >= 2:
-                                s = z3.Solver()
-                                s.set("timeout", 5000)
-                                s.add(z3.Sum([z3.If(w, 1, 0) for _, w, _ in compiled_cases]) >= 2)
-                                outcome = s.check()
-                                if outcome == z3.unknown:
-                                    problems.append(f"{rel} version[{idx}]: Z3 returned unknown ({s.reason_unknown()}) on the UNIQUE overlap check, so the table is unproven")
-                                if outcome == z3.sat:
-                                    model = s.model()
-                                    matched_rows = [
-                                        i for i, (_, w, _) in enumerate(compiled_cases)
-                                        if z3.is_true(model.evaluate(w, model_completion=True))
-                                    ]
-                                    problems.append(
-                                        f"{rel} version[{idx}]: Z3 detected UNIQUE decision-table overlap across cases {matched_rows} (counterexample: {model})"
-                                    )
-                            elif hit_policy == "FIRST":
-                                for i in range(len(compiled_cases)):
-                                    for j in range(i + 1, len(compiled_cases)):
-                                        p1, w1, t1 = compiled_cases[i]
-                                        p2, w2, t2 = compiled_cases[j]
-                                        if p1 != p2:
-                                            continue
-                                        s = z3.Solver()
-                                        s.set("timeout", 2000)
-                                        t1_n, t2_n = builder._to_numeric_pair(t1, t2)
-                                        s.add(w1, w2, t1_n != t2_n)
-                                        outcome = s.check()
-                                        if outcome == z3.unknown:
-                                            problems.append(f"{rel} version[{idx}]: Z3 returned unknown ({s.reason_unknown()}) on the same-priority check of cases[{i}] and cases[{j}], so the pair is unproven")
-                                        if outcome == z3.sat:
-                                            problems.append(
-                                                f"{rel} version[{idx}]: Z3 detected same-priority ({p1}) contradiction between cases[{i}] and cases[{j}] (counterexample: {s.model()})"
-                                            )
-                        except Exception as exc:
-                            # Fail closed: a table Z3 cannot translate or solve is unproven, so the release stops.
-                            problems.append(f"{rel} version[{idx}]: Z3 cases check could not run, so the table is unproven ({exc})")
-                elif "expr" in logic and record.get("unit") == "bool":
+                read = rules_read({"versions": [version]}, rules_by_id)
+                for day_number, day in enumerate(days_to_prove(version, read)):
+                    where = f"{rel} version[{idx}]" if day_number == 0 else f"{rel} version[{idx}] on {day}"
                     try:
-                        expr_z3 = builder.expr(logic["expr"], "bool")
-                        z3_checked += 1
-                        if builder.facts:
-                            s_true = z3.Solver()
-                            s_true.set("timeout", 2000)
-                            s_true.add(expr_z3 == True)
-                            s_false = z3.Solver()
-                            s_false.set("timeout", 2000)
-                            s_false.add(expr_z3 == False)
-                            true_outcome, false_outcome = s_true.check(), s_false.check()
-                            for name, outcome, solver in (("true", true_outcome, s_true), ("false", false_outcome, s_false)):
-                                if outcome == z3.unknown:
-                                    problems.append(f"{rel} version[{idx}]: Z3 returned unknown ({solver.reason_unknown()}) on the can-be-{name} check, so the formula is unproven")
-                            if true_outcome == z3.unsat:
-                                problems.append(f"{rel} version[{idx}]: Z3 proved boolean rule can never be true (contradictory)")
-                            if false_outcome == z3.unsat:
-                                problems.append(f"{rel} version[{idx}]: Z3 proved boolean rule can never be false (tautology)")
-                    except Exception as exc:
-                        # Fail closed: a formula Z3 cannot translate or solve is unproven, so the release stops.
-                        problems.append(f"{rel} version[{idx}]: Z3 expr check could not run, so the formula is unproven ({exc})")
+                        found, proved = prove_logic(record, logic, Z3RuleBuilder(rules_by_id, normalized_map, day))
+                    except NotInForce as exc:
+                        if day_number > 0:
+                            continue
+                        found, proved = [f"Z3 check could not run, so the logic is unproven ({exc})"], False
+                    problems.extend(f"{where}: {text}" for text in found)
+                    if day_number == 0:
+                        z3_checked += int(proved)
+                    else:
+                        z3_later_days += int(proved)
 
         active_windows.sort()
         found_gaps: list[tuple[str, str]] = []
@@ -626,40 +745,18 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
                 if bound_rec.get("unit") != "bool":
                     warnings.append(f"{rel}: bounded_by target '{bounded_by}' has no limit ('min' or 'max')")
             else:
-                limit_kind = bound_rec["limit"]
-                for v in record.get("versions") or []:
-                    if v.get("status") != "active" or "value" not in v:
-                        continue
-                    eff_from = (v.get("effective") or {}).get("from")
-                    if not is_valid_date(eff_from):
-                        continue
-                    bound_v = next(
-                        (
-                            bv for bv in bound_rec.get("versions") or []
-                            if bv.get("status") == "active"
-                            and "value" in bv
-                            and is_valid_date((bv.get("effective") or {}).get("from"))
-                            and bv["effective"]["from"] <= eff_from <= (bv["effective"].get("to") or "9999-12-31")
-                        ),
-                        None,
-                    )
-                    if not bound_v:
-                        continue
-                    val, bval = v["value"], bound_v["value"]
-                    violates = (lambda a, b: a > b) if limit_kind == "max" else (lambda a, b: a < b)
-                    if isinstance(val, (int, float)) and not isinstance(val, bool) and isinstance(bval, (int, float)) and not isinstance(bval, bool):
-                        if violates(val, bval):
-                            problems.append(f"{rel}: value {val} violates {limit_kind} bound {bval} of '{bounded_by}' on {eff_from}")
-                    elif isinstance(val, dict) and isinstance(bval, dict):
-                        for k, v_item in val.items():
-                            if k in bval and isinstance(v_item, (int, float)) and isinstance(bval[k], (int, float)) and violates(v_item, bval[k]):
-                                problems.append(f"{rel}[{k}]: value {v_item} violates {limit_kind} bound {bval[k]} of '{bounded_by}' on {eff_from}")
+                compared, violations = compare_with_limit(record, bound_rec)
+                bounds_checked += compared
+                problems.extend(f"{rel}{text}" for text in violations)
 
     return {
         "ok": len(problems) == 0,
         "rulesChecked": len(records),
         "quotesVerified": quotes_verified,
+        "quotesWithoutHash": quotes_without_hash,
         "z3RulesChecked": z3_checked,
+        "z3LaterDaysChecked": z3_later_days,
+        "boundsChecked": bounds_checked,
         "problems": problems,
         "warnings": warnings,
         "gaps": gaps,
@@ -679,7 +776,9 @@ def main() -> int:
     else:
         print(f"Rules checked: {report['rulesChecked']}")
         print(f"Quotes verified: {report['quotesVerified']}")
-        print(f"Z3 rules checked: {report['z3RulesChecked']}")
+        print(f"Quotes without a hash, so not verified: {report['quotesWithoutHash']}")
+        print(f"Z3 rules checked: {report['z3RulesChecked']}, and again on {report['z3LaterDaysChecked']} later days when a rule they read changed")
+        print(f"Figures compared with the limit they are bound by: {report['boundsChecked']}")
         for w in report["warnings"]:
             print(f"WARNING: {w}")
         for g in report["gaps"]:

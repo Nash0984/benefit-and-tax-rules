@@ -6,7 +6,7 @@ import { buildRelease } from '../rule-publishing/build-release.js';
 import { buildOpenApiDocument } from '../http-api/openapi.js';
 import { createWorkerApi, notModifiedFor } from './answer-requests.js';
 import { createZ3SolverApi } from './z3-solver-api.js';
-import worker, { forwardComputeBackendRequest, resolveComputeBackendOrigin, workerAssetPath } from './worker.js';
+import worker, { answerThroughCache, forwardComputeBackendRequest, resolveComputeBackendOrigin, workerAssetPath } from './worker.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
 
@@ -70,6 +70,7 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
       cookie: request.headers.get('cookie'),
       backendSecret: request.headers.get('x-rules-worker-secret'),
       clientAddress: request.headers.get('x-rules-client-ip'),
+      redirect: request.redirect,
       body: await request.text(),
       options,
     });
@@ -79,6 +80,7 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
         'content-type': 'application/json',
         'cache-control': 'public, max-age=300',
         etag: '"upstream-tag"',
+        'set-cookie': 'backend-session=private',
         'access-control-allow-origin': '*',
         'x-rules-worker-secret': WORKER_TEST_SECRET,
       },
@@ -116,6 +118,8 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
   assert.equal(authoringRes.headers.get('etag'), null);
   assert.equal(authoringRes.headers.get('access-control-allow-origin'), null);
   assert.equal(authoringRes.headers.get('x-rules-worker-secret'), null, 'backend credentials never return to the browser');
+  assert.equal(authoringRes.headers.get('set-cookie'), null, 'backend cookies never reach the browser');
+  assert.equal(seen[0].redirect, 'manual', 'a redirect from the backend is never followed with the shared secret');
 
   // Public compute routes forward to the same unified backend, stripping both Cookie and Authorization headers.
   const simRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/microsimulation/caseload', {
@@ -148,6 +152,14 @@ test('compute backend proxy rejects unsafe, private, non-HTTPS, and self-referen
     'https://127.0.0.1',
     'https://10.0.0.5',
     'https://192.168.1.10',
+    'https://172.16.0.1',
+    'https://172.31.255.254',
+    'https://100.64.0.1',
+    'https://169.254.169.254',
+    'https://[::1]',
+    'https://[fe80::1]',
+    'https://[fd00::1]',
+    'https://metadata.internal',
     'https://localhost',
     'https://rules.appliedpolicysystems.com',
     'https://backend.example.com/extra-path',
@@ -159,6 +171,8 @@ test('compute backend proxy rejects unsafe, private, non-HTTPS, and self-referen
     'https://solver.example.com',
     'falls back to Z3_SOLVER_API_URL when COMPUTE_BACKEND_ORIGIN is unset',
   );
+
+  assert.equal(resolveComputeBackendOrigin({ COMPUTE_BACKEND_ORIGIN: 'https://172.32.0.1' }), 'https://172.32.0.1', 'only the private part of 172.0.0.0/8 is refused');
 
   let called = false;
   const authRes = await forwardComputeBackendRequest(
@@ -193,9 +207,11 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(index.headers.get('rules-release-commit'), NEWER);
   assert.deepEqual((await read('/v1/programs')).body, service.listPrograms());
   assert.deepEqual((await read('/v1/facts')).body, service.listFacts());
-  for (const query of ['program=snap&jurisdiction=US&q=medically+unfit&limit=3', 'q=standard+deduction&offset=2&limit=5', 'kind=parameter&limit=200&offset=6000', 'q=zzzz-no-such-words']) {
+  for (const query of ['program=snap&jurisdiction=US&q=medically+unfit&limit=3', 'q=standard+deduction&offset=2&limit=5', 'kind=parameter&limit=200&offset=5400', 'q=zzzz-no-such-words']) {
     const params = Object.fromEntries(new URLSearchParams(query));
-    assert.deepEqual((await read(`/v1/rules?${query}`)).body, service.searchRules(params), query);
+    const found = (await read(`/v1/rules?${query}`)).body;
+    assert.deepEqual(found, service.searchRules(params), query);
+    assert.equal(found.rules.length > 0, !query.includes('zzzz'), `${query} compares a page with rules on it`);
   }
   assert.equal((await read('/v1/rules?limit=0')).body.error.code, 'bad_limit');
   assert.deepEqual((await read(`/v1/rules/${CONST}?on=2026-12-12`)).body, service.getRule({ id: CONST, on: '2026-12-12' }));
@@ -527,6 +543,7 @@ test('http api worker: releases are listed newest first, and each release keeps 
   assert.deepEqual(list.body.map((r) => r.commit), [NEWER, OLDER]);
   const latest = (await read('/v1/releases/latest')).body;
   assert.equal(latest.commit, NEWER);
+  assert.equal((await get('/v1/releases/latest')).headers.get('cache-control'), 'no-store', 'a new release shows at once');
   assert.deepEqual(latest.jurisdictionSource, built.jurisdictionSource);
   assert.deepEqual(list.body[0].jurisdictionSource, built.jurisdictionSource);
   assert.equal((await read(`/v1/releases/${OLDER}`)).body.manifestSha256, built.manifestSha256);
@@ -569,10 +586,23 @@ test('published Worker documents and lists the unified compute and authoring rou
 
 test('http api worker: before any release is published every rule route answers 503', async () => {
   const empty = createWorkerApi(publishedRulesInMemory([]));
-  const res = await empty.answer(new Request('https://rules.example/v1/rules'));
-  assert.equal(res.status, 503);
-  assert.equal((await res.json()).error.code, 'no_release_published');
-  assert.equal((await empty.answer(new Request('https://rules.example/healthz'))).status, 200);
+  // The other routes answer without a current release: a list is empty, and a release or channel asked for by name is unknown.
+  const without = new Map([
+    ['/healthz', 200], ['/v1/releases', 200], ['/v1/channels', 200], ['/v1/channels/{channel}', 404], ['/v1/releases/{commit}', 404], ['/v1/releases/{commit}/manifest', 404],
+    ['/v1/releases/{commit}/engine.js', 404], ['/v1/releases/{commit}/pack', 404], ['/v1/releases/{commit}/changes', 404], ['/v1/releases/{commit}/jurisdiction-changes', 404],
+  ]);
+  const values = { id: CONST, program: 'snap', jurisdiction: 'US', channel: 'production', commit: NEWER };
+  let refused = 0;
+  for (const route of empty.routes) {
+    const [method, path] = route.split(' ');
+    const address = path.replace(/\{(\w+)\}/gu, (_match, name) => values[name]);
+    const res = await empty.answer(new Request(`https://rules.example${address}`, method === 'POST' ? { method, headers: { 'content-type': 'application/json' }, body: '{}' } : { method }));
+    assert.equal(res.status, without.get(path) ?? 503, route);
+    if (without.has(path)) continue;
+    assert.equal((await res.json()).error.code, 'no_release_published', route);
+    refused += 1;
+  }
+  assert.ok(refused >= 14, `${refused} rule routes were asked`);
   assert.equal((await empty.answer(new Request('https://rules.example/v1/rules', { method: 'DELETE' }))).status, 405);
 });
 
@@ -673,8 +703,28 @@ test('the changes route lists the rules added, removed and changed between two r
   assert.equal(none.status, 200);
   assert.deepEqual(Object.keys(none.body), ['from', 'to', 'counts', 'added', 'removed', 'changed']);
   assert.deepEqual([none.body.from, none.body.to], [OLDER, NEWER]);
-  assert.equal(none.body.counts.added, none.body.added.length);
+  assert.deepEqual(none.body.counts, { added: 0, removed: 0, changed: 0 });
   assert.equal(none.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+
+  // One rule added, one removed, one whose value changed and one whose quotes alone changed (the running view leaves quotes out).
+  const lines = built.manifest.trim().split('\n');
+  const id = (line) => line.split(' ')[2];
+  const [removed, changed, quoteOnly] = [CONST, TEST, 'snap.allotment'];
+  const edit = (line) => {
+    const [full, running, name] = line.split(' ');
+    if (name === changed) return `${'a'.repeat(64)} ${'b'.repeat(64)} ${name}`;
+    return name === quoteOnly ? `${'c'.repeat(64)} ${running} ${name}` : `${full} ${running} ${name}`;
+  };
+  const edited = [...lines.filter((line) => id(line) !== removed).map(edit), `${'d'.repeat(64)} ${'d'.repeat(64)} test.new-rule`];
+  const differing = createWorkerApi(publishedRulesInMemory([buildRelease({ commit: OLDER }), { ...built, manifest: `${edited.join('\n')}\n` }]));
+  const ask = async (to, since) => (await differing.answer(new Request(`https://rules.example/v1/releases/${to}/changes?since=${since}`))).json();
+  const forward = await ask(NEWER, OLDER);
+  assert.deepEqual(forward.added, ['test.new-rule']);
+  assert.deepEqual(forward.removed, [removed]);
+  assert.deepEqual([...forward.changed].sort((a, b) => (a.id < b.id ? -1 : 1)), [{ id: changed, runningChanged: true }, { id: quoteOnly, runningChanged: false }].sort((a, b) => (a.id < b.id ? -1 : 1)));
+  assert.deepEqual(forward.counts, { added: 1, removed: 1, changed: 2 });
+  const backward = await ask(OLDER, NEWER);
+  assert.deepEqual([backward.added, backward.removed], [[removed], ['test.new-rule']]);
   const same = await read(`/v1/releases/${NEWER}/changes?since=${NEWER}`);
   assert.deepEqual(same.body.counts, { added: 0, removed: 0, changed: 0 });
   assert.equal((await read(`/v1/releases/${NEWER}/changes`)).body.error.code, 'bad_since');
@@ -753,4 +803,147 @@ test('jurisdiction changes fail visibly when a historical release has no saved h
 
   assert.equal(response.status, 503);
   assert.equal((await response.json()).error.code, 'jurisdiction_hierarchy_unavailable');
+});
+
+const postTo = (path, body, target = api, headers = {}) => target.answer(new Request(`https://rules.example${path}`, {
+  method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: typeof body === 'string' ? body : JSON.stringify(body),
+}));
+
+test('http api worker: roster, trace and flip-point answers match the HTTP API over the checkout', async () => {
+  const roster = { members: [{ id: 'p1', age: 40, relationship: 'self', monthly_earned_income: 200000 }, { id: 'p2', age: 8, relationship: 'child', claimed_as_dependent_by: 'p1' }] };
+  // Each program names its own jurisdiction, one takes the default, and two rules run beside them.
+  const household = { roster, programs: [{ program: 'medicaid', jurisdiction: 'AL' }, 'snap', 'earned-income-tax-credit'], jurisdiction: 'US', ruleIds: ['federal.eitc.credit-amount', CONST], memberId: 'p1', on: '2026-06-01' };
+  const screened = await postTo('/v1/roster/evaluate', household);
+  assert.equal(screened.status, 200);
+  const answers = await screened.json();
+  assert.deepEqual(answers.decisions.map((d) => `${d.program}/${d.jurisdiction}`), ['medicaid/AL', 'snap/US', 'earned-income-tax-credit/US']);
+  assert.deepEqual(answers, service.evaluateRoster(household));
+
+  // The facts of the household's own unit reach the rule: with no facts sent, the credit still comes from the roster.
+  const credit = await postTo('/v1/rules/federal.eitc.credit-amount/evaluate', { roster, on: '2026-06-01' });
+  assert.equal(credit.status, 200);
+  const fromRoster = await credit.json();
+  assert.deepEqual(fromRoster, service.evaluateRule({ id: 'federal.eitc.credit-amount', roster, on: '2026-06-01' }));
+  assert.deepEqual(fromRoster.derivedUnit.memberIds, ['p1', 'p2']);
+
+  const traced = await postTo(`/v1/rules/${TEST}/trace`, { facts: FACTS, on: '2026-12-11' });
+  assert.deepEqual(await traced.json(), service.traceRule({ id: TEST, facts: FACTS, on: '2026-12-11' }));
+  const tooEarly = await postTo(`/v1/rules/${TEST}/trace`, { facts: FACTS, on: '1900-01-01' });
+  assert.equal(tooEarly.status, 422, 'the day sent decides which version is traced');
+  const withoutFacts = await postTo(`/v1/rules/${TEST}/trace`, { facts: {}, on: '2026-12-11' });
+  assert.deepEqual((await withoutFacts.json()).error.missingFacts, Object.keys(FACTS).sort());
+
+  const near = { facts: { gross_monthly_income: 150000, federal_poverty_level: 150000 }, fact: 'gross_monthly_income', on: '2026-03-01' };
+  const flip = async (more) => (await postTo('/v1/rules/fr-al-snap-gross-income-130fpl/flip-point', { ...near, ...more })).json();
+  for (const [more, value] of [[{}, 195100], [{ step: 1 }, 195001], [{ step: 7000 }, 199000]]) {
+    const answer = await flip(more);
+    assert.equal(answer.up.value, value, `130% of $1,500 is passed first at ${value} cents with ${JSON.stringify(more)}`);
+    assert.deepEqual(answer, service.flipPointRule({ id: 'fr-al-snap-gross-income-130fpl', ...near, ...more }));
+  }
+  assert.equal((await flip({ limit: 1000 })).up, null, 'the search stops at the limit sent');
+  assert.equal((await flip({ fact: '' })).error.code, 'bad_fact');
+});
+
+test('http api worker: a body that is too big, not JSON or not an object is refused', async () => {
+  const path = `/v1/rules/${TEST}/evaluate`;
+  const big = await postTo(path, { facts: { note: 'x'.repeat(70 * 1024) } });
+  assert.equal(big.status, 413);
+  assert.equal((await big.json()).error.code, 'body_too_large');
+  const declared = await postTo(path, '{}', api, { 'content-length': String(70 * 1024) });
+  assert.equal(declared.status, 413, 'a declared length is refused before the body is read');
+  for (const [body, code] of [['[]', 'bad_body'], ['null', 'bad_body'], ['"text"', 'bad_body'], ['{nope', 'bad_json']]) {
+    const answer = await postTo(path, body);
+    assert.equal(answer.status, 400, body);
+    assert.equal((await answer.json()).error.code, code, body);
+  }
+});
+
+test('http api worker: an unexpected fault answers 500 without its message', async (t) => {
+  const logged = [];
+  t.mock.method(console, 'error', (line) => logged.push(line));
+  const store = { ...publishedRulesInMemory([built]), async catalogs() { throw new Error('password=hunter2 at db.private.example'); } };
+  const answer = await createWorkerApi(store).answer(new Request('https://rules.example/v1/programs'));
+  assert.equal(answer.status, 500);
+  assert.deepEqual(await answer.json(), { error: { code: 'internal', message: 'Internal error.', docs_url: errorDocsUrl('internal') } });
+  assert.equal(logged.length, 1);
+  assert.doesNotMatch(logged[0], /hunter2|private/u);
+});
+
+/** Cloudflare's cache, as far as the worker uses it: answers kept by whole address. */
+function fakeCache() {
+  const kept = new Map();
+  return { kept, async match(key) { return kept.get(key.url)?.clone(); }, async put(key, response) { kept.set(key.url, response); } };
+}
+
+test('published Worker keeps staging and production answers apart in the cache and sets CORS for each visitor', async () => {
+  const twoChannels = createWorkerApi(publishedRulesInMemory([buildRelease({ commit: OLDER }), built], { channels: { production: OLDER, staging: NEWER } }));
+  const cache = fakeCache();
+  const work = [];
+  let answered = 0;
+  const answer = (request) => { if (request.method === 'GET') answered += 1; return twoChannels.answer(request); };
+  const ask = async (path, headers = {}) => {
+    const response = await answerThroughCache(new Request(`https://rules.example${path}`, { headers }), { answer, cache, waitUntil: (promise) => work.push(promise) });
+    await Promise.all(work);
+    return response;
+  };
+  const rule = `/v1/rules/${CONST}?on=2026-12-12`;
+  for (let round = 0; round < 2; round += 1) {
+    assert.equal((await ask(rule)).headers.get('rules-release-commit'), OLDER, 'production');
+    assert.equal((await ask(`${rule}&channel=staging`)).headers.get('rules-release-commit'), NEWER, 'staging');
+    assert.equal((await ask('/v1/rules/snap.allotment?on=2026-12-12').then((r) => r.json())).rule.id, 'snap.allotment');
+  }
+  assert.equal(answered, 3, 'the second round comes from the cache');
+
+  const mine = await ask(rule, { origin: SITE });
+  assert.equal(mine.headers.get('access-control-allow-origin'), SITE, 'a kept answer still carries the visitor\'s CORS headers');
+  assert.equal((await mine.json()).rule.id, CONST);
+  assert.equal((await ask(rule, { origin: 'https://other.example' })).headers.get('access-control-allow-origin'), null);
+  assert.equal((await ask(rule)).headers.get('access-control-allow-origin'), null, 'one visitor\'s CORS headers are never kept for the next');
+  assert.equal((await ask(rule, { 'if-none-match': mine.headers.get('etag') })).status, 304);
+
+  const before = cache.kept.size;
+  assert.equal((await ask('/v1/releases/latest')).status, 200);
+  assert.equal((await ask('/v1/rules/no.such.rule')).status, 404);
+  assert.equal(cache.kept.size, before, 'errors and answers marked no-store are not kept');
+});
+
+test('published Worker entry point answers a kept address without reading the database, and an unreadable page with a documented error', async (t) => {
+  const cache = fakeCache();
+  const kept = 'https://rules.example/v1/facts?channel=staging';
+  cache.kept.set(kept, new Response('{"kept":true}', { headers: { 'cache-control': 'public, max-age=300' } }));
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+  Object.defineProperty(globalThis, 'caches', { value: { default: cache }, configurable: true, writable: true });
+  t.after(() => { if (previous) Object.defineProperty(globalThis, 'caches', previous); else delete globalThis.caches; });
+  t.mock.method(console, 'error', () => {});
+  const env = { RULES_READING_DATABASE_URL: 'postgresql://reader:unused@db.example/rules', ASSETS: { async fetch() { throw new Error('no assets'); } } };
+  const response = await worker.fetch(new Request(kept, { headers: { origin: SITE } }), env, { waitUntil() {} });
+  assert.deepEqual(await response.json(), { kept: true });
+  assert.equal(response.headers.get('access-control-allow-origin'), SITE);
+
+  const page = await worker.fetch(new Request('https://rules.example/'), env, {});
+  assert.equal(page.status, 500);
+  const { error } = await page.json();
+  assert.deepEqual([error.code, error.docs_url], ['asset_unavailable', errorDocsUrl('asset_unavailable')]);
+});
+
+test('Z3 checks never call back into this Worker and stop at their time limit', async () => {
+  let calls = 0;
+  const itself = createZ3SolverApi({ url: 'https://rules.example', fetcher: async () => { calls += 1; return Response.json({}); } });
+  const self = await itself.availability({ release: built, origin: 'https://rules.example' });
+  assert.deepEqual([self.available, self.reasonCode, calls], [false, 'Z3_RUNTIME_UNAVAILABLE', 0]);
+
+  const slow = createZ3SolverApi({
+    url: 'https://solver.example',
+    solverTimeoutMs: 20,
+    fetcher: (input, { method, signal } = {}) => {
+      if (method !== 'POST') return Promise.resolve(Response.json({ version: built.version, manifestSha256: built.manifestSha256, capabilities: { ruleCalculation: { optionalZ3Verification: { available: true } } } }));
+      if (!signal) return Promise.reject(new Error('no time limit was set'));
+      return new Promise((_resolve, reject) => {
+        const keepAlive = setTimeout(() => reject(new Error('the time limit never came')), 5000);
+        signal.addEventListener('abort', () => { clearTimeout(keepAlive); reject(signal.reason); });
+      });
+    },
+  });
+  const checked = await slow.verifyRule({ id: TEST, facts: FACTS, on: '2026-12-11', release: built, origin: 'https://rules.example', calculatedValue: true });
+  assert.deepEqual([checked.status, checked.reasonCode], ['timeout', 'SOLVER_TIMEOUT']);
 });

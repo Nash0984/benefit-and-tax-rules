@@ -21,6 +21,7 @@ const call = (name, args) => request('tools/call', { name, arguments: args }).re
 
 test('mcp server: initialize, ping and the tool list', () => {
   const init = request('initialize', { protocolVersion: '2025-06-18', capabilities: {} }).result;
+  assert.equal(init.protocolVersion, '2025-06-18');
   assert.equal(init.serverInfo.name, 'rules-jawn');
   assert.deepEqual(init.capabilities, { tools: {} });
   assert.deepEqual(request('ping').result, {});
@@ -225,6 +226,21 @@ test('mcp server: protocol errors', () => {
   assert.equal(JSON.parse(handler.handleLine('{bad')).error.code, -32700);
   assert.equal(JSON.parse(handler.handleLine(JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'x'.repeat(MAX_LINE_BYTES) }))).error.code, -32600);
   assert.equal(handler.handleLine('   '), null);
+  for (const jsonrpc of ['1.0', '3.0', undefined]) {
+    assert.equal(handler.handleMessage({ jsonrpc, id: 7, method: 'ping' }).error.code, -32600, `jsonrpc ${jsonrpc} is refused`);
+  }
+});
+
+test('mcp server: a refused tool call is flagged, and an unexpected fault never shows its message', (t) => {
+  const refused = call('get_rule', { id: 'no.such.rule' });
+  assert.equal(refused.isError, true);
+  assert.match(refused.content[0].text, /^unknown_rule: /u);
+  const written = [];
+  t.mock.method(process.stderr, 'write', (text) => { written.push(text); return true; });
+  const broken = createHandler({ ...service, listPrograms() { throw new Error('password=hunter2'); } });
+  const answer = broken.handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'list_programs', arguments: {} } });
+  assert.deepEqual(answer.error, { code: -32603, message: 'Internal error.' });
+  assert.equal(written.length, 1, 'the fault goes to the server log');
 });
 
 test('mcp server: the line splitter drops an over-long line once and keeps going', () => {
@@ -235,6 +251,9 @@ test('mcp server: the line splitter drops an over-long line once and keeps going
   splitter.push(Buffer.from('yy\nfine\n'));
   assert.deepEqual(lines, ['ok', 'fine']);
   assert.equal(tooLong, 1);
+  splitter.push(Buffer.from('last'));
+  splitter.end();
+  assert.deepEqual(lines, ['ok', 'fine', 'last'], 'a last line without a line break is still read');
 });
 
 test('mcp server: the stdio server answers over a real process', async () => {

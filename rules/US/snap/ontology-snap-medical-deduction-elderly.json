@@ -128,6 +128,16 @@
         "medical_deduction": 10000
       },
       "expect": true
+    },
+    {
+      "name": "$145 in medical costs with a $100 deduction: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "elderly_or_disabled": true,
+        "medical_expenses": 14500,
+        "medical_deduction": 10000
+      },
+      "expect": false
     }
   ],
   "origin": [

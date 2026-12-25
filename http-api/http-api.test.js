@@ -12,6 +12,8 @@ import { sameEntity } from './entity-tags.js';
 import { errorDocsUrl } from './error-links.js';
 import { buildCaseloadCsvData, serializeCsv } from '../rule-browser/microsimulation-view.js';
 
+import { DAY_WITHOUT_FIGURES, PROGRAMS, ROSTER, withEndedRules } from './roster-with-ended-rules-test-helper.js';
+
 const service = loadRuleService();
 const CONST = 'snap.exp.issue-days'; // a federal parameter: 7 days
 const TEST = 'snap-abawd-medically-unfit-exception'; // a test on three facts
@@ -44,6 +46,9 @@ test('http api: reads, search, rule, explain and evaluate', async () => {
     assert.equal(index.body.repository, 'Nash0984/rules-jawn');
     const explained = await json(await fetch(`${base}/v1/rules/${CONST}/explain?on=2026-12-12`));
     assert.equal(explained.body.id, CONST);
+    const tooEarly = await json(await fetch(`${base}/v1/rules/${CONST}/explain?on=1900-01-01`));
+    assert.equal(tooEarly.status, 404, 'the day in the address decides which version is explained');
+    assert.equal(tooEarly.body.error.code, 'no_version_in_force');
     const evaluated = await json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11' }) }));
     assert.equal(evaluated.status, 200);
     assert.equal(evaluated.body.value, true);
@@ -64,6 +69,9 @@ test('HTTP API requires the Worker secret when configured and keeps only compute
     assert.equal(wrong.status, 401);
     assert.equal(wrong.body.error.code, 'backend_authentication_required');
     assert.doesNotMatch(JSON.stringify(wrong.body), new RegExp(secret));
+    for (const near of [`${secret}x`, secret.slice(0, -1), '']) {
+      assert.equal((await fetch(`${base}/v1`, { headers: { 'x-rules-worker-secret': near } })).status, 401, 'only the whole secret opens the service');
+    }
     assert.equal((await fetch(`${base}/v1`, { method: 'OPTIONS' })).status, 401, 'the credential gate also covers preflight requests');
 
     const auth = { 'x-rules-worker-secret': secret };
@@ -101,6 +109,28 @@ test('HTTP API limits compute requests with a documented 429 and Retry-After', a
     assert.match(limited.headers.get('retry-after') ?? '', /^[1-9]\d*$/u);
     assert.equal(limited.body.error.retry_after, Number(limited.headers.get('retry-after')));
   }, { computeRateLimitPoints: 1, computeRateLimitDurationSeconds: 60 });
+});
+
+test('HTTP API limits every compute route, and counts each visitor the Worker names on its own', async () => {
+  const post = (url, headers = {}) => fetch(url, { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: '{}' });
+  const oneRequest = { computeRateLimitPoints: 1, computeRateLimitDurationSeconds: 60 };
+  await withApi(async (base) => {
+    assert.notEqual((await post(`${base}/v1/roster/evaluate`)).status, 429, 'the first request is answered');
+    for (const path of [
+      '/v1/decisions/snap/US/evaluate', '/v1/decisions/snap/US/verify', '/v1/roster/evaluate', `/v1/rules/${TEST}/evaluate`, `/v1/rules/${TEST}/trace`,
+      `/v1/rules/${TEST}/flip-point`, `/v1/rules/${TEST}/verify`, '/v1/verify-explanation', '/v1/microsimulation/caseload', '/v1/microsimulation/income-sweep',
+    ]) assert.equal((await post(`${base}${path}`)).status, 429, `${path} shares the limit`);
+    assert.equal((await post(`${base}/v1/roster/evaluate`, { 'x-rules-client-ip': '203.0.113.9' })).status, 429, 'a caller cannot name its own address to start a new count');
+    assert.equal((await fetch(`${base}/v1/programs`)).status, 200, 'reads are not limited');
+  }, oneRequest);
+
+  const secret = Buffer.alloc(32, 0x6b).toString('hex');
+  await withApi(async (base) => {
+    const from = (address) => post(`${base}/v1/roster/evaluate`, { 'x-rules-worker-secret': secret, 'x-rules-client-ip': address });
+    assert.notEqual((await from('203.0.113.7')).status, 429);
+    assert.equal((await from('203.0.113.7')).status, 429);
+    assert.notEqual((await from('203.0.113.8')).status, 429, 'one visitor at the limit does not stop another');
+  }, { ...oneRequest, workerBackendSecret: secret });
 });
 
 test('http api: program decisions include every pair and accept case-insensitive jurisdiction aliases', async () => {
@@ -169,6 +199,53 @@ test('http api: errors carry a status and a code', async () => {
       assert.equal(refusedBody.body.error.code, 'bad_body');
     }
   });
+});
+
+test('http api: an unexpected fault answers 500 without its message, and a request id is kept only when it is safe to log', async () => {
+  const logs = [];
+  const broken = { ...service, listPrograms() { throw new Error('password=hunter2 in /srv/private'); } };
+  const server = createApi(broken, { log: (entry) => logs.push(entry) });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const base = `http://127.0.0.1:${server.address().port}`;
+  try {
+    const failed = await json(await fetch(`${base}/v1/programs`));
+    assert.equal(failed.status, 500);
+    assert.deepEqual(failed.body, { error: { code: 'internal', message: 'Internal error.', docs_url: errorDocsUrl('internal') } });
+    assert.ok(logs.some((entry) => entry.event === 'http_error'));
+    assert.doesNotMatch(JSON.stringify(logs), /hunter2/u);
+
+    const named = async (id) => (await fetch(`${base}/healthz`, { headers: { 'x-request-id': id } })).headers.get('x-request-id');
+    assert.equal(await named('req-1.a_B'), 'req-1.a_B');
+    for (const unsafe of ['two words', '<script>', 'x'.repeat(129)]) assert.match(await named(unsafe), /^[0-9a-f-]{36}$/u, unsafe.slice(0, 20));
+  } finally { server.close(); server.closeAllConnections(); }
+});
+
+test('http api: a calculation runs only on the rules release the caller names', async () => {
+  await withApi(async (base) => {
+    const ask = async (expectedManifestSha256) => json(await fetch(`${base}/v1/rules/${TEST}/evaluate`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ facts: FACTS, on: '2026-12-11', expectedManifestSha256 }),
+    }));
+    assert.equal((await ask(service.release().manifestSha256)).body.value, true);
+    const other = await ask('0'.repeat(64));
+    assert.equal(other.status, 409);
+    assert.equal(other.body.error.code, 'rules_release_mismatch');
+    assert.equal((await ask('ABC')).body.error.code, 'bad_expected_manifest');
+  });
+});
+
+test('http api: authoring takes the staff member from the token, never from the body', async () => {
+  const token = 'level-one-test-token';
+  await withApi(async (base) => {
+    assert.equal((await fetch(`${base}/v1/authoring/audit`)).status, 401, 'the audit log needs a token');
+    const decided = await json(await fetch(`${base}/v1/authoring/proposals/any/decide`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+      body: JSON.stringify({ decision: 'approve', actor: { id: 'boss', name: 'Boss', role: 'platform_owner' } }),
+    }));
+    assert.equal(decided.status, 403, 'naming a senior role in the body gives no authority');
+    assert.equal(decided.body.error.code, 'insufficient_approval_level');
+  }, { authoringTokens: { [token]: { id: 'staff-1', name: 'Staff One', role: 'policy_author' } } });
 });
 
 test('http api: a cross-site post is refused and its answer cannot be read by a page; the engine is served', async () => {
@@ -428,6 +505,7 @@ test('http api: every answer carries the release version, errors and preflights 
     ];
     assert.deepEqual(answers.map((r) => r.status), [200, 404, 404, 200, 405, 415, 204]);
     for (const answer of answers) assert.equal(answer.headers.get('rules-release-version'), version);
+    for (const answer of answers.filter(({ status }) => status !== 204)) assert.equal(answer.headers.get('x-content-type-options'), 'nosniff');
     // A page on another site may read the header from a GET answer, and a POST answer carries no CORS header at all.
     const crossSite = await fetch(`${base}/v1/programs`, { headers: { origin: 'https://example.org' } });
     assert.equal(crossSite.headers.get('access-control-expose-headers'), 'Rules-Release-Version, ETag');
@@ -443,9 +521,7 @@ test('http api: the rules jawn page is served from a fixed list of files with a 
     assert.equal(page.status, 200);
     assert.match(page.headers.get('content-type'), /text\/html/);
     const policy = page.headers.get('content-security-policy');
-    assert.match(policy, /default-src 'self'/);
-    assert.match(policy, /frame-ancestors 'none'/);
-    assert.match(policy, /connect-src 'self';/, 'the page talks only to this service');
+    assert.equal(policy, "default-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'");
     assert.equal([...policy.matchAll(/https?:\/\/[^\s;]+/g)].length, 0);
     assert.doesNotMatch(policy, /unsafe-inline|unsafe-eval/);
     const html = await page.text();
@@ -488,15 +564,26 @@ test('http api: the rules jawn page is served from a fixed list of files with a 
 });
 
 test('http api: the rules jawn page reads only the API and the engine it is served with', async () => {
-  const script = await (await (async () => {
-    const server = createApi(service);
-    server.listen(0, '127.0.0.1');
-    await once(server, 'listening');
-    try { return await fetch(`http://127.0.0.1:${server.address().port}/rule-browser/rule-browser.js`); } finally { server.close(); server.closeAllConnections(); }
-  })()).text();
-  assert.match(script, /from '\/v1\/engine\.js'/);
-  assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|https?:\/\/[a-z]/i, 'no HTML injection, eval or outside address');
-  assert.doesNotMatch(script, /method:\s*'POST'/, 'it never posts facts to the service');
+  // Every script the service serves with the page is read here, so a new one is checked too. Which button sends facts is
+  // tested on the running page in rule-browser/user-workflows.test.js.
+  const server = createApi(service);
+  const paths = server.pageRoutes.map((route) => route.split(' ')[1]).filter((path) => path.startsWith('/rule-browser/') && path.endsWith('.js'));
+  for (const name of ['rule-browser', 'roster-view', 'authoring-view', 'microsimulation-view', 'dashboard-view', 'verification-view', 'z3-verify-client', 'jawn-wordmark']) {
+    assert.ok(paths.includes(`/rule-browser/${name}.js`), `${name}.js is served`);
+  }
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  try {
+    for (const path of paths) {
+      const script = await (await fetch(`http://127.0.0.1:${server.address().port}${path}`)).text();
+      assert.doesNotMatch(script, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|\beval\(|new Function\(/i, `${path} writes no raw HTML and runs no text as code`);
+      assert.doesNotMatch(script, /(?:fetch|import|URL)\(\s*['"`]https?:/i, `${path} calls no outside address`);
+      if (path === '/rule-browser/rule-browser.js') {
+        assert.match(script, /from '\/v1\/engine\.js'/);
+        assert.doesNotMatch(script, /method:\s*'POST'/, 'the page itself only reads; the check, roster, analysis and authoring files send');
+      }
+    }
+  } finally { server.close(); server.closeAllConnections(); }
 });
 
 test('microsimulation CSV exports quote values, neutralize formulas, and preserve negative amounts', () => {
@@ -638,8 +725,10 @@ test('http api: error-codes.md has a heading for every error code the services c
   const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
   const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
     .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
-  const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+|backendProxyError\(\d+), '([a-z_]+)'/gu)].map((m) => m[1]));
-  for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'not_configured', 'compute_backend_not_configured']) sent.add(code); // built from a template in the worker, or sent outside fail()
+  const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+|errorAnswer\(\d+), '([a-z_]+)'/gu)].map((m) => m[1]));
+  // Built from a template in the worker, chosen by a condition, or passed on from the engine's own refusal.
+  for (const code of ['too_many_roots', 'too_many_prefixes', 'bad_roots', 'bad_prefixes', 'compute_backend_not_configured', 'ambiguous_version']) sent.add(code);
+  assert.ok(sent.has('asset_unavailable') && sent.has('not_configured'), 'answers sent before a route runs are found too');
   assert.ok(sent.size >= 20, `found ${sent.size} codes`);
   for (const code of sent) assert.ok(documented.has(code), `${code} has a heading in error-codes.md`);
   for (const code of documented) assert.ok(sent.has(code), `${code} is sent by something`);
@@ -772,13 +861,36 @@ test('POST /v1/roster/evaluate derives legally distinct units and evaluates mult
     assert.equal(badMember.status, 400);
     assert.equal(badMember.body.error.code, 'bad_roster');
 
-    // Rule with no active version on the requested day inside ruleIds loop returns 422 rule_refused (not 500)
+    // A rule with no version on the day answers for itself and leaves the rest of the household's answers in place
     const outOfRange = await json(await fetch(`${url}/v1/roster/evaluate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ roster, ruleIds: [CONST], memberId: 'p1', on: '1900-01-01' }),
     }));
-    assert.equal(outOfRange.status, 422);
-    assert.equal(outOfRange.body.error.code, 'rule_refused');
+    assert.equal(outOfRange.status, 200);
+    assert.equal(outOfRange.body.rules[0].status, 'no_figures_for_day');
+    assert.match(outOfRange.body.rules[0].message, /No figures for snap\.exp\.issue-days on 1900-01-01/u);
+  });
+});
+
+test('POST /v1/roster/evaluate keeps every other answer when one program has no figures for the day', async () => {
+  await withEndedRules(async (root) => {
+    const server = createApi(loadRuleService({ root }));
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    try {
+      const answer = await json(await fetch(`http://127.0.0.1:${server.address().port}/v1/roster/evaluate`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ roster: ROSTER, programs: PROGRAMS, on: DAY_WITHOUT_FIGURES }),
+      }));
+      assert.equal(answer.status, 200);
+      assert.deepEqual(Object.fromEntries(answer.body.decisions.map((d) => [d.program, d.status])), {
+        snap: 'resolved', wic: 'resolved', tanf: 'needs_facts', 'earned-income-tax-credit': 'no_figures_for_day', liheap: 'no_figures_for_day',
+      });
+      const one = await json(await fetch(`http://127.0.0.1:${server.address().port}/v1/decisions/earned-income-tax-credit/US/evaluate`, {
+        method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ roster: ROSTER, on: DAY_WITHOUT_FIGURES }),
+      }));
+      assert.equal(one.status, 404, 'asked for alone, the program still answers with the error');
+      assert.equal(one.body.error.code, 'no_version_in_force');
+    } finally { server.close(); server.closeAllConnections(); }
   });
 });
