@@ -1,6 +1,6 @@
 # Cloudflare Workers Builds
 
-Workers Builds builds each pull request and deploys the Worker code from `main`. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. On `main`, the deploy command publishes the immutable rules to `staging`; the public API continues using its `production` pointer until a separate promotion. It runs beside three GitHub Actions workflows: `.github/workflows/checks.yml` runs the rule, unit, and PostgreSQL integration tests on pull requests and pushes to `main`; `.github/workflows/publish-rules-to-neon.yml` also publishes from `main` to staging; and `.github/workflows/migrate-rules-database.yml` runs only when manually dispatched from `main`.
+Workers Builds builds each pull request and deploys the Worker code from `main`. Its configuration lives in Cloudflare Workers Builds, not in `wrangler.jsonc`. On `main`, the deploy command publishes the immutable rules to `staging`; the public API continues using its `production` pointer until a separate promotion. It runs beside four GitHub Actions workflows: `.github/workflows/checks.yml` runs the rule, unit, and PostgreSQL integration tests on pull requests and pushes to `main`; `.github/workflows/publish-rules-to-neon.yml` also publishes from `main` to staging; `.github/workflows/release-the-approved-rules.yml` is the button that moves the staging release to production; and `.github/workflows/migrate-rules-database.yml` runs only when manually dispatched from `main`.
 
 ## Worker and Git settings
 
@@ -43,4 +43,4 @@ Cloudflare reports preview-build results on pull requests. This private reposito
 
 ## Release record
 
-The immutable release manifest is served from `GET /v1/releases/{commit}/manifest`. After deploying, the build verifies the staging pointer and compares that release's served manifest with the one generated from the checked-out source. It also checks that unversioned `/v1` still matches the production pointer. Promote an inspected staging release with the documented `npm run promote-release` command; GitHub Releases are not used as a second copy of the release record.
+The immutable release manifest is served from `GET /v1/releases/{commit}/manifest`. After deploying, the build verifies the staging pointer and compares that release's served manifest with the one generated from the checked-out source. It also checks that unversioned `/v1` still matches the production pointer. Release a staging version with the "Release the approved rules" button described in [`github-actions-publishing.md`](github-actions-publishing.md#promotion-to-production); GitHub Releases are not used as a second copy of the release record.

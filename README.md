@@ -56,7 +56,7 @@ Apps can use the shared rules in either of two supported ways:
 
 Use an exact-release route when a test, replay, or audit needs a fixed historical release. That is different from requiring every app to hard-code a commit for routine policy updates. In either mode, `RuleBook.value(id, facts, day)` evaluates a rule and `explain(id, day)` returns its title, effective version, and sources. App code maps its own screens to facts and presents the results; it does not decide eligibility or figures independently.
 
-An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`). The published Worker code now supports named staging and production channels and a hash-verified CLI promotion; it does not provide a promotion dashboard or a role-separated approval workflow. See [Rule distribution and architecture comparison](docs/rule-distribution-and-comparison.md) for reference patterns and remaining limits.
+An agency's own changes are saved as its own versions in its deployment (see "Editing in an app" in `rule-format/rule-format.md`). The published Worker code now supports named staging and production channels and a hash-verified promotion, started by a button on GitHub or from the command line; it does not provide a role-separated approval workflow. See [Rule distribution and architecture comparison](docs/rule-distribution-and-comparison.md) for reference patterns and remaining limits.
 
 ## Reading the rules from other things: the API and the MCP server
 
@@ -145,7 +145,7 @@ When Cloudflare Workers Builds is connected, each commit of `main` that passes i
 
 A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md).
 
-Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Workers Builds is connected: it builds each pull request and reports the result as a comment on it. Three GitHub Actions workflows also run from this repository: `.github/workflows/checks.yml` (rule, unit, and PostgreSQL integration tests on pull requests and pushes to `main`), `.github/workflows/publish-rules-to-neon.yml` (publishing on `main` only), and `.github/workflows/migrate-rules-database.yml` (manual migration preview or apply from `main`).
+Workers Builds configuration is stored in Cloudflare, not in this repository. The expected settings and required connection steps are documented in [`docs/cloudflare-workers-builds.md`](docs/cloudflare-workers-builds.md). Workers Builds is connected: it builds each pull request and reports the result as a comment on it. Four GitHub Actions workflows also run from this repository: `.github/workflows/checks.yml` (rule, unit, and PostgreSQL integration tests on pull requests and pushes to `main`), `.github/workflows/publish-rules-to-neon.yml` (publishing on `main` only), `.github/workflows/release-the-approved-rules.yml` (the button that releases the staged version), and `.github/workflows/migrate-rules-database.yml` (manual migration preview or apply from `main`).
 
 How a release is staged after all checks pass on `main`:
 
@@ -173,7 +173,9 @@ The public Rules Dashboard is available at `https://rules.appliedpolicysystems.c
 
 Answers carry `Rules-Release-Version` and `Rules-Release-Commit`. Routes under `/v1/releases/{commit}/` never change and are cached for a year; the others are cached for 5 minutes. Browsers on grahamoneill.com and appliedpolicysystems.com, and on any HTTPS subdomain of graham-oneill-website.pages.dev (the site's Cloudflare previews), may read every `GET`. The `ALLOWED_ORIGINS` variable in `http-api-worker/wrangler.jsonc` lists the origins; an entry such as `https://*.example.com` allows subdomains of example.com only. A browser fetches a pack, checks each rule's SHA-256 against the manifest, and runs the rules with the engine itself, so no household fact is sent: a pack request names only a release and rule ids. `POST /v1/rules/{id}/evaluate` stays for callers that are not browsers, as in `http-api/`.
 
-To promote a specific staged release, read its `commit` and `manifestSha256` from `GET /v1/channels/staging`, review or test that release, then run `npm run promote-release -- --commit "$STAGING_COMMIT" --manifest-sha256 "$STAGING_MANIFEST_SHA256"` with the publisher database secret configured. The command refuses promotion if staging has moved or if the manifest hash does not match the database contents.
+To put the approved rules live, open Actions on GitHub, choose "Release the approved rules" and press "Run workflow"; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md#promotion-to-production). It releases the staged version only when that is the latest approved version of `main`, and says on the run page what went live or why it stopped.
+
+To promote from a terminal instead, read the staged release's `commit` and `manifestSha256` from `GET /v1/channels/staging`, review or test that release, then run `npm run promote-release -- --commit "$STAGING_COMMIT" --manifest-sha256 "$STAGING_MANIFEST_SHA256"` with the publisher database secret configured. The command refuses promotion if staging has moved or if the manifest hash does not match the database contents.
 
 Setup that needs the owner:
 
