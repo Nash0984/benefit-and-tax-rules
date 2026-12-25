@@ -4,8 +4,8 @@
   "former_ids": [
     "ontology.in_snap_recertification"
   ],
-  "title": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
-  "statement": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
+  "title": "Indiana SNAP certification periods: 36 months for households where everyone is elderly or disabled with no earnings, 12 months for all others",
+  "statement": "Indiana SNAP certification periods: 36 months for households where everyone is elderly or disabled with no earnings, 12 months for all others",
   "program": "snap",
   "jurisdiction": "IN",
   "kind": "test",
@@ -22,14 +22,14 @@
       "unit": "bool"
     },
     {
-      "fact": "fixed_income",
+      "fact": "hh_has_earned_income",
       "unit": "bool"
     }
   ],
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2024-10-01"
       },
       "status": "active",
       "logic": {
@@ -49,11 +49,16 @@
                       "fact": "elderly_disabled"
                     },
                     {
-                      "fact": "fixed_income"
+                      "op": "not",
+                      "args": [
+                        {
+                          "fact": "hh_has_earned_income"
+                        }
+                      ]
                     }
                   ]
                 },
-                24,
+                36,
                 12
               ]
             }
@@ -62,24 +67,65 @@
       },
       "legal_basis": [
         {
-          "citation": "470 IAC 6.3-6-1; 7 CFR 273.10(f)",
+          "citation": "USDA FNS, SNAP State Options Report, 17th edition",
           "role": "sets",
-          "url": "https://www.ecfr.gov/current/title-7/section-273.10#p-273.10(f)(1)",
-          "quote": "The certification period cannot exceed 12 months except to accommodate a household's transitional benefit period and as specified in paragraphs (f)(1) and (f)(2) of this section. (1) Households in which all adult members are elderly or disabled. The State agency may certify for up to 24 months households in which all adult members are elderly or disabled.",
-          "quote_sha256": "a84e38251e3221f16d84d5aa65d937a9536ec454b7ad6d12f4098f695c514329"
+          "url": "https://fns-prod.azureedge.us/sites/default/files/resource-files/snap-stateOptionsReport-17edition-120925.pdf",
+          "quote": "Data reference period: October 2024 ... Certification Period Lengths** 12 months",
+          "quote_sha256": "8d12821e8b45b0e956556325694e142cc14b8b6e32e9f102c8468753c8800c1a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, SNAP/TANF Program Policy Manual 2205.05.00 and 2205.05.05",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/ICES_Program_Policy_Manual.pdf",
+          "quote": "SNAP assistance groups containing all elderly (Individuals aged 65+) and/or disabled members are given a 36-month certification period. ... All Non-elderly/disabled SNAP assistance groups and elderly/disabled AGs with earnings and/or self-employment must have a redetermination interview every twelve (12) months.",
+          "quote_sha256": "d713558ca06d52a4057bb188d5664fc763f142662b7323dd4a03d2ad004a8a85",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Indiana does not use 24 months. Households where everyone is elderly or disabled, with no earnings, are certified for 36 months under a USDA project, and all others for 12 months. The project was not in the USDA report for October 2023 and was in the one for October 2024."
       },
-      "title": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income",
-      "notes": "Indiana SNAP certification periods: 12 months for most households, 24 months for elderly/disabled households with fixed income Decides: snap_in_cert_period. Modality: obligation; domain: process. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "title": "Indiana SNAP certification periods: 36 months for households where everyone is elderly or disabled with no earnings, 12 months for all others",
+      "notes": "Workbook source file: stateRules.ts. In effect by October 1, 2024; the true start is not shown and may be earlier."
+    }
+  ],
+  "tests": [
+    {
+      "name": "All elderly or disabled, no earnings: 36 months",
+      "on": "2026-12-01",
+      "facts": {
+        "cert_period": 36,
+        "elderly_disabled": true,
+        "hh_has_earned_income": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Elderly household with earnings given 36 months",
+      "on": "2026-12-01",
+      "facts": {
+        "cert_period": 36,
+        "elderly_disabled": true,
+        "hh_has_earned_income": true
+      },
+      "expect": false
+    },
+    {
+      "name": "Other household: 12 months",
+      "on": "2026-12-01",
+      "facts": {
+        "cert_period": 12,
+        "elderly_disabled": false,
+        "hh_has_earned_income": false
+      },
+      "expect": true
     }
   ],
   "origin": [

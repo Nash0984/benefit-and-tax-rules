@@ -15,11 +15,29 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2017-05-22"
       },
       "status": "active",
       "value": 30,
       "legal_basis": [
+        {
+          "citation": "COMAR 07.01.04.03H(1)",
+          "role": "sets",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04.03",
+          "locator": ".03H(1)",
+          "quote": "Within 30 calendar days of the agency mailing or delivering timely and adequate notice, whichever is earlier;",
+          "quote_sha256": "42c41d8bb6e45db62d7dead035b07aece99e90090f6b54c7564c55934a08d04e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "COMAR 07.01.04, Administrative History",
+          "role": "explains",
+          "url": "https://regs.maryland.gov/us/md/exec/comar/07.01.04",
+          "locator": "Administrative History",
+          "quote": "Regulation .03 amended effective April 15, 2002 (29:7 Md. R. 619); March 17, 2003 (30:5 Md. R. 366); October 22, 2007 (34:21 Md. R. 1913); May 22, 2017 (44:10 Md. R. 469)",
+          "quote_sha256": "c20e41daa14d3f3702488ceb0706f076a636169b43a402a8d5f9997d848286d6",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "OHEP 102",
           "role": "sets",
@@ -29,16 +47,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The 30 days is in COMAR 07.01.04.03H. May 22, 2017 is the date of the last change to that regulation, so its present text has been in effect since then. The record sits under US, but the source is one jurisdiction's regulation."
       },
       "title": "Notice - Your LIHEAP Help Was Denied: days to respond",
-      "notes": "Workbook source file: noticeGeneration.service.ts. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: noticeGeneration.service.ts. In effect by May 22, 2017; the true start is not shown and may be earlier. This is the energy assistance appeal limit in Maryland, whose form this notice is. Federal LIHEAP law gives a right to a hearing and sets no number of days."
     }
   ],
   "origin": [

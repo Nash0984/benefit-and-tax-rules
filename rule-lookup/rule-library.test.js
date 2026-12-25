@@ -301,7 +301,7 @@ test('program decisions: partial results carry missing facts, trace, release, so
   assert.equal(missing.result, null);
   assert.deepEqual(missing.requiredFacts, ['child_age', 'gross_income', 'has_qualifying_activity', 'smi85PctCents']);
   assert.deepEqual(missing.trace, []);
-  assert.equal(missing.effectiveDate, '2025-10-01');
+  assert.equal(missing.effectiveDate, '1996-10-01');
   assert.ok(missing.release.version);
   assert.ok(missing.legalSources.some((source) => source.citation.includes('45 CFR § 98.20')));
   assert.match(missing.notice, /not an official agency determination/u);

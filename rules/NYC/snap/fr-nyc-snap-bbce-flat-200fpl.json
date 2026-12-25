@@ -41,86 +41,85 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-07-01"
       },
       "status": "active",
       "logic": {
         "expr": {
-          "op": "le",
+          "op": "or",
           "args": [
             {
-              "op": "mul",
+              "op": "and",
               "args": [
-                100,
                 {
-                  "fact": "gross_monthly_income"
+                  "fact": "sanctioned_or_disqualified_member"
+                },
+                {
+                  "fact": "elderly_or_disabled"
                 }
               ]
             },
             {
-              "op": "mul",
+              "op": "le",
               "args": [
                 {
-                  "op": "if",
+                  "op": "mul",
+                  "args": [
+                    100,
+                    {
+                      "fact": "gross_monthly_income"
+                    }
+                  ]
+                },
+                {
+                  "op": "mul",
                   "args": [
                     {
-                      "op": "and",
+                      "op": "if",
                       "args": [
                         {
-                          "op": "not",
-                          "args": [
-                            {
-                              "fact": "sanctioned_or_disqualified_member"
-                            }
-                          ]
+                          "fact": "sanctioned_or_disqualified_member"
                         },
+                        130,
                         {
-                          "op": "or",
+                          "op": "if",
                           "args": [
                             {
-                              "fact": "elderly_or_disabled"
-                            },
-                            {
-                              "op": "gt",
+                              "op": "or",
                               "args": [
                                 {
-                                  "fact": "dependent_care_costs"
+                                  "fact": "elderly_or_disabled"
                                 },
-                                0
+                                {
+                                  "op": "gt",
+                                  "args": [
+                                    {
+                                      "fact": "dependent_care_costs"
+                                    },
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            200,
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "fact": "hh_has_earned_income"
+                                },
+                                150,
+                                130
                               ]
                             }
                           ]
                         }
                       ]
                     },
-                    200,
                     {
-                      "op": "if",
-                      "args": [
-                        {
-                          "op": "and",
-                          "args": [
-                            {
-                              "op": "not",
-                              "args": [
-                                {
-                                  "fact": "sanctioned_or_disqualified_member"
-                                }
-                              ]
-                            },
-                            {
-                              "fact": "hh_has_earned_income"
-                            }
-                          ]
-                        },
-                        150,
-                        130
-                      ]
+                      "fact": "federal_poverty_level"
                     }
                   ]
-                },
-                {
-                  "fact": "federal_poverty_level"
                 }
               ]
             }
@@ -128,6 +127,30 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "New York OTDA 16-ADM-06",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "quote": "As of July 1, 2016, all SNAP applicant and recipient households with earned income budgeted for the purpose of determining SNAP eligibility and benefit amount are categorically eligible to participate in the SNAP if the household’s total budgeted gross income (both earned and unearned) is 150% of FPL or less, provided the SNAP household does not have any members who are disqualified from participation in SNAP due to an IPV or SNAP work rules violation.",
+          "quote_sha256": "05fa634c2d850614bf6fde6fc31a6df63c0a5389fd1fcd0476053cd43feef114",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New York OTDA 16-ADM-06",
+          "role": "sets",
+          "url": "https://otda.ny.gov/policy/directives/2016/ADM/16-ADM-06.pdf",
+          "quote": "Under federal regulation, households with members who are sanctioned or disqualified from participation in SNAP due to either an IPV, work rules violation or voluntary quit cannot be considered categorically eligible for SNAP, and so must pass all relevant resource tests and gross and net income tests in order to be eligible for SNAP benefits.",
+          "quote_sha256": "a1c107a8e9da11ec5380b71134ce75f7d0476ff36004f402bace8c93448b06e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 CFR 273.9(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-7/section-273.9",
+          "quote": "Households which contain an elderly or disabled member shall meet the net income eligibility standards for SNAP.\nHouseholds which do not contain an elderly or disabled member shall meet both the net income eligibility standards and the gross income eligibility standards for SNAP.",
+          "quote_sha256": "67aef357dc7eb52d87c080f63f2969184fe302ddf2e3e9157d4d110cb0f85ff9",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "New York OTDA GIS 26DC045, Upstate and NYC",
           "role": "sets",
@@ -145,16 +168,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Verified against NY OTDA GIS 26DC045 and OTDA Publication 5104",
-        "verified_at": "2026-12-15"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Carries over a correction held in tax-and-benefits-jawn (2026-12-15): adds the 130 percent limit for a household with a sanctioned or disqualified member (the rule gave such a household 150 or 200 percent). Replace flat 200% FPL assumption with New York's verified 200%/150%/130% conditional gross income tiers for Upstate and NYC per OTDA GIS 26DC045."
+        "reason": "The three limits have applied since July 1, 2016. A household with a sanctioned or disqualified member and an elderly or disabled member has no gross income test under federal rules, so it is no longer held to 130 percent."
       },
       "title": "NYC SNAP - Tiered BBCE Gross Income Test (200%/150%/130% FPL; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA GIS 26DC045)",
-      "notes": "NY OTDA GIS 26DC045 applies to both Upstate and NYC. Record ID fr-nyc-snap-bbce-flat-200fpl is retained for stability while the logic enforces the verified three-tier gross income test (200% FPL for non-sanctioned aged/disabled or dependent-care households; 150% FPL for other non-sanctioned earned-income households; 130% FPL baseline). Integer cross-multiply: 100 * monthlyGrossIncome <= tierPct * federalPovertyLevel."
+      "notes": "This is the gross income test only. An elderly or disabled household over 200 percent can still qualify through the net income and resource tests. Before July 1, 2016 the 150 percent limit did not exist. Workbook source file: nyc.rules.ts."
     }
   ],
   "tests": [
@@ -196,6 +219,19 @@
         "sanctioned_or_disqualified_member": true
       },
       "expect": false
+    },
+    {
+      "name": "Sanctioned member and an elderly member, 160 percent of poverty: no gross income limit",
+      "on": "2026-12-01",
+      "facts": {
+        "federal_poverty_level": 150000,
+        "elderly_or_disabled": true,
+        "dependent_care_costs": 0,
+        "hh_has_earned_income": false,
+        "sanctioned_or_disqualified_member": true,
+        "gross_monthly_income": 240000
+      },
+      "expect": true
     }
   ],
   "origin": [
