@@ -96,7 +96,7 @@ function reachableRules(book, rootId) {
       if (!node || typeof node !== 'object') return;
       if (Array.isArray(node)) { node.forEach(inspect); return; }
       for (const [key, value] of Object.entries(node)) {
-        if (['ref', 'table', 'addl'].includes(key) && typeof value === 'string') visit(value);
+        if (['ref', 'table', 'addl', 'schedule'].includes(key) && typeof value === 'string') visit(value);
         else inspect(value);
       }
     };
@@ -152,6 +152,12 @@ function traceLegalSources(trace) {
   return sources;
 }
 
+/** The answer for a rule the engine refused: 404 when a rule has no single version for the day, 422 for facts it cannot use. */
+function refusal(error) {
+  if (error.code === 'no_version_in_force' || error.code === 'ambiguous_version') return new ServiceError(404, error.code, error.message);
+  return new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
+}
+
 function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
   const memberEvaluations = unit.memberIds.map((memberId) => {
     const { facts: rawFacts } = factsForMember(derived, memberId);
@@ -170,12 +176,7 @@ function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
       try {
         requiredFacts = book.missingFacts(ruleId, memberFacts, on);
       } catch (error) {
-        if (error instanceof RuleError) {
-          if (error.code === 'no_version_in_force' || error.code === 'ambiguous_version') {
-            throw new ServiceError(404, error.code, error.message);
-          }
-          throw new ServiceError(422, 'rule_refused', error.message);
-        }
+        if (error instanceof RuleError) throw refusal(error);
         throw error;
       }
       if (requiredFacts.length) {
@@ -199,9 +200,7 @@ function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
           legalSources: traceLegalSources(evaluated.trace),
         };
       } catch (error) {
-        if (error instanceof RuleError) {
-          throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
-        }
+        if (error instanceof RuleError) throw refusal(error);
         throw error;
       }
     });
@@ -288,11 +287,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     requiredFacts = book.missingFacts(ruleId, effectiveFacts, evaluatedOn);
     explanation = book.explain(ruleId, evaluatedOn);
   } catch (error) {
-    if (error instanceof RuleError) {
-      if (error.code === 'no_version_in_force' || error.code === 'ambiguous_version') {
-        throw new ServiceError(404, error.code, error.message);
-      }
-    }
+    if (error instanceof RuleError && ['no_version_in_force', 'ambiguous_version'].includes(error.code)) throw refusal(error);
     throw error;
   }
 
@@ -306,9 +301,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
       trace = evaluated.trace;
       legalSources = traceLegalSources(trace);
     } catch (error) {
-      if (error instanceof RuleError) {
-        throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
-      }
+      if (error instanceof RuleError) throw refusal(error);
       throw error;
     }
   } else {
@@ -350,7 +343,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
 }
 
 /** Shared summary shape for a program decision inside a multi-program roster evaluation response. */
-export function summarizeRosterDecision(res) {
+function summarizeRosterDecision(res) {
   return {
     program: res.program,
     jurisdiction: res.jurisdiction,
@@ -365,8 +358,55 @@ export function summarizeRosterDecision(res) {
   };
 }
 
-/** Shared single-rule evaluation helper for multi-program roster evaluation across Node API and Cloudflare Worker. */
-export function evaluateRosterRule({ ruleId, rule, book, derived, evaluatedOn, memberId = null, facts = {} }) {
+const NO_FIGURES = 'no_figures_for_day';
+const hasNoFigures = (error) => error instanceof ServiceError && error.code === 'no_version_in_force';
+
+/**
+ * One program's answer inside a roster evaluation. When a rule the program needs has no version for the day, only this
+ * program says so (status no_figures_for_day, with the reason in message); the other programs keep their answers.
+ */
+export function evaluateRosterDecision(request) {
+  try {
+    return summarizeRosterDecision(evaluateProgramDecision(request));
+  } catch (error) {
+    if (!hasNoFigures(error)) throw error;
+    const { program, jurisdiction, ruleId } = describeProgramDecision({
+      program: request.program, jurisdiction: request.jurisdiction, programs: request.catalogs.programs, jurisdictions: request.catalogs.jurisdictions, decisionIndex: request.decisionIndex,
+    });
+    return {
+      program,
+      jurisdiction,
+      ruleId,
+      entity: request.book.rule(ruleId).entity ?? 'household',
+      status: NO_FIGURES,
+      derivedUnit: null,
+      result: null,
+      requiredFacts: [],
+      legalSources: [],
+      message: `No figures for ${program} in ${jurisdiction} on ${day(request.on)}, so this program was not evaluated: ${error.message}.`,
+    };
+  }
+}
+
+/** One rule's answer inside a roster evaluation. A rule with no version for the day says so without failing the others. */
+export function evaluateRosterRule(request) {
+  try {
+    return rosterRuleAnswer(request);
+  } catch (error) {
+    if (!hasNoFigures(error)) throw error;
+    return {
+      id: request.ruleId,
+      entity: request.rule.entity ?? 'household',
+      status: NO_FIGURES,
+      derivedUnit: null,
+      value: null,
+      requiredFacts: [],
+      message: `No figures for ${request.ruleId} on ${request.evaluatedOn}, so this rule was not evaluated: ${error.message}.`,
+    };
+  }
+}
+
+function rosterRuleAnswer({ ruleId, rule, book, derived, evaluatedOn, memberId = null, facts = {} }) {
   const entity = rule.entity ?? 'household';
   let scoped;
   try {
@@ -386,7 +426,7 @@ export function evaluateRosterRule({ ruleId, rule, book, derived, evaluatedOn, m
   try {
     missing = book.missingFacts(ruleId, scoped.facts, evaluatedOn);
   } catch (error) {
-    if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);
+    if (error instanceof RuleError) throw refusal(error);
     throw error;
   }
   if (missing.length > 0) {
@@ -396,9 +436,7 @@ export function evaluateRosterRule({ ruleId, rule, book, derived, evaluatedOn, m
   try {
     traced = book.trace(ruleId, scoped.facts, evaluatedOn);
   } catch (error) {
-    if (error instanceof RuleError) {
-      throw new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
-    }
+    if (error instanceof RuleError) throw refusal(error);
     throw error;
   }
   return {

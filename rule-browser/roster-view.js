@@ -234,6 +234,7 @@ function formatDecisionValue(result) {
 
 function statusBadge(status) {
   if (status === 'resolved') return el('span', { class: 'auth-badge auth-badge--pass' }, 'Resolved');
+  if (status === 'no_figures_for_day') return el('span', { class: 'auth-badge auth-badge--warn' }, 'No figures for this day');
   if (status === 'needs_facts') return el('span', { class: 'auth-badge auth-badge--warn' }, 'Additional facts needed');
   return el('span', { class: 'auth-badge auth-badge--neutral' }, humanizeCatalogId(status || 'unknown'));
 }
@@ -420,6 +421,13 @@ export function renderRosterResults(response, { focusMemberId = null, memberLook
           : '',
         decision.status === 'resolved'
           ? el('p', { class: 'rule-result margin-y-1' }, formatDecisionValue(decision.result))
+          : '',
+        decision.status === 'no_figures_for_day'
+          ? el('p', { class: 'margin-y-1' }, `There are no ${programName} figures for ${response.day}, so this program was not screened. The answers for the other programs still apply.`)
+          : '',
+        decision.program === 'snap' && ruleById.get('snap.allotment')?.status === 'no_figures_for_day'
+          ? el('p', { class: 'roster-allotment-row margin-y-05 font-body-xs' },
+            el('strong', {}, 'Estimated monthly allotment: '), `no figures for ${response.day}`)
           : '',
         decision.program === 'snap' && ruleById.get('snap.allotment')?.status === 'resolved'
           ? el('p', { class: 'roster-allotment-row margin-y-05 font-body-xs' },

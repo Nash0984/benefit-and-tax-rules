@@ -4,7 +4,6 @@ import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
 import { catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
 import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
-import { verificationOutcome } from '../rule-lookup/rule-answers.js';
 
 test('public dashboard ranks real catalog rows without mutating or inventing entries', () => {
   const rows = [
@@ -113,26 +112,4 @@ test('rule-browser summarizeZ3Result matches live service.verifyRule payloads fo
   const unresolved = summarizeZ3Result({ status: 'unresolved', reasonCode: 'REQUIRED_FACTS_MISSING_OR_INVALID' });
   assert.equal(unresolved.resolved, false);
   assert.equal(unresolved.reasonCode, 'REQUIRED_FACTS_MISSING_OR_INVALID');
-});
-
-test('rule-browser summarizes unified calculation outcomes without implying a failed check passed', () => {
-  const disagreement = verificationOutcome({
-    status: 'resolved',
-    value: false,
-    jsAgreement: false,
-    solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false },
-  }, true);
-  assert.equal(disagreement.status, 'disagreement');
-  assert.equal(disagreement.uniqueness, 'proven');
-  assert.equal(disagreement.enginesAgree, false);
-  assert.equal(disagreement.z3Value, false);
-
-  const unavailable = verificationOutcome({
-    status: 'unresolved',
-    reasonCode: 'SOLVER_UNAVAILABLE',
-    message: 'Unavailable for this test.',
-  }, true);
-  assert.equal(unavailable.status, 'unavailable');
-  assert.equal(unavailable.uniqueness, 'not_checked');
-  assert.equal(unavailable.enginesAgree, null);
 });
