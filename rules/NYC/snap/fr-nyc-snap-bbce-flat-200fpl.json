@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_nyc_snap_bbce_flat_200fpl"
   ],
-  "title": "NYC SNAP - BBCE Flat 200% FPL Gross Income Test (NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
-  "statement": "NYC SNAP - BBCE Flat 200% FPL Gross Income Test (NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
+  "title": "New York City SNAP gross income test: 200, 150 or 130 percent of poverty by household type",
+  "statement": "New York City SNAP gross income test: 200, 150 or 130 percent of poverty by household type",
   "program": "snap",
   "jurisdiction": "NYC",
   "kind": "test",
@@ -14,12 +14,24 @@
   "period": "none",
   "inputs": [
     {
+      "fact": "dependent_care_costs",
+      "unit": "cents"
+    },
+    {
+      "fact": "elderly_or_disabled",
+      "unit": "bool"
+    },
+    {
       "fact": "federal_poverty_level",
       "unit": "cents"
     },
     {
       "fact": "gross_monthly_income",
       "unit": "cents"
+    },
+    {
+      "fact": "hh_has_earned_income",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -44,7 +56,39 @@
             {
               "op": "mul",
               "args": [
-                200,
+                {
+                  "op": "if",
+                  "args": [
+                    {
+                      "op": "or",
+                      "args": [
+                        {
+                          "fact": "elderly_or_disabled"
+                        },
+                        {
+                          "op": "gt",
+                          "args": [
+                            {
+                              "fact": "dependent_care_costs"
+                            },
+                            0
+                          ]
+                        }
+                      ]
+                    },
+                    200,
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "fact": "hh_has_earned_income"
+                        },
+                        150,
+                        130
+                      ]
+                    }
+                  ]
+                },
                 {
                   "fact": "federal_poverty_level"
                 }
@@ -55,21 +99,51 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.2(j); 7 CFR 273.9; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06",
+          "citation": "New York OTDA GIS 26DC045, Upstate and NYC",
           "role": "sets",
-          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf"
+          "url": "https://otda.ny.gov/policy/gis/2026/26DC045.pdf",
+          "quote": "SNAP households with earned income that do not contain a household member that is sanctioned or disqualified for an IPV, failure to comply with work rules or voluntary job quit, that do not contain an aged or disabled member, and that do not pay out-of-pocket dependent care costs, must pass the 150%",
+          "quote_sha256": "1f9c1fc46cf4de4fecd9871f50090625f5dae5f6707ba2c077a75799264b9366",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Graham O'Neill: checked against the law when the rule went into the JAWN code (his message, 2026-12-05)",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New York City does not use a flat 200 percent. It uses the same three limits as the rest of New York."
       },
-      "title": "NYC SNAP - BBCE Flat 200% FPL Gross Income Test (NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA 16-ADM-06)",
-      "notes": "NYC SNAP BBCE: all NYC households must not exceed 200% of the Federal Poverty Level in gross monthly income. NYC HRA applies the NY statewide BBCE waiver (OTDA 16-ADM-06; 7 CFR 273.2(j)) at a flat 200% FPL for ALL households - regardless of household composition (elderly, disabled, dependent children, or earned income markers). This differs from upstate NY state districts, which use a three-tier test (200%/150%/130% FPL based on household profile). NYC applies 200% universally per NYC HRA SNAP program policy, treating all NYC households as Tier-A equivalent. The federal net income test (100% FPL after standard and earned-income deductions; 7 CFR 273.9(a)(2)) still applies. The resource test is waived for all NYC BBCE-eligible households (see fr_nyc_snap_resource_waived_bbce). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: nyc.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Proof task, 2026-12-06: the source differs. Source: NYC uses the same tiered standards as upstate (GIS 26DC045 covers 'Upstate and NYC'): 200% only for aged/disabled or dependent-care households, 150% for other earned-income households, 130% otherwise. Quote: \"SNAP households with earned income that do not contain a household member that is sanctioned or disqualified for an IPV, failure to comply with work rules or voluntary job quit, that do not contain an aged or disabled member, and that do not pay out-of-pocket dependent care costs, must pass the 150%\" (https://otda.ny.gov/policy/gis/2026/26DC045.pdf). Value left as loaded until Graham decides."
+      "title": "New York City SNAP gross income test: 200, 150 or 130 percent of poverty by household type",
+      "notes": "Workbook source file: nyc.rules.ts."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Earned income only, 160 percent of poverty: over the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "federal_poverty_level": 150000,
+        "elderly_or_disabled": false,
+        "dependent_care_costs": 0,
+        "hh_has_earned_income": true,
+        "gross_monthly_income": 240000
+      },
+      "expect": false
+    },
+    {
+      "name": "Dependent care costs, 160 percent of poverty: under the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "federal_poverty_level": 150000,
+        "elderly_or_disabled": false,
+        "dependent_care_costs": 20000,
+        "hh_has_earned_income": true,
+        "gross_monthly_income": 240000
+      },
+      "expect": true
     }
   ],
   "origin": [
