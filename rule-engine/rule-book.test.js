@@ -280,6 +280,19 @@ test('neurosymbolic Z3 runtime: uniqueness proof, unsat-core denial, counterfact
   assert.equal(verified.jsValue, false);
   assert.equal(verified.jsAgreement, true);
   assert.equal(verified.solver.uniqueness, 'unsat');
+  const disagreeing = Object.create(book, { value: { value: () => true } });
+  const disputed = solveRuleWithZ3(disagreeing, 'demo.snap.gross', { day: '2026-03-01', facts: { monthlyGrossIncome: 250000, federalPovertyLevel: 150000 } });
+  assert.deepEqual([disputed.value, disputed.jsValue, disputed.jsAgreement], [false, true, false], 'the two engines are compared, not assumed to agree');
+
+  // Z3 rounds a percentage the way the JavaScript engine does, in each mode and below zero.
+  for (const mode of ['floor', 'ceil', 'half-up']) {
+    const share = new RuleBook([makeRule('demo.share', { logic: { expr: { op: 'pct', of: { fact: 'amount' }, rate: 50, mode } } })]);
+    for (const amount of [101, -101, 100]) {
+      const solved = solveRuleWithZ3(share, 'demo.share', { day: '2026-03-01', facts: { amount } });
+      assert.equal(solved.status, 'resolved');
+      assert.equal(solved.value, share.value('demo.share', { amount }, '2026-03-01'), `${mode} of half of ${amount}`);
+    }
+  }
   assert.equal(verified.solver.uniquenessChecked, true);
   assert.equal(verified.solver.proofChecked, false);
   assert.equal('proofVerified' in verified.solver, false);
