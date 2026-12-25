@@ -1764,7 +1764,7 @@
       "programs": [
         "ssi"
       ],
-      "ruleCount": 1
+      "ruleCount": 5
     },
     {
       "id": "eligible_during_retroactive_period",
@@ -2114,7 +2114,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 20
+      "ruleCount": 22
     },
     {
       "id": "fip_closure",

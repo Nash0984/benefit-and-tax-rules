@@ -26,7 +26,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "1982-04-01"
       },
       "status": "active",
       "logic": {
@@ -78,6 +78,23 @@
           "quote": "(7) One-half of remaining earned income in a month;",
           "quote_sha256": "ef7f9f0680f82b63cb7817cdfdf769f64614153f236f2cf16a21b814af340889",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 U.S.C. 1382a(b)(4)(C)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382a",
+          "quote": "the first $780 per year (or proportionately smaller amounts for shorter periods) of earned income not excluded by the preceding paragraphs of this subsection, plus one-half of the remainder thereof;",
+          "quote_sha256": "709d4aac2775cdeb3ddfdfad74a47060abaf29a08303cf448c7205c2be4ddfa7",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pub. L. 97-35, section 2341(c), note under 42 U.S.C. 1382a",
+          "role": "explains",
+          "url": "https://www.law.cornell.edu/uscode/text/42/1382a",
+          "locator": "Effective Date of 1981 Amendment",
+          "quote": "Amendment by Pub. L. 97–35 effective with respect to months after first calendar quarter which ends more than five months after August 1981",
+          "quote_sha256": "35ab9e1f3608932c09ae5c08b1e1adf3f2d917736aa75a0a1558a0a41dae8f8d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -87,10 +104,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The rule took half of all earnings and left out the first $65, so it counted $32.50 too much for anyone earning $65 or more a month."
+        "reason": "The rule took half of all earnings and left out the first $65, so it counted $32.50 too much for anyone earning $65 or more a month. The start date was borrowed from another table (October 1, 2025), so the rule gave no answer for earlier months. The law has used these monthly amounts since April 1982."
       },
       "title": "SSI countable earned income: the first $65 and half of the rest are left out",
-      "notes": "Any part of the $20 general exclusion that unearned income did not use comes off earnings before the $65 (20 CFR 416.1112(c)(4)). Pass earned_income after taking that off. The student, work expense and self-support exclusions are not in this rule."
+      "notes": "Any part of the $20 general exclusion that unearned income did not use comes off earnings before the $65 (20 CFR 416.1112(c)(4)). Pass earned_income after taking that off. The student, work expense and self-support exclusions are not in this rule. Starts April 1, 1982, when SSI began to count income month by month. The yearly amounts in the law ($240 and $780) go back to January 1, 1974 and are $20 and $65 a month."
     }
   ],
   "tests": [
@@ -136,6 +153,15 @@
       "facts": {
         "earned_income": 4000,
         "countable_earned_income": 0
+      },
+      "expect": true
+    },
+    {
+      "name": "January 2025, $565 earned: $250 counts",
+      "on": "2025-01-15",
+      "facts": {
+        "earned_income": 56500,
+        "countable_earned_income": 25000
       },
       "expect": true
     }
