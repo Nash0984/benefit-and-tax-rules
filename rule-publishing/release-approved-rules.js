@@ -1,11 +1,13 @@
 // Puts the approved rules live: the work behind the "Release the approved rules" button on GitHub
 // (.github/workflows/release-the-approved-rules.yml). It takes no commit or hash from the person pressing the button.
 //
-//   1. Checks that staging holds the latest approved version: the newest "Publish rules to Neon" run on main has
+//   1. Waits for publishing to finish by itself, up to 30 minutes, so nobody has to time the press. It still releases only
+//      the version main held when the button was pressed.
+//   2. Checks that staging holds the latest approved version: the newest "Publish rules to Neon" run on main has
 //      finished successfully, no other run of it is under way, and staging and this run are at that same commit.
-//   2. Calls promoteRelease, the function behind `npm run promote-release`, so every check of that command stays in force.
-//   3. Reads production back from the database and from the public API.
-//   4. Writes a plain-words summary to the run page, also when it stops.
+//   3. Calls promoteRelease, the function behind `npm run promote-release`, so every check of that command stays in force.
+//   4. Reads production back from the database and from the public API.
+//   5. Writes a plain-words summary to the run page, also when it stops.
 //
 // Secrets and tokens are read from the environment only and are never printed.
 import { execFileSync } from 'node:child_process';
@@ -36,8 +38,8 @@ export function assertReadyToRelease({ publishRuns, staged, startedFrom }) {
   if (!latest) throw new ReleaseStopped('No publish of the approved rules was found.', PUBLISH_AGAIN);
   if (publishRuns.some((run) => run.status !== 'completed')) {
     throw new ReleaseStopped(
-      'A version of the rules is still being published.',
-      'Wait until the newest "Publish rules to Neon" run shows a green check, usually a few minutes. Then press Run workflow again.',
+      'A version of the rules is still being published, and it took longer than this run could wait.',
+      'Wait until the newest "Publish rules to Neon" run shows a green check. Then press Run workflow again.',
     );
   }
   if (latest.conclusion !== 'success') {
@@ -51,6 +53,32 @@ export function assertReadyToRelease({ publishRuns, staged, startedFrom }) {
   }
   if (staged?.commit !== latest.head_sha) {
     throw new ReleaseStopped('The version waiting for release is not the latest approved one.', PUBLISH_AGAIN);
+  }
+}
+
+/** True while there is something to wait for: a publish under way, or the publish of `startedFrom` not listed yet. */
+export function publishingUnderWay(publishRuns, startedFrom) {
+  const own = publishRuns.findIndex((run) => run.head_sha === startedFrom);
+  if (own === -1) return 'not started';
+  // A newer version was approved after the press. Waiting cannot make this run release it, so the checks stop it at once.
+  if (publishRuns.slice(0, own).some((run) => run.head_sha !== startedFrom)) return false;
+  return publishRuns.some((run) => run.status !== 'completed') ? 'running' : false;
+}
+
+/**
+ * Waits until no publish is under way, up to `attempts` looks. A publish that never appears is given `attemptsToStart`
+ * looks. It decides nothing: `assertReadyToRelease` checks the result, also after the wait has run out.
+ */
+export async function waitForPublishing(readPublishRuns, startedFrom, {
+  attempts = 61, attemptsToStart = 7, say = () => {}, wait = () => new Promise((resolve) => { setTimeout(resolve, 30_000); }),
+} = {}) {
+  let told = '';
+  for (let attempt = 1; attempt <= attempts; attempt += 1) {
+    // One failed read must not end a long wait. The check after the wait reads the list again and reports a lasting failure.
+    const state = await readPublishRuns().then((runs) => publishingUnderWay(runs, startedFrom), () => 'unreadable');
+    if (!state || (state === 'not started' && attempt >= attemptsToStart)) return;
+    if (!told) { told = 'yes'; say('Publishing is still under way. This run waits for it, then releases. There is nothing to do.'); }
+    if (attempt < attempts) await wait();
   }
 }
 
@@ -248,15 +276,19 @@ async function main() {
   const [databaseUrl, token, repository, startedFrom, apiUrl, serverUrl, rulesOrigin] = requiredEnvironment(
     'RULES_PUBLISHING_DATABASE_URL', 'GITHUB_TOKEN', 'GITHUB_REPOSITORY', 'GITHUB_SHA', 'GITHUB_API_URL', 'GITHUB_SERVER_URL', 'RULES_API_ORIGIN',
   );
+  const readPublishRuns = async () => (await readJson(
+    `${apiUrl}/repos/${repository}/actions/workflows/${PUBLISH_WORKFLOW}/runs?branch=main&per_page=30`,
+    { accept: 'application/vnd.github+json', authorization: `Bearer ${token}` },
+  )).workflow_runs;
+  // A database address that cannot be used stops the run now, not after the wait. No connection stays open while waiting.
+  await (await connect(databaseUrl)).end();
+  await waitForPublishing(readPublishRuns, startedFrom, { say: (text) => process.stdout.write(`${workflowCommand('notice', 'Waiting', text)}\n`) });
   const client = await connect(databaseUrl);
   try {
     const result = await releaseApprovedRules({
       client,
       startedFrom,
-      readPublishRuns: async () => (await readJson(
-        `${apiUrl}/repos/${repository}/actions/workflows/${PUBLISH_WORKFLOW}/runs?branch=main&per_page=30`,
-        { accept: 'application/vnd.github+json', authorization: `Bearer ${token}` },
-      )).workflow_runs,
+      readPublishRuns,
       readLive: () => readJson(`${rulesOrigin}/v1/channels/production`),
       readChanges: changesSince,
       readCounts: async (from, to) => (await readJson(`${rulesOrigin}/v1/releases/${to}/changes?since=${from}`)).counts,
