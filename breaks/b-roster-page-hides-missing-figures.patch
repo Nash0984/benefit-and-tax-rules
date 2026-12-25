@@ -1,0 +1,13 @@
+diff --git a/rule-browser/roster-view.js b/rule-browser/roster-view.js
+index a55539a4..d574880c 100644
+--- a/rule-browser/roster-view.js
++++ b/rule-browser/roster-view.js
+@@ -422,7 +422,7 @@ export function renderRosterResults(response, { focusMemberId = null, memberLook
+         decision.status === 'resolved'
+           ? el('p', { class: 'rule-result margin-y-1' }, formatDecisionValue(decision.result))
+           : '',
+-        decision.status === 'no_figures_for_day'
++        false
+           ? el('p', { class: 'margin-y-1' }, `There are no ${programName} figures for ${response.day}, so this program was not screened. The answers for the other programs still apply.`)
+           : '',
+         decision.program === 'snap' && ruleById.get('snap.allotment')?.status === 'no_figures_for_day'

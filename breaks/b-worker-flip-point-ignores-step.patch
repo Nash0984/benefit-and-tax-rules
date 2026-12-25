@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/answer-requests.js b/http-api-worker/answer-requests.js
+index b0145957..f7548093 100644
+--- a/http-api-worker/answer-requests.js
++++ b/http-api-worker/answer-requests.js
+@@ -443,7 +443,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
+       const baseBook = await book(r.commit, m[1]);
+       const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
+       try {
+-        const result = rules.flipPoint(m[1], facts, d, body.fact, { ...(body.step !== undefined ? { step: body.step } : {}), ...(body.limit !== undefined ? { limit: body.limit } : {}) });
++        const result = rules.flipPoint(m[1], facts, d, body.fact, { ...(body.limit !== undefined ? { limit: body.limit } : {}) });
+         return json({ id: m[1], day: d, ...result, notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+       } catch (error) {
+         if (error instanceof RuleError) throw new ServiceError(422, 'rule_refused', error.message);

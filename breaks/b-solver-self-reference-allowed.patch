@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/z3-solver-api.js b/http-api-worker/z3-solver-api.js
+index 01e522d0..daf850ca 100644
+--- a/http-api-worker/z3-solver-api.js
++++ b/http-api-worker/z3-solver-api.js
+@@ -93,7 +93,7 @@ export function createZ3SolverApi({
+     if (!endpoint) {
+       return { available: false, reasonCode: 'Z3_NOT_CONFIGURED', message: 'This Worker has no configured rule-check service.' };
+     }
+-    if (endpoint.origin === origin) {
++    if (endpoint.href === origin) {
+       return { available: false, reasonCode: 'Z3_RUNTIME_UNAVAILABLE', message: 'The rule-check service cannot point back to this Worker.' };
+     }
+     try {

@@ -1,0 +1,13 @@
+diff --git a/rule-browser/rule-browser.js b/rule-browser/rule-browser.js
+index e406cf6d..b9080420 100644
+--- a/rule-browser/rule-browser.js
++++ b/rule-browser/rule-browser.js
+@@ -356,7 +356,7 @@ function versionRow(version, index, inForce, unit) {
+ 
+ async function renderRule(id, params, current) {
+   setActiveNav('search');
+-  const day = DAY.test(params.get('on') ?? '') ? params.get('on') : today();
++  const day = today();
+   const verificationCapability = loadRelease()
+     .then((rel) => rel.capabilities?.ruleCalculation?.optionalZ3Verification ?? {
+       available: false,

@@ -1,0 +1,13 @@
+diff --git a/mcp-server/server.js b/mcp-server/server.js
+index 9154a2ec..1a4ad872 100644
+--- a/mcp-server/server.js
++++ b/mcp-server/server.js
+@@ -154,7 +154,7 @@ export function createHandler(service) {
+       if (hasId && (Object.hasOwn(message, 'result') || Object.hasOwn(message, 'error'))) return null;
+       return failure(hasId ? message.id : null, -32600, 'Invalid request: method is missing.');
+     }
+-    if (message.jsonrpc !== '2.0') return failure(hasId ? message.id : null, -32600, 'Invalid request: jsonrpc must be "2.0".');
++    if (message.jsonrpc === '1.0') return failure(hasId ? message.id : null, -32600, 'Invalid request: jsonrpc must be "2.0".');
+     if (!hasId) return null;
+     try { return handleRequest(message.id, message.method, message.params); } catch (error) {
+       process.stderr.write(`internal error: ${error.stack ?? error}\n`);

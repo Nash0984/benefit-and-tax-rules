@@ -1,0 +1,12 @@
+diff --git a/http-api-worker/worker.js b/http-api-worker/worker.js
+index 9cb28d3b..cc6fac4e 100644
+--- a/http-api-worker/worker.js
++++ b/http-api-worker/worker.js
+@@ -132,7 +132,6 @@ export async function forwardComputeBackendRequest(request, env, fetcher = fetch
+     WORKER_CLIENT_IP_HEADER,
+     'etag',
+     'last-modified',
+-    'set-cookie',
+   ]) responseHeaders.delete(name);
+   responseHeaders.set('cache-control', 'no-store');
+   responseHeaders.set('x-content-type-options', 'nosniff');

@@ -1,0 +1,10 @@
+diff --git a/rule-authoring/authoring-roles.sql b/rule-authoring/authoring-roles.sql
+index 253785b7..5f58200e 100644
+--- a/rule-authoring/authoring-roles.sql
++++ b/rule-authoring/authoring-roles.sql
+@@ -18,4 +18,4 @@ END
+ $$;
+ GRANT USAGE ON SCHEMA authoring TO rules_authoring_writer;
+ GRANT SELECT, INSERT, UPDATE ON TABLE authoring.proposals TO rules_authoring_writer;
+-GRANT SELECT, INSERT ON TABLE authoring.audit_log TO rules_authoring_writer;
++GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE authoring.audit_log TO rules_authoring_writer;

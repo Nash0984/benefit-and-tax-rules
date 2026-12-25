@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/worker.js b/http-api-worker/worker.js
+index 9cb28d3b..1b4e52ee 100644
+--- a/http-api-worker/worker.js
++++ b/http-api-worker/worker.js
+@@ -104,7 +104,7 @@ export async function forwardComputeBackendRequest(request, env, fetcher = fetch
+     const init = {
+       method: request.method,
+       headers,
+-      redirect: 'manual',
++      redirect: 'follow',
+     };
+     if (!['GET', 'HEAD'].includes(request.method)) {
+       init.body = request.body;

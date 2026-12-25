@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/worker.js b/http-api-worker/worker.js
+index 9cb28d3b..2e282d1c 100644
+--- a/http-api-worker/worker.js
++++ b/http-api-worker/worker.js
+@@ -185,7 +185,7 @@ export async function answerThroughCache(request, { answer, cache, waitUntil })
+   if (!origin) return notModifiedFor(request, fresh);
+   const withCors = await answer(new Request(request.url, { method: 'OPTIONS', headers: { origin } }));
+   const response = new Response(fresh.body, fresh);
+-  for (const [name, value] of withCors.headers) response.headers.set(name, value);
++  void withCors;
+   return notModifiedFor(request, response);
+ }
+ 

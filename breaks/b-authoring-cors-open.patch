@@ -1,0 +1,13 @@
+diff --git a/http-api/server.js b/http-api/server.js
+index 1473a53e..854f540a 100644
+--- a/http-api/server.js
++++ b/http-api/server.js
+@@ -75,7 +75,7 @@ function send(res, status, body, headers = {}, version = '') {
+   const isRead = res.req?.method === 'GET' || res.req?.method === 'HEAD';
+   const isPrivateAuthoring = typeof res.req?.url === 'string' && res.req.url.startsWith('/v1/authoring');
+   // Only public GET/HEAD answers may be read by a page on another site. POST and authenticated authoring answers carry no CORS header.
+-  const cors = isRead && !isPrivateAuthoring
++  const cors = isRead
+     ? { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, HEAD, OPTIONS', 'access-control-allow-headers': 'content-type, if-none-match', 'access-control-expose-headers': 'Rules-Release-Version, ETag' } : {};
+   // A successful GET/HEAD answer carries an ETag. A caller that sends it back in If-None-Match gets 304 and no body while the answer is unchanged.
+   // no-cache lets a cache keep the answer but makes it ask first; errors, POST answers, and authenticated authoring answers are never kept.

@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/answer-requests.js b/http-api-worker/answer-requests.js
+index b0145957..1dad1cdd 100644
+--- a/http-api-worker/answer-requests.js
++++ b/http-api-worker/answer-requests.js
+@@ -420,7 +420,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
+       const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
+       const rule = rules.rule(m[1]);
+       let traced;
+-      try { traced = rules.trace(m[1], facts, d); } catch (error) {
++      try { traced = rules.trace(m[1], facts, day()); } catch (error) {
+         if (error instanceof RuleError) {
+           let missing = null;
+           try { missing = rules.missingFacts(m[1], facts, d); } catch { /* ignore */ }

@@ -1,0 +1,12 @@
+diff --git a/http-api-worker/worker.js b/http-api-worker/worker.js
+index 9cb28d3b..239d6eb8 100644
+--- a/http-api-worker/worker.js
++++ b/http-api-worker/worker.js
+@@ -29,7 +29,6 @@ function isDisallowedBackendHost(hostname) {
+     const [a, b] = [Number(ipv4[1]), Number(ipv4[2])];
+     if (a === 0 || a === 10 || a === 127) return true;
+     if (a === 169 && b === 254) return true;
+-    if (a === 172 && b >= 16 && b <= 31) return true;
+     if (a === 192 && b === 168) return true;
+     if (a === 100 && b >= 64 && b <= 127) return true;
+   }

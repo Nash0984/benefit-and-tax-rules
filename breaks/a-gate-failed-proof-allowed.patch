@@ -1,0 +1,13 @@
+diff --git a/rule-engine/z3-neurosymbolic.js b/rule-engine/z3-neurosymbolic.js
+index d1ee3f5b..02da591a 100644
+--- a/rule-engine/z3-neurosymbolic.js
++++ b/rule-engine/z3-neurosymbolic.js
+@@ -1636,7 +1636,7 @@ export function gateExplanationOnSolverResult({ explanation, solved, quotedExcer
+   // A checker that is set up must pass the proof. Fail closed when it is set up but did not pass. Only a checker that is
+   // not set up at all lets the gate run on Z3's answer, so a deployment without it keeps working.
+   const checkerNotSetUp = solved.solver?.proofCheck?.reasonCode === 'PROOF_CHECKER_NOT_CONFIGURED';
+-  if (!proofRechecked && !checkerNotSetUp) {
++  if (false) {
+     return refuse(solved.solver?.proofCheck?.reasonCode ?? 'PROOF_NOT_CHECKED', { proofCheck: solved.solver?.proofCheck ?? null });
+   }
+   const attestedHashes = (solved.rule?.quoteHashes ?? [])

@@ -1,0 +1,13 @@
+diff --git a/rule-browser/rule-browser.js b/rule-browser/rule-browser.js
+index e406cf6d..8b4b1723 100644
+--- a/rule-browser/rule-browser.js
++++ b/rule-browser/rule-browser.js
+@@ -45,7 +45,7 @@ async function getJson(path) {
+   return body;
+ }
+ 
+-const safeLink = (url, label) => (/^https?:\/\//i.test(url ?? '') ? el('a', { href: url, class: 'usa-link', rel: 'noopener noreferrer', target: '_blank' }, label ?? url) : String(label ?? url ?? ''));
++const safeLink = (url, label) => (url ? el('a', { href: url, class: 'usa-link', rel: 'noopener noreferrer', target: '_blank' }, label ?? url) : String(label ?? url ?? ''));
+ 
+ export function formatValue(value, unit) {
+   if (typeof value === 'boolean') return value ? 'Yes' : 'No';

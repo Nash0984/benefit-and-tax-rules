@@ -1,0 +1,13 @@
+diff --git a/rules/DE/snap/snap-state-de-cert-max-months.json b/rules/DE/snap/snap-state-de-cert-max-months.json
+index e6469b0e..433aa939 100644
+--- a/rules/DE/snap/snap-state-de-cert-max-months.json
++++ b/rules/DE/snap/snap-state-de-cert-max-months.json
+@@ -19,7 +19,7 @@
+         "from": "2004-07-01"
+       },
+       "status": "active",
+-      "value": 12,
++      "value": 99,
+       "legal_basis": [
+         {
+           "citation": "DSSM 9068",

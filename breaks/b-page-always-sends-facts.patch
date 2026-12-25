@@ -1,0 +1,13 @@
+diff --git a/rule-browser/rule-browser.js b/rule-browser/rule-browser.js
+index e406cf6d..954a3390 100644
+--- a/rule-browser/rule-browser.js
++++ b/rule-browser/rule-browser.js
+@@ -279,7 +279,7 @@ function tryThisRule(rule, day, closure, factCatalog, verificationCapability) {
+   const form = el('form', { class: 'usa-form rule-facts', onsubmit: (event) => {
+     event.preventDefault();
+     const facts = readFacts();
+-    const requestVerification = verifyInput.checked;
++    const requestVerification = !verifyInput.disabled;
+     calculateButton.disabled = true;
+     out.replaceChildren();
+     checkOut.replaceChildren();

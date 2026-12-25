@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/answer-requests.js b/http-api-worker/answer-requests.js
+index b0145957..3454c518 100644
+--- a/http-api-worker/answer-requests.js
++++ b/http-api-worker/answer-requests.js
+@@ -127,7 +127,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
+     const [from, to] = await Promise.all([read(before.commit), read(release.commit)]);
+     const added = [...to.keys()].filter((id) => !from.has(id));
+     const removed = [...from.keys()].filter((id) => !to.has(id));
+-    const changed = [...to].filter(([id, now]) => from.has(id) && from.get(id).full !== now.full).map(([id, now]) => ({ id, runningChanged: from.get(id).running !== now.running }));
++    const changed = [...to].filter(([id, now]) => from.has(id) && from.get(id).full !== from.get(id).full).map(([id, now]) => ({ id, runningChanged: from.get(id).running !== now.running }));
+     return json({ from: before.commit, to: release.commit, counts: { added: added.length, removed: removed.length, changed: changed.length }, added, removed, changed }, { cache, release });
+   };
+   const jurisdictionChanges = async (release, params, cache) => {

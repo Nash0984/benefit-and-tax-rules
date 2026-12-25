@@ -1,0 +1,13 @@
+diff --git a/mcp-server/server.js b/mcp-server/server.js
+index 9154a2ec..bbe10b0e 100644
+--- a/mcp-server/server.js
++++ b/mcp-server/server.js
+@@ -3,7 +3,7 @@
+ import { FACTS_NOTICE, ServiceError, page } from '../rule-lookup/rule-library.js';
+ import { verificationReasonCodeSchema } from '../rule-lookup/verification-reasons.js';
+ 
+-export const PROTOCOL_VERSION = '2025-06-18';
++export const PROTOCOL_VERSION = '2024-11-05';
+ export const MAX_LINE_BYTES = 64 * 1024;
+ const isObject = (v) => typeof v === 'object' && v !== null && !Array.isArray(v);
+ const reply = (id, result) => ({ jsonrpc: '2.0', id, result });

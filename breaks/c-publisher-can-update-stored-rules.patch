@@ -1,0 +1,12 @@
+diff --git a/rule-publishing/migrations/20261224115637_published_release_roles.js b/rule-publishing/migrations/20261224115637_published_release_roles.js
+index a7169ded..dd816a05 100644
+--- a/rule-publishing/migrations/20261224115637_published_release_roles.js
++++ b/rule-publishing/migrations/20261224115637_published_release_roles.js
+@@ -28,6 +28,7 @@ export const up = (pgm) => {
+     GRANT USAGE ON SCHEMA published TO rules_publisher, rules_reader;
+     GRANT SELECT ON ALL TABLES IN SCHEMA published TO rules_reader;
+     GRANT SELECT, INSERT ON ALL TABLES IN SCHEMA published TO rules_publisher;
++    GRANT UPDATE ON published.rule_records, published.release_rules TO rules_publisher;
+     GRANT UPDATE (release_commit, manifest_sha256, updated_at) ON published.release_channels TO rules_publisher;
+     REVOKE INSERT, UPDATE, DELETE ON published.promotion_history FROM rules_publisher;
+     ALTER DEFAULT PRIVILEGES IN SCHEMA published GRANT SELECT ON TABLES TO rules_reader;

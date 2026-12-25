@@ -1,0 +1,13 @@
+diff --git a/rule-publishing/publish-release-to-neon.js b/rule-publishing/publish-release-to-neon.js
+index 8686d97f..0be1d2ad 100644
+--- a/rule-publishing/publish-release-to-neon.js
++++ b/rule-publishing/publish-release-to-neon.js
+@@ -49,7 +49,7 @@ async function isOlderThan(client, commit, current, orderOf) {
+   if (!current || current.commit === commit) return false;
+   const order = orderOf(commit, current.commit, current.published_at);
+   if (order !== 'unknown') return order === 'older';
+-  const published = (await client.query('SELECT published_at < $2 AS earlier FROM published.releases WHERE commit = $1', [commit, current.published_at])).rows[0];
++  const published = (await client.query('SELECT published_at > $2 AS earlier FROM published.releases WHERE commit = $1', [commit, current.published_at])).rows[0];
+   return published?.earlier ?? false;
+ }
+ 

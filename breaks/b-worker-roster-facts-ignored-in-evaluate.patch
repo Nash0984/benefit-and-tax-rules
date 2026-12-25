@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/answer-requests.js b/http-api-worker/answer-requests.js
+index b0145957..9cbba316 100644
+--- a/http-api-worker/answer-requests.js
++++ b/http-api-worker/answer-requests.js
+@@ -366,7 +366,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
+             book: rules,
+             day: d,
+           });
+-          effectiveFacts = scoped.facts;
++          effectiveFacts = facts;
+           derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
+         } catch (error) {
+           if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);

@@ -1,0 +1,14 @@
+diff --git a/http-api/server.js b/http-api/server.js
+index 1473a53e..3314f4ad 100644
+--- a/http-api/server.js
++++ b/http-api/server.js
+@@ -278,8 +278,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi,
+       const body = await readBody(req, res);
+       return authoring.decideProposal(m[1], { ...body, actor });
+     } },
+-    { method: 'GET', path: '/v1/authoring/audit', run: (m, q, req) => {
+-      requireAuthoringActor(req);
++    { method: 'GET', path: '/v1/authoring/audit', run: () => {
+       return authoring.getAuditLog();
+     } },
+     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },

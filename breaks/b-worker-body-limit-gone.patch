@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/answer-requests.js b/http-api-worker/answer-requests.js
+index b0145957..37db9429 100644
+--- a/http-api-worker/answer-requests.js
++++ b/http-api-worker/answer-requests.js
+@@ -29,7 +29,7 @@ export function originAllowed(origin, allowedOrigins) {
+ }
+ 
+ export const DEFAULT_ALLOWED_ORIGINS = ['https://grahamoneill.com', 'https://www.grahamoneill.com', 'https://appliedpolicysystems.com', 'https://www.appliedpolicysystems.com'];
+-const MAX_BODY = 64 * 1024;
++const MAX_BODY = 64 * 1024 * 1024;
+ const ID = '([A-Za-z0-9._-]{1,200})';
+ const JURISDICTION_SEGMENT = '([^/]{1,300})';
+ const COMMIT = '([0-9a-f]{40})';

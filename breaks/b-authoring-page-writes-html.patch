@@ -1,0 +1,13 @@
+diff --git a/rule-browser/authoring-view.js b/rule-browser/authoring-view.js
+index d942c2b6..6dd5507c 100644
+--- a/rule-browser/authoring-view.js
++++ b/rule-browser/authoring-view.js
+@@ -11,7 +11,7 @@ function el(tag, attributes = {}, ...children) {
+   }
+   for (const child of children.flat(Infinity)) {
+     if (child !== null && child !== undefined && child !== false) {
+-      node.append(child instanceof Node ? child : String(child));
++      (child instanceof Node ? node.append(child) : node.insertAdjacentHTML('beforeend', String(child)));
+     }
+   }
+   return node;

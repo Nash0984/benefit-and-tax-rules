@@ -1,0 +1,13 @@
+diff --git a/rule-engine/z3-neurosymbolic.js b/rule-engine/z3-neurosymbolic.js
+index e7694366..9cbf51ac 100644
+--- a/rule-engine/z3-neurosymbolic.js
++++ b/rule-engine/z3-neurosymbolic.js
+@@ -240,7 +240,7 @@ class SmtCompiler {
+     if (denom > BigInt(SAFE_INTEGER)) throw new SmtCompileError('RULE_PERCENT_INVALID', 'pct denominator exceeds safe integer range.');
+     const d = String(denom);
+     let rounded;
+-    if (mode === 'floor') rounded = `(div ${numerator} ${d})`;
++    if (mode === 'floor') rounded = `(- (div (- ${numerator}) ${d}))`;
+     else if (mode === 'ceil') rounded = `(- (div (- ${numerator}) ${d}))`;
+     else rounded = `(ite (>= ${numerator} 0) (div (+ (* 2 ${numerator}) ${d}) ${2n * denom}) (- (div (+ (* (- 2) ${numerator}) ${d}) ${2n * denom})))`;
+     return { sort: 'Int', smtSort: 'Int', term: `(* ${rounded} ${step})` };

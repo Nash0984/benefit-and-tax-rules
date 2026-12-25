@@ -1,0 +1,13 @@
+diff --git a/http-api-worker/answer-requests.js b/http-api-worker/answer-requests.js
+index b0145957..83177833 100644
+--- a/http-api-worker/answer-requests.js
++++ b/http-api-worker/answer-requests.js
+@@ -524,7 +524,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
+         path: route.path,
+         errorName: error?.name ?? 'Error',
+       }));
+-      return fail(request, 500, 'internal', 'Internal error.', {}, requestId);
++      return fail(request, 500, 'internal', error?.message ?? 'Internal error.', {}, requestId);
+     }
+   }
+   return { answer, routes: publicRoutes };

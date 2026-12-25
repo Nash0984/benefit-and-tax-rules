@@ -1,0 +1,13 @@
+diff --git a/rule-checks/check-quotes-and-solver.py b/rule-checks/check-quotes-and-solver.py
+index c7109773..a153bdfe 100755
+--- a/rule-checks/check-quotes-and-solver.py
++++ b/rule-checks/check-quotes-and-solver.py
+@@ -282,7 +282,7 @@ class Z3RuleBuilder:
+                 total = total + self._pct(part, z3.RealVal(str(tier["rate"] * percent)), mode, step)
+                 if upper is None:
+                     break
+-                floor = upper
++                floor = 0
+             return z3.If(amount <= 0, z3.IntVal(0), total)
+ 
+         if not isinstance(schedule, dict):

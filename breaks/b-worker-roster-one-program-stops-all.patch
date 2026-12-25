@@ -1,0 +1,13 @@
+diff --git a/rule-lookup/program-decisions.js b/rule-lookup/program-decisions.js
+index 50bf9619..d8e6b18c 100644
+--- a/rule-lookup/program-decisions.js
++++ b/rule-lookup/program-decisions.js
+@@ -359,7 +359,7 @@ function summarizeRosterDecision(res) {
+ }
+ 
+ const NO_FIGURES = 'no_figures_for_day';
+-const hasNoFigures = (error) => error instanceof ServiceError && error.code === 'no_version_in_force';
++const hasNoFigures = () => false;
+ 
+ /**
+  * One program's answer inside a roster evaluation. When a rule the program needs has no version for the day, only this

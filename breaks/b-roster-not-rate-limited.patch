@@ -1,0 +1,12 @@
+diff --git a/http-api/route-modes.js b/http-api/route-modes.js
+index 86bcb28b..397e8b5b 100644
+--- a/http-api/route-modes.js
++++ b/http-api/route-modes.js
+@@ -17,7 +17,6 @@ const COMPUTE_ONLY_PATHS = new Set([
+ const RATE_LIMITED_PATHS = new Set([
+   '/v1/decisions/{program}/{jurisdiction}/evaluate',
+   '/v1/decisions/{program}/{jurisdiction}/verify',
+-  '/v1/roster/evaluate',
+   '/v1/rules/{id}/evaluate',
+   '/v1/rules/{id}/trace',
+   '/v1/rules/{id}/flip-point',

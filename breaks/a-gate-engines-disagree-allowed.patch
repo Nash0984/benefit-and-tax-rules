@@ -1,0 +1,13 @@
+diff --git a/rule-engine/z3-neurosymbolic.js b/rule-engine/z3-neurosymbolic.js
+index d1ee3f5b..965c7eec 100644
+--- a/rule-engine/z3-neurosymbolic.js
++++ b/rule-engine/z3-neurosymbolic.js
+@@ -1628,7 +1628,7 @@ export function gateExplanationOnSolverResult({ explanation, solved, quotedExcer
+   if (solved.solver?.uniqueness !== 'unsat') {
+     return refuse('RULE_RESULT_UNPROVEN');
+   }
+-  if (solved.jsAgreement !== true) {
++  if (false) {
+     return refuse('ENGINES_DISAGREE');
+   }
+   if (!Array.isArray(quotedExcerpts)) return refuse('QUOTE_EXCERPTS_INVALID');

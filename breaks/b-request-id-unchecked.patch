@@ -1,0 +1,13 @@
+diff --git a/http-api/server.js b/http-api/server.js
+index 1473a53e..af2e56fd 100644
+--- a/http-api/server.js
++++ b/http-api/server.js
+@@ -366,7 +366,7 @@ export function createApi(service, {
+   const fail = (res, status, code, message, headers, extra = null) => send(res, status, { error: { code, message, docs_url: errorDocsUrl(code), ...(extra ?? {}) } }, headers, version);
+   const server = createServer(async (req, res) => {
+     const startedAt = Date.now();
+-    const requestIdHeader = typeof req.headers['x-request-id'] === 'string' && /^[A-Za-z0-9._-]{1,128}$/.test(req.headers['x-request-id'])
++    const requestIdHeader = typeof req.headers['x-request-id'] === 'string'
+       ? req.headers['x-request-id']
+       : randomUUID();
+     let loggedPath = '/';

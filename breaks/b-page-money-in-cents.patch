@@ -1,0 +1,13 @@
+diff --git a/rule-browser/rule-browser.js b/rule-browser/rule-browser.js
+index e406cf6d..621a26a3 100644
+--- a/rule-browser/rule-browser.js
++++ b/rule-browser/rule-browser.js
+@@ -49,7 +49,7 @@ const safeLink = (url, label) => (/^https?:\/\//i.test(url ?? '') ? el('a', { hr
+ 
+ export function formatValue(value, unit) {
+   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
+-  if (typeof value === 'number' && unit === 'cents') return `$${(value / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
++  if (typeof value === 'number' && unit === 'cents') return `$${value.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+   if (typeof value === 'number' && unit === 'percent') return `${value}%`;
+   if (value !== null && typeof value === 'object') return JSON.stringify(value);
+   return String(value);

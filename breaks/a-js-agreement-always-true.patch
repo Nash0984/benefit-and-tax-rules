@@ -1,0 +1,13 @@
+diff --git a/rule-engine/z3-neurosymbolic.js b/rule-engine/z3-neurosymbolic.js
+index e7694366..75ada90b 100644
+--- a/rule-engine/z3-neurosymbolic.js
++++ b/rule-engine/z3-neurosymbolic.js
+@@ -1076,7 +1076,7 @@ function finalizeSolvedResult(book, id, facts, day, compiled, raw) {
+   let jsAgreement = false;
+   try {
+     jsValue = book.value(id, facts, day);
+-    jsAgreement = jsValue === value;
++    jsAgreement = true;
+   } catch (error) {
+     if (!(error instanceof RuleError)) throw error;
+     jsValue = null;

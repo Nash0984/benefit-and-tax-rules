@@ -1,0 +1,13 @@
+diff --git a/rule-browser/roster-view.js b/rule-browser/roster-view.js
+index a55539a4..0e69ad5c 100644
+--- a/rule-browser/roster-view.js
++++ b/rule-browser/roster-view.js
+@@ -19,7 +19,7 @@ function el(tag, attributes = {}, ...children) {
+   return node;
+ }
+ 
+-const safeLink = (url, label) => (/^https?:\/\//i.test(url ?? '')
++const safeLink = (url, label) => (url
+   ? el('a', { href: url, class: 'usa-link', rel: 'noopener noreferrer', target: '_blank' }, label ?? url)
+   : String(label ?? url ?? ''));
+ 

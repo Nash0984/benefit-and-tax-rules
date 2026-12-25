@@ -1,0 +1,12 @@
+diff --git a/http-api-worker/z3-solver-api.js b/http-api-worker/z3-solver-api.js
+index 01e522d0..a51f7afc 100644
+--- a/http-api-worker/z3-solver-api.js
++++ b/http-api-worker/z3-solver-api.js
+@@ -144,7 +144,6 @@ export function createZ3SolverApi({
+             expectedManifestSha256: release.manifestSha256,
+             verify: true,
+           }),
+-          signal: AbortSignal.timeout(solverTimeoutMs),
+         });
+       } catch (error) {
+         return isTimeout(error)
