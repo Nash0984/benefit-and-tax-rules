@@ -55,16 +55,16 @@ async function isOlderThan(client, commit, current, orderOf) {
 
 async function verifyStoredManifest(client, commit, expectedManifestSha256) {
   const { rows: [stored] } = await client.query(
-    `SELECT r.manifest_sha256, r.manifest, r.rule_count,
+    `SELECT r.manifest_sha256, r.rule_count,
             encode(sha256(convert_to(r.manifest, 'UTF8')), 'hex') AS manifest_hash,
             (SELECT count(*)::int FROM published.release_rules rr WHERE rr.release_commit = r.commit) AS rules,
             (SELECT count(*)::int FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256
              WHERE rr.release_commit = r.commit
                AND (encode(sha256(convert_to(rec.record, 'UTF8')), 'hex') <> rec.sha256
                  OR encode(sha256(convert_to(rec.running_record, 'UTF8')), 'hex') <> rec.running_sha256)) AS changed,
-            (SELECT string_agg(rec.sha256 || ' ' || rec.running_sha256 || ' ' || rr.rule_id || E'\\n', '' ORDER BY rr.rule_id COLLATE "C")
+            (SELECT coalesce(string_agg(rec.sha256 || ' ' || rec.running_sha256 || ' ' || rr.rule_id || E'\\n', '' ORDER BY rr.rule_id COLLATE "C"), '')
              FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256
-             WHERE rr.release_commit = r.commit) AS rebuilt_manifest
+             WHERE rr.release_commit = r.commit) = r.manifest AS rebuilds
      FROM published.releases r WHERE r.commit = $1`,
     [commit],
   );
@@ -72,7 +72,7 @@ async function verifyStoredManifest(client, commit, expectedManifestSha256) {
   if (stored.manifest_sha256 !== expectedManifestSha256 || stored.manifest_hash !== stored.manifest_sha256) {
     throw new Error(`Release ${commit}: the stored manifest SHA-256 does not match.`);
   }
-  if (stored.changed || stored.rules !== stored.rule_count || (stored.rebuilt_manifest ?? '') !== stored.manifest) {
+  if (stored.changed || stored.rules !== stored.rule_count || !stored.rebuilds) {
     throw new Error(`Release ${commit}: the stored rules do not match the manifest.`);
   }
   return { commit, manifestSha256: stored.manifest_sha256 };
@@ -205,7 +205,8 @@ export async function promoteRelease(client, { commit, manifestSha256 }, { order
 
 /**
  * Reads a published release back and checks it: the rule count, every record's SHA-256 and running SHA-256 recomputed
- * by Postgres, and the manifest rebuilt from the stored rows. Throws on the first difference.
+ * by Postgres, and the SHA-256 of the manifest rebuilt from the stored rows. Postgres compares, so the manifest is not
+ * sent back: it is over a megabyte, and Neon limits the data sent out each month. Throws on the first difference.
  */
 export async function checkPublishedRelease(client, release) {
   const { rows: [stored] } = await client.query(
@@ -224,13 +225,13 @@ export async function checkPublishedRelease(client, release) {
     `SELECT count(*)::int AS rules,
             count(*) FILTER (WHERE encode(sha256(convert_to(rec.record, 'UTF8')), 'hex') <> rec.sha256
                             OR encode(sha256(convert_to(rec.running_record, 'UTF8')), 'hex') <> rec.running_sha256)::int AS changed,
-            string_agg(rec.sha256 || ' ' || rec.running_sha256 || ' ' || rr.rule_id || E'\\n', '' ORDER BY rr.rule_id COLLATE "C") AS manifest
+            encode(sha256(convert_to(coalesce(string_agg(rec.sha256 || ' ' || rec.running_sha256 || ' ' || rr.rule_id || E'\\n', '' ORDER BY rr.rule_id COLLATE "C"), ''), 'UTF8')), 'hex') AS manifest_hash
      FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256 WHERE rr.release_commit = $1`,
     [release.commit],
   );
   if (check.rules !== release.counts.rules || check.rules !== stored.rule_count) throw new Error(`Release ${release.commit}: ${check.rules} rules stored, ${release.counts.rules} expected.`);
   if (check.changed) throw new Error(`Release ${release.commit}: ${check.changed} stored records no longer match their SHA-256.`);
-  if (check.manifest !== release.manifest) throw new Error(`Release ${release.commit}: the stored rules do not rebuild the manifest.`);
+  if (check.manifest_hash !== release.manifestSha256) throw new Error(`Release ${release.commit}: the stored rules do not rebuild the manifest.`);
   return { rules: check.rules };
 }
 

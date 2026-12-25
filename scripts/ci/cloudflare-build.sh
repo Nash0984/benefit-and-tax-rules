@@ -12,7 +12,6 @@ fi
 if [[ "${WORKERS_CI:-}" == "1" ]]; then
   : "${WORKERS_CI_COMMIT_SHA:?Workers Builds did not provide WORKERS_CI_COMMIT_SHA}"
   : "${WORKERS_CI_BRANCH:?Workers Builds did not provide WORKERS_CI_BRANCH}"
-  : "${PUBLISHING_TEST_DATABASE_URL:?Set the isolated Neon test database secret in both Workers Builds environments}"
 
   if [[ ! "$WORKERS_CI_COMMIT_SHA" =~ ^[0-9a-f]{40}$ ]]; then
     echo "WORKERS_CI_COMMIT_SHA must be a full lowercase Git commit SHA." >&2
@@ -35,7 +34,8 @@ PIP_CONFIG_FILE=/dev/null python3 -m pip install --disable-pip-version-check --o
 
 npm ci --ignore-scripts --no-audit --no-fund
 npm run check-rules
-npm test
+# The database tests run on GitHub, against a PostgreSQL service inside the job, so no build uses the Neon project for tests.
+npm run test:unit
 
 npx --no-install wrangler deploy \
   --dry-run \

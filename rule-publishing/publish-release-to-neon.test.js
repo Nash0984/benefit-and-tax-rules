@@ -2,13 +2,11 @@
 //
 // Connection resolution:
 //   1. TEST_DATABASE_URL (local/CI PostgreSQL)
-//   2. PUBLISHING_TEST_DATABASE_URL (isolated Neon CI sandbox)
-//   3. DATABASE_URL only when its host is a local development host (localhost, 127.0.0.1, ::1, or helium)
+//   2. DATABASE_URL only when its host is a local development host (localhost, 127.0.0.1, ::1, or helium)
 //
-// When the login has CREATEDB (standard local or CI PostgreSQL), each run creates and drops its own temporary
-// database so parallel runs never collide and existing databases are untouched. When running against Neon's
-// branch-only rules_ci_sandbox database without CREATEDB, the test verifies the database/role safety fence and
-// serializes concurrent runs with a PostgreSQL advisory lock.
+// The login needs CREATEDB (standard local or CI PostgreSQL). Each run creates and drops its own temporary database,
+// so parallel runs never collide and existing databases are untouched. These tests never run against Neon: every run
+// writes and reads whole releases, which would use up the project's monthly data transfer.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
@@ -28,7 +26,6 @@ import { publishedRulesInPostgres } from '../http-api-worker/published-rules-in-
 const OLDER = 'a'.repeat(40);
 const NEWER = 'b'.repeat(40);
 const LATE_FIRST = '0'.repeat(40);
-const SANDBOX_LOCK_ID = 7461782026;
 const LOCAL_POSTGRES_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'helium']);
 const MIGRATIONS_DIR = fileURLToPath(new URL('./migrations/', import.meta.url));
 const sql = (relativePath) => readFileSync(new URL(relativePath, import.meta.url), 'utf8');
@@ -48,7 +45,6 @@ function applyMigrations(client) {
 
 function resolveTestDatabaseUrl() {
   if (process.env.TEST_DATABASE_URL) return process.env.TEST_DATABASE_URL;
-  if (process.env.PUBLISHING_TEST_DATABASE_URL) return process.env.PUBLISHING_TEST_DATABASE_URL;
   if (process.env.DATABASE_URL) {
     let parsed;
     try {
@@ -62,7 +58,7 @@ function resolveTestDatabaseUrl() {
   }
   throw new Error(
     'Database integration tests require PostgreSQL. Set TEST_DATABASE_URL (or a local DATABASE_URL) '
-      + 'for isolated temporary databases, or PUBLISHING_TEST_DATABASE_URL for the Neon CI sandbox.',
+      + 'whose login can create databases.',
   );
 }
 
@@ -78,26 +74,16 @@ async function withIsolatedDatabase(baseUrl, run) {
   await admin.connect();
   let tempDbName = null;
   let testClient = null;
-  let lockedSandbox = false;
   try {
     const { rows: [info] } = await admin.query(
-      'SELECT current_database() AS database, current_user AS role, rolsuper, rolcreatedb FROM pg_roles WHERE rolname = CURRENT_USER',
+      'SELECT rolsuper, rolcreatedb FROM pg_roles WHERE rolname = CURRENT_USER',
     );
-    if (info.rolcreatedb) {
-      tempDbName = `rules_test_${randomUUID().replace(/-/gu, '').slice(0, 16)}`;
-      await admin.query(`CREATE DATABASE "${tempDbName}"`);
-      testClient = new pg.Client({ connectionString: connectionUrlForDatabase(baseUrl, tempDbName) });
-      await testClient.connect();
-      return await run(testClient, { ephemeralDatabase: true });
-    }
-
-    assert.equal(info.database, 'rules_ci_sandbox', 'refusing to wipe a database other than the isolated CI database');
-    assert.equal(info.role, 'rules_ci_test', 'refusing to run with a role other than the isolated CI role');
-    await admin.query('SELECT pg_advisory_lock($1)', [SANDBOX_LOCK_ID]);
-    lockedSandbox = true;
-    await admin.query('DROP SCHEMA IF EXISTS published CASCADE');
-    await admin.query('DROP TABLE IF EXISTS public.pgmigrations');
-    return await run(admin, { ephemeralDatabase: false });
+    assert.ok(info.rolcreatedb || info.rolsuper, 'the test login must be able to create its own temporary database');
+    tempDbName = `rules_test_${randomUUID().replace(/-/gu, '').slice(0, 16)}`;
+    await admin.query(`CREATE DATABASE "${tempDbName}"`);
+    testClient = new pg.Client({ connectionString: connectionUrlForDatabase(baseUrl, tempDbName) });
+    await testClient.connect();
+    return await run(testClient);
   } finally {
     if (testClient) {
       await testClient.end().catch(() => {});
@@ -112,9 +98,6 @@ async function withIsolatedDatabase(baseUrl, run) {
         ).catch(() => {});
         await admin.query(`DROP DATABASE IF EXISTS "${tempDbName}"`).catch(() => {});
       }
-    }
-    if (lockedSandbox) {
-      await admin.query('SELECT pg_advisory_unlock($1)', [SANDBOX_LOCK_ID]).catch(() => {});
     }
     await admin.end().catch(() => {});
   }
@@ -140,7 +123,7 @@ async function asRole(client, role, fn) {
 
 test('publishing: a release loads once, reads back unchanged, and the worker answers from it as from memory', async () => {
   const url = resolveTestDatabaseUrl();
-  await withIsolatedDatabase(url, async (client, { ephemeralDatabase }) => {
+  await withIsolatedDatabase(url, async (client) => {
     await assert.rejects(
       () => assertMigrationHistory(client),
       /public\.pgmigrations is missing/u,
@@ -205,11 +188,9 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     );
     assert.match(foreignKeyIndex.indexdef, /UNIQUE INDEX .*\(commit, manifest_sha256\)/u);
 
-    if (ephemeralDatabase) {
-      for (let i = 0; i < 2; i += 1) {
-        await client.query(sql('../rule-authoring/authoring-schema.sql'));
-        await client.query(sql('../rule-authoring/authoring-roles.sql'));
-      }
+    for (let i = 0; i < 2; i += 1) {
+      await client.query(sql('../rule-authoring/authoring-schema.sql'));
+      await client.query(sql('../rule-authoring/authoring-roles.sql'));
     }
 
     const older = buildRelease({ commit: OLDER });

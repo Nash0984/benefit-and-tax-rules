@@ -5,7 +5,7 @@
 ## What a run does
 
 1. Checks out the commit with full history, then installs Node 22 (`.nvmrc`), Python 3.13 (`.python-version`) and the locked dependencies.
-2. Runs `npm run check-rules` and `npm run test:unit`. A failure stops the run before any publishing.
+2. Runs `npm run check-rules`, `npm run test:unit` and `npm run test:db` (against a PostgreSQL service inside the job, never Neon). A failure stops the run before any publishing.
 3. Runs `node rule-publishing/publish-release-to-neon.js --commit <commit> --channel staging`. It inserts the release and advances only the staging pointer in one transaction. Postgres recomputes the manifest and rule hashes. A re-run is safe.
 4. Attaches the release manifest to the run as an artifact and writes its SHA-256 to the run summary.
 
