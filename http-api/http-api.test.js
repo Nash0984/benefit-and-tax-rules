@@ -505,6 +505,10 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
     assert.deepEqual(decisionSchema.properties.applicability.enum, ['unknown', 'applicable', 'not_applicable']);
     assert.deepEqual(decisionSchema.properties.coverage.enum, ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
     assert.equal(decisionSchema.properties.status.deprecated, true);
+    assert.ok(decisionSchema.required.includes('ruleMaterials'));
+    assert.equal(decisionSchema.properties.ruleMaterials.$ref, '#/components/schemas/ProgramRuleMaterials');
+    assert.deepEqual(spec.components.schemas.ProgramRuleMaterialSource.properties.relationship.enum, ['direct', 'inherited']);
+    assert.match(spec.components.schemas.ProgramRuleMaterials.properties.totalRuleCount.description, /not a claim that every rule is active/u);
     assert.match(outcomeReasons.find((reason) => reason.const === 'RULE_EXPRESSION_UNSUPPORTED').description, /Rule limitation/u);
     assert.match(outcomeReasons.find((reason) => reason.const === 'Z3_RUNTIME_UNAVAILABLE').description, /Checker availability/u);
     const documented = Object.entries(spec.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`));
@@ -789,7 +793,7 @@ test('http api: watched rules reflect edits without restarting and invalidate ol
   mkdirSync(join(dir, 'catalogs'), { recursive: true });
   mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
   copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
-  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json', 'jurisdiction-hierarchy.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
   writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/2","coverage":{"defaults":{"registered":{"applicability":"applicable","coverage":"partial","lifecycle":"active","validationEvidence":[]},"unregistered":{"applicability":"unknown","coverage":"not_assessed","lifecycle":null,"validationEvidence":[]}}},"decisions":[]}\n');
   const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
   copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);

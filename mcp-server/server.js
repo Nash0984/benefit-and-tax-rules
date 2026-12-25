@@ -47,7 +47,7 @@ export function toolDefinitions(service) {
     ['list_programs', 'Every program code with its rule count and the jurisdictions that have rules for it.', {}, () => service.listPrograms()],
     ['list_jurisdictions', 'Every jurisdiction (US, States, counties, cities) with its rule count and programs.', {}, () => service.listJurisdictions()],
     ['list_facts', 'Every fact a rule can read, with its unit and the programs that use it. Use it to know what facts evaluate_rule needs.', {}, () => service.listFacts()],
-    ['list_program_decisions', 'Every program-by-jurisdiction pair, including pairs whose applicability is unknown. Each row separates applicability, rule coverage, assessment lifecycle, and recorded validation evidence. Use offset to read the complete catalog page by page.', {
+    ['list_program_decisions', 'Every program-by-jurisdiction pair, including rule-material counts grouped by the jurisdiction that issued them. Each row separates source material from assessed program coverage. Use offset to read the catalog page by page.', {
       limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Page size, default 100.' },
       offset: { type: 'integer', minimum: 0, description: 'Rows to skip, default 0.' },
     }, (a) => {
@@ -55,7 +55,7 @@ export function toolDefinitions(service) {
       const { limit, offset } = page(a.limit ?? 100, a.offset ?? 0);
       return { total: all.length, limit, offset, decisions: all.slice(offset, offset + limit) };
     }],
-    ['get_program_decision', 'The applicability, rule coverage, assessment lifecycle, validation evidence, and any registered rule for one program and jurisdiction.', {
+    ['get_program_decision', 'The applicability and coverage assessment plus IDs of rule records at this jurisdiction and its ancestors. Rule IDs link to get_rule; source material does not by itself establish complete program coverage.', {
       program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'),
     }, (a) => service.getProgramDecision(a), ['program', 'jurisdiction']],
     ['evaluate_program_decision', `Runs an active registered program decision rule when available. Accepts flat facts or a person-level household roster. The runtimeOutcome is separate from applicability and coverage; required facts are returned, and results are not official agency determinations. ${FACTS_NOTICE}`, {

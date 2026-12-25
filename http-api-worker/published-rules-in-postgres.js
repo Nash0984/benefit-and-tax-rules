@@ -108,6 +108,16 @@ export function publishedRulesInPostgres(query) {
     },
     async rulePath(commit, id) { return (await one('SELECT path FROM published.release_rules WHERE release_commit = $1 AND rule_id = $2', [commit, id]))?.path ?? null; },
     async manifest(commit) { return (await one('SELECT manifest FROM published.releases WHERE commit = $1', [commit])).manifest; },
+    async ruleMaterialIndex(commit) {
+      return (await query(
+        `SELECT rec.program, rec.jurisdiction, array_agg(rr.rule_id ORDER BY rr.rule_id COLLATE "C") AS rule_ids
+         FROM published.release_rules rr JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+         WHERE rr.release_commit = $1
+         GROUP BY rec.program, rec.jurisdiction
+         ORDER BY rec.program COLLATE "C", rec.jurisdiction COLLATE "C"`,
+        [commit],
+      )).map(({ program, jurisdiction, rule_ids }) => ({ program, jurisdiction, ruleIds: rule_ids }));
+    },
     async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {
       const row = await one(
         `WITH hits AS (

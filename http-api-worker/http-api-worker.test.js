@@ -9,6 +9,7 @@ import { createZ3SolverApi } from './z3-solver-api.js';
 import worker, { answerThroughCache, forwardComputeBackendRequest, resolveComputeBackendOrigin, workerAssetPath } from './worker.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
 import { publishedRulesInMemory } from './published-rules-in-memory.js';
+import { publishedRulesInPostgres } from './published-rules-in-postgres.js';
 
 const OLDER = '1'.repeat(40);
 const NEWER = '2'.repeat(40);
@@ -235,7 +236,19 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(checkedBody.verification.z3Value, null);
   assert.equal(checkedBody.verification.uniqueness, 'not_checked');
   assert.equal(checkedBody.verification.enginesAgree, null);
-  assert.deepEqual((await read('/v1/decisions')).body, service.listProgramDecisions());
+  const decisionCatalog = (await read('/v1/decisions')).body;
+  assert.deepEqual(decisionCatalog, service.listProgramDecisions());
+  const listedFederalRules = decisionCatalog.find((entry) => entry.program === 'aca-premium-tax-credit' && entry.jurisdiction === 'CA');
+  assert.equal(listedFederalRules.applicability, 'unknown');
+  assert.ok(listedFederalRules.ruleMaterials.totalRuleCount > 0);
+  assert.ok(listedFederalRules.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, relationship }) => (
+    sourceJurisdiction === 'US' && relationship === 'inherited'
+  )));
+  assert.ok(listedFederalRules.ruleMaterials.byJurisdiction.every((source) => !Object.hasOwn(source, 'ruleIds')));
+  const detailedFederalRules = (await read('/v1/decisions/aca-premium-tax-credit/CA')).body;
+  assert.ok(detailedFederalRules.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, ruleIds }) => (
+    sourceJurisdiction === 'US' && ruleIds.length > 0
+  )));
   assert.deepEqual(
     (await read(`/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`)).body,
     service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'United States' }),
@@ -251,6 +264,20 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   }));
   const plain = await api.answer(new Request(`https://rules.example/v1/rules/${TEST}/evaluate`, { method: 'POST', headers: { 'content-type': 'text/plain' }, body: '{}' }));
   assert.equal(plain.status, 415);
+});
+
+test('published PostgreSQL store loads source rule IDs grouped by program and jurisdiction', async () => {
+  let query;
+  const store = publishedRulesInPostgres(async (text, params) => {
+    query = { text, params };
+    return [{ program: 'snap', jurisdiction: 'US', rule_ids: ['snap.alpha', 'snap.beta'] }];
+  });
+  assert.deepEqual(await store.ruleMaterialIndex(NEWER), [
+    { program: 'snap', jurisdiction: 'US', ruleIds: ['snap.alpha', 'snap.beta'] },
+  ]);
+  assert.deepEqual(query.params, [NEWER]);
+  assert.match(query.text, /WHERE rr\.release_commit = \$1/u);
+  assert.match(query.text, /array_agg\(rr\.rule_id/u);
 });
 
 test('published Worker defaults to production and lets callers inspect and test staging', async () => {

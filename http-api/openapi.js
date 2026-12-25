@@ -346,7 +346,7 @@ export function buildOpenApiDocument({
           today: { type: 'string', format: 'date' }, capabilities: { type: 'object', properties: { ruleCalculation: { type: 'object', properties: { optionalZ3Verification: { type: 'object', required: ['available'], properties: { available: { type: 'boolean' }, reasonCode: { ...ref('Z3CapabilityReasonCode'), description: 'Present when available is false. Use this stable code rather than message to explain the reason.' }, message: { type: 'string', description: 'A plain-language explanation; wording may change.' } } } } } } }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
         Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs', 'aliases'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } }, aliases: { type: 'array', items: { type: 'string' }, description: 'Explicit aliases accepted case-insensitively by program-decision routes.' } } },
-        ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'applicability', 'coverage', 'lifecycle', 'validationEvidence', 'ruleId', 'limitations'], properties: {
+        ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'applicability', 'coverage', 'lifecycle', 'validationEvidence', 'ruleId', 'ruleMaterials', 'limitations'], properties: {
           program: { type: 'string' }, jurisdiction: { type: 'string' },
           status: { type: 'string', enum: ['partial', 'complete', 'unsupported'], deprecated: true, description: 'Legacy summary. Use applicability, coverage and lifecycle instead.' },
           applicability: { type: 'string', enum: ['unknown', 'applicable', 'not_applicable'], description: 'Whether this program is known to apply in this jurisdiction. Missing assessment is unknown, not not_applicable.' },
@@ -355,7 +355,16 @@ export function buildOpenApiDocument({
           validationEvidence: { type: 'array', items: ref('ValidationEvidence'), description: 'Coverage-level evidence records. Empty means none are registered here; rule sources and worked examples remain on the referenced rule.' },
           scope: { ...ref('DecisionScope'), description: 'Required when coverage is complete_for_scope.' },
           ruleId: { type: ['string', 'null'], description: 'The root rule when this coverage assessment is backed by a rule.' },
+          ruleMaterials: ref('ProgramRuleMaterials'),
           limitations: { type: 'array', items: { type: 'string' }, description: 'Known limits of a partial decision; empty when no decision rule is registered.' } } },
+        ProgramRuleMaterials: { type: 'object', required: ['totalRuleCount', 'byJurisdiction'], properties: {
+          totalRuleCount: { type: 'integer', minimum: 0, description: 'Number of rule records located at this jurisdiction or an ancestor. This is a material inventory, not a claim that every rule is active or decides the whole program.' },
+          byJurisdiction: { type: 'array', items: ref('ProgramRuleMaterialSource') } } },
+        ProgramRuleMaterialSource: { type: 'object', required: ['sourceJurisdiction', 'relationship', 'ruleCount'], properties: {
+          sourceJurisdiction: { type: 'string', description: 'Jurisdiction where these rule records are maintained.' },
+          relationship: { type: 'string', enum: ['direct', 'inherited'], description: 'Direct means the requested jurisdiction issued the records; inherited means the records are from an ancestor jurisdiction.' },
+          ruleCount: { type: 'integer', minimum: 1 },
+          ruleIds: { type: 'array', items: { type: 'string' }, description: 'Included on a single program/jurisdiction lookup; use get_rule for each record. Omitted from catalog lists to keep them compact.' } } },
         ValidationEvidence: { type: 'object', required: ['kind', 'reference'], properties: {
           kind: { type: 'string', enum: ['authority', 'test', 'independent_review'] },
           reference: { type: 'string', description: 'A citation, test identifier or review reference.' },
@@ -368,13 +377,14 @@ export function buildOpenApiDocument({
           unitId: { type: 'string' },
           memberId: { type: 'string' },
           on: { type: 'string', format: 'date' } } },
-        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'runtimeOutcome', 'decisionStatus', 'applicability', 'lifecycle', 'validationEvidence', 'ruleId', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'legalSources', 'notice', 'limitations'], properties: {
+        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'runtimeOutcome', 'decisionStatus', 'applicability', 'lifecycle', 'validationEvidence', 'ruleId', 'ruleMaterials', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'legalSources', 'notice', 'limitations'], properties: {
           program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['resolved', 'needs_facts', 'unsupported'] },
           runtimeOutcome: { type: 'string', enum: ['resolved', 'needs_facts', 'not_assessed', 'not_applicable', 'not_modelled', 'not_active', 'not_in_force'], description: 'What happened in this evaluation, independent of applicability or rule coverage.' },
           decisionStatus: { type: 'string', enum: ['partial', 'complete', 'unsupported'], deprecated: true, description: 'Legacy summary; use applicability, coverage and lifecycle.' },
           applicability: { type: 'string', enum: ['unknown', 'applicable', 'not_applicable'] },
           lifecycle: { type: ['string', 'null'], enum: ['draft', 'active', 'retired', null] },
           validationEvidence: { type: 'array', items: ref('ValidationEvidence') },
+          ruleMaterials: ref('ProgramRuleMaterials'),
           scope: ref('DecisionScope'),
           ruleId: { type: ['string', 'null'] }, entity: { type: ['string', 'null'] }, day: { type: 'string', format: 'date' },
           derivedUnit: { type: ['object', 'null'] }, derivedUnits: { type: 'object' }, unitTrace: { type: 'array', items: { type: 'object' } },

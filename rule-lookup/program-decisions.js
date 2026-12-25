@@ -19,6 +19,8 @@ function pairKey(program, jurisdiction) {
   return `${program}\u0000${jurisdiction}`;
 }
 
+const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
+
 const normalizeJurisdiction = (value) => value.trim().toLocaleLowerCase('en-US').replace(/\./gu, '').replace(/\s+/gu, ' ');
 
 export function indexJurisdictionNames(jurisdictions) {
@@ -34,8 +36,106 @@ export function indexJurisdictionNames(jurisdictions) {
   return names;
 }
 
+/** Build the compact, release-independent index of rule IDs at their issuing program and jurisdiction. */
+export function buildRuleMaterialIndex(rules) {
+  const byPair = new Map();
+  for (const rule of rules) {
+    if (typeof rule?.program !== 'string' || !rule.program || typeof rule?.jurisdiction !== 'string' || !rule.jurisdiction
+      || typeof rule?.id !== 'string' || !rule.id) {
+      throw new Error('every rule material record needs a program, jurisdiction, and id');
+    }
+    const key = pairKey(rule.program, rule.jurisdiction);
+    const ids = byPair.get(key) ?? [];
+    ids.push(rule.id);
+    byPair.set(key, ids);
+  }
+  return [...byPair].map(([key, ruleIds]) => {
+    const [program, jurisdiction] = key.split('\u0000');
+    return { program, jurisdiction, ruleIds: ruleIds.sort(byCodeUnit) };
+  }).sort((a, b) => byCodeUnit(a.program, b.program) || byCodeUnit(a.jurisdiction, b.jurisdiction));
+}
+
+function indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex }) {
+  const knownPrograms = new Set(programs.map(({ id }) => id));
+  const knownJurisdictions = new Set(jurisdictions.map(({ id }) => id));
+  const source = ruleMaterialIndex ?? (rules ? buildRuleMaterialIndex([...rules.values()]) : []);
+  if (!Array.isArray(source)) throw new Error('rule material index must be an array');
+  const index = new Map();
+  for (const entry of source) {
+    if (!entry || !knownPrograms.has(entry.program) || !knownJurisdictions.has(entry.jurisdiction)
+      || !Array.isArray(entry.ruleIds) || entry.ruleIds.length === 0
+      || entry.ruleIds.some((id) => typeof id !== 'string' || !id.trim())
+      || new Set(entry.ruleIds).size !== entry.ruleIds.length) {
+      throw new Error('rule material index entries need a known pair and unique rule ids');
+    }
+    const key = pairKey(entry.program, entry.jurisdiction);
+    if (index.has(key)) throw new Error(`duplicate rule material index entry for ${entry.program}/${entry.jurisdiction}`);
+    const ruleIds = [...entry.ruleIds].sort(byCodeUnit);
+    if (rules) {
+      for (const id of ruleIds) {
+        const rule = rules.get(id);
+        if (!rule || rule.program !== entry.program || rule.jurisdiction !== entry.jurisdiction) {
+          throw new Error(`rule material index entry ${entry.program}/${entry.jurisdiction} references invalid rule ${id}`);
+        }
+      }
+    }
+    index.set(key, ruleIds);
+  }
+  return index;
+}
+
+function indexJurisdictionAncestors(jurisdictions, hierarchy) {
+  const ids = new Set(jurisdictions.map(({ id }) => id));
+  const parents = new Map(jurisdictions.map(({ id }) => [id, []]));
+  if (hierarchy !== undefined) {
+    if (!Array.isArray(hierarchy)) throw new Error('jurisdiction hierarchy must be an array');
+    const seen = new Set();
+    for (const entry of hierarchy) {
+      if (!entry || typeof entry.id !== 'string' || !ids.has(entry.id) || seen.has(entry.id)
+        || !Array.isArray(entry.parents) || entry.parents.some((parent) => !ids.has(parent))) {
+        throw new Error('jurisdiction hierarchy must contain unique known jurisdictions and parent ids');
+      }
+      seen.add(entry.id);
+      parents.set(entry.id, [...new Set(entry.parents)]);
+    }
+    if (seen.size !== ids.size) throw new Error('jurisdiction hierarchy must include every catalog jurisdiction');
+  }
+
+  const visitState = new Map();
+  const visit = (id) => {
+    const state = visitState.get(id) ?? 0;
+    if (state === 1) throw new Error(`jurisdiction hierarchy contains a cycle at ${id}`);
+    if (state === 2) return;
+    visitState.set(id, 1);
+    for (const parent of parents.get(id) ?? []) visit(parent);
+    visitState.set(id, 2);
+  };
+  for (const id of ids) visit(id);
+
+  const ancestors = new Map();
+  for (const id of ids) {
+    const result = [];
+    const visited = new Set([id]);
+    let frontier = [...(parents.get(id) ?? [])];
+    while (frontier.length) {
+      const level = [...new Set(frontier)].sort(byCodeUnit);
+      frontier = [];
+      for (const parent of level) {
+        if (visited.has(parent)) continue;
+        visited.add(parent);
+        result.push(parent);
+        frontier.push(...(parents.get(parent) ?? []));
+      }
+    }
+    ancestors.set(id, [id, ...result]);
+  }
+  return ancestors;
+}
+
 /** Validate the explicit decision-rule register and build its pair lookup. */
-export function indexProgramDecisions({ programs, jurisdictions, decisionRules, rules = null }) {
+export function indexProgramDecisions({
+  programs, jurisdictions, decisionRules, rules = null, ruleMaterialIndex = null, jurisdictionHierarchy,
+}) {
   if (decisionRules?.format !== 'program-decisions/2' || !Array.isArray(decisionRules.decisions)) {
     throw new Error('decision rules must use the program-decisions/2 format');
   }
@@ -114,6 +214,8 @@ export function indexProgramDecisions({ programs, jurisdictions, decisionRules, 
   }
   const knownPrograms = new Map(programs.map((entry) => [entry.id, entry]));
   const jurisdictionNames = indexJurisdictionNames(jurisdictions);
+  const materialIndex = indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex });
+  const jurisdictionAncestors = indexJurisdictionAncestors(jurisdictions, jurisdictionHierarchy);
   const index = new Map();
   for (const decision of decisionRules.decisions) {
     if (!knownPrograms.has(decision.program)) throw new Error(`decision rule names unknown program ${decision.program}`);
@@ -160,10 +262,30 @@ export function indexProgramDecisions({ programs, jurisdictions, decisionRules, 
     index.set(pairKey(decision.program, decision.jurisdiction), { ...decision, ...assessment });
   }
   index.coverageDefaults = { registered: registeredDefaults, unregistered: unregisteredDefaults };
+  index.ruleMaterialIndex = materialIndex;
+  index.jurisdictionAncestors = jurisdictionAncestors;
   return index;
 }
 
-function publicProgramDecision({ program, jurisdiction, decision, defaults }) {
+function ruleMaterialsFor({ program, jurisdiction, decisionIndex, includeRuleIds = false }) {
+  const byJurisdiction = [];
+  for (const sourceJurisdiction of decisionIndex.jurisdictionAncestors.get(jurisdiction) ?? [jurisdiction]) {
+    const ruleIds = decisionIndex.ruleMaterialIndex.get(pairKey(program, sourceJurisdiction));
+    if (!ruleIds?.length) continue;
+    byJurisdiction.push({
+      sourceJurisdiction,
+      relationship: sourceJurisdiction === jurisdiction ? 'direct' : 'inherited',
+      ruleCount: ruleIds.length,
+      ...(includeRuleIds ? { ruleIds } : {}),
+    });
+  }
+  return {
+    totalRuleCount: byJurisdiction.reduce((total, source) => total + source.ruleCount, 0),
+    byJurisdiction,
+  };
+}
+
+function publicProgramDecision({ program, jurisdiction, decision, defaults, decisionIndex, includeRuleIds = false }) {
   const assessment = decision ?? defaults.unregistered;
   const activeRule = Boolean(decision?.ruleId) && assessment.lifecycle === 'active'
     && ['partial', 'complete_for_scope'].includes(assessment.coverage);
@@ -178,6 +300,7 @@ function publicProgramDecision({ program, jurisdiction, decision, defaults }) {
     validationEvidence: assessment.validationEvidence,
     ...(assessment.scope ? { scope: assessment.scope } : {}),
     ruleId: decision?.ruleId ?? null,
+    ruleMaterials: ruleMaterialsFor({ program, jurisdiction, decisionIndex, includeRuleIds }),
     limitations: decision?.limitations ?? (decision ? [] : [UNSUPPORTED_LIMITATION]),
   };
 }
@@ -191,18 +314,26 @@ export function listProgramDecisions({ programs, jurisdictions, decisionIndex })
       jurisdiction,
       decision,
       defaults: decisionIndex.coverageDefaults,
+      decisionIndex,
     });
   }));
 }
 
-export function describeProgramDecision({ program, jurisdiction, programs, jurisdictions, decisionIndex }) {
+export function describeProgramDecision({ program, jurisdiction, programs, jurisdictions, decisionIndex, includeRuleIds = true }) {
   if (typeof program !== 'string' || !program) throw new ServiceError(400, 'bad_program', 'program must be a non-empty program code.');
   if (typeof jurisdiction !== 'string' || !jurisdiction) throw new ServiceError(400, 'bad_jurisdiction', 'jurisdiction must be a non-empty jurisdiction code.');
   if (!programs.some((entry) => entry.id === program)) throw new ServiceError(404, 'unknown_program', `No program has the id ${program.slice(0, 120)}.`);
   const canonicalJurisdiction = indexJurisdictionNames(jurisdictions).get(normalizeJurisdiction(jurisdiction));
   if (!canonicalJurisdiction) throw new ServiceError(404, 'unknown_jurisdiction', `No jurisdiction matches ${jurisdiction.slice(0, 120)}.`);
   const decision = decisionIndex.get(pairKey(program, canonicalJurisdiction));
-  return publicProgramDecision({ program, jurisdiction: canonicalJurisdiction, decision, defaults: decisionIndex.coverageDefaults });
+  return publicProgramDecision({
+    program,
+    jurisdiction: canonicalJurisdiction,
+    decision,
+    defaults: decisionIndex.coverageDefaults,
+    decisionIndex,
+    includeRuleIds,
+  });
 }
 
 function reachableRules(book, rootId) {
@@ -347,7 +478,9 @@ function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
 
 /** Shared HTTP, MCP, and Worker decision response contract. */
 export function evaluateProgramDecision({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, catalogs, decisionIndex, book, release }) {
-  const description = describeProgramDecision({ program, jurisdiction, programs: catalogs.programs, jurisdictions: catalogs.jurisdictions, decisionIndex });
+  const description = describeProgramDecision({
+    program, jurisdiction, programs: catalogs.programs, jurisdictions: catalogs.jurisdictions, decisionIndex, includeRuleIds: false,
+  });
   const evaluatedOn = day(on);
   const releaseInfo = { name: 'rules-jawn', version: release.version };
   if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) {

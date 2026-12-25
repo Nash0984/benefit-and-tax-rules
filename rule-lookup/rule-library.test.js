@@ -85,17 +85,32 @@ test('program decisions: every catalog pair separates unknown applicability from
   assert.ok(decisions.filter((entry) => entry.coverage === 'not_assessed').every((entry) => (
     entry.applicability === 'unknown' && entry.lifecycle === null && entry.ruleId === null
   )));
-  assert.deepEqual(service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'uNiTeD sTaTeS' }), {
-    program: 'child-care-assistance-ccdf',
-    jurisdiction: 'US',
-    status: 'partial',
-    applicability: 'applicable',
-    coverage: 'partial',
-    lifecycle: 'active',
-    validationEvidence: [],
-    ruleId: 'fr-us-ccdf-overall-eligible-gate',
-    limitations: ['Federal gate only; state-specific income limits and other state-plan requirements are not evaluated.'],
-  });
+  const listedMaterial = decisions.find((entry) => entry.program === 'aca-premium-tax-credit' && entry.jurisdiction === 'CA');
+  assert.equal(listedMaterial.applicability, 'unknown', 'material references do not invent an applicability assessment');
+  assert.ok(listedMaterial.ruleMaterials.totalRuleCount > 0, 'catalog rows expose inherited rule-material counts');
+  assert.ok(listedMaterial.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, relationship }) => (
+    sourceJurisdiction === 'US' && relationship === 'inherited'
+  )));
+  assert.ok(listedMaterial.ruleMaterials.byJurisdiction.every((source) => !Object.hasOwn(source, 'ruleIds')),
+    'catalog pages stay compact and omit rule-id arrays');
+
+  const federalMaterial = service.getProgramDecision({ program: 'aca-premium-tax-credit', jurisdiction: 'CA' });
+  const federalSource = federalMaterial.ruleMaterials.byJurisdiction.find(({ sourceJurisdiction }) => sourceJurisdiction === 'US');
+  assert.ok(federalSource.ruleIds.length > 0, 'single-pair lookups expose exact source rule IDs');
+  assert.equal(federalSource.ruleCount, federalSource.ruleIds.length);
+
+  const ccdfUs = service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'uNiTeD sTaTeS' });
+  assert.equal(ccdfUs.jurisdiction, 'US');
+  assert.equal(ccdfUs.status, 'partial');
+  assert.equal(ccdfUs.applicability, 'applicable');
+  assert.equal(ccdfUs.coverage, 'partial');
+  assert.equal(ccdfUs.lifecycle, 'active');
+  assert.deepEqual(ccdfUs.validationEvidence, []);
+  assert.equal(ccdfUs.ruleId, 'fr-us-ccdf-overall-eligible-gate');
+  assert.ok(ccdfUs.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, ruleIds }) => (
+    sourceJurisdiction === 'US' && ruleIds.includes(ccdfUs.ruleId)
+  )));
+  assert.deepEqual(ccdfUs.limitations, ['Federal gate only; state-specific income limits and other state-plan requirements are not evaluated.']);
   for (const [program, jurisdiction, ruleId] of [
     ['medicaid', 'AK', 'ontology.ak-medicaid-work-req-4001'],
     ['medicaid', 'CA', 'medicaid.coverage-group-pathways.ca'],
@@ -360,6 +375,7 @@ test('program decisions: partial results carry missing facts, trace, release, so
   assert.equal(unsupported.coverage, 'not_assessed');
   assert.equal(unsupported.result, null);
   assert.equal(unsupported.effectiveDate, null);
+  assert.ok(unsupported.ruleMaterials.totalRuleCount > 0, 'evaluation reports source material without changing the unknown assessment');
   assert.deepEqual(unsupported.trace, []);
   assert.throws(
     () => service.evaluateProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'CA', on: '2026-12-15', facts: [] }),
@@ -781,7 +797,7 @@ test('rule library: watchRuleService reloads edits, survives invalid JSON, and l
   mkdirSync(join(dir, 'catalogs'), { recursive: true });
   mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
   copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
-  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json', 'jurisdiction-hierarchy.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
   writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/2","coverage":{"defaults":{"registered":{"applicability":"applicable","coverage":"partial","lifecycle":"active","validationEvidence":[]},"unregistered":{"applicability":"unknown","coverage":"not_assessed","lifecycle":null,"validationEvidence":[]}}},"decisions":[]}\n');
   const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
   copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);

@@ -82,6 +82,7 @@ test('decision coverage distinguishes unknown, not applicable, not modelled and 
       lifecycle: 'active',
       validationEvidence: [{ kind: 'authority', reference: '42 CFR 98.20' }],
       ruleId: null,
+      ruleMaterials: { totalRuleCount: 0, byJurisdiction: [] },
       limitations: [],
     },
   );
