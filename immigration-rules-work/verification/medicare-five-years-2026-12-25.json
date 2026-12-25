@@ -1,0 +1,113 @@
+{
+  "about": "Quotes for the Medicare answer of the four codes that hold a green card (lpr, lprh, siv, am), checked 2026-12-25 for the immigration status tool. Without work credits, a green card holder can buy Part A or enroll in Part B only after five years of continuous residence, so the answer is W, the same shape as SNAP for lpr. cases: quote entries added to the decision-table case of that program and status (key program.status). program_notes: text appended to the federal rule version notes.",
+  "date_read": "2026-12-25",
+  "cases": {
+    "mcr.lpr": [
+      {
+        "citation": "42 U.S.C. 1395o(a)",
+        "role": "sets",
+        "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+        "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+        "date_read": "2026-12-25",
+        "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+      },
+      {
+        "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+        "role": "sets",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+        "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+        "date_read": "2026-12-19",
+        "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+      },
+      {
+        "citation": "42 U.S.C. 426(a)",
+        "role": "excepts",
+        "url": "https://www.law.cornell.edu/uscode/text/42/426",
+        "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+        "date_read": "2026-12-25",
+        "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
+      }
+    ],
+    "mcr.lprh": [
+      {
+        "citation": "42 U.S.C. 1395o(a)",
+        "role": "sets",
+        "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+        "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+        "date_read": "2026-12-25",
+        "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+      },
+      {
+        "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+        "role": "sets",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+        "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+        "date_read": "2026-12-19",
+        "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+      },
+      {
+        "citation": "42 U.S.C. 426(a)",
+        "role": "excepts",
+        "url": "https://www.law.cornell.edu/uscode/text/42/426",
+        "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+        "date_read": "2026-12-25",
+        "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
+      }
+    ],
+    "mcr.siv": [
+      {
+        "citation": "42 U.S.C. 1395o(a)",
+        "role": "sets",
+        "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+        "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+        "date_read": "2026-12-25",
+        "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+      },
+      {
+        "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+        "role": "sets",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+        "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+        "date_read": "2026-12-19",
+        "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+      },
+      {
+        "citation": "42 U.S.C. 426(a)",
+        "role": "excepts",
+        "url": "https://www.law.cornell.edu/uscode/text/42/426",
+        "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+        "date_read": "2026-12-25",
+        "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
+      }
+    ],
+    "mcr.am": [
+      {
+        "citation": "42 U.S.C. 1395o(a)",
+        "role": "sets",
+        "url": "https://www.law.cornell.edu/uscode/text/42/1395o",
+        "quote": "(B) an alien lawfully admitted for permanent residence who has resided in the United States continuously during the 5 years immediately preceding the month in which he applies for enrollment under this part,",
+        "date_read": "2026-12-25",
+        "role_note": "Part B: a green card holder who is not entitled to Part A needs five years of continuous residence"
+      },
+      {
+        "citation": "42 CFR 406.20(b)(2) (Oct. 1, 2025 edition)",
+        "role": "sets",
+        "url": "https://www.govinfo.gov/content/pkg/CFR-2025-title42-vol2/xml/CFR-2025-title42-vol2.xml",
+        "quote": "(2) Is a resident of the United States and is either— (i) A citizen of the United States; or (ii) An alien lawfully admitted for permanent residence who has resided in the United States continuously for the 5-year period immediately preceding the month in which he or she meets all other requirements;",
+        "date_read": "2026-12-19",
+        "role_note": "Part A bought with a premium, through December 31, 2026; the CMS final rule keeps the five years from January 1, 2027"
+      },
+      {
+        "citation": "42 U.S.C. 426(a)",
+        "role": "excepts",
+        "url": "https://www.law.cornell.edu/uscode/text/42/426",
+        "quote": "is entitled to monthly insurance benefits under section 402 of this title,",
+        "date_read": "2026-12-25",
+        "role_note": "Part A with no premium rests on Social Security work credits, not on years of residence, so a green card holder with enough credits has no wait"
+      }
+    ]
+  },
+  "program_notes": {
+    "mcr": " Corrected 2026-12-25 after a check against the sources: lpr, lprh, siv and am Y to W. All four codes hold a green card. 42 U.S.C. 1395o(a)(2)(B) and 42 CFR 406.20(b)(2)(ii) ask for five years of continuous residence from a green card holder who has no Part A through work credits, and the CMS final rule keeps that from 2027-01-01. A green card holder with enough work credits (42 U.S.C. 426(a)) has no wait, the same kind of exception the SNAP answer W carries for lpr. The five years count residence, which can start before the green card, and refugees, special immigrants and Amerasians have no exemption from it in these sections."
+  }
+}
