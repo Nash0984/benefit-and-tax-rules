@@ -2,13 +2,15 @@
 // result against `expect`. rule-checks/check-worked-examples.py does the same with a separate Python copy, so the two
 // engines must agree on every example. Run from the repository root:
 //     node rule-checks/check-worked-examples.mjs
-// It exits with 1 and lists every failed example, and prints the count when all pass.
+// It exits with 1 and lists every failed example, and prints the counts when all pass. Examples that try a draft version
+// are counted apart: they say nothing about a rule that is in force. `--root <folder>` checks the rules of another checkout.
 import { readdirSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
 
-const root = fileURLToPath(new URL('..', import.meta.url));
+const rootFlag = process.argv.indexOf('--root');
+const root = rootFlag === -1 ? fileURLToPath(new URL('..', import.meta.url)) : resolve(process.argv[rootFlag + 1]);
 const records = new Map();
 const where = new Map();
 const problems = [];
@@ -28,7 +30,10 @@ for (const jurisdiction of readdirSync(rulesDir).sort()) {
 // Drafts are read here, as in the Python check, so a drafted rule's examples run before it is approved.
 const book = new RuleBook([...records.values()], { includeDrafts: true });
 const same = (a, b) => (typeof a === 'object' && a !== null ? JSON.stringify(a) === JSON.stringify(b) : a === b);
+const onDraft = (rule, day) => !rule.versions.some(({ status, effective }) => status === 'active'
+  && effective.from <= day && day <= (effective.to ?? '9999-12-31'));
 let passed = 0;
+let drafts = 0;
 function runExamples(runBook, id, rule) {
   for (const test of rule.tests ?? []) {
     let got;
@@ -41,8 +46,10 @@ function runExamples(runBook, id, rule) {
       problems.push(`${id}: "${test.name}" could not run: ${error.message}`);
       continue;
     }
-    if (same(got, test.expect)) passed += 1;
-    else problems.push(`${id}: "${test.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(test.expect)}`);
+    if (same(got, test.expect)) {
+      passed += 1;
+      if (onDraft(rule, test.on)) drafts += 1;
+    } else problems.push(`${id}: "${test.name}" gave ${JSON.stringify(got)}, expected ${JSON.stringify(test.expect)}`);
   }
 }
 for (const [id, rule] of records) runExamples(book, id, rule);
@@ -71,7 +78,7 @@ for (const [n, d, q] of [[7, 2, 3], [-7, 2, -4], [7, -2, -3], [-7, -2, 4], [6, -
   const got = divBook.evaluate({ op: 'div', args: [n, d] }, { facts: {}, day: '2026-01-01', stack: [] });
   if (got !== q) problems.push(`div(${n}, ${d}) gave ${got}, expected ${q}`);
 }
-console.log(`worked examples passed: ${passed.toLocaleString('en-US')}`);
+console.log(`worked examples passed: ${(passed - drafts).toLocaleString('en-US')} on active versions, ${drafts.toLocaleString('en-US')} on drafts`);
 if (problems.length) {
   console.error(`\n${problems.length} problems:`);
   for (const problem of problems) console.error(`- ${problem}`);
