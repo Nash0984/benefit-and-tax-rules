@@ -22,3 +22,40 @@ test('the pull request workflow reads no secrets and has read-only access', () =
   assert.match(workflow, /contents: read/u);
   assert.doesNotMatch(workflow, /contents: write/u);
 });
+
+const readWorkflow = (name) => readFileSync(join(REPO_ROOT, '.github/workflows', name), 'utf8');
+const release = readWorkflow('release-the-approved-rules.yml');
+
+test('the release button starts by hand only, asks for nothing and runs on main only', () => {
+  assert.match(release, /^name: Release the approved rules$/mu);
+  assert.match(release, /^on:\n  workflow_dispatch:\n\n/mu, 'no other trigger and no inputs');
+  assert.match(release, /^    if: github\.ref == 'refs\/heads\/main'$/mu);
+});
+
+test('the release button can only read the repository, and runs one release at a time', () => {
+  assert.match(release, /^permissions: \{\}$/mu);
+  assert.doesNotMatch(release, /: write/u);
+  assert.match(release, /cancel-in-progress: false/u);
+});
+
+test('the release button puts no expression inside a command', () => {
+  const commands = release.split('\n').filter((line) => /^\s+run:/u.test(line));
+  assert.equal(commands.length, 3);
+  for (const command of commands) assert.doesNotMatch(command, /\$\{\{|\|$/u);
+});
+
+test('a release run that fails before its script starts still says that nothing was released', () => {
+  assert.match(release, /id: release\n/u);
+  assert.match(release, /if: failure\(\) && steps\.release\.outcome == 'skipped'\n {8}run: printf '# Nothing was released/u);
+});
+
+test('the release button pins the same actions as the publishing workflow', () => {
+  const actions = (text) => [...text.matchAll(/uses: (\S+)@([0-9a-f]{40}) # (v\S+)/gu)].map(([, name, commit]) => `${name}@${commit}`);
+  const publishing = new Set(actions(readWorkflow('publish-rules-to-neon.yml')));
+  assert.equal(actions(release).length, [...release.matchAll(/uses: /gu)].length, 'every action is pinned to a commit');
+  for (const action of actions(release)) assert.ok(publishing.has(action), action);
+});
+
+test('the publishing workflow the release button waits for exists under that name', () => {
+  assert.match(readWorkflow('publish-rules-to-neon.yml'), /^name: Publish rules to Neon$/mu);
+});
