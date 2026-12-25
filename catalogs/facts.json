@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1571,
+  "count": 1573,
   "facts": [
     {
       "id": "a_allot",
@@ -205,7 +205,7 @@
         "policy-parameters",
         "saver-s-credit"
       ],
-      "ruleCount": 20
+      "ruleCount": 19
     },
     {
       "id": "adjusted_income",
@@ -351,23 +351,16 @@
       "id": "ami100PctCents",
       "unit": "cents",
       "programs": [
-        "philadelphia-basic-systems-repair-program"
+        "philadelphia-basic-systems-repair-program",
+        "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "ami50PctCents",
       "unit": "cents",
       "programs": [
         "section-8-housing-choice-voucher"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "ami_80_pct_cents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-basic-systems-repair-program"
       ],
       "ruleCount": 1
     },
@@ -385,9 +378,10 @@
       "programs": [
         "cross-program-enrollment",
         "lifeline",
-        "national-school-lunch-program"
+        "national-school-lunch-program",
+        "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "annual_household_income",
@@ -457,9 +451,10 @@
       "id": "areaMedianIncome",
       "unit": "cents",
       "programs": [
+        "chicago-emergency-aid",
         "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "areaWaiverActive",
@@ -475,7 +470,7 @@
       "programs": [
         "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 2
+      "ruleCount": 1
     },
     {
       "id": "assessed_value_increase_pct",
@@ -486,12 +481,12 @@
       "ruleCount": 2
     },
     {
-      "id": "assessed_value_increase_pct_3yr",
+      "id": "assessed_value_increase_pct_5yr",
       "unit": "percent",
       "programs": [
         "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "attends_eligible_institution_in_a_state",
@@ -703,14 +698,6 @@
     },
     {
       "id": "cert_is_foreign_student",
-      "unit": "bool",
-      "programs": [
-        "volunteer-income-tax-assistance"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "cert_is_hsa",
       "unit": "bool",
       "programs": [
         "volunteer-income-tax-assistance"
@@ -2024,7 +2011,6 @@
       "id": "federal_poverty_level",
       "unit": "cents",
       "programs": [
-        "chicago-emergency-aid",
         "chicago-utility-billing-relief",
         "child-care-assistance-ccdf",
         "chip",
@@ -2032,13 +2018,12 @@
         "medicaid",
         "philadelphia-splash-utility-assistance",
         "philadelphia-utility-emergency-services-fund",
-        "philadelphia-wage-tax-refund",
         "snap",
         "summer-ebt",
         "tanf",
         "wic"
       ],
-      "ruleCount": 380
+      "ruleCount": 379
     },
     {
       "id": "federally_funded",
@@ -2187,14 +2172,6 @@
       "ruleCount": 1
     },
     {
-      "id": "fplCents",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-wage-tax-refund"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fpl_100_percent",
       "unit": "cents",
       "programs": [
@@ -2250,14 +2227,6 @@
       "unit": "cents",
       "programs": [
         "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "fpl_175_percent",
-      "unit": "cents",
-      "programs": [
-        "philadelphia-utility-emergency-services-fund"
       ],
       "ruleCount": 1
     },
@@ -2467,14 +2436,16 @@
       "id": "gross_annual_income",
       "unit": "cents",
       "programs": [
+        "chicago-emergency-aid",
         "cook-county-senior-exemption",
         "cook-county-senior-freeze",
         "philadelphia-basic-systems-repair-program",
+        "philadelphia-longtime-owner-occupants-program",
         "philadelphia-property-tax-freeze",
         "philadelphia-wage-tax-refund",
         "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 9
+      "ruleCount": 13
     },
     {
       "id": "gross_income",
@@ -2483,22 +2454,18 @@
         "child-care-assistance-ccdf",
         "liheap",
         "medicaid",
-        "philadelphia-basic-systems-repair-program",
         "philadelphia-splash-utility-assistance",
-        "philadelphia-utility-emergency-services-fund",
-        "philadelphia-wage-tax-refund",
         "snap",
         "ssi",
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 65
+      "ruleCount": 62
     },
     {
       "id": "gross_monthly_income",
       "unit": "cents",
       "programs": [
-        "chicago-emergency-aid",
         "chicago-utility-billing-relief",
         "child-care-assistance-ccdf",
         "chip",
@@ -2528,7 +2495,7 @@
         "chicago-citykey",
         "philadelphia-city-id"
       ],
-      "ruleCount": 3
+      "ruleCount": 2
     },
     {
       "id": "hardshipExemptionActive",
@@ -3145,6 +3112,14 @@
       "ruleCount": 8
     },
     {
+      "id": "household_rent_contribution",
+      "unit": "cents",
+      "programs": [
+        "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "household_size",
       "unit": "count",
       "programs": [
@@ -3182,9 +3157,10 @@
       "id": "identity_verified",
       "unit": "bool",
       "programs": [
+        "philadelphia-city-id",
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "ievs_wage_match",
@@ -3683,9 +3659,10 @@
       "id": "isHomeowner",
       "unit": "bool",
       "programs": [
-        "cook-county-homeowner-exemption"
+        "cook-county-homeowner-exemption",
+        "philadelphia-basic-systems-repair-program"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "isInmateOfPublicInstitution",
@@ -3810,7 +3787,7 @@
       "programs": [
         "philadelphia-city-id",
         "philadelphia-splash-utility-assistance",
-        "philadelphia-wage-tax-refund"
+        "philadelphia-utility-emergency-services-fund"
       ],
       "ruleCount": 3
     },
@@ -4289,6 +4266,22 @@
         "snap"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "lived_apart_or_legally_separated_from_spouse",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "lived_with_qualifying_child_over_half_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "lives_in_alaska",
@@ -5209,17 +5202,19 @@
       "id": "married",
       "unit": "bool",
       "programs": [
-        "earned-income-tax-credit"
+        "earned-income-tax-credit",
+        "philadelphia-wage-tax-refund"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "marriedFilingJointly",
       "unit": "bool",
       "programs": [
+        "child-tax-credit",
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "married_at_year_end",
@@ -6468,9 +6463,10 @@
       "id": "modified_adjusted_gross_income",
       "unit": "cents",
       "programs": [
+        "child-tax-credit",
         "child-tax-credit-and-credit-for-other-dependents"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "modified_agi_cents",
@@ -6528,6 +6524,14 @@
         "medicaid"
       ],
       "ruleCount": 4
+    },
+    {
+      "id": "months_since_last_uesf_grant",
+      "unit": "months",
+      "programs": [
+        "philadelphia-utility-emergency-services-fund"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "mtTanfCountableMonths",
@@ -6688,9 +6692,10 @@
       "id": "number_of_dependents",
       "unit": "count",
       "programs": [
-        "medicaid"
+        "medicaid",
+        "philadelphia-wage-tax-refund"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "number_qualifying_children",
@@ -6873,6 +6878,14 @@
       "unit": "months",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "owns_other_philadelphia_residential_property",
+      "unit": "bool",
+      "programs": [
+        "philadelphia-basic-systems-repair-program"
       ],
       "ruleCount": 1
     },
@@ -7190,6 +7203,14 @@
       "ruleCount": 1
     },
     {
+      "id": "property_tax_and_water_bill_current",
+      "unit": "bool",
+      "programs": [
+        "philadelphia-basic-systems-repair-program"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "provided_over_half_own_support",
       "unit": "bool",
       "programs": [
@@ -7378,14 +7399,6 @@
       "ruleCount": 2
     },
     {
-      "id": "receives_snap_tanf_ssi",
-      "unit": "bool",
-      "programs": [
-        "philadelphia-utility-emergency-services-fund"
-      ],
-      "ruleCount": 2
-    },
-    {
       "id": "receives_ssdi",
       "unit": "bool",
       "programs": [
@@ -7554,7 +7567,7 @@
       "programs": [
         "volunteer-income-tax-assistance"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "required_work_hours",
@@ -7786,9 +7799,10 @@
       "id": "smi_monthly",
       "unit": "cents",
       "programs": [
+        "chicago-utility-billing-relief",
         "liheap"
       ],
-      "ruleCount": 16
+      "ruleCount": 17
     },
     {
       "id": "snaCountableMonths",
@@ -10659,9 +10673,10 @@
       "id": "utility_arrearage_balance",
       "unit": "cents",
       "programs": [
-        "liheap"
+        "liheap",
+        "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "utility_crisis",
@@ -10670,6 +10685,14 @@
         "liheap"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "utility_provider",
+      "unit": "code",
+      "programs": [
+        "philadelphia-utility-emergency-services-fund"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "utility_service_terminated",
@@ -12732,7 +12755,7 @@
         "philadelphia-basic-systems-repair-program",
         "philadelphia-longtime-owner-occupants-program"
       ],
-      "ruleCount": 4
+      "ruleCount": 3
     },
     {
       "id": "years_since_entry",
