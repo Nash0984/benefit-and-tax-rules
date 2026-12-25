@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1538,
+  "count": 1542,
   "facts": [
     {
       "id": "a_allot",
@@ -768,7 +768,7 @@
         "tax-credits",
         "wic"
       ],
-      "ruleCount": 10
+      "ruleCount": 12
     },
     {
       "id": "child_certified_for_free_or_reduced_price_meals",
@@ -799,6 +799,14 @@
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "child_has_special_needs",
+      "unit": "bool",
+      "programs": [
+        "child-care-assistance-ccdf"
       ],
       "ruleCount": 3
     },
@@ -983,7 +991,7 @@
       "programs": [
         "wic"
       ],
-      "ruleCount": 6
+      "ruleCount": 5
     },
     {
       "id": "chipFplThresholdPct",
@@ -1964,6 +1972,14 @@
       "ruleCount": 1
     },
     {
+      "id": "famis_two_dollar_copay_level",
+      "unit": "bool",
+      "programs": [
+        "wic"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "fdpirEnrolled",
       "unit": "bool",
       "programs": [
@@ -2005,7 +2021,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 376
+      "ruleCount": 384
     },
     {
       "id": "federally_funded",
@@ -2180,14 +2196,21 @@
       "ruleCount": 6
     },
     {
+      "id": "fpl_110_percent",
+      "unit": "cents",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "fpl_130_percent",
       "unit": "cents",
       "programs": [
-        "liheap",
         "snap",
         "tanf"
       ],
-      "ruleCount": 8
+      "ruleCount": 6
     },
     {
       "id": "fpl_138_percent",
@@ -2212,7 +2235,7 @@
         "liheap",
         "philadelphia-splash-utility-assistance"
       ],
-      "ruleCount": 12
+      "ruleCount": 11
     },
     {
       "id": "fpl_165_percent",
@@ -2226,10 +2249,9 @@
       "id": "fpl_175_percent",
       "unit": "cents",
       "programs": [
-        "liheap",
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 4
+      "ruleCount": 1
     },
     {
       "id": "fpl_195_percent",
@@ -2243,11 +2265,12 @@
       "id": "fpl_200_percent",
       "unit": "cents",
       "programs": [
+        "liheap",
         "medicaid",
         "snap",
         "tanf"
       ],
-      "ruleCount": 10
+      "ruleCount": 13
     },
     {
       "id": "fpl_205_percent",
@@ -2618,7 +2641,7 @@
       "programs": [
         "liheap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "has_elderly_member",
@@ -2626,7 +2649,7 @@
       "programs": [
         "liheap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "has_elderly_or_disabled",
@@ -3129,7 +3152,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 34
+      "ruleCount": 39
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -7211,6 +7234,14 @@
       "ruleCount": 1
     },
     {
+      "id": "received_arrearage_retirement_grant_in_past_five_years",
+      "unit": "bool",
+      "programs": [
+        "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "receivesDisabilityBenefits",
       "unit": "bool",
       "programs": [
@@ -7628,7 +7659,7 @@
       "programs": [
         "liheap"
       ],
-      "ruleCount": 3
+      "ruleCount": 7
     },
     {
       "id": "smi_monthly",
@@ -7636,7 +7667,7 @@
       "programs": [
         "liheap"
       ],
-      "ruleCount": 20
+      "ruleCount": 16
     },
     {
       "id": "snaCountableMonths",
@@ -10410,7 +10441,7 @@
       "programs": [
         "liheap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "utility_service_terminated",
