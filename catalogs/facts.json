@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1575,
+  "count": 1576,
   "facts": [
     {
       "id": "a_allot",
@@ -7701,6 +7701,14 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "sanctioned_or_disqualified_member",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "schoolAgeChildrenCount",
