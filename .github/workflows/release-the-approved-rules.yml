@@ -1,4 +1,5 @@
 # The button that puts the approved rules live. Actions, "Release the approved rules", Run workflow. Nothing to fill in.
+# If the rules are still being published, it waits for that by itself, up to 30 minutes.
 # It releases the version on the staging channel, the latest approved version of main, to production, or stops and says why.
 # The steps and their checks are in rule-publishing/release-approved-rules.js; the run page shows a plain-words summary.
 # Secret: RULES_PUBLISHING_DATABASE_URL, the same repository secret that publish-rules-to-neon.yml uses.
@@ -23,7 +24,7 @@ jobs:
     permissions:
       actions: read # to see whether the latest publish finished
       contents: read
-    timeout-minutes: 15
+    timeout-minutes: 45 # 30 for the wait, the rest for the release and its checks
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
