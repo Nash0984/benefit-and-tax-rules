@@ -109,6 +109,12 @@
           "locator": "Appendix 3, Group I, Group II, and Group III"
         },
         {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Income Charts, Low-Income Families with Children (LIFC) Income Limits (effective July 1, 2026)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "locator": "LIFC Income Limits, Group I, Group II and Group III Income Charts"
+        },
+        {
           "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Grouping of Localities (current July 1, 2026 edition)",
           "role": "sets",
           "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
@@ -203,6 +209,12 @@
           "locator": "Appendix 3, Group I, Group II, and Group III"
         },
         {
+          "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Income Charts, Low-Income Families with Children (LIFC) Income Limits (effective July 1, 2026)",
+          "role": "sets",
+          "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
+          "locator": "LIFC Income Limits, Group I, Group II and Group III Income Charts"
+        },
+        {
           "citation": "Virginia Medical Assistance Eligibility Manual, Chapter M00 Appendix, Grouping of Localities (current July 1, 2026 edition)",
           "role": "sets",
           "url": "https://www.dmas.virginia.gov/media/ff1bdyne/chapter-m00-appendix-income-charts-2026-07-01.pdf",
@@ -292,12 +304,34 @@
       "expect": true
     },
     {
+      "name": "Virginia uses the July 2025 Group I size-two limit through June 30, 2026",
+      "on": "2026-06-30",
+      "facts": {
+        "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_i",
+        "household_size": 2, "magi_income": 49501, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Virginia uses the July 2026 Group I size-two limit from July 1, 2026",
+      "on": "2026-07-01",
+      "facts": {
+        "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
+        "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_i",
+        "household_size": 2, "magi_income": 49501, "x_is_pregnant": false,
+        "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
+      },
+      "expect": true
+    },
+    {
       "name": "Virginia parent income passes at the exact Group I size-two amount without a percentage",
       "on": "2027-01-01",
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_i",
-        "household_size": 2, "magi_income": 49500, "x_is_pregnant": false,
+        "household_size": 2, "magi_income": 50900, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": true
@@ -308,7 +342,7 @@
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_iii",
-        "household_size": 1, "magi_income": 64200, "x_is_pregnant": false,
+        "household_size": 1, "magi_income": 65900, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": true
@@ -319,7 +353,7 @@
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_i",
-        "household_size": 2, "magi_income": 49501, "x_is_pregnant": false,
+        "household_size": 2, "magi_income": 50901, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": false
@@ -330,7 +364,7 @@
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_ii",
-        "household_size": 3, "magi_income": 76700, "x_is_pregnant": false,
+        "household_size": 3, "magi_income": 78800, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": true
@@ -341,7 +375,7 @@
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": false, "va_medicaid_parent_locality_group": "group_iii",
-        "household_size": 9, "magi_income": 217100, "x_is_pregnant": false,
+        "household_size": 9, "magi_income": 222900, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": true
@@ -352,7 +386,7 @@
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": true, "va_medicaid_parent_locality_group": "group_i",
-        "household_size": 2, "magi_income": 58516, "x_is_pregnant": false,
+        "household_size": 2, "magi_income": 59916, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": true
@@ -363,7 +397,7 @@
       "facts": {
         "medicaid_coverage_group": "parents_caretaker", "medicaid_selected_group_fits": true,
         "group_has_highest_income_standard": true, "va_medicaid_parent_locality_group": "group_i",
-        "household_size": 2, "magi_income": 58517, "x_is_pregnant": false,
+        "household_size": 2, "magi_income": 59917, "x_is_pregnant": false,
         "x_children_expected_to_deliver": 0, "lives_in_alaska": false, "lives_in_hawaii": false
       },
       "expect": false
