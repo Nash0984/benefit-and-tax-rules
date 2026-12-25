@@ -307,6 +307,7 @@ test('real SNAP, WIC, and Pennsylvania tax rules sweep across monthly and annual
     homeless: false,
     homeless_actual: 0,
     initial: false,
+    jurisdiction_code: 'PA',
     medical: 0,
     rent: 50000,
     unearned: 0,
