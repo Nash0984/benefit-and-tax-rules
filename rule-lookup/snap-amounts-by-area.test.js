@@ -11,27 +11,24 @@ const HOUSEHOLD = Object.freeze({
 });
 const allotment = (facts, day = '2026-12-01') => book.value('snap.allotment', { ...HOUSEHOLD, ...facts }, day);
 
-test('SNAP in Hawaii, fiscal year 2027: no shelter cap is available, and the 48-State cap is never used', () => {
+test('SNAP in Hawaii uses the shelter cap in the signed USDA memo, and never the 48-State cap', () => {
   const hawaii = { jurisdiction_code: 'HI' };
-  assert.throws(() => book.value('snap.l27', hawaii, '2026-10-01'), { code: 'geo_lookup_miss', message: /^Figure not available: .*hawaii/u });
-  assert.throws(() => allotment(hawaii), /^RuleError: Figure not available/u);
-  assert.throws(
-    () => service.evaluateRule({ id: 'snap.allotment', on: '2026-12-01', facts: { ...HOUSEHOLD, ...hawaii } }),
-    { status: 422, code: 'rule_refused', message: /^Figure not available/u },
-  );
-  assert.equal(book.value('snap.shelter-cap.published', hawaii, '2026-10-01'), false);
-  // The day before, last year's cap answers.
   assert.equal(book.value('snap.l27', hawaii, '2026-09-30'), 100300);
-  // No cap is needed with an elderly or disabled member, or with no excess shelter cost.
+  assert.equal(book.value('snap.l27', hawaii, '2026-10-01'), 103600);
+  assert.equal(allotment(hawaii), 122900);
+  // No cap applies with an elderly or disabled member.
   assert.equal(allotment({ ...hawaii, ed: true }), 126400);
-  assert.equal(allotment({ ...hawaii, rent: 10000 }), 91800);
 });
 
 test('SNAP asks where the household lives, and refuses a place with no SNAP amounts', () => {
   assert.deepEqual(book.missingFacts('snap.allotment', { ...HOUSEHOLD, jurisdiction_code: 'PA' }, '2026-12-01'), []);
   assert.deepEqual(book.missingFacts('snap.allotment', { ...HOUSEHOLD, jurisdiction_code: 'AK' }, '2026-12-01'), ['alaska_allotment_area']);
   assert.ok(book.missingFacts('snap.allotment', HOUSEHOLD, '2026-12-01').includes('jurisdiction_code'));
-  assert.throws(() => allotment({ jurisdiction_code: 'PR' }), { code: 'geo_lookup_miss' });
+  assert.throws(() => allotment({ jurisdiction_code: 'PR' }), { code: 'geo_lookup_miss', message: /^Figure not available: .*PR/u });
+  assert.throws(
+    () => service.evaluateRule({ id: 'snap.allotment', on: '2026-12-01', facts: { ...HOUSEHOLD, jurisdiction_code: 'PR' } }),
+    { status: 422, code: 'rule_refused', message: /^Figure not available/u },
+  );
   assert.throws(() => allotment({ jurisdiction_code: 'AK', alaska_allotment_area: 'rural' }), { code: 'geo_lookup_miss' });
 });
 

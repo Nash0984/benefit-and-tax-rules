@@ -149,6 +149,27 @@
         "initial": false
       },
       "expect": 80800
+    },
+    {
+      "name": "Hawaii, 3 people, no elderly member, $2,000 income, $1,800 rent: the $1,036 cap applies",
+      "on": "2026-12-01",
+      "facts": {
+        "hh": 3,
+        "earned": 200000,
+        "unearned": 0,
+        "cat": false,
+        "ed": false,
+        "depcare": 0,
+        "child": 0,
+        "medical": 0,
+        "rent": 180000,
+        "util": 0,
+        "homeless": false,
+        "homeless_actual": false,
+        "jurisdiction_code": "HI",
+        "initial": false
+      },
+      "expect": 122900
     }
   ],
   "origin": [

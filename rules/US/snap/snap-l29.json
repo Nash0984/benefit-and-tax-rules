@@ -15,10 +15,6 @@
     {
       "fact": "ed",
       "unit": "bool"
-    },
-    {
-      "fact": "jurisdiction_code",
-      "unit": "code"
     }
   ],
   "versions": [
@@ -32,21 +28,7 @@
           "op": "if",
           "args": [
             {
-              "op": "or",
-              "args": [
-                {
-                  "fact": "ed"
-                },
-                {
-                  "op": "le",
-                  "args": [
-                    {
-                      "ref": "snap.l26"
-                    },
-                    0
-                  ]
-                }
-              ]
+              "fact": "ed"
             },
             {
               "ref": "snap.l26"
@@ -90,14 +72,13 @@
         "verified_at": "2026-10-12"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "A household with no excess shelter cost does not need the shelter cap, so it now gets an answer where no cap figure is available. No amount changes."
+        "by": "Claude, primary-text read 2026-12-12, for Graham O'Neill",
+        "at": "2026-12-12",
+        "reason": "Start moved from 2000-01-01, a placeholder from the qc_platform import, to 2025-10-01, the first day this repository holds every yearly FNS figure the logic reads. The law behind this test is older; earlier fiscal years can be added once their FNS figures are stored."
       },
       "title": "Line 29: shelter deduction allowed"
     }
   ],
-  "tests": [],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

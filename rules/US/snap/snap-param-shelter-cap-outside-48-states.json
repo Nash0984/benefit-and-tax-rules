@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "snap.param.shelter-cap-outside-48-states",
   "title": "SNAP maximum shelter deduction, outside the 48 States and DC",
-  "statement": "Highest monthly shelter deduction for a household with no elderly or disabled member in Alaska, Guam, Hawaii and the U.S. Virgin Islands, in cents. Hawaii has no figure for fiscal year 2027, because USDA has published two different ones.",
+  "statement": "Highest monthly shelter deduction for a household with no elderly or disabled member in Alaska, Guam, Hawaii and the U.S. Virgin Islands, in cents.",
   "program": "snap",
   "agency": "USDA Food and Nutrition Service",
   "jurisdiction": "US",
@@ -55,18 +55,10 @@
       "value": {
         "alaska": 122900,
         "guam": 90300,
+        "hawaii": 103600,
         "virgin-islands": 60600
       },
       "legal_basis": [
-        {
-          "citation": "FNA SNAP COLA page, FY 2027",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/allotment/cola",
-          "locator": "Deductions, Table 3",
-          "quote": "48 States and District of Columbia Alaska Guam Hawaii Virgin Islands $769 $1,229 $903 $1,306 $606",
-          "quote_sha256": "92421b56c18710e389843193c09b771dbb4a5e4ba05c5c8be4d4ab9eaac77750",
-          "retrieved_at": "2026-12-25"
-        },
         {
           "citation": "FNA memorandum, SNAP Fiscal Year 2027 Cost-of-Living Adjustments (August 21, 2026), as posted by the Alaska Department of Health",
           "role": "sets",
@@ -74,6 +66,23 @@
           "locator": "Maximum Excess Shelter Deductions",
           "quote": "Alaska $1,229 Hawaii $1,036 Guam $903 Virgin Islands $606",
           "quote_sha256": "b142270368e05d81e49c2ea41791f21c1207735007fa8ce4b558e7171bfd6ecf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "7 U.S.C. 2014(e)(6)(B)(vi)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/uscode/text/7/2014",
+          "quote": "for fiscal year 2002 and each subsequent fiscal year, the applicable amount during the preceding fiscal year, as adjusted to reflect changes for the 12-month period ending the preceding November 30 in the Consumer Price Index for All Urban Consumers published by the Bureau of Labor Statistics of the Department of Labor.",
+          "quote_sha256": "797e3d7edc44865781439a7ba784cf62d472cb07cd188595db4ccc6598868e1e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FNA SNAP COLA page, FY 2027",
+          "role": "explains",
+          "url": "https://www.fna.usda.gov/snap/allotment/cola",
+          "locator": "Deductions, Table 3",
+          "quote": "48 States and District of Columbia Alaska Guam Hawaii Virgin Islands $769 $1,229 $903 $1,306 $606",
+          "quote_sha256": "92421b56c18710e389843193c09b771dbb4a5e4ba05c5c8be4d4ab9eaac77750",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -87,7 +96,7 @@
         "reason": "First version. The shared rules held only the 48 States and DC."
       },
       "title": "SNAP maximum shelter deduction, outside the 48 States and DC",
-      "notes": "Fiscal year 2027. Hawaii is left out on purpose: the USDA page and table print $1,306 and the signed USDA memo prints $1,036. Last year's cap was $1,003, and every other area rose about 3.4 percent, which fits $1,036. Add Hawaii once USDA prints one figure."
+      "notes": "Fiscal year 2027. USDA has printed two caps for Hawaii: $1,036 in the signed memo of August 21, 2026, and $1,306 on its web page and table. This rule uses $1,036. The law raises last year's cap in every area by the same price index. Last year's Hawaii cap was $1,003, so $1,036 is a 3.3 percent rise, and the other four areas rose 3.4 percent. $1,306 would be a 30 percent rise. Every other figure on the two lists is the same. Check again if USDA corrects either one."
     }
   ],
   "origin": [

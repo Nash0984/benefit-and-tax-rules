@@ -81,7 +81,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Uses the amounts for Alaska, Hawaii, Guam and the U.S. Virgin Islands when the household lives there. The 48-State figures are unchanged. Hawaii has no fiscal year 2027 figure, so the rule gives none."
+        "reason": "Uses the amounts for Alaska, Hawaii, Guam and the U.S. Virgin Islands when the household lives there. The 48-State figures are unchanged."
       },
       "title": "Line 27: shelter cap"
     }
@@ -126,6 +126,14 @@
         "jurisdiction_code": "HI"
       },
       "expect": 100300
+    },
+    {
+      "name": "Hawaii, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "HI"
+      },
+      "expect": 103600
     }
   ],
   "origin": [
