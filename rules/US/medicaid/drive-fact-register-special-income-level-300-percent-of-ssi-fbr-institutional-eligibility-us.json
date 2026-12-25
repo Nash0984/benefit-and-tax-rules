@@ -73,6 +73,14 @@
       "notes": "3 times the $1,029 SSI rate. It is the most a jurisdiction may use."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "$3,087 per month in 2027; $2,982 per month in 2026"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

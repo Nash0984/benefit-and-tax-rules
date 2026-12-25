@@ -156,6 +156,14 @@
       "notes": "Announced amount. DHS says funding is subject to confirmation, and its 2027 schedule memo was not posted by December 25, 2026. The DHS report misprints the start date as January 1, 2026. Workbook source file: federalBenefitTables.ts. Draft: the source says the 2027 funding still needs confirmation, and the agency has not posted its 2027 schedule."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 61200
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

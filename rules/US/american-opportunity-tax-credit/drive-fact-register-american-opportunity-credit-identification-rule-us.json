@@ -81,6 +81,14 @@
       "notes": "The law also needs the filer's own Social Security number. No end date because the law has none."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Student SSN and institution EIN required"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

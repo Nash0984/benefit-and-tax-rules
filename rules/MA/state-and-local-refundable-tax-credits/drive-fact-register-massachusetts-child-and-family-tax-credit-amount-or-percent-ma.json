@@ -106,6 +106,14 @@
       "notes": "The statute subsection is 6(x), read on December 25, 2026."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "$440 per eligible dependent"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

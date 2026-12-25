@@ -99,6 +99,14 @@
       "notes": "The credit falls by $16.50 for every $1,000 of federal adjusted gross income over $110,000 (joint), $75,000 (single, head of household) or $55,000 (married filing separate)."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "$1,000 per child under 4; $500 per child 4-16"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

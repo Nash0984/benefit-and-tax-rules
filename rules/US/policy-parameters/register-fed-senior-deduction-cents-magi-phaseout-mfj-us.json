@@ -109,6 +109,14 @@
       "notes": "Temporary law: the last tax year is 2028."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 15000000
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

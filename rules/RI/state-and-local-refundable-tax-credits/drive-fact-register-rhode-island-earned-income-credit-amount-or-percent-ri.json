@@ -98,6 +98,14 @@
       "notes": "The 2026 budget law adds a child tax credit of $330 a child and a tax on high incomes from tax year 2027. It does not change this percent."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "16% of federal EITC"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

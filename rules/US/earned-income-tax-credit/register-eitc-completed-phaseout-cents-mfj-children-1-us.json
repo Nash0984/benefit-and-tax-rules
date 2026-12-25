@@ -101,6 +101,14 @@
       "notes": "Tax year 2027. The table columns are one, two, three or more, and no qualifying children."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 6078700
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

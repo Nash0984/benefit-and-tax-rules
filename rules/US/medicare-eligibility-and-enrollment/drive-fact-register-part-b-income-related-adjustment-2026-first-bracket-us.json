@@ -72,6 +72,14 @@
       "notes": "The Federal Register notice (FR Doc. 2026-23601) prints this table as a picture, so the quote is from the CMS fact sheet. The id keeps \"2026\" because ids never change; the version date says which year it covers."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Individual MAGI above $112,000, joint above $224,000: total premium $293.10; top bracket $711.80 at $500,000 individual or $750,000 joint"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

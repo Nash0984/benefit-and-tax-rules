@@ -106,6 +106,14 @@
       "notes": "The law caps the percent at 20 and uses the federal credit as it stood on January 1, 2021. The credit is not refundable."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "20% of federal EITC"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

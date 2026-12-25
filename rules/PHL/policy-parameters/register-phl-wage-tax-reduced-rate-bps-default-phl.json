@@ -114,6 +114,14 @@
       "notes": "The rule sits in section 19-1508. The section 19-1504 cited before covers collection at source. For low income residents the code sets the City part at zero, and the 1.5 percent they pay is the separate Pennsylvania Intergovernmental Cooperation Authority tax of chapter 19-2800."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 1.5
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

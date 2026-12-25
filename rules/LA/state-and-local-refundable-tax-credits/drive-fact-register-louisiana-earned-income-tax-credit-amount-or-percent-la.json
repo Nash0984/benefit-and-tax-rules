@@ -98,6 +98,14 @@
       "title": "Louisiana Earned Income Tax Credit: amount or percent"
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "5% of federal EITC (through TY2030; 3.5% after)"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -16,7 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-13"
       },
       "status": "active",
       "value": "1: $15,960; 2: $21,640; 3: $27,320; 4: $33,000; 5: $38,680; 6: $44,360; 7: $50,040; 8: $55,720; add $5,680 per additional person",
@@ -54,7 +54,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The notice gives a first day and no last day. The 2026 guideline stays in use until HHS publishes the next one, usually in the middle of January."
+        "reason": "The notice says the 2026 guidelines apply from January 13, 2026, not January 1. They stay in use until HHS publishes the next ones."
       },
       "title": "HHS poverty guideline 2026, 48 contiguous states and DC, persons 1 to 8",
       "notes": "When the 2027 guidelines are published, end this version the day before they take effect and add the new figure. Effective January 13, 2026. Marketplace credits for 2027 use the 2026 guidelines. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Annual Update of the HHS Poverty Guidelines (FR Doc. 2026-00755, January 15, 2026)."

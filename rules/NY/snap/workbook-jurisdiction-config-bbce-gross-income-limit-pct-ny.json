@@ -15,9 +15,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2009-03-25"
+        "from": "2009-03-25",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200,
       "legal_basis": [
         {
@@ -52,10 +53,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on March 25, 2009. The start moves from October 1, 2025."
+        "reason": "One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
       },
       "title": "NY SNAP bbce gross income limit pct",
-      "notes": "The value was checked again on 2026-12-25 and is right. 200 percent applies with an elderly or disabled member or dependent care costs. 150 percent applies to other households with earned income, and 130 percent to the rest. Workbook source file: seedTier2Jurisdictions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without."
+      "notes": "The value was checked again on 2026-12-25 and is right. 200 percent applies with an elderly or disabled member or dependent care costs. 150 percent applies to other households with earned income, and 130 percent to the rest. Workbook source file: seedTier2Jurisdictions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without. Retired 2026-12-25: One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
     }
   ],
   "origin": [

@@ -90,6 +90,14 @@
       "notes": "No end date because the law has none. Congress could still change it, so check again if a new law passes."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "In force: household income must be 100 to 400 percent of FPL; the enhanced credits expired after December 31, 2025"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

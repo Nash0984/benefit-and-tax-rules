@@ -100,6 +100,14 @@
       "notes": "No end date because the law has none, and there is no inflation adjustment."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "$7,500 ($3,750 separate return)"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

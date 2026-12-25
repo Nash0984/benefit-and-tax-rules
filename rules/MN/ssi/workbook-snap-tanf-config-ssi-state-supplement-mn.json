@@ -111,6 +111,14 @@
       "notes": "The federal rate rises $35, from $994 to $1,029. The standard rises $35 too, from $1,055 to $1,090. $1,090 minus $1,029, plus the $20 general exclusion, is $81. The agency had not posted the 2027 standard on December 25, 2026."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 8100
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

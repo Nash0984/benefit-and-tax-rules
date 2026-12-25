@@ -106,6 +106,14 @@
       "title": "District of Columbia Earned Income Tax Credit: amount or percent"
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "85% of federal EITC with qualifying child (100% after tax year 2028)"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

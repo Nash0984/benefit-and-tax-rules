@@ -107,6 +107,14 @@
       "notes": "The Department of Revenue had not published the dollar amounts for tax year 2026 or 2027 on December 25, 2026. The amounts for tax year 2025 are $335 / $660 / $995 / $1,330. The governor proposed in December 2026 to cut the tax year 2027 amounts in half; that is not law."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Base amounts in the law of $300 / $600 / $900 / $1,200 for 0 / 1 / 2 / 3+ children, raised for inflation each year"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

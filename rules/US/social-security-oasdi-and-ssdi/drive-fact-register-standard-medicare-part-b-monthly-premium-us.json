@@ -101,6 +101,14 @@
       "notes": "People with higher incomes pay more."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 20940
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

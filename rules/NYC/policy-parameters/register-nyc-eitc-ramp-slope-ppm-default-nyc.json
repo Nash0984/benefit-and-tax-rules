@@ -114,6 +114,14 @@
       "notes": "The form takes 0.00002 (0.002 percent) for each dollar over the band start, so the rate falls 5 points across $2,500. The law starts these percents with tax year 2022 and sets no end year or inflation change."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 0.002
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

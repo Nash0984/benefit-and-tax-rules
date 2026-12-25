@@ -81,6 +81,14 @@
       "notes": "Individual rate for months in 2027. The January 2027 payment is paid on December 31, 2026. The couple rate is $1,544."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 102900
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -15,9 +15,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2009-03-25"
+        "from": "2009-03-25",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200,
       "legal_basis": [
         {
@@ -53,10 +54,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on March 25, 2009. The start moves from October 1, 2025."
+        "reason": "One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
       },
       "title": "New York SNAP gross income limit, percent of poverty, for a household with dependent care costs or an older or disabled member",
-      "notes": "notes: New York uses Broad-Based Cat-El with a three-tier gross income test (18 NYCRR Sec. 387.14; OTDA 16-ADM-06): Tier A 200% FPL (elderly/disabled/dependent child), Tier B 150% FPL (earned income, no Tier A markers), Tier C 130% FPL (all other). bbce_gross_limit_pct stores the highest-tier primary threshold (200%). Resource test waived for all tiers. NY SUA varies by county: Rest-of-NY HC=$877, Nassau/Suffolk HC=$988, NYC HC=$1062 (see NYC row). SUA/HC/Phone updated to FY2026 rest-of-NY tier (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without."
+      "notes": "notes: New York uses Broad-Based Cat-El with a three-tier gross income test (18 NYCRR Sec. 387.14; OTDA 16-ADM-06): Tier A 200% FPL (elderly/disabled/dependent child), Tier B 150% FPL (earned income, no Tier A markers), Tier C 130% FPL (all other). bbce_gross_limit_pct stores the highest-tier primary threshold (200%). Resource test waived for all tiers. NY SUA varies by county: Rest-of-NY HC=$877, Nassau/Suffolk HC=$988, NYC HC=$1062 (see NYC row). SUA/HC/Phone updated to FY2026 rest-of-NY tier (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without. Retired 2026-12-25: One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
     }
   ],
   "origin": [

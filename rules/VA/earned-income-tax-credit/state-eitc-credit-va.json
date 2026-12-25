@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "state-eitc.credit.va",
   "title": "Virginia earned income credit, tax years 2026 to 2029",
-  "statement": "The Virginia refundable earned income credit for tax year 2026, in cents: 20 percent of the federal credit (refundable, tax years 2025 and 2026). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Virginia's 20 percent refundable credit ends with tax year 2026; from 2027 the statute read here leaves the 20 percent nonrefundable credit and the $300-a-person low-income credit.",
+  "statement": "The Virginia refundable earned income credit in cents: 20 percent of the federal credit (refundable, tax years 2025 to 2029). It is refundable. `federal_eitc` is the federal earned income credit for the same tax year, in cents; the rule rounds to the cent and does not apply the State's rounding to whole dollars, part-year rules or limits to tax owed. Virginia's 20 percent refundable credit ends with tax year 2026; from 2027 the statute read here leaves the 20 percent nonrefundable credit and the $300-a-person low-income credit.",
   "program": "earned-income-tax-credit",
   "agency": "Virginia Department of Taxation",
   "jurisdiction": "VA",

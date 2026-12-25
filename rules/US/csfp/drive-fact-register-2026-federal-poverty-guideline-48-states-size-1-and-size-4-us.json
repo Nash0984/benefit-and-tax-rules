@@ -16,7 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-13"
       },
       "status": "active",
       "value": "$15,960 and $33,000 (Alaska $19,950 and $41,250; Hawaii $18,360 and $37,950)",
@@ -54,7 +54,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The notice gives a first day and no last day. The 2026 guideline stays in use until HHS publishes the next one, usually in the middle of January. The citation now names the notice the link opens; it named a different notice."
+        "reason": "The notice says the 2026 guidelines apply from January 13, 2026, not January 1. They stay in use until HHS publishes the next ones."
       },
       "title": "2026 Federal poverty guideline, 48 States, size 1 and size 4",
       "notes": "When the 2027 guidelines are published, end this version the day before they take effect and add the new figure. Base for CSFP 150% and TEFAP 185-300% limits; the 150% and 300% dollar tables were not read from an FNS memo. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: Child Nutrition Programs: Income Eligibility Guidelines (2026-27)."

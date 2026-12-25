@@ -5,7 +5,7 @@
     "fr_us_eitc_federal_eligible_gate"
   ],
   "title": "EITC Federal Eligible Determination Gate (26 U.S.C. § 32)",
-  "statement": "A taxpayer is eligible for the federal EITC when they have positive earned income, AGI within the phaseout limit (at or below it through tax year 2026, below it from tax year 2027), a valid SSN, and investment income within the statutory limit.",
+  "statement": "A taxpayer is eligible for the federal EITC when they have positive earned income, AGI below the completed phaseout amount, a valid SSN, and investment income within the statutory limit.",
   "program": "earned-income-tax-credit",
   "jurisdiction": "US",
   "kind": "gate",
@@ -55,7 +55,7 @@
               ]
             },
             {
-              "op": "le",
+              "op": "lt",
               "args": [
                 {
                   "fact": "adjusted_gross_income"
@@ -131,7 +131,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The start, January 1, 2025, matches the first year of the investment limit rule it reads, and that rule ends December 31, 2026. The tests it holds are right. It leaves out other tests in the law: age 25 to 64 for a filer without a child, the rule for married people who file separately, and using earned income when it is higher than adjusted gross income. The 2027 investment limit is $12,600 (Rev. Proc. 2026-35); register.eitc-investment-cap-cents.default.us needs that version before this rule can run past 2026."
+        "reason": "Income at exactly the completed phaseout amount gets no credit (Rev. Proc. 2025-32, section 4.06(1): \"at or above which no credit is allowed\")."
       },
       "notes": "Source assertion used a fixed $11,600 investment limit and an October 2025 start. IRS tables instead specify $11,950 for TY2025 and $12,200 for TY2026. Other eligibility conditions in this imported gate remain under review; these passing component tests do not verify a complete EITC determination. Holds the earned income, income limit, Social Security number and investment income tests for tax years 2025 and 2026; it is not the whole eligibility test."
     },
@@ -317,6 +317,18 @@
         "eitc_agi_phaseout_cents": 6051900,
         "has_valid_ssn": true,
         "investment_income": 1260001
+      },
+      "expect": false
+    },
+    {
+      "name": "2026: income exactly at the completed phaseout amount gets no credit",
+      "on": "2026-12-25",
+      "facts": {
+        "earned_income": 2500000,
+        "adjusted_gross_income": 5862900,
+        "eitc_agi_phaseout_cents": 5862900,
+        "has_valid_ssn": true,
+        "investment_income": 0
       },
       "expect": false
     }

@@ -467,6 +467,134 @@
       "notes": "Tax year 2027. Montgomery sets one set of brackets for all filers, so both filing groups hold the same figures. The Comptroller had not posted its 2027 withholding guide on December 25, 2026."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": {
+        "ALLEGANY": 3.2,
+        "ANNE_ARUNDEL": {
+          "single_separate_or_dependent": [
+            {
+              "upTo": 5000000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 40000000,
+              "rate": 2.94
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ],
+          "joint_head_or_surviving_spouse": [
+            {
+              "upTo": 7500000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 48000000,
+              "rate": 2.94
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ]
+        },
+        "BALTIMORE_CITY": 3.2,
+        "BALTIMORE_COUNTY": 3.2,
+        "CALVERT": 3.2,
+        "CAROLINE": 3.2,
+        "CARROLL": 3.03,
+        "CECIL": 2.72,
+        "CHARLES": 3.03,
+        "DORCHESTER": 3.3,
+        "FREDERICK": {
+          "single_separate_or_dependent": [
+            {
+              "upTo": 2500000,
+              "rate": 2.25
+            },
+            {
+              "upTo": 5000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 15000000,
+              "rate": 2.96
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ],
+          "joint_head_or_surviving_spouse": [
+            {
+              "upTo": 2500000,
+              "rate": 2.25
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 2.96
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ]
+        },
+        "GARRETT": 2.65,
+        "HARFORD": 3.06,
+        "HOWARD": 3.2,
+        "KENT": 3.3,
+        "MONTGOMERY": {
+          "single_separate_or_dependent": [
+            {
+              "upTo": 5000000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 15000000,
+              "rate": 3.0
+            },
+            {
+              "upTo": null,
+              "rate": 3.3
+            }
+          ],
+          "joint_head_or_surviving_spouse": [
+            {
+              "upTo": 5000000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 15000000,
+              "rate": 3.0
+            },
+            {
+              "upTo": null,
+              "rate": 3.3
+            }
+          ]
+        },
+        "PRINCE_GEORGES": 3.2,
+        "QUEEN_ANNES": 3.2,
+        "ST_MARYS": 3.2,
+        "SOMERSET": 3.2,
+        "TALBOT": 2.4,
+        "WASHINGTON": 2.95,
+        "WICOMICO": 3.2,
+        "WORCESTER": 2.25
+      }
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/JAWNmono1",

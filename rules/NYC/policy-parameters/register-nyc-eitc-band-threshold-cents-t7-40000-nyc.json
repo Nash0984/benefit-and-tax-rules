@@ -106,6 +106,14 @@
       "notes": "The law starts these percents with tax year 2022 and sets no end year or inflation change."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 4000000
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

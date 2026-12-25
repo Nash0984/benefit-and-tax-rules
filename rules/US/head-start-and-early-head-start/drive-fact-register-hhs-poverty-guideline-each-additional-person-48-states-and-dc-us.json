@@ -16,7 +16,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-01-01"
+        "from": "2026-01-13"
       },
       "status": "active",
       "value": 568000,
@@ -54,7 +54,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The notice gives a first day and no last day. The 2026 guideline stays in use until HHS publishes the next one, usually in the middle of January."
+        "reason": "The notice says the 2026 guidelines apply from January 13, 2026, not January 1. They stay in use until HHS publishes the next ones."
       },
       "title": "HHS poverty guideline, each additional person (48 states and DC)",
       "notes": "When the 2027 guidelines are published, end this version the day before they take effect and add the new figure. Family of eight is $55,720. Kind of fact in the source: federal_baseline (applies nationally unless a state exercises an option to modify it). Source document: 91 FR 1797 (HHS Poverty Guidelines 2026)."

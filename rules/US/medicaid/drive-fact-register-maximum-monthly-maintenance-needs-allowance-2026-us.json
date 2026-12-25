@@ -73,6 +73,14 @@
       "notes": "The id keeps \"2026\" because ids never change; the version date says which year it covers."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 421800
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

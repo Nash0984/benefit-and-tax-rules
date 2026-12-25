@@ -97,6 +97,14 @@
       "title": "NM state_eitc_match_bps (default)"
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 25
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

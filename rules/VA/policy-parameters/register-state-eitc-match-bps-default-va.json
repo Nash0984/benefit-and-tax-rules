@@ -107,6 +107,14 @@
       "notes": "Virginia also has a credit of 20 percent that is not refundable and has no end date (58.1-339.8(B)(2)). A filer claims one or the other."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 20
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

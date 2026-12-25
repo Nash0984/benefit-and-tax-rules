@@ -73,6 +73,14 @@
       "notes": "The id keeps \"2026\" because ids never change; the version date says which year it covers. The limits change again in 2028 under Public Law 119-21, section 71108."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "Minimum $780,000; maximum $1,172,000 (each jurisdiction sets its limit between the two)"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

@@ -81,6 +81,14 @@
       "notes": "90 percent of the 6 percent tax is 5.4 percent. The credit is smaller in a jurisdiction that owes the federal government for unemployment advances (3302(c)(2)). No end date because the law has none."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "5.4 percent (net federal rate 0.6 percent)"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

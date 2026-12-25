@@ -105,6 +105,14 @@
       "title": "Connecticut Earned Income Tax Credit: amount or percent"
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "40% of federal EITC plus $250 for filers with a qualifying child"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

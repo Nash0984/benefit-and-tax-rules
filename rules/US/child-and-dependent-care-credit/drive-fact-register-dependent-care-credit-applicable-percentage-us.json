@@ -109,6 +109,14 @@
       "notes": "The credit stays nonrefundable. No end date because the law has none."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "50% falling to 35% ($15,000 AGI), then to 20% ($75,000 AGI; $150,000 joint)"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

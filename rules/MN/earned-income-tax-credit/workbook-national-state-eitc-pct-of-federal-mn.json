@@ -118,6 +118,14 @@
       "notes": "Tax year 2027. The law sets 4 percent of the first $8,750 in 2023 dollars, and the agency table gives $10,010 for 2027. 4 percent of $10,010 is $400.40. A filer with older children gets $1,060, $2,400 or $2,860 more for one, two, or three or more."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": "4% of the first $10,010 of earned income, up to $400 (plus set amounts for older children); not a percent of the federal credit"
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

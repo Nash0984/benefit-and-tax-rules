@@ -101,6 +101,14 @@
       "notes": "Covers returns prepared at VITA and TCE sites in calendar year 2027. The guide for tax year 2027 returns comes out in the fall of 2027, so check it then."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 5000000
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

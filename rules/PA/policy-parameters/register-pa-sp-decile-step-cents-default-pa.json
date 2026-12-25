@@ -106,6 +106,14 @@
       "notes": "The copy of the law read is dated May 8, 2025. The agency's current tables use the same amounts for tax years 2004 and later."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 25000
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

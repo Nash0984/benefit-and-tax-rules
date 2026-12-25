@@ -98,6 +98,14 @@
       "notes": "Tax year 2027."
     }
   ],
+  "tests": [
+    {
+      "name": "In force on 2027-01-05",
+      "on": "2027-01-05",
+      "facts": {},
+      "expect": 1260000
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

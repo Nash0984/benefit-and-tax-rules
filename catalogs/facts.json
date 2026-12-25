@@ -1629,7 +1629,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 35
+      "ruleCount": 36
     },
     {
       "id": "earned_income_credit_claimed",
@@ -10732,7 +10732,7 @@
       "programs": [
         "ssi"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "unsupported_pathway_criteria_present",
