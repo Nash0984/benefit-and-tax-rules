@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1570,
+  "count": 1571,
   "facts": [
     {
       "id": "a_allot",
@@ -247,7 +247,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 114
+      "ruleCount": 118
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -2038,7 +2038,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 378
+      "ruleCount": 380
     },
     {
       "id": "federally_funded",
@@ -2277,7 +2277,7 @@
         "medicaid",
         "snap"
       ],
-      "ruleCount": 12
+      "ruleCount": 11
     },
     {
       "id": "fpl_205_percent",
@@ -2312,28 +2312,12 @@
       "ruleCount": 2
     },
     {
-      "id": "fpl_217_percent",
-      "unit": "cents",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "fpl_240_percent",
-      "unit": "cents",
-      "programs": [
-        "medicaid"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fpl_250_percent",
       "unit": "cents",
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 2
     },
     {
       "id": "fpl_266_percent",
@@ -2349,7 +2333,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 3
+      "ruleCount": 2
     },
     {
       "id": "fpl_319_percent",
@@ -3508,6 +3492,30 @@
       "ruleCount": 1
     },
     {
+      "id": "income_from_electronic_data",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "income_reported_by_individual",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "income_standard_amount",
+      "unit": "cents",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "income_standard_percent_fpl",
       "unit": "percent",
       "programs": [
@@ -3877,7 +3885,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 7
     },
     {
       "id": "jet_participation",
@@ -5154,7 +5162,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 4
     },
     {
       "id": "magi_income",
@@ -10499,9 +10507,10 @@
       "id": "two_parent_family",
       "unit": "bool",
       "programs": [
+        "medicaid",
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "txBudgetaryNeeds",
