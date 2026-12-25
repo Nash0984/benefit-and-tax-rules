@@ -52,7 +52,7 @@ fi
 temporary_directory="$(mktemp -d "${TMPDIR:-/tmp}/rules-release.XXXXXX")"
 trap 'rm -rf "$temporary_directory"' EXIT
 
-export EXPECTED_COMMIT="$WORKERS_CI_COMMIT_SHA"
+channel_commit_file="$temporary_directory/channel-commit.txt"
 manifest_file="$temporary_directory/release-manifest.txt"
 remote_manifest_file="$temporary_directory/remote-manifest.txt"
 dashboard_file="$temporary_directory/dashboard.html"
@@ -61,7 +61,14 @@ index_file="$temporary_directory/index.json"
 node rule-publishing/publish-release-to-neon.js \
   --commit "$WORKERS_CI_COMMIT_SHA" \
   --channel staging \
-  --manifest-out "$manifest_file"
+  --manifest-out "$manifest_file" \
+  --channel-commit-out "$channel_commit_file"
+
+# A newer version published while this build was running keeps the staging channel, so that is the version to look for.
+# One published from here on may also take the channel before the check below reads it.
+EXPECTED_COMMIT="$(cat "$channel_commit_file")"
+PUBLISH_FINISHED_AT="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+export EXPECTED_COMMIT PUBLISH_FINISHED_AT
 
 npx --no-install wrangler deploy --config http-api-worker/wrangler.jsonc
 
@@ -81,7 +88,8 @@ for attempt in {1..10}; do
 import { readFileSync } from 'node:fs';
 
 const channel = JSON.parse(readFileSync(process.argv[2], 'utf8'));
-if (channel.commit !== process.env.EXPECTED_COMMIT || channel.channel !== 'staging') {
+const publishedSince = Date.parse(channel.publishedAt) >= Date.parse(process.env.PUBLISH_FINISHED_AT);
+if (channel.channel !== 'staging' || (channel.commit !== process.env.EXPECTED_COMMIT && !publishedSince)) {
   process.exit(1);
 }
 NODE
@@ -122,7 +130,7 @@ if (channel.channel !== 'production' || index.commit !== channel.commit) {
 }
 NODE
 
-echo "Published and verified staging commit $WORKERS_CI_COMMIT_SHA and its Neon manifest ($manifest_hash); production remains selected by its own pointer."
+echo "Published and verified commit $WORKERS_CI_COMMIT_SHA and its Neon manifest ($manifest_hash); staging holds $EXPECTED_COMMIT or a newer version; production remains selected by its own pointer."
 
 if [[ -n "${SITE_DEPLOY_HOOK_URL:-}" ]]; then
   if ! curl --fail --silent --show-error --max-time 30 \

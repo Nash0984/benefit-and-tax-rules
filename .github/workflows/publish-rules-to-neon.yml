@@ -1,7 +1,7 @@
 # Publishes the rules of each commit on main to the staging channel in Neon.
 # Secret: RULES_PUBLISHING_DATABASE_URL, the connection string of the insert-only login `rules_publishing_workflow`.
 # Add it under repository Settings, Secrets and variables, Actions, "New repository secret".
-# Publishing a commit already in Neon can still advance staging; it never moves production.
+# Publishing a commit already in Neon can still advance staging, but never back to an older commit; it never moves production.
 name: Publish rules to Neon
 
 on:

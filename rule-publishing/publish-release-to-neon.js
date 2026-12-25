@@ -2,16 +2,56 @@
 // Neon in the Cloudflare Workers Builds deploy command, a dedicated test database in the tests. It inserts
 // immutable release content and advances one channel in a transaction. Re-publishing an existing commit may move
 // that channel but never changes release data. The manifest and every stored rule record are checked in Postgres.
+// GitHub Actions and Cloudflare Workers Builds both publish each commit on main, and the slower one can finish an older
+// commit after the newer one is already on the channel. A channel therefore never moves back to an older release.
 //
-//   node rule-publishing/publish-release-to-neon.js --commit <40-character commit> [--channel staging|production] [--manifest-out <file>]
+//   node rule-publishing/publish-release-to-neon.js --commit <40-character commit> [--channel staging|production] [--manifest-out <file>] [--channel-commit-out <file>]
 //
 // The connection string is read from the environment only, never from the command line, so it stays out of logs.
+import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { ROOT } from '../rule-lookup/rule-library.js';
 import { buildRelease, sha256 } from './build-release.js';
 
 const CHUNK = 500;
 const CHANNELS = new Set(['staging', 'production']);
+
+/**
+ * Places `commit` before or after `other` in the git history of the checkout at `root`: 'older', 'newer' or 'unknown'.
+ * A complete checkout that does not hold `other` was made before `other` reached main, so a `commit` made before
+ * `otherPublishedAt` is the older one.
+ */
+export function orderInGitHistory(commit, other, otherPublishedAt, root = ROOT) {
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  const succeeds = (...args) => { try { git(...args); return true; } catch { return false; } };
+  const holds = (sha) => succeeds('cat-file', '-e', `${sha}^{commit}`);
+  if (!holds(commit)) return 'unknown';
+  if (holds(other)) {
+    if (succeeds('merge-base', '--is-ancestor', other, commit)) return 'newer';
+    return succeeds('merge-base', '--is-ancestor', commit, other) ? 'older' : 'unknown';
+  }
+  if (git('rev-parse', '--is-shallow-repository') !== 'false') return 'unknown';
+  return new Date(git('show', '--no-patch', '--format=%cI', commit)) < new Date(otherPublishedAt) ? 'older' : 'unknown';
+}
+
+/** The release a channel points to, with the time it was first published; undefined when the channel is empty. */
+async function currentRelease(client, channel) {
+  return (await client.query(
+    `SELECT c.release_commit AS commit, c.manifest_sha256, r.published_at
+     FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit WHERE c.channel = $1`,
+    [channel],
+  )).rows[0];
+}
+
+/** True when `commit` is an older version than `current`. Git history decides; without it, the first publish times do. */
+async function isOlderThan(client, commit, current, orderOf) {
+  if (!current || current.commit === commit) return false;
+  const order = orderOf(commit, current.commit, current.published_at);
+  if (order !== 'unknown') return order === 'older';
+  const published = (await client.query('SELECT published_at < $2 AS earlier FROM published.releases WHERE commit = $1', [commit, current.published_at])).rows[0];
+  return published?.earlier ?? false;
+}
 
 async function verifyStoredManifest(client, commit, expectedManifestSha256) {
   const { rows: [stored] } = await client.query(
@@ -71,8 +111,11 @@ async function seedLegacyProduction(client) {
   return true;
 }
 
-/** Inserts `release` and advances one named channel in the same transaction. */
-export async function publishRelease(client, release, { channel = 'staging' } = {}) {
+/**
+ * Inserts `release` and advances one named channel in the same transaction. A channel that already holds a newer
+ * release stays there; `channelCommit` in the result is the commit the channel holds afterward.
+ */
+export async function publishRelease(client, release, { channel = 'staging', orderOf = orderInGitHistory } = {}) {
   if (!CHANNELS.has(channel)) throw new Error('channel must be staging or production.');
   await client.query('BEGIN');
   try {
@@ -82,6 +125,9 @@ export async function publishRelease(client, release, { channel = 'staging' } = 
       throw new Error(`Release ${release.commit} is already published with another manifest. Published releases never change.`);
     }
     await seedLegacyProduction(client);
+    const current = await currentRelease(client, channel);
+    // Decided before the insert below, so that a release published for the first time has no publish time to compare.
+    const keepNewer = await isOlderThan(client, release.commit, current, orderOf);
 
     let newRecords = 0;
     if (!existing.rows.length) {
@@ -121,9 +167,9 @@ export async function publishRelease(client, release, { channel = 'staging' } = 
     if (channel === 'staging' && !hasProduction && !hasAnyChannel) {
       await setChannel(client, 'production', { commit: release.commit, manifestSha256: release.manifestSha256 }, 'bootstrap');
     }
-    const advanced = await setChannel(client, channel, { commit: release.commit, manifestSha256: release.manifestSha256 });
+    const advanced = !keepNewer && await setChannel(client, channel, { commit: release.commit, manifestSha256: release.manifestSha256 });
     await client.query('COMMIT');
-    return { commit: release.commit, manifestSha256: release.manifestSha256, channel, channelAdvanced: advanced, alreadyPublished: existing.rows.length > 0, newRecords };
+    return { commit: release.commit, manifestSha256: release.manifestSha256, channel, channelAdvanced: advanced, channelCommit: keepNewer ? current.commit : release.commit, alreadyPublished: existing.rows.length > 0, newRecords };
   } catch (error) {
     await client.query('ROLLBACK').catch(() => {});
     throw error;
@@ -131,7 +177,7 @@ export async function publishRelease(client, release, { channel = 'staging' } = 
 }
 
 /** Promotes only the current staging release after matching its immutable, database-recomputed manifest hash. */
-export async function promoteRelease(client, { commit, manifestSha256 }) {
+export async function promoteRelease(client, { commit, manifestSha256 }, { orderOf = orderInGitHistory } = {}) {
   if (!/^[0-9a-f]{40}$/u.test(commit ?? '')) throw new Error('Provide the full 40-character staging commit.');
   if (!/^[0-9a-f]{64}$/u.test(manifestSha256 ?? '')) throw new Error('Provide the expected 64-character manifest SHA-256.');
   await client.query('BEGIN');
@@ -144,6 +190,8 @@ export async function promoteRelease(client, { commit, manifestSha256 }) {
     if (!staged) throw new Error('The staging channel has no release to promote.');
     if (staged.release_commit !== commit) throw new Error(`Staging now points to ${staged.release_commit}; review that release before promoting it.`);
     if (staged.manifest_sha256 !== manifestSha256) throw new Error(`The supplied manifest SHA-256 does not match staging release ${commit}.`);
+    const live = await currentRelease(client, 'production');
+    if (await isOlderThan(client, commit, live, orderOf)) throw new Error(`Staging holds ${commit}, which is older than the live release ${live.commit}. Publish main again before promoting.`);
     const verified = await verifyStoredManifest(client, commit, manifestSha256);
     await client.query("SELECT set_config('published.promotion_event_type', 'promotion', true)");
     const changed = await setChannel(client, 'production', verified, 'promotion');
@@ -202,7 +250,10 @@ async function main() {
     await checkPublishedRelease(client, release);
     const out = value('--manifest-out');
     if (out) writeFileSync(out, release.manifest);
-    process.stdout.write(`${result.alreadyPublished ? 'Already published' : 'Published'} ${release.commit} to ${channel}${result.channelAdvanced ? '' : ' (channel unchanged)'}: ${release.counts.rules} rules, ${result.newRecords} new records, manifest SHA-256 ${release.manifestSha256}\n`);
+    const channelOut = value('--channel-commit-out');
+    if (channelOut) writeFileSync(channelOut, `${result.channelCommit}\n`);
+    const unchanged = result.channelCommit === release.commit ? ' (channel unchanged)' : ` (the channel stays on ${result.channelCommit}, a newer version)`;
+    process.stdout.write(`${result.alreadyPublished ? 'Already published' : 'Published'} ${release.commit} to ${channel}${result.channelAdvanced ? '' : unchanged}: ${release.counts.rules} rules, ${result.newRecords} new records, manifest SHA-256 ${release.manifestSha256}\n`);
   } finally {
     await client.end();
   }
