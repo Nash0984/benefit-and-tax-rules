@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1576,
+  "count": 1589,
   "facts": [
     {
       "id": "a_allot",
@@ -670,7 +670,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 2
+      "ruleCount": 15
     },
     {
       "id": "caring_child_under_6",
@@ -1465,6 +1465,14 @@
       "ruleCount": 2
     },
     {
+      "id": "declares_eligibility_for_refunded_portion",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "delay_is_state_fault",
       "unit": "bool",
       "programs": [
@@ -1622,6 +1630,14 @@
         "tax-credits"
       ],
       "ruleCount": 35
+    },
+    {
+      "id": "earned_income_credit_claimed",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "earned_income_deduction",
@@ -2032,7 +2048,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 381
+      "ruleCount": 382
     },
     {
       "id": "federally_funded",
@@ -2106,6 +2122,7 @@
         "american-opportunity-tax-credit",
         "child-tax-credit-and-credit-for-other-dependents",
         "earned-income-tax-credit",
+        "eitc-ctc-aotc-adoption-credit",
         "lifetime-learning-credit",
         "maryland-income-tax",
         "medicaid",
@@ -2115,7 +2132,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 22
+      "ruleCount": 23
     },
     {
       "id": "fip_closure",
@@ -6587,6 +6604,14 @@
       "ruleCount": 47
     },
     {
+      "id": "new_york_social_services_district",
+      "unit": "code",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "nhFamilyAssistCountableMonths",
       "unit": "months",
       "programs": [
@@ -6843,6 +6868,22 @@
       "unit": "count",
       "programs": [
         "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "other_nonrefundable_credits",
+      "unit": "cents",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "other_taxes_imposed_by_subtitle_a",
+      "unit": "cents",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },
@@ -7276,12 +7317,13 @@
       "id": "qualified_alien",
       "unit": "bool",
       "programs": [
+        "eitc-ctc-aotc-adoption-credit",
         "liheap",
         "medicaid",
         "snap",
         "ssi"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "qualified_alien_years",
@@ -7489,6 +7531,22 @@
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "refundable_adoption_credit",
+      "unit": "cents",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "refundable_american_opportunity_credit",
+      "unit": "cents",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },
@@ -7780,9 +7838,10 @@
       "id": "shelter_costs",
       "unit": "cents",
       "programs": [
-        "snap"
+        "snap",
+        "tanf"
       ],
-      "ruleCount": 6
+      "ruleCount": 10
     },
     {
       "id": "shelter_deduction",
@@ -8555,7 +8614,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "snap_student_ineligible",
@@ -8790,6 +8849,22 @@
       "unit": "bool",
       "programs": [
         "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "spouse_qualified_alien",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "spouse_us_citizen_or_national",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },
@@ -9319,12 +9394,20 @@
       "ruleCount": 2
     },
     {
+      "id": "tanf_both_parents_able_to_work",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "tanf_budget_group_size",
       "unit": "count",
       "programs": [
         "tanf"
       ],
-      "ruleCount": 5
+      "ruleCount": 54
     },
     {
       "id": "tanf_ca_income_eligible",
@@ -9468,7 +9551,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 3
+      "ruleCount": 16
     },
     {
       "id": "tanf_family_composition_eligible",
@@ -9695,6 +9778,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tanf_lower_housing_standard_applies",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 8
+    },
+    {
       "id": "tanf_ma_categorical_eligible",
       "unit": "bool",
       "programs": [
@@ -9804,7 +9895,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 6
+      "ruleCount": 29
     },
     {
       "id": "tanf_monthly_unearned_income",
@@ -9812,7 +9903,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 4
+      "ruleCount": 26
     },
     {
       "id": "tanf_months_in_window",
@@ -10553,7 +10644,7 @@
         "medicaid",
         "tanf"
       ],
-      "ruleCount": 2
+      "ruleCount": 10
     },
     {
       "id": "txBudgetaryNeeds",
@@ -10667,12 +10758,13 @@
       "unit": "bool",
       "programs": [
         "aca-premium-tax-credit",
+        "eitc-ctc-aotc-adoption-credit",
         "hud-public-housing",
         "liheap",
         "medicare",
         "title-iv-hea-student-aid"
       ],
-      "ruleCount": 5
+      "ruleCount": 6
     },
     {
       "id": "ut_fep_income_limit",
@@ -12093,6 +12185,14 @@
       "ruleCount": 1
     },
     {
+      "id": "vermont_chittenden_county",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "veteransPensionEnrolled",
       "unit": "bool",
       "programs": [
@@ -12115,6 +12215,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "virginia_tanf_group_iii_locality",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "visual_acuity",
