@@ -15,30 +15,71 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2008-10-01",
+        "to": "2026-10-31"
       },
       "status": "active",
       "value": 130,
       "legal_basis": [
         {
-          "citation": "Ohio Admin. Code Sec. 5101:4-2-07",
+          "citation": "Programs Conferring Categorical Eligibility for SNAP, final report to USDA Food and Nutrition Service (February 2014), contract AG-3198-K-13-0006",
           "role": "sets",
+          "url": "https://www.mathematica.org/-/media/publications/pdfs/nutrition/snap_categorical_eligibility.pdf",
+          "locator": "Appendix A, Ohio, Broad-Based Non-Cash Categorical Eligibility",
+          "quote": "Effective Date October 01, 2008 Eligibility Criteria Households with gross income less than or equal to 130 percent of the FPL. Households with an elderly or disabled member and with gross income less than or equal to 200 percent of the FPL.",
+          "quote_sha256": "a7727588d7eac80deec8393e49861c0fb77d9f9d34330bd08d8f794140cbe5c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "USDA FNA, Broad-Based Categorical Eligibility, States chart (November 2026)",
+          "role": "explains",
           "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130%",
-          "quote_sha256": "2e802a6e7894739b6d79b53cab1b32a526ceea3c25754e8e527b7b57c2601c08"
+          "locator": "States chart, row Ohio",
+          "quote": "|Ohio |All households are eligible (Ohio Benefit Bank info on approval notice) |No limit on assets |130% |",
+          "quote_sha256": "36b9bd18481a5a80cb42918c326afd44e79796402c86679f7e8a842ec9acb4ec",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "130 percent began on October 1, 2008 and ended on October 31, 2026. The Ohio rule in force since November 1, 2026 sets 200 percent, which this record did not show."
       },
       "title": "OH SNAP bbce gross income limit pct",
-      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. The source row gives no start date; this version starts October 1, 2025, the FY2026 start date the same workbook uses for its dated rows."
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Households with an older or disabled member had 200 percent."
+    },
+    {
+      "effective": {
+        "from": "2026-11-01"
+      },
+      "status": "active",
+      "value": 200,
+      "legal_basis": [
+        {
+          "citation": "Ohio Adm. Code 5101:4-2-02, effective November 1, 2026",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/assets/laws/administrative-code/authenticated/5101/4/2/5101$4-2-02_20261101.pdf",
+          "locator": "Effective line; (B)(1); (C)",
+          "quote": "Effective: November 1, 2026 ... An AG with gross income at or below two hundred per cent of the federal poverty level according to their AG size ... SNAP one hundred thirty per cent gross income limit",
+          "quote_sha256": "2b9fab41408a3e002b7bd95ff0aeff5847686e58dc2ca0a305d7bac539817c63",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "130 percent began on October 1, 2008 and ended on October 31, 2026. The Ohio rule in force since November 1, 2026 sets 200 percent, which this record did not show."
+      },
+      "title": "OH SNAP bbce gross income limit pct",
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. The USDA chart of November 18, 2026 still shows 130 percent; the Ohio rule in force sets 200 percent."
     }
   ],
   "origin": [

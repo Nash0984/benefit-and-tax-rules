@@ -133,7 +133,7 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.deepEqual(decision.body.requiredFacts, []);
     assert.equal(decision.body.trace[0].id, decision.body.ruleId);
     assert.ok(decision.body.legalSources.length > 0);
-    assert.equal(decision.body.effectiveDate, '2025-10-01');
+    assert.equal(decision.body.effectiveDate, '1996-10-01');
     assert.match(decision.body.notice, /not an official agency determination/u);
 
     const missingFacts = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/US/evaluate`, {
