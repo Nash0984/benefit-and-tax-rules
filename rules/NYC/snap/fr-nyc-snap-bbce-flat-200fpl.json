@@ -32,6 +32,10 @@
     {
       "fact": "hh_has_earned_income",
       "unit": "bool"
+    },
+    {
+      "fact": "sanctioned_or_disqualified_member",
+      "unit": "bool"
     }
   ],
   "versions": [
@@ -60,18 +64,31 @@
                   "op": "if",
                   "args": [
                     {
-                      "op": "or",
+                      "op": "and",
                       "args": [
                         {
-                          "fact": "elderly_or_disabled"
-                        },
-                        {
-                          "op": "gt",
+                          "op": "not",
                           "args": [
                             {
-                              "fact": "dependent_care_costs"
+                              "fact": "sanctioned_or_disqualified_member"
+                            }
+                          ]
+                        },
+                        {
+                          "op": "or",
+                          "args": [
+                            {
+                              "fact": "elderly_or_disabled"
                             },
-                            0
+                            {
+                              "op": "gt",
+                              "args": [
+                                {
+                                  "fact": "dependent_care_costs"
+                                },
+                                0
+                              ]
+                            }
                           ]
                         }
                       ]
@@ -81,7 +98,20 @@
                       "op": "if",
                       "args": [
                         {
-                          "fact": "hh_has_earned_income"
+                          "op": "and",
+                          "args": [
+                            {
+                              "op": "not",
+                              "args": [
+                                {
+                                  "fact": "sanctioned_or_disqualified_member"
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "hh_has_earned_income"
+                            }
+                          ]
                         },
                         150,
                         130
@@ -105,19 +135,26 @@
           "quote": "SNAP households with earned income that do not contain a household member that is sanctioned or disqualified for an IPV, failure to comply with work rules or voluntary job quit, that do not contain an aged or disabled member, and that do not pay out-of-pocket dependent care costs, must pass the 150%",
           "quote_sha256": "1f9c1fc46cf4de4fecd9871f50090625f5dae5f6707ba2c077a75799264b9366",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NY OTDA Publication 5104; 7 CFR 273.10(e)(1)(i)",
+          "role": "sets",
+          "url": "https://otda.ny.gov/programs/publications/5104.pdf",
+          "quote": "Households without earned income, without any members who are age 60 or older or who are disabled, and without any out-of-pocket dependent care expenses must have gross income that is not above 130 percent of the federal poverty level.",
+          "quote_sha256": "7006b25bf6bcbd81d48e3d46ce54ca4b11659a798c14c42b3b3f1b7d088277c3"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Verified against NY OTDA GIS 26DC045 and OTDA Publication 5104",
+        "verified_at": "2026-12-15"
       },
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New York City does not use a flat 200 percent. It uses the same three limits as the rest of New York."
+        "reason": "Carries over a correction held in tax-and-benefits-jawn (2026-12-15): adds the 130 percent limit for a household with a sanctioned or disqualified member (the rule gave such a household 150 or 200 percent). Replace flat 200% FPL assumption with New York's verified 200%/150%/130% conditional gross income tiers for Upstate and NYC per OTDA GIS 26DC045."
       },
-      "title": "New York City SNAP gross income test: 200, 150 or 130 percent of poverty by household type",
-      "notes": "Workbook source file: nyc.rules.ts."
+      "title": "NYC SNAP - Tiered BBCE Gross Income Test (200%/150%/130% FPL; NY SSL Sec. 95; 18 NYCRR Sec. 387.14; OTDA GIS 26DC045)",
+      "notes": "NY OTDA GIS 26DC045 applies to both Upstate and NYC. Record ID fr-nyc-snap-bbce-flat-200fpl is retained for stability while the logic enforces the verified three-tier gross income test (200% FPL for non-sanctioned aged/disabled or dependent-care households; 150% FPL for other non-sanctioned earned-income households; 130% FPL baseline). Integer cross-multiply: 100 * monthlyGrossIncome <= tierPct * federalPovertyLevel."
     }
   ],
   "tests": [
@@ -129,7 +166,8 @@
         "elderly_or_disabled": false,
         "dependent_care_costs": 0,
         "hh_has_earned_income": true,
-        "gross_monthly_income": 240000
+        "gross_monthly_income": 240000,
+        "sanctioned_or_disqualified_member": false
       },
       "expect": false
     },
@@ -141,9 +179,23 @@
         "elderly_or_disabled": false,
         "dependent_care_costs": 20000,
         "hh_has_earned_income": true,
-        "gross_monthly_income": 240000
+        "gross_monthly_income": 240000,
+        "sanctioned_or_disqualified_member": false
       },
       "expect": true
+    },
+    {
+      "name": "Dependent care costs with a sanctioned member, 160 percent of poverty: over the limit",
+      "on": "2026-12-01",
+      "facts": {
+        "federal_poverty_level": 150000,
+        "elderly_or_disabled": false,
+        "dependent_care_costs": 20000,
+        "hh_has_earned_income": true,
+        "gross_monthly_income": 240000,
+        "sanctioned_or_disqualified_member": true
+      },
+      "expect": false
     }
   ],
   "origin": [
