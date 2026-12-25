@@ -101,6 +101,8 @@ LAW[('mcd', 'am')] = 'S'     # Graham, 2026-12-20: CMS SHO 26-001 Appendix A, fe
 # so the Medicare change date is 2027-01-01 again. The 18-month delay in (b)(1) only reaches current enrollees outside the four groups.
 SPLIT = {}
 RULE_TEXT = {
+    'mcd': (next(p['rule'] for p in CROSS['programs'] if p['id'] == 'mcd') + ' An Amerasian with a green card qualifies with no five-year wait; one who has not become a '
+            'green card holder does not, so that answer is some people.'),
     'mcr': ('Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without '
             'work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the '
             'statute\'s 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, '
@@ -120,7 +122,8 @@ FIX_NOTES = {
             'and item (12) names withholding of removal under the Convention Against Torture but not deferral of removal.'),
     'hud': (' Corrected 2026-12-20 after a check against the sources: ltr Y to C and t Y to U. For ltr, 42 U.S.C. 1436a(a)(6) names temporary residents under 8 U.S.C. 1255a while the January 2026 HUD letter lists '
             'Temporary Resident among ineligible SAVE responses, the same statute-versus-letter conflict this rule carries as C for wh. For t, 1436a(a) does not name T status and the HUD letter lists nonimmigrants as ineligible.'),
-    'mcd': (' Earlier on 2026-12-20 siv was set to W because the SIV statutes had not been read; the correction below reverses that.'),
+    'mcd': (' Earlier on 2026-12-20 siv was set to W because the SIV statutes had not been read; the correction below reverses that. Checked again 2026-12-25: am stays S. Footnote 7 of CMS SHO 26-001 gives a yes to Amerasians who hold a green card, with no five-year wait, '
+            'and Table 1 gives a no to those who have not adjusted, so neither answer fits everyone the code covers.'),
     'mcr': (' Corrected 2026-12-20 after a check against the sources: Cuban and Haitian entrants and COFA citizens answer Y from 2027-01-01. 42 U.S.C. 1395mmm(a)(3) and (a)(4) '
             'name both groups, 91 FR 70992 says "These regulations are effective on January 1, 2027.", and the 18 month delay in section 1899C(b)(1) '
             '(2027-01-04) only reaches people already enrolled on July 4, 2025 who are outside the four groups. An earlier version of this rule kept S for both groups '
@@ -444,7 +447,7 @@ BROWSER_FILES = ('jurCA2', 'jurTXNM2', 'jurNYDC2')  # the blocked sources, read 
 # Graham, 2026-12-20 ("You can split the California roll"): the two DHCS pages disagree, so the California Medi-Cal rule for ref, asy, wh, par, ce, t, vawa and hp was split in two.
 # Graham, 2026-12-20 ("Split by group", "Look it up"): California Medi-Cal is split by what the law says for each group. Cal. Welf. & Inst. Code 14007.5(c)(2), as amended by AB 173 (eff. 2026-09-18),
 # limits a person with a status described in 8 U.S.C. 1641 who is not FFP-eligible (42 U.S.C. 1396b(v)(5)) to emergency and pregnancy care from 2027-07-01. 1641 as a whole covers ref, asy, par, wh and ce
-# (1641(b)) and t and vawa (1641(c)), so all seven are E. PR 99 read an earlier version of the section that said 1641(b) and set t and vawa to Y; this corrects it. hp may or may not hold a parole of one year, so it stays S.
+# (1641(b)) and t and vawa (1641(c)), so all seven are E. PR 99 read an earlier version of the section that said 1641(b) and set t and vawa to Y; this corrects it. hp is E, then S, from 2026-12-25 (see its entry).
 _CA_EXTRA = SETTLE['ca_extra'] + SETTLE['ca_split']
 SPLIT_RULES = {('ca', 1): [
     {'statuses': ['ref', 'asy', 'par', 'wh', 'ce', 't', 'vawa'], 'answer': 'E',
@@ -460,11 +463,14 @@ SPLIT_RULES = {('ca', 1): [
                    'The DHCS chart (accurate as of August 2026, valid through June 30, 2027) shows full Medi-Cal with a premium for the asylee, withholding, conditional entrant, parole, battered immigrant and trafficking rows; the statute and the later MEDIL are followed instead, and the DHCS changes page agrees for refugees, asylees, parolees and survivors. '
                    'Corrected the same day: an earlier version of this rule (PR 99) set t and vawa to Y from an older text of 14007.5 that said 1641(b); the current text says 1641. The statute text comes from search excerpts of the section as amended by AB 173; leginfo and MEDIL I 26-27 returned bot walls to scripted reads, and the MEDIL quote was read by a web fetch tool in another session. '
                    'WIC 14011.2 only governs the declaration of status. 14007.5(i)(1)(A) also names people in (c) for the premium, which does not fit (c) limiting them to emergency care; not resolved.'},
-    {'statuses': ['hp'], 'answer': 'S', 'word': 'Some people or some places',
-     'rule': 'An Afghan or Ukrainian humanitarian parolee falls under the emergency-only limit of Welfare and Institutions Code 14007.5(c)(2) from July 1, 2027 only if the parole is for a year or more (8 U.S.C. 1641(b)(4)). A shorter parole is not a status described in 1641.',
-     'extra_basis': _CA_EXTRA,
-     'split_note': ' Split by group 2026-12-20: hp stays S. 14007.5(c)(2) reaches parole only through 1641(b)(4), which needs a year or more, and the statuses of Afghan and Ukrainian parolees do not all meet it. '
-                   'The DHCS changes page lists humanitarian parolees "for at least one year" and the chart lists "Paroled into the United States for one year or more".'},
+    {'statuses': ['hp'], 'answer': 'E', 'word': 'Yes for 2026, ends in 2027',
+     'rule': 'Afghan and Ukrainian humanitarian parolees who lost federal Medicaid on October 1, 2026 keep state-funded full Medi-Cal until June 30, 2027. From July 1, 2027 California law (Welfare and Institutions Code 14007.5(c)(2)) limits them to emergency and pregnancy care. Children, pregnant people and people who receive SSI, CalWORKs or foster care keep full Medi-Cal. A parole of less than a year outside the federal Afghan and Ukrainian programs is not covered by this answer.',
+     'extra_basis': SETTLE['ca_hp'] + _CA_EXTRA,
+     'later': {'from': '2027-07-01', 'answer': 'S',
+               'note': ' From 2027-07-01 the answer is S: 14007.5(c)(2) limits these parolees to emergency and pregnancy care, but children, pregnant people and people who receive SSI, CalWORKs or foster care keep full scope, so the answer is some people.'},
+     'split_note': ' Corrected 2026-12-25: hp was S on every date because 14007.5(c) reaches parole only through 1641(b)(4), a year or more. That reading left out the two federal laws that treat these parolees as refugees whatever the length of the parole (Pub. L. 117-43 sec. 2502 and Pub. L. 117-128 sec. 401; MEDIL I 24-08). '
+                   'The DHCS H.R.1 plan names them on their own line among the groups that lose federal Medi-Cal, and MEDIL I 26-27 keeps that group on state-funded full scope until June 30, 2027. So the answer is E, then S from 2027-07-01, the same as for other parolees. '
+                   'MEDIL I 24-08 puts a parole of less than a year outside those programs under PRUCOL; since January 1, 2026 a new applicant aged 19 or older in that group gets emergency and pregnancy care only (14007.8(b)(1)).'},
 ]}
 DROP_QUOTES = {'DC Health Care Alliance for Adults ("Alliance") Program is a'}  # the checker could not find it
 
