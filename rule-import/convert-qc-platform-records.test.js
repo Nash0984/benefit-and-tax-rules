@@ -449,3 +449,49 @@ test('merges only new versions and is byte-idempotent when the same source is re
   const validateResult = runValidator(dir);
   assert.equal(validateResult.status, 0, `${validateResult.stdout}\n${validateResult.stderr}`);
 });
+
+function importOne(t, records, options) {
+  const dir = makeWorkspace(t);
+  writeFileSync(join(dir, 'source', 'one.json'), JSON.stringify({ rules: records }, null, 2));
+  return { dir, result: runImporter(dir, undefined, options) };
+}
+
+test('keeps the status, value, period, limit and bound of a parameter', (t) => {
+  const { dir, result } = importOne(t, [
+    sampleRecord({
+      id: 'snap.gross_income_limit', kind: 'parameter', unit: 'cents', title: 'SNAP monthly gross income limit', status: 'draft',
+      value: 250000, expr: undefined, inputs: [], limit: 'max', floorId: 'snap.federal_limit',
+    }),
+    sampleRecord({ id: 'snap.federal_limit', kind: 'parameter', unit: 'cents', title: 'SNAP annual limit', value: 0, expr: undefined, inputs: [] }),
+    sampleRecord({ id: 'snap.interview_days', kind: 'parameter', unit: 'days', title: 'SNAP interview days', value: 30, expr: undefined, inputs: [] }),
+  ]);
+  assert.equal(result.status, 0, result.stderr);
+  const read = (name) => JSON.parse(readFileSync(join(dir, 'rules', 'US', 'snap', `${name}.json`), 'utf8'));
+  const limit = read('snap-gross-income-limit');
+  assert.equal(limit.versions[0].status, 'draft', 'a draft stays a draft');
+  assert.equal(limit.versions[0].value, 250000);
+  assert.equal('logic' in limit.versions[0], false);
+  assert.equal(limit.period, 'month');
+  assert.equal(limit.limit, 'max');
+  assert.equal(limit.bounded_by, 'snap.federal-limit');
+  assert.equal(read('snap-federal-limit').versions[0].value, 0, 'zero is a value');
+  assert.equal(read('snap-federal-limit').period, 'year');
+  assert.equal(read('snap-interview-days').period, 'none');
+});
+
+test('refuses an import whose active versions overlap an existing one, and leaves the file unchanged', (t) => {
+  const record = (effective, value) => sampleRecord({
+    id: 'snap.overlap_test', kind: 'parameter', unit: 'cents', title: 'SNAP monthly limit', value, expr: undefined, inputs: [], effective,
+  });
+  const { dir, result } = importOne(t, [record({ from: '2025-10-01', to: '2026-10-01' }, 100)]);
+  assert.equal(result.status, 0, result.stderr);
+  const outPath = join(dir, 'rules', 'US', 'snap', 'snap-overlap-test.json');
+  const before = readFileSync(outPath, 'utf8');
+  const next = join(dir, 'source-next');
+  mkdirSync(next);
+  writeFileSync(join(next, 'next.json'), JSON.stringify({ rules: [record({ from: '2026-10-01' }, 200)] }));
+  const overlap = runImporter(dir, next, { mergeExisting: true });
+  assert.notEqual(overlap.status, 0);
+  assert.match(overlap.stderr, /active versions starting 2025-10-01 and 2026-10-01 overlap/);
+  assert.equal(readFileSync(outPath, 'utf8'), before);
+});

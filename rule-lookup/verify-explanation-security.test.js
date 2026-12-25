@@ -6,9 +6,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import crypto from 'node:crypto';
+import { isZ3RuntimeAvailable } from '../rule-engine/z3-neurosymbolic.js';
 import { loadRuleService, ServiceError } from './rule-library.js';
 
 const service = loadRuleService();
+// GitHub's checks set REQUIRE_PROOF_CHECK=1, so there a missing solver fails these tests instead of skipping them.
+const z3Missing = !isZ3RuntimeAvailable() && process.env.REQUIRE_PROOF_CHECK !== '1' && 'Z3 is not installed';
 const sha256 = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
 
 // A real rule we can test with - using the same rule from existing tests
@@ -17,8 +20,11 @@ const TEST_FACTS = { receivesDisabilityBenefits: true, obviouslyUnfitPerStateAge
 const TEST_DAY = '2026-12-11';
 
 function firstAttestedQuote() {
-  const legalBasis = service.getRule({ id: TEST_RULE_ID, on: TEST_DAY }).rule.versions[0].legal_basis ?? [];
-  return legalBasis.find((source) => source.quotes?.length > 0)?.quotes[0] ?? null;
+  const legalBasis = service.getRule({ id: TEST_RULE_ID, on: TEST_DAY }).rule.versions[0].legal_basis;
+  const source = legalBasis.find((entry) => entry.quote);
+  assert.ok(source, `${TEST_RULE_ID} has a source with a quote`);
+  assert.equal(sha256(source.quote), source.quote_sha256);
+  return source.quote;
 }
 
 test('verify-explanation: rejects caller-supplied verification object', () => {
@@ -114,45 +120,31 @@ test('verify-explanation: rejects empty overrides object', () => {
   }
 });
 
-test('verify-explanation: server recomputes rule and validates properly', async () => {
-  // When the server recomputes the rule itself, it should properly validate
-  // the explanation against the actual Z3 result.
-  
-  // First, get a real rule result to understand what quotes are available
+test('verify-explanation: server recomputes rule and validates properly', { skip: z3Missing }, async () => {
   const testQuote = firstAttestedQuote();
-
-  // If we have a quote, test with it; otherwise test with empty excerpts
-  if (testQuote) {
-    const explanation = `Not eligible because income exceeds limit. "${testQuote}"`;
-    
-    // This should work if the quote is properly attested
-    const result = await service.verifyExplanationAsync({
-      explanation,
-      rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
-      quotedExcerpts: [testQuote],
-    });
-
-    // The server computed the result itself
-    assert.ok(result.allowed !== undefined);
-    assert.ok(result.checked);
-    assert.ok(Array.isArray(result.checked));
-  } else {
-    // No quotes available, so we expect failure for missing quotes
-    const explanation = 'Not eligible because income exceeds limit.';
-    
-    const result = await service.verifyExplanationAsync({
-      explanation,
-      rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
-      quotedExcerpts: [],
-    });
-
-    // Should fail because quotes are required (or solver unavailable if Z3 not installed)
-    assert.equal(result.allowed, false);
-    assert.ok(result.reasonCode === 'QUOTE_EXCERPTS_REQUIRED' || result.reasonCode === 'SOLVER_UNAVAILABLE');
+  const result = await service.verifyExplanationAsync({
+    explanation: `The person meets the exception. "${testQuote}"`,
+    rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
+    quotedExcerpts: [testQuote],
+  });
+  assert.equal(result.allowed, true, JSON.stringify(result));
+  assert.deepEqual(result.rule, { id: TEST_RULE_ID, day: TEST_DAY });
+  assert.equal(result.value, true, 'the value is the one the server worked out');
+  assert.equal(result.attestedQuoteCount, 1);
+  for (const check of ['z3_uniqueness_for_these_facts', 'javascript_engine_agrees', 'quoted_excerpts_match_attested_hashes', 'quoted_excerpts_appear_in_explanation']) {
+    assert.ok(result.checked.includes(check), check);
   }
+
+  const withoutQuotes = await service.verifyExplanationAsync({
+    explanation: 'The person meets the exception.',
+    rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
+    quotedExcerpts: [],
+  });
+  assert.equal(withoutQuotes.allowed, false);
+  assert.equal(withoutQuotes.reasonCode, 'QUOTE_EXCERPTS_REQUIRED');
 });
 
-test('verify-explanation: rejects unattested quote excerpts', async () => {
+test('verify-explanation: rejects unattested quote excerpts', { skip: z3Missing }, async () => {
   // The pentest finding showed that arbitrary quote hashes were accepted.
   // The fix ensures only attested quotes (from the rule's legal_basis) are accepted.
   
@@ -165,32 +157,22 @@ test('verify-explanation: rejects unattested quote excerpts', async () => {
     quotedExcerpts: [forgedQuote],
   });
 
-  // The server must reject unattested quotes (or report solver unavailable if Z3 not installed)
   assert.equal(result.allowed, false);
-  assert.ok(result.reasonCode === 'UNATTESTED_QUOTE_EXCERPT' || result.reasonCode === 'SOLVER_UNAVAILABLE');
-  if (result.reasonCode === 'UNATTESTED_QUOTE_EXCERPT') {
-    assert.ok(result.digest); // Should include the digest of the rejected quote
-  }
+  assert.equal(result.reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
+  assert.equal(result.digest, sha256(forgedQuote), 'the reply names the hash of the refused quote');
 });
 
-test('verify-explanation: validates explanation contains quoted excerpts', async () => {
+test('verify-explanation: validates explanation contains quoted excerpts', { skip: z3Missing }, async () => {
   // Even if a quote is attested, it must appear in the explanation text
   const testQuote = firstAttestedQuote();
-
-  if (testQuote) {
-    // Provide an attested quote but don't include it in the explanation
-    const explanation = 'Not eligible because income exceeds limit.'; // Quote not included
-
-    const result = await service.verifyExplanationAsync({
-      explanation,
-      rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
-      quotedExcerpts: [testQuote],
-    });
-
-    // Should fail because the quote doesn't appear in the explanation
-    assert.equal(result.allowed, false);
-    assert.equal(result.reasonCode, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION');
-  }
+  const result = await service.verifyExplanationAsync({
+    explanation: 'The person meets the exception.', // Quote not included
+    rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
+    quotedExcerpts: [testQuote],
+  });
+  assert.equal(result.allowed, false);
+  assert.equal(result.reasonCode, 'QUOTE_EXCERPT_NOT_IN_EXPLANATION');
+  assert.equal(result.digest, sha256(testQuote));
 });
 
 test('verify-explanation: requires non-empty explanation', async () => {
@@ -275,7 +257,7 @@ test('verify-explanation: validates request structure', () => {
   }
 });
 
-test('verify-explanation: security properties are enforced', async () => {
+test('verify-explanation: security properties are enforced', { skip: z3Missing }, async () => {
   // This test verifies the core security properties:
   // 1. Server always recomputes the rule (no caller-supplied verification)
   // 2. No overrides allowed (attestation is for published rules only)
@@ -309,62 +291,44 @@ test('verify-explanation: security properties are enforced', async () => {
     assert.equal(error.code, 'bad_overrides');
   }
 
-  // Property 3: Unattested quotes are rejected (or solver unavailable if Z3 not installed)
+  // Property 3: Unattested quotes are rejected
   const resultWithForgedQuote = await service.verifyExplanationAsync({
     explanation: `${explanation} "Forged quote"`,
     rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
     quotedExcerpts: ['Forged quote'],
   });
   assert.equal(resultWithForgedQuote.allowed, false);
-  assert.ok(resultWithForgedQuote.reasonCode === 'UNATTESTED_QUOTE_EXCERPT' || resultWithForgedQuote.reasonCode === 'SOLVER_UNAVAILABLE');
+  assert.equal(resultWithForgedQuote.reasonCode, 'UNATTESTED_QUOTE_EXCERPT');
 
-  // Property 4: Server performs verification (checked array should be present)
+  // Property 4: Server performs verification, and names only the checks it reached
   const resultWithoutQuotes = await service.verifyExplanationAsync({
     explanation,
     rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
     quotedExcerpts: [],
   });
-  assert.ok(Array.isArray(resultWithoutQuotes.checked));
-  // When Z3 is available, these checks are performed
-  if (resultWithoutQuotes.reasonCode !== 'SOLVER_UNAVAILABLE') {
-    assert.ok(resultWithoutQuotes.checked.includes('z3_uniqueness_for_these_facts'));
-    assert.ok(resultWithoutQuotes.checked.includes('javascript_engine_agrees'));
-  }
+  assert.equal(resultWithoutQuotes.reasonCode, 'QUOTE_EXCERPTS_REQUIRED');
+  assert.ok(resultWithoutQuotes.checked.includes('z3_uniqueness_for_these_facts'));
+  assert.ok(resultWithoutQuotes.checked.includes('javascript_engine_agrees'));
+  assert.ok(resultWithoutQuotes.notChecked.includes('quoted_excerpts_match_attested_hashes'));
+  assert.ok(resultWithoutQuotes.notChecked.includes('quoted_excerpts_appear_in_explanation'));
 });
 
-test('verify-explanation: cannot forge proof digest', async () => {
+test('verify-explanation: cannot forge proof digest', { skip: z3Missing }, async () => {
   // The pentest finding showed that callers could calculate matching SHA-256 digests
   // because the digest was unkeyed and covered caller-controlled fields.
-  // The fix ensures the server computes the digest from its own Z3 result.
-  
-  // We cannot directly test the internal digest computation, but we can verify
-  // that the server's result includes a proofDigest that was computed server-side
-  const ruleData = service.getRule({ id: TEST_RULE_ID, on: TEST_DAY });
-  const legalBasis = ruleData.rule.versions[0].legal_basis || [];
-  
-  let testQuote = null;
-  for (const source of legalBasis) {
-    if (source.quotes && source.quotes.length > 0) {
-      testQuote = source.quotes[0];
-      break;
-    }
-  }
-
-  if (testQuote) {
-    const explanation = `Not eligible. "${testQuote}"`;
-    
+  // The reply carries the digest of the server's own Z3 result, so other facts give another digest.
+  const testQuote = firstAttestedQuote();
+  const digestFor = async (facts) => {
     const result = await service.verifyExplanationAsync({
-      explanation,
-      rule: { id: TEST_RULE_ID, facts: TEST_FACTS, on: TEST_DAY },
+      explanation: `The rule says "${testQuote}"`,
+      rule: { id: TEST_RULE_ID, facts, on: TEST_DAY },
       quotedExcerpts: [testQuote],
     });
-
-    // If allowed, the result should include a server-computed proofDigest
-    if (result.allowed) {
-      assert.ok(result.proofDigest);
-      assert.match(result.proofDigest, /^[0-9a-f]{64}$/);
-      // The digest is computed by the server from its own Z3 result,
-      // not from caller-supplied data
-    }
-  }
+    assert.equal(result.allowed, true, JSON.stringify(result));
+    assert.match(result.proofDigest, /^[0-9a-f]{64}$/);
+    const own = await service.verifyRuleAsync({ id: TEST_RULE_ID, facts, on: TEST_DAY });
+    assert.equal(result.proofDigest, own.solver.proofDigest, 'the digest is the one the server works out for this rule and these facts');
+    return result.proofDigest;
+  };
+  assert.notEqual(await digestFor(TEST_FACTS), await digestFor({ ...TEST_FACTS, receivesDisabilityBenefits: false }));
 });

@@ -20,6 +20,29 @@ test('rule library: search filters by program, jurisdiction and words, and pages
   const page = service.searchRules({ program: 'snap', jurisdiction: 'US', q: 'medically unfit', limit: 2 });
   assert.ok(page.total >= 1 && page.rules.length <= 2);
   assert.ok(page.rules.every((r) => r.program === 'snap' && r.jurisdiction === 'US'));
+
+  // These words match rules of several programs, jurisdictions and kinds, so each filter has something to leave out.
+  const all = (filters) => {
+    const rules = [];
+    for (let offset = 0; ; offset += 100) {
+      const part = service.searchRules({ q: 'gross income', ...filters, limit: 100, offset });
+      rules.push(...part.rules);
+      if (rules.length >= part.total) return rules;
+    }
+  };
+  const everything = all({});
+  for (const [filter, value] of [['program', 'snap'], ['jurisdiction', 'PA'], ['kind', 'test']]) {
+    const expected = everything.filter((r) => r[filter] === value).map((r) => r.id);
+    assert.ok(expected.length > 0 && expected.length < everything.length, `${filter} splits the matches`);
+    assert.deepEqual(all({ [filter]: value }).map((r) => r.id), expected, `${filter} filter`);
+  }
+  assert.ok(everything.length < service.release().rules, 'the words leave rules out');
+
+  const first = service.searchRules({ q: 'gross income', limit: 5 });
+  const second = service.searchRules({ q: 'gross income', limit: 5, offset: 5 });
+  assert.deepEqual([...first.rules, ...second.rules], service.searchRules({ q: 'gross income', limit: 10 }).rules);
+  assert.equal(new Set([...first.rules, ...second.rules].map((r) => r.id)).size, 10, 'page 2 repeats nothing from page 1');
+  assert.equal(second.total, first.total);
   assert.equal(service.searchRules({ q: 'zzzz-no-such-words' }).total, 0);
   assert.throws(() => service.searchRules({ limit: 0 }), ServiceError);
   assert.throws(() => service.searchRules({ limit: 500 }), ServiceError);

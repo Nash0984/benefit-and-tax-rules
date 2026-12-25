@@ -163,6 +163,16 @@ test('selectProgramAxioms: federal floor rules are allowed when includeFederalFl
   assert.ok(hasFederalRules, 'Should include federal floor rules when includeFederalFloor is true');
 });
 
+test('selectProgramAxioms: federal rules are left out when includeFederalFloor is false', () => {
+  const select = (includeFederalFloor) => {
+    const result = selectProgramAxioms(book, { program: 'snap', jurisdiction: 'PA', day, facts: {}, includeFederalFloor });
+    assert.equal(result.status, 'ready');
+    return new Set([...result.applicable, ...result.unverified].map((r) => book.rule(r.ruleId).jurisdiction));
+  };
+  assert.deepEqual([...select(true)].sort(), ['PA', 'US']);
+  assert.deepEqual([...select(false)], ['PA']);
+});
+
 test('selectProgramAxioms: explicit federal rule ID with wrong program is rejected', () => {
   // Attempt to request a federal SNAP rule when asking for CHIP
   // Even though it's a federal rule, it should be rejected due to program mismatch
