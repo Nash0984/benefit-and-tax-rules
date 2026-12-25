@@ -60,7 +60,8 @@ export function resolveComputeBackendOrigin(env, requestOrigin = null) {
   }
 }
 
-function backendProxyError(status, code, message) {
+/** A JSON error answer with the shape every route uses: code, message and the docs_url that explains the code. */
+function errorAnswer(status, code, message) {
   return new Response(`${JSON.stringify({ error: { code, message, docs_url: errorDocsUrl(code) } })}\n`, {
     status,
     headers: {
@@ -79,7 +80,7 @@ export async function forwardComputeBackendRequest(request, env, fetcher = fetch
     const message = isAuthoringPath(incoming.pathname)
       ? 'Policy authoring is not available until COMPUTE_BACKEND_ORIGIN is configured.'
       : 'This compute route is not available until COMPUTE_BACKEND_ORIGIN is configured.';
-    return backendProxyError(503, code, message);
+    return errorAnswer(503, code, message);
   }
 
   const upstreamUrl = new URL(`${incoming.pathname}${incoming.search}`, origin);
@@ -117,7 +118,7 @@ export async function forwardComputeBackendRequest(request, env, fetcher = fetch
       path: incoming.pathname,
       errorName: error?.name ?? 'Error',
     }));
-    return backendProxyError(502, 'internal', 'The compute and authoring backend is temporarily unavailable.');
+    return errorAnswer(502, 'internal', 'The compute and authoring backend is temporarily unavailable.');
   }
 
   const responseHeaders = new Headers(upstream.headers);
@@ -171,6 +172,23 @@ function apiOf(env, requestOrigin = null) {
   return api;
 }
 
+/**
+ * Answers a GET from Cloudflare's cache when it holds the address, and keeps a new answer there when its Cache-Control allows.
+ * The cache is keyed by the whole address, channel included. CORS headers depend on the Origin header, so they are set after.
+ */
+export async function answerThroughCache(request, { answer, cache, waitUntil }) {
+  const key = new Request(new URL(request.url).toString(), { method: 'GET' });
+  const cached = await cache.match(key);
+  const fresh = cached ?? await answer(new Request(request.url, { method: 'GET' }));
+  if (!cached && fresh.status === 200 && /max-age=[1-9]/u.test(fresh.headers.get('cache-control') ?? '')) waitUntil(cache.put(key, fresh.clone()));
+  const origin = request.headers.get('origin');
+  if (!origin) return notModifiedFor(request, fresh);
+  const withCors = await answer(new Request(request.url, { method: 'OPTIONS', headers: { origin } }));
+  const response = new Response(fresh.body, fresh);
+  for (const [name, value] of withCors.headers) response.headers.set(name, value);
+  return notModifiedFor(request, response);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -198,27 +216,12 @@ export default {
           path: url.pathname,
           errorName: error?.name ?? 'Error',
         }));
-        return new Response('{"error":{"code":"asset_unavailable","message":"The public page is temporarily unavailable."}}\n', {
-          status: 500,
-          headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff' },
-        });
+        return errorAnswer(500, 'asset_unavailable', 'The public page is temporarily unavailable.');
       }
     }
-    if (!env.RULES_READING_DATABASE_URL) return new Response('{"error":{"code":"not_configured","message":"The RULES_READING_DATABASE_URL secret is not set."}}\n', { status: 503, headers: { 'content-type': 'application/json; charset=utf-8' } });
+    if (!env.RULES_READING_DATABASE_URL) return errorAnswer(503, 'not_configured', 'The RULES_READING_DATABASE_URL secret is not set.');
     const { answer } = apiOf(env, url.origin);
     if (request.method !== 'GET') return answer(request);
-    // The cache is keyed by the address alone. CORS headers depend on the Origin header, so they are set after.
-    const cache = caches.default;
-    const key = new Request(new URL(request.url).toString(), { method: 'GET' });
-    const cached = await cache.match(key);
-    const origin = request.headers.get('origin');
-    const plain = new Request(request.url, { method: 'GET' });
-    const fresh = cached ?? await answer(plain);
-    if (!cached && fresh.status === 200 && /max-age=[1-9]/u.test(fresh.headers.get('cache-control') ?? '')) ctx.waitUntil(cache.put(key, fresh.clone()));
-    if (!origin) return notModifiedFor(request, fresh);
-    const withCors = await answer(new Request(request.url, { method: 'OPTIONS', headers: { origin } }));
-    const response = new Response(fresh.body, fresh);
-    for (const [name, value] of withCors.headers) response.headers.set(name, value);
-    return notModifiedFor(request, response);
+    return answerThroughCache(request, { answer, cache: caches.default, waitUntil: (work) => ctx.waitUntil(work) });
   },
 };

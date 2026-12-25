@@ -13,6 +13,7 @@ import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-me
 import { createWorkerApi } from '../http-api-worker/answer-requests.js';
 import { verificationOutcome } from '../rule-lookup/rule-answers.js';
 import { buildOpenApiDocument } from './openapi.js';
+import { ALLOTMENT_RULE, DAY_WITHOUT_FIGURES, ENDED_FIGURE, ENDED_RULE, LAST_DAY_WITH_FIGURES, PROGRAMS, ROSTER, withEndedRules } from './roster-with-ended-rules-test-helper.js';
 
 const service = loadRuleService();
 const DAY = '2026-10-15';
@@ -954,6 +955,42 @@ test('runtime contract: non-MAGI Medicaid results and missing facts match across
   }
 });
 
+test('runtime contract: on a day a rule has ended, HTTP, MCP and Worker name the program without figures and answer the rest', async () => {
+  await withEndedRules(async (root) => {
+    const small = loadRuleService({ root });
+    const worker = createWorkerApi(publishedRulesInMemory([buildRelease({ root, commit: 'e'.repeat(40) })]));
+    const server = createApi(small);
+    server.listen(0, '127.0.0.1');
+    await once(server, 'listening');
+    try {
+      const evaluate = async (on) => {
+        const request = { roster: ROSTER, programs: PROGRAMS, ruleIds: [ALLOTMENT_RULE, 'test.wic-under-limit'], on };
+        const init = { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(request) };
+        const http = await fetch(`http://127.0.0.1:${server.address().port}/v1/roster/evaluate`, init);
+        const published = await worker.answer(new Request('https://worker.test/v1/roster/evaluate', init));
+        assert.equal(http.status, 200);
+        assert.equal(published.status, 200);
+        const body = await http.json();
+        assert.deepEqual(await published.json(), body, `Worker and HTTP agree on ${on}`);
+        const mcp = createHandler(small).handleMessage({ jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'evaluate_roster', arguments: request } });
+        assert.deepEqual(JSON.parse(mcp.result.content[0].text), body, `MCP and HTTP agree on ${on}`);
+        return body;
+      };
+      const before = await evaluate(LAST_DAY_WITH_FIGURES);
+      const after = await evaluate(DAY_WITHOUT_FIGURES);
+      assert.deepEqual(before.decisions.map((d) => d.status), ['resolved', 'resolved', 'needs_facts', 'resolved', 'resolved']);
+      assert.deepEqual(after.decisions.map((d) => d.status), ['resolved', 'resolved', 'needs_facts', 'no_figures_for_day', 'no_figures_for_day']);
+      assert.deepEqual(after.decisions.slice(0, 3), before.decisions.slice(0, 3), 'the other programs answer as they did the day before');
+      const [eitc, liheap] = after.decisions.slice(3);
+      assert.deepEqual([eitc.program, eitc.ruleId, eitc.result, eitc.requiredFacts], ['earned-income-tax-credit', ENDED_RULE, null, []]);
+      assert.equal(eitc.message, `No figures for earned-income-tax-credit in US on ${DAY_WITHOUT_FIGURES}, so this program was not evaluated: ${ENDED_RULE} has no version in force on ${DAY_WITHOUT_FIGURES}.`);
+      assert.match(liheap.message, new RegExp(ENDED_FIGURE.replaceAll('.', '\\.'), 'u'), 'the message names the figure that ended, not only the rule that reads it');
+      assert.deepEqual(after.rules.map((r) => [r.id, r.status]), [[ALLOTMENT_RULE, 'no_figures_for_day'], ['test.wic-under-limit', 'resolved']]);
+      assert.deepEqual(after.derivedUnits, before.derivedUnits);
+    } finally { server.close(); server.closeAllConnections(); }
+  });
+});
+
 test('runtime contract: typed { value, unit, period } facts succeed when matching and fail closed on unit or period conflict', () => {
   const sampleRule = {
     format: 'rule-record/1',
@@ -1026,10 +1063,12 @@ test('runtime contract: overlapping active versions fail closed and drafts never
 
 test('release contract: runningView preserves former_ids and inputs while dropping quotes and bespoke evidence tiers', () => {
   const ruleWithFormer = service.getRule({ id: RULE_ID, on: DAY }).rule;
+  assert.ok(ruleWithFormer.versions.some((v) => v.legal_basis.some((basis) => basis.quote)), 'the full record has quotes to drop');
   const view = runningView({ ...ruleWithFormer, former_ids: ['legacy.snap.unfit'] });
   assert.deepEqual(view.former_ids, ['legacy.snap.unfit']);
   assert.ok(Array.isArray(view.inputs));
   assert.ok(view.versions.every((v) => !('evidence' in v)));
+  assert.ok(view.versions.every((v) => v.legal_basis.length > 0 && v.legal_basis.every((basis) => !('quote' in basis) && basis.citation)), 'quotes go, citations stay');
 });
 
 test('portable operations: port validation, /healthz readiness, graceful shutdown, and privacy-safe structured logging', async () => {
