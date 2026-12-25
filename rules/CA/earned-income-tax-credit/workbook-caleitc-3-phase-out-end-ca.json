@@ -19,7 +19,7 @@
         "to": "2025-12-31"
       },
       "status": "active",
-      "value": 3290000,
+      "value": 3290100,
       "legal_basis": [
         {
           "citation": "JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab CalEITC TY2025 Breakpoints, row 5, column phaseOutEndCents (no citation in the source row)",
@@ -27,19 +27,25 @@
           "url": "https://www.ftb.ca.gov/file/personal/credits/caleitc/eligibility-and-credit-information.html",
           "quote": "| 3 or more | $32,900 | $3,756 | $1,189 | $1,189 | $8,046 |",
           "quote_sha256": "2bbdc12eace514eeeb7dc78874c4ca61e08aa5fdada31a33185256a2a00c4b97"
+        },
+        {
+          "citation": "2025 Instructions for Form FTB 3514, California Earned Income Tax Credit Booklet, 2025 Earned Income Tax Credit Table",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html",
+          "quote": "| 32,851 | 32,900 | 1 | 1 | 1 | 1 |"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked FTB table",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "At exactly $32,900 the old cutoff gave no credit; the FTB table gives $1."
       },
       "title": "CalEITC TY2025, 3 children: phaseOutEndCents",
-      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts."
+      "notes": "evidence_tier: TIER-0 DIRECT (uploaded source file, read 2026-09-10) -- FTB Form 3514 TY2025 piecewise-linear schedule; Cal. Rev. & Tax. Code Section 17052. Workbook source file: calEitcTable.ts. Corrected 2026-12-25 from 3290000 to 3290100, the first amount with no credit ($32,901), as the 0, 1 and 2 child rules already read. The FTB table still gives a $1 credit at $32,900 for three or more children, and this figure is compared as \"at or above means no credit\"."
     }
   ],
   "origin": [

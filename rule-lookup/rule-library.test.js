@@ -156,9 +156,9 @@ test('Medicaid state screens keep group, income, and exemption facts unresolved 
 });
 
 test('Virginia parent/caretaker income uses the exact LIFC dollar schedule and conditional disregard', () => {
-  const evaluate = ({ group, size, income, highest = false }) => service.evaluateRule({
+  const evaluate = ({ group, size, income, highest = false, on = '2027-01-01' }) => service.evaluateRule({
     id: 'medicaid.va.lifc-parent-caretaker-income-test',
-    on: '2027-01-01',
+    on,
     facts: {
       va_medicaid_parent_locality_group: group,
       household_size: size,
@@ -171,19 +171,26 @@ test('Virginia parent/caretaker income uses the exact LIFC dollar schedule and c
     },
   }).value;
 
-  assert.equal(evaluate({ group: 'group_i', size: 2, income: 49500 }), true,
-    'Group I size two passes at its exact $495 monthly limit');
-  assert.equal(evaluate({ group: 'group_i', size: 2, income: 49501 }), false,
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 50900 }), true,
+    'Group I size two passes at its exact $509 monthly limit');
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 50901 }), false,
     'Group I size two fails one cent above its exact limit when the disregard is unavailable');
-  assert.equal(evaluate({ group: 'group_ii', size: 3, income: 76700 }), true,
-    'Group II size three uses its exact $767 monthly limit');
-  assert.equal(evaluate({ group: 'group_ii', size: 3, income: 76701 }), false);
-  assert.equal(evaluate({ group: 'group_iii', size: 9, income: 217100 }), true,
-    'Group III adds the published $188 for the ninth household member');
-  assert.equal(evaluate({ group: 'group_iii', size: 9, income: 217101 }), false);
-  assert.equal(evaluate({ group: 'group_i', size: 2, income: 58516, highest: true }), true,
+  assert.equal(evaluate({ group: 'group_ii', size: 3, income: 78800 }), true,
+    'Group II size three uses its exact $788 monthly limit');
+  assert.equal(evaluate({ group: 'group_ii', size: 3, income: 78801 }), false);
+  assert.equal(evaluate({ group: 'group_iii', size: 9, income: 222900 }), true,
+    'Group III adds the published $193 for the ninth household member');
+  assert.equal(evaluate({ group: 'group_iii', size: 9, income: 222901 }), false);
+  for (const [group, size, before, after] of [
+    ['group_i', 2, 49500, 50900], ['group_ii', 3, 76700, 78800], ['group_iii', 9, 217100, 222900],
+  ]) {
+    assert.equal(evaluate({ group, size, income: before, on: '2026-06-30' }), true, `${group} passes at its July 2025 limit`);
+    assert.equal(evaluate({ group, size, income: before + 1, on: '2026-06-30' }), false, `${group} keeps its July 2025 limit through June 30, 2026`);
+    assert.equal(evaluate({ group, size, income: after, on: '2026-07-01' }), true, `${group} uses its July 2026 limit from July 1, 2026`);
+  }
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 59916, highest: true }), true,
     'the highest group adds five percent of the 2026 size-two FPL without rounding the intermediate amount');
-  assert.equal(evaluate({ group: 'group_i', size: 2, income: 58517, highest: true }), false,
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 59917, highest: true }), false,
     'the next cent exceeds the exact disregard boundary');
   assert.equal(evaluate({ group: 'not_a_dmas_group', size: 2, income: 0 }), false,
     'an unrecognized locality group does not fall through to a real group schedule');
@@ -654,6 +661,23 @@ test('CalFresh decision lists its required member facts, active authorities, and
       `${on} is outside the verified California utility period`,
     );
   }
+});
+
+test('CalFresh decision checks resources when a household above 200% FPL is not BBCE', () => {
+  const { facts } = service.getRule({ id: 'fr-ca-snap-calfresh-financial-abawd-eligibility', on: '2026-12-12' }).rule.tests
+    .find((example) => example.facts.countable_resources === 475000);
+  const decide = (overrides) => service.evaluateProgramDecision({ program: 'snap', jurisdiction: 'CA', on: '2026-12-12', facts: { ...facts, ...overrides } });
+  const { countable_resources: _omitted, ...withoutResources } = facts;
+  const unanswered = service.evaluateProgramDecision({ program: 'snap', jurisdiction: 'CA', on: '2026-12-12', facts: withoutResources });
+  assert.equal(unanswered.status, 'needs_facts', 'the household cannot pass before its resources are known');
+  assert.deepEqual(unanswered.requiredFacts, ['countable_resources']);
+  assert.equal(decide({}).result.value, true, '$4,750 is within the limit for a household with an elderly or disabled member');
+  assert.equal(decide({ countable_resources: 475001 }).result.value, false);
+
+  const bbce = service.getRule({ id: 'fr-ca-snap-calfresh-financial-abawd-eligibility', on: '2026-12-12' }).rule.tests[0].facts;
+  assert.equal(Object.hasOwn(bbce, 'countable_resources'), false);
+  const answer = service.evaluateProgramDecision({ program: 'snap', jurisdiction: 'CA', on: '2026-12-12', facts: bbce });
+  assert.equal(answer.result.value, true, 'a BBCE household is never asked for its resources');
 });
 
 test('program decisions: state and multi-step roots expose missing facts and respect supported dates', () => {
