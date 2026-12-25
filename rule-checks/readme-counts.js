@@ -101,5 +101,6 @@ export function checkReadme({ root = REPO_ROOT, write = false, log = console.log
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  process.exit(checkReadme({ write: process.argv.includes('--write') }));
+  const root = process.argv.includes('--root') ? resolve(process.argv[process.argv.indexOf('--root') + 1]) : REPO_ROOT;
+  process.exit(checkReadme({ root, write: process.argv.includes('--write') }));
 }

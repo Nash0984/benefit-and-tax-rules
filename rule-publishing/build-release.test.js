@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { buildRelease, rulesRead, runningView, sha256 } from './build-release.js';
 import { ROOT, loadRuleService } from '../rule-lookup/rule-library.js';
@@ -64,3 +65,40 @@ test('build release: reads follows ref, table, addl and schedule at any depth', 
   const federalTax = release.rules.find((r) => r.id === 'federal.income-tax.regular-tax-liability');
   assert.ok(federalTax.reads.includes('federal.income-tax.brackets'), 'federal income tax liability records its bracket schedule in reads');
 });
+
+/** Builds a release from a checkout with the real catalogs and one rule, after `spoil` changed one of its files. */
+function buildAfter(path, spoil) {
+  const root = mkdtempSync(join(tmpdir(), 'build-release-'));
+  try {
+    for (const part of ['package.json', 'catalogs', 'rule-engine/rule-book.js', RULE]) cpSync(join(ROOT, part), join(root, part), { recursive: true });
+    const value = JSON.parse(readFileSync(join(root, path), 'utf8'));
+    spoil(value);
+    writeFileSync(join(root, path), JSON.stringify(value));
+    return buildRelease({ root, commit: 'f'.repeat(40) });
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+}
+const RULE = 'rules/US/snap/snap-exp-issue-days.json';
+const HIERARCHY = 'catalogs/jurisdiction-hierarchy.json';
+const SOURCE = 'catalogs/jurisdiction-source.json';
+
+test('build release: a sound checkout with one rule builds', () => {
+  assert.equal(buildAfter(RULE, () => {}).rules.length, 1);
+});
+
+for (const [fault, path, spoil, pattern] of [
+  ['a rule that reads a rule no file has', RULE, (rule) => { rule.versions[0] = { ...rule.versions[0], value: undefined, logic: { expr: { ref: 'no.such-rule' } } }; }, /snap\.exp\.issue-days reads no\.such-rule, which no rule file has/u],
+  ['a rule of a jurisdiction the hierarchy does not have', RULE, (rule) => { rule.jurisdiction = 'ZZ'; }, /do not match the jurisdiction hierarchy/u],
+  ['a jurisdiction missing from the hierarchy', HIERARCHY, (value) => { value.jurisdictions = value.jurisdictions.filter(({ id }) => id !== 'AL'); }, /do not match the jurisdiction hierarchy/u],
+  ['a jurisdiction only the hierarchy has', HIERARCHY, (value) => { value.jurisdictions.push({ ...value.jurisdictions.at(-1), id: 'ZZ' }); }, /do not match the jurisdiction hierarchy/u],
+  ['a jurisdiction listed twice', HIERARCHY, (value) => { value.jurisdictions.push(value.jurisdictions[0]); }, /invalid ids or parent links/u],
+  ['a parent the hierarchy does not have', HIERARCHY, (value) => { value.jurisdictions.at(-1).parents = ['ZZ']; }, /invalid ids or parent links/u],
+  ['an empty hierarchy', HIERARCHY, (value) => { value.jurisdictions = []; }, /hierarchy is invalid/u],
+  ['a hierarchy source that names a branch instead of a commit', SOURCE, (value) => { value.revision = 'main'; }, /source identity is invalid/u],
+  ['a hierarchy source at another path', SOURCE, (value) => { value.path = 'other.json'; }, /source identity is invalid/u],
+]) {
+  test(`build release: ${fault} is refused`, () => {
+    assert.throws(() => buildAfter(path, spoil), pattern);
+  });
+}
