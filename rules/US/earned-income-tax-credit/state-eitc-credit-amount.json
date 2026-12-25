@@ -735,7 +735,7 @@
       "expect": 60000
     },
     {
-      "name": "Oregon, child under 3, $4,000 federal credit: $480",
+      "name": "Oregon, child under 3, $4,000 federal credit: $680",
       "on": "2026-12-31",
       "facts": {
         "jurisdiction_code": "OR",
@@ -743,7 +743,7 @@
         "eitc_qualifying_children": 2,
         "has_dependent_under_age_3": true
       },
-      "expect": 48000
+      "expect": 68000
     },
     {
       "name": "District of Columbia, 2 children, $4,000 federal credit: $3,400",
