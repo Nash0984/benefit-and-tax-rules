@@ -77,6 +77,15 @@
                         },
                         19
                       ]
+                    },
+                    {
+                      "op": "lt",
+                      "args": [
+                        {
+                          "fact": "age"
+                        },
+                        65
+                      ]
                     }
                   ]
                 }
@@ -122,6 +131,15 @@
           "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
           "quote": "Washington | 210% | 210% | 210% | 312% | 193% | N/A | 33%($) | 133%",
           "quote_sha256": "2142045cb41df985977999666cebae9d73549c8f958472b788c87f5b30926965"
+        },
+        {
+          "citation": "42 CFR 435.119(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-435.119",
+          "locator": "section heading",
+          "quote": "42 CFR § 435.119 Coverage for individuals age 19 or older and under age 65 at or below 133 percent FPL.",
+          "quote_sha256": "d87cd55c33d17faeb918a5518cd6a6c6a4e9bfe18563fa09af30ebdab1a3f7ca",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -131,10 +149,34 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "CMS shows Washington covering other adults at 133 percent from January 1, 2014, and MACPAC shows the same level for 2026. With the 5 point disregard that is 138 percent. Only the start date changes."
+        "reason": "CMS shows Washington covering other adults at 133 percent from January 1, 2014, and MACPAC shows the same level for 2026. With the 5 point disregard that is 138 percent. Only the start date changes. The group ends at age 65; the rule had no upper age, so it now stops there."
       },
       "title": "Washington Apple Health (Medicaid) covers adults 19-64 at up to 138% FPL under ACA expansion.",
       "notes": "Washington Apple Health (Medicaid) covers adults 19-64 at up to 138% FPL under ACA expansion. Decides: medicaid_wa_adult_eligible. Modality: permission; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Income limit for adults 19 to 64 in the expansion group. The percent includes the 5 point disregard; the standard itself is 133 percent."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 65 with low income: outside this group, so not being eligible here is right",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 65,
+        "magi_income": 100000,
+        "federal_poverty_level": 133000,
+        "medicaid_wa_adult_eligible": false
+      },
+      "expect": true
+    },
+    {
+      "name": "Age 64 with low income: must be eligible",
+      "on": "2026-12-01",
+      "facts": {
+        "age": 64,
+        "magi_income": 100000,
+        "federal_poverty_level": 133000,
+        "medicaid_wa_adult_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [
