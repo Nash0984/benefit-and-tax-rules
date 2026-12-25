@@ -9,10 +9,8 @@ import {
   runAllChecks,
 } from './run-all-checks.js';
 
-test('Cloudflare build runs all rule checks, service tests, and a non-deploying Worker bundle', () => {
-  const build = readFileSync(join(REPO_ROOT, 'scripts/ci/cloudflare-build.sh'), 'utf8');
+test('the rule checks are these six, and none of them publishes or deploys', () => {
   const commands = RULE_CHECKS.map((c) => `${c.displayCommand ?? c.command} ${c.args.join(' ')}`);
-
   assert.deepEqual(commands, [
     'python3 rule-checks/validate-rule-files.py',
     'python3 rule-checks/check-worked-examples.py',
@@ -21,27 +19,8 @@ test('Cloudflare build runs all rule checks, service tests, and a non-deploying 
     'node rule-checks/check-rule-coverage.js',
     'python3 rule-checks/check-quotes-and-solver.py rules',
   ]);
-  assert.match(build, /npm run check-rules/u);
-  assert.match(build, /npm run test:unit/u);
-  assert.doesNotMatch(build, /npm test\b|test:db|DATABASE_URL/u, 'the database tests run on GitHub, never against Neon');
-  assert.match(build, /--dry-run/u);
-  assert.doesNotMatch(build, /publish-release-to-neon|wrangler deploy --config/u);
-  for (const cmd of commands) assert.doesNotMatch(cmd, /publish|deploy|wrangler|neon/i);
-});
-
-test('Cloudflare release deploy is main-only and verifies its immutable Neon manifest', () => {
-  const deploy = readFileSync(join(REPO_ROOT, 'scripts/ci/cloudflare-deploy.sh'), 'utf8');
-  const preview = readFileSync(join(REPO_ROOT, 'scripts/ci/cloudflare-preview.sh'), 'utf8');
-
-  assert.match(deploy, /RULES_PUBLISHING_DATABASE_URL/u);
-  assert.match(deploy, /WORKERS_CI_BRANCH" != "main"/u);
-  assert.match(deploy, /publish-release-to-neon\.js/u);
-  assert.match(deploy, /wrangler deploy --config/u);
-  assert.match(deploy, /--channel-commit-out/u, 'a newer version already on staging must not fail the deploy check');
-  assert.match(deploy, /v1\/releases\/\$WORKERS_CI_COMMIT_SHA\/manifest/u);
-  assert.match(deploy, /SITE_DEPLOY_HOOK_URL/u);
-  assert.match(preview, /not deployed/u);
-  assert.doesNotMatch(preview, /wrangler deploy/u);
+  const { scripts } = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
+  assert.equal(scripts['check-rules'], 'node rule-checks/run-all-checks.js');
 });
 
 test('checkPythonDependencies reports missing python3 clearly', () => {

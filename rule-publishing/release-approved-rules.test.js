@@ -231,16 +231,18 @@ const ENVIRONMENT = {
 const RUNS = `${ENVIRONMENT.GITHUB_API_URL}/repos/${ENVIRONMENT.GITHUB_REPOSITORY}/actions/workflows/publish-rules-to-neon.yml/runs?branch=main&per_page=30`;
 
 /** Presses the button with a small stand-in database, GitHub and public API, and records what it did. */
-function buttonWith({ staging = NEWER, production = OLDER, looks = [[run(), run({ head_sha: OLDER })]], served, storedRules = 2, stagedLater = false } = {}) {
+function buttonWith({ staging = NEWER, production = OLDER, looks = [[run(), run({ head_sha: OLDER })]], served, storedRules = 2, stagedLater = false, lostAfterRelease = false } = {}) {
   const channels = { staging, production };
   const did = { connections: 0, open: 0, waits: 0, sql: [], asked: [], said: [] };
   const at = '2026-12-25T18:24:35.854Z';
   const release = (commit) => ({ commit, version: '1', repository: 'r', published_at: at, manifest_sha256: MANIFEST, engine_sha256: 'e', rule_count: 2, version_count: 2, program_count: 1, jurisdiction_count: 1, fact_count: 1 });
   let changed = null;
+  let released = false;
   const query = async (text, params = []) => {
     did.sql.push(text.trim().split('\n')[0]);
     if (/^\s*INSERT INTO published\.release_channels/u.test(text)) { changed = [params[0], params[1]]; return { rows: [] }; }
-    if (text === 'COMMIT' && changed) { channels[changed[0]] = changed[1]; changed = null; }
+    if (text === 'COMMIT' && changed) { channels[changed[0]] = changed[1]; changed = null; released = true; }
+    if (released && lostAfterRelease) throw new Error('Connection terminated unexpectedly');
     if (text.includes('c.channel, c.updated_at')) return { rows: channels[params[0]] ? [{ channel: params[0], updated_at: at, ...release(channels[params[0]]) }] : [] };
     if (text.includes("c.channel = 'staging' FOR UPDATE")) return { rows: [{ release_commit: stagedLater ? 'f'.repeat(40) : channels.staging, manifest_sha256: MANIFEST }] };
     if (text.includes('c.release_commit AS commit')) return { rows: [{ commit: channels[params[0]], manifest_sha256: MANIFEST, published_at: at }] };
@@ -331,6 +333,12 @@ test('a press on rules that are already live changes nothing', async () => {
 test('a press says that the rules were released when the public address keeps serving the old version', async () => {
   const { pressed, channels } = buttonWith({ served: OLDER });
   await assert.rejects(pressed, stopped('yes', /could not be confirmed/u));
+  assert.equal(channels.production, NEWER);
+});
+
+test('a press never says that nothing was released once the release command has run and the database is gone', async () => {
+  const { pressed, channels } = buttonWith({ lostAfterRelease: true });
+  await assert.rejects(pressed, stopped('unknown', /Connection terminated/u));
   assert.equal(channels.production, NEWER);
 });
 
