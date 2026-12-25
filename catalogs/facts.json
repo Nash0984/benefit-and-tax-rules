@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1538,
+  "count": 1566,
   "facts": [
     {
       "id": "a_allot",
@@ -211,9 +211,10 @@
       "id": "adjusted_income",
       "unit": "cents",
       "programs": [
-        "snap"
+        "snap",
+        "tanf"
       ],
-      "ruleCount": 6
+      "ruleCount": 7
     },
     {
       "id": "admitted_refugee_or_granted_asylum_not_terminated",
@@ -621,8 +622,8 @@
       "ruleCount": 1
     },
     {
-      "id": "calWorksAssetTestApplies",
-      "unit": "count",
+      "id": "calWorksInfantExemptionUsed",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -631,6 +632,14 @@
     {
       "id": "calWorksSanctionApplied",
       "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "calWorksYoungChildExemptionUsed",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -944,6 +953,14 @@
       "ruleCount": 1
     },
     {
+      "id": "child_under_12_weeks",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "child_us_citizen",
       "unit": "bool",
       "programs": [
@@ -1106,7 +1123,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 11
+      "ruleCount": 10
     },
     {
       "id": "community_service_hours_monthly",
@@ -1212,7 +1229,7 @@
         "snap",
         "tanf"
       ],
-      "ruleCount": 5
+      "ruleCount": 8
     },
     {
       "id": "countable_earned_income",
@@ -1221,7 +1238,7 @@
         "ssi",
         "tanf"
       ],
-      "ruleCount": 14
+      "ruleCount": 15
     },
     {
       "id": "countable_income",
@@ -1230,7 +1247,7 @@
         "ssi",
         "tanf"
       ],
-      "ruleCount": 7
+      "ruleCount": 58
     },
     {
       "id": "countable_income_fpl_percent",
@@ -1788,18 +1805,18 @@
       "ruleCount": 1
     },
     {
-      "id": "employer_insurance_available",
+      "id": "employed_full_time",
       "unit": "bool",
       "programs": [
-        "medicaid"
+        "tanf"
       ],
       "ruleCount": 1
     },
     {
-      "id": "employment_months",
-      "unit": "months",
+      "id": "employer_insurance_available",
+      "unit": "bool",
       "programs": [
-        "tanf"
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -2005,7 +2022,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 376
+      "ruleCount": 370
     },
     {
       "id": "federally_funded",
@@ -2114,14 +2131,6 @@
       "ruleCount": 1
     },
     {
-      "id": "fl_tanf_income_limit",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fleeing_felon",
       "unit": "bool",
       "programs": [
@@ -2184,10 +2193,9 @@
       "unit": "cents",
       "programs": [
         "liheap",
-        "snap",
-        "tanf"
+        "snap"
       ],
-      "ruleCount": 8
+      "ruleCount": 7
     },
     {
       "id": "fpl_138_percent",
@@ -2244,10 +2252,9 @@
       "unit": "cents",
       "programs": [
         "medicaid",
-        "snap",
-        "tanf"
+        "snap"
       ],
-      "ruleCount": 10
+      "ruleCount": 9
     },
     {
       "id": "fpl_205_percent",
@@ -2338,14 +2345,6 @@
       "ruleCount": 1
     },
     {
-      "id": "fpl_60_percent",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fpl_presumptive_threshold",
       "unit": "cents",
       "programs": [
@@ -2387,6 +2386,30 @@
     },
     {
       "id": "fvoWaiverActive",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "fvo_waiver_names_child_support_cooperation",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "fvo_waiver_names_time_limit",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "fvo_waiver_names_work_requirement",
       "unit": "bool",
       "programs": [
         "tanf"
@@ -2462,7 +2485,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 67
+      "ruleCount": 65
     },
     {
       "id": "gross_monthly_income",
@@ -2481,7 +2504,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 302
+      "ruleCount": 266
     },
     {
       "id": "group_has_highest_income_standard",
@@ -2506,7 +2529,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 5
     },
     {
       "id": "hardship_determination",
@@ -2522,7 +2545,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "hasAdlImpairingDisability",
@@ -2538,7 +2561,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 9
+      "ruleCount": 8
     },
     {
       "id": "hasDisablingMentalDisorder",
@@ -2632,9 +2655,10 @@
       "id": "has_elderly_or_disabled",
       "unit": "bool",
       "programs": [
-        "snap"
+        "snap",
+        "tanf"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "has_electric_account",
@@ -3042,7 +3066,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "household_has_sponsored_alien",
@@ -3129,7 +3153,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 34
+      "ruleCount": 52
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -3502,12 +3526,36 @@
       "ruleCount": 1
     },
     {
+      "id": "infantAgeDays",
+      "unit": "days",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "infantAgeMonths",
       "unit": "months",
       "programs": [
         "tanf"
       ],
-      "ruleCount": 9
+      "ruleCount": 8
+    },
+    {
+      "id": "infant_exemption_claimed",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "infant_exemption_months_used",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "initial",
@@ -3744,7 +3792,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 64
+      "ruleCount": 63
     },
     {
       "id": "is_primary_residence",
@@ -5175,14 +5223,6 @@
       "ruleCount": 1
     },
     {
-      "id": "md_standard_of_need",
-      "unit": "cents",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "meAspireCountableMonths",
       "unit": "months",
       "programs": [
@@ -6362,6 +6402,14 @@
       "ruleCount": 1
     },
     {
+      "id": "mfip_family_wage_level",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "mi_fip_income_limit",
       "unit": "cents",
       "programs": [
@@ -6407,7 +6455,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 5
+      "ruleCount": 8
     },
     {
       "id": "monthly_income_dollars",
@@ -6638,7 +6686,7 @@
       "ruleCount": 1
     },
     {
-      "id": "nyFaAssetTestApplies",
+      "id": "nyFaSanctionApplied",
       "unit": "count",
       "programs": [
         "tanf"
@@ -6646,8 +6694,24 @@
       "ruleCount": 1
     },
     {
-      "id": "nyFaSanctionApplied",
-      "unit": "count",
+      "id": "nyInfantCareExemptionExtendedByDistrict",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "nyInfantCareExemptionMonthsUsed",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "nyInfantCareExemptionMonthsUsedForThisChild",
+      "unit": "months",
       "programs": [
         "tanf"
       ],
@@ -6710,6 +6774,14 @@
       "ruleCount": 1
     },
     {
+      "id": "oregon_exit_limit_increase_applies",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "other_bases_considered",
       "unit": "bool",
       "programs": [
@@ -6722,14 +6794,6 @@
       "unit": "count",
       "programs": [
         "child-tax-credit-and-credit-for-other-dependents"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "owfAdultBenefitCents",
-      "unit": "cents",
-      "programs": [
-        "tanf"
       ],
       "ruleCount": 1
     },
@@ -6763,7 +6827,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "owfSanctionApplied",
@@ -6798,8 +6862,24 @@
       "ruleCount": 1
     },
     {
-      "id": "paCaSanctionDurationMonths",
-      "unit": "months",
+      "id": "paCaSanctionDurationDays",
+      "unit": "days",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "paCaSanctionOccurrence",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "paCaSanctionPermanent",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -7219,6 +7299,14 @@
       "ruleCount": 1
     },
     {
+      "id": "receives_federally_funded_child_care",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "receives_food_and_shelter",
       "unit": "bool",
       "programs": [
@@ -7259,12 +7347,37 @@
       "ruleCount": 2
     },
     {
+      "id": "receives_ssdi",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "receives_ssi",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "receives_ssi_or_ssdi",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "receives_tanf",
       "unit": "bool",
       "programs": [
+        "tanf",
         "wic"
       ],
-      "ruleCount": 2
+      "ruleCount": 5
     },
     {
       "id": "receivingSsiInNonPassThroughState",
@@ -8347,6 +8460,14 @@
       "ruleCount": 1
     },
     {
+      "id": "snap_standard_deduction",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "snap_student_ineligible",
       "unit": "bool",
       "programs": [
@@ -8993,22 +9114,15 @@
       "ruleCount": 1
     },
     {
-      "id": "tanfAssetTestApplies",
-      "unit": "count",
-      "programs": [
-        "tanf"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "tanfEnrolled",
       "unit": "bool",
       "programs": [
         "national-school-lunch-program",
         "summer-ebt",
+        "tanf",
         "wic"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "tanfGrantCents",
@@ -9016,7 +9130,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "tanfMaxBenefitCents",
@@ -9040,7 +9154,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 45
+      "ruleCount": 30
     },
     {
       "id": "tanfSanctionApplied",
@@ -9105,6 +9219,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "tanf_benefit_standard",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "tanf_budget_group_size",
@@ -9192,7 +9314,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 35
+      "ruleCount": 34
     },
     {
       "id": "tanf_dc_income_eligible",
@@ -9249,6 +9371,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "tanf_employed_members",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "tanf_family_composition_eligible",
@@ -9321,6 +9451,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "tanf_gross_income_limit",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "tanf_hardship_extension_eligible",
@@ -9576,7 +9714,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 3
+      "ruleCount": 6
     },
     {
       "id": "tanf_monthly_unearned_income",
@@ -9584,7 +9722,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "tanf_months_in_window",
@@ -9592,7 +9730,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "tanf_months_received",
@@ -9675,6 +9813,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tanf_need_standard",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 7
+    },
+    {
       "id": "tanf_nh_categorical_eligible",
       "unit": "bool",
       "programs": [
@@ -9740,6 +9886,22 @@
     },
     {
       "id": "tanf_nm_work_requirement_met",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanf_noncompliance_occurrence",
+      "unit": "count",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tanf_nonparent_relative_child_only_request",
       "unit": "bool",
       "programs": [
         "tanf"
@@ -9816,15 +9978,16 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 3
+      "ruleCount": 6
     },
     {
       "id": "tanf_recipient",
       "unit": "bool",
       "programs": [
-        "liheap"
+        "liheap",
+        "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "tanf_ri_categorical_eligible",
@@ -9856,7 +10019,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "tanf_sd_categorical_eligible",
@@ -9881,6 +10044,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "tanf_standard_of_need",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 10
     },
     {
       "id": "tanf_state_participation_rate_met",
@@ -10064,7 +10235,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 4
     },
     {
       "id": "tanf_wy_categorical_eligible",
@@ -10302,12 +10473,60 @@
       "ruleCount": 1
     },
     {
+      "id": "txBudgetaryNeeds",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "txEidPhase",
       "unit": "count",
       "programs": [
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "txNetIncomeForBudgetaryNeedsTest",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "txNinetyPercentDeductionMonth",
+      "unit": "bool",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "txRecognizableNeeds",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "txStateTimeLimitMonths",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "txStateTimeLimitMonthsUsed",
+      "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "tx_tanf_income_limit",
@@ -12014,6 +12233,14 @@
       "ruleCount": 1
     },
     {
+      "id": "workFirstSanctionReductionCents",
+      "unit": "cents",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "workParticipationExempt",
       "unit": "count",
       "programs": [
@@ -12513,7 +12740,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 3
     },
     {
       "id": "youngest_qualifying_child_age",
