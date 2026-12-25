@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1569,
+  "count": 1575,
   "facts": [
     {
       "id": "a_allot",
@@ -266,6 +266,14 @@
         "tanf"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "alaska_allotment_area",
+      "unit": "code",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 4
     },
     {
       "id": "alaska_utility_area",
@@ -1047,6 +1055,14 @@
       "ruleCount": 1
     },
     {
+      "id": "church_employee_income",
+      "unit": "cents",
+      "programs": [
+        "self-employment-tax"
+      ],
+      "ruleCount": 6
+    },
+    {
       "id": "citizen_national_or_resident_of_us_canada_or_mexico",
       "unit": "bool",
       "programs": [
@@ -1748,7 +1764,7 @@
       "programs": [
         "ssi"
       ],
-      "ruleCount": 1
+      "ruleCount": 5
     },
     {
       "id": "eligible_during_retroactive_period",
@@ -2093,11 +2109,12 @@
         "maryland-income-tax",
         "medicaid",
         "policy-parameters",
+        "self-employment-tax",
         "social-security-oasdi-and-ssdi",
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 18
+      "ruleCount": 22
     },
     {
       "id": "fip_closure",
@@ -3854,10 +3871,11 @@
       "programs": [
         "earned-income-tax-credit",
         "liheap",
+        "medicaid",
         "snap",
         "tanf"
       ],
-      "ruleCount": 14
+      "ruleCount": 24
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -5179,9 +5197,10 @@
       "unit": "bool",
       "programs": [
         "earned-income-tax-credit",
+        "philadelphia-property-tax-freeze",
         "philadelphia-wage-tax-refund"
       ],
-      "ruleCount": 3
+      "ruleCount": 5
     },
     {
       "id": "marriedFilingJointly",
@@ -6354,6 +6373,14 @@
         "snap"
       ],
       "ruleCount": 8
+    },
+    {
+      "id": "medicare_wages_on_return",
+      "unit": "cents",
+      "programs": [
+        "self-employment-tax"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "meetsAbawdDefinition",
@@ -7700,6 +7727,22 @@
       "ruleCount": 2
     },
     {
+      "id": "self_employment_income_on_return",
+      "unit": "cents",
+      "programs": [
+        "self-employment-tax"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "self_employment_net_profit",
+      "unit": "cents",
+      "programs": [
+        "self-employment-tax"
+      ],
+      "ruleCount": 6
+    },
+    {
       "id": "services_performed_by_an_alien",
       "unit": "bool",
       "programs": [
@@ -8715,6 +8758,14 @@
         "social-security-oasdi-and-ssdi"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "social_security_wages",
+      "unit": "cents",
+      "programs": [
+        "self-employment-tax"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "spouse_has_ssn_meeting_section_32_m_on_return",

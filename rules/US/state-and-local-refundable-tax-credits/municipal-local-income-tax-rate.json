@@ -56,6 +56,14 @@
       "expect": 3.74
     },
     {
+      "name": "Philadelphia from July 1, 2026: 3.735%",
+      "on": "2026-07-01",
+      "facts": {
+        "municipality": "PHL"
+      },
+      "expect": 3.735
+    },
+    {
       "name": "Philadelphia Census Place FIPS 4260000 resolves to PHL rate",
       "on": "2026-01-15",
       "facts": {

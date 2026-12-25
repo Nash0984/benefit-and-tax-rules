@@ -160,8 +160,19 @@ function defaultInitialMembers() {
   }];
 }
 
+export const SNAP_AREAS = Object.freeze([
+  { id: '48-states-and-dc', label: 'One of the 48 States or DC', facts: { jurisdiction_code: 'US' } },
+  { id: 'alaska-urban', label: 'Alaska, urban', facts: { jurisdiction_code: 'AK', alaska_allotment_area: 'alaska-urban' } },
+  { id: 'alaska-rural-1', label: 'Alaska, rural 1', facts: { jurisdiction_code: 'AK', alaska_allotment_area: 'alaska-rural-1' } },
+  { id: 'alaska-rural-2', label: 'Alaska, rural 2', facts: { jurisdiction_code: 'AK', alaska_allotment_area: 'alaska-rural-2' } },
+  { id: 'hawaii', label: 'Hawaii', facts: { jurisdiction_code: 'HI' } },
+  { id: 'guam', label: 'Guam', facts: { jurisdiction_code: 'GU' } },
+  { id: 'virgin-islands', label: 'U.S. Virgin Islands', facts: { jurisdiction_code: 'VI' } },
+]);
+
 export function defaultSnapFacts() {
   return {
+    area: '48-states-and-dc',
     rentDollars: '',
     utilitiesDollars: '',
     dependentCareDollars: '',
@@ -177,7 +188,10 @@ export function defaultSnapFacts() {
 /** Converts optional SNAP housing and deduction form inputs into rule-engine facts (whole cents and booleans). */
 export function buildSnapFacts(draft = {}) {
   const homeless = draft.homeless === true;
+  const area = SNAP_AREAS.find((item) => item.id === (draft.area ?? '48-states-and-dc'));
+  if (!area) throw new Error('Choose where the household lives from the list.');
   return {
+    ...area.facts,
     rent: dollarsToCents(draft.rentDollars, 'Monthly rent or mortgage'),
     util: dollarsToCents(draft.utilitiesDollars, 'Monthly utilities'),
     depcare: dollarsToCents(draft.dependentCareDollars, 'Monthly dependent care'),
@@ -776,6 +790,16 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
       el('label', { class: 'usa-checkbox__label', for: id }, label));
   };
 
+  const snapAreaSelect = el('select', {
+    class: 'usa-select',
+    id: 'roster-snap-area',
+    name: 'snapArea',
+    onchange: (event) => {
+      snapFacts.area = event.target.value;
+      activateSnapFacts();
+    },
+  }, SNAP_AREAS.map(({ id, label }) => el('option', { value: id, selected: id === snapFacts.area }, label)));
+
   const snapFactsSection = el('details', { class: 'roster-snap-details margin-top-2', id: 'roster-snap-facts-details' },
     el('summary', { class: 'roster-snap-details__summary' }, 'Optional housing and deduction facts (for SNAP)'),
     el('div', { class: 'roster-snap-details__body' },
@@ -784,6 +808,9 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
       el('div', { class: 'usa-checkbox margin-bottom-2' },
         includeSnapCheckbox,
         el('label', { class: 'usa-checkbox__label', for: 'roster-include-snap-facts' }, 'Include these housing and deduction facts when screening')),
+      el('div', { class: 'margin-bottom-2' },
+        el('label', { class: 'usa-label', for: 'roster-snap-area' }, 'Where the household lives'),
+        snapAreaSelect),
       el('div', { class: 'auth-grid-3' },
         el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-rent' }, 'Monthly rent or mortgage ($)'), snapDollarInput('roster-snap-rent', 'rent', 'rentDollars')),
         el('div', {}, el('label', { class: 'usa-label', for: 'roster-snap-util' }, 'Monthly utilities ($)'), snapDollarInput('roster-snap-util', 'util', 'utilitiesDollars')),

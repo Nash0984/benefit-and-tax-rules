@@ -808,6 +808,7 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
     initialMonth: false,
   });
   assert.deepEqual(converted, {
+    jurisdiction_code: 'US',
     rent: 120000,
     util: 30050,
     depcare: 20000,
@@ -819,6 +820,11 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
     initial: false,
   });
   assert.throws(() => buildSnapFacts({ rentDollars: '-50' }), /non-negative dollar amount/u);
+  const ruralAlaska = buildSnapFacts({ area: 'alaska-rural-2' });
+  assert.equal(ruralAlaska.jurisdiction_code, 'AK');
+  assert.equal(ruralAlaska.alaska_allotment_area, 'alaska-rural-2');
+  assert.equal(buildSnapFacts({ area: 'hawaii' }).alaska_allotment_area, undefined);
+  assert.throws(() => buildSnapFacts({ area: 'atlantis' }), /Choose where the household lives/u);
 
   const payloadWithSnap = buildRosterPayload({
     members: MIXED_HOUSEHOLD_EXAMPLE,
@@ -916,6 +922,7 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       // Entered facts were forwarded in the facts object to POST /v1/roster/evaluate
       assert.equal(postedPayloads.length, 1);
       assert.deepEqual(postedPayloads[0].facts, {
+        jurisdiction_code: 'US',
         rent: 120000,
         util: 30000,
         depcare: 20000,
