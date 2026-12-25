@@ -88,6 +88,10 @@ GAPS = json.loads((VER / 'gaps-2026-12-20.json').read_text(encoding='utf-8'))
 # the SSI pointers to SI 00502.109 and SI 00502.112, and the California Medi-Cal split). Its case quotes join the second round's.
 SETTLE = json.loads((VER / 'settle-2026-12-20.json').read_text(encoding='utf-8'))
 GAPS['cases'].update(SETTLE['cases'])
+# 2026-12-25: verification/medicare-five-years-2026-12-25.json. The four codes that hold a green card need five years of residence for Medicare unless they have work credits.
+FIVE_YEARS = json.loads((VER / 'medicare-five-years-2026-12-25.json').read_text(encoding='utf-8'))
+GAPS['cases'].update(FIVE_YEARS['cases'])
+LAW.update({('mcr', s): 'W' for s in ('lpr', 'lprh', 'siv', 'am')})
 LAW[('rca', 'hp')] = 'S'
 # Graham, 2026-12-20 ("Yes, second PR"), after the check of the 19 rules (answers the sources do not support):
 LAW[('ptc', 'pasy')] = 'S'   # 45 CFR 155.20(11) counts a pending asylum applicant only if under 14 or holding a work permit (item (6))
@@ -103,8 +107,9 @@ SPLIT = {}
 RULE_TEXT = {
     'mcd': (next(p['rule'] for p in CROSS['programs'] if p['id'] == 'mcd') + ' An Amerasian with a green card qualifies with no five-year wait; one who has not become a '
             'green card holder does not, so that answer is some people.'),
-    'mcr': ('Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders who buy in without '
-            'work credits need five years of residence. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the '
+    'mcr': ('Limited to citizens, green card holders, Cuban and Haitian entrants and COFA citizens. Green card holders without '
+            'enough work credits need five years of continuous residence in the United States first, and that includes those who came as refugees, special immigrants or '
+            'Amerasians. Green card holders with enough work credits have no wait. People already enrolled on July 4, 2025 who are outside those groups lose coverage after the '
             'statute\'s 18 months (section 1899C(b)(1) of the Social Security Act, January 4, 2027); CMS says their entitlement ends at the end of January 2027, '
             'so coverage is gone February 1, 2027. Until January 1, 2027, the buy-in rule in 42 CFR 406.20 names only citizens and green card holders. A CMS '
             'final rule published November 9, 2026 adds Cuban and Haitian entrants and COFA citizens from January 1, 2027, and this rule shows Yes for them from that day.'),
@@ -138,6 +143,8 @@ FIX_NOTES = {
 for _k, _v in GAPS['program_notes'].items():
     FIX_NOTES[_k] = FIX_NOTES.get(_k, '') + _v
 for _k, _v in SETTLE['program_notes'].items():
+    FIX_NOTES[_k] = FIX_NOTES.get(_k, '') + _v
+for _k, _v in FIVE_YEARS['program_notes'].items():
     FIX_NOTES[_k] = FIX_NOTES.get(_k, '') + _v
 HP_ROLE = {
     'rca': 'Statute covers a spouse or child paroled after the main windows; the DCL sets 12 months from the eligibility date',
