@@ -2,7 +2,11 @@ import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity, factsFor
 import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
-const UNSUPPORTED_LIMITATION = 'No program decision rule is registered for this program and jurisdiction.';
+const UNSUPPORTED_LIMITATION = 'No program decision rule is registered; applicability has not been assessed.';
+const APPLICABILITY_STATES = new Set(['unknown', 'applicable', 'not_applicable']);
+const COVERAGE_STATES = new Set(['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
+const LIFECYCLE_STATES = new Set(['draft', 'active', 'retired']);
+const VALIDATION_EVIDENCE_KINDS = new Set(['authority', 'test', 'independent_review']);
 export const CALIFORNIA_SNAP_DECISION_RULE_ID = 'fr-ca-snap-calfresh-financial-abawd-eligibility';
 export const CALIFORNIA_SNAP_MEMBER_CHECKS = Object.freeze([
   { fact: 'all_members_abawd_eligible', ruleId: 'snap.elig.member.abawd-ok' },
@@ -32,8 +36,81 @@ export function indexJurisdictionNames(jurisdictions) {
 
 /** Validate the explicit decision-rule register and build its pair lookup. */
 export function indexProgramDecisions({ programs, jurisdictions, decisionRules, rules = null }) {
-  if (decisionRules?.format !== 'program-decisions/1' || !Array.isArray(decisionRules.decisions)) {
-    throw new Error('decision rules must use the program-decisions/1 format');
+  if (decisionRules?.format !== 'program-decisions/2' || !Array.isArray(decisionRules.decisions)) {
+    throw new Error('decision rules must use the program-decisions/2 format');
+  }
+  const defaults = decisionRules.coverage?.defaults;
+  if (!defaults || !defaults.registered || !defaults.unregistered) {
+    throw new Error('decision rules must define registered and unregistered coverage defaults');
+  }
+  const validateEvidence = (evidence, label) => {
+    if (!Array.isArray(evidence) || evidence.some((item) => !item || typeof item !== 'object' || Array.isArray(item)
+      || !VALIDATION_EVIDENCE_KINDS.has(item.kind) || typeof item.reference !== 'string' || !item.reference.trim()
+      || (item.description !== undefined && (typeof item.description !== 'string' || !item.description.trim())))) {
+      throw new Error(`${label} must contain validation evidence with a supported kind and non-empty reference`);
+    }
+  };
+  const normalizeAssessment = (source, fallback, label) => {
+    const value = (key) => source[key] === undefined ? fallback[key] : source[key];
+    const assessment = {
+      applicability: value('applicability'),
+      coverage: value('coverage'),
+      lifecycle: value('lifecycle'),
+      validationEvidence: value('validationEvidence'),
+      ...(source.scope !== undefined ? { scope: source.scope } : {}),
+    };
+    if (!APPLICABILITY_STATES.has(assessment.applicability)) {
+      throw new Error(`${label} has an invalid applicability state`);
+    }
+    if (!COVERAGE_STATES.has(assessment.coverage)) throw new Error(`${label} has an invalid coverage state`);
+    if (assessment.lifecycle !== null && !LIFECYCLE_STATES.has(assessment.lifecycle)) {
+      throw new Error(`${label} has an invalid lifecycle state`);
+    }
+    validateEvidence(assessment.validationEvidence, label);
+    if (assessment.applicability === 'unknown') {
+      if (assessment.coverage !== 'not_assessed' || assessment.lifecycle !== null) {
+        throw new Error(`${label} with unknown applicability must be not_assessed with no lifecycle`);
+      }
+    } else if (assessment.applicability === 'not_applicable') {
+      if (assessment.coverage !== 'not_applicable' || !assessment.lifecycle) {
+        throw new Error(`${label} marked not_applicable must have not_applicable coverage and a lifecycle`);
+      }
+      if (!assessment.validationEvidence.some((item) => item.kind === 'authority')) {
+        throw new Error(`${label} marked not_applicable must cite authority evidence`);
+      }
+    } else {
+      if (!assessment.lifecycle) throw new Error(`${label} with known applicability must have a lifecycle`);
+      if (!['not_modelled', 'partial', 'complete_for_scope'].includes(assessment.coverage)) {
+        throw new Error(`${label} marked applicable must use not_modelled, partial or complete_for_scope coverage`);
+      }
+      if (assessment.coverage === 'complete_for_scope') {
+        const { scope } = assessment;
+        if (!scope || typeof scope !== 'object' || Array.isArray(scope)
+          || typeof scope.decision !== 'string' || !scope.decision.trim()
+          || typeof scope.population !== 'string' || !scope.population.trim()
+          || !Array.isArray(scope.exclusions) || scope.exclusions.some((item) => typeof item !== 'string' || !item.trim())) {
+          throw new Error(`${label} complete_for_scope coverage needs a decision, population and exclusions list`);
+        }
+        const kinds = new Set(assessment.validationEvidence.map((item) => item.kind));
+        if (!kinds.has('authority') || !kinds.has('test')) {
+          throw new Error(`${label} complete_for_scope coverage needs authority and test evidence`);
+        }
+        if (assessment.lifecycle !== 'active') {
+          throw new Error(`${label} complete_for_scope coverage must be active`);
+        }
+      }
+    }
+    return assessment;
+  };
+  const registeredDefaults = normalizeAssessment(defaults.registered, {}, 'registered coverage defaults');
+  const unregisteredDefaults = normalizeAssessment(defaults.unregistered, {}, 'unregistered coverage defaults');
+  if (registeredDefaults.applicability !== 'applicable' || registeredDefaults.coverage !== 'partial'
+    || registeredDefaults.lifecycle !== 'active') {
+    throw new Error('registered coverage defaults must describe active, partial, applicable rules');
+  }
+  if (unregisteredDefaults.applicability !== 'unknown' || unregisteredDefaults.coverage !== 'not_assessed'
+    || unregisteredDefaults.lifecycle !== null) {
+    throw new Error('unregistered coverage defaults must leave applicability and coverage unassessed');
   }
   const knownPrograms = new Map(programs.map((entry) => [entry.id, entry]));
   const jurisdictionNames = indexJurisdictionNames(jurisdictions);
@@ -43,10 +120,26 @@ export function indexProgramDecisions({ programs, jurisdictions, decisionRules, 
     if (jurisdictionNames.get(normalizeJurisdiction(decision.jurisdiction)) !== decision.jurisdiction) {
       throw new Error(`decision rule must use canonical jurisdiction id ${decision.jurisdiction}`);
     }
-    if (!knownPrograms.get(decision.program).jurisdictions.includes(decision.jurisdiction)) {
+    const assessment = normalizeAssessment(decision, registeredDefaults, `decision ${decision.program}/${decision.jurisdiction}`);
+    const hasRule = typeof decision.ruleId === 'string' && Boolean(decision.ruleId.trim());
+    if (assessment.applicability === 'applicable' && assessment.coverage !== 'not_modelled'
+      && !knownPrograms.get(decision.program).jurisdictions.includes(decision.jurisdiction)) {
       throw new Error(`decision rule ${decision.ruleId} has no catalog rules for ${decision.program}/${decision.jurisdiction}`);
     }
-    if (rules) {
+    if (assessment.applicability === 'not_applicable' && hasRule) {
+      throw new Error(`not_applicable decision ${decision.program}/${decision.jurisdiction} must not name a rule`);
+    }
+    if (assessment.applicability === 'applicable' && assessment.coverage === 'not_modelled') {
+      if (hasRule || !assessment.validationEvidence.some((item) => item.kind === 'authority')) {
+        throw new Error(`not_modelled decision ${decision.program}/${decision.jurisdiction} must have no rule and cite authority evidence`);
+      }
+    }
+    if (assessment.coverage === 'partial' || assessment.coverage === 'complete_for_scope') {
+      if (!hasRule) throw new Error(`${assessment.coverage} decision ${decision.program}/${decision.jurisdiction} must name a rule`);
+    } else if (hasRule) {
+      throw new Error(`${assessment.coverage} decision ${decision.program}/${decision.jurisdiction} must not name a rule`);
+    }
+    if (hasRule && rules) {
       const rule = rules.get(decision.ruleId);
       if (!rule) throw new Error(`decision rule ${decision.ruleId} does not exist`);
       if (rule.program !== decision.program || rule.jurisdiction !== decision.jurisdiction) {
@@ -56,21 +149,49 @@ export function indexProgramDecisions({ programs, jurisdictions, decisionRules, 
     if (index.has(pairKey(decision.program, decision.jurisdiction))) {
       throw new Error(`duplicate decision rule for ${decision.program}/${decision.jurisdiction}`);
     }
-    if (!Array.isArray(decision.limitations) || decision.limitations.length === 0 || decision.limitations.some((item) => typeof item !== 'string' || !item.trim())) {
-      throw new Error(`decision rule ${decision.ruleId} must list its coverage limitations`);
+    if (assessment.coverage === 'partial'
+      && (!Array.isArray(decision.limitations) || decision.limitations.length === 0 || decision.limitations.some((item) => typeof item !== 'string' || !item.trim()))) {
+      throw new Error(`partial decision ${decision.ruleId} must list its coverage limitations`);
     }
-    index.set(pairKey(decision.program, decision.jurisdiction), decision);
+    if (decision.limitations !== undefined
+      && (!Array.isArray(decision.limitations) || decision.limitations.some((item) => typeof item !== 'string' || !item.trim()))) {
+      throw new Error(`decision ${decision.program}/${decision.jurisdiction} limitations must be non-empty strings`);
+    }
+    index.set(pairKey(decision.program, decision.jurisdiction), { ...decision, ...assessment });
   }
+  index.coverageDefaults = { registered: registeredDefaults, unregistered: unregisteredDefaults };
   return index;
 }
 
-/** A complete catalog view: every program/jurisdiction pair with rules is explicit, including unsupported pairs. */
+function publicProgramDecision({ program, jurisdiction, decision, defaults }) {
+  const assessment = decision ?? defaults.unregistered;
+  const activeRule = Boolean(decision?.ruleId) && assessment.lifecycle === 'active'
+    && ['partial', 'complete_for_scope'].includes(assessment.coverage);
+  return {
+    program,
+    jurisdiction,
+    // Kept as a compatibility summary. Use applicability, coverage and lifecycle for current meaning.
+    status: activeRule ? (assessment.coverage === 'complete_for_scope' ? 'complete' : 'partial') : 'unsupported',
+    applicability: assessment.applicability,
+    coverage: assessment.coverage,
+    lifecycle: assessment.lifecycle,
+    validationEvidence: assessment.validationEvidence,
+    ...(assessment.scope ? { scope: assessment.scope } : {}),
+    ruleId: decision?.ruleId ?? null,
+    limitations: decision?.limitations ?? (decision ? [] : [UNSUPPORTED_LIMITATION]),
+  };
+}
+
+/** A complete catalog view: every program/jurisdiction pair is listed, with unknown applicability kept distinct. */
 export function listProgramDecisions({ programs, jurisdictions, decisionIndex }) {
   return programs.flatMap((program) => jurisdictions.map(({ id: jurisdiction }) => {
     const decision = decisionIndex.get(pairKey(program.id, jurisdiction));
-    return decision
-      ? { program: program.id, jurisdiction, status: 'partial', ruleId: decision.ruleId, limitations: decision.limitations }
-      : { program: program.id, jurisdiction, status: 'unsupported', ruleId: null, limitations: [] };
+    return publicProgramDecision({
+      program: program.id,
+      jurisdiction,
+      decision,
+      defaults: decisionIndex.coverageDefaults,
+    });
   }));
 }
 
@@ -81,9 +202,7 @@ export function describeProgramDecision({ program, jurisdiction, programs, juris
   const canonicalJurisdiction = indexJurisdictionNames(jurisdictions).get(normalizeJurisdiction(jurisdiction));
   if (!canonicalJurisdiction) throw new ServiceError(404, 'unknown_jurisdiction', `No jurisdiction matches ${jurisdiction.slice(0, 120)}.`);
   const decision = decisionIndex.get(pairKey(program, canonicalJurisdiction));
-  return decision
-    ? { program, jurisdiction: canonicalJurisdiction, status: 'partial', ruleId: decision.ruleId, limitations: decision.limitations }
-    : { program, jurisdiction: canonicalJurisdiction, status: 'unsupported', ruleId: null, limitations: [UNSUPPORTED_LIMITATION] };
+  return publicProgramDecision({ program, jurisdiction: canonicalJurisdiction, decision, defaults: decisionIndex.coverageDefaults });
 }
 
 function reachableRules(book, rootId) {
@@ -243,21 +362,30 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
       throw error;
     }
   }
-  if (description.status === 'unsupported') {
-    return {
-      ...description,
-      decisionStatus: description.status,
-      day: evaluatedOn,
-      release: releaseInfo,
-      effectiveDate: null,
-      coverage: 'unsupported',
-      result: null,
-      requiredFacts: [],
-      trace: [],
-      legalSources: [],
-      ...(derived ? { derivedUnits: derived.units, unitTrace: derived.trace } : {}),
-      notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
-    };
+  const unavailableOutcome = description.lifecycle !== null && description.lifecycle !== 'active'
+    ? 'not_active'
+    : description.applicability === 'not_applicable'
+      ? 'not_applicable'
+      : description.coverage === 'not_modelled'
+        ? 'not_modelled'
+        : 'not_assessed';
+  const unavailableResult = (runtimeOutcome) => ({
+    ...description,
+    decisionStatus: description.status,
+    status: 'unsupported',
+    runtimeOutcome,
+    day: evaluatedOn,
+    release: releaseInfo,
+    effectiveDate: null,
+    result: null,
+    requiredFacts: [],
+    trace: [],
+    legalSources: [],
+    ...(derived ? { derivedUnits: derived.units, unitTrace: derived.trace } : {}),
+    notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
+  });
+  if (!description.ruleId || description.lifecycle !== 'active') {
+    return unavailableResult(unavailableOutcome);
   }
   const { ruleId } = description;
   const rootRule = book.rule(ruleId);
@@ -327,11 +455,11 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     ...description,
     decisionStatus: description.status,
     status: requiredFacts.length ? 'needs_facts' : 'resolved',
+    runtimeOutcome: requiredFacts.length ? 'needs_facts' : 'resolved',
     day: evaluatedOn,
     entity,
     release: releaseInfo,
     effectiveDate: explanation.inForceFrom,
-    coverage: 'partial',
     result,
     requiredFacts,
     trace,
@@ -350,6 +478,10 @@ function summarizeRosterDecision(res) {
     ruleId: res.ruleId,
     entity: res.entity ?? null,
     status: res.status,
+    runtimeOutcome: res.runtimeOutcome,
+    applicability: res.applicability,
+    coverage: res.coverage,
+    lifecycle: res.lifecycle,
     derivedUnit: res.derivedUnit ?? null,
     ...(res.memberEvaluations ? { memberEvaluations: res.memberEvaluations } : {}),
     result: res.result,

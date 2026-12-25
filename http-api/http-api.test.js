@@ -146,6 +146,10 @@ test('http api: program decisions include every pair and accept case-insensitive
     const metadata = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('uNiTeD sTaTeS')}`));
     assert.equal(metadata.body.jurisdiction, 'US');
     assert.equal(metadata.body.status, 'partial');
+    assert.equal(metadata.body.applicability, 'applicable');
+    assert.equal(metadata.body.coverage, 'partial');
+    assert.equal(metadata.body.lifecycle, 'active');
+    assert.deepEqual(metadata.body.validationEvidence, []);
     assert.equal(metadata.body.ruleId, 'fr-us-ccdf-overall-eligible-gate');
 
     const decision = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('u.s.')}/evaluate`, {
@@ -158,7 +162,10 @@ test('http api: program decisions include every pair and accept case-insensitive
     }));
     assert.equal(decision.status, 200);
     assert.equal(decision.body.status, 'resolved');
+    assert.equal(decision.body.runtimeOutcome, 'resolved');
     assert.equal(decision.body.decisionStatus, 'partial');
+    assert.equal(decision.body.applicability, 'applicable');
+    assert.equal(decision.body.coverage, 'partial');
     assert.deepEqual(decision.body.result, { value: true, unit: 'bool', period: 'none' });
     assert.deepEqual(decision.body.requiredFacts, []);
     assert.equal(decision.body.trace[0].id, decision.body.ruleId);
@@ -170,8 +177,22 @@ test('http api: program decisions include every pair and accept case-insensitive
       method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
     }));
     assert.equal(missingFacts.body.status, 'needs_facts');
+    assert.equal(missingFacts.body.runtimeOutcome, 'needs_facts');
     assert.equal(missingFacts.body.requiredFacts.length, 4);
     assert.deepEqual(missingFacts.body.trace, []);
+    const unassessed = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/CA/evaluate`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
+    }));
+    assert.equal(unassessed.body.runtimeOutcome, 'not_assessed');
+    assert.equal(unassessed.body.applicability, 'unknown');
+    assert.equal(unassessed.body.coverage, 'not_assessed');
+    const notInForce = await json(await fetch(`${base}/v1/decisions/snap/CA/evaluate`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: '2026-09-30' }),
+    }));
+    assert.equal(notInForce.status, 200);
+    assert.equal(notInForce.body.runtimeOutcome, 'not_in_force');
+    assert.equal(notInForce.body.coverage, 'partial');
+    assert.equal(notInForce.body.result, null);
     const unknownJurisdiction = await json(await fetch(`${base}/v1/decisions/snap/Atlantis`));
     assert.equal(unknownJurisdiction.body.error.code, 'unknown_jurisdiction');
   });
@@ -480,6 +501,10 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
       assert.ok(outcomeReasons.some((reason) => reason.const === code), `${code} is documented for evaluation outcomes`);
     }
     assert.match(outcomeSchema.description, /do not mean the rule is unsupported/u);
+    const decisionSchema = spec.components.schemas.ProgramDecision;
+    assert.deepEqual(decisionSchema.properties.applicability.enum, ['unknown', 'applicable', 'not_applicable']);
+    assert.deepEqual(decisionSchema.properties.coverage.enum, ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
+    assert.equal(decisionSchema.properties.status.deprecated, true);
     assert.match(outcomeReasons.find((reason) => reason.const === 'RULE_EXPRESSION_UNSUPPORTED').description, /Rule limitation/u);
     assert.match(outcomeReasons.find((reason) => reason.const === 'Z3_RUNTIME_UNAVAILABLE').description, /Checker availability/u);
     const documented = Object.entries(spec.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`));
@@ -765,7 +790,7 @@ test('http api: watched rules reflect edits without restarting and invalidate ol
   mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
   copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
   for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
-  writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/1","decisions":[]}\n');
+  writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/2","coverage":{"defaults":{"registered":{"applicability":"applicable","coverage":"partial","lifecycle":"active","validationEvidence":[]},"unregistered":{"applicability":"unknown","coverage":"not_assessed","lifecycle":null,"validationEvidence":[]}}},"decisions":[]}\n');
   const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
   copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);
 

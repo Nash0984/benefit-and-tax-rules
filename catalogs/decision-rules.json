@@ -1,5 +1,21 @@
 {
-  "format": "program-decisions/1",
+  "format": "program-decisions/2",
+  "coverage": {
+    "defaults": {
+      "registered": {
+        "applicability": "applicable",
+        "coverage": "partial",
+        "lifecycle": "active",
+        "validationEvidence": []
+      },
+      "unregistered": {
+        "applicability": "unknown",
+        "coverage": "not_assessed",
+        "lifecycle": null,
+        "validationEvidence": []
+      }
+    }
+  },
   "decisions": [
     {
       "program": "chip",
