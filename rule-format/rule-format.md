@@ -66,16 +66,20 @@ Law often states a general rule, then exceptions or stacked deductions. Decision
 
 Every formula compiles to SMT-LIB, the standard input language for solvers such as Z3. `rule-checks/check-quotes-and-solver.py` runs these checks before any release:
 
-1. A yes/no formula that reads facts can be true for some facts and false for some facts. A formula that is always true or never true is rejected. Rules that give a figure, and yes/no rules that read no facts, are not checked this way.
+1. A yes/no formula that reads facts can be true for some facts and false for some facts. A formula that is always true or never true is rejected. A formula that gives a figure, or a yes/no formula that reads no facts, has nothing to prove this way; the check only shows that Z3 can translate all of it.
 2. In a `FIRST` decision table, no two cases of the same priority give different answers for the same facts. In a `UNIQUE` table, no facts match two cases. `COLLECT` tables have no such check, because every matching case fires by design.
 3. A rule that replaces another (`authority.replaces`) names the kind of authority (`authority.type`), and the rule it replaces exists and sits above it: a rule of `US`, or of the State the replacing rule is in. Replacement is written only this way, so a rule that does not name its authority cannot replace one. The check does not decide whether the authority is real or cites the law.
 4. The active versions of one rule never overlap and leave no undeclared gap. A gap is allowed only when the rule lists it in `declared_gaps` (`from`, `to`, `reason`) exactly as it is: no version applies on those days and the engine refuses to answer. A declaration that matches no gap fails too. Declared gaps print as `NOTE` lines.
+
+5. A figure with a limit (`bounded_by`) stays within it on every day both apply, also when the limit starts or changes after the figure does.
+
+These proofs are made for the day a version starts, and again for each later day in its period on which a rule it reads starts a new version.
 
 A table or formula that Z3 cannot translate, or that Z3 answers `unknown` for (for example on a timeout), is not skipped: the check reports a problem and exits 1.
 
 ## 5. Worked examples inside each rule
 
-Each rule carries `tests`: a name, a date, the facts, and the expected result, such as "household of 1 with $1,729 gross income on 2026-10-01 passes; $1,730 fails". The engine runs every example on every change. This is how OpenFisca tests its rules.
+Each rule carries `tests`: a name, a date, the facts, and the expected result, such as "household of 1 with $1,729 gross income on 2026-10-01 passes; $1,730 fails". The engine runs every example on every change. This is how OpenFisca tests its rules. An example vouches for the version in force on its date, so each version needs one dated inside its period, and a yes/no rule needs one for each answer. Older rules without them are counted in `rule-checks/rule-coverage-limits.json`, and that count may only fall.
 
 ## 6. Where AI fits
 

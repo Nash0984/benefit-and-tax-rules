@@ -64,7 +64,8 @@ test('start age: one retired worker, benefit $2,000 at full retirement age, born
 test('start age is limited to whole years 62 to 70 and needs a roster', () => {
   const bad = (socialSecurityStartAge, households) => () => service.simulateCaseload({ rules: ['snap-social-security-counted-income'], households, on: ON, socialSecurityStartAge });
   assert.throws(bad(61, [single]), (e) => e.status === 400);
-  assert.throws(bad(70.5, [single]), (e) => e.status === 400);
+  assert.throws(bad(71, [single]), (e) => e.status === 400);
+  assert.throws(bad(65.5, [single]), (e) => e.status === 400 && /whole number of years/.test(e.message));
   assert.throws(bad(65, [{ facts: {} }]), (e) => e.status === 400 && /roster/.test(e.message));
 });
 
@@ -93,4 +94,23 @@ test('roster results stay small: decisions that need facts carry no source list,
   assert.ok(decisions.filter((d) => d.status === 'resolved').every((d) => d.legalSources.length > 0), 'a resolved decision still cites its sources');
   const full = service.evaluateRoster({ roster: households[0].roster, programs: [{ program: 'snap', jurisdiction: 'US' }], on: ON }).decisions[0];
   assert.ok(full.legalSources.length > 10, 'evaluateRoster still returns the full source list');
+});
+
+test('a caseload with no income given counts Social Security in the household income it sorts by', () => {
+  const result = service.simulateCaseload({ rules: ['snap-social-security-counted-income'], households: [couple, grandparentHousehold], on: ON });
+  assert.deepEqual(result.households.map((h) => h.incomeCents), [160000, 350000], 'benefits alone, then wages and benefits');
+});
+
+test('a reform of the start-age rules changes the reform benefit and leaves the baseline', () => {
+  const result = service.simulateCaseload({
+    rules: ['snap-social-security-counted-income'],
+    households: [{ id: 'w', roster: { members: [{ id: 'worker', age: 62, relationship: 'self', facts: { birth_year: 1964, social_security_benefit_at_full_retirement_age: 200000 } }] } }],
+    overrides: { 'social-security-reduction-for-age': 0 },
+    socialSecurityStartAge: 62,
+    on: ON,
+  });
+  const [row] = result.households[0].ruleResults;
+  assert.equal(row.baseline, 140000);
+  assert.equal(row.reform, 200000, 'with no reduction for age, the benefit at 62 is the full one');
+  assert.equal(result.households[0].deltaMonthlyCents, 60000);
 });

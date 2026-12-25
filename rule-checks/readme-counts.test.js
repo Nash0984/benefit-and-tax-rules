@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -60,6 +61,8 @@ test('checkReadme fails on drift and --write repairs it', () => {
   const io = { log: (m) => messages.push(m), error: (m) => messages.push(m) };
   try {
     assert.equal(checkReadme({ root, ...io }), 1);
+    const command = (...args) => spawnSync(process.execPath, [join(REPO_ROOT, 'rule-checks/readme-counts.js'), '--root', root, ...args]).status;
+    assert.equal(command(), 1, 'the command fails too');
     assert.match(messages.at(-1), /--write/u);
     assert.equal(checkReadme({ root, write: true, ...io }), 0);
     assert.equal(checkReadme({ root, ...io }), 0);

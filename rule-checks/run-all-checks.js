@@ -1,4 +1,4 @@
-// Runs the four rule validation checks used by Cloudflare Workers Builds without publishing or deploying.
+// Runs the rule checks used by Cloudflare Workers Builds without publishing or deploying.
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -26,6 +26,17 @@ export const RULE_CHECKS = [
     command: process.execPath,
     displayCommand: 'node',
     args: ['rule-checks/check-worked-examples.mjs'],
+  },
+  {
+    name: 'Catalogs match the rule files',
+    command: 'python3',
+    args: ['catalogs/generate-catalogs.py', '--check'],
+  },
+  {
+    name: 'Rules no example, link or hash vouches for (may only fall)',
+    command: process.execPath,
+    displayCommand: 'node',
+    args: ['rule-checks/check-rule-coverage.js'],
   },
   {
     name: 'Quotes and Z3 solver',
@@ -126,7 +137,7 @@ export function runAllChecks({
     }
   }
 
-  log('\nAll 4 rule checks passed.');
+  log(`\nAll ${RULE_CHECKS.length} rule checks passed.`);
   return 0;
 }
 

@@ -20,6 +20,29 @@ test('rule library: search filters by program, jurisdiction and words, and pages
   const page = service.searchRules({ program: 'snap', jurisdiction: 'US', q: 'medically unfit', limit: 2 });
   assert.ok(page.total >= 1 && page.rules.length <= 2);
   assert.ok(page.rules.every((r) => r.program === 'snap' && r.jurisdiction === 'US'));
+
+  // These words match rules of several programs, jurisdictions and kinds, so each filter has something to leave out.
+  const all = (filters) => {
+    const rules = [];
+    for (let offset = 0; ; offset += 100) {
+      const part = service.searchRules({ q: 'gross income', ...filters, limit: 100, offset });
+      rules.push(...part.rules);
+      if (rules.length >= part.total) return rules;
+    }
+  };
+  const everything = all({});
+  for (const [filter, value] of [['program', 'snap'], ['jurisdiction', 'PA'], ['kind', 'test']]) {
+    const expected = everything.filter((r) => r[filter] === value).map((r) => r.id);
+    assert.ok(expected.length > 0 && expected.length < everything.length, `${filter} splits the matches`);
+    assert.deepEqual(all({ [filter]: value }).map((r) => r.id), expected, `${filter} filter`);
+  }
+  assert.ok(everything.length < service.release().rules, 'the words leave rules out');
+
+  const first = service.searchRules({ q: 'gross income', limit: 5 });
+  const second = service.searchRules({ q: 'gross income', limit: 5, offset: 5 });
+  assert.deepEqual([...first.rules, ...second.rules], service.searchRules({ q: 'gross income', limit: 10 }).rules);
+  assert.equal(new Set([...first.rules, ...second.rules].map((r) => r.id)).size, 10, 'page 2 repeats nothing from page 1');
+  assert.equal(second.total, first.total);
   assert.equal(service.searchRules({ q: 'zzzz-no-such-words' }).total, 0);
   assert.throws(() => service.searchRules({ limit: 0 }), ServiceError);
   assert.throws(() => service.searchRules({ limit: 500 }), ServiceError);
@@ -188,10 +211,10 @@ test('Virginia parent/caretaker income uses the exact LIFC dollar schedule and c
     assert.equal(evaluate({ group, size, income: before + 1, on: '2026-06-30' }), false, `${group} keeps its July 2025 limit through June 30, 2026`);
     assert.equal(evaluate({ group, size, income: after, on: '2026-07-01' }), true, `${group} uses its July 2026 limit from July 1, 2026`);
   }
-  assert.equal(evaluate({ group: 'group_i', size: 2, income: 59916, highest: true }), true,
-    'the highest group adds five percent of the 2026 size-two FPL without rounding the intermediate amount');
-  assert.equal(evaluate({ group: 'group_i', size: 2, income: 59917, highest: true }), false,
-    'the next cent exceeds the exact disregard boundary');
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 60000, highest: true }), true,
+    'the highest group adds the $91 five-percent disregard of the Virginia chart to the $509 limit');
+  assert.equal(evaluate({ group: 'group_i', size: 2, income: 60001, highest: true }), false,
+    'the next cent exceeds the limit and the disregard');
   assert.equal(evaluate({ group: 'not_a_dmas_group', size: 2, income: 0 }), false,
     'an unrecognized locality group does not fall through to a real group schedule');
 });

@@ -1,8 +1,14 @@
 #!/usr/bin/env python3
-"""Generate programs.json, jurisdictions.json, and facts.json from rules/."""
+"""Generate programs.json, jurisdictions.json, and facts.json from rules/.
+
+    python3 catalogs/generate-catalogs.py            writes the three files
+    python3 catalogs/generate-catalogs.py --check    writes nothing, and exits 1 when a file differs from what rules/ gives
+"""
 from __future__ import annotations
 
+import argparse
 import json
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -32,12 +38,17 @@ def collect_facts(node, out: set[str]) -> None:
             collect_facts(v, out)
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description='Generate the catalogs from the rule files.')
+    parser.add_argument('--check', action='store_true', help='write nothing; exit 1 when a catalog is out of date')
+    parser.add_argument('--root', type=Path, default=ROOT)
+    args = parser.parse_args(argv)
+    root = args.root.resolve()
     programs: dict[str, dict] = {}
     jurisdictions: dict[str, dict] = {}
     facts: dict[str, dict] = {}
 
-    for path in sorted(ROOT.glob("rules/*/*/*.json")):
+    for path in sorted(root.glob("rules/*/*/*.json")):
         rec = json.loads(path.read_text(encoding="utf-8"))
         prog = rec.get("program")
         juris = rec.get("jurisdiction")
@@ -101,11 +112,21 @@ def main() -> None:
         }
         fact_list.append(item)
 
-    (ROOT / "catalogs" / "programs.json").write_text(json.dumps({"format": "catalog/1", "count": len(prog_list), "programs": prog_list}, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "catalogs" / "jurisdictions.json").write_text(json.dumps({"format": "catalog/1", "count": len(juris_list), "jurisdictions": juris_list}, indent=2) + "\n", encoding="utf-8")
-    (ROOT / "catalogs" / "facts.json").write_text(json.dumps({"format": "catalog/1", "count": len(fact_list), "facts": fact_list}, indent=2) + "\n", encoding="utf-8")
-    print(f"Generated catalogs: {len(prog_list)} programs, {len(juris_list)} jurisdictions, {len(fact_list)} facts.")
+    stale = []
+    for name, entries in (("programs", prog_list), ("jurisdictions", juris_list), ("facts", fact_list)):
+        path = root / "catalogs" / f"{name}.json"
+        text = json.dumps({"format": "catalog/1", "count": len(entries), name: entries}, indent=2) + "\n"
+        if not args.check:
+            path.write_text(text, encoding="utf-8")
+        elif not path.exists() or path.read_text(encoding="utf-8") != text:
+            stale.append(path.relative_to(root).as_posix())
+    if stale:
+        print(f"Out of date: {', '.join(stale)}. Run python3 catalogs/generate-catalogs.py and commit the result.", file=sys.stderr)
+        return 1
+    done = "match the rule files" if args.check else "generated"
+    print(f"Catalogs {done}: {len(prog_list)} programs, {len(juris_list)} jurisdictions, {len(fact_list)} facts.")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

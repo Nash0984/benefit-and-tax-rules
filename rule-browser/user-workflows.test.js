@@ -12,6 +12,7 @@ import { buildRelease } from '../rule-publishing/build-release.js';
 import { createWorkerApi } from '../http-api-worker/answer-requests.js';
 import { publishedRulesInMemory } from '../http-api-worker/published-rules-in-memory.js';
 import { createZ3SolverApi } from '../http-api-worker/z3-solver-api.js';
+import { DAY_WITHOUT_FIGURES, withEndedRules } from '../http-api/roster-with-ended-rules-test-helper.js';
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
@@ -21,9 +22,9 @@ import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 
 const service = loadRuleService();
 
-async function withLiveServer(fn) {
+async function withLiveServer(fn, rules = service) {
   const requests = [];
-  const server = createApi(service, { log: (entry) => {
+  const server = createApi(rules, { log: (entry) => {
     if (entry.event === 'http_request') requests.push({ method: entry.method, path: entry.path });
   } });
   server.listen(0, '127.0.0.1');
@@ -84,6 +85,7 @@ function withDomHarness(fn) {
   }
 }
 
+/** Runs the real rule-browser.js on a small stand-in for the page. `navigate` opens another address, as following a link does. */
 async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
   class FakeNode {
     constructor(tag) {
@@ -126,8 +128,21 @@ async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
       return acc;
     }
   }
+  /** The named fields of a form: what was typed, or the value the page set. */
+  class FakeFormData {
+    constructor(form) {
+      this.fields = form.findAll((node) => ['input', 'select'].includes(node.tagName) && node.getAttribute('name') !== null).map((node) => {
+        const chosen = node.tagName === 'select' ? node.findAll((child) => child.tagName === 'option' && child.getAttribute('selected') !== null)[0] : node;
+        return [node.getAttribute('name'), String(node.value ?? chosen?.getAttribute('value') ?? '')];
+      });
+    }
+    get(name) { return this.fields.find(([field]) => field === name)?.[1] ?? null; }
+    [Symbol.iterator]() { return this.fields[Symbol.iterator](); }
+  }
   const app = new FakeNode('main');
+  const windowListeners = [];
   const previous = {
+    FormData: globalThis.FormData,
     document: globalThis.document,
     Node: globalThis.Node,
     location: globalThis.location,
@@ -137,19 +152,21 @@ async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
   globalThis.Node = FakeNode;
   globalThis.document = {
     createElement: (tag) => new FakeNode(tag),
-    getElementById: () => app,
+    getElementById: (id) => (id === 'app' ? app : app.findAll((node) => node.getAttribute('id') === id)[0] ?? null),
     querySelector: (selector) => selector === '#app' ? app : null,
     querySelectorAll: () => [],
   };
   globalThis.location = { origin, hash };
   globalThis.fetch = fetcher;
-  globalThis.addEventListener = () => {};
+  globalThis.FormData = FakeFormData;
+  globalThis.addEventListener = (type, listener) => { if (type === 'hashchange') windowListeners.push(listener); };
 
   const cleanup = () => {
     globalThis.document = previous.document;
     globalThis.Node = previous.Node;
     globalThis.location = previous.location;
     globalThis.fetch = previous.fetch;
+    globalThis.FormData = previous.FormData;
     if (previous.addEventListener === undefined) delete globalThis.addEventListener;
     else globalThis.addEventListener = previous.addEventListener;
   };
@@ -164,8 +181,9 @@ async function loadRuleBrowserInDom({ origin, fetcher, hash }) {
       return `from '${pathToFileURL(target).href}'`;
     });
     const moduleUrl = `data:text/javascript;base64,${Buffer.from(runnable).toString('base64')}#${Math.random()}`;
-    await import(moduleUrl);
-    return { app, FakeNode, cleanup };
+    const page = await import(moduleUrl);
+    const navigate = (next) => { globalThis.location.hash = next; windowListeners.forEach((listener) => listener()); };
+    return { app, page, navigate, cleanup };
   } catch (error) {
     cleanup();
     throw error;
@@ -185,12 +203,20 @@ async function loadRuleDetailsPage(base, nativeFetch, availabilityResponse) {
   });
 }
 
-async function waitForApp(app, predicate, label, { attempts = 100 } = {}) {
-  for (let attempt = 0; attempt < attempts; attempt += 1) {
+// Checks every 10 ms and gives up after 20 seconds, so a slow computer takes longer but does not fail.
+async function waitForApp(app, predicate, label) {
+  for (let attempt = 0; attempt < 2000; attempt += 1) {
     if (predicate()) return;
     await new Promise((resolve) => setTimeout(resolve, 10));
   }
   assert.fail(`Timed out waiting for ${label}: ${app.textContent.slice(0, 400)}`);
+}
+
+/** Sets the day on the roster form, so a test never depends on the figures published for the day it runs. */
+function chooseRosterDay(app, day) {
+  const input = app.findAll((node) => node.getAttribute('id') === 'roster-date')[0];
+  input.value = day;
+  input.dispatchEvent('change');
 }
 
 async function getJson(base, path) {
@@ -346,6 +372,24 @@ test('visitor-facing rule checks and specialist tools explain technical terms in
     assert.match(specialist.textContent, /not an official agency decision/u);
     assert.match(specialist.textContent, /Income field name \(must match a rule input\)/u);
     assert.doesNotMatch(specialist.textContent, /\bEMTR\b|\bJSON\b|decile|Microsimulation/u);
+  });
+});
+
+test('a failed or missing check is never shown as a confirmed result', () => {
+  const outcomes = {
+    disagreement: verificationOutcome({ status: 'resolved', value: false, jsAgreement: false, solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false } }, true),
+    unavailable: verificationOutcome({ status: 'unresolved', reasonCode: 'SOLVER_UNAVAILABLE', message: 'Unavailable for this test.' }, true),
+  };
+  assert.deepEqual([outcomes.disagreement.status, outcomes.disagreement.uniqueness, outcomes.disagreement.enginesAgree, outcomes.disagreement.z3Value], ['disagreement', 'proven', false, false]);
+  assert.deepEqual([outcomes.unavailable.status, outcomes.unavailable.uniqueness, outcomes.unavailable.enginesAgree], ['unavailable', 'not_checked', null]);
+  withDomHarness(() => {
+    for (const [name, verification] of Object.entries(outcomes)) {
+      const text = renderRuleVerification({ verification }, 'boolean', (value) => (value ? 'Yes' : 'No')).textContent;
+      assert.match(text, /Check status: /u, name);
+      assert.doesNotMatch(text, /Check status: Confirmed/u, name);
+    }
+    const confirmed = verificationOutcome({ status: 'resolved', value: true, jsAgreement: true, solver: { uniqueness: 'unsat', uniquenessChecked: true, proofChecked: false } }, true);
+    assert.match(renderRuleVerification({ verification: confirmed }, 'boolean', String).textContent, /Check status: Confirmed/u);
   });
 });
 
@@ -537,10 +581,18 @@ test('Workflow 2 (Policy researcher / caseworker): drill down from dashboard int
     assert.equal(explain.id, chosen.id);
     assert.ok(Array.isArray(explain.sources) && explain.sources.length > 0, 'explained rule includes legal basis sources');
 
-    // Change "Day the question is about" to an earlier date and confirm the endpoint answers cleanly.
-    const detailHistorical = await getJson(base, `/v1/rules/${encodeURIComponent(chosen.id)}?on=2024-10-15`);
-    assert.equal(detailHistorical.rule.id, chosen.id);
-    assert.ok(detailHistorical.inForceVersion === null || typeof detailHistorical.inForceVersion === 'number');
+    // Change "Day the question is about": each day picks the version whose dates hold it, and none before the first.
+    const history = (await getJson(base, '/v1/rules?program=snap&jurisdiction=US&kind=parameter&limit=200')).rules
+      .filter((found) => found.versions > 1 && found.statuses.every((status) => status === 'active'));
+    assert.ok(history.length > 0, 'SNAP has rules with more than one dated version');
+    for (const { id } of history.slice(0, 5)) {
+      const { rule } = await getJson(base, `/v1/rules/${encodeURIComponent(id)}`);
+      for (const [index, version] of rule.versions.entries()) {
+        const onItsFirstDay = await getJson(base, `/v1/rules/${encodeURIComponent(id)}?on=${version.effective.from}`);
+        assert.equal(onItsFirstDay.inForceVersion, index, `${id} on ${version.effective.from}`);
+      }
+      assert.equal((await getJson(base, `/v1/rules/${encodeURIComponent(id)}?on=1900-01-01`)).inForceVersion, null, `${id} before it began`);
+    }
   });
 });
 
@@ -549,23 +601,11 @@ test('Workflow 3 (On-device calculation and optional check): calculate locally b
     const ruleId = 'snap-abawd-medically-unfit-exception';
     const day = '2026-10-15';
 
-    // Mirror rule-browser.js readClosure(): GET only, no household facts sent to the server.
-    const records = new Map();
-    const queue = [ruleId];
-    while (queue.length > 0) {
-      const id = queue.shift();
-      if (records.has(id)) continue;
-      const { rule } = await getJson(base, `/v1/rules/${encodeURIComponent(id)}?on=${day}`);
-      records.set(id, rule);
-      for (const next of rule.reads ?? []) {
-        if (!records.has(next)) queue.push(next);
-      }
-    }
-
-    // Run locally using the shared RuleBook engine (the same module served at /v1/engine.js).
+    // Read the rule and calculate with the shared engine (the module served at /v1/engine.js). The page's own loading of a
+    // rule and the rules it reads is tested on the running page below.
     const engineRes = await fetch(`${base}/v1/engine.js`);
     assert.equal(engineRes.status, 200);
-    const book = new RuleBook([...records.values()]);
+    const book = new RuleBook([(await getJson(base, `/v1/rules/${encodeURIComponent(ruleId)}?on=${day}`)).rule]);
 
     const approvedFacts = {
       receivesDisabilityBenefits: true,
@@ -733,7 +773,7 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
       hash: '#/roster',
     });
     try {
-      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading', { attempts: 150 });
+      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading');
 
       // Initially renders 1 member; clicking "Add household member" adds a second member card
       assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 1);
@@ -747,6 +787,7 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
       assert.ok(exampleButton, 'Load mixed-household example button exists');
       exampleButton.dispatchEvent('click');
       assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 4);
+      chooseRosterDay(app, '2026-06-01');
 
       // Submitting the form calls POST /v1/roster/evaluate and renders derived units + citations + program results
       const form = app.findAll((n) => n.getAttribute('id') === 'roster-screening-form')[0];
@@ -757,7 +798,6 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
         app,
         () => app.textContent.includes('Derived assistance units and legal citations'),
         'roster evaluation results',
-        { attempts: 150 },
       );
 
       assert.ok(
@@ -865,7 +905,7 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       hash: '#/roster',
     });
     try {
-      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading', { attempts: 150 });
+      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading');
 
       // Expandable optional SNAP housing and deduction section is present
       const snapDetails = app.findAll((n) => n.getAttribute('id') === 'roster-snap-facts-details')[0];
@@ -875,6 +915,7 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       // Load the 4-person mixed household example
       const exampleButton = app.findAll((n) => n.getAttribute('id') === 'load-roster-example')[0];
       exampleButton.dispatchEvent('click');
+      chooseRosterDay(app, '2026-06-01');
 
       // Enter optional SNAP housing and deduction facts + categorical eligibility
       const rentInput = app.findAll((n) => n.getAttribute('id') === 'roster-snap-rent')[0];
@@ -916,11 +957,11 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
           return Boolean(snapCard && snapCard.textContent.includes('Estimated monthly allotment'));
         },
         'resolved SNAP decision and allotment',
-        { attempts: 150 },
       );
 
       // Entered facts were forwarded in the facts object to POST /v1/roster/evaluate
       assert.equal(postedPayloads.length, 1);
+      assert.equal(postedPayloads[0].on, '2026-06-01');
       assert.deepEqual(postedPayloads[0].facts, {
         jurisdiction_code: 'US',
         rent: 120000,
@@ -954,11 +995,176 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
         app,
         () => postedPayloads.length === 2 && app.findAll((n) => n.getAttribute('data-program') === 'snap')[0]?.textContent.includes('Additional facts needed'),
         'roster-only SNAP fallback',
-        { attempts: 150 },
       );
       assert.equal(postedPayloads[1].facts, undefined, 'unchecking inclusion omits facts from POST /v1/roster/evaluate');
     } finally {
       cleanup();
     }
+  });
+});
+
+const nodeById = (app, id) => app.findAll((node) => node.getAttribute('id') === id)[0];
+const linksOf = (node) => node.findAll((child) => child.tagName === 'a').map((link) => link.getAttribute('href'));
+
+test('rule page: calculates on the device on the chosen day and sends the entered values only when the check is ticked', async () => {
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    const sent = [];
+    const { app, cleanup } = await loadRuleBrowserInDom({
+      origin: base,
+      hash: '#/rule/federal.income-tax.regular-tax-liability?on=2025-06-15',
+      fetcher: async (input, init) => {
+        const url = new URL(input, base);
+        if (init?.method === 'POST') { sent.push({ path: url.pathname, body: JSON.parse(init.body) }); return Response.json({ error: { message: 'Stopped by the test.' } }, { status: 503 }); }
+        if (url.pathname === '/v1') return Response.json({ capabilities: { ruleCalculation: { optionalZ3Verification: { available: true } } } });
+        return nativeFetch(input, init);
+      },
+    });
+    try {
+      // The tax reads its brackets from another rule through `schedule`; the page must load that rule too.
+      await waitForApp(app, () => nodeById(app, 'fact-filing_status') && nodeById(app, 'request-z3-check')?.disabled === false, 'the calculation form with the check on offer');
+      assert.match(app.textContent, /Version in force on 2025-06-15/u);
+      nodeById(app, 'fact-taxable_income_cents').value = '5000000';
+      nodeById(app, 'fact-filing_status').value = 'single';
+      const form = app.findAll((node) => node.tagName === 'form' && node.className.includes('rule-facts'))[0];
+      form.dispatchEvent('submit');
+      const result = nodeById(app, 'try-result').textContent;
+      assert.match(result, /On 2025-06-15 the rule gives:\$5,914\.00/u, 'tax on $50,000 for a single filer in 2025');
+      assert.match(result, /federal\.income-tax\.brackets/u, 'the trace shows the brackets it read');
+      await new Promise((resolve) => setTimeout(resolve, 20));
+      assert.deepEqual(sent, [], 'with the box unticked nothing entered leaves the page');
+
+      nodeById(app, 'request-z3-check').checked = true;
+      form.dispatchEvent('submit');
+      await waitForApp(app, () => sent.length === 1, 'the check request');
+      assert.deepEqual(sent[0], {
+        path: '/v1/rules/federal.income-tax.regular-tax-liability/evaluate',
+        body: { facts: { taxable_income_cents: 5000000, filing_status: 'single' }, on: '2025-06-15', verify: true, trace: true },
+      });
+      await waitForApp(app, () => nodeById(app, 'calculation-check-result').children.length > 0, 'the answer to the check');
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+test('rule page: follows the same links between rules as a published release, for every rule', async () => {
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    const { page, cleanup } = await loadRuleBrowserInDom({ origin: base, hash: '#/', fetcher: (input, init) => nativeFetch(input, init) });
+    try {
+      const published = buildRelease({ commit: '8'.repeat(40) });
+      let reading = 0;
+      for (const { id, record, reads } of published.rules) {
+        const refs = new Set(JSON.parse(record).versions.flatMap((version) => [...page.readsOf(version.logic).refs]));
+        assert.deepEqual([...refs].sort(), [...reads].sort(), id);
+        if (refs.size > 0) reading += 1;
+      }
+      assert.ok(reading > 100, `${reading} rules read another rule`);
+      assert.equal(page.formatValue(591400, 'cents'), '$5,914.00');
+      assert.equal(page.formatValue(130, 'percent'), '130%');
+      assert.equal(page.formatValue(true, 'bool'), 'Yes');
+      assert.deepEqual(['true', ' 12.5 ', '[1,2]', '[bad', 'single'].map(page.parseFact), [true, 12.5, [1, 2], '[bad', 'single']);
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+test('pages turn only web addresses from the rules into links', async () => {
+  const unsafe = 'javascript:alert(document.domain)';
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    const { app, cleanup } = await loadRuleBrowserInDom({
+      origin: base,
+      hash: '#/rule/snap.exp.issue-days?on=2026-12-12',
+      fetcher: async (input, init) => {
+        const answer = await nativeFetch(input, init);
+        if (new URL(input, base).pathname !== '/v1/rules/snap.exp.issue-days') return answer;
+        const body = await answer.json();
+        body.rule.versions[0].legal_basis = [{ citation: 'Unsafe', role: 'sets', url: unsafe }, { citation: 'Safe', role: 'sets', url: 'https://www.ecfr.gov/' }];
+        return Response.json(body);
+      },
+    });
+    try {
+      await waitForApp(app, () => app.textContent.includes('History and legal citations'), 'the rule page');
+      const links = linksOf(app);
+      assert.ok(links.includes('https://www.ecfr.gov/'));
+      assert.ok(!links.includes(unsafe));
+    } finally {
+      cleanup();
+    }
+  });
+  withDomHarness(() => {
+    const results = renderRosterResults({
+      day: '2026-06-01',
+      decisions: [{ program: 'snap', jurisdiction: 'US', status: 'resolved', result: { value: true }, legalSources: [{ citation: 'Unsafe', url: unsafe }, { citation: 'Safe', url: 'https://www.ecfr.gov/' }] }],
+    });
+    assert.deepEqual(linksOf(results), ['https://www.ecfr.gov/']);
+    assert.match(results.textContent, /Unsafe/u, 'the citation still shows as text');
+  });
+});
+
+test('search page: shows the page of results asked for, links to the next one and searches from the form', async () => {
+  await withLiveServer(async (base) => {
+    const nativeFetch = globalThis.fetch;
+    const { app, navigate, cleanup } = await loadRuleBrowserInDom({
+      origin: base, hash: '#/search?program=snap&jurisdiction=US&offset=25', fetcher: (input, init) => nativeFetch(input, init),
+    });
+    const ruleLinks = () => linksOf(nodeById(app, 'results')).filter((href) => href.startsWith('#/rule/'));
+    const expected = (query) => service.searchRules({ limit: 25, ...query }).rules.map((rule) => `#/rule/${encodeURIComponent(rule.id)}`);
+    try {
+      const second = expected({ program: 'snap', jurisdiction: 'US', offset: 25 });
+      assert.notDeepEqual(second, expected({ program: 'snap', jurisdiction: 'US', offset: 0 }));
+      await waitForApp(app, () => app.textContent.includes('Showing 26 to 50.'), 'the second page of results');
+      assert.deepEqual(ruleLinks(), second);
+      const pages = linksOf(nodeById(app, 'results')).filter((href) => href.startsWith('#/search?'));
+      assert.deepEqual(pages, ['#/search?program=snap&jurisdiction=US&offset=0', '#/search?program=snap&jurisdiction=US&offset=50']);
+
+      // Words typed in the form join the choices already made and start again at the first page.
+      nodeById(app, 'q').value = 'gross income';
+      app.findAll((node) => node.tagName === 'form')[0].dispatchEvent('submit');
+      assert.equal(globalThis.location.hash, '#/search?q=gross+income&program=snap&jurisdiction=US');
+      navigate(globalThis.location.hash);
+      const narrowed = expected({ q: 'gross income', program: 'snap', jurisdiction: 'US' });
+      await waitForApp(app, () => app.textContent.includes('Showing 1 to '), 'the narrowed results');
+      assert.deepEqual(ruleLinks(), narrowed);
+
+      navigate('#/search?q=zzzz-no-such-words');
+      await waitForApp(app, () => app.textContent.includes('No rules match'), 'the empty result');
+      assert.deepEqual(ruleLinks(), []);
+    } finally {
+      cleanup();
+    }
+  });
+});
+
+test('roster page: names the program without figures for the day and still shows the other answers', async () => {
+  await withEndedRules(async (root) => {
+    await withLiveServer(async (base) => {
+      const nativeFetch = globalThis.fetch;
+      const { app, cleanup } = await loadRuleBrowserInDom({ origin: base, hash: '#/roster', fetcher: (input, init) => nativeFetch(input, init) });
+      const card = (program) => app.findAll((node) => node.getAttribute('data-program') === program)[0]?.textContent ?? '';
+      try {
+        await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'the roster page');
+        nodeById(app, 'load-roster-example').dispatchEvent('click');
+        chooseRosterDay(app, DAY_WITHOUT_FIGURES);
+        nodeById(app, 'roster-snap-rent').value = '900';
+        nodeById(app, 'roster-snap-rent').dispatchEvent('input');
+        nodeById(app, 'roster-screening-form').dispatchEvent('submit');
+        await waitForApp(app, () => card('snap') !== '', 'the screening results');
+
+        const credit = card('earned-income-tax-credit');
+        assert.match(credit, /No figures for this day/u);
+        assert.match(credit, /There are no Earned Income Tax Credit figures for 2027-01-01, so this program was not screened\. The answers for the other programs still apply\./u);
+        assert.doesNotMatch(credit, /Resolved|\$/u);
+        assert.match(card('snap'), /Resolved.*No \(not eligible under rule\)/u, 'the made-up SNAP limit is below this income');
+        assert.match(card('snap'), /Estimated monthly allotment: no figures for 2027-01-01/u);
+        assert.match(card('tanf'), /Additional facts needed/u);
+        assert.match(app.textContent, /Derived assistance units and legal citations/u);
+      } finally {
+        cleanup();
+      }
+    }, loadRuleService({ root }));
   });
 });

@@ -14,7 +14,7 @@ Open the preview to use the public Rules Dashboard. Choose **Browse rules** to i
 
 ## Run rule checks locally
 
-After installing the Python dependencies once (`python3 -m pip install -r requirements.txt`), run all four rule validation checks locally with:
+After installing the Python dependencies once (`python3 -m pip install -r requirements.txt`), run all the rule checks locally with:
 
 ```sh
 npm run check-rules

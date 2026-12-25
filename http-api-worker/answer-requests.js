@@ -8,7 +8,7 @@
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RosterError, RuleBook, RuleError, SOCIAL_SECURITY_FEED_RULE_IDS, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
-import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeRosterDecision } from '../rule-lookup/program-decisions.js';
+import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
@@ -284,7 +284,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
           program: prog, jurisdiction: juris, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
         });
         const rules = desc.ruleId ? await book(r.commit, desc.ruleId) : null;
-        const res = evaluateProgramDecision({
+        decisions.push(evaluateRosterDecision({
           program: prog,
           jurisdiction: juris,
           facts,
@@ -296,8 +296,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
           decisionIndex,
           book: rules,
           release: r,
-        });
-        decisions.push(summarizeRosterDecision(res));
+        }));
       }
       const ruleResults = [];
       for (const rid of ruleIds) {
@@ -429,7 +428,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         }
         throw error;
       }
-      return json({ id: m[1], day: d, value: traced.value, unit: rule.unit, period: rule.period, trace: traced.trace, explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
+      return json({ id: m[1], day: d, entity: rule.entity ?? null, value: traced.value, unit: rule.unit, period: rule.period, trace: traced.trace, explanation: rules.explain(m[1], d), notice: FACTS_NOTICE }, { release: r, cache: 'no-store' });
     } },
     { method: 'POST', path: '/v1/rules/{id}/flip-point', run: async (m, q, request) => {
       const body = await readJsonBody(request);

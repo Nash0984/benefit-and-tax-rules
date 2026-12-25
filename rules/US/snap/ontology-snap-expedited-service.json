@@ -120,6 +120,16 @@
         "snap_expedited_eligible": false
       },
       "expect": false
+    },
+    {
+      "name": "$150 income and $50 in cash: expedited service is not required",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 15000,
+        "liquid_resources": 5000,
+        "snap_expedited_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [
