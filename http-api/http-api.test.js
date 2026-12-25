@@ -279,7 +279,7 @@ test('http api: trace, flip-point, overrides, missingFacts, Z3 verify, and expla
     assert.equal(verified.body.status, 'resolved');
     assert.equal(verified.body.jsAgreement, true);
 
-    const quote = verified.body.rule.quoteHashes.length ? 'Alabama | All households are eligible (brochure) | No limit on assets | 130%' : null;
+    const quote = verified.body.rule.quoteHashes.length ? 'The income eligibility standards for the 48 contiguous States and the District of Columbia, Guam and the Virgin Islands shall be 130 percent of the Federal income poverty levels for the 48 contiguous States and the District of Columbia.' : null;
     const gateRequest = { id: 'fr-al-snap-gross-income-130fpl', facts: { gross_monthly_income: 250000, federal_poverty_level: 150000 }, on: '2026-03-01' };
     const gated = await post('/v1/verify-explanation', {
       explanation: `Gross income exceeds 130% FPL. The rule says: ${quote}`,
