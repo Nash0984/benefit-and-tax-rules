@@ -121,6 +121,16 @@
         "expedited_eligible": false
       },
       "expect": true
+    },
+    {
+      "name": "$140 income and no assets, not marked for expedited service: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 14000,
+        "liquid_assets": 0,
+        "expedited_eligible": false
+      },
+      "expect": false
     }
   ],
   "origin": [

@@ -96,6 +96,15 @@
         "abawdExempt": false
       },
       "expect": false
+    },
+    {
+      "name": "Not medically certified, not in a training program, marked not exempt: passes",
+      "on": "2026-12-01",
+      "facts": {
+        "disability_verified": false,
+        "abawdExempt": false
+      },
+      "expect": true
     }
   ],
   "origin": [

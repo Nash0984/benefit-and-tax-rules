@@ -117,6 +117,15 @@
         "ssi_countable_earned_income": 25000
       },
       "expect": true
+    },
+    {
+      "name": "$665 earned but only $250 counted: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "earned_income": 66500,
+        "ssi_countable_earned_income": 25000
+      },
+      "expect": false
     }
   ],
   "origin": [

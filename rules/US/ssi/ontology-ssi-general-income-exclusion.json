@@ -114,6 +114,15 @@
         "general_income_exclusion": 1500
       },
       "expect": true
+    },
+    {
+      "name": "$10 of income, $20 excluded: fails",
+      "on": "2026-12-01",
+      "facts": {
+        "total_income": 1000,
+        "general_income_exclusion": 2000
+      },
+      "expect": false
     }
   ],
   "origin": [
