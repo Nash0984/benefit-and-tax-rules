@@ -18,6 +18,7 @@ import { runner as runMigrations } from 'node-pg-migrate';
 import { assertMigrationHistory } from './assert-migration-history.js';
 import { buildRelease } from './build-release.js';
 import { checkPublishedRelease, promoteRelease, publishRelease } from './publish-release-to-neon.js';
+import { releaseApprovedRules } from './release-approved-rules.js';
 import { createApi } from '../http-api/server.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createWorkerApi } from '../http-api-worker/answer-requests.js';
@@ -327,6 +328,66 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
       'SELECT event_type, from_commit, to_commit FROM published.promotion_history ORDER BY event_id DESC LIMIT 1',
     );
     assert.deepEqual(auditedChange, { event_type: 'publish', from_commit: NEWER, to_commit: OLDER }, 'the database records pointer changes even when issued directly');
+
+    // The "Release the approved rules" button, with the publishing login only. Production is at OLDER and staging at NEWER.
+    await asRole(client, 'rules_publishing_workflow', async () => {
+      const published = { status: 'completed', conclusion: 'success', head_sha: NEWER };
+      const api = createWorkerApi(publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows));
+      const press = (overrides = {}) => releaseApprovedRules({
+        client,
+        startedFrom: NEWER,
+        readPublishRuns: async () => [published],
+        readLive: async () => (await api.answer(new Request('https://rules.example/v1/channels/production'))).json(),
+        readChanges: (from, to) => [{ number: 1, title: `${from} to ${to}` }],
+        readCounts: async (from, to) => (await (await api.answer(new Request(`https://rules.example/v1/releases/${to}/changes?since=${from}`))).json()).counts,
+        liveCheck: { attempts: 1 },
+        ...overrides,
+      });
+      const pointer = async (channel) => (await client.query('SELECT release_commit FROM published.release_channels WHERE channel = $1', [channel])).rows[0].release_commit;
+      const events = async () => (await client.query('SELECT count(*)::int AS count FROM published.promotion_history')).rows[0].count;
+      const eventsBefore = await events();
+
+      await assert.rejects(press({ readPublishRuns: async () => [{ ...published, status: 'in_progress', conclusion: null }] }), { released: 'no' });
+      await assert.rejects(press({ startedFrom: 'c'.repeat(40), readPublishRuns: async () => [{ ...published, head_sha: 'c'.repeat(40) }] }), { released: 'no' });
+
+      // Staging moves after the button's own check: the promotion command refuses, and production stays where it was.
+      const stagingMoves = {
+        query: async (text, params) => {
+          if (text === 'BEGIN') await client.query("UPDATE published.release_channels SET release_commit = $1, manifest_sha256 = $2 WHERE channel = 'staging'", [OLDER, older.manifestSha256]);
+          return client.query(text, params);
+        },
+      };
+      await assert.rejects(press({ client: stagingMoves }), (error) => error.released === 'no' && /Staging now points/u.test(error.message));
+      await client.query("UPDATE published.release_channels SET release_commit = $1, manifest_sha256 = $2 WHERE channel = 'staging'", [NEWER, newer.manifestSha256]);
+
+      // The connection is lost during the release: the outcome is reported as not known.
+      let lost = false;
+      const dropped = {
+        query: async (text, params) => {
+          if (text === 'BEGIN') lost = true;
+          if (lost) throw new Error('Connection terminated unexpectedly');
+          return client.query(text, params);
+        },
+      };
+      await assert.rejects(press({ client: dropped }), { released: 'unknown' });
+      assert.equal(await pointer('production'), OLDER, 'no stopped run moves production');
+      assert.equal(await events(), eventsBefore);
+
+      const pressed = await press();
+      assert.equal(pressed.alreadyLive, false);
+      assert.equal(pressed.released.commit, NEWER);
+      assert.equal(pressed.previous.commit, OLDER);
+      assert.deepEqual(pressed.counts, { added: 0, removed: 0, changed: 0 });
+      assert.equal(await pointer('production'), NEWER);
+      assert.equal(await events(), eventsBefore + 1);
+
+      const pressedAgain = await press();
+      assert.equal(pressedAgain.alreadyLive, true);
+      assert.equal(pressedAgain.previous, null);
+      assert.equal(await events(), eventsBefore + 1, 'a second press changes nothing');
+
+      await assert.rejects(press({ readLive: async () => ({ commit: OLDER }) }), { released: 'yes' });
+    });
     await client.query('DELETE FROM published.release_channels');
     assert.equal(
       (await publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows).latestRelease()).commit,

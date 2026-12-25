@@ -25,7 +25,28 @@ The separate migration credential belongs in the `rules-db-migrations` GitHub En
 
 ## Promotion to production
 
-Inspect and test the immutable release at `/v1/channels/staging`, or use `?channel=staging` on unversioned API routes. Copy that response's `commit` and `manifestSha256` into the approved promotion process, then run:
+Press the button: on GitHub, open Actions, "Release the approved rules", and press "Run workflow". It works from a phone, and there is nothing to copy or type.
+
+### What the button does
+
+`.github/workflows/release-the-approved-rules.yml` runs `rule-publishing/release-approved-rules.js`, which:
+
+1. Checks that the version on `staging` is the latest approved one. The newest "Publish rules to Neon" run on `main` must have succeeded, no other run of that workflow may be under way, and `staging` must be at that run's commit.
+2. Calls the same function as `npm run promote-release`, with the commit and manifest SHA-256 it read from `staging`. All of that command's own checks apply.
+3. Reads `production` back from the database and from the public API.
+4. Writes a summary on the run page: the version, its dates, the rule count, the approved changes since the last release, and how to go back.
+
+A green check means the rules are live. A red cross means the run stopped, and the summary starts with whether anything was released and says what to do next. Pressing the button again is safe: if the rules are already live, the run only says so. One release runs at a time.
+
+The run uses the repository secret `RULES_PUBLISHING_DATABASE_URL` described above and a read-only GitHub token. It runs only from `main`.
+
+### Going back to an earlier version
+
+The button and the command release only the version on `staging`, so neither can point `production` at an earlier release. To go back, revert the unwanted change on GitHub, approve the revert, wait for it to publish, then press the button. A change committed to `main` without a pull request has no Revert button, so its undo has to be prepared as a new pull request. A direct switch to an earlier release would need the promotion function to accept a release named in `published.promotion_history`.
+
+### Releasing from a terminal
+
+Inspect and test the immutable release at `/v1/channels/staging`, or use `?channel=staging` on unversioned API routes. Copy that response's `commit` and `manifestSha256`, then run this with `RULES_PUBLISHING_DATABASE_URL` set:
 
 ```sh
 npm run promote-release -- --commit "$STAGING_COMMIT" --manifest-sha256 "$STAGING_MANIFEST_SHA256"
