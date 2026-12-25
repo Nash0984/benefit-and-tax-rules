@@ -59,3 +59,14 @@ test('the release button pins the same actions as the publishing workflow', () =
 test('the publishing workflow the release button waits for exists under that name', () => {
   assert.match(readWorkflow('publish-rules-to-neon.yml'), /^name: Publish rules to Neon$/mu);
 });
+
+test('the database tests use a PostgreSQL service inside the job, before anything is published', () => {
+  const publishing = readWorkflow('publish-rules-to-neon.yml');
+  for (const text of [workflow, publishing]) {
+    assert.match(text, /image: postgres:17\n/u, 'the same major version as Neon');
+    assert.match(text, /TEST_DATABASE_URL: postgresql:\/\/postgres@127\.0\.0\.1:5432\/postgres\n/u);
+    assert.match(text, /run: npm run test:db\n/u);
+    assert.doesNotMatch(text, /PUBLISHING_TEST_DATABASE_URL/u);
+  }
+  assert.ok(publishing.indexOf('npm run test:db') < publishing.indexOf('publish-release-to-neon.js --commit'));
+});

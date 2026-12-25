@@ -15,7 +15,8 @@ test('Cloudflare build runs all rule checks, service tests, and a non-deploying 
 
   assert.equal(commands.length, 4);
   assert.match(build, /npm run check-rules/u);
-  assert.match(build, /npm test/u);
+  assert.match(build, /npm run test:unit/u);
+  assert.doesNotMatch(build, /npm test\b|test:db|DATABASE_URL/u, 'the database tests run on GitHub, never against Neon');
   assert.match(build, /--dry-run/u);
   assert.doesNotMatch(build, /publish-release-to-neon|wrangler deploy --config/u);
   for (const cmd of commands) assert.doesNotMatch(cmd, /publish|deploy|wrangler|neon/i);

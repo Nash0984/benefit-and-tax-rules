@@ -23,7 +23,6 @@ Set these in both production and preview build environments:
 | Name | Type | Value |
 |---|---|---|
 | `SKIP_DEPENDENCY_INSTALL` | Variable | `1` |
-| `PUBLISHING_TEST_DATABASE_URL` | Secret | Connection string for the dedicated `rules_ci_sandbox` database as `rules_ci_test` on the isolated Neon branch |
 
 Set these in the production build environment only:
 
@@ -33,13 +32,13 @@ Set these in the production build environment only:
 | `RULES_API_ORIGIN` | Variable | HTTPS origin of the public Rules API |
 | `SITE_DEPLOY_HOOK_URL` | Secret, optional | Cloudflare Pages deploy hook for the portfolio site |
 
-Before using the updated Worker or either publishing path, run the versioned migrations through the protected workflow described in [`database-migrations.md`](database-migrations.md). The migration workflow uses its own environment-scoped database-owner credential; the restricted publisher credential is never used for schema changes or preview builds. Locally or in CI with a PostgreSQL server that grants `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), `npm run test:db` creates and drops a fresh temporary database per run. In Workers Builds without a local PostgreSQL server, `PUBLISHING_TEST_DATABASE_URL` points to the isolated `rules_ci_sandbox` database on the dedicated CI branch; the test verifies the expected database and login, acquires a PostgreSQL advisory lock so concurrent builds serialize cleanly, and resets only the `published` schema and its migration-history table. Browser download tests live in `npm run test:browser` and require Chromium.
+Before using the updated Worker or either publishing path, run the versioned migrations through the protected workflow described in [`database-migrations.md`](database-migrations.md). The migration workflow uses its own environment-scoped database-owner credential; the restricted publisher credential is never used for schema changes or preview builds. Locally or in CI with a PostgreSQL server that grants `CREATEDB` (`TEST_DATABASE_URL` or a local `DATABASE_URL`), `npm run test:db` creates and drops a fresh temporary database per run. Workers Builds does not run it, so no build uses the Neon project for tests: it runs in GitHub Actions against a PostgreSQL 17 service inside the job, on every pull request and again before each publish. The old `PUBLISHING_TEST_DATABASE_URL` build secret is no longer read. Browser download tests live in `npm run test:browser` and require Chromium.
 
 Workers Builds supplies `WORKERS_CI`, `WORKERS_CI_BRANCH`, and `WORKERS_CI_COMMIT_SHA`. The build script checks that the commit supplied by Cloudflare matches the checked-out commit. The deploy script additionally refuses to run unless the branch is `main`.
 
 ## GitHub merge behavior
 
-Cloudflare reports preview-build results on pull requests. This private repository's current GitHub plan does not allow required branch-protection checks, so GitHub cannot block a merge when a preview build fails. The GitHub Actions workflow `.github/workflows/checks.yml` runs the four rule checks and the unit tests on every pull request, so a failing rule shows as a red check on the pull request. Graham decides whether to merge when it is red. The `main` build still runs all checks before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
+Cloudflare reports preview-build results on pull requests. This private repository's current GitHub plan does not allow required branch-protection checks, so GitHub cannot block a merge when a preview build fails. The GitHub Actions workflow `.github/workflows/checks.yml` runs the four rule checks and the unit tests on every pull request, so a failing rule shows as a red check on the pull request. Graham decides whether to merge when it is red. The `main` build runs the rule checks and unit tests again before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
 
 ## Release record
 
