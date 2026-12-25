@@ -228,5 +228,31 @@
    "quote": "DHCS will continue to provide state-funded full scope coverage, including non-emergency dental services, to SSI/SSP, CalWORKs, and Foster Care eligible QNCs who will not be eligible for federal full scope Medicaid at this time.",
    "date_read": "2026-12-20"
   }
+ ],
+ "ca_hp": [
+  {
+   "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+   "quote": "DHCS guidance issued in 2022 provided that new Afghan and Ukrainian arrivals prior to September 30, 2023 were eligible for Medi-Cal and RMA to the same extent as refugees if all requirements were met",
+   "date_read": "2026-12-25",
+   "role_note": "p. 1"
+  },
+  {
+   "citation": "DHCS MEDIL I 24-08 (Feb. 29, 2024), Afghan and Ukrainian Parolee Eligibility",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/wp-content/uploads/2025/10/I24-08.pdf",
+   "quote": "Immigrants paroled under Immigration and Nationality Act (INA) section 212(d)(5) for a year or more —These immigrants are Qualified Immigrants eligible for full scope Medi-Cal if otherwise eligible.",
+   "date_read": "2026-12-25",
+   "role_note": "p. 2"
+  },
+  {
+   "citation": "California H.R.1 Implementation Plan, DHCS (Jan. 29, 2026)",
+   "role": "explains",
+   "url": "https://www.dhcs.ca.gov/federal-impacts/Documents/DHCS-HR1-Implementation-Plan.pdf",
+   "quote": "Individuals granted humanitarian parole, such as certain Afghans who aided U.S. operations in Afghanistan or people fleeing violence in the Ukrainian war.",
+   "date_read": "2026-12-25",
+   "role_note": "Listed on its own, beside people paroled for one year or more, among the groups that lose federal Medi-Cal on October 1, 2026 and move to restricted scope"
+  }
  ]
 }
