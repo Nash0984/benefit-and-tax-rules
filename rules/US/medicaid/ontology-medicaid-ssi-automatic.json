@@ -30,7 +30,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2016-08-01"
       },
       "status": "active",
       "logic": {
@@ -125,8 +125,16 @@
       },
       "legal_basis": [
         {
-          "citation": "42 CFR 435.120",
+          "citation": "Ohio Department of Medicaid, MEMTL 116",
           "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/medicaid.ohio.gov/About%20Us/PoliciesGuidelines/MEMTL/MEMTL-116.pdf",
+          "quote": "Effective August 1, 2016, Ohio transitioned from being a 209(b) state to a 1634 state for Medicaid eligibility.",
+          "quote_sha256": "d06c3e17ffd93c9a63afa6641dba5d8ae2e10b67bba5b293432733dcc578c6a3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 435.120",
+          "role": "explains",
           "url": "https://www.law.cornell.edu/cfr/text/42/435.120",
           "quote": "Except as allowed under § 435.121, the agency must provide Medicaid to aged, blind, and disabled individuals or couples who are receiving or are deemed to be receiving SSI.",
           "quote_sha256": "bfca95fbc69eeea77da68ac815ecad32d325fb40475d2844d24c6ee38e8719f1",
@@ -134,7 +142,7 @@
         },
         {
           "citation": "42 CFR 435.121(a)(1)",
-          "role": "sets",
+          "role": "explains",
           "url": "https://www.law.cornell.edu/cfr/text/42/435.121",
           "locator": "Paragraph (a)(1)",
           "quote": "If the agency does not provide Medicaid under § 435.120 to aged, blind, and disabled individuals who are SSI beneficiaries, the agency must provide Medicaid to aged, blind, and disabled individuals who meet eligibility requirements that are specified in this section.",
@@ -143,7 +151,7 @@
         },
         {
           "citation": "SSA POMS SI 01715.010, section A.1",
-          "role": "sets",
+          "role": "explains",
           "url": "https://secure.ssa.gov/poms.nsf/lnx/0501715010",
           "locator": "Table of 209(b) States: Connecticut, Hawaii, Illinois, Minnesota, Missouri, New Hampshire, North Dakota, Virginia",
           "quote": "At present, there are eight 209(b) States.",
@@ -158,10 +166,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The rule gave SSI recipients Medicaid automatically everywhere. Eight jurisdictions may use stricter tests, so there the rule no longer says so."
+        "reason": "SSA lists eight jurisdictions with stricter rules. Ohio left the list on August 1, 2016, so the list in this rule starts then."
       },
       "title": "SSI recipients get Medicaid, except where a jurisdiction uses stricter rules",
-      "notes": "In Alaska, Idaho, Kansas, Nebraska, Nevada, Oklahoma, Oregon, Utah and the Northern Mariana Islands the SSI tests apply, but the person applies for Medicaid separately (POMS SI 01715.010, section A.2). Workbook source file: baseRules.ts."
+      "notes": "In Alaska, Idaho, Kansas, Nebraska, Nevada, Oklahoma, Oregon, Utah and the Northern Mariana Islands the SSI tests apply, but the person applies for Medicaid separately (POMS SI 01715.010, section A.2). Workbook source file: baseRules.ts. The link between SSI and Medicaid is much older. This list of eight jurisdictions with stricter rules dates from the day Ohio left it."
     }
   ],
   "tests": [
