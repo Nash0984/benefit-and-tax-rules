@@ -3,7 +3,7 @@
 n=0; missed=0
 git config user.email x@example.invalid; git config user.name x
 for p in breaks/*.patch; do
-  n=$((n+1)); [ $((n % 6)) = "$SHARD" ] || continue
+  n=$((n+1)); [ $((n % 2)) = "$SHARD" ] || continue
   name=$(basename "$p" .patch); files=$(cat "breaks/$name.txt")
   git apply "$p" || { echo "RESULT $name NO-APPLY"; continue; }
   if [ "$files" = check-rules ]; then timeout 400 npm run -s check-rules > /tmp/out 2>&1; code=$?

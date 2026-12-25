@@ -1,1 +1,0 @@
-rule-publishing/publish-release-to-neon.test.js

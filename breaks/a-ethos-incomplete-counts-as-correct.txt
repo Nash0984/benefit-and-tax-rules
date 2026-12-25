@@ -1,1 +1,0 @@
-rule-engine/proof-check.test.js

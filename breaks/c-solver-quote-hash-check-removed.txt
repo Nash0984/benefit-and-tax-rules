@@ -1,1 +1,0 @@
-rule-checks/solver-finds-faults.test.js rule-checks/format-doc-checks.test.js

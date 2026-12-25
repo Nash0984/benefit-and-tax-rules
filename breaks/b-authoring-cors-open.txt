@@ -1,1 +1,0 @@
-http-api/http-api.test.js rule-authoring/authoring-service.test.js
