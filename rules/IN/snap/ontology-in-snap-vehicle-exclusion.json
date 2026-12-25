@@ -135,7 +135,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Indiana ended broad-based categorical eligibility on July 1, 2026, so assets count again. Its manual still leaves out every vehicle used for household transportation, for all SNAP households. The $4,650 figure in the title is not Indiana policy."
+        "reason": "Indiana ended broad-based categorical eligibility on July 1, 2026, so assets count again. Its manual still leaves out every vehicle used for household transportation, for all SNAP households. The $4,650 in the old title applies only to a licensed vehicle that is not exempt."
       },
       "title": "Indiana does not count vehicles used for household transportation as a SNAP asset",
       "notes": "Workbook source file: stateRules.ts. The fact vehicle_used_for_household_transportation is new."

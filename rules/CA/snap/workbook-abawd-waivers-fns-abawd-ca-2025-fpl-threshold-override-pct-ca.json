@@ -15,9 +15,10 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2025-10-01",
+        "to": "2026-12-24"
       },
-      "status": "active",
+      "status": "retired",
       "value": 200,
       "legal_basis": [
         {
@@ -29,16 +30,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "at": "2026-12-06",
-        "reason": "Imported from Nash0984/graham-oneill-website artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules at 896bff6."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "No waiver of the SNAP time limit sets a percent of poverty. The waiver in 7 CFR 273.24(f) only lifts the 3 month limit in an area. The 200 percent is California's gross income limit under broad-based categorical eligibility, held in workbook.state-snap-options.bbce-gross-income-limit-pct.ca."
       },
       "title": "California CalFresh ABAWD Statewide Waiver: fplThresholdOverridePercent",
-      "notes": "waiverName: California CalFresh ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in California are exempt from the 3-month time limit due to documented insufficient job availability statewide. BBCE gross income limit 200% FPL (Cal. Welf. & Inst. Code Sec. 18901.3).. Workbook source file: seedJurisdictionWaivers.ts."
+      "notes": "waiverName: California CalFresh ABAWD Statewide Waiver. waiverType: section_1115. populationDescription: Statewide waiver - all ABAWD-definition individuals in California are exempt from the 3-month time limit due to documented insufficient job availability statewide. BBCE gross income limit 200% FPL (Cal. Welf. & Inst. Code Sec. 18901.3).. Workbook source file: seedJurisdictionWaivers.ts. Retired 2026-12-25: No waiver of the SNAP time limit sets a percent of poverty. The waiver in 7 CFR 273.24(f) only lifts the 3 month limit in an area. The 200 percent is California's gross income limit under broad-based categorical eligibility, held in workbook.state-snap-options.bbce-gross-income-limit-pct.ca."
     }
   ],
   "origin": [

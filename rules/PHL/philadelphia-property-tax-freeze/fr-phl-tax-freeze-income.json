@@ -25,7 +25,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-10-01"
+        "from": "2022-01-01"
       },
       "status": "active",
       "logic": {
@@ -50,8 +50,16 @@
       },
       "legal_basis": [
         {
-          "citation": "Philadelphia Code Sec. 19-1306(2)(b)",
+          "citation": "City of Philadelphia, September 24, 2026 post on the senior tax freeze",
           "role": "sets",
+          "url": "https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/",
+          "quote": "|2022 – present |$33,500 or less |$41,500 or less |",
+          "quote_sha256": "f541574445dd4cc857dc1a94cc8d708f97da946ac8598ae1f0eae6c9535d8280",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Philadelphia Code Sec. 19-1306(2)(b)",
+          "role": "explains",
           "url": "https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/",
           "locator": "Income requirements",
           "quote": "Eligible applicant(s) will have a total income of: $33,500 or less for a single person, or $41,500 or less for a married couple.",
@@ -66,10 +74,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The $33,500 limit was used for everyone. A married couple may have up to $41,500."
+        "reason": "The city table gives these limits for people who first qualify in 2022 or later."
       },
       "title": "PHL Senior Tax Freeze - Annual Income Test (Philadelphia Code Sec. 19-1306)",
-      "notes": "Amounts are in cents. The source row gave no start date; this version starts October 1, 2025."
+      "notes": "Amounts are in cents. The source row gave no start date; this version starts October 1, 2025. For years a person first qualified in 2018 to 2021 the limits are $27,500 and $35,500."
     }
   ],
   "tests": [

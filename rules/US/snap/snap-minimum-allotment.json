@@ -59,11 +59,12 @@
       },
       "legal_basis": [
         {
-          "citation": "7 CFR 273.10(e)(2)(ii)(C)",
+          "citation": "USDA FNS, SNAP Fiscal Year 2026 Cost-of-Living Adjustments",
           "role": "sets",
           "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
-          "quote": "The minimum benefit for the 48 States and D.C. will increase to $24.",
-          "quote_sha256": "d7cfa933dc70d581205920e33e5071e040bffced57aa76cbeb6935b92c281be7",
+          "locator": "Page 1; page 5, minimum allotments",
+          "quote": "the COLAs are effective as of October 1, 2025. ... The minimum benefit for the 48 States and D.C. will increase to $24.",
+          "quote_sha256": "b424fec2a538be59e058818b516f714477d9799e313d923c267dd3efd369bc82",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -74,9 +75,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "First version. The worksheet used the 48-State amounts for every household."
+        "reason": "The rule picks the minimum allotment from two yearly tables. Both tables begin on October 1, 2025, so the rule cannot answer for an earlier day."
       },
-      "title": "SNAP minimum allotment where the household lives"
+      "title": "SNAP minimum allotment where the household lives",
+      "notes": "It reads yearly tables that begin October 1, 2025."
     }
   ],
   "tests": [

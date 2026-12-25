@@ -23,8 +23,22 @@
       "value": 90,
       "legal_basis": [
         {
-          "citation": "42 CFR Sec. 457.1170",
-          "role": "sets"
+          "citation": "42 CFR 457.1260(e)(5)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.1260",
+          "locator": "457.1260(e)(5)",
+          "quote": "The State must provide enrollees no less than 90 calendar days and no more than 120 calendar days from the date of the MCO's, PIHP's, or PAHP's notice of resolution to request a State external review.",
+          "quote_sha256": "7dfc79f5ef4c3ccb63a751aa7687bf3cce8e46f194a203dc99bb049e777ceafb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "42 CFR 457.1160(b)(1)",
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-42/section-457.1160",
+          "locator": "Standard timeframe",
+          "quote": "A State must ensure that external review, as described in § 457.1150(b), is completed within 90 calendar days of the date an enrollee requests internal (if available) or external review.",
+          "quote_sha256": "ac1b7398d87b69881aa45e88a79558467786e339de894d8ac35af7212e767575",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -34,10 +48,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "No federal CHIP rule gives 90 days, or any number of days, to ask for a review. 42 CFR 457.1100 to 457.1190 require a review process and set how fast it must finish (90 days for a health services review), and the cited 457.1170 is about keeping enrollment during a review. Each jurisdiction sets its own."
+        "reason": "One number cannot hold this. Federal CHIP rules set 90 to 120 calendar days to ask for an external review only for people in a managed care plan, counted from the plan's decision on their appeal (42 CFR 457.1260(e)(5)). For eligibility and enrollment reviews, 42 CFR 457.1100 to 457.1190 set no number of days to ask, and each jurisdiction sets its own. The cited 457.1170 is about keeping enrollment during a review."
       },
       "title": "CHIP: hearingRequestDays",
-      "notes": "Hearing timeframe: 90 days from date of notice of action (per state plan). Retired 2026-12-25: No federal CHIP rule gives 90 days, or any number of days, to ask for a review. 42 CFR 457.1100 to 457.1190 require a review process and set how fast it must finish (90 days for a health services review), and the cited 457.1170 is about keeping enrollment during a review. Each jurisdiction sets its own."
+      "notes": "Hearing timeframe: 90 days from date of notice of action (per state plan). Retired 2026-12-25: One number cannot hold this. Federal CHIP rules set 90 to 120 calendar days to ask for an external review only for people in a managed care plan, counted from the plan's decision on their appeal (42 CFR 457.1260(e)(5)). For eligibility and enrollment reviews, 42 CFR 457.1100 to 457.1190 set no number of days to ask, and each jurisdiction sets its own. The cited 457.1170 is about keeping enrollment during a review."
     }
   ],
   "origin": [

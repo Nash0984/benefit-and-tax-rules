@@ -40,7 +40,7 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
                       "fact": "gross_income"
@@ -59,6 +59,15 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "Illinois DHS Cash, SNAP, and Medical Manual, PM 10-01-02, Minimum Payment",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=15820",
+          "locator": "PM 10-01-02",
+          "quote": "If nonexempt income is equal to or greater than the Payment Level, eligibility for cash benefits under the TANF program does not exist.",
+          "quote_sha256": "7f98cf3680d25723e022243c8976e2041df57441d8f93139d605f7b60a511f82",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "Illinois TANF State Plan, January 1, 2026",
           "role": "sets",
@@ -84,10 +93,32 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "HHS lists the same Illinois test, income after deductions against the payment level, as of July 2000. The title said the poverty level figure was still to be checked; the 50 percent of poverty figure only sizes the deduction given at application, so the title is replaced."
+        "reason": "The rule passed a family whose income equals the payment level. The agency manual says eligibility does not exist at that point."
       },
       "title": "Illinois TANF countable income must be below the payment level for the family size.",
-      "notes": "Illinois TANF income limit equals the payment standard for the household size; income at or below 50% FPL may qualify (FY2026 amounts pending IDHS verification) Decides: tanf_il_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). In effect by July 1, 2000; the true start is not shown and may be earlier."
+      "notes": "Workbook source file: stateRules.ts. In effect by July 1, 2000; the true start is not shown and may be earlier. The income compared is countable income after deductions, and it must be at least $1 under the payment level. The payment level is held as a fact."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income one cent under the payment level but marked not eligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 79699,
+        "il_tanf_income_limit": 79700,
+        "tanf_il_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income equal to the payment level and marked not eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 79700,
+        "il_tanf_income_limit": 79700,
+        "tanf_il_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

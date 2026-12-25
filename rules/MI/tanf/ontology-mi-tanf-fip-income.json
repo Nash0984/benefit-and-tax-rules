@@ -40,7 +40,7 @@
               "op": "not",
               "args": [
                 {
-                  "op": "le",
+                  "op": "lt",
                   "args": [
                     {
                       "fact": "gross_income"
@@ -59,6 +59,24 @@
         }
       },
       "legal_basis": [
+        {
+          "citation": "Michigan Bridges Eligibility Manual, BEM 515",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/515.pdf",
+          "locator": "Needs Budgeting",
+          "quote": "Need is determined to exist when budgetable income is less than the payment standard established by the department.",
+          "quote_sha256": "5cf36f08f9c0d99ae8f3e01285e881b0bf4f31aece4461310a1c01aac45b446c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Eligibility Manual, BEM 518",
+          "role": "explains",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/EX/BP/Public/BEM/518.pdf",
+          "locator": "Issuance Deficit Test",
+          "quote": "The group is ineligible for the benefit month if no deficit exists or the group has a deficit less than $10.",
+          "quote_sha256": "c3ed89ac99b8cfc75739fe7c97bd5def69f451f64b0309e18394222e0535ee80",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "Michigan TANF State Plan, January 1, 2026, Income",
           "role": "sets",
@@ -92,10 +110,32 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The statute that sets an income limit for this program was in place before the program began on October 1, 1996, so the rule starts that day."
+        "reason": "The rule passed a family whose income equals the payment standard. The manual and the statute both say income must be less than it."
       },
       "title": "Michigan Family Independence Program (FIP) income eligibility",
-      "notes": "Michigan Family Independence Program (FIP) income eligibility Decides: tanf_mi_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). The limit is the payment standard for the group size, held as a fact; income must be below it."
+      "notes": "Workbook source file: stateRules.ts. The income compared is income after disregards and allowed expenses. The limit is the payment standard for the group size, held as a fact. A cash benefit also needs income to be at least $10 under the standard in the benefit month, which this rule does not test."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Income one cent under the standard but marked not eligible: conflicts with the rule",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 58299,
+        "mi_fip_income_limit": 58300,
+        "tanf_mi_income_eligible": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Income equal to the standard and marked not eligible: consistent",
+      "on": "2026-12-01",
+      "facts": {
+        "gross_income": 58300,
+        "mi_fip_income_limit": 58300,
+        "tanf_mi_income_eligible": false
+      },
+      "expect": true
     }
   ],
   "origin": [

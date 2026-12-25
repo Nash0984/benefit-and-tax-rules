@@ -16,11 +16,19 @@
   "versions": [
     {
       "effective": {
-        "from": "2017-03-20"
+        "from": "2017-03-21"
       },
       "status": "active",
       "value": "2018-01-18",
       "legal_basis": [
+        {
+          "citation": "Federal Register notice of March 2, 2017, document 2017-04059",
+          "role": "sets",
+          "url": "https://www.federalregister.gov/documents/2017/03/02/2017-04059/information-and-communication-technology-ict-standards-and-guidelines",
+          "quote": "The effective date of the final rule published on January 18, 2017 at 82 FR 5790 is delayed to March 21, 2017.",
+          "quote_sha256": "5e7da69807283f485b81c0081215f6b1e655893eaac2851e887c8f7457b8fde8",
+          "retrieved_at": "2026-12-25"
+        },
         {
           "citation": "82 FR 5790 (Jan. 18, 2017), Information and Communication Technology Standards and Guidelines",
           "role": "sets",
@@ -38,7 +46,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The final rule took effect March 20, 2017 and set January 18, 2018 as the date federal agencies had to comply."
+        "reason": "A later notice moved the effective date from March 20 to March 21, 2017."
       },
       "title": "Section 508 Refresh -- WCAG 2.0 Level AA:",
       "notes": "WCAG 2.0 level AA. Federal Section 508 refresh effective January 2018. Applies to federal contractors and grantees receiving federal funding. The rule that set the January 18, 2018 compliance date took effect March 20, 2017."

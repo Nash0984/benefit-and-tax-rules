@@ -112,10 +112,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The age line of 65 in this list comes from the 2025 law, which Philadelphia, under Pennsylvania rules, began to apply on November 1, 2025. The other exemptions on the list are older. The stored test also exempted anyone already registered for work. The law has no such exemption: people who must register for work are the ones the time limit covers. That part is taken out."
+        "reason": "The age line of 65 comes from the 2025 law, which Pennsylvania began to apply on November 1, 2025. The other exemptions on the list are older. The fact work_registered is taken out because it is unclear: ordinary SNAP work registration does not exempt anyone, but a person who is subject to and complying with TANF or unemployment compensation work rules is exempt."
       },
       "title": "Philadelphia SNAP time limit exemptions for people under 18 or age 65 and older, pregnant, caring for a child under 6, or medically certified as unfit for employment",
-      "notes": "Workbook source file: stateRules.ts. People who meet another exemption in 7 U.S.C. 2015(d)(2), and American Indians, are exempt too."
+      "notes": "Workbook source file: stateRules.ts. People who meet another exemption in 7 U.S.C. 2015(d)(2), including those complying with TANF or unemployment compensation work rules, and American Indians, are exempt too."
     }
   ],
   "tests": [

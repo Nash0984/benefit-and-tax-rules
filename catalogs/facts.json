@@ -2778,7 +2778,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "hh.all_adults_elderly_or_disabled",
@@ -7947,7 +7947,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 35
+      "ruleCount": 36
     },
     {
       "id": "snap_certification_period_valid",

@@ -4,8 +4,8 @@
   "former_ids": [
     "fr_pa_doc_utility_bill_60d"
   ],
-  "title": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
-  "statement": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
+  "title": "PA/PHL LIHEAP Utility Bill Recency - within 2 months",
+  "statement": "PA/PHL LIHEAP Utility Bill Recency - within 2 months",
   "program": "liheap",
   "jurisdiction": "PA",
   "kind": "test",
@@ -31,7 +31,7 @@
             {
               "fact": "documentAgeDays"
             },
-            60
+            62
           ]
         }
       },
@@ -68,10 +68,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The bill age is set in 55 Pa. Code 601.104(a), not 601.31. Its source note applies it back to October 15, 1987, and the FY 2026 and FY 2027 State plans still say two months."
+        "reason": "The regulation and the form say within 2 months, not 60 days. A 60 day test could refuse a valid bill, so the limit is the longest two months can be, 62 days."
       },
-      "title": "PA/PHL LIHEAP Utility Bill Recency - 60-Day Window",
-      "notes": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The rule says 2 months, which this test counts as 60 days. Bills for delivered fuel may go back to January of the last heating season."
+      "title": "PA/PHL LIHEAP Utility Bill Recency - within 2 months",
+      "notes": "Pennsylvania and Philadelphia LIHEAP program requires utility bills to be no more than 60 calendar days old at time of application. This stricter window overrides the 90-day federal fallback (fr_fed_doc_utility_bill_90d) for PA/PHL jurisdictions. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The rule says 2 months, which this test counts as 60 days. Bills for delivered fuel may go back to January of the last heating season. Two calendar months run from 59 to 62 days, so a bill 59 to 62 days old needs its date compared with the application date."
     }
   ],
   "origin": [

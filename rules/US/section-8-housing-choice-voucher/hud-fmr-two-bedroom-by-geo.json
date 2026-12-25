@@ -15,7 +15,7 @@
     {
       "effective": {
         "from": "2024-10-01",
-        "to": "2025-01-12"
+        "to": "2025-04-27"
       },
       "status": "active",
       "value": {
@@ -107,105 +107,14 @@
           "quote": "42 USC 1437f requires FMRs be posted at least 30 days before they are effective and that they are effective at the start of the federal fiscal year (generally October 1).",
           "quote_sha256": "f59afc39b656c22383c7e2cb99af280ce7b51b4d71599cb3541dd4af29bd43f5",
           "retrieved_at": "2026-12-25"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Most stored FY2025 amounts do not match HUD: Philadelphia is $1,802 (stored $1,756), Chicago $1,761 (stored $1,829), ZIP 19104 $1,650 (stored $1,820), and New York was never $2,925. New York's amount changed three times in that year. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents; each area has its own."
-      },
-      "title": "HUD two bedroom Fair Market Rents by ZIP code, county and metro area, fiscal years 2025 to 2027",
-      "notes": "FY2025 rents; New York kept its FY2024 rents while HUD looked at a challenge."
-    },
-    {
-      "effective": {
-        "from": "2025-01-13",
-        "to": "2025-04-27"
-      },
-      "status": "active",
-      "value": {
-        "zip": {
-          "19104": 165000,
-          "60601": 264000,
-          "10001": 356000
-        },
-        "county_fips": {
-          "42101": 180200,
-          "17031": 176100,
-          "36061": 258000
-        },
-        "metro_area": {
-          "METRO37980M37980": 180200,
-          "METRO16980M16980": 176100,
-          "METRO35620MM5600": 258000
-        }
-      },
-      "legal_basis": [
-        {
-          "citation": "HUD, FY 2025 FMR, Philadelphia metro area",
-          "role": "sets",
-          "url": "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2025_code/2025summary.odn?&year=2025&fmrtype=Final&cbsasub=METRO37980M37980&dallas_sa_override=TRUE",
-          "locator": "FMRs for All Bedroom Sizes",
-          "quote": "| FY 2025 FMR | $1,372 | $1,512 | $1,802 | $2,171 | $2,468 |",
-          "quote_sha256": "5f13a438454c5164f32afab2d33d232b068c1d06dce2f811f9cfd210311fdb71",
-          "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HUD, FY 2026 and FY 2025 FMRs, Chicago metro area",
-          "role": "sets",
-          "url": "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2026_code/2026summary.odn?year=2026&fmrtype=Final&cbsasub=METRO16980M16980&dallas_sa_override=TRUE",
-          "locator": "FY 2025 FMR row",
-          "quote": "$1,458 | $1,560 | $1,761 | $2,262 | $2,657 |",
-          "quote_sha256": "de4a833464d4610612d618ee84a9c3825006b340188451efdc58da9220c8cdd7",
-          "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HUD, FY 2025 Small Area FMR, ZIP 19104",
-          "role": "sets",
-          "url": "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2025_code/2025zip_code_calc.odn?zcta=19104&metro_code=METRO37980M37980&year=2025",
-          "locator": "All Bedroom Sizes in ZIP Code 19104",
-          "quote": "| $1,260 | $1,380 | $1,650 | $1,990 | $2,260 |",
-          "quote_sha256": "97f670a693c16d456734b3ceb10cba28900d675dceea65a345d3206c2fd16104",
-          "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HUD, FY 2025 Small Area FMR, ZIP 60601",
-          "role": "sets",
-          "url": "https://www.huduser.gov/portal/datasets/fmr/fmrs/FY2025_code/2025zip_code_calc.odn?zcta=60601&metro_code=METRO16980M16980&year=2025",
-          "locator": "All Bedroom Sizes in ZIP Code 60601",
-          "quote": "| $2,190 | $2,340 | $2,640 | $3,390 | $3,980 |",
-          "quote_sha256": "7863bd222e875ce9c8a7ffc79feb7f62ce21d914963d16be081e8a85aec425dd",
-          "retrieved_at": "2026-12-25"
         },
         {
           "citation": "HUD, Areas Where FY 2025 Fair Market Rents Become Effective January 13, 2025",
           "role": "sets",
           "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2025/FY-2025-FMR-Areas-Without-Reevaluation-Data.pdf",
-          "locator": "List of areas",
-          "quote": "2. New York, NY HUD Metro FMR Area",
-          "quote_sha256": "18860f80bf4129b780d96270790c1910be778f25afc730884d92e1cb8fbb08d0",
-          "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HUD, FY 2025 Schedule of Fair Market Rents",
-          "role": "sets",
-          "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2025/FY2025_FMR_Schedule.pdf",
-          "locator": "New York",
-          "quote": "New York, NY HMFA................................. 2233 2330 2580 3215 3469",
-          "quote_sha256": "be4e9183169e9d42125b77cb831ecddc594c5251c750673cfb2d5a92e61210f5",
-          "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HUD, FY 2025 Small Area Fair Market Rent Schedule",
-          "role": "sets",
-          "url": "https://www.huduser.gov/portal/datasets/fmr/fmr2025/FY2025_Small_Area_FMR_Schedule.pdf",
-          "locator": "New York ZIP Codes",
-          "quote": "10001........................... 3080 3220 3560 4440 4790",
-          "quote_sha256": "a06f7ccf85bee24004e1f83c3be1f2de408f86c6bb1f3f11adb9f5cf3ad26685",
+          "locator": "Second list, item 2",
+          "quote": "HUD has received and is evaluating survey data for the following areas. Therefore, the FY 2024 FMRs remain in effect for: ... 2. New York, NY HUD Metro FMR Area",
+          "quote_sha256": "d321f6ee90ad3bf9d3c8ef46673a0afe7293ed1853da5042c4ab2ead5758d583",
           "retrieved_at": "2026-12-25"
         }
       ],
@@ -216,10 +125,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Most stored FY2025 amounts do not match HUD: Philadelphia is $1,802 (stored $1,756), Chicago $1,761 (stored $1,829), ZIP 19104 $1,650 (stored $1,820), and New York was never $2,925. New York's amount changed three times in that year. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents; each area has its own."
+        "reason": "Most stored FY2025 amounts do not match HUD. New York's amount changed once in that year, on April 28, 2025, from the FY2024 rents ($2,752; $3,940 in ZIP 10001) to the revised FY2025 rents ($2,780; $3,830). The first FY2025 New York rents ($2,580; $3,560) never took effect. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents."
       },
       "title": "HUD two bedroom Fair Market Rents by ZIP code, county and metro area, fiscal years 2025 to 2027",
-      "notes": "FY2025 rents; New York's first FY2025 rents took effect January 13, 2025."
+      "notes": "FY2025 rents; New York kept its FY2024 rents until April 28, 2025, while HUD looked at a challenge."
     },
     {
       "effective": {
@@ -307,7 +216,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Most stored FY2025 amounts do not match HUD: Philadelphia is $1,802 (stored $1,756), Chicago $1,761 (stored $1,829), ZIP 19104 $1,650 (stored $1,820), and New York was never $2,925. New York's amount changed three times in that year. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents; each area has its own."
+        "reason": "Most stored FY2025 amounts do not match HUD. New York's amount changed once in that year, on April 28, 2025, from the FY2024 rents ($2,752; $3,940 in ZIP 10001) to the revised FY2025 rents ($2,780; $3,830). The first FY2025 New York rents ($2,580; $3,560) never took effect. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents."
       },
       "title": "HUD two bedroom Fair Market Rents by ZIP code, county and metro area, fiscal years 2025 to 2027",
       "notes": "FY2025 rents; New York's rents were revised on April 28, 2025."
@@ -407,7 +316,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Most stored FY2025 amounts do not match HUD: Philadelphia is $1,802 (stored $1,756), Chicago $1,761 (stored $1,829), ZIP 19104 $1,650 (stored $1,820), and New York was never $2,925. New York's amount changed three times in that year. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents; each area has its own."
+        "reason": "Most stored FY2025 amounts do not match HUD. New York's amount changed once in that year, on April 28, 2025, from the FY2024 rents ($2,752; $3,940 in ZIP 10001) to the revised FY2025 rents ($2,780; $3,830). The first FY2025 New York rents ($2,580; $3,560) never took effect. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents."
       },
       "title": "HUD two bedroom Fair Market Rents by ZIP code, county and metro area, fiscal years 2025 to 2027",
       "notes": "FY2026 rents."
@@ -507,7 +416,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Most stored FY2025 amounts do not match HUD: Philadelphia is $1,802 (stored $1,756), Chicago $1,761 (stored $1,829), ZIP 19104 $1,650 (stored $1,820), and New York was never $2,925. New York's amount changed three times in that year. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents; each area has its own."
+        "reason": "Most stored FY2025 amounts do not match HUD. New York's amount changed once in that year, on April 28, 2025, from the FY2024 rents ($2,752; $3,940 in ZIP 10001) to the revised FY2025 rents ($2,780; $3,830). The first FY2025 New York rents ($2,580; $3,560) never took effect. FY2026 and FY2027 amounts are added. The state and national rows are removed because HUD publishes no such rents."
       },
       "title": "HUD two bedroom Fair Market Rents by ZIP code, county and metro area, fiscal years 2025 to 2027",
       "notes": "FY2027 rents."
