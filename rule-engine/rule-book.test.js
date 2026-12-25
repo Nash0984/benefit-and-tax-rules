@@ -518,6 +518,8 @@ test('unified fact vocabulary evaluates one household across SNAP, Medicaid, CHI
     federal_poverty_level: 150000,
     smi_monthly: 600000,
     countable_resources: 200000,
+    elderly_or_disabled: false,
+    snap_categorically_eligible: false,
     tanf_countable_months: 6,
     age: 34,
     child_age: 4,
@@ -694,16 +696,18 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
   const pool = new Z3WorkerPool({ poolSize: 1, maxQueueSize: 4 });
   try {
     // 1. Household at 150% FPL with $2,000 resources and net income <= 100% FPL:
-    //    PA BBCE (160% FPL) supersedes federal 130% FPL floor, while federal net income (100% FPL) layers in.
+    //    PA BBCE (200% FPL) supersedes federal 130% FPL floor, while federal net income (100% FPL) layers in.
     const eligible = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
       facts: {
-        gross_monthly_income: 225000,   // 150% of $1,500 FPL -> passes PA BBCE 160%, would fail federal 130%
+        gross_monthly_income: 225000,   // 150% of $1,500 FPL -> passes PA BBCE 200%, would fail federal 130%
         net_monthly_income: 140000,     // 93% of $1,500 FPL -> passes federal 100% net floor
         federal_poverty_level: 150000,
         countable_resources: 200000,    // $2,000 -> passes PA $3,000 resource limit
+        elderly_or_disabled: false,
+        snap_categorically_eligible: false,
       },
       pool,
     });
@@ -718,17 +722,19 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
     assert.equal(eligibleIds.includes('fr-fed-snap-gross-income'), false, 'PA BBCE gross income supersedes federal 130% floor');
     assert.ok(eligible.unverifiedAxioms.length > 0, 'Unprovided-fact axioms are transparently reported');
 
-    // 2. Household exceeding BOTH PA BBCE gross income (160% FPL = $2,400) AND resource limit ($3,000):
+    // 2. Household exceeding BOTH PA BBCE gross income (200% FPL = $3,000) AND resource limit ($3,000):
     //    Z3 returns UNSAT with both violated axioms, unsat core, and joint counterfactuals.
     const denied = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
       facts: {
-        gross_monthly_income: 300000,   // $3,000 > $2,400 (160% of $1,500)
+        gross_monthly_income: 320000,   // $3,200 > $3,000 (200% of $1,500)
         net_monthly_income: 140000,
         federal_poverty_level: 150000,
         countable_resources: 400000,    // $4,000 > $3,000 limit
+        elderly_or_disabled: false,
+        snap_categorically_eligible: false,
       },
       pool,
     });
@@ -741,21 +747,23 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
     assert.ok(violatedIds.includes('fr-pa-snap-resource-limit'));
     assert.ok(denied.unsatCore.rules.length >= 1);
 
-    // 3. Single-fact denial on gross income produces an exact joint-TBox counterfactual (gross_monthly_income -> 240000)
+    // 3. Single-fact denial on gross income produces an exact joint-TBox counterfactual (gross_monthly_income -> 300000)
     const incomeDenied = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
       facts: {
-        gross_monthly_income: 260000,   // $2,600 > $2,400
+        gross_monthly_income: 320000,   // $3,200 > $3,000
         net_monthly_income: 140000,
         federal_poverty_level: 150000,
         countable_resources: 200000,
+        elderly_or_disabled: false,
+        snap_categorically_eligible: false,
       },
       pool,
     });
     assert.equal(incomeDenied.decision, 'ineligible');
-    assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'gross_monthly_income')?.to, 240000);
+    assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'gross_monthly_income')?.to, 300000);
   } finally {
     await pool.shutdown();
   }

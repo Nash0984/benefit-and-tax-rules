@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1538,
+  "count": 1534,
   "facts": [
     {
       "id": "a_allot",
@@ -220,14 +220,6 @@
       "unit": "bool",
       "programs": [
         "hud-public-housing"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "adult_members",
-      "unit": "count",
-      "programs": [
-        "snap"
       ],
       "ruleCount": 1
     },
@@ -1481,7 +1473,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "dependent_care_deduction",
@@ -1728,7 +1720,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 4
+      "ruleCount": 20
     },
     {
       "id": "eligibleMemberCount",
@@ -2215,14 +2207,6 @@
       "ruleCount": 12
     },
     {
-      "id": "fpl_165_percent",
-      "unit": "cents",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "fpl_175_percent",
       "unit": "cents",
       "programs": [
@@ -2247,7 +2231,7 @@
         "snap",
         "tanf"
       ],
-      "ruleCount": 10
+      "ruleCount": 11
     },
     {
       "id": "fpl_205_percent",
@@ -2954,7 +2938,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "hh_has_elderly_or_disabled",
@@ -3211,14 +3195,6 @@
         "medicaid"
       ],
       "ruleCount": 11
-    },
-    {
-      "id": "inEtProgram",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
     },
     {
       "id": "inSnapHouseholdNotExemptFromWorkRequirement",
@@ -7744,7 +7720,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 35
     },
     {
       "id": "snap_certification_period_valid",
@@ -11687,14 +11663,6 @@
     {
       "id": "veh.is_one_licensed_per_adult",
       "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "vehicle_count",
-      "unit": "count",
       "programs": [
         "snap"
       ],
