@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from '../http-api/server.js';
 import { compileDecisionTable, createAuthoringService, dayBefore } from './authoring-service.js';
-import { auditEntryDigest, canonicalJson, createPostgresAuthoringStore } from './authoring-store.js';
+import { auditEntryDigest, canonicalJson, createFileAuthoringStore, createPostgresAuthoringStore } from './authoring-store.js';
 
 const AUTHOR = { id: 'maya.patel', name: 'Maya Patel', role: 'policy_author' };
 const REVIEWER = { id: 'david.chen', name: 'David Chen', role: 'policy_reviewer' };
@@ -738,4 +738,215 @@ test('legacy audit digests remain valid and tampering is detected', async () => 
   } finally {
     ws.cleanup();
   }
+});
+
+let library = null;
+const sharedLibrary = () => { library ??= loadRuleService(); return library; };
+/** An authoring service on a temporary folder, with its store, the activated rules, and a rule library that may differ. */
+async function withDesk(run, { ruleService = sharedLibrary() } = {}) {
+  const ws = makeTempWorkspace();
+  try {
+    const store = createFileAuthoringStore({ storageDir: ws.storageDir });
+    const activated = [];
+    const authoring = createAuthoringService({ ruleService, root: ws.dir, store, onRuleActivated: (event) => { activated.push(event); } });
+    const refuses = async (action, status, code) => {
+      const before = (await authoring.getAuditLog()).entries.length;
+      await assert.rejects(action, (error) => error.status === status && error.code === code);
+      assert.equal(activated.length, 0, 'nothing went live');
+      assert.equal(existsSync(join(ws.dir, 'rules')), false, 'no rule file was written');
+      assert.equal((await authoring.getAuditLog()).entries.length, before, 'nothing was recorded as done');
+    };
+    return await run({ authoring, store, activated, refuses, ws });
+  } finally {
+    ws.cleanup();
+  }
+}
+const submitted = async (authoring, proposal = makeAuditProposal()) => {
+  const { proposal: { id } } = await authoring.createProposal(proposal);
+  await authoring.submitProposal(id, { actor: AUTHOR });
+  return id;
+};
+const failedCheck = async (authoring, proposal, id) => {
+  const { validation } = await authoring.createProposal(proposal);
+  assert.equal(validation.passed, false);
+  assert.deepEqual(validation.checks.filter((check) => !check.passed).map((check) => check.id), [id]);
+  return validation;
+};
+
+test('SECURITY: an author with approving rights cannot approve their own change', async () => {
+  await withDesk(async ({ authoring, refuses }) => {
+    const id = await submitted(authoring);
+    for (const role of ['program_admin', 'platform_owner']) {
+      await refuses(() => authoring.decideProposal(id, { actor: { ...AUTHOR, role }, decision: 'approve' }), 403, 'separation_of_duties_violation');
+    }
+    await refuses(() => authoring.decideProposal(id, { actor: { ...AUTHOR, id: ' Maya.Patel ', role: 'platform_owner' }, decision: 'approve' }), 403, 'separation_of_duties_violation');
+  });
+});
+
+test('SECURITY: an author or a reviewer cannot give the final approval', async () => {
+  await withDesk(async ({ authoring, refuses }) => {
+    const id = await submitted(authoring);
+    for (const actor of [REVIEWER, { ...AUTHOR, id: 'other.analyst' }]) {
+      await refuses(() => authoring.decideProposal(id, { actor, decision: 'approve' }), 403, 'insufficient_approval_level');
+    }
+  });
+});
+
+test('SECURITY: a draft, a change sent back, a rejected change and an approved one cannot be approved', async () => {
+  await withDesk(async ({ authoring, refuses, activated }) => {
+    const approve = (id) => () => authoring.decideProposal(id, { actor: OWNER, decision: 'approve' });
+    const { proposal: draft } = await authoring.createProposal(makeAuditProposal());
+    await refuses(approve(draft.id), 409, 'invalid_transition');
+    const sentBack = await submitted(authoring);
+    await authoring.reviewProposal(sentBack, { actor: REVIEWER, decision: 'request_changes', rationale: 'Cite the final rule.' });
+    await refuses(approve(sentBack), 409, 'invalid_transition');
+    const rejected = await submitted(authoring);
+    await authoring.decideProposal(rejected, { actor: OWNER, decision: 'reject', rationale: 'The proposed rule was withdrawn.' });
+    await refuses(approve(rejected), 409, 'invalid_transition');
+    const done = await submitted(authoring);
+    await approve(done)();
+    await assert.rejects(approve(done), (error) => error.code === 'invalid_transition');
+    assert.equal(activated.length, 1, 'it went live once');
+  });
+});
+
+test('a rejection activates nothing, needs a reason, and is recorded', async () => {
+  await withDesk(async ({ authoring, refuses, activated, ws }) => {
+    const id = await submitted(authoring);
+    await refuses(() => authoring.decideProposal(id, { actor: OWNER, decision: 'reject', rationale: ' ' }), 400, 'bad_proposal');
+    await refuses(() => authoring.decideProposal(id, { actor: OWNER, decision: 'maybe' }), 400, 'bad_proposal');
+    const { proposal, writtenFile } = await authoring.decideProposal(id, { actor: OWNER, decision: 'reject', rationale: 'The proposed rule was withdrawn.' });
+    assert.equal(proposal.status, 'rejected');
+    assert.equal(proposal.approval.approvedRule, null);
+    assert.equal(writtenFile, null);
+    assert.equal(activated.length, 0);
+    assert.equal(existsSync(join(ws.dir, 'rules')), false);
+    assert.equal((await authoring.getAuditLog()).entries[0].action, 'rejected');
+  });
+});
+
+test('a change whose checks fail cannot be submitted, certified or approved, but can be sent back or rejected', async () => {
+  await withDesk(async ({ authoring, store, refuses }) => {
+    const wrong = { ...makeAuditProposal(), workedExamples: [{ name: 'Expedited issuance', on: '2027-01-15', facts: {}, expect: 6 }] };
+    const { proposal: draft } = await authoring.createProposal(wrong);
+    await refuses(() => authoring.submitProposal(draft.id, { actor: AUTHOR }), 422, 'validation_failed');
+    assert.equal((await authoring.getProposal(draft.id)).proposal.status, 'draft');
+
+    // The checks run again at every step, because the rules can change after a change was submitted.
+    const id = await submitted(authoring);
+    await store.saveProposal({ ...await store.getProposal(id), workedExamples: wrong.workedExamples });
+    await refuses(() => authoring.reviewProposal(id, { actor: REVIEWER, decision: 'approve_review' }), 422, 'validation_failed');
+    await refuses(() => authoring.decideProposal(id, { actor: OWNER, decision: 'approve' }), 422, 'validation_failed');
+    assert.equal((await authoring.getProposal(id)).proposal.status, 'in_review');
+    await authoring.decideProposal(id, { actor: OWNER, decision: 'reject', rationale: 'The example is wrong.' });
+  });
+});
+
+test('only the author, or someone who may approve, can submit a draft', async () => {
+  await withDesk(async ({ authoring, refuses }) => {
+    const { proposal: { id } } = await authoring.createProposal(makeAuditProposal());
+    for (const actor of [REVIEWER, { ...AUTHOR, id: 'other.analyst' }]) {
+      await refuses(() => authoring.submitProposal(id, { actor }), 403, 'insufficient_approval_level');
+    }
+    assert.equal((await authoring.submitProposal(id, { actor: DIRECTOR })).proposal.status, 'in_review');
+    await assert.rejects(() => authoring.submitProposal(id, { actor: AUTHOR }), (error) => error.code === 'invalid_transition');
+  });
+});
+
+test('the checks refuse an example that gives another answer, and logic without an example', async () => {
+  await withDesk(async ({ authoring }) => {
+    const wrong = await failedCheck(authoring, makeLogicProposal({ workedExamples: [{ name: 'Eligible case', on: '2027-01-15', facts: { eligible: true }, expect: false }] }), 'worked_examples');
+    assert.equal(wrong.workedExampleResults[0].error, 'Expected false, got true.');
+    const missingFact = await failedCheck(authoring, makeLogicProposal({ workedExamples: [{ name: 'Eligible case', on: '2027-01-15', facts: {}, expect: true }] }), 'worked_examples');
+    assert.equal(missingFact.workedExampleResults[0].passed, false);
+    const none = await failedCheck(authoring, makeLogicProposal({ workedExamples: [] }), 'worked_examples');
+    assert.match(none.checks.at(-1).detail, /require at least one worked example/u);
+  });
+});
+
+test('the checks refuse an amendment that overlaps a version already in force', async () => {
+  await withDesk(async ({ authoring }) => {
+    // The rule starts on December 22, 2016 and has no end, so an open-ended version from 2015 would cover the same days.
+    const { checks } = await failedCheck(authoring, { ...makeAuditProposal(), effectiveFrom: '2015-01-01', workedExamples: [] }, 'dates');
+    assert.match(checks.find(({ id }) => id === 'dates').detail, /Active versions 2 and 1 overlap/u);
+  }, { ruleService: changedLibrary('snap.exp.issue-days', (rule) => { delete rule.tests; }) });
+});
+
+const changedLibrary = (id, change) => {
+  const unchanged = sharedLibrary();
+  return {
+    ...unchanged,
+    getRule: (request) => {
+      const found = unchanged.getRule(request);
+      if (request.id !== id) return found;
+      const rule = structuredClone(found.rule);
+      change(rule);
+      return { ...found, rule };
+    },
+  };
+};
+
+test('the checks refuse a rule whose quote no longer matches its hash', async () => {
+  const ruleService = changedLibrary('snap.exp.issue-days', (rule) => { rule.versions[0].legal_basis[0].quote += ' or later'; });
+  await withDesk(async ({ authoring }) => {
+    const { checks } = await failedCheck(authoring, makeAuditProposal(), 'legal_basis');
+    assert.match(checks.find(({ id }) => id === 'legal_basis').detail, /quote hash does not match quote text for 7 CFR 273\.2\(i\)\(3\)\(i\)/u);
+  }, { ruleService });
+});
+
+test('the checks refuse a figure above the limit it is bound by', async () => {
+  // Delaware's longest SNAP certification period is bound by the federal maximum of 12 months.
+  const certification = (value) => ({ ...makeAuditProposal(), ruleId: 'snap.state.de.cert-max-months', value, workedExamples: [] });
+  await withDesk(async ({ authoring }) => {
+    await failedCheck(authoring, certification(99), 'engine_governance');
+    assert.equal((await authoring.createProposal(certification(12))).validation.passed, true);
+  });
+});
+
+test('SECURITY: a new figure needs the review level too', async () => {
+  const figure = { ...makeLogicProposal({ ruleId: 'snap.test-figure', kind: 'parameter', unit: 'cents' }), decisionTable: undefined, value: 100, workedExamples: [] };
+  await withDesk(async ({ authoring }) => {
+    await assert.rejects(() => authoring.createProposal({ ...figure, approvalPolicy: 'two_level' }), isThreeLevelPolicyRequired);
+    assert.equal((await authoring.createProposal(figure)).proposal.approvalPolicy, 'three_level');
+  });
+});
+
+test('a retired rule ends on its last day and is no longer active', async () => {
+  await withDesk(async ({ authoring, activated }) => {
+    const id = await submitted(authoring, {
+      changeType: 'retire', ruleId: 'snap.exp.issue-days', effectiveFrom: '2027-06-30', effectiveTo: '2027-06-30',
+      rationale: 'Repealed.', legalBasis: [{ citation: 'P.L. 120-10 sec. 4', role: 'changes' }], author: AUTHOR,
+    });
+    await authoring.reviewProposal(id, { actor: REVIEWER, decision: 'approve_review' });
+    await authoring.decideProposal(id, { actor: DIRECTOR, decision: 'approve' });
+    const [{ record }] = activated;
+    assert.deepEqual(record.versions.map(({ status }) => status), ['retired']);
+    assert.equal(record.versions[0].effective.to, '2027-06-30');
+    assert.equal(record.versions[0].legal_basis.at(-1).citation, 'P.L. 120-10 sec. 4', 'the source of the repeal is added');
+    assert.equal(record.versions[0].value, 7, 'the figure stays readable');
+  });
+});
+
+test('the audit log shows an entry that was removed, moved, renumbered or linked to another one, even with a fresh digest', async () => {
+  await withDesk(async ({ authoring, ws }) => {
+    const id = await submitted(authoring);
+    await authoring.decideProposal(id, { actor: OWNER, decision: 'approve' });
+    const path = join(ws.storageDir, 'audit-log.jsonl');
+    const original = readFileSync(path, 'utf8');
+    const sealed = ({ entrySha256: _old, ...entry }) => ({ ...entry, entrySha256: auditEntryDigest(entry) });
+    const brokenAt = async (change) => {
+      const entries = change(original.trim().split('\n').map((line) => JSON.parse(line)));
+      writeFileSync(path, `${entries.map((entry) => JSON.stringify(entry)).join('\n')}\n`, 'utf8');
+      const { integrity } = await authoring.getAuditLog();
+      assert.equal(integrity.valid, integrity.brokenAt === null);
+      return integrity.brokenAt;
+    };
+    assert.equal(await brokenAt((entries) => entries.map(sealed)), null, 'the untouched log is valid');
+    assert.equal(await brokenAt(([, ...rest]) => rest), 1, 'the first entry removed');
+    assert.equal(await brokenAt(([first, , third]) => [first, third]), 2, 'one in the middle removed');
+    assert.equal(await brokenAt(([first, second, third]) => [first, third, second]), 2, 'two entries swapped');
+    assert.equal(await brokenAt(([first, second, third]) => [first, sealed({ ...second, previousSha256: 'a'.repeat(64) }), third]), 2, 'a link to another entry');
+    assert.equal(await brokenAt(([first, second, third]) => [first, second, sealed({ ...third, seq: 4 })]), 3, 'a number left out');
+    assert.equal(await brokenAt(([first, second, third]) => [first, second, { ...third, action: 'rejected' }]), 3, 'an entry rewritten');
+  });
 });
