@@ -71,13 +71,6 @@
           "quote": "|Vermont |All households are eligible (notice with language on website for services) |No limit on assets |185% |",
           "quote_sha256": "4805026864ee20b71ba9989d002b76f25459bdc6b8ee3931c3f5d40b4b1f4fdc",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "3 V.S.A. Sec. 3091; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Vermont | All households are eligible (notice with language on website for services) | No limit on assets | 185%",
-          "quote_sha256": "7e7ab78b7898cf1ac777ca55a8d34549548520d8b913a40dd6e04a63c2ea3348"
         }
       ],
       "evidence": {
@@ -87,10 +80,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on January 1, 2009. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Vermont SNAP - BBCE Gross Income Test (185% FPL; 3 V.S.A. Sec. 3091)",
-      "notes": "Vermont SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 185% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). It has applied since this date."
+      "notes": "Vermont SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 185% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). It has applied since this date. The words come from the USDA chart. The imported record cited 3 V.S.A. Sec. 3091; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

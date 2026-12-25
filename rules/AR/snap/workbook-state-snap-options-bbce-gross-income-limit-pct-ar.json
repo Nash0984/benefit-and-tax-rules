@@ -46,13 +46,6 @@
           "quote": "|Arkansas |All elderly or disabled households are eligible (brochure) |$5,500 ² |165% | ... |Arkansas |All non-elderly or disabled households are eligible (brochure) |$5,500 ² |130% |",
           "quote_sha256": "f9b868220a09e437d38a60fc0accdd72b7fb5dcfbe2d4af935da77c52ee714d6",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Ark. Admin. Code 016.20.1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Arkansas | All elderly or disabled households are eligible (brochure) | $5,500 2 | 165% ... Arkansas | All non-elderly or disabled households are eligible (brochure) | $5,500 2 | 130%",
-          "quote_sha256": "cb1de48eafd3a25473f22e2a9436203eff152feb541908fb0f21654e8874683b"
         }
       ],
       "evidence": {
@@ -62,10 +55,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on April 5, 2025. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Arkansas SNAP gross income limit, percent of poverty, for a household with no older or disabled member",
-      "notes": "notes: Arkansas uses standard federal SNAP rules without Broad-Based Cat-El. AR uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 4, column snap_bbce_percent. This is the limit for households with no older or disabled member; those with one have 165 percent."
+      "notes": "notes: Arkansas uses standard federal SNAP rules without Broad-Based Cat-El. AR uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 4, column snap_bbce_percent. This is the limit for households with no older or disabled member; those with one have 165 percent. The words come from the USDA chart. The imported record cited Ark. Admin. Code 016.20.1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

@@ -37,13 +37,6 @@
           "quote": "|Maryland |All households are eligible (referral to services on application) |No limit on assets |200% |",
           "quote_sha256": "85db7a938a445f66e16cfdc3c824a41077d7ab5cc93047b2434eee1ce222acfa",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Md. Code Regs. 07.03.17; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Maryland | All households are eligible (referral to services on application) | No limit on assets | 200%",
-          "quote_sha256": "06c8b0d3fbc260994bad8b8a0ba1143115aeb6291e01f17dac2c392131b4c8d2"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: Maryland SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. From March 1, 2001 it applied only to households with a related child."
+      "notes": "Source publication: Maryland SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. From March 1, 2001 it applied only to households with a related child. The words come from the USDA chart. The imported record cited Md. Code Regs. 07.03.17; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

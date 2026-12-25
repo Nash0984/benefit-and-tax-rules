@@ -9551,7 +9551,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 16
+      "ruleCount": 17
     },
     {
       "id": "tanf_family_composition_eligible",

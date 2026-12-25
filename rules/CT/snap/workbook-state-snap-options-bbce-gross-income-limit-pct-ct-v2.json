@@ -37,13 +37,6 @@
           "quote": "|Connecticut |All households are eligible (Help for People in Need brochure) |No limit on assets |200% |",
           "quote_sha256": "28c90625fec0ac3732a8634487673a4fe76d95f49eb87c9b672eeef07bff3283",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "CGS Sec. 17b-340; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Connecticut | All households are eligible (Help for People in Need brochure) | No limit on assets | 200%",
-          "quote_sha256": "750b1e4b081582d283b977ee2e8639a0c7c31127dc5b708b57b0d06d9db61bda"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2022. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "CT SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent. The words come from the USDA chart. The imported record cited CGS Sec. 17b-340; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

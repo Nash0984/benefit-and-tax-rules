@@ -46,13 +46,6 @@
           "quote": "|Oregon |All households are eligible (pamphlet) |No limit on assets |200% |",
           "quote_sha256": "29a3bbe77f037ec637a9289f82482d74efad39e060433e8395aa64f886293590",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Or. Admin. R. 461-135-0505; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Oregon | All households are eligible (pamphlet) | No limit on assets | 200%",
-          "quote_sha256": "85146a7f71e3284c237f5daa0e9f0904d64e0268f3898773e409cf808022c2b5"
         }
       ],
       "evidence": {
@@ -62,10 +55,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on January 1, 2022. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "OR SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent. The words come from the USDA chart. The imported record cited Or. Admin. R. 461-135-0505; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

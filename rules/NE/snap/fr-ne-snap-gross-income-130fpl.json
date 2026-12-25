@@ -80,6 +80,14 @@
           "quote": "|Nebraska |All households are eligible (pamphlet, statement on notices and applications) |$25,000 for liquid assets |165% |",
           "quote_sha256": "bd4cc8c5c2b49bc88dd7c71bee7b4700ec2afcbb76ae81cfbacd14513c451345",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "475 Neb. Admin. Code 3-002.01(A)(ii) (July 28, 2026)",
+          "role": "explains",
+          "url": "https://rules.nebraska.gov/api/fileStorage/GetAsByteArray/chapter-pdfs/475%20NAC%203%20(07-28-2026).pdf",
+          "quote": "Total liquid resources of $25,000 or less are excluded for Expanded Resource Program households.",
+          "quote_sha256": "fc54db6a3ad09684bf9f61145316f5f9cae2857ce6444599ea087f752da86ef8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -89,10 +97,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on July 1, 2021. The start moves from October 1, 2025."
+        "reason": "The note now says that the 165 percent limit depends on $25,000 or less in liquid resources."
       },
       "title": "Nebraska SNAP gross income test (165 percent of poverty, broad-based categorical eligibility)",
-      "notes": "Countable assets up to $25,000 in liquid resources. Workbook source file: ne.rules.ts. Before this the limit was 130 percent. The law passed on May 26, 2021 with an emergency clause, and USDA reports the change as effective July 2021."
+      "notes": "Countable assets up to $25,000 in liquid resources. Workbook source file: ne.rules.ts. Before this the limit was 130 percent. The law passed on May 26, 2021 with an emergency clause, and USDA reports the change as effective July 2021. The 165 percent limit is for households with $25,000 or less in cash and bank accounts. A household with more is tested under the regular rules: 130 percent of poverty, and $3,000 or $4,750 in resources."
     }
   ],
   "origin": [

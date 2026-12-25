@@ -37,13 +37,6 @@
           "quote": "|District of Columbia |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "b1855058a6bdad038fcd3b2ea968cd4b88d603e9628dc2465a3fd66f4a80b1e2",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "D.C. Code Sec. 4-261.21; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "District of Columbia | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "806aad9e62313cfc73cea39d83e67d1b605a58febca47ecd05ebba499520b516"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on March 15, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: DC SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. It has applied since this date."
+      "notes": "Source publication: DC SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. It has applied since this date. The words come from the USDA chart. The imported record cited D.C. Code Sec. 4-261.21; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

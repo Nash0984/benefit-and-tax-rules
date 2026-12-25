@@ -37,13 +37,6 @@
           "quote": "|Delaware |All households are eligible (application refers to pregnancy prevention hotline) |No limit on assets |200% |",
           "quote_sha256": "dd67bf4ac05235dfa3ffb10ed023b14cb138acfbd7dacb82dab15332db347afd",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "16 Del. Admin. C. Sec. 9000; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Delaware | All households are eligible (application refers to pregnancy prevention hotline) | No limit on assets | 200%",
-          "quote_sha256": "24e1598b6c45320cc080af1e01d4f2cfb3b137461cdc4186ee18e46735423274"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on August 1, 2001. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Delaware SNAP bbceGrossLimitPct",
-      "notes": "notes: Delaware uses Broad-Based Cat-El at 200% FPL. SUA/HC updated to FY2026 (snapscreener, @2026-07-15); phone not separately published (prior value retained).. Workbook source file: seedStateSnapOptions.ts. It has applied since this date."
+      "notes": "notes: Delaware uses Broad-Based Cat-El at 200% FPL. SUA/HC updated to FY2026 (snapscreener, @2026-07-15); phone not separately published (prior value retained).. Workbook source file: seedStateSnapOptions.ts. It has applied since this date. The words come from the USDA chart. The imported record cited 16 Del. Admin. C. Sec. 9000; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

@@ -37,13 +37,6 @@
           "quote": "|Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200% |",
           "quote_sha256": "015e1a058355987cf6a42b6f234f653b5cdef9bfed27df05b9ba0dd9e8a049b1",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Minn. Stat. Sec. 256D.051; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "The chart below shows which states implement BBCE, the programs that confer BBCE, the asset limit of the TANF/MOE program, and the gross income limit of the TANF/MOE program. ... | States (44) | Minnesota | All households are eligible (domestic violence brochure) | No limit on assets | 200%",
-          "quote_sha256": "20fbae61fed1949fd69f06432f66b4e18184f4cf02c6829a918f66e5e3ff4479"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Minnesota began broad-based categorical eligibility for households of every kind on December 1, 2006. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Minnesota SNAP hasBbce",
-      "notes": "notes: Minnesota uses Broad-Based Cat-El at 165% FPL. MN uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. A $7,000 asset limit applied until November 1, 2010."
+      "notes": "notes: Minnesota uses Broad-Based Cat-El at 165% FPL. MN uses individual component allowances (no basic SUA tier; suaCents=0). HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. A $7,000 asset limit applied until November 1, 2010. The words come from the USDA chart. The imported record cited Minn. Stat. Sec. 256D.051; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

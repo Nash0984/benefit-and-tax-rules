@@ -37,13 +37,6 @@
           "quote": "|Alabama |All households are eligible (brochure) |No limit on assets |130% |",
           "quote_sha256": "a5aaa27d6e2ae2eee86ccd3bba97dfc67a67eeef770172aad431f8dc876fa126",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Ala. Admin. Code r. 660-3-1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Alabama | All households are eligible (brochure) | No limit on assets | 130%",
-          "quote_sha256": "f03147eb74a4f7b59ecf469e7d0545c11c86d8d0250ed000037fd7a0f3730c61"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on February 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Alabama SNAP bbceGrossLimitPct",
-      "notes": "notes: Alabama uses standard federal SNAP rules without Broad-Based Cat-El. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 3, column snap_bbce_percent. In 2013 households made up only of older or disabled members had 200 percent; the November 2026 chart shows 130 percent for all households."
+      "notes": "notes: Alabama uses standard federal SNAP rules without Broad-Based Cat-El. SUA/HC/Phone updated to FY2026 (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M Jurisdiction Profiles, row 3, column snap_bbce_percent. In 2013 households made up only of older or disabled members had 200 percent; the November 2026 chart shows 130 percent for all households. The words come from the USDA chart. The imported record cited Ala. Admin. Code r. 660-3-1; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

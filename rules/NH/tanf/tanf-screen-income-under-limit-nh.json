@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.screen.income-under-limit.nh",
   "title": "New Hampshire FANF (TANF) screening income test",
-  "statement": "True when a new applicant's monthly income passes New Hampshire's test: gross earnings less 20 percent, plus unearned income, under the payment standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "statement": "True when a new applicant's monthly income passes New Hampshire's test: gross earnings less 20 percent, plus unearned income, under the payment standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 6 months.",
   "program": "tanf",
   "agency": "New Hampshire Department of Health and Human Services",
   "jurisdiction": "NH",
@@ -96,7 +96,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+        "reason": "New Hampshire looks back 6 months, not 4."
       },
       "notes": "People who got FANF in the last 6 months are tested with 50 percent of pay left out, not 20."
     }

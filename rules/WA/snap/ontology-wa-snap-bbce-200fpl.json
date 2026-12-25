@@ -88,13 +88,6 @@
           "quote": "|Washington |All households are eligible (Info and Referral Services provided on approval letter) |No limit on assets |200% |",
           "quote_sha256": "45cdaa47255bb820591e8c2e7503c890e3c3a2f157d48f02e5fbf47977a8f966",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "WAC 388-408-0060; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "| Washington | All households are eligible (Info and Referral Services provided on approval letter) | No limit on assets | 200% |",
-          "quote_sha256": "26b95282f8f79e5da763af221767a8d064f0533a401f33fce2362ef9cbdcd03b"
         }
       ],
       "evidence": {
@@ -104,10 +97,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2008. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households.",
-      "notes": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_wa_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Before this the limit was 130 percent."
+      "notes": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_wa_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Before this the limit was 130 percent. The words come from the USDA chart. The imported record cited WAC 388-408-0060; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

@@ -37,13 +37,6 @@
           "quote": "|West Virginia |All households are eligible (Information and Referral Services program brochure) |No limit on assets |200% |",
           "quote_sha256": "ee75fa000d12c8ebfb189a2febc6a32940505962ecf7dcaeda19196d731b2604",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "W. Va. Code R. Sec. 78-2-4; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "West Virginia | All households are eligible (Information and Referral Services program brochure) | No limit on assets | 200%",
-          "quote_sha256": "09fa1f6c93113e1f14d851257fc657c2efeac6e867d2faa3dcde8806f1824217"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on June 1, 2018. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "WV SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 130%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 130 percent. The USDA ERS policy database shows the change one month later, in July 2018."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 130%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 130 percent. The USDA ERS policy database shows the change one month later, in July 2018. The words come from the USDA chart. The imported record cited W. Va. Code R. Sec. 78-2-4; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

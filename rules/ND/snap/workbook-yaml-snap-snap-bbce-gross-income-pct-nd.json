@@ -37,13 +37,6 @@
           "quote": "|North Dakota |All households are eligible (Statement on application/ recertification forms and pamphlet) |No limit on assets |200% |",
           "quote_sha256": "b554b983fd03495fc9f43a67861fee5daf0cdba086c017482f88da030b98166c",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "N.D. Admin. Code Sec. 75-02-01.2; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "North Dakota | All households are eligible (Statement on application/ recertification forms and pamphlet) | No limit on assets | 200%",
-          "quote_sha256": "33b3c39fb4c1367a20ac0598577d14b6cecee97e8d362af097c99502a95909eb"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: North Dakota SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Before this only a net income limit applied."
+      "notes": "Source publication: North Dakota SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Before this only a net income limit applied. The words come from the USDA chart. The imported record cited N.D. Admin. Code Sec. 75-02-01.2; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

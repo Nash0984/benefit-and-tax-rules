@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.screen.income-under-limit.mn",
   "title": "Minnesota MFIP (TANF) screening income test",
-  "statement": "True when a new applicant's monthly income passes Minnesota's initial test: gross earnings less $65 and half of the rest, plus unearned income, under the family wage level. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "statement": "True when a new applicant's monthly income passes Minnesota's initial test: gross earnings less $65 for each person who works and half of the rest, plus unearned income, under the family wage level. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
   "program": "tanf",
   "agency": "Minnesota Department of Children, Youth, and Families",
   "jurisdiction": "MN",
@@ -13,6 +13,10 @@
   "inputs": [
     {
       "fact": "tanf_budget_group_size",
+      "unit": "count"
+    },
+    {
+      "fact": "tanf_employed_members",
       "unit": "count"
     },
     {
@@ -47,7 +51,15 @@
                         {
                           "fact": "tanf_monthly_gross_earned_income"
                         },
-                        6500
+                        {
+                          "op": "mul",
+                          "args": [
+                            6500,
+                            {
+                              "fact": "tanf_employed_members"
+                            }
+                          ]
+                        }
                       ]
                     }
                   ]
@@ -111,6 +123,14 @@
           "quote": "Use the Family Wage Level (FWL) standard for all applicants at the initial income test.",
           "quote_sha256": "42a4fb5427ec30b08b113776b1270ef44be2c9e8c1d4c4820f39b4915c8d0314",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota Combined Manual 0018.18, Earned Income Disregards (01/2025)",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-068839.pdf",
+          "quote": "Disregard the 1st $65 of earned income per wage earner plus half of the remaining earned income of the assistance unit.",
+          "quote_sha256": "900428e85bd0f8b611c3aba778d34370d876a67df402c5a2907047e0d24ca4a8",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -120,9 +140,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+        "reason": "The agency takes the $65 for each wage earner, not once for the family (Combined Manual 0018.18)."
       },
-      "notes": "The $65 is taken once for the family, as the statute is written. The payment must also come to at least $1: unearned income comes off the lower transitional standard dollar for dollar, so a family with a lot of unearned income can pass this test and get no payment."
+      "notes": "The statute says \"the first $65 of earned income\"; the agency takes it for each wage earner. The payment must also come to at least $1: unearned income comes off the lower transitional standard dollar for dollar, so a family with a lot of unearned income can pass this test and get no payment."
     }
   ],
   "tests": [
@@ -132,7 +152,8 @@
       "facts": {
         "tanf_budget_group_size": 3,
         "tanf_monthly_gross_earned_income": 329899,
-        "tanf_monthly_unearned_income": 0
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1
       },
       "expect": true
     },
@@ -142,7 +163,8 @@
       "facts": {
         "tanf_budget_group_size": 3,
         "tanf_monthly_gross_earned_income": 329900,
-        "tanf_monthly_unearned_income": 0
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 1
       },
       "expect": false
     },
@@ -152,7 +174,8 @@
       "facts": {
         "tanf_budget_group_size": 2,
         "tanf_monthly_gross_earned_income": 198499,
-        "tanf_monthly_unearned_income": 30000
+        "tanf_monthly_unearned_income": 30000,
+        "tanf_employed_members": 1
       },
       "expect": true
     },
@@ -162,7 +185,30 @@
       "facts": {
         "tanf_budget_group_size": 2,
         "tanf_monthly_gross_earned_income": 198500,
-        "tanf_monthly_unearned_income": 30000
+        "tanf_monthly_unearned_income": 30000,
+        "tanf_employed_members": 1
+      },
+      "expect": false
+    },
+    {
+      "name": "Two parents who both work and one child, earning $3,363.99 together, pass: $65 comes off for each",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 336399,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 2
+      },
+      "expect": true
+    },
+    {
+      "name": "The same family earning $3,364.00 fails",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 336400,
+        "tanf_monthly_unearned_income": 0,
+        "tanf_employed_members": 2
       },
       "expect": false
     }

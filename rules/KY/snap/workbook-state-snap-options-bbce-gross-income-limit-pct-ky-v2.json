@@ -37,13 +37,6 @@
           "quote": "|Kentucky |All households are eligible (resource guide) |No limit on assets |200% |",
           "quote_sha256": "022f5f48e12ebffbcf0dc5b453d0f2bcc7b2fe56054fcb622502a6dbd8f4719a",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "921 Ky. Admin. Regs. 3:040; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Kentucky | All households are eligible (resource guide) | No limit on assets | 200%",
-          "quote_sha256": "8566bf95d25a4019060b7a999b15efd6fdc45902f9815f279224b39afaf268f6"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on May 4, 2020. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "KY SNAP bbce gross income limit pct",
-      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 130 percent. One section of the Kentucky manual (MS 3160, June 30, 2026) still prints 130 percent for households with no older or disabled member, while MS 5200 (October 1, 2026) and USDA show 200 percent."
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 130 percent. One section of the Kentucky manual (MS 3160, June 30, 2026) still prints 130 percent for households with no older or disabled member, while MS 5200 (October 1, 2026) and USDA show 200 percent. The words come from the USDA chart. The imported record cited 921 Ky. Admin. Regs. 3:040; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

@@ -85,13 +85,6 @@
           "quote": "|Virginia |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "99c22a36b63f229368c224bc2df44037ae1d5683d253951c0daad990b6736d33",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "12 VAC 35-105-1; 7 CFR 273.2(j)(2)",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "| Virginia | All households are eligible (brochure) | No limit on assets | 200% |",
-          "quote_sha256": "ce941ae2015af258edee46212a4fc844795157418573c0ccb9689dbb59fc5ae5"
         }
       ],
       "evidence": {
@@ -101,10 +94,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on July 1, 2021. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Virginia uses Broad-Based Categorical Eligibility (BBCE) with gross income limit of 200% FPL under TANF-funded categorical eligibility",
-      "notes": "Virginia uses Broad-Based Categorical Eligibility (BBCE) with gross income limit of 200% FPL under TANF-funded categorical eligibility Decides: snap_va_bbce_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Virginia had no broad-based categorical eligibility before this."
+      "notes": "Virginia uses Broad-Based Categorical Eligibility (BBCE) with gross income limit of 200% FPL under TANF-funded categorical eligibility Decides: snap_va_bbce_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). Virginia had no broad-based categorical eligibility before this. The words come from the USDA chart. The imported record cited 12 VAC 35-105-1; 7 CFR 273.2(j)(2) for them."
     }
   ],
   "origin": [

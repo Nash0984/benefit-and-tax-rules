@@ -37,13 +37,6 @@
           "quote": "|Florida |All households are eligible (notice) |No limit on assets |200% |",
           "quote_sha256": "73f8016938b7c9d94c5df39ee370b36897e2e4076e4371dc90e39f9284f56e1e",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Fla. Admin. Code r. 65A-1.205",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Florida | All households are eligible (notice) | No limit on assets | 200%",
-          "quote_sha256": "d78423d1d0c5f21e947f54ae9bc57e277e65544b0067c28353de2fd0181c39c3"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on July 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "FL SNAP bbce gross income limit pct",
-      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. It has applied since this date."
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. It has applied since this date. The words come from the USDA chart. The imported record cited Fla. Admin. Code r. 65A-1.205 for them."
     }
   ],
   "origin": [

@@ -37,13 +37,6 @@
           "quote": "|Texas |All households are eligible (info on various services provided on application) |Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) |165% |",
           "quote_sha256": "0b6e53538d2c262ec68c83ce5647bfa0ac52d7529d99a8c067a8ca6c60f806f2",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "1 Tex. Admin. Code Sec. 366.3",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Texas | All households are eligible (info on various services provided on application) | Asset limit of $5,000 (excludes one vehicle up to $22,000 and includes excess vehicle value) | 165%",
-          "quote_sha256": "ef1d6928094a17d9fb09f39cb1905532a4240391c568569d7c3f8254219e99c9"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on February 16, 2002. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "TX SNAP bbce gross income limit pct",
-      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. It has applied since this date."
+      "notes": "Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. It has applied since this date. The words come from the USDA chart. The imported record cited 1 Tex. Admin. Code Sec. 366.3 for them."
     }
   ],
   "origin": [
