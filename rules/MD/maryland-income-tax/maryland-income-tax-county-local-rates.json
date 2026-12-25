@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "maryland.income-tax.county-local-rates",
   "title": "Maryland county local income tax rates",
-  "statement": "Local income tax rate for each Maryland county and Baltimore City, in percent. Anne Arundel and Frederick have brackets by filing group, with the top of each bracket in cents. In Anne Arundel each part of income is taxed at its own bracket rate. In Frederick one rate, set by total taxable net income, applies to all of it.",
+  "statement": "Local income tax rate for each Maryland county and Baltimore City, in percent. Anne Arundel, Frederick and, from tax year 2027, Montgomery have brackets, listed by filing group, with the top of each bracket in cents. In Anne Arundel and Montgomery each part of income is taxed at its own bracket rate. In Frederick one rate, set by total taxable net income, applies to all of it.",
   "program": "maryland-income-tax",
   "jurisdiction": "MD",
   "kind": "parameter",
@@ -283,6 +283,188 @@
       },
       "title": "Maryland county local income tax rates, 2026",
       "notes": "Tax year 2026. Allegany rose to 3.20 percent and Kent to 3.30 percent."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": {
+        "ALLEGANY": 3.2,
+        "ANNE_ARUNDEL": {
+          "single_separate_or_dependent": [
+            {
+              "upTo": 5000000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 40000000,
+              "rate": 2.94
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ],
+          "joint_head_or_surviving_spouse": [
+            {
+              "upTo": 7500000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 48000000,
+              "rate": 2.94
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ]
+        },
+        "BALTIMORE_CITY": 3.2,
+        "BALTIMORE_COUNTY": 3.2,
+        "CALVERT": 3.2,
+        "CAROLINE": 3.2,
+        "CARROLL": 3.03,
+        "CECIL": 2.72,
+        "CHARLES": 3.03,
+        "DORCHESTER": 3.3,
+        "FREDERICK": {
+          "single_separate_or_dependent": [
+            {
+              "upTo": 2500000,
+              "rate": 2.25
+            },
+            {
+              "upTo": 5000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 15000000,
+              "rate": 2.96
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ],
+          "joint_head_or_surviving_spouse": [
+            {
+              "upTo": 2500000,
+              "rate": 2.25
+            },
+            {
+              "upTo": 10000000,
+              "rate": 2.75
+            },
+            {
+              "upTo": 25000000,
+              "rate": 2.96
+            },
+            {
+              "upTo": null,
+              "rate": 3.2
+            }
+          ]
+        },
+        "GARRETT": 2.65,
+        "HARFORD": 3.06,
+        "HOWARD": 3.2,
+        "KENT": 3.3,
+        "MONTGOMERY": {
+          "single_separate_or_dependent": [
+            {
+              "upTo": 5000000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 15000000,
+              "rate": 3.0
+            },
+            {
+              "upTo": null,
+              "rate": 3.3
+            }
+          ],
+          "joint_head_or_surviving_spouse": [
+            {
+              "upTo": 5000000,
+              "rate": 2.7
+            },
+            {
+              "upTo": 15000000,
+              "rate": 3.0
+            },
+            {
+              "upTo": null,
+              "rate": 3.3
+            }
+          ]
+        },
+        "PRINCE_GEORGES": 3.2,
+        "QUEEN_ANNES": 3.2,
+        "ST_MARYS": 3.2,
+        "SOMERSET": 3.2,
+        "TALBOT": 2.4,
+        "WASHINGTON": 2.95,
+        "WICOMICO": 3.2,
+        "WORCESTER": 2.25
+      },
+      "legal_basis": [
+        {
+          "citation": "Md. Code Ann., Tax-Gen. § 10-106; Department of Legislative Services, County Tax Rates, Local Income Tax Rates (line breaks joined)",
+          "role": "sets",
+          "url": "https://dls.maryland.gov/pubs/prod/NoPblTabPDF/CountyTaxRates.pdf",
+          "locator": "CY 2027 column",
+          "quote": "County CY 2022 CY 2023 CY 2024 CY 2025 CY 2026 CY 2027 Allegany 3.05% 3.03% 3.03% 3.03% 3.20% 3.20% Anne Arundel 2.81% 2.70/2.81% 2.70/2.81/3.2% 2.70/ 2.94/3.20% 2.70/ 2.94/3.20% 2.70/ 2.94/3.20% Baltimore City 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Baltimore 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Calvert 3.00% 3.00% 3.00% 3.20% 3.20% 3.20% Caroline 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Carroll 3.03% 3.03% 3.03% 3.03% 3.03% 3.03% Cecil 3.00% 2.80% 2.75% 2.74% 2.74% 2.72% Charles 3.03% 3.03% 3.03% 3.03% 3.03% 3.03% Dorchester 3.20% 3.20% 3.20% 3.30% 3.30% 3.30% Frederick 2.96% 2.75/2.96% 2.25/2.75/2.96/3.2% 2.25/2.75/2.96/3.2% 2.25/2.75/2.96/3.2% 2.25/2.75/2.96/3.2% Garrett 2.65% 2.65% 2.65% 2.65% 2.65% 2.65% Harford 3.06% 3.06% 3.06% 3.06% 3.06% 3.06% Howard 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Kent 3.20% 3.20% 3.20% 3.20% 3.30% 3.30% Montgomery 3.20% 3.20% 3.20% 3.20% 3.20% 2.70/3.00/3.3% Prince George's 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Queen Anne's 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% St. Mary's 3.10% 3.00% 3.00% 3.20% 3.20% 3.20% Somerset 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Talbot 2.40% 2.40% 2.40% 2.40% 2.40% 2.40% Washington 3.00% 2.95% 2.95% 2.95% 2.95% 2.95% Wicomico 3.20% 3.20% 3.20% 3.20% 3.20% 3.20% Worcester 2.25% 2.25% 2.25% 2.25% 2.25% 2.25%",
+          "quote_sha256": "5c0b0cad79383d267d76f10c4ba639b6748a4c11322bd4b4afa2d0521a1d3ea2",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montgomery County Council, Resolution 20-1121, adopted May 13, 2026 (line breaks joined)",
+          "role": "sets",
+          "url": "https://apps.montgomerycountymd.gov/ccllims/DownloadFilePage?FileName=12808_1_26787_Resolution_20-1121_Adopted_20260513.pdf",
+          "quote": "the County income tax effective for the taxable year beginning January 1, 2027, and for each subsequent taxable year, is imposed at the rates of: a. 2.70 percent of an individual’s Maryland taxable income from $1 to $50,000; b. 3.00 percent of an individual’s Maryland taxable income from $50,001 to $150,000; and c. 3.30 percent for an individual’s Maryland taxable income greater than $150,000.",
+          "quote_sha256": "124e6d4e60cacc1339270820261caf4c1d8d6e51fefda5963ca739ed655ff786",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Anne Arundel County Code 4-4-101(1)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/annearundel/latest/annearundelco_md/0-0-0-151985",
+          "quote": "(i) 2.70% of Maryland taxable income of $1 through $50,000; (ii) 2.94% of Maryland taxable income over $50,000 through $400,000; and (iii) 3.20% of Maryland taxable income over $400,000; and",
+          "quote_sha256": "c3d37a21a20262c784eb0c9593037a3d6c7c1bf666ab9754d02006805a53b038",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Anne Arundel County Code 4-4-101(2)",
+          "role": "sets",
+          "url": "https://codelibrary.amlegal.com/codes/annearundel/latest/annearundelco_md/0-0-0-151985",
+          "quote": "(i) 2.70% of Maryland taxable income of $1 through $75,000; (ii) 2.94% of Maryland taxable income over $75,000 through $480,000; and (iii) 3.20% of Maryland taxable income over $480,000.",
+          "quote_sha256": "b931f8c20ec721da1e72ab04a758da62397d360b10d7dd618e749776645d82eb",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Department of Legislative Services, Legislative Handbook Series Volume VI, Maryland Local Government, chapter 8 (line breaks joined)",
+          "role": "sets",
+          "url": "https://dls.maryland.gov/pubs/prod/RecurRpt/Handbook_Volume_6_MD_Local_Government.pdf",
+          "quote": "In Frederick County, the tax year 2027 tax rates for joint filers are 2.25% for taxpayers with taxable income of $25,000 or less, 2.75% for taxpayers with taxable income between $25,000 and $100,000, 2.96% for taxpayers with taxable income between $100,000 and $250,000, and 3.2% for taxpayers with taxable income over $250,000. The rates for other filers are 2.25% for taxpayers with taxable income of $25,000 or less, 2.75% for taxpayers with taxable income between $25,000 and $50,000, 2.96% for taxpayers with taxable income between $50,000 and $150,000, and 3.2% for taxpayers with taxable income over $150,000.",
+          "quote_sha256": "096877a8c9805fee65edcb34fbec2ba7889ad25360b630f6396902a211fd8dc3",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Two counties change on January 1, 2027. Cecil drops to 2.72 percent, and Montgomery moves from one 3.20 percent rate to three brackets."
+      },
+      "title": "Maryland county local income tax rates, 2027",
+      "notes": "Tax year 2027. Montgomery sets one set of brackets for all filers, so both filing groups hold the same figures. The Comptroller had not posted its 2027 withholding guide on December 25, 2026."
     }
   ],
   "origin": [
