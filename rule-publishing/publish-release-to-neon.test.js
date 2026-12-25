@@ -121,6 +121,24 @@ async function asRole(client, role, fn) {
   }
 }
 
+/** What each login may do to each stored table, inherited rights and single-column rights included. */
+async function tableRights(client, roles) {
+  const { rows } = await client.query(
+    `SELECT role, n.nspname || '.' || c.relname AS name, array_agg(p.privilege ORDER BY p.position) AS rights
+     FROM unnest($1::text[]) AS role
+     CROSS JOIN pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
+     CROSS JOIN unnest(ARRAY['SELECT', 'INSERT', 'UPDATE', 'DELETE', 'TRUNCATE']) WITH ORDINALITY AS p (privilege, position)
+     WHERE n.nspname IN ('published', 'authoring') AND c.relkind = 'r'
+       AND CASE WHEN p.privilege IN ('DELETE', 'TRUNCATE') THEN has_table_privilege(role, c.oid, p.privilege)
+                ELSE has_any_column_privilege(role, c.oid, p.privilege) END
+     GROUP BY role, n.nspname, c.relname`,
+    [roles],
+  );
+  const rights = Object.fromEntries(roles.map((role) => [role, {}]));
+  for (const row of rows) rights[row.role][row.name] = row.rights.join(' ');
+  return rights;
+}
+
 test('publishing: a release loads once, reads back unchanged, and the worker answers from it as from memory', async () => {
   const url = resolveTestDatabaseUrl();
   await withIsolatedDatabase(url, async (client) => {
@@ -193,6 +211,18 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
       await client.query(sql('../rule-authoring/authoring-roles.sql'));
     }
 
+    const read = 'SELECT';
+    const add = 'SELECT INSERT';
+    assert.deepEqual(await tableRights(client, ['rules_api_worker', 'rules_publishing_workflow', 'rules_authoring_service']), {
+      rules_api_worker: {
+        'published.releases': read, 'published.release_channels': read, 'published.promotion_history': read, 'published.rule_records': read, 'published.release_rules': read,
+      },
+      rules_publishing_workflow: {
+        'published.releases': add, 'published.release_channels': 'SELECT INSERT UPDATE', 'published.promotion_history': read, 'published.rule_records': add, 'published.release_rules': add,
+      },
+      rules_authoring_service: { 'authoring.proposals': 'SELECT INSERT UPDATE', 'authoring.audit_log': add },
+    }, 'each login may do exactly this: nobody changes or deletes a stored rule, a release or the audit log');
+
     const older = buildRelease({ commit: OLDER });
     const first = await publishRelease(client, older, { channel: 'staging' });
     assert.equal(first.alreadyPublished, false);
@@ -241,6 +271,20 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
       { event_type: 'bootstrap', from_commit: null, to_commit: OLDER },
       { event_type: 'promotion', from_commit: OLDER, to_commit: NEWER },
     ]);
+
+    // A stored rule that was changed, or a release that lost one, is found when it is read back and never released.
+    const one = older.rules[0];
+    const { rows: [kept] } = await client.query('SELECT record FROM published.rule_records WHERE sha256 = $1', [one.sha256]);
+    await client.query("UPDATE published.rule_records SET record = record || ' ' WHERE sha256 = $1", [one.sha256]);
+    await assert.rejects(checkPublishedRelease(client, newer), /1 stored records no longer match their SHA-256/u);
+    await assert.rejects(promoteRelease(client, { commit: NEWER, manifestSha256: newer.manifestSha256 }), /stored rules do not match the manifest/u);
+    await client.query('UPDATE published.rule_records SET record = $2 WHERE sha256 = $1', [one.sha256, kept.record]);
+    const swap = 'UPDATE published.release_rules SET sha256 = $3 WHERE release_commit = $1 AND rule_id = $2';
+    await client.query(swap, [NEWER, one.id, older.rules[1].sha256]);
+    await assert.rejects(checkPublishedRelease(client, newer), /do not rebuild the manifest/u);
+    await assert.rejects(promoteRelease(client, { commit: NEWER, manifestSha256: newer.manifestSha256 }), /stored rules do not match the manifest/u);
+    await client.query(swap, [NEWER, one.id, one.sha256]);
+    await checkPublishedRelease(client, newer);
 
     // The reading role may read but not write.
     const localServer = createApi(loadRuleService());
