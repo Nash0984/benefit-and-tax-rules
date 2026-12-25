@@ -27,6 +27,7 @@ import { publishedRulesInPostgres } from '../http-api-worker/published-rules-in-
 
 const OLDER = 'a'.repeat(40);
 const NEWER = 'b'.repeat(40);
+const LATE_FIRST = '0'.repeat(40);
 const SANDBOX_LOCK_ID = 7461782026;
 const LOCAL_POSTGRES_HOSTS = new Set(['localhost', '127.0.0.1', '::1', 'helium']);
 const MIGRATIONS_DIR = fileURLToPath(new URL('./migrations/', import.meta.url));
@@ -224,6 +225,18 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     assert.equal(staged.newRecords, 0, 'an unchanged rule is stored once');
     assert.equal(staged.channelAdvanced, true);
     await checkPublishedRelease(client, newer);
+    // December 25, 2026: the slower of the two publishing systems finished the older commit after the newer one was staged.
+    const late = await publishRelease(client, older, { channel: 'staging' });
+    assert.equal(late.alreadyPublished, true);
+    assert.equal(late.channelAdvanced, false);
+    assert.equal(late.channelCommit, NEWER, 'an older release never replaces a newer one');
+    // The same when the older commit is stored for the first time after the newer one: git history decides.
+    const orderOf = (commit, other) => (commit === LATE_FIRST && other === NEWER ? 'older' : 'unknown');
+    const lateFirst = await publishRelease(client, buildRelease({ commit: LATE_FIRST }), { channel: 'staging', orderOf });
+    assert.equal(lateFirst.alreadyPublished, false, 'the older release is still stored');
+    assert.equal(lateFirst.channelCommit, NEWER);
+    assert.equal((await publishRelease(client, newer, { channel: 'staging' })).channelCommit, NEWER);
+
     const prePromotionStore = publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows);
     assert.equal((await prePromotionStore.latestRelease('production')).commit, OLDER, 'publishing to staging leaves production unchanged');
     assert.equal((await prePromotionStore.latestRelease('staging')).commit, NEWER);
@@ -235,6 +248,7 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     assert.deepEqual(stagedIndex.jurisdictionSource, newer.jurisdictionSource);
     await assert.rejects(promoteRelease(client, { commit: OLDER, manifestSha256: older.manifestSha256 }), /Staging now points/u);
     await assert.rejects(promoteRelease(client, { commit: NEWER, manifestSha256: '0'.repeat(64) }), /does not match staging/u);
+    await assert.rejects(promoteRelease(client, { commit: NEWER, manifestSha256: newer.manifestSha256 }, { orderOf: () => 'older' }), /older than the live release/u);
     const promoted = await promoteRelease(client, { commit: NEWER, manifestSha256: newer.manifestSha256 });
     assert.equal(promoted.channel, 'production');
     assert.equal(promoted.alreadyCurrent, false);
@@ -391,8 +405,8 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     await client.query('DELETE FROM published.release_channels');
     assert.equal(
       (await publishedRulesInPostgres(async (text, params) => (await client.query(text, params)).rows).latestRelease()).commit,
-      NEWER,
-      'legacy databases with no channel pointers continue to serve the newest release',
+      LATE_FIRST,
+      'legacy databases with no channel pointers continue to serve the release stored last, whatever its hash',
     );
   });
 });

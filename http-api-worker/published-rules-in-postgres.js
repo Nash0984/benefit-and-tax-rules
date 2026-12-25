@@ -17,12 +17,11 @@ export function publishedRulesInPostgres(query) {
       return release(await one(
         `SELECT ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.releases r
-         WHERE r.commit = (
-           SELECT c.release_commit FROM published.release_channels c WHERE c.channel = $1
-           UNION ALL
-           SELECT legacy.commit FROM published.releases legacy
-           WHERE NOT EXISTS (SELECT 1 FROM published.release_channels)
-           ORDER BY 1 DESC LIMIT 1
+         WHERE r.commit = coalesce(
+           (SELECT c.release_commit FROM published.release_channels c WHERE c.channel = $1),
+           (SELECT legacy.commit FROM published.releases legacy
+            WHERE NOT EXISTS (SELECT 1 FROM published.release_channels)
+            ORDER BY legacy.published_at DESC, legacy.commit LIMIT 1)
          )
          LIMIT 1`,
         [channel],

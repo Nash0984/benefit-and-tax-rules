@@ -56,4 +56,4 @@ The command promotes only if the requested commit is still the staging pointer a
 
 ## If Cloudflare Workers Builds also publishes
 
-Both paths publish the same immutable release to `staging`. Database advisory locking serializes channel updates, so whichever finishes last leaves staging on that commit. Workers Builds also deploys the Worker code; neither path promotes the release to production.
+Both paths publish the same immutable release to `staging`. Database advisory locking serializes channel updates. The two paths run at different speeds, so one can finish an older commit after the other has already published a newer one. The publisher compares the two commits in git history, or by their first publish time when the history does not hold both, and leaves `staging` on the newer one. The older release is still stored. The promotion function applies the same comparison, so `production` cannot move to an older release either. Workers Builds also deploys the Worker code; neither path promotes the release to production.

@@ -29,6 +29,7 @@ test('Cloudflare release deploy is main-only and verifies its immutable Neon man
   assert.match(deploy, /WORKERS_CI_BRANCH" != "main"/u);
   assert.match(deploy, /publish-release-to-neon\.js/u);
   assert.match(deploy, /wrangler deploy --config/u);
+  assert.match(deploy, /--channel-commit-out/u, 'a newer version already on staging must not fail the deploy check');
   assert.match(deploy, /v1\/releases\/\$WORKERS_CI_COMMIT_SHA\/manifest/u);
   assert.match(deploy, /SITE_DEPLOY_HOOK_URL/u);
   assert.match(preview, /not deployed/u);
