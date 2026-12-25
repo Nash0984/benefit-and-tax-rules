@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.magi-income-standards.ak",
   "title": "Medicaid and CHIP MAGI income standards, Alaska (percent of the poverty guideline)",
-  "statement": "The income standards Alaska uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 203%; medicaid children 1 to 5 203%; medicaid children 6 to 18 203%; chip children not covered; medicaid pregnant women 200%; chip pregnant women not covered; medicaid parents and caretaker relatives 130%; medicaid adult group 133%.",
+  "statement": "The income standards Alaska uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023, with the changes since then. From July 1, 2025: medicaid infants under 1 203%; medicaid children 1 to 5 203%; medicaid children 6 to 18 203%; chip children not covered; medicaid pregnant women 225%; chip pregnant women not covered; medicaid parents and caretaker relatives 128%; medicaid adult group 133%.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "AK",

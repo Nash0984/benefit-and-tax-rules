@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.magi-income-standards.nd",
   "title": "Medicaid and CHIP MAGI income standards, North Dakota (percent of the poverty guideline)",
-  "statement": "The income standards North Dakota uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 170%; medicaid children 1 to 5 170%; medicaid children 6 to 18 170%; chip children not covered; medicaid pregnant women 170%; chip pregnant women not covered; medicaid parents and caretaker relatives 43%; medicaid adult group 133%.",
+  "statement": "The income standards North Dakota uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023, with the changes since then. From January 1, 2026: medicaid infants under 1 200%; medicaid children 1 to 5 200%; medicaid children 6 to 18 200%; chip children not covered; medicaid pregnant women 170%; chip pregnant women not covered; medicaid parents and caretaker relatives 39%; medicaid adult group 133%.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "ND",

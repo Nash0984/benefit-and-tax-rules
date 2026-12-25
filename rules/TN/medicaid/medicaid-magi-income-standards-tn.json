@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.magi-income-standards.tn",
   "title": "Medicaid and CHIP MAGI income standards, Tennessee (percent of the poverty guideline)",
-  "statement": "The income standards Tennessee uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 195%; medicaid children 1 to 5 142%; medicaid children 6 to 18 133%; chip children 250%; medicaid pregnant women 195%; chip pregnant women not covered; medicaid parents and caretaker relatives 84%; medicaid adult group not covered.",
+  "statement": "The income standards Tennessee uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023, with the changes since then. From June 1, 2024: medicaid infants under 1 195%; medicaid children 1 to 5 142%; medicaid children 6 to 18 133%; chip children 250%; medicaid pregnant women 250%; chip pregnant women not covered; medicaid parents and caretaker relatives 100%; medicaid adult group not covered.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "TN",

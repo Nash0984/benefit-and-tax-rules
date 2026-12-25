@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.magi-income-standards.az",
   "title": "Medicaid and CHIP MAGI income standards, Arizona (percent of the poverty guideline)",
-  "statement": "The income standards Arizona uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023: medicaid infants under 1 147%; medicaid children 1 to 5 141%; medicaid children 6 to 18 133%; chip children 200%; medicaid pregnant women 156%; chip pregnant women not covered; medicaid parents and caretaker relatives 106%; medicaid adult group 133%.",
+  "statement": "The income standards Arizona uses for its main MAGI groups, as percents of the poverty guideline, from CMS's eligibility levels table as of December 1, 2023, with the changes since then. From March 1, 2024: medicaid infants under 1 147%; medicaid children 1 to 5 141%; medicaid children 6 to 18 133%; chip children 225%; medicaid pregnant women 156%; chip pregnant women not covered; medicaid parents and caretaker relatives 106%; medicaid adult group 133%.",
   "program": "medicaid",
   "agency": "Centers for Medicare & Medicaid Services",
   "jurisdiction": "AZ",
