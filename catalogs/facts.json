@@ -676,9 +676,10 @@
       "id": "caring_child_under_6",
       "unit": "bool",
       "programs": [
+        "medicaid",
         "snap"
       ],
-      "ruleCount": 9
+      "ruleCount": 10
     },
     {
       "id": "cat",
@@ -2031,7 +2032,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 379
+      "ruleCount": 381
     },
     {
       "id": "federally_funded",
@@ -2212,7 +2213,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 12
+      "ruleCount": 13
     },
     {
       "id": "fpl_139_percent",
@@ -2229,7 +2230,7 @@
         "liheap",
         "philadelphia-splash-utility-assistance"
       ],
-      "ruleCount": 11
+      "ruleCount": 10
     },
     {
       "id": "fpl_195_percent",
@@ -2772,12 +2773,20 @@
       "ruleCount": 4
     },
     {
-      "id": "hh.all_adults_elderly_or_disabled",
+      "id": "hh.all_adults_65_or_older_or_disabled",
       "unit": "bool",
       "programs": [
         "snap"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "hh.all_adults_elderly_or_disabled",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "hh.all_members_homeless",
@@ -2953,7 +2962,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 5
     },
     {
       "id": "hh_has_elderly_or_disabled",
@@ -3136,7 +3145,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 57
+      "ruleCount": 59
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -3793,7 +3802,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 63
+      "ruleCount": 58
     },
     {
       "id": "is_primary_residence",
@@ -3985,9 +3994,10 @@
       "id": "lawful_permanent_resident",
       "unit": "bool",
       "programs": [
+        "medicaid",
         "medicare"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "lawful_permanent_resident_for_entire_enrollment_period",
@@ -5283,7 +5293,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "medicaid_ak_adult_eligible",
@@ -6810,7 +6820,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "oregon_exit_limit_increase_applies",
@@ -7829,7 +7839,7 @@
         "chicago-utility-billing-relief",
         "liheap"
       ],
-      "ruleCount": 17
+      "ruleCount": 18
     },
     {
       "id": "snaCountableMonths",
@@ -8965,14 +8975,6 @@
       "unit": "bool",
       "programs": [
         "ssi"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "stable_income",
-      "unit": "bool",
-      "programs": [
-        "snap"
       ],
       "ruleCount": 1
     },
@@ -10513,14 +10515,6 @@
       "ruleCount": 1
     },
     {
-      "id": "transitional_case",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 1
-    },
-    {
       "id": "transitional_months",
       "unit": "months",
       "programs": [
@@ -12010,6 +12004,14 @@
       "ruleCount": 1
     },
     {
+      "id": "vehicle_used_for_household_transportation",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "vendor_for_child_care",
       "unit": "bool",
       "programs": [
@@ -12101,6 +12103,14 @@
     {
       "id": "view_months_in_window",
       "unit": "months",
+      "programs": [
+        "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "view_takes_part_in_assigned_activities",
+      "unit": "bool",
       "programs": [
         "tanf"
       ],
@@ -12362,14 +12372,6 @@
         "medicaid"
       ],
       "ruleCount": 15
-    },
-    {
-      "id": "work_registered",
-      "unit": "bool",
-      "programs": [
-        "snap"
-      ],
-      "ruleCount": 3
     },
     {
       "id": "work_study_funded_under_heas",

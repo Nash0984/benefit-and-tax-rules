@@ -1197,17 +1197,17 @@ test('geoLookup resolves municipal/FIPS, county AMI, ZIP/metro FMR, and ACA rati
   assert.equal(book.value('tax.municipal-local-income-tax-rate', { municipality: '3651000' }, '2026-01-15'), 3.876);
   assert.equal(book.value('tax.municipal-local-income-tax-rate', { municipality: '1714000' }, '2026-01-15'), 0);
 
-  // 2. Full ZIP -> county_fips -> metro_area -> state -> US fallback chain on HUD 2BR FMR
+  // 2. ZIP -> county_fips -> metro_area fallback chain on HUD 2BR FMR. HUD publishes no jurisdiction or national rent, so the chain ends there
   const zipTrace = book.trace('hud.fmr-two-bedroom-amount', { zip_code: '19104', county_fips: '42101', state: 'PA' }, '2026-01-15');
-  assert.equal(zipTrace.value, 182000);
+  assert.equal(zipTrace.value, 180000);
   assert.deepEqual(zipTrace.trace.at(-1).reads['geo:hud.fmr-two-bedroom-by-geo'], { level: 'zip', key: '19104' });
 
   const countyFallback = book.trace('hud.fmr-two-bedroom-amount', { zip_code: '19199', county_fips: '42101', state: 'PA' }, '2026-01-15');
-  assert.equal(countyFallback.value, 175600);
+  assert.equal(countyFallback.value, 181000);
   assert.deepEqual(countyFallback.trace.at(-1).reads['geo:hud.fmr-two-bedroom-by-geo'], { level: 'county_fips', key: '42101' });
 
   const metroFallback = book.trace('hud.fmr-two-bedroom-amount', { metro_area: 'METRO16980M16980', state: 'IL' }, '2026-01-15');
-  assert.equal(metroFallback.value, 182900);
+  assert.equal(metroFallback.value, 178100);
   assert.deepEqual(metroFallback.trace.at(-1).reads['geo:hud.fmr-two-bedroom-by-geo'], { level: 'metro_area', key: 'METRO16980M16980' });
 
   // 3. County HUD 50% AMI test with nested household_size subKey + Z3 verification & counterfactual
@@ -1221,8 +1221,16 @@ test('geoLookup resolves municipal/FIPS, county AMI, ZIP/metro FMR, and ACA rati
   assert.equal(z3Ami.jsAgreement, true);
   assert.equal(z3Ami.solver.counterfactuals.find((cf) => cf.fact === 'annual_household_income')?.to, 5970000);
 
-  // 4. ACA rating-area SLCSP lookup with Z3 agreement
-  const z3Aca = solveRuleWithZ3(book, 'aca.slcsp-age40-benchmark-premium', {
+  // 4. ACA rating-area lookup with Z3 agreement, on a made-up table: no rule holds real rating-area premiums
+  const ratingArea = (id, content) => ({
+    format: 'rule-record/1', id, title: id, program: 'aca-marketplace', jurisdiction: 'US', unit: 'cents', period: 'month', ...content,
+    versions: content.versions.map((version) => ({ effective: { from: '2026-01-01' }, status: 'active', legal_basis: [{ citation: 'Test citation', role: 'sets' }], change: { by: 'test', at: '2026-01-01', reason: 'test' }, ...version })),
+  });
+  const ratingAreaBook = new RuleBook([
+    ratingArea('tmp.premium-by-rating-area', { kind: 'parameter', unit: 'json', geoLevel: 'rating_area', versions: [{ value: { rating_area: { 'PA-08': 51200 }, state: { PA: 48900 } } }] }),
+    ratingArea('tmp.premium', { kind: 'computation', versions: [{ logic: { expr: { op: 'geoLookup', table: 'tmp.premium-by-rating-area', levels: ['rating_area', 'state'] } } }] }),
+  ]);
+  const z3Aca = solveRuleWithZ3(ratingAreaBook, 'tmp.premium', {
     day: '2026-01-15',
     facts: { rating_area: 'PA-08', state: 'PA' },
   });
