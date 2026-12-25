@@ -3,7 +3,8 @@
 Run from the repository root:
     python3 rule-checks/check-worked-examples.py
 
-It exits with 1 and lists every failed example, and prints the counts when all pass.
+It exits with 1 and lists every failed example, and prints the counts when all pass. Examples that try a draft version
+are counted apart: they say nothing about a rule that is in force. `--root <folder>` checks the rules of another checkout.
 
 The logic is evaluated in lockstep with rule-engine/rule-book.js: whole numbers of cents,
 `div` is SMT-LIB integer division (Euclidean: the remainder is never negative, as Z3 checks it), and `pct` takes a rate with up to 4 decimals and rounds with its stated
@@ -13,6 +14,7 @@ day (so drafts can be checked before they are approved). rule-format/rule-format
 """
 from __future__ import annotations
 
+import argparse
 import calendar
 import datetime as dt
 import json
@@ -680,13 +682,24 @@ class Rules:
         raise RuleError(f'unknown operator {name!r}')
 
 
-def main() -> int:
+def on_draft(rule: dict, day: str) -> bool:
+    """True when no active version of the rule covers the day, so its example tries a draft."""
+    return not any(
+        v['status'] == 'active' and v['effective']['from'] <= day <= v['effective'].get('to', '9999-12-31')
+        for v in rule['versions']
+    )
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Runs every rule's worked examples.")
+    parser.add_argument('--root', type=Path, default=ROOT)
+    root = parser.parse_args(argv).root.resolve()
     rules: dict[str, dict] = {}
     where: dict[str, str] = {}
-    passed, problems = 0, []
-    for path in sorted(ROOT.glob('rules/*/*/*.json')):
+    passed, drafts, problems = 0, 0, []
+    for path in sorted(root.glob('rules/*/*/*.json')):
         rule = json.loads(path.read_text(encoding='utf-8'))
-        here = path.relative_to(ROOT).as_posix()
+        here = path.relative_to(root).as_posix()
         # The engine finds a rule by its id alone, so two files with one id would give an app the wrong copy.
         if rule['id'] in rules:
             problems.append(f'{here}: id {rule["id"]} is also used by {where[rule["id"]]}')
@@ -707,9 +720,10 @@ def main() -> int:
                 continue
             if same(got, test['expect']):
                 passed += 1
+                drafts += on_draft(rule, test['on'])
             else:
                 problems.append(f'{rule_id}: "{test["name"]}" gave {got!r}, expected {test["expect"]!r}')
-    print(f'worked examples passed: {passed:,}')
+    print(f'worked examples passed: {passed - drafts:,} on active versions, {drafts:,} on drafts')
     if problems:
         print(f'\n{len(problems)} problems:', file=sys.stderr)
         for p in problems:

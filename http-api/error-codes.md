@@ -6,6 +6,12 @@ Every error answer is JSON in this shape. Branch on `code`, never on `message`. 
 { "error": { "code": "bad_day", "message": "day must be a date written YYYY-MM-DD.", "docs_url": "https://github.com/Nash0984/rules-jawn/blob/main/http-api/error-codes.md#bad_day" } }
 ```
 
+## ambiguous_version
+Status 404. Two active versions of a rule cover that day, so the service will not choose between them. This is a fault in the rule, not in the request.
+
+## asset_unavailable
+Status 500. The public page's files could not be read (the published Worker only). Retry later.
+
 ## authentication_required
 Status 401. Send a valid server-issued Bearer token in the `Authorization` header to call policy authoring endpoints.
 
@@ -124,7 +130,7 @@ Status 503. No release of the rules has been published yet (published releases o
 Status 400. A pack request needs `roots`, `prefixes` or both (published releases only).
 
 ## no_version_in_force
-Status 404. The rule has no version in force on that day.
+Status 404. The rule has no version in force on that day. `POST /v1/roster/evaluate` does not answer with this code: a program or rule with no version for the day gets the status `no_figures_for_day` and a `message`, and the others keep their answers.
 
 ## not_configured
 Status 503. The service has no database login set (published releases only).

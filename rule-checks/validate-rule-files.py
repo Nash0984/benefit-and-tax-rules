@@ -8,11 +8,12 @@ It exits with 1 and lists every problem when a check fails, and prints the count
 
 Checks, from rule-format/rule-format.md:
 1. Every file under rules/ and example-rules/ matches rule-format/rule-record.schema.json (JSON Schema 2020-12).
-2. A rule's file sits at rules/<jurisdiction>/<program>/, matching its own jurisdiction and program.
+2. A rule's file sits at rules/<jurisdiction>/<program>/, matching its own jurisdiction and program. A .json file at any
+   other depth under rules/ fails, because the engine and the release would leave it out.
 3. Every id is used by one rule file only, across every jurisdiction folder, because the engine finds a rule by its id
    alone; no former id points to two rules in one jurisdiction; and no former id is another rule's id.
 4. Every active version carries at least one legal citation; any supplied quote_sha256 matches its quote text.
-5. Two active versions of one rule never cover the same day.
+5. Two active versions of one rule never cover the same day, and no version ends before it starts.
 
 The solver checks of section 4 run in a separate step once the SMT-LIB compiler is built.
 """
@@ -89,6 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     if not files:
         print('No rule files found.', file=sys.stderr)
         return 1
+    for path in sorted(set(root.glob('rules/**/*.json')) - set(files)):
+        problems.append(f'{path.relative_to(root).as_posix()}: a rule file must sit at rules/<jurisdiction>/<program>/<file>.json, or it is left out of the release')
     for path in files:
         where = path.relative_to(root).as_posix()
         try:
@@ -160,9 +163,12 @@ def main(argv: list[str] | None = None) -> int:
                     counts['quotes'] += 1
                     if b.get('quote_sha256') is not None and hashlib.sha256(b['quote'].encode('utf-8')).hexdigest() != b.get('quote_sha256'):
                         problems.append(f'{where}: a quote does not match its quote_sha256')
-            if v.get('status') == 'active':
-                active.append((v['effective']['from'], v['effective'].get('to')))
-        active.sort()
+            effective = v.get('effective') or {}
+            if isinstance(effective.get('from'), str) and isinstance(effective.get('to'), str) and effective['to'] < effective['from']:
+                problems.append(f'{where}: a version ends ({effective["to"]}) before it starts ({effective["from"]})')
+            if v.get('status') == 'active' and isinstance(effective.get('from'), str):
+                active.append((effective['from'], effective.get('to')))
+        active.sort(key=lambda period: period[0])
         for (a_from, a_to), (b_from, _) in zip(active, active[1:]):
             if a_to is None or a_to >= b_from:
                 problems.append(f'{where}: active versions starting {a_from} and {b_from} overlap')

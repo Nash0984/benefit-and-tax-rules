@@ -111,6 +111,15 @@
         "ssi_after_general_exclusion": 0
       },
       "expect": true
+    },
+    {
+      "name": "January 2025: $600 does not become $480",
+      "on": "2025-01-15",
+      "facts": {
+        "gross_income": 60000,
+        "ssi_after_general_exclusion": 48000
+      },
+      "expect": false
     }
   ],
   "origin": [

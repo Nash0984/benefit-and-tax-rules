@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RuleBook } from './rule-book.js';
-import { RESEARCH_DISCLOSURE, SimulationError, simulateCaseload, simulateIncomeSweep } from './microsimulation.js';
+import { MAX_CASELOAD_HOUSEHOLDS, RESEARCH_DISCLOSURE, SimulationError, simulateCaseload, simulateIncomeSweep } from './microsimulation.js';
 import { readRuleFiles } from '../rule-lookup/rule-library.js';
 
 const makeRule = (id, version, extra = {}) => ({
@@ -85,6 +85,7 @@ test('simulateCaseload computes weighted transitions, fiscal impact, deciles, an
     { id: 'demo.benefit', role: 'benefit', baselineMonthlyCents: 500000, reformMonthlyCents: 1500000, deltaMonthlyCents: 1000000 },
   ]);
   assert.equal(res.deciles.length, 10);
+  assert.equal(res.deciles.reduce((sum, d) => sum + d.weightedHouseholds, 0), 35, 'every household is in one decile');
   assert.equal(res.disclosure, RESEARCH_DISCLOSURE);
   // Confirm original RuleBook was not mutated
   assert.equal(book.value('demo.cap', {}, '2026-03-01'), 200000);
@@ -673,4 +674,66 @@ test('microsimulation rejects invalid inputs cleanly', () => {
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], minIncome: 0, maxIncome: 100000, step: 1, day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { gross_monthly_income: 'week' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
   assert.throws(() => simulateIncomeSweep(book, { rules: ['demo.benefit'], incomeFactPeriods: { anotherFact: 'month' }, minIncome: 0, maxIncome: 100, step: 10, day: '2026-03-01' }), SimulationError);
+});
+
+test('simulateCaseload sorts households by income into ten equal groups and totals each one', () => {
+  // Income $100 to $2,000 a month in $100 steps, listed out of order. The reform pays $10 to incomes up to $300 and takes $5 above $1,900.
+  const book = new RuleBook([
+    makeRule('demo.pay', { value: 1000 }),
+    makeRule('demo.reformed', { logic: { expr: { op: 'if', args: [{ op: 'le', args: [{ fact: 'gross_monthly_income' }, 30000] }, 2000, { op: 'if', args: [{ op: 'gt', args: [{ fact: 'gross_monthly_income' }, 190000] }, 500, 1000] }] } } }),
+  ]);
+  const incomes = Array.from({ length: 20 }, (_, i) => ((i * 7) % 20 + 1) * 10000);
+  const res = simulateCaseload(book, {
+    rules: ['demo.pay'],
+    households: incomes.map((income) => ({ weight: 2, facts: { gross_monthly_income: income } })),
+    overrides: { 'demo.pay': { logic: { expr: { ref: 'demo.reformed' } } } },
+    day: '2026-03-01',
+  });
+  const expected = Array.from({ length: 10 }, (_, i) => ({
+    decile: i + 1, minIncomeCents: i * 20000 + 10000, maxIncomeCents: i * 20000 + 20000, weightedHouseholds: 4,
+    gainers: 0, losers: 0, unchanged: 4, avgDeltaMonthlyCents: 0, totalDeltaMonthlyCents: 0,
+  }));
+  Object.assign(expected[0], { gainers: 4, unchanged: 0, avgDeltaMonthlyCents: 1000, totalDeltaMonthlyCents: 4000 });
+  Object.assign(expected[1], { gainers: 2, unchanged: 2, avgDeltaMonthlyCents: 500, totalDeltaMonthlyCents: 2000 });
+  Object.assign(expected[9], { losers: 2, unchanged: 2, avgDeltaMonthlyCents: -250, totalDeltaMonthlyCents: -1000 });
+  assert.deepEqual(res.deciles, expected);
+});
+
+test('simulateIncomeSweep names each area median income tier at its edge', () => {
+  const sweep = simulateIncomeSweep(buildDemoBook(), {
+    rules: ['demo.eligible'], minIncome: 0, maxIncome: 130000, step: 1000, day: '2026-03-01', areaMedianIncome: 100000,
+  });
+  const tier = (income) => sweep.points.find((p) => p.incomeCents === income).amiTier;
+  assert.deepEqual([30000, 31000, 50000, 51000, 80000, 81000, 120000, 121000].map(tier), [
+    'extremely_low', 'very_low', 'very_low', 'low', 'low', 'moderate', 'moderate', 'above_moderate',
+  ]);
+});
+
+test('simulateIncomeSweep reports a drop in resources when no rule is lost, sums a long one, and applies overrides', () => {
+  // The benefit falls by $1.50 for each $1 earned over $100, from $1,000, and is never lost in the range.
+  const book = new RuleBook([
+    makeRule('demo.start', { value: 10000 }),
+    makeRule('demo.taper', {
+      logic: { expr: { op: 'sub', args: [100000, { op: 'pct', rate: 150, of: { op: 'max', args: [{ op: 'sub', args: [{ fact: 'gross_monthly_income' }, { ref: 'demo.start' }] }, 0] } }] } },
+    }),
+  ]);
+  const args = { rules: ['demo.taper'], minIncome: 0, maxIncome: 40000, step: 10000, day: '2026-03-01' };
+  const sweep = simulateIncomeSweep(book, args);
+  assert.deepEqual(sweep.points.map((p) => p.netResourcesCents), [100000, 110000, 105000, 100000, 95000]);
+  assert.deepEqual(sweep.cliffs.map((c) => [c.fromIncomeCents, c.deltaNetResourcesCents, c.rulesLost]), [
+    [10000, -5000, []], [20000, -5000, []], [30000, -5000, []],
+  ]);
+  assert.deepEqual(sweep.benefitDeserts, [{ fromIncomeCents: 10000, toIncomeCents: 40000, peakEmtrPercent: 150, netResourceLossCents: 15000, rulesLost: [] }]);
+
+  const later = simulateIncomeSweep(book, { ...args, overrides: { 'demo.start': 30000 } });
+  assert.deepEqual(later.points.map((p) => p.netResourcesCents), [100000, 110000, 120000, 130000, 125000]);
+  assert.equal(later.cliffs.length, 1);
+});
+
+test('simulateCaseload takes at most 500 households', () => {
+  assert.equal(MAX_CASELOAD_HOUSEHOLDS, 500);
+  const households = (count) => Array.from({ length: count }, () => ({ facts: { gross_monthly_income: 100000 } }));
+  const run = (count) => simulateCaseload(buildDemoBook(), { rules: ['demo.benefit'], households: households(count), day: '2026-03-01' });
+  assert.equal(run(MAX_CASELOAD_HOUSEHOLDS).sampleSize, MAX_CASELOAD_HOUSEHOLDS);
+  assert.throws(() => run(MAX_CASELOAD_HOUSEHOLDS + 1), (e) => e instanceof SimulationError && /at most/.test(e.message));
 });

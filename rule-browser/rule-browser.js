@@ -197,12 +197,13 @@ async function renderRelease(current) {
 
 // ---- One rule --------------------------------------------------------------------------------------------------
 
+/** The facts and the other rules a rule's logic reads, followed as the engine follows them: ref, table, addl and schedule. */
 export function readsOf(node, facts = new Set(), refs = new Set()) {
   if (Array.isArray(node)) node.forEach((item) => readsOf(item, facts, refs));
   else if (node !== null && typeof node === 'object') {
     for (const [key, child] of Object.entries(node)) {
       if (key === 'fact' && typeof child === 'string') facts.add(child);
-      else if ((key === 'ref' || key === 'table' || key === 'addl') && typeof child === 'string') refs.add(child);
+      else if ((key === 'ref' || key === 'table' || key === 'addl' || key === 'schedule') && typeof child === 'string') refs.add(child);
       else readsOf(child, facts, refs);
     }
   }
