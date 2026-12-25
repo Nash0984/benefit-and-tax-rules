@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import {
-  ReleaseStopped, approvedChanges, assertReadyToRelease, changesSince, confirmLive, releaseApprovedRules, renderStopped, renderSummary, workflowCommand,
+  ReleaseStopped, approvedChanges, assertReadyToRelease, changesSince, confirmLive, publishingUnderWay, releaseApprovedRules, renderStopped, renderSummary, waitForPublishing, workflowCommand,
 } from './release-approved-rules.js';
 
 const OLDER = 'a'.repeat(40);
@@ -47,6 +47,33 @@ test('the release stops when staging is behind or empty', () => {
 
 test('the release stops when the run was started from another commit than the latest publish', () => {
   stops({ startedFrom: OLDER }, /changed after this run was started/u);
+});
+
+test('the button waits for its own version to be published, and for any older publish still running', async () => {
+  const running = run({ status: 'in_progress', conclusion: null });
+  const looks = [[run({ head_sha: OLDER })], [running, run({ head_sha: OLDER })], new Error('api.github.com answered 502.'), [run(), run({ status: 'queued', conclusion: null, head_sha: OLDER })], [run(), run({ head_sha: OLDER })]];
+  const said = [];
+  let waits = 0;
+  const read = async () => { const look = looks.shift(); if (look instanceof Error) throw look; return look; };
+  await waitForPublishing(read, NEWER, { wait: async () => { waits += 1; }, say: (text) => said.push(text) });
+  assert.equal(waits, 4);
+  assert.equal(looks.length, 0);
+  assert.equal(said.length, 1, 'it says once that it is waiting');
+});
+
+test('the button does not wait when publishing is done, failed, or was overtaken by a newer version', async () => {
+  const newest = 'e'.repeat(40);
+  for (const runs of [[run()], [run({ conclusion: 'failure' })], [run({ head_sha: newest, status: 'in_progress', conclusion: null }), run()]]) {
+    assert.equal(publishingUnderWay(runs, NEWER), false);
+    await waitForPublishing(async () => runs, NEWER, { wait: async () => assert.fail('it must not wait') });
+  }
+});
+
+test('the wait ends: soon when no publish starts, and after the limit when one never finishes', async () => {
+  const count = async (runs) => { let waits = 0; await waitForPublishing(async () => runs, NEWER, { wait: async () => { waits += 1; } }); return waits; };
+  assert.equal(await count([run({ head_sha: OLDER })]), 6, 'three minutes for the publish to appear');
+  assert.equal(await count([run({ status: 'in_progress', conclusion: null })]), 60, 'thirty minutes for it to finish');
+  stops({ publishRuns: [run({ status: 'in_progress', conclusion: null })] }, /longer than this run could wait/u);
 });
 
 test('approved changes are read from merges, squashes and direct commits', () => {

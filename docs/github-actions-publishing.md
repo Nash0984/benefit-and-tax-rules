@@ -31,10 +31,11 @@ Press the button: on GitHub, open Actions, "Release the approved rules", and pre
 
 `.github/workflows/release-the-approved-rules.yml` runs `rule-publishing/release-approved-rules.js`, which:
 
-1. Checks that the version on `staging` is the latest approved one. The newest "Publish rules to Neon" run on `main` must have succeeded, no other run of that workflow may be under way, and `staging` must be at that run's commit.
-2. Calls the same function as `npm run promote-release`, with the commit and manifest SHA-256 it read from `staging`. All of that command's own checks apply.
-3. Reads `production` back from the database and from the public API.
-4. Writes a summary on the run page: the version, its dates, the rule count, the approved changes since the last release, and how to go back.
+1. Waits, if the rules are still being published, until that has finished: up to 30 minutes, with a look every 30 seconds. So it can be pressed right after a change is approved. If a newer version is approved after the press, the run stops and says so.
+2. Checks that the version on `staging` is the latest approved one. The newest "Publish rules to Neon" run on `main` must have succeeded, no other run of that workflow may be under way, and `staging` must be at that run's commit.
+3. Calls the same function as `npm run promote-release`, with the commit and manifest SHA-256 it read from `staging`. All of that command's own checks apply.
+4. Reads `production` back from the database and from the public API.
+5. Writes a summary on the run page: the version, its dates, the rule count, the approved changes since the last release, and how to go back.
 
 A green check means the rules are live. A red cross means the run stopped, and the summary starts with whether anything was released and says what to do next. Pressing the button again is safe: if the rules are already live, the run only says so. One release runs at a time.
 
