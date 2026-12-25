@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 101,
+  "count": 102,
   "programs": [
     {
       "id": "aca-marketplace",
@@ -932,6 +932,13 @@
       ]
     },
     {
+      "id": "self-employment-tax",
+      "ruleCount": 14,
+      "jurisdictions": [
+        "US"
+      ]
+    },
+    {
       "id": "sfmnp",
       "ruleCount": 3,
       "jurisdictions": [
@@ -947,7 +954,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2595,
+      "ruleCount": 2610,
       "jurisdictions": [
         "AK",
         "AL",

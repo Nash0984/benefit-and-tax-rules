@@ -986,7 +986,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2567,
+      "ruleCount": 2596,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -1050,6 +1050,7 @@
         "saver-s-credit-and-saver-s-match",
         "school-breakfast-program",
         "section-8-housing-choice-voucher",
+        "self-employment-tax",
         "sfmnp",
         "ship",
         "snap",

@@ -1,0 +1,157 @@
+{
+  "format": "rule-record/1",
+  "id": "snap.minimum-allotment",
+  "title": "SNAP minimum allotment where the household lives",
+  "statement": "Lowest monthly benefit for an eligible household of 1 or 2, using the amount for the household's area.",
+  "program": "snap",
+  "agency": "USDA Food and Nutrition Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "snap_unit",
+  "unit": "cents",
+  "period": "month",
+  "inputs": [
+    {
+      "fact": "alaska_allotment_area",
+      "unit": "code"
+    },
+    {
+      "fact": "jurisdiction_code",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-10-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "eq",
+              "args": [
+                {
+                  "ref": "snap.benefit-area"
+                },
+                "48-states-and-dc"
+              ]
+            },
+            {
+              "ref": "snap.param.min-benefit"
+            },
+            {
+              "op": "geoLookup",
+              "table": "snap.param.minimum-allotment-outside-48-states",
+              "levels": [
+                "state"
+              ],
+              "keys": {
+                "state": {
+                  "ref": "snap.allotment-area"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "7 CFR 273.10(e)(2)(ii)(C)",
+          "role": "sets",
+          "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-cola-fy26memo.pdf",
+          "quote": "The minimum benefit for the 48 States and D.C. will increase to $24.",
+          "quote_sha256": "d7cfa933dc70d581205920e33e5071e040bffced57aa76cbeb6935b92c281be7",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The worksheet used the 48-State amounts for every household."
+      },
+      "title": "SNAP minimum allotment where the household lives"
+    }
+  ],
+  "tests": [
+    {
+      "name": "Pennsylvania, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "PA"
+      },
+      "expect": 2500
+    },
+    {
+      "name": "Hawaii, September 2026",
+      "on": "2026-09-30",
+      "facts": {
+        "jurisdiction_code": "HI"
+      },
+      "expect": 4100
+    },
+    {
+      "name": "Hawaii, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "HI"
+      },
+      "expect": 4000
+    },
+    {
+      "name": "Alaska rural 2, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-rural-2"
+      },
+      "expect": 4900
+    },
+    {
+      "name": "Guam, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "GU"
+      },
+      "expect": 3600
+    },
+    {
+      "name": "Virgin Islands, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "VI"
+      },
+      "expect": 3200
+    },
+    {
+      "name": "Alaska urban, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-urban"
+      },
+      "expect": 3100
+    },
+    {
+      "name": "Alaska rural 1, October 2026",
+      "on": "2026-10-01",
+      "facts": {
+        "jurisdiction_code": "AK",
+        "alaska_allotment_area": "alaska-rural-1"
+      },
+      "expect": 4000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/US/snap/snap-minimum-allotment.json"
+    }
+  ]
+}
