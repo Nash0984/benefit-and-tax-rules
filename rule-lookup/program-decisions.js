@@ -1,4 +1,5 @@
 import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity, factsForMember } from '../rule-engine/rule-book.js';
+import { indexJurisdictionScope } from '../rule-engine/jurisdiction-scope.js';
 import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
@@ -84,56 +85,8 @@ function indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex 
   return index;
 }
 
-function indexJurisdictionScope(jurisdictions, hierarchy) {
-  const ids = new Set(jurisdictions.map(({ id }) => id));
-  const parents = new Map(jurisdictions.map(({ id }) => [id, []]));
-  if (hierarchy !== undefined) {
-    if (!Array.isArray(hierarchy)) throw new Error('jurisdiction hierarchy must be an array');
-    const seen = new Set();
-    for (const entry of hierarchy) {
-      if (!entry || typeof entry.id !== 'string' || !ids.has(entry.id) || seen.has(entry.id)
-        || !Array.isArray(entry.parents) || entry.parents.some((parent) => !ids.has(parent))) {
-        throw new Error('jurisdiction hierarchy must contain unique known jurisdictions and parent ids');
-      }
-      seen.add(entry.id);
-      parents.set(entry.id, [...new Set(entry.parents)]);
-    }
-    if (seen.size !== ids.size) throw new Error('jurisdiction hierarchy must include every catalog jurisdiction');
-  }
-
-  const visitState = new Map();
-  const visit = (id) => {
-    const state = visitState.get(id) ?? 0;
-    if (state === 1) throw new Error(`jurisdiction hierarchy contains a cycle at ${id}`);
-    if (state === 2) return;
-    visitState.set(id, 1);
-    for (const parent of parents.get(id) ?? []) visit(parent);
-    visitState.set(id, 2);
-  };
-  for (const id of ids) visit(id);
-
-  const children = new Map(jurisdictions.map(({ id }) => [id, []]));
-  for (const [child, parentIds] of parents) {
-    for (const parent of parentIds) children.get(parent).push(child);
-  }
-
-  const ancestors = new Map();
-  for (const id of ids) {
-    const result = [];
-    const visited = new Set([id]);
-    let frontier = [...(parents.get(id) ?? [])];
-    while (frontier.length) {
-      const level = [...new Set(frontier)].sort(byCodeUnit);
-      frontier = [];
-      for (const parent of level) {
-        if (visited.has(parent)) continue;
-        visited.add(parent);
-        result.push(parent);
-        frontier.push(...(parents.get(parent) ?? []));
-      }
-    }
-    ancestors.set(id, [id, ...result]);
-  }
+function indexDecisionJurisdictionScope(jurisdictions, hierarchy) {
+  const graph = indexJurisdictionScope(jurisdictions, hierarchy);
 
   // A state-level material inventory also includes local governments within that state.
   // These sources remain explicitly labeled local; they are not statewide applicability findings.
@@ -142,7 +95,7 @@ function indexJurisdictionScope(jurisdictions, hierarchy) {
     const result = [];
     if (geoLevel === 'state') {
       const visited = new Set([id]);
-      let frontier = [...(children.get(id) ?? [])];
+      let frontier = [...(graph.children.get(id) ?? [])];
       while (frontier.length) {
         const level = [...new Set(frontier)].sort(byCodeUnit);
         frontier = [];
@@ -150,13 +103,13 @@ function indexJurisdictionScope(jurisdictions, hierarchy) {
           if (visited.has(child)) continue;
           visited.add(child);
           result.push(child);
-          frontier.push(...(children.get(child) ?? []));
+          frontier.push(...(graph.children.get(child) ?? []));
         }
       }
     }
     inAreaLocalJurisdictions.set(id, result);
   }
-  return { ancestors, inAreaLocalJurisdictions };
+  return { ancestors: graph.ancestors, inAreaLocalJurisdictions };
 }
 
 /** Validate the explicit decision-rule register and build its pair lookup. */
@@ -242,7 +195,7 @@ export function indexProgramDecisions({
   const knownPrograms = new Map(programs.map((entry) => [entry.id, entry]));
   const jurisdictionNames = indexJurisdictionNames(jurisdictions);
   const materialIndex = indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex });
-  const jurisdictionScope = indexJurisdictionScope(jurisdictions, jurisdictionHierarchy);
+  const jurisdictionScope = indexDecisionJurisdictionScope(jurisdictions, jurisdictionHierarchy);
   const index = new Map();
   for (const decision of decisionRules.decisions) {
     if (!knownPrograms.has(decision.program)) throw new Error(`decision rule names unknown program ${decision.program}`);
@@ -440,6 +393,60 @@ function refusal(error) {
   return new ServiceError(422, 'rule_refused', error.message, error.missingFacts?.length ? { missingFacts: error.missingFacts } : null);
 }
 
+function buildRuleComposition({ book, jurisdiction, decisionIndex, ruleId, trace, memberEvaluation, on }) {
+  const evaluatedTrace = [
+    ...trace,
+    ...(memberEvaluation?.memberEvaluations ?? []).flatMap((member) => member.rules.flatMap((rule) => rule.trace)),
+  ];
+  const appliedIds = new Set(evaluatedTrace.map(({ id }) => id));
+  const ids = new Set(appliedIds.size > 0 ? appliedIds : reachableRules(book, ruleId));
+  for (const member of memberEvaluation?.memberEvaluations ?? []) {
+    for (const memberRule of member.rules) {
+      for (const id of memberRule.status === 'resolved' ? memberRule.trace.map(({ id: traceId }) => traceId) : reachableRules(book, memberRule.ruleId)) {
+        ids.add(id);
+      }
+    }
+  }
+  const ancestors = new Set(decisionIndex.jurisdictionAncestors.get(jurisdiction) ?? []);
+  const inAreaLocal = new Set(decisionIndex.inAreaLocalJurisdictions.get(jurisdiction) ?? []);
+  const components = [];
+  for (const id of [...ids].sort(byCodeUnit)) {
+    let rule;
+    let version;
+    try {
+      rule = book.rule(id);
+      version = book.versionOn(id, on);
+    } catch (error) {
+      if (error instanceof RuleError) continue;
+      throw error;
+    }
+    const sourceJurisdiction = rule.jurisdiction;
+    const relationship = sourceJurisdiction === jurisdiction
+      ? 'direct'
+      : ancestors.has(sourceJurisdiction)
+        ? 'inherited'
+        : inAreaLocal.has(sourceJurisdiction)
+          ? 'in_area_local'
+          : 'outside_requested_jurisdiction';
+    components.push({
+      ruleId: id,
+      title: rule.title,
+      sourceJurisdiction,
+      relationship,
+      effectiveFrom: version.effective.from,
+      effectiveTo: version.effective.to ?? null,
+      status: appliedIds.has(id) ? 'applied' : 'not_evaluated',
+      ...(rule.authority ? { authority: rule.authority } : {}),
+    });
+  }
+  return {
+    method: 'explicit_rule_references',
+    requestedJurisdiction: jurisdiction,
+    status: appliedIds.size > 0 ? 'applied' : 'not_evaluated',
+    components,
+  };
+}
+
 function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
   const memberEvaluations = unit.memberIds.map((memberId) => {
     const { facts: rawFacts } = factsForMember(derived, memberId);
@@ -545,6 +552,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     result: null,
     requiredFacts: [],
     trace: [],
+    ruleComposition: { method: 'explicit_rule_references', requestedJurisdiction: jurisdiction, status: 'not_evaluated', components: [] },
     legalSources: [],
     ...(derived ? { derivedUnits: derived.units, unitTrace: derived.trace } : {}),
     notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
@@ -616,6 +624,9 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     }
   }
 
+  const ruleComposition = buildRuleComposition({
+    book, jurisdiction, decisionIndex, ruleId, trace, memberEvaluation, on: evaluatedOn,
+  });
   return {
     ...description,
     decisionStatus: description.status,
@@ -628,6 +639,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     result,
     requiredFacts,
     trace,
+    ruleComposition,
     legalSources,
     ...(derived ? { derivedUnit, derivedUnits: derived.units, unitTrace: derived.trace } : {}),
     ...(memberEvaluation ? { memberEvaluations: memberEvaluation.memberEvaluations } : {}),
@@ -651,6 +663,7 @@ function summarizeRosterDecision(res) {
     ...(res.memberEvaluations ? { memberEvaluations: res.memberEvaluations } : {}),
     result: res.result,
     requiredFacts: res.requiredFacts,
+    ruleComposition: res.ruleComposition,
     legalSources: res.legalSources,
   };
 }

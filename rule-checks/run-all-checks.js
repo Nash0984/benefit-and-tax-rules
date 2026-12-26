@@ -41,7 +41,7 @@ export const RULE_CHECKS = [
   {
     name: 'Quotes and Z3 solver',
     command: 'python3',
-    args: ['rule-checks/check-quotes-and-solver.py', 'rules'],
+    args: ['rule-checks/check-quotes-and-solver.py', 'rules', '--jurisdiction-hierarchy', 'catalogs/jurisdiction-hierarchy.json'],
   },
 ];
 

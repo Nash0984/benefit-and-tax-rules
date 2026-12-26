@@ -377,7 +377,7 @@ export function buildOpenApiDocument({
           unitId: { type: 'string' },
           memberId: { type: 'string' },
           on: { type: 'string', format: 'date' } } },
-        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'runtimeOutcome', 'decisionStatus', 'applicability', 'lifecycle', 'validationEvidence', 'ruleId', 'ruleMaterials', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'legalSources', 'notice', 'limitations'], properties: {
+        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'runtimeOutcome', 'decisionStatus', 'applicability', 'lifecycle', 'validationEvidence', 'ruleId', 'ruleMaterials', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'ruleComposition', 'legalSources', 'notice', 'limitations'], properties: {
           program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['resolved', 'needs_facts', 'unsupported'] },
           runtimeOutcome: { type: 'string', enum: ['resolved', 'needs_facts', 'not_assessed', 'not_applicable', 'not_modelled', 'not_active', 'not_in_force'], description: 'What happened in this evaluation, independent of applicability or rule coverage.' },
           decisionStatus: { type: 'string', enum: ['partial', 'complete', 'unsupported'], deprecated: true, description: 'Legacy summary; use applicability, coverage and lifecycle.' },
@@ -392,6 +392,16 @@ export function buildOpenApiDocument({
           effectiveDate: { type: ['string', 'null'], format: 'date' }, coverage: { type: 'string', enum: ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable'] },
           result: { type: ['object', 'null'], properties: { value: { type: ['number', 'boolean', 'string', 'object'] }, unit: { type: 'string' }, period: { type: 'string' } } },
           requiredFacts: { type: 'array', items: { type: 'string' } }, trace: { type: 'array', items: { type: 'object' } },
+          ruleComposition: { type: 'object', required: ['method', 'requestedJurisdiction', 'status', 'components'], properties: {
+            method: { type: 'string', const: 'explicit_rule_references' }, requestedJurisdiction: { type: 'string' },
+            status: { type: 'string', enum: ['applied', 'not_evaluated'] },
+            components: { type: 'array', items: { type: 'object', required: ['ruleId', 'title', 'sourceJurisdiction', 'relationship', 'effectiveFrom', 'effectiveTo', 'status'], properties: {
+              ruleId: { type: 'string' }, title: { type: 'string' }, sourceJurisdiction: { type: 'string' },
+              relationship: { type: 'string', enum: ['direct', 'inherited', 'in_area_local', 'outside_requested_jurisdiction'] },
+              effectiveFrom: { type: 'string', format: 'date' }, effectiveTo: { type: ['string', 'null'], format: 'date' },
+              status: { type: 'string', enum: ['applied', 'not_evaluated'] }, authority: { type: 'object' },
+            } } },
+          } },
           memberEvaluations: {
             type: 'array',
             description: 'Present for roster-based California SNAP decisions; one entry per member in the selected SNAP unit, with the three member-rule outcomes and missing facts.',
@@ -413,6 +423,7 @@ export function buildOpenApiDocument({
                       value: { type: ['boolean', 'null'] },
                       requiredFacts: { type: 'array', items: { type: 'string' } },
                       trace: { type: 'array', items: { type: 'object' } },
+                      ruleComposition: { type: 'object' },
                       legalSources: { type: 'array', items: { type: 'object' } },
                     },
                   },

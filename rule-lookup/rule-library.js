@@ -78,7 +78,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
   });
   const repository = readRepository(root);
   const manifestSha256 = manifestSha256ForRules([...rules.values()]);
-  const book = new RuleBook([...rules.values()]);
+  const book = new RuleBook([...rules.values()], { jurisdictionHierarchy: catalogs.jurisdictionHierarchy });
   const index = [...rules.values()].map((rule) => ({ rule, summary: summary(rule), text: searchText(rule) }));
   const find = (id) => {
     const rule = typeof id === 'string' ? rules.get(id) : undefined;

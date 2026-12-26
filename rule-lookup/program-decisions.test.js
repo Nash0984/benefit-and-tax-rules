@@ -165,3 +165,38 @@ test('runtime outcomes remain distinct from applicability and coverage states', 
     assert.equal(result.result, null);
   }
 });
+
+test('program results expose the active rule graph with jurisdiction and date provenance', () => {
+  const federal = service.evaluateProgramDecision({
+    program: 'child-care-assistance-ccdf',
+    jurisdiction: 'US',
+    facts: { child_age: 3, gross_income: 10000, has_qualifying_activity: true, smi85PctCents: 50000 },
+    on: '2026-12-26',
+  });
+  assert.equal(federal.status, 'resolved');
+  assert.equal(federal.ruleComposition.method, 'explicit_rule_references');
+  assert.equal(federal.ruleComposition.status, 'applied');
+  assert.deepEqual(federal.ruleComposition.components.map(({ ruleId, sourceJurisdiction, relationship, status }) => ({
+    ruleId, sourceJurisdiction, relationship, status,
+  })), [{
+    ruleId: 'fr-us-ccdf-overall-eligible-gate',
+    sourceJurisdiction: 'US',
+    relationship: 'direct',
+    status: 'applied',
+  }]);
+
+  const state = service.evaluateProgramDecision({
+    program: 'snap',
+    jurisdiction: 'CA',
+    facts: {},
+    on: '2026-12-26',
+  });
+  assert.equal(state.status, 'needs_facts');
+  assert.equal(state.ruleComposition.status, 'not_evaluated');
+  assert.ok(state.ruleComposition.components.some((component) => component.ruleId === state.ruleId
+    && component.sourceJurisdiction === 'CA'
+    && component.relationship === 'direct'));
+  assert.ok(state.ruleComposition.components.some((component) => component.sourceJurisdiction === 'US'
+    && component.relationship === 'inherited'));
+  assert.ok(state.ruleComposition.components.every((component) => component.status === 'not_evaluated'));
+});
