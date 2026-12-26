@@ -62,7 +62,7 @@ export function publishedRulesInPostgres(query) {
         if (!CATALOG_KEYS.has(key)) throw new Error(`Unknown catalog section: ${key}`);
       }
       const row = await one(
-        `SELECT jsonb_object_agg(k, r.catalogs::jsonb -> k) AS section
+        `SELECT json_object_agg(k, r.catalogs::json -> k) AS section
          FROM published.releases r
          CROSS JOIN unnest($2::text[]) AS k
          WHERE r.commit = $1`,
