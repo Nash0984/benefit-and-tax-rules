@@ -101,7 +101,7 @@ The HTTP API and public dashboard run together (`npm run http-api`). Open the se
 
 ## Portable container deployment
 
-A hardened `Dockerfile` (Node.js 22 + Python 3 with `z3-solver` and `jsonschema` from `requirements.txt`) runs the HTTP API and Rules Jawn workbench as the non-root `node` user on `0.0.0.0:$PORT` (default `5000`), with a `/healthz` readiness check, privacy-safe structured JSON request logs (metadata only; household facts are never logged), and graceful `SIGTERM`/`SIGINT` shutdown.
+A hardened `Dockerfile` (Node.js 22 + Python 3 with `z3-solver`, `cvc5`, and `jsonschema` from `requirements.lock` plus the pinned Ethos proof checker) runs the HTTP API and Rules Jawn workbench as the non-root `node` user on `0.0.0.0:$PORT` (default `5000`), with a `/healthz` readiness check, privacy-safe structured JSON request logs (metadata only; household facts are never logged), and graceful `SIGTERM`/`SIGINT` shutdown.
 
 ```sh
 docker build -t rules-jawn .
