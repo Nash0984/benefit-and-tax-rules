@@ -1,0 +1,101 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.ca",
+  "title": "Unemployment insurance benefit formula and wage tests, California",
+  "statement": "California pays 1/23 to 1/26 of the highest quarter's wages each week, at least $40. A person needs $1,300 in the highest quarter, or $900 there and base period wages of 1.25 times that quarter. The greater of $25 or one quarter of weekly earnings is ignored.",
+  "program": "unemployment-insurance",
+  "agency": "California Employment Development Department",
+  "jurisdiction": "CA",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 4000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": 130000,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 25,
+        "partial_earnings_disregard_of": "earnings",
+        "partial_earnings_disregard_minimum_cents": 2500,
+        "employer_contribution_percent_minimum": 1.5,
+        "employer_contribution_percent_maximum": 6.2,
+        "employer_contribution_percent_new_employer": 3.4,
+        "other_route_high_quarter_minimum_cents": 90000,
+        "other_route_base_period_to_high_quarter_percent": 125,
+        "high_quarter_divisor_lowest_wages": 23
+      },
+      "legal_basis": [
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "CA | $1,300 in HQ, or $900 in HQ with BPW = 1¼ x HQ | 1/23 to 1/26 HQW | $40 | $450 | Greater of $25 or 1/4 wages | Lesser of 1/2 BPW or 26 x WBA | 14-26 | Over $100 in any qtr | 1.50% 6.20% | ... | 3.40%",
+          "quote_sha256": "d49e0a600a42c09cb977513deb21862ed4a905e0bb209c2d6ed1141ff341de12",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "EDD, Contribution Rates, Withholding Schedules, and Meals and Lodging Values",
+          "role": "sets",
+          "url": "https://edd.ca.gov/en/payroll_taxes/rates_and_withholding/",
+          "quote": "The UI rate schedule for 2027 is Schedule F+. ... Schedule F+ provides for UI contribution rates from 1.5 percent to 6.2 percent. The taxable wage limit is $7,000 per employee, per calendar year. ... New employers are assigned a 3.4 percent UI rate for two to three years.",
+          "quote_sha256": "c60804d33f099a2ba53ac131bfb525b3138382f2d3202a081dd77bfd850f4668",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, California",
+      "notes": "In effect by July 1, 2026; the true start is not shown and may be earlier. The divisor is 26 for most claims and as low as 23 for the lowest wages. The 1.25 test applies only to the $900 route. Employers also pay a 0.1 percent training tax. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 4000,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": 26,
+        "percent_of_average_weekly_wage": null,
+        "base_period_wages_minimum_cents": null,
+        "high_quarter_wages_minimum_cents": 130000,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 25,
+        "partial_earnings_disregard_of": "earnings",
+        "partial_earnings_disregard_minimum_cents": 2500,
+        "employer_contribution_percent_minimum": 1.5,
+        "employer_contribution_percent_maximum": 6.2,
+        "employer_contribution_percent_new_employer": 3.4,
+        "other_route_high_quarter_minimum_cents": 90000,
+        "other_route_base_period_to_high_quarter_percent": 125,
+        "high_quarter_divisor_lowest_wages": 23
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CA/unemployment-insurance/unemployment-insurance-benefit-formula-ca.json"
+    }
+  ]
+}

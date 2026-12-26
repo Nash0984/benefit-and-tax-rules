@@ -16,7 +16,7 @@
     {
       "effective": {
         "from": "2025-07-01",
-        "to": "2026-06-30"
+        "to": "2025-12-27"
       },
       "status": "active",
       "value": {
@@ -30,24 +30,32 @@
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
           "quote": "July 2026 table, OH row: \"$176 $624 - $842 1/5 WBA\" | July 2025 table: \"$169 $600 - $810 1/5 WBA\"",
           "quote_sha256": "00c09c186a6473999d983eb1a4157cbf6fa8bca8e6497ecbc070babeea1ca688"
+        },
+        {
+          "citation": "Ohio Rev. Code 4141.30(B)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.30",
+          "quote": "Effective Sunday of the calendar week in which January 1, 1988, occurs and on each similar day of each year thereafter, the current maximum weekly benefit amount for each dependency class shall be adjusted based on the statewide average weekly wage.",
+          "quote_sha256": "70a1231706f3bbdbce5d2d80dfe4be0c266168f08d9ad549ea9a0d834ea80edc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The figure changes on the dates in the official source, so the dates were corrected. The 2027 maximum was not found, so the last version ends January 2, 2027."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $176. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $176. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
+        "from": "2025-12-28",
+        "to": "2027-01-02"
       },
       "status": "active",
       "value": {
@@ -61,19 +69,47 @@
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
           "quote": "July 2026 table, OH row: \"$176 $624 - $842 1/5 WBA\" | July 2025 table: \"$169 $600 - $810 1/5 WBA\"",
           "quote_sha256": "00c09c186a6473999d983eb1a4157cbf6fa8bca8e6497ecbc070babeea1ca688"
+        },
+        {
+          "citation": "Ohio Rev. Code 4141.30(B)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.30",
+          "quote": "Effective Sunday of the calendar week in which January 1, 1988, occurs and on each similar day of each year thereafter, the current maximum weekly benefit amount for each dependency class shall be adjusted based on the statewide average weekly wage.",
+          "quote_sha256": "70a1231706f3bbdbce5d2d80dfe4be0c266168f08d9ad549ea9a0d834ea80edc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The figure changes on the dates in the official source, so the dates were corrected. The 2027 maximum was not found, so the last version ends January 2, 2027."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $176. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $176. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-07-01",
+      "on": "2025-07-01",
+      "facts": {},
+      "expect": {
+        "min": 60000,
+        "max": 81000
+      }
+    },
+    {
+      "name": "From 2025-12-28",
+      "on": "2025-12-28",
+      "facts": {},
+      "expect": {
+        "min": 62400,
+        "max": 84200
+      }
     }
   ],
   "origin": [
