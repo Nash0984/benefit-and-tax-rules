@@ -35,13 +35,15 @@
         "rin": "0584-AF10"
       },
       "legal_status": {
-        "stage": "proposed",
-        "in_force": "not_in_force",
-        "source": {
-          "citation": "91 FR 72454 (Nov. 10, 2026), proposed rule",
-          "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22936/supplemental-nutrition-assistance-program-reforming-categorical-eligibility"
-        },
-        "checked_at": "2026-12-26"
+        "checked_on": "2026-12-26",
+        "steps": [
+          {
+            "state": "proposed",
+            "on": "2026-11-10",
+            "citation": "91 FR 72454",
+            "url": "https://www.federalregister.gov/documents/2026/11/10/2026-22936/supplemental-nutrition-assistance-program-reforming-categorical-eligibility"
+          }
+        ]
       },
       "legal_basis": [
         {

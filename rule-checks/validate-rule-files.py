@@ -148,16 +148,25 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append(f'{where}: geoLevel parameter version must have an object value')
             law = v.get('legal_status')
             if isinstance(law, dict):
-                if law.get('stage') in ('proposed', 'withdrawn'):
-                    if law.get('in_force') != 'not_in_force':
-                        problems.append(f'{where}: a {law["stage"]} rule cannot be in force (legal_status)')
-                    if v.get('status') == 'active' and not (isinstance(v.get('value'), dict) and v['value'].get('in_effect') is False):
-                        problems.append(f'{where}: an active version whose law is {law["stage"]} must hold a value with in_effect false (legal_status)')
-                if law.get('in_force') == 'in_force' and str(law.get('in_force_from', '')) > str(law.get('checked_at', '')):
-                    problems.append(f'{where}: legal_status says in force before in_force_from')
-                for case in law.get('court_cases') or []:
-                    if isinstance(case, dict) and case.get('court_action') not in (None, 'none_yet') and not case.get('court_action_date'):
-                        problems.append(f'{where}: a court action needs its date (legal_status)')
+                steps = [s for s in law.get('steps') or [] if isinstance(s, dict)]
+                days = [str(s.get('on', '')) for s in steps]
+                if days != sorted(days):
+                    problems.append(f'{where}: legal_status steps are not in date order')
+                if days and max(days) > str(law.get('checked_on', '')):
+                    problems.append(f'{where}: a legal_status step is dated after checked_on')
+                for s in steps:
+                    host = (urlparse(str(s.get('url', ''))).hostname or '').lower()
+                    if not host.endswith(('.gov', '.mil', '.us')) and host != 'www.courtlistener.com':
+                        problems.append(f'{where}: a legal_status step needs an official page or a CourtListener docket, not {host or "no address"}')
+                    if s.get('state') == 'stopped':
+                        if 'covers' not in s:
+                            problems.append(f'{where}: a stopped legal_status step must say whom it covers')
+                        elif s['covers'] == 'some' and not s.get('note'):
+                            problems.append(f'{where}: a stopped legal_status step that covers some must say who in its note')
+                    elif 'covers' in s:
+                        problems.append(f'{where}: only a stopped legal_status step says whom it covers')
+                if steps and steps[-1].get('state') == 'proposed' and v.get('status') == 'active' and not (isinstance(v.get('value'), dict) and v['value'].get('in_effect') is False):
+                    problems.append(f'{where}: an active version whose law is only proposed must hold a value with in_effect false (legal_status)')
             basis = v.get('legal_basis', [])
             has_citation = any(isinstance(b.get('citation'), str) and b['citation'].strip() for b in basis)
             if v.get('status') == 'active' and not has_citation:

@@ -23,21 +23,29 @@
       "status": "active",
       "value": "2025-11-01",
       "legal_status": {
-        "stage": "final",
-        "in_force": "not_in_force",
-        "court_cases": [
+        "checked_on": "2026-12-26",
+        "steps": [
           {
-            "case_name": "State of New York v. Rollins",
-            "docket_number": "6:25-cv-02186",
-            "court": "U.S. District Court for the District of Oregon",
-            "filed": "2025-11-26",
-            "court_action": "struck_down",
-            "court_action_date": "2026-09-17",
-            "asks_for": "Set aside the November 1, 2025 end date.",
+            "state": "final",
+            "on": "2025-10-03",
+            "citation": "FNS ABAWD Exceptions memorandum (Oct. 3, 2025)",
+            "url": "https://www.usda.gov/sites/default/files/guidance-documents/fns.snap-obbb-abawd-exceptions-implementation.pdf"
+          },
+          {
+            "state": "challenged",
+            "on": "2025-11-26",
+            "citation": "State of New York v. Rollins, 6:25-cv-02186 (D. Or.)",
             "url": "https://www.courtlistener.com/docket/71966888/state-of-new-york-v-rollins/"
+          },
+          {
+            "state": "stopped",
+            "on": "2026-09-17",
+            "citation": "State of New York v. Rollins, 6:25-cv-02186 (D. Or.), Opinion and Order",
+            "url": "https://oag.ca.gov/system/files/attachments/press-docs/107-opinion-and-order-msj.pdf",
+            "covers": "everyone",
+            "note": "The order vacated the November 1, 2025 end date."
           }
-        ],
-        "checked_at": "2026-12-26"
+        ]
       },
       "legal_basis": [
         {
@@ -79,21 +87,22 @@
       "status": "active",
       "value": "2027-04-02",
       "legal_status": {
-        "stage": "final",
-        "in_force": "in_force",
-        "in_force_from": "2026-11-19",
-        "court_cases": [
+        "checked_on": "2026-12-26",
+        "steps": [
           {
-            "case_name": "State of New York v. Rollins",
-            "docket_number": "26-8026",
-            "court": "U.S. Court of Appeals for the Ninth Circuit",
-            "filed": "2026-11-25",
-            "court_action": "none_yet",
-            "asks_for": "USDA appeals the judgment that set aside the November 1, 2025 end date. If the order is overturned, the April 2, 2027 date no longer applies.",
-            "url": "https://www.courtlistener.com/docket/71966888/state-of-new-york-v-rollins/"
+            "state": "final",
+            "on": "2026-11-19",
+            "citation": "FNA ABAWD Exceptions memorandum, revised (Nov. 19, 2026)",
+            "url": "https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
+          },
+          {
+            "state": "challenged",
+            "on": "2026-11-25",
+            "citation": "State of New York v. Rollins, 26-8026 (9th Cir.)",
+            "url": "https://www.courtlistener.com/docket/71966888/state-of-new-york-v-rollins/",
+            "note": "USDA appeals the order that set aside the earlier end date, and says the new date ends if that order is overturned."
           }
-        ],
-        "checked_at": "2026-12-26"
+        ]
       },
       "legal_basis": [
         {

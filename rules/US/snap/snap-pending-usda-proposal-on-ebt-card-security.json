@@ -32,13 +32,15 @@
         "rin": "0584-AE99"
       },
       "legal_status": {
-        "stage": "proposed",
-        "in_force": "not_in_force",
-        "source": {
-          "citation": "91 FR 66958 (Oct. 23, 2026), proposed rule",
-          "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures"
-        },
-        "checked_at": "2026-12-26"
+        "checked_on": "2026-12-26",
+        "steps": [
+          {
+            "state": "proposed",
+            "on": "2026-10-23",
+            "citation": "91 FR 66958",
+            "url": "https://www.federalregister.gov/documents/2026/10/23/2026-21658/supplemental-nutrition-assistance-program-electronic-benefits-transfer-card-security-measures"
+          }
+        ]
       },
       "legal_basis": [
         {
