@@ -1332,7 +1332,7 @@
         "ssi",
         "tanf"
       ],
-      "ruleCount": 58
+      "ruleCount": 59
     },
     {
       "id": "countable_income_fpl_percent",
@@ -2268,7 +2268,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 384
+      "ruleCount": 383
     },
     {
       "id": "federal_snap_benefit_is_at_or_under_the_federal_minimum",
@@ -2745,7 +2745,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 268
+      "ruleCount": 267
     },
     {
       "id": "group_has_highest_income_standard",
@@ -8268,7 +8268,7 @@
     },
     {
       "id": "schoolAgeChildrenCount",
-      "unit": "bool",
+      "unit": "count",
       "programs": [
         "national-school-lunch-program"
       ],
@@ -10519,7 +10519,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 7
+      "ruleCount": 8
     },
     {
       "id": "tanf_nh_categorical_eligible",
