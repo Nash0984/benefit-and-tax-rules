@@ -182,11 +182,20 @@ export async function answerThroughCache(request, { answer, cache, waitUntil }) 
   const fresh = cached ?? await answer(new Request(request.url, { method: 'GET' }));
   if (!cached && fresh.status === 200 && /max-age=[1-9]/u.test(fresh.headers.get('cache-control') ?? '')) waitUntil(cache.put(key, fresh.clone()));
   const origin = request.headers.get('origin');
-  if (!origin) return notModifiedFor(request, fresh);
-  const withCors = await answer(new Request(request.url, { method: 'OPTIONS', headers: { origin } }));
-  const response = new Response(fresh.body, fresh);
-  for (const [name, value] of withCors.headers) response.headers.set(name, value);
-  return notModifiedFor(request, response);
+  let response = fresh;
+  if (origin) {
+    const withCors = await answer(new Request(request.url, { method: 'OPTIONS', headers: { origin } }));
+    response = new Response(fresh.body, fresh);
+    for (const [name, value] of withCors.headers) response.headers.set(name, value);
+  }
+  const checked = notModifiedFor(request, response);
+  if (request.method === 'HEAD') {
+    void response.body?.cancel?.();
+    return checked.body === null
+      ? checked
+      : new Response(null, { status: checked.status, statusText: checked.statusText, headers: checked.headers });
+  }
+  return checked;
 }
 
 export default {
@@ -221,7 +230,7 @@ export default {
     }
     if (!env.RULES_READING_DATABASE_URL) return errorAnswer(503, 'not_configured', 'The RULES_READING_DATABASE_URL secret is not set.');
     const { answer } = apiOf(env, url.origin);
-    if (request.method !== 'GET') return answer(request);
+    if (request.method !== 'GET' && request.method !== 'HEAD') return answer(request);
     return answerThroughCache(request, { answer, cache: caches.default, waitUntil: (work) => ctx.waitUntil(work) });
   },
 };

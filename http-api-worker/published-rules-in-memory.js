@@ -1,6 +1,14 @@
 // The same reads as published-rules-in-postgres.js, answered from releases built in memory by
 // rule-publishing/build-release.js. The tests run the worker on it, and on Postgres, and expect the same answers.
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
+const CATALOG_KEYS = new Set([
+  'programs',
+  'jurisdictions',
+  'facts',
+  'decisionRules',
+  'jurisdictionHierarchy',
+  'jurisdictionSource',
+]);
 
 export function publishedRulesInMemory(releases, { channels = {} } = {}) {
   const stored = releases.map((built, i) => ({ built, publishedAt: new Date(Date.UTC(2026, 0, 1) + i * 1000).toISOString(), byId: new Map(built.rules.map((r) => [r.id, r])) }));
@@ -21,8 +29,20 @@ export function publishedRulesInMemory(releases, { channels = {} } = {}) {
     async listChannels() { return Object.keys(channels).sort().map(channelRelease).filter(Boolean); },
     async release(commit) { return release(find(commit)); },
     async listReleases(limit) { return newestFirst().slice(0, limit).map(release); },
-    async catalogs(commit) { return JSON.parse(find(commit).built.catalogs); },
+    async catalogs(commit, keys = null) {
+      const all = JSON.parse(find(commit).built.catalogs);
+      if (!Array.isArray(keys) || keys.length === 0) return all;
+      const requested = [...new Set(keys)];
+      for (const key of requested) {
+        if (!CATALOG_KEYS.has(key)) throw new Error(`Unknown catalog section: ${key}`);
+      }
+      return Object.fromEntries(requested.map((key) => [key, Object.hasOwn(all, key) ? all[key] : null]));
+    },
     async engine(commit) { return find(commit).built.engine; },
+    async rule(commit, id) {
+      const r = find(commit)?.byId.get(id);
+      return r ? { id: r.id, path: r.path, sha256: r.sha256, text: r.record } : null;
+    },
     async rulePath(commit, id) { return find(commit).byId.get(id)?.path ?? null; },
     async manifest(commit) { return find(commit).built.manifest; },
     async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {

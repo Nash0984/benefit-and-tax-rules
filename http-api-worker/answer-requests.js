@@ -91,9 +91,12 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     return (await store.latestRelease(channel)) ?? (() => { throw noRelease(); })();
   };
   const named = async (commit) => (await store.release(commit)) ?? (() => { throw new ServiceError(404, 'unknown_release', `No release has the commit ${commit}.`); })();
-  const book = async (commit, id) => {
-    const additionalRoots = id === CALIFORNIA_SNAP_DECISION_RULE_ID ? CALIFORNIA_SNAP_MEMBER_RULE_IDS : [];
-    const rules = (await store.closure(commit, { roots: [id, ...additionalRoots, ...SOCIAL_SECURITY_FEED_RULE_IDS] })).map((r) => JSON.parse(r.text));
+  const book = async (commit, id, { includeSocialSecurityFeeds = false } = {}) => {
+    const additionalRoots = [
+      ...(id === CALIFORNIA_SNAP_DECISION_RULE_ID ? CALIFORNIA_SNAP_MEMBER_RULE_IDS : []),
+      ...(includeSocialSecurityFeeds ? SOCIAL_SECURITY_FEED_RULE_IDS : []),
+    ];
+    const rules = (await store.closure(commit, { roots: [id, ...additionalRoots] })).map((r) => JSON.parse(r.text));
     if (!rules.some((r) => r.id === id)) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${id}.`);
     return new RuleBook(rules);
   };
@@ -135,7 +138,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     if (!/^[0-9a-f]{40}$/u.test(since)) throw new ServiceError(400, 'bad_since', 'Send since as the 40 hex digit commit of the release to compare with.');
     const before = await named(since);
     const read = async (commit) => {
-      const hierarchy = (await store.catalogs(commit)).jurisdictionHierarchy;
+      const hierarchy = (await store.catalogs(commit, ['jurisdictionHierarchy'])).jurisdictionHierarchy;
       const rows = hierarchy?.jurisdictions;
       if (!Array.isArray(rows) || !rows.length) {
         throw new ServiceError(503, 'jurisdiction_hierarchy_unavailable', 'This release does not contain its jurisdiction parent links.');
@@ -202,12 +205,12 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       }, { release: r, cache: 'no-store' });
     } },
     { method: 'GET', path: '/v1/openapi.json', run: async (m, q) => { const r = await latest(q); return json(buildOpenApiDocument({ version: r.version, publishedReleases: true, computeBackend }), { release: r }); } },
-    { method: 'GET', path: '/v1/programs', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit)).programs.programs, { release: r }); } },
-    { method: 'GET', path: '/v1/jurisdictions', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit)).jurisdictions.jurisdictions, { release: r }); } },
-    { method: 'GET', path: '/v1/facts', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit)).facts.facts, { release: r }); } },
+    { method: 'GET', path: '/v1/programs', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['programs'])).programs.programs, { release: r }); } },
+    { method: 'GET', path: '/v1/jurisdictions', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['jurisdictions'])).jurisdictions.jurisdictions, { release: r }); } },
+    { method: 'GET', path: '/v1/facts', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['facts'])).facts.facts, { release: r }); } },
     { method: 'GET', path: '/v1/decisions', run: async (m, q) => {
       const r = await latest(q);
-      const catalogs = await store.catalogs(r.commit);
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
       });
@@ -217,7 +220,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     } },
     { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: async (m, q) => {
       const r = await latest(q);
-      const catalogs = await store.catalogs(r.commit);
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
       });
@@ -228,14 +231,15 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, request) => {
       const body = await readJsonBody(request);
       const r = await latest(q);
-      const catalogs = await store.catalogs(r.commit);
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
       });
       const description = describeProgramDecision({
         program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
       });
-      const rules = description.ruleId ? await book(r.commit, description.ruleId) : null;
+      const includeSocialSecurityFeeds = body.roster !== null && body.roster !== undefined;
+      const rules = description.ruleId ? await book(r.commit, description.ruleId, { includeSocialSecurityFeeds }) : null;
       const result = evaluateProgramDecision({
         program: m[1],
         jurisdiction: decodeJurisdiction(m[2]),
@@ -271,7 +275,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       if (!Array.isArray(programs) || !Array.isArray(ruleIds)) {
         throw new ServiceError(400, 'bad_roster', 'programs and ruleIds must be arrays.');
       }
-      const catalogs = await store.catalogs(r.commit);
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
       const decisionIndex = indexProgramDecisions({
         programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
       });
@@ -283,7 +287,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         const desc = describeProgramDecision({
           program: prog, jurisdiction: juris, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
         });
-        const rules = desc.ruleId ? await book(r.commit, desc.ruleId) : null;
+        const rules = desc.ruleId ? await book(r.commit, desc.ruleId, { includeSocialSecurityFeeds: true }) : null;
         decisions.push(evaluateRosterDecision({
           program: prog,
           jurisdiction: juris,
@@ -300,7 +304,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       }
       const ruleResults = [];
       for (const rid of ruleIds) {
-        const rules = await book(r.commit, rid);
+        const rules = await book(r.commit, rid, { includeSocialSecurityFeeds: true });
         ruleResults.push(evaluateRosterRule({
           ruleId: rid, rule: rules.rule(rid), book: rules, derived, evaluatedOn: d, memberId: body.memberId ?? null, facts,
         }));
@@ -326,10 +330,22 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/rules/{id}', run: async (m, q) => {
       const r = await latest(q);
       const d = day(q.get('on') ?? undefined);
-      const rules = await book(r.commit, m[1]);
-      const rule = rules.rule(m[1]);
+      let rule;
+      let file;
+      let rules;
+      if (typeof store.rule === 'function') {
+        const found = await store.rule(r.commit, m[1]);
+        if (!found) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${m[1]}.`);
+        rule = JSON.parse(found.text);
+        file = found.path;
+        rules = new RuleBook([rule]);
+      } else {
+        rules = await book(r.commit, m[1]);
+        rule = rules.rule(m[1]);
+        file = await store.rulePath(r.commit, m[1]);
+      }
       const inForce = versionOrNull(rules, m[1], d);
-      return json({ day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, file: await store.rulePath(r.commit, m[1]), rule }, { release: r });
+      return json({ day: d, inForceVersion: inForce ? rule.versions.indexOf(inForce) : null, file, rule }, { release: r });
     } },
     { method: 'GET', path: '/v1/rules/{id}/explain', run: async (m, q) => {
       const r = await latest(q);
@@ -350,13 +366,14 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       if (body.overrides !== undefined && body.overrides !== null && (typeof body.overrides !== 'object' || Array.isArray(body.overrides))) {
         throw new ServiceError(400, 'bad_overrides', 'overrides must be an object mapping rule ids to replacement values or logic.');
       }
-      const baseBook = await book(r.commit, m[1]);
+      const includeSocialSecurityFeeds = body.roster !== null && body.roster !== undefined;
+      const baseBook = await book(r.commit, m[1], { includeSocialSecurityFeeds });
       const rules = body.overrides ? baseBook.withOverrides(body.overrides) : baseBook;
       const rule = rules.rule(m[1]);
       let effectiveFacts = facts;
       let derived = null;
       let derivedUnit = null;
-      if (body.roster !== null && body.roster !== undefined) {
+      if (includeSocialSecurityFeeds) {
         try {
           derived = deriveAssistanceUnits(body.roster);
           const scoped = factsForEntity(derived, rule.entity ?? 'household', {
