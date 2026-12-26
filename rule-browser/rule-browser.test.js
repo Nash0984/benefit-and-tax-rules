@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
-import { catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows, ROWS_ON_FIRST_SCREENS } from './dashboard-view.js';
+import { catalogLabel, catalogProgramCount, exampleJurisdictions, humanizeCatalogId, rankCatalogRows, ROWS_ON_FIRST_SCREENS } from './dashboard-view.js';
 import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 
@@ -31,16 +31,19 @@ test('jurisdiction ranking counts each program once and breaks ties by entry cou
   assert.deepEqual(rankCatalogRows(rows, 4, catalogProgramCount).map((row) => row.id), ['CC', 'BB', 'DD', 'AA']);
 });
 
-test('public first screens rank the real catalog without Maryland as a highlighted example', () => {
-  // Maryland is never used as the example jurisdiction on a public screen. The Overview chart and the Data & sources
-  // page list the same jurisdictions, ranked by programs with entries.
-  const shown = rankCatalogRows(loadRuleService().listJurisdictions(), ROWS_ON_FIRST_SCREENS, catalogProgramCount).map((row) => row.id);
+test('public first screens show example jurisdictions from the real catalog, and never Maryland', () => {
+  // Maryland is never used as the example jurisdiction on a public screen, however many programs it has.
+  const shown = exampleJurisdictions(loadRuleService().listJurisdictions()).map((row) => row.id);
   assert.equal(shown.length, ROWS_ON_FIRST_SCREENS);
   assert.equal(shown[0], 'US');
-  assert.ok(!shown.includes('MD'), `Maryland now ranks among the jurisdictions shown: ${shown.join(', ')}`);
-  // Both screens take their number of rows from the same place, so this list is the one people see.
-  for (const [file, call] of [['./rule-browser.js', 'rankCatalogRows(jurisdictions, ROWS_ON_FIRST_SCREENS, catalogProgramCount)'], ['./dashboard-view.js', 'rankCatalogRows(rows, ROWS_ON_FIRST_SCREENS, measure)']]) {
-    assert.ok(readFileSync(new URL(file, import.meta.url), 'utf8').includes(call), `${file} lists the same number of rows`);
+  assert.ok(!shown.includes('MD'), `Maryland is shown: ${shown.join(', ')}`);
+  const many = [{ id: 'MD', ruleCount: 9, programs: ['snap', 'tanf', 'wic'] }, { id: 'BB', ruleCount: 1, programs: ['snap'] }];
+  assert.deepEqual(exampleJurisdictions(many).map((row) => row.id), ['BB']);
+  // Both screens take the list from the same place, and neither says that it is the complete ranking.
+  for (const [file, call] of [['./rule-browser.js', 'exampleJurisdictions(jurisdictions)'], ['./dashboard-view.js', "kind === 'jurisdiction' ? exampleJurisdictions(rows)"]]) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.ok(source.includes(call), `${file} takes its jurisdictions from exampleJurisdictions`);
+    assert.ok(source.includes('Examples of jurisdictions'), `${file} says the list is examples`);
   }
 });
 
