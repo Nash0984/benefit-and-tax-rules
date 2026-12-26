@@ -1,0 +1,173 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.in",
+  "title": "Cash assistance (TANF) figures, Indiana",
+  "statement": "The main cash assistance (TANF) figures for Indiana: the grant for each family size is in the linked rules. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Indiana Family and Social Services Administration",
+  "jurisdiction": "IN",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 113700,
+          "10": 124100
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Equity in the family's motor vehicles is not counted, up to the cap for all of them together.",
+        "vehicle_value_not_counted_cents": 2000000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": null,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.in"
+          ],
+          "resource_limit": [
+            "fr-in-tanf-asset-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.in"
+          ],
+          "time_limit": [
+            "fr-in-tanf-60-month-limit",
+            "ontology.in-tanf-time-limit-24"
+          ],
+          "child_only": [
+            "ontology.in-tanf-child-only"
+          ]
+        },
+        "not_found": [
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Indiana FSSA, Program Policy Manual chapter 3000",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "locator": "3010.15.00",
+          "quote": "4 $963 $617 9 $1791 $1137 5 $1129 $721 10 $1957 $1241",
+          "quote_sha256": "58385c17df48fe327529fc6d8d829e6764513ed936be83f6cd8a30dd2f9df6b9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, Program Policy Manual",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/ICES_Program_Policy_Manual.pdf",
+          "locator": "2615.60.15",
+          "quote": "each AG will be allowed an exclusion of $20,000 of total equity value in motor vehicles that belong to one or more members of a child’s family.",
+          "quote_sha256": "9d9ed7b2cb88b66acb6d64a0c822bf468f379ea76208cfc735735a5801b4063b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "July 1, 2025 is when the newest figure here began; the others are older. Each larger size adds $104 up to 10 people, where the chart that was read ends. The $20,000 vehicle amount began July 1, 2022."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Indiana on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": {
+          "9": 113700,
+          "10": 124100
+        },
+        "maximum_grant_each_added_person_cents": null,
+        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_other_tables_cents": null,
+        "resource_test": true,
+        "resource_limit_cents": null,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Equity in the family's motor vehicles is not counted, up to the cap for all of them together.",
+        "vehicle_value_not_counted_cents": 2000000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": null,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "maximum_grant": [
+            "workbook.snap-tanf-config.tanf-max-benefit.hh1.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh2.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh3.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh4.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh5.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh6.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh7.in",
+            "workbook.snap-tanf-config.tanf-max-benefit.hh8.in"
+          ],
+          "resource_limit": [
+            "fr-in-tanf-asset-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.in"
+          ],
+          "time_limit": [
+            "fr-in-tanf-60-month-limit",
+            "ontology.in-tanf-time-limit-24"
+          ],
+          "child_only": [
+            "ontology.in-tanf-child-only"
+          ]
+        },
+        "not_found": [
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/IN/tanf/tanf-cash-assistance-figures-in.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}
