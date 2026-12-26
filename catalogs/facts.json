@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1650,
+  "count": 1655,
   "facts": [
     {
       "id": "a_allot",
@@ -688,6 +688,14 @@
         "tanf"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "can_claim_own_child_or_only_custody_release_prevents_it",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "can_get_a_social_security_number_only_for_a_non_work_reason",
@@ -2326,6 +2334,14 @@
         "tax-credits"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "files_separate_return",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "filing_jointly",
@@ -7302,6 +7318,14 @@
       "ruleCount": 1
     },
     {
+      "id": "own_child_lived_in_home_over_half_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "owns_other_philadelphia_residential_property",
       "unit": "bool",
       "programs": [
@@ -7371,7 +7395,7 @@
       "programs": [
         "tax-credits"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "parent_age",
@@ -9329,6 +9353,22 @@
       "unit": "bool",
       "programs": [
         "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "spouse_lived_in_home_in_last_6_months",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "spouse_nonresident_alien_and_not_treated_as_resident",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
