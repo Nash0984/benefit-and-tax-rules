@@ -118,7 +118,7 @@
     },
     {
       "id": "child-care-assistance-ccdf",
-      "ruleCount": 263,
+      "ruleCount": 264,
       "jurisdictions": [
         "AK",
         "AL",
@@ -833,7 +833,7 @@
     },
     {
       "id": "philadelphia-basic-systems-repair-program",
-      "ruleCount": 15,
+      "ruleCount": 16,
       "jurisdictions": [
         "PHL"
       ]
@@ -868,7 +868,7 @@
     },
     {
       "id": "philadelphia-property-tax-freeze",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "PHL"
       ]
@@ -882,7 +882,7 @@
     },
     {
       "id": "philadelphia-utility-emergency-services-fund",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "PHL"
       ]

@@ -933,7 +933,7 @@
       "state": "PA",
       "placeFips": "4260000",
       "countyFips": "42101",
-      "ruleCount": 86,
+      "ruleCount": 89,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -957,7 +957,7 @@
     {
       "id": "PR",
       "geoLevel": "state",
-      "ruleCount": 31,
+      "ruleCount": 32,
       "programs": [
         "child-care-assistance-ccdf",
         "earned-income-tax-credit",
