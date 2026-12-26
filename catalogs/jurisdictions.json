@@ -72,9 +72,10 @@
     {
       "id": "AZ",
       "geoLevel": "state",
-      "ruleCount": 99,
+      "ruleCount": 100,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
@@ -89,7 +90,7 @@
     {
       "id": "CA",
       "geoLevel": "state",
-      "ruleCount": 205,
+      "ruleCount": 206,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -132,9 +133,10 @@
     {
       "id": "CO",
       "geoLevel": "state",
-      "ruleCount": 87,
+      "ruleCount": 88,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "colorado-public-benefits",
         "earned-income-tax-credit",
@@ -246,9 +248,10 @@
     {
       "id": "GA",
       "geoLevel": "state",
-      "ruleCount": 79,
+      "ruleCount": 80,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
@@ -263,7 +266,7 @@
     {
       "id": "GU",
       "geoLevel": "state",
-      "ruleCount": 24,
+      "ruleCount": 25,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
@@ -315,9 +318,10 @@
     {
       "id": "ID",
       "geoLevel": "state",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
@@ -331,9 +335,10 @@
     {
       "id": "IL",
       "geoLevel": "state",
-      "ruleCount": 126,
+      "ruleCount": 127,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -429,9 +434,10 @@
     {
       "id": "MA",
       "geoLevel": "state",
-      "ruleCount": 90,
+      "ruleCount": 91,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
@@ -448,9 +454,10 @@
     {
       "id": "MD",
       "geoLevel": "state",
-      "ruleCount": 180,
+      "ruleCount": 181,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -470,9 +477,10 @@
     {
       "id": "ME",
       "geoLevel": "state",
-      "ruleCount": 84,
+      "ruleCount": 85,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -512,9 +520,10 @@
     {
       "id": "MN",
       "geoLevel": "state",
-      "ruleCount": 90,
+      "ruleCount": 91,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
@@ -664,9 +673,10 @@
     {
       "id": "NJ",
       "geoLevel": "state",
-      "ruleCount": 117,
+      "ruleCount": 118,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
@@ -684,9 +694,10 @@
     {
       "id": "NM",
       "geoLevel": "state",
-      "ruleCount": 103,
+      "ruleCount": 104,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -723,9 +734,10 @@
     {
       "id": "NY",
       "geoLevel": "state",
-      "ruleCount": 163,
+      "ruleCount": 164,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -790,9 +802,10 @@
     {
       "id": "OK",
       "geoLevel": "state",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
@@ -808,9 +821,10 @@
     {
       "id": "OR",
       "geoLevel": "state",
-      "ruleCount": 66,
+      "ruleCount": 67,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
@@ -880,9 +894,10 @@
     {
       "id": "PR",
       "geoLevel": "state",
-      "ruleCount": 24,
+      "ruleCount": 26,
       "programs": [
         "child-care-assistance-ccdf",
+        "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
@@ -986,7 +1001,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2607,
+      "ruleCount": 2621,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -1076,9 +1091,10 @@
     {
       "id": "UT",
       "geoLevel": "state",
-      "ruleCount": 138,
+      "ruleCount": 139,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "cross-program-enrollment",
         "earned-income-tax-credit",
@@ -1123,7 +1139,7 @@
     {
       "id": "VI",
       "geoLevel": "state",
-      "ruleCount": 19,
+      "ruleCount": 20,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
@@ -1137,9 +1153,10 @@
     {
       "id": "VT",
       "geoLevel": "state",
-      "ruleCount": 58,
+      "ruleCount": 59,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
@@ -1155,7 +1172,7 @@
     {
       "id": "WA",
       "geoLevel": "state",
-      "ruleCount": 90,
+      "ruleCount": 91,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

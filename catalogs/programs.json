@@ -181,10 +181,26 @@
     },
     {
       "id": "child-tax-credit",
-      "ruleCount": 35,
+      "ruleCount": 52,
       "jurisdictions": [
+        "AZ",
         "CA",
-        "US"
+        "CO",
+        "GA",
+        "ID",
+        "IL",
+        "MA",
+        "MD",
+        "ME",
+        "MN",
+        "NJ",
+        "NM",
+        "NY",
+        "OK",
+        "OR",
+        "US",
+        "UT",
+        "VT"
       ]
     },
     {
@@ -196,7 +212,7 @@
     },
     {
       "id": "chip",
-      "ruleCount": 112,
+      "ruleCount": 114,
       "jurisdictions": [
         "AK",
         "AL",
@@ -330,7 +346,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 487,
+      "ruleCount": 489,
       "jurisdictions": [
         "CA",
         "CO",
@@ -359,6 +375,7 @@
         "OK",
         "OR",
         "PA",
+        "PR",
         "RI",
         "SC",
         "US",
@@ -668,7 +685,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 902,
+      "ruleCount": 912,
       "jurisdictions": [
         "AK",
         "AL",
@@ -753,7 +770,7 @@
     },
     {
       "id": "medicare-savings-programs",
-      "ruleCount": 8,
+      "ruleCount": 11,
       "jurisdictions": [
         "US"
       ]
@@ -893,14 +910,14 @@
     },
     {
       "id": "saver-s-credit",
-      "ruleCount": 2,
+      "ruleCount": 3,
       "jurisdictions": [
         "US"
       ]
     },
     {
       "id": "saver-s-credit-and-saver-s-match",
-      "ruleCount": 2,
+      "ruleCount": 3,
       "jurisdictions": [
         "US"
       ]
