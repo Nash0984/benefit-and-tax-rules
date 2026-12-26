@@ -1174,7 +1174,7 @@
     {
       "id": "WI",
       "geoLevel": "state",
-      "ruleCount": 65,
+      "ruleCount": 69,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
