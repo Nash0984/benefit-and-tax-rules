@@ -47,7 +47,7 @@
       "effective": {
         "from": "2026-10-01"
       },
-      "status": "active",
+      "status": "draft",
       "value": 64600,
       "legal_basis": [
         {
@@ -76,10 +76,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The amount changed to $646 on October 1, 2026."
+        "reason": "Set to draft, like snap.state.hcsua.me, until Maine adopts the rule."
       },
       "title": "Maine SNAP limited utility allowance, monthly",
-      "notes": "Workbook source file: seedStateSnapOptions.ts. The rule that sets this amount was still a proposal when read. It says the change takes effect October 1, 2026 and that USDA approved the allowances. Check that it was adopted."
+      "notes": "Workbook source file: seedStateSnapOptions.ts. The rule that sets this amount was still a proposal when read. It says the change takes effect October 1, 2026 and that USDA approved the allowances. Check that it was adopted. Draft: the amount is in proposed Rule #248P, posted September 30, 2026, and not adopted yet."
     }
   ],
   "origin": [
