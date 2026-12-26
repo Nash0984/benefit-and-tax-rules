@@ -1,0 +1,575 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.ar",
+  "title": "Individual income tax figures by tax year, Arkansas",
+  "description": "Holds, by tax year, what Arkansas's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "Arkansas, tax year 2025: rates of 0 to 3.9 percent; a standard deduction of $2,470 single, $4,940 joint, $2,470 head of household; a personal credit of $29 for a single filer; a credit of $29 for each dependent. Tax year 2026: rates of 0 to 3.7 percent; a standard deduction of $2,470 single, $4,940 joint, $2,470 head of household; a personal credit of $29 for a single filer; a credit of $29 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "Arkansas Department of Finance and Administration",
+  "jurisdiction": "AR",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 247000,
+          "married_filing_jointly": 494000,
+          "married_filing_separately": 247000,
+          "head_of_household": 247000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 2900,
+          "married_filing_jointly": 5800,
+          "married_filing_separately": 2900,
+          "head_of_household": 5800
+        },
+        "dependent_exemption_credit_cents": 2900,
+        "limits": [
+          "These brackets are for net taxable income of $94,700 or less. Above $94,700 the tax is 2 percent of the first part and 3.9 percent of the rest, less an adjustment that shrinks as income rises."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Ark. Code 26-51-201; DFA 2025 Indexed Tax Brackets",
+          "role": "sets",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_TaxBrackets.pdf",
+          "locator": "2025 Indexed Tax Brackets",
+          "quote": "$26,400 $94,700 3.90% $419.96",
+          "quote_sha256": "4bdab734e34c6dfb3d613319c44e333ea747cb3527089ebbd812d85575f4e432",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 AR1000F and AR1000NR Instructions",
+          "role": "implements",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_and_AR1000NR_Instructions.pdf",
+          "locator": "Line 27, Standard Deduction",
+          "quote": "1 Single $2,470",
+          "quote_sha256": "9eac2732c83e4fcba118a868aeb6ca20aa019e022b44011b1dbe1573fd50b9a5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 AR1000F, line 7A",
+          "role": "implements",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/2025_AR1000F_FullYearResidentIndividualIncomeTaxReturn.pdf",
+          "locator": "Personal tax credits",
+          "quote": "7A X $29 = 00",
+          "quote_sha256": "b38a9316969d23444ad74cc6ff6938cb8b093134fa78335aed29a9a79af925fa",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The published table takes the percent of all income less an adjustment; the brackets here give the same tax within a dollar. Heads of household and surviving spouses get one more $29 credit."
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 247000,
+          "married_filing_jointly": 494000,
+          "married_filing_separately": 247000,
+          "head_of_household": 247000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 2900,
+          "married_filing_jointly": 5800,
+          "married_filing_separately": 2900,
+          "head_of_household": 5800
+        },
+        "dependent_exemption_credit_cents": 2900,
+        "limits": [
+          "These brackets are for net taxable income of $94,700 or less. Above $94,700 the tax is 2 percent of the first part and 3.7 percent of the rest, less an adjustment that shrinks as income rises."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Ark. Code 26-51-201, as amended by Acts 1 and 2 of the 2026 First Extraordinary Session",
+          "role": "sets",
+          "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2FAssembly%2F2025%2F2026S1%2FFiscal+Impacts%2FSB1-DFA1.pdf",
+          "locator": "2026 and Following Tax Years, Standard Income Table",
+          "quote": "$11,200 to $15,999 3% $16,000 to $26,399 3.4% $26,400 to $94,700 3.7%",
+          "quote_sha256": "b9eabd5ebf315dcd3b813cb6ccf7b9b8f4766ab3b2d848b013fbad50fd01d809",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Fiscal Session Summary Book",
+          "role": "changes",
+          "url": "https://arkleg.state.ar.us/Home/FTPDocument?path=%2Fassembly%2F2025%2F2026F%2FDocuments%2F2026+Fiscal+Session+Summary+Book.pdf",
+          "locator": "Page 1",
+          "quote": "ACT 1 (HB1001) and ACT 2 (SB1) are identical acts that reduce the top individual income tax rate to three and seven-tenths percent (3.7%) for tax years beginning on or after January 1, 2026.",
+          "quote_sha256": "704420f0ef5e9a255ce55e37c996319a2e5e8649cde11852dce8422e7ee79c42",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Arkansas withholding formula, tax year 2026",
+          "role": "implements",
+          "url": "https://www.dfa.arkansas.gov/wp-content/uploads/whformula_2026.pdf",
+          "locator": "Steps 2 and 4",
+          "quote": "Subtract the Standard Deduction of $ 2,470 to arrive at Net Taxable Income.",
+          "quote_sha256": "0904fdd37d10cce45c98b48a782ee44962584ee8df6a3f15c4b7b035d32e0b8a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "The 2026 withholding formula was printed before the May 2026 acts and still shows 3.9 percent; the acts set 3.7 percent for the whole of 2026. The $2,470 standard deduction and $29 credit are the ones it uses for 2026."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Arkansas individual income tax figures for tax year 2025",
+      "on": "2025-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 247000,
+          "married_filing_jointly": 494000,
+          "married_filing_separately": 247000,
+          "head_of_household": 247000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 2900,
+          "married_filing_jointly": 5800,
+          "married_filing_separately": 2900,
+          "head_of_household": 5800
+        },
+        "dependent_exemption_credit_cents": 2900,
+        "limits": [
+          "These brackets are for net taxable income of $94,700 or less. Above $94,700 the tax is 2 percent of the first part and 3.9 percent of the rest, less an adjustment that shrinks as income rises."
+        ]
+      }
+    },
+    {
+      "name": "Arkansas individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ],
+          "married_filing_jointly": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 559900,
+              "rate": 0
+            },
+            {
+              "upTo": 1119900,
+              "rate": 2
+            },
+            {
+              "upTo": 1599900,
+              "rate": 3
+            },
+            {
+              "upTo": 2639900,
+              "rate": 3.4
+            },
+            {
+              "upTo": null,
+              "rate": 3.7
+            }
+          ]
+        },
+        "standard_deduction_basis": "own",
+        "standard_deduction_cents": {
+          "single": 247000,
+          "married_filing_jointly": 494000,
+          "married_filing_separately": 247000,
+          "head_of_household": 247000
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": null,
+        "personal_exemption_credit_cents": {
+          "single": 2900,
+          "married_filing_jointly": 5800,
+          "married_filing_separately": 2900,
+          "head_of_household": 5800
+        },
+        "dependent_exemption_credit_cents": 2900,
+        "limits": [
+          "These brackets are for net taxable income of $94,700 or less. Above $94,700 the tax is 2 percent of the first part and 3.7 percent of the rest, less an adjustment that shrinks as income rises."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "arkleg.state.ar.us",
+      "path": "Ark. Code 26-51-201, as amended by Acts 1 and 2 of the 2026 First Extraordinary Session",
+      "locator": "2026 and Following Tax Years, Standard Income Table"
+    }
+  ]
+}

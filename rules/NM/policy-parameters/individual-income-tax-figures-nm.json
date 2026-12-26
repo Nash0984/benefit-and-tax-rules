@@ -1,0 +1,282 @@
+{
+  "format": "rule-record/1",
+  "id": "individual-income-tax.figures.nm",
+  "title": "Individual income tax figures by tax year, New Mexico",
+  "description": "Holds, by tax year, what New Mexico's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
+  "statement": "New Mexico, tax years from 2025: rates of 1.5 to 5.9 percent; the federal standard deduction; $4,000 for each dependent.",
+  "program": "policy-parameters",
+  "agency": "New Mexico Taxation and Revenue Department",
+  "jurisdiction": "NM",
+  "kind": "parameter",
+  "entity": "tax_unit",
+  "unit": "json",
+  "period": "year",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01"
+      },
+      "status": "active",
+      "value": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.nm"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 800000,
+              "rate": 1.5
+            },
+            {
+              "upTo": 2500000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": 31500000,
+              "rate": 4.9
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 400000,
+              "rate": 1.5
+            },
+            {
+              "upTo": 1250000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 2500000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": 15750000,
+              "rate": 4.9
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 800000,
+              "rate": 1.5
+            },
+            {
+              "upTo": 2500000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": 31500000,
+              "rate": 4.9
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 400000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $4,000 is only for joint filers and heads of household, and only for each dependent after the first."
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "NMSA 1978, 7-2-7",
+          "role": "sets",
+          "url": "https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf",
+          "locator": "Subsections A and C",
+          "quote": "The tax imposed by Section 7-2-3 NMSA 1978 shall be at the following rates for any taxable year beginning on or after January 1, 2025:",
+          "quote_sha256": "4f88f0e6c7dc8f31ae39d915421eafb1aaa459306e1269adeca3d706b8cf8385",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NMSA 1978, 7-2-39; 2025 PIT-1 instructions",
+          "role": "implements",
+          "url": "https://realfile.tax.newmexico.gov/2025pit-1-ins.pdf",
+          "locator": "Line 13",
+          "quote": "files a return as a head of household or married filing jointly may claim a deduction from net income in an amount of $4000 for certain dependents.",
+          "quote_sha256": "eaadc8a2fe4eddcdd07940a06cb5268a6e5da244cf04480a6566892f1a09e350",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+      },
+      "notes": "New Mexico takes the same standard or itemized deduction as the federal return. The exemption of up to $2,500 a person for low and middle incomes is left out."
+    }
+  ],
+  "tests": [
+    {
+      "name": "New Mexico individual income tax figures for tax year 2026",
+      "on": "2026-06-15",
+      "facts": {},
+      "expect": {
+        "individual_income_tax": true,
+        "brackets": {
+          "single": {
+            "rule": "state.income-tax.brackets.nm"
+          },
+          "married_filing_jointly": [
+            {
+              "upTo": 800000,
+              "rate": 1.5
+            },
+            {
+              "upTo": 2500000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": 31500000,
+              "rate": 4.9
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "married_filing_separately": [
+            {
+              "upTo": 400000,
+              "rate": 1.5
+            },
+            {
+              "upTo": 1250000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 2500000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": 15750000,
+              "rate": 4.9
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ],
+          "head_of_household": [
+            {
+              "upTo": 800000,
+              "rate": 1.5
+            },
+            {
+              "upTo": 2500000,
+              "rate": 3.2
+            },
+            {
+              "upTo": 5000000,
+              "rate": 4.3
+            },
+            {
+              "upTo": 10000000,
+              "rate": 4.7
+            },
+            {
+              "upTo": 31500000,
+              "rate": 4.9
+            },
+            {
+              "upTo": null,
+              "rate": 5.9
+            }
+          ]
+        },
+        "standard_deduction_basis": "federal",
+        "standard_deduction_cents": {
+          "single": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "married_filing_jointly": {
+            "rule": "register.fed-standard-deduction-cents.mfj.us"
+          },
+          "married_filing_separately": {
+            "rule": "register.fed-standard-deduction-cents.single.us"
+          },
+          "head_of_household": {
+            "rule": "register.fed-standard-deduction-cents.hoh.us"
+          }
+        },
+        "personal_exemption_cents": null,
+        "dependent_exemption_cents": 400000,
+        "personal_exemption_credit_cents": null,
+        "dependent_exemption_credit_cents": null,
+        "limits": [
+          "The $4,000 is only for joint filers and heads of household, and only for each dependent after the first."
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "realfile.tax.newmexico.gov",
+      "path": "NMSA 1978, 7-2-7",
+      "locator": "Subsections A and C"
+    }
+  ]
+}
