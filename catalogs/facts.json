@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1651,
+  "count": 1650,
   "facts": [
     {
       "id": "a_allot",
@@ -10937,14 +10937,6 @@
       "unit": "cents",
       "programs": [
         "tax-credits"
-      ],
-      "ruleCount": 1
-    },
-    {
-      "id": "tax_year_last_day",
-      "unit": "date",
-      "programs": [
-        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },

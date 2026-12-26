@@ -6,44 +6,19 @@
   "program": "eitc-ctc-aotc-adoption-credit",
   "agency": "Internal Revenue Service",
   "jurisdiction": "US",
-  "kind": "computation",
+  "kind": "parameter",
   "entity": "tax_unit",
-  "unit": "date",
+  "unit": "json",
   "period": "none",
-  "inputs": [
-    {
-      "fact": "tax_year_last_day",
-      "unit": "date"
-    }
-  ],
   "versions": [
     {
       "effective": {
         "from": "2017-01-01"
       },
       "status": "active",
-      "logic": {
-        "expr": {
-          "op": "addDays",
-          "args": [
-            {
-              "op": "addMonths",
-              "args": [
-                {
-                  "op": "addDays",
-                  "args": [
-                    {
-                      "fact": "tax_year_last_day"
-                    },
-                    1
-                  ]
-                },
-                1
-              ]
-            },
-            14
-          ]
-        }
+      "value": {
+        "month_after_tax_year_closes": 2,
+        "day_of_month": 15
       },
       "legal_basis": [
         {
@@ -80,34 +55,19 @@
         "at": "2026-12-26",
         "reason": "First version. The shared rules held no rule for the refund hold (checked December 26, 2026)."
       },
-      "notes": "Give the last day of the tax year, December 31 for nearly everyone. The law bars payment before this day and does not promise payment on it: the money usually reaches a bank account later, and a weekend or holiday can add days. It applies only when federal.refund-hold.applies is true. A tax year that ends on a day other than the last of a month is not covered by this formula.",
-      "title": "Refund hold for the earned income credit and the additional child tax credit: earliest refund date"
+      "title": "Refund hold for the earned income credit and the additional child tax credit: earliest refund date",
+      "notes": "The month counts from the close of the tax year, so a calendar year that closes December 31, 2026 gives February 15, 2027. The law bars payment before this day and does not promise payment on it: the money usually reaches a bank account later, and a weekend or holiday can add days. It applies only when federal.refund-hold.applies is true."
     }
   ],
   "tests": [
     {
-      "name": "calendar year 2026",
+      "name": "refunds for tax year 2026",
       "on": "2027-01-20",
-      "facts": {
-        "tax_year_last_day": "2026-12-31"
-      },
-      "expect": "2027-02-15"
-    },
-    {
-      "name": "calendar year 2016, the first held",
-      "on": "2017-01-20",
-      "facts": {
-        "tax_year_last_day": "2016-12-31"
-      },
-      "expect": "2017-02-15"
-    },
-    {
-      "name": "fiscal year that ends June 30, 2026",
-      "on": "2026-07-15",
-      "facts": {
-        "tax_year_last_day": "2026-06-30"
-      },
-      "expect": "2026-08-15"
+      "facts": {},
+      "expect": {
+        "month_after_tax_year_closes": 2,
+        "day_of_month": 15
+      }
     }
   ],
   "origin": [
