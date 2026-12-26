@@ -41,7 +41,49 @@
         "reason": "The stored $373 is right, but USDA's table ends it on September 30, 2026. No official amount from October 1, 2026 was found. The Missouri Medicaid manual gives the new heating and telephone amounts but not this one."
       },
       "title": "Missouri SNAP limited utility allowance, monthly",
-      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026. No later amount was found in an official source on 2026-12-25, so this rule has no answer from 2026-10-01."
+      "notes": "Workbook source file: seedStateSnapOptions.ts. USDA lists this amount for October 1, 2025 through September 30, 2026."
+    },
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": 38600,
+      "legal_basis": [
+        {
+          "citation": "Missouri DSS, Family Support Division Policy Manual 18.2, SNAP Utility Standards, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://my.mo.gov/cms_fsd?id=fsd_policy_manual&sysparm_article=KB0010474",
+          "quote": "SNAP Utility Standards * SUA $527 * NHCS $386 * LUA $168 * Telephone $84",
+          "quote_sha256": "0f1ca00cb3c7a7d16a77d647a486de5580781ae1c70ea832cd88c29742ceaea4",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The amount from October 1, 2026 was missing."
+      },
+      "title": "Missouri SNAP limited utility allowance, monthly",
+      "notes": "Missouri calls this its non-heating and cooling standard (NHCS). Its own LUA, $168, is for one utility alone."
+    }
+  ],
+  "tests": [
+    {
+      "name": "October 2026 amount",
+      "on": "2026-12-26",
+      "facts": {},
+      "expect": 38600
+    },
+    {
+      "name": "October 2025 amount",
+      "on": "2026-03-01",
+      "facts": {},
+      "expect": 37300
     }
   ],
   "origin": [
