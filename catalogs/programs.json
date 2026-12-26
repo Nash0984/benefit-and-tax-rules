@@ -69,8 +69,10 @@
     },
     {
       "id": "basic-health-program",
-      "ruleCount": 2,
+      "ruleCount": 4,
       "jurisdictions": [
+        "DC",
+        "OR",
         "US"
       ]
     },
@@ -118,7 +120,7 @@
     },
     {
       "id": "child-care-assistance-ccdf",
-      "ruleCount": 263,
+      "ruleCount": 264,
       "jurisdictions": [
         "AK",
         "AL",
@@ -355,7 +357,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 489,
+      "ruleCount": 490,
       "jurisdictions": [
         "CA",
         "CO",
@@ -698,7 +700,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 912,
+      "ruleCount": 916,
       "jurisdictions": [
         "AK",
         "AL",
@@ -833,7 +835,7 @@
     },
     {
       "id": "philadelphia-basic-systems-repair-program",
-      "ruleCount": 15,
+      "ruleCount": 16,
       "jurisdictions": [
         "PHL"
       ]
@@ -868,7 +870,7 @@
     },
     {
       "id": "philadelphia-property-tax-freeze",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "PHL"
       ]
@@ -882,7 +884,7 @@
     },
     {
       "id": "philadelphia-utility-emergency-services-fund",
-      "ruleCount": 4,
+      "ruleCount": 5,
       "jurisdictions": [
         "PHL"
       ]
@@ -896,7 +898,7 @@
     },
     {
       "id": "policy-parameters",
-      "ruleCount": 228,
+      "ruleCount": 272,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1046,7 +1048,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2634,
+      "ruleCount": 2680,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1260,7 +1262,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 977,
+      "ruleCount": 993,
       "jurisdictions": [
         "AK",
         "AL",

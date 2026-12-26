@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1613,
+  "count": 1640,
   "facts": [
     {
       "id": "a_allot",
@@ -240,7 +240,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 119
+      "ruleCount": 125
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -342,6 +342,14 @@
     },
     {
       "id": "all_reliable_data_checked",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "american_indian_born_in_canada_or_member_of_a_federally_recognized_tribe",
       "unit": "bool",
       "programs": [
         "medicaid"
@@ -466,6 +474,14 @@
       "ruleCount": 1
     },
     {
+      "id": "asks_only_for_emergency_medicaid",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "assessed_value_cents",
       "unit": "cents",
       "programs": [
@@ -570,6 +586,14 @@
       "ruleCount": 3
     },
     {
+      "id": "born_to_a_mother_in_the_medi_cal_access_program",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "bridges_income_match",
       "unit": "bool",
       "programs": [
@@ -646,6 +670,14 @@
       "unit": "months",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "can_get_a_social_security_number_only_for_a_non_work_reason",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -1089,6 +1121,14 @@
       "ruleCount": 2
     },
     {
+      "id": "citizenship_or_immigration_status_is_verified",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "closed_before_due",
       "unit": "bool",
       "programs": [
@@ -1297,6 +1337,14 @@
       "ruleCount": 40
     },
     {
+      "id": "counts_as_a_child_under_the_jurisdiction_medicaid_plan",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "county_abawd_waived",
       "unit": "bool",
       "programs": [
@@ -1308,9 +1356,10 @@
       "id": "county_fips",
       "unit": "code",
       "programs": [
+        "chip",
         "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 2
+      "ruleCount": 4
     },
     {
       "id": "couple",
@@ -1494,6 +1543,14 @@
       "unit": "bool",
       "programs": [
         "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "deemed_newborn_before_first_birthday",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -1702,7 +1759,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 39
+      "ruleCount": 40
     },
     {
       "id": "earned_income_credit_claimed",
@@ -1954,6 +2011,22 @@
       "ruleCount": 1
     },
     {
+      "id": "every_member_gets_federal_snap",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "every_member_is_elderly_or_disabled",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "exParteRenewalApproved",
       "unit": "bool",
       "programs": [
@@ -1966,6 +2039,14 @@
       "unit": "bool",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "exempt_from_the_citizenship_document_rule",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -2090,6 +2171,14 @@
       "ruleCount": 1
     },
     {
+      "id": "federal_adjusted_gross_income",
+      "unit": "cents",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "federal_benefit_rate",
       "unit": "cents",
       "programs": [
@@ -2139,6 +2228,14 @@
         "wic"
       ],
       "ruleCount": 382
+    },
+    {
+      "id": "federal_snap_benefit_is_at_or_under_the_federal_minimum",
+      "unit": "bool",
+      "programs": [
+        "snap"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "federally_funded",
@@ -2240,6 +2337,14 @@
       "unit": "months",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "five_year_wait_is_over",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -3072,7 +3177,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 5
+      "ruleCount": 6
     },
     {
       "id": "hh_has_elderly_or_disabled",
@@ -3321,7 +3426,7 @@
         "unemployment-insurance",
         "wic"
       ],
-      "ruleCount": 51
+      "ruleCount": 53
     },
     {
       "id": "impairment_duration",
@@ -3384,6 +3489,14 @@
       "unit": "cents",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "in_the_reasonable_opportunity_period",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -3999,7 +4112,7 @@
         "summer-ebt",
         "tanf"
       ],
-      "ruleCount": 38
+      "ruleCount": 39
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -4082,6 +4195,14 @@
       "ruleCount": 1
     },
     {
+      "id": "jurisdiction_covers_this_lawfully_residing_child_or_pregnant_person",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "jurisdiction_dropped_deprivation_requirement",
       "unit": "bool",
       "programs": [
@@ -4106,13 +4227,29 @@
       "ruleCount": 1
     },
     {
+      "id": "jurisdiction_work_quarters_rule_shuts_the_person_out",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "law_gives_this_humanitarian_parolee_refugee_benefits",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "lawful_permanent_resident",
       "unit": "bool",
       "programs": [
         "medicaid",
         "medicare"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "lawful_permanent_resident_for_entire_enrollment_period",
@@ -4144,7 +4281,7 @@
       "programs": [
         "medicaid"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "lawfully_present_for_purposes_of_performing_services",
@@ -6750,6 +6887,38 @@
       "ruleCount": 1
     },
     {
+      "id": "noncitizen_is_an_honorably_discharged_veteran_who_meets_the_minimum_service_rule",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "noncitizen_is_on_active_duty_other_than_for_training",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "noncitizen_is_the_spouse_or_unmarried_dependent_child_of_that_person",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "noncitizen_is_the_unremarried_surviving_spouse_of_that_person_under_38_usc_1304",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "noncompliance_notice_sent",
       "unit": "bool",
       "programs": [
@@ -6762,6 +6931,14 @@
       "unit": "bool",
       "programs": [
         "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "not_eligible_for_a_social_security_number",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -7322,6 +7499,14 @@
       "ruleCount": 1
     },
     {
+      "id": "pregnant_or_in_the_postpartum_coverage_period",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "preliminary_income",
       "unit": "cents",
       "programs": [
@@ -7652,9 +7837,10 @@
       "id": "receives_ssi",
       "unit": "bool",
       "programs": [
+        "medicaid",
         "tanf"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "receives_ssi_or_ssdi",
@@ -7734,6 +7920,14 @@
       "unit": "cents",
       "programs": [
         "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "refuses_a_social_security_number_for_well_established_religious_objections",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
       ],
       "ruleCount": 1
     },
@@ -8161,7 +8355,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "snap_ca_abawd_eligible",
@@ -9022,6 +9216,22 @@
         "ssi"
       ],
       "ruleCount": 5
+    },
+    {
+      "id": "social_security_number_furnished",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "social_security_number_pending_with_the_agency_helping",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "social_security_start_age_months",
@@ -10721,6 +10931,14 @@
       "ruleCount": 1
     },
     {
+      "id": "territory_covers_citizens_of_the_freely_associated_states",
+      "unit": "bool",
+      "programs": [
+        "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "timeLimitReached",
       "unit": "bool",
       "programs": [
@@ -10956,10 +11174,11 @@
         "eitc-ctc-aotc-adoption-credit",
         "hud-public-housing",
         "liheap",
+        "medicaid",
         "medicare",
         "title-iv-hea-student-aid"
       ],
-      "ruleCount": 6
+      "ruleCount": 8
     },
     {
       "id": "ut_fep_income_limit",

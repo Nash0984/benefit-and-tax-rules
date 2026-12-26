@@ -374,6 +374,27 @@ test('program decisions: every registered root has cited active versions and pas
   }
 });
 
+test('the overall Medicaid test asks for status and Social Security number facts instead of answering without them', () => {
+  const three = { medicaid_category_ok: true, medicaid_income_ok: true, medicaid_residency_ok: true };
+  const ask = (facts, on = '2026-12-26') => service.evaluateProgramDecision({ program: 'medicaid', jurisdiction: 'US', on, facts });
+  for (const on of ['2026-03-01', '2026-12-26']) {
+    const old = ask(three, on);
+    assert.equal(old.status, 'needs_facts');
+    assert.equal(old.result, null);
+    assert.ok(old.requiredFacts.includes('us_citizen_or_national'));
+    assert.ok(old.requiredFacts.includes('social_security_number_furnished'));
+  }
+  const citizen = { ...three, us_citizen_or_national: true, citizenship_or_immigration_status_is_verified: true };
+  const noNumber = ask(citizen);
+  assert.equal(noNumber.status, 'needs_facts');
+  assert.ok(!noNumber.requiredFacts.includes('immigration_status'), 'a citizen is not asked for an immigration status');
+  assert.deepEqual(ask({ ...citizen, social_security_number_furnished: true }).result.value, true);
+  const noncitizen = ask({ ...three, us_citizen_or_national: false, asks_only_for_emergency_medicaid: false, social_security_number_furnished: true });
+  assert.equal(noncitizen.status, 'needs_facts');
+  assert.ok(noncitizen.requiredFacts.includes('immigration_status'));
+  assert.deepEqual(ask({ ...three, medicaid_income_ok: false }).result.value, false);
+});
+
 test('CalFresh member ABAWD results honor the 80-hour and three-month boundaries', () => {
   const day = '2026-12-12';
   const memberFacts = {
