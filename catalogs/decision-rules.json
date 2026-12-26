@@ -374,7 +374,7 @@
       "jurisdiction": "US",
       "ruleId": "fr-us-medicaid-overall-eligible-gate",
       "limitations": [
-        "Federal gate only; category, income, and residency determinations must be supplied as facts, and state-specific rules are not evaluated."
+        "Federal gate only; category, income, and residency determinations must be supplied as facts, along with the facts for citizenship or immigration status and the Social Security number, and state-specific rules are not evaluated."
       ]
     },
     {
