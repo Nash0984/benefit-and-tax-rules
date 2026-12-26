@@ -621,7 +621,7 @@
     },
     {
       "id": "lifetime-learning-credit",
-      "ruleCount": 11,
+      "ruleCount": 12,
       "jurisdictions": [
         "US"
       ]
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "tax-credits",
-      "ruleCount": 12,
+      "ruleCount": 13,
       "jurisdictions": [
         "PA",
         "US"
