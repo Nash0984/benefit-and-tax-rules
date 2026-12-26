@@ -1,0 +1,108 @@
+{
+  "format": "rule-record/1",
+  "id": "unemployment-insurance.benefit-formula.oh",
+  "title": "Unemployment insurance benefit formula and wage tests, Ohio",
+  "statement": "Ohio pays half the average weekly wage each week, rounded down, at least $176 in 2026. A person needs 20 weeks of work at an average weekly wage of at least $352 in 2026. Weekly earnings up to one fifth of the weekly benefit are ignored. Dependents raise the maximum.",
+  "program": "unemployment-insurance",
+  "agency": "Ohio Department of Job and Family Services",
+  "jurisdiction": "OH",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-12-28",
+        "to": "2027-01-02"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_minimum_cents": 17600,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 704000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 20,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.4,
+        "employer_contribution_percent_maximum": 10.1,
+        "employer_contribution_percent_new_employer": null,
+        "average_weekly_wage_minimum_cents": 35200,
+        "weeks_worked_minimum": 20
+      },
+      "legal_basis": [
+        {
+          "citation": "Ohio Rev. Code 4141.30(B)(3)",
+          "role": "sets",
+          "url": "https://codes.ohio.gov/ohio-revised-code/section-4141.30",
+          "quote": "Computing the individual's weekly benefit amount to be fifty per cent of the individual's average weekly wage except, that the individual's weekly benefit amount shall not exceed the maximum amount shown for the individual's dependency class ... Effective Sunday of the calendar week in which January 1, 1988, occurs and on each similar day of each year thereafter, the current maximum weekly benefit amount for each dependency class shall be adjusted",
+          "quote_sha256": "b62f4c81ff9bfb7f91c0f0afc21c65e41dbd85dafd50036acc0d9f5a18fe52e8",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
+          "role": "sets",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
+          "quote": "OH | 20 weeks employment with wages averaging 27.5% of State AWW; wages in 2 qtrs | 1/2 claimant’s AWW + DA of $1 - $218 based on claimant’s AWW and number of dep | $176 | $624 - $842 | 1/5 WBA | 20 x WBA + 1 x WBA for each qualifying week in excess of 20 | 20-26 | 20 weeks or $1,500 in any qtr | $9,000 | ... | 0.40% 10.1%",
+          "quote_sha256": "5f90b4a04e6e08ceb1634fd1545d67c4eb74300cd91e200bf289e7d2e66f14a6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Ohio Unemployment Program Policy, Qualifying Week, Average Weekly Wage, and Weekly Benefit Amount (June 16, 2025)",
+          "role": "sets",
+          "url": "https://dam.assets.ohio.gov/image/upload/jfs.ohio.gov/EBS/Programs%20Rules%20and%20Resources/OUIO/Qualifying_Week_AWW_and_WBA_FINAL.pdf",
+          "quote": "the individual must have earned OR been paid remuneration at an average weekly wage of not less than 27.5 percent of the statewide average weekly wage.",
+          "quote_sha256": "4ad7a4b0926434ede4aa81d7243444ae1fb3b781b30bfe88be99a6ad472bb1c6",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Unemployment insurance benefit formula and wage tests, Ohio",
+      "notes": "The $352 average weekly wage is twice the $176 minimum benefit, because the benefit is half the average weekly wage, rounded down. $7,040 is 20 weeks at $352. The amounts reset on the Sunday of the week that has January 1 in it. The 2027 amounts were not found, so this version ends January 2, 2027. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_minimum_cents": 17600,
+        "weekly_benefit_minimum_with_dependents_cents": null,
+        "high_quarter_divisor": null,
+        "percent_of_average_weekly_wage": 50,
+        "base_period_wages_minimum_cents": 704000,
+        "high_quarter_wages_minimum_cents": null,
+        "base_period_to_high_quarter_percent": null,
+        "base_period_to_weekly_benefit_multiple": null,
+        "partial_earnings_disregard_percent": 20,
+        "partial_earnings_disregard_of": "weekly-benefit",
+        "partial_earnings_disregard_minimum_cents": null,
+        "employer_contribution_percent_minimum": 0.4,
+        "employer_contribution_percent_maximum": 10.1,
+        "employer_contribution_percent_new_employer": null,
+        "average_weekly_wage_minimum_cents": 35200,
+        "weeks_worked_minimum": 20
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/OH/unemployment-insurance/unemployment-insurance-benefit-formula-oh.json"
+    }
+  ]
+}

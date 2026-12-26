@@ -16,7 +16,7 @@
     {
       "effective": {
         "from": "2025-07-01",
-        "to": "2026-06-30"
+        "to": "2025-10-05"
       },
       "status": "active",
       "value": 50400,
@@ -27,23 +27,31 @@
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
           "quote": "July 2026 table, NY row: \"1/25 to 1/26 HQW $140 $869\" | July 2025 table: \"1/25 to 1/26 HQW $136 $504\"",
           "quote_sha256": "a5e77ce33e41ceff86d072362be18a486387d329704cdf4e2d18b93d7b5ef2bd"
+        },
+        {
+          "citation": "NYSDOL Claimant Handbook (January 2026)",
+          "role": "sets",
+          "url": "https://dol.ny.gov/system/files/documents/2026/01/ui-claimant-handbook_1-26.pdf",
+          "quote": "The maximum amount of benefits you can receive weekly in the state of New York increases from $504.00 per week to $869.00 per week on October 6, 2025.",
+          "quote_sha256": "ff2cab9fa5a8c734dc4847cdfcbc1804f355451ff851cc671e7685300609b982",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The figure changes on the dates in the official source, so the dates were corrected and the newer figure added."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $140. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $140. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     },
     {
       "effective": {
-        "from": "2026-07-01",
+        "from": "2025-10-06",
         "to": "2027-06-30"
       },
       "status": "active",
@@ -55,19 +63,41 @@
           "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
           "quote": "July 2026 table, NY row: \"1/25 to 1/26 HQW $140 $869\" | July 2025 table: \"1/25 to 1/26 HQW $136 $504\"",
           "quote_sha256": "a5e77ce33e41ceff86d072362be18a486387d329704cdf4e2d18b93d7b5ef2bd"
+        },
+        {
+          "citation": "NYSDOL Claimant Handbook (January 2026)",
+          "role": "sets",
+          "url": "https://dol.ny.gov/system/files/documents/2026/01/ui-claimant-handbook_1-26.pdf",
+          "quote": "The maximum amount of benefits you can receive weekly in the state of New York increases from $504.00 per week to $869.00 per week on October 6, 2025.",
+          "quote_sha256": "ff2cab9fa5a8c734dc4847cdfcbc1804f355451ff851cc671e7685300609b982",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The figure changes on the dates in the official source, so the dates were corrected and the newer figure added."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $140. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $140. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2025-07-01",
+      "on": "2025-07-01",
+      "facts": {},
+      "expect": 50400
+    },
+    {
+      "name": "From 2025-10-06",
+      "on": "2025-10-06",
+      "facts": {},
+      "expect": 86900
     }
   ],
   "origin": [

@@ -1,0 +1,108 @@
+{
+  "format": "rule-record/1",
+  "id": "paid-family-and-medical-leave.limits.me",
+  "title": "Paid family and medical leave limits, Maine",
+  "statement": "Maine replaces 90 percent of weekly wages up to half the average weekly wage and 66 percent above that, up to $1,250 a week from July 1, 2026. Leave lasts up to 12 weeks. A person needs 6 times the average weekly wage, $7,500, in the base period.",
+  "program": "paid-family-and-medical-leave",
+  "agency": "Maine Department of Labor, Paid Family and Medical Leave",
+  "jurisdiction": "ME",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-07-01",
+        "to": "2027-06-30"
+      },
+      "status": "active",
+      "value": {
+        "weekly_benefit_maximum_cents": 125000,
+        "weekly_benefit_minimum_cents": null,
+        "replacement_percent_lower_wages": 90,
+        "lower_wages_up_to_weekly_cents": 62500,
+        "replacement_percent_higher_wages": 66,
+        "weeks_family": 12,
+        "weeks_medical": 12,
+        "weeks_combined": 12,
+        "earnings_minimum_cents": 750000,
+        "contribution_percent_total": 1.0,
+        "contribution_percent_worker_maximum": 0.5,
+        "contribution_wage_limit": "social-security-wage-base"
+      },
+      "legal_basis": [
+        {
+          "citation": "Maine Paid Family and Medical Leave, Estimated PFML Premium and Benefit Amounts Based on Earnings (2026)",
+          "role": "sets",
+          "url": "https://www.maine.gov/paidleave/docs/2026/employees/pfmlpremiumbenefitchart.pdf",
+          "quote": "The weekly benefit amount is capped at the State Average Weekly Wage. The current average of $1,250.00 (rounded) is used above.",
+          "quote_sha256": "b18a7432d0f638b4f48094307189ee3781912997e3c8149c7c040bb37b5b428e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "26 M.R.S. 850-C(2), (3)",
+          "role": "sets",
+          "url": "https://legislature.maine.gov/statutes/26/title26sec850-C.html",
+          "quote": "The portion of the covered individual's average weekly wage that is equal to or less than 50% of the state average weekly wage must be replaced at a rate of 90% ... must be replaced at a rate of 66% up to the maximum weekly benefit. ... The maximum weekly benefit amount calculated under subsection 2 is the state average weekly wage.",
+          "quote_sha256": "7b92b99d3a482c8297038827ca68a8e1cc99e3715376d460807463fb64285b3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "12-702 C.M.R. ch. 1, sections IV(A)(2) and VIII(A)",
+          "role": "sets",
+          "url": "https://www.maine.gov/labor/docs/2024/rulemaking/12702%20Chapter1PFML%20FinalRule.pdf",
+          "quote": "Have earned wages paid in the State at least 6 times the state average weekly wage during the first 4 of the last 5 completed calendar quarters immediately preceding the first day of an individual’s benefit year. For the purposes of these calculations, the state average weekly wage is that which was published effective on the July 1 immediately preceding the date of application for benefits or of the start of the leave, whichever is earlier.",
+          "quote_sha256": "501f248688480c3189ee2d9664b65837f919b302549b4f3e65e3dbcf0a36562e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maine PFML Frequently Asked Questions for Employers (July 2026)",
+          "role": "sets",
+          "url": "https://www.maine.gov/paidleave/docs/2026/employers/faq/employerFAQenglish.pdf",
+          "quote": "For calendar years 2025-2027, the joint contribution rate for employers and employees is set at either 0.5 or 1 percent of wages based on the size of the employer. No more than 0.5 percent can come from the employee. ... An employee can take up to 12 weeks of paid leave during their benefit year for qualifying reasons.",
+          "quote_sha256": "3904dd0ec4c5bff7139ccd814aa4231a8c0de55f954c629bd08a62222da18ba1",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Paid family and medical leave limits, Maine",
+      "notes": "6 x $1,250 = $7,500. An employer with fewer than 15 workers owes 0.5 percent, all of which may come from the worker. Benefits began May 1, 2026. The maximum for May and June 2026 was a lower figure that is not stored. The first 7 days of medical leave are not paid. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "weekly_benefit_maximum_cents": 125000,
+        "weekly_benefit_minimum_cents": null,
+        "replacement_percent_lower_wages": 90,
+        "lower_wages_up_to_weekly_cents": 62500,
+        "replacement_percent_higher_wages": 66,
+        "weeks_family": 12,
+        "weeks_medical": 12,
+        "weeks_combined": 12,
+        "earnings_minimum_cents": 750000,
+        "contribution_percent_total": 1.0,
+        "contribution_percent_worker_maximum": 0.5,
+        "contribution_wage_limit": "social-security-wage-base"
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/ME/paid-family-and-medical-leave/paid-family-and-medical-leave-limits-me.json"
+    }
+  ]
+}
