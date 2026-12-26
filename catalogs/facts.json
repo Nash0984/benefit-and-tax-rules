@@ -10519,7 +10519,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 7
+      "ruleCount": 8
     },
     {
       "id": "tanf_nh_categorical_eligible",
@@ -10752,7 +10752,7 @@
       "programs": [
         "tanf"
       ],
-      "ruleCount": 11
+      "ruleCount": 10
     },
     {
       "id": "tanf_state_participation_rate_met",

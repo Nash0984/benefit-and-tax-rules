@@ -18,7 +18,7 @@
       "unit": "cents"
     },
     {
-      "fact": "tanf_standard_of_need",
+      "fact": "tanf_need_standard",
       "unit": "cents"
     }
   ],
@@ -36,7 +36,7 @@
               "fact": "countable_income"
             },
             {
-              "fact": "tanf_standard_of_need"
+              "fact": "tanf_need_standard"
             }
           ]
         }
@@ -120,7 +120,7 @@
       "on": "2026-12-26",
       "facts": {
         "countable_income": 42800,
-        "tanf_standard_of_need": 42900
+        "tanf_need_standard": 42900
       },
       "expect": true
     },
@@ -129,7 +129,7 @@
       "on": "2026-12-26",
       "facts": {
         "countable_income": 42900,
-        "tanf_standard_of_need": 42900
+        "tanf_need_standard": 42900
       },
       "expect": false
     },
@@ -138,7 +138,7 @@
       "on": "2026-12-26",
       "facts": {
         "countable_income": 51000,
-        "tanf_standard_of_need": 42900
+        "tanf_need_standard": 42900
       },
       "expect": false
     },
@@ -147,7 +147,7 @@
       "on": "2026-12-26",
       "facts": {
         "countable_income": 28400,
-        "tanf_standard_of_need": 40300
+        "tanf_need_standard": 40300
       },
       "expect": true
     }
