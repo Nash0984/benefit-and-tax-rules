@@ -378,7 +378,7 @@
     },
     {
       "id": "eitc-ctc-aotc-adoption-credit",
-      "ruleCount": 1,
+      "ruleCount": 6,
       "jurisdictions": [
         "US"
       ]
@@ -1040,7 +1040,7 @@
     },
     {
       "id": "ssi",
-      "ruleCount": 113,
+      "ruleCount": 114,
       "jurisdictions": [
         "AL",
         "AR",
@@ -1157,7 +1157,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 873,
+      "ruleCount": 923,
       "jurisdictions": [
         "AK",
         "AL",

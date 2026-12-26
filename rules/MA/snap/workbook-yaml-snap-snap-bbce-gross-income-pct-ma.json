@@ -37,13 +37,6 @@
           "quote": "|Massachusetts |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "2419283372f56d6324f924b1e12c202689eb47a2d5b9f717124686e925a2469f",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "106 C.M.R. 364.400; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Massachusetts | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "0d36e144f0f2ea5fa2369131461a0c9b79d72c86dac237322ff9fbfd9bbd30b9"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on January 4, 2016. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: Massachusetts SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Before this, adults aged 19 to 59 living without children had 130 percent; families and older or disabled households had 200 percent from June 9, 2008."
+      "notes": "Source publication: Massachusetts SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Before this, adults aged 19 to 59 living without children had 130 percent; families and older or disabled households had 200 percent from June 9, 2008. The words come from the USDA chart. The imported record cited 106 C.M.R. 364.400; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

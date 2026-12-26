@@ -22,7 +22,7 @@
       "value": "Maryland 200% FPL | Utah 130% FPL (no BBCE) | Indiana 130% FPL (BBCE, same as federal) | Michigan 200% FPL",
       "legal_basis": [
         {
-          "citation": "7 CFR 273.2(j)(2) + respective state admin codes",
+          "citation": "USDA FNS, Broad-Based Categorical Eligibility, States chart",
           "role": "sets",
           "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
           "quote": "Maryland | All households are eligible (referral to services on application) | No limit on assets | 200%",
@@ -36,10 +36,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "One text value holds the limits of four jurisdictions, each with its own start date, and the Indiana part ended on June 30, 2026. The true rules are workbook.state-snap-options.bbce-gross-income-limit-pct for md, ut, in and mi."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP gross income BBCE threshold by state (4-state sample)",
-      "notes": "Confirms MD's 200% FPL BBCE threshold already in register Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline) - UNDATED. Source document: POLICY_CODEX.md v9.0.0 (Drive). Retired 2026-12-25: One text value holds the limits of four jurisdictions, each with its own start date, and the Indiana part ended on June 30, 2026. The true rules are workbook.state-snap-options.bbce-gross-income-limit-pct for md, ut, in and mi."
+      "notes": "Confirms MD's 200% FPL BBCE threshold already in register Kind of fact in the source: state_option_override (state's exercise of federal-granted discretion, modifies baseline) - UNDATED. Source document: POLICY_CODEX.md v9.0.0 (Drive). Retired 2026-12-25: One text value holds the limits of four jurisdictions, each with its own start date, and the Indiana part ended on June 30, 2026. The true rules are workbook.state-snap-options.bbce-gross-income-limit-pct for md, ut, in and mi. The words come from the USDA chart. The imported record cited 7 CFR 273.2(j)(2) + respective state admin codes for them."
     }
   ],
   "origin": [

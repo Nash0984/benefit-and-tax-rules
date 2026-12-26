@@ -88,13 +88,6 @@
           "quote": "|Vermont |All households are eligible (notice with language on website for services) |No limit on assets |185% |",
           "quote_sha256": "4805026864ee20b71ba9989d002b76f25459bdc6b8ee3931c3f5d40b4b1f4fdc",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "3 V.S.A. Sec. 3091; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "| Vermont | All households are eligible (notice with language on website for services) | No limit on assets | 185% |",
-          "quote_sha256": "8476b3a330a677c9d22f2a94ac7bd13d906f9369b203def52e392ecaa5fd9662"
         }
       ],
       "evidence": {
@@ -104,10 +97,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on January 1, 2009. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Vermont SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 185% FPL gross income limit, eliminating the asset test for qualifying households.",
-      "notes": "Vermont SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 185% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_vt_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). It has applied since this date."
+      "notes": "Vermont SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 185% FPL gross income limit, eliminating the asset test for qualifying households. Decides: snap_vt_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). It has applied since this date. The words come from the USDA chart. The imported record cited 3 V.S.A. Sec. 3091; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

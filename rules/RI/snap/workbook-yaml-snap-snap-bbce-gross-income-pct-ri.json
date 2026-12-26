@@ -37,13 +37,6 @@
           "quote": "|Rhode Island |All households are eligible (publication) |No limit on assets |185% |",
           "quote_sha256": "67ce0658fac40731b0c7920ddc1fff71ea78e4e746ee7c67b2b727ab52c2078e",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "R.I. Gen. Laws Sec. 40-5.1; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Rhode Island | All households are eligible (publication) | No limit on assets | 185%",
-          "quote_sha256": "7ea78c95ae082315159bf45a2c2fb4bd69c689938c2bac4cce668487ea6d3cf0"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on April 1, 2009. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: Rhode Island SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Households with an older or disabled member have 200 percent in the 2013 report."
+      "notes": "Source publication: Rhode Island SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Households with an older or disabled member have 200 percent in the 2013 report. The words come from the USDA chart. The imported record cited R.I. Gen. Laws Sec. 40-5.1; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

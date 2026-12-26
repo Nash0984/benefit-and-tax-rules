@@ -71,13 +71,6 @@
           "quote": "|Washington |All households are eligible (Info and Referral Services provided on approval letter) |No limit on assets |200% |",
           "quote_sha256": "45cdaa47255bb820591e8c2e7503c890e3c3a2f157d48f02e5fbf47977a8f966",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "WAC 388-408-0060; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Washington | All households are eligible (Info and Referral Services provided on approval letter) | No limit on assets | 200%",
-          "quote_sha256": "cd4962945a793ed56844da63ec493cd84d91736d0c210fa358ef15cb95756c99"
         }
       ],
       "evidence": {
@@ -87,10 +80,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2008. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Washington SNAP - BBCE Gross Income Test (200% FPL; WAC 388-408-0060)",
-      "notes": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level - higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Before this the limit was 130 percent."
+      "notes": "Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level - higher than the federal 130% FPL standard. BBCE eliminates the asset test for qualifying households (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Before this the limit was 130 percent. The words come from the USDA chart. The imported record cited WAC 388-408-0060; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

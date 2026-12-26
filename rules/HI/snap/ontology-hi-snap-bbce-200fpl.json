@@ -88,13 +88,6 @@
           "quote": "|Hawaii |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "bf7d832e12add7d51fb7c4724a8abc25deffb02945003f185baf76c3a5fa24f7",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HAR Sec. 17-671-4; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Hawaii | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "b9c497599aeda5605e9a2fa8c4a17317274c9d6a13eb9265f5a66467c8ca0426"
         }
       ],
       "evidence": {
@@ -104,10 +97,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Hawaii SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test. Hawaii FPL thresholds are higher than continental U.S. (48 U.S.C. Sec. 1469a",
-      "notes": "Hawaii SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test. Hawaii FPL thresholds are higher than continental U.S. (48 U.S.C. Sec. 1469a). Decides: snap_hi_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). It has applied since this date."
+      "notes": "Hawaii SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test. Hawaii FPL thresholds are higher than continental U.S. (48 U.S.C. Sec. 1469a). Decides: snap_hi_gross_income_eligible. Modality: obligation; domain: income. Workbook source file: stateRules.ts. Workbook evidence label: TIER-0 DIRECT (recovered from index.mjs sourcemap sourcesContent -- full server bundle, read 2026-09-10, batch 27). It has applied since this date. The words come from the USDA chart. The imported record cited HAR Sec. 17-671-4; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

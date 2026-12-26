@@ -37,13 +37,6 @@
           "quote": "|Hawaii |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "bf7d832e12add7d51fb7c4724a8abc25deffb02945003f185baf76c3a5fa24f7",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "HAR Sec. 17-670-4; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Hawaii | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "b9c497599aeda5605e9a2fa8c4a17317274c9d6a13eb9265f5a66467c8ca0426"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: Hawaii SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. It has applied since this date."
+      "notes": "Source publication: Hawaii SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. It has applied since this date. The words come from the USDA chart. The imported record cited HAR Sec. 17-670-4; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

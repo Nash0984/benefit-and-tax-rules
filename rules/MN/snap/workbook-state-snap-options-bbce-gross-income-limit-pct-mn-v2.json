@@ -46,13 +46,6 @@
           "quote": "|Minnesota |All households are eligible (domestic violence brochure) |No limit on assets |200% |",
           "quote_sha256": "015e1a058355987cf6a42b6f234f653b5cdef9bfed27df05b9ba0dd9e8a049b1",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Minn. Stat. Sec. 256D.09; Minn. R. 9500.3050",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Minnesota | All households are eligible (domestic violence brochure) | No limit on assets | 200%",
-          "quote_sha256": "891cc6da98f48575e351b23d73da11aa0c26b1480077dc417ede3cc7f148325f"
         }
       ],
       "evidence": {
@@ -62,10 +55,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on September 1, 2022. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "MN SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 165%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 165 percent. A USDA report gives October 2022; the Minnesota law says September 1, 2022."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 165%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 165 percent. A USDA report gives October 2022; the Minnesota law says September 1, 2022. The words come from the USDA chart. The imported record cited Minn. Stat. Sec. 256D.09; Minn. R. 9500.3050 for them."
     }
   ],
   "origin": [

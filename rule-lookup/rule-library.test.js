@@ -719,9 +719,9 @@ test('program decisions: state and multi-step roots expose missing facts and res
     'tanf.screen.income-under-limit.pa');
   for (const [program, jurisdiction, on] of [
     ['chip', 'AL', '2026-01-31'],
-    ['chip', 'AL', '2027-01-01'],
+    ['chip', 'AL', '2027-02-01'],
     ['liheap', 'AZ', '2027-07-01'],
-    ['earned-income-tax-credit', 'PA', '2027-01-01'],
+    ['earned-income-tax-credit', 'PA', '2025-12-31'],
     ['national-school-lunch-program', 'US', '2026-06-30'],
     ['summer-ebt', 'US', '2026-06-30'],
   ]) {

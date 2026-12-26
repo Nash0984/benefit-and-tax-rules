@@ -71,13 +71,6 @@
           "quote": "|New Jersey |All households are eligible (brochure) |No limit on assets |185% |",
           "quote_sha256": "3893ce29e6ec0f3ce8615e2e7be18587493f386e50aabaefb1498d2e8fa225d9",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "N.J.A.C. 10:87-3; N.J.S.A. 44:10-48; 7 CFR 273.10(e)(1)(i)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "New Jersey | All households are eligible (brochure) | No limit on assets | 185%",
-          "quote_sha256": "453844569d180e602a4116b358239be5466880d1d12299b1ffba4594f0a68da5"
         }
       ],
       "evidence": {
@@ -87,10 +80,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on April 1, 2010. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "New Jersey SNAP - Gross Income Test (185% FPL BBCE; N.J.A.C. 10:87-3)",
-      "notes": "New Jersey SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 185% of the Federal Poverty Level. NJ expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Workbook source file: nj.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). It has applied since this date."
+      "notes": "New Jersey SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 185% of the Federal Poverty Level. NJ expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 185 x federalPovertyLevel. Workbook source file: nj.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). It has applied since this date. The words come from the USDA chart. The imported record cited N.J.A.C. 10:87-3; N.J.S.A. 44:10-48; 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
   "origin": [

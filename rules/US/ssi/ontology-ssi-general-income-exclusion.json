@@ -81,10 +81,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The start date was borrowed from another table (October 1, 2025), so the rule gave no answer for earlier months. The law has used these monthly amounts since April 1982."
+        "reason": "The note now says what this rule leaves out."
       },
       "title": "The first $20 of any income received in a month, whether earned or unearned, is excluded from countable income for SSI purposes",
-      "notes": "Workbook source file: baseRules.ts. Starts April 1, 1982, when SSI began to count income month by month. The yearly amounts in the law ($240 and $780) go back to January 1, 1974 and are $20 and $65 a month."
+      "notes": "Workbook source file: baseRules.ts. Starts April 1, 1982, when SSI began to count income month by month. The yearly amounts in the law ($240 and $780) go back to January 1, 1974 and are $20 and $65 a month. This rule gives only the size of the $20 exclusion. For the whole sum, with the unused part of the $20 taken off earnings (20 CFR 416.1112(c)(4)), use ssi.countable-income-after-exclusions."
     }
   ],
   "tests": [

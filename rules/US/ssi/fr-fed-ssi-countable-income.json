@@ -73,6 +73,24 @@
           "url": "https://www.ssa.gov/OACT/ssir/SSI25/ssi2025.pdf",
           "quote": "If an individual's income or resources go above the limit, the person may not qualify for SSI assistance. The countable income limits for individuals and couples are equal to their respective Federal benefit rates (FBR) and generally increase annually according to changes in the cost of living.",
           "quote_sha256": "7da51235a57a7f92044bf6b3aea557a2a56787050616d012c9dfcd6b0abdfea3"
+        },
+        {
+          "citation": "20 CFR 416.1323(a)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "locator": "(a)",
+          "quote": "equals or exceeds the amount of benefits otherwise payable for such month",
+          "quote_sha256": "71fae3e53137f8e696ebd4f86e8c348830d6d0c734f03b5b12fb7a6075a83b6c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "20 CFR 416.1323(b)",
+          "role": "sets",
+          "url": "https://www.ecfr.gov/current/title-20/section-416.1323",
+          "locator": "(b)",
+          "quote": "with the first month in which a recipient's monthly countable income becomes less than the applicable Federal benefit rate",
+          "quote_sha256": "d9db0d1472bb3881ca1b11633b885b0adf0d7e98c90117c5e779b570ed0bd795",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -82,10 +100,30 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "SSI began January 1, 1974, and this rule has been in the law since then. The benefit rate itself changes each January and is read from a fact."
+        "reason": "Settled what happens at exactly the rate, from 20 CFR 416.1323. The test already said \"less than\"."
       },
       "title": "SSI Countable Income Test - Federal Benefit Rate",
-      "notes": "Supplemental Security Income: countable income must be less than the Federal Benefit Rate ($967/month for an individual, $1,450 for a couple - FY2025 rates effective January 2025 per SSA 2.5% COLA announcement, 20 CFR Sec. 416.410-416.414). Countable income = gross income minus applicable exclusions (first $20 general exclusion, $65 earned income exclusion, one-half of remaining earned income). 20 CFR 416.1100-416.1124 governs income counting. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10)."
+      "notes": "Supplemental Security Income: countable income must be less than the Federal Benefit Rate ($967/month for an individual, $1,450 for a couple - FY2025 rates effective January 2025 per SSA 2.5% COLA announcement, 20 CFR Sec. 416.410-416.414). Countable income = gross income minus applicable exclusions (first $20 general exclusion, $65 earned income exclusion, one-half of remaining earned income). 20 CFR 416.1100-416.1124 governs income counting. Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). A person whose countable income exactly equals the rate gets no payment: the statute says \"not more than\" the rate, but the benefit is then zero, and 20 CFR 416.1323 stops payments when countable income equals or exceeds it and restarts them when it is less."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Countable income exactly at the rate: no payment",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_monthly_income": 99400,
+        "federal_benefit_rate": 99400
+      },
+      "expect": false
+    },
+    {
+      "name": "One dollar under the rate: a payment is due",
+      "on": "2026-12-25",
+      "facts": {
+        "countable_monthly_income": 99300,
+        "federal_benefit_rate": 99400
+      },
+      "expect": true
     }
   ],
   "origin": [

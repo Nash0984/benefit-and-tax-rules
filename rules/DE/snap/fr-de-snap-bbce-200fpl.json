@@ -71,13 +71,6 @@
           "quote": "|Delaware |All households are eligible (application refers to pregnancy prevention hotline) |No limit on assets |200% |",
           "quote_sha256": "dd67bf4ac05235dfa3ffb10ed023b14cb138acfbd7dacb82dab15332db347afd",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "16 Del. Admin. Code Sec. 11003; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Delaware | All households are eligible (application refers to pregnancy prevention hotline) | No limit on assets | 200%",
-          "quote_sha256": "24e1598b6c45320cc080af1e01d4f2cfb3b137461cdc4186ee18e46735423274"
         }
       ],
       "evidence": {
@@ -87,10 +80,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on August 1, 2001. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Delaware SNAP - BBCE Gross Income Test (200% FPL; 16 Del. Admin. Code Sec. 11003)",
-      "notes": "Delaware SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). It has applied since this date."
+      "notes": "Delaware SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedGaWaCoNjDeMaNcTnAzZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). It has applied since this date. The words come from the USDA chart. The imported record cited 16 Del. Admin. Code Sec. 11003; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

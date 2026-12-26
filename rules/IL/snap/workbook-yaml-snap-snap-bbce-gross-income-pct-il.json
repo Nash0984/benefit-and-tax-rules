@@ -37,13 +37,6 @@
           "quote": "|Illinois |All households are eligible (guide to services brochure) |No limit on assets |165% |",
           "quote_sha256": "cb0a3f785f66cef45ff0f93187fc20362fbe2b22dc3fa6c48cfbf885d8e6c33e",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "305 ILCS 5/11-16.1; 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Illinois | All households are eligible (guide to services brochure) | No limit on assets | 165%",
-          "quote_sha256": "0c23b3c9ae15a6e29d119124474dc36f86f59769e2f935921ccb86dc1cec8114"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on January 1, 2016. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "SNAP snap_bbce_gross_income_pct",
-      "notes": "Source publication: Illinois SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Before this the limit was 130 percent. Households with an older, blind or disabled member have 200 percent."
+      "notes": "Source publication: Illinois SNAP BBCE state option - USDA FNS FY2026 (fns.usda.gov). Status in the source: approved. Before this the limit was 130 percent. Households with an older, blind or disabled member have 200 percent. The words come from the USDA chart. The imported record cited 305 ILCS 5/11-16.1; 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [
