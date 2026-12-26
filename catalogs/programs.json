@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 103,
+  "count": 104,
   "programs": [
     {
       "id": "aca-marketplace",
@@ -406,7 +406,7 @@
     },
     {
       "id": "eitc-ctc-aotc-adoption-credit",
-      "ruleCount": 6,
+      "ruleCount": 8,
       "jurisdictions": [
         "US"
       ]
@@ -700,7 +700,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 916,
+      "ruleCount": 956,
       "jurisdictions": [
         "AK",
         "AL",
@@ -831,6 +831,13 @@
       "ruleCount": 7,
       "jurisdictions": [
         "US"
+      ]
+    },
+    {
+      "id": "peco-matching-energy-assistance-fund",
+      "ruleCount": 5,
+      "jurisdictions": [
+        "PA"
       ]
     },
     {
@@ -1048,7 +1055,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2680,
+      "ruleCount": 2682,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1262,7 +1269,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 993,
+      "ruleCount": 996,
       "jurisdictions": [
         "AK",
         "AL",

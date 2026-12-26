@@ -195,3 +195,42 @@ test('a count may not rise, a fall must be saved, and saving never raises a limi
   });
   assert.throws(() => compareWithLimits(Object.fromEntries(Object.keys(NEEDS).map((name) => [name, []])), {}), /no whole number for activeVersionsWithoutExample/u);
 });
+
+const step = (state, on, extra = {}) => ({ state, on, citation: 'A v. B, 1:26-cv-1 (D. Mass.)', url: 'https://www.courtlistener.com/docket/1/a-v-b/', ...extra });
+const FINAL = step('final', '2026-11-12', { citation: '91 FR 72978', url: 'https://www.federalregister.gov/d/2026-23003' });
+/** The good rule with these steps on where its newest version's law stands, and other changes to that version. */
+const labelled = (steps, extra = {}) => {
+  const rule = goodRule();
+  Object.assign(rule.versions[1], { legal_status: { checked_on: '2026-12-26', steps } }, extra);
+  return { [HOME]: rule };
+};
+
+for (const [name, steps, extra] of [
+  ['a final rule in court', [FINAL, step('challenged', '2026-11-20')]],
+  ['a rule stopped for some, who are named', [FINAL, step('stopped', '2026-12-11', { covers: 'some', note: 'The States that sued.' })]],
+  ['a lifted order, after which the rule is final again', [FINAL, step('stopped', '2026-12-11', { covers: 'everyone' }), step('final', '2026-12-20', { note: 'The order was lifted.' })]],
+  ['a proposal in a status record', [step('proposed', '2026-10-23', { url: FINAL.url })], { value: { in_effect: false } }],
+]) {
+  test(`legal_status: ${name} passes`, () => {
+    const { status, stderr } = validate(labelled(steps, extra));
+    assert.equal(status, 0, stderr);
+  });
+}
+
+for (const [name, steps, extra, message] of [
+  ['a proposal that reads as law', [step('proposed', '2026-10-23')], {}, 'must hold a value with in_effect false'],
+  ['steps out of date order', [step('challenged', '2026-11-20'), FINAL], {}, 'not in date order'],
+  ['a step dated after the day it was checked', [step('final', '2026-12-27')], {}, 'dated after checked_on'],
+  ['an order that does not say whom it covers', [FINAL, step('stopped', '2026-12-11')], {}, 'must say whom it covers'],
+  ['an order for some that does not say who', [FINAL, step('stopped', '2026-12-11', { covers: 'some' })], {}, 'must say who in its note'],
+  ['a lawsuit that says whom it covers', [FINAL, step('challenged', '2026-11-20', { covers: 'everyone' })], {}, 'only a stopped legal_status step'],
+  ['a news page as the source', [step('final', '2026-11-12', { url: 'https://news.example.com/rule' })], {}, 'needs an official page'],
+  ['a state outside the list', [step('withdrawn', '2026-11-12')], {}, "'withdrawn' is not one of"],
+  ['no steps', [], {}, 'legal_status'],
+]) {
+  test(`legal_status: ${name} fails`, () => {
+    const { status, stderr } = validate(labelled(steps, extra));
+    assert.equal(status, 1);
+    assert.ok(stderr.includes(message), stderr);
+  });
+}

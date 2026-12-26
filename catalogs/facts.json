@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1640,
+  "count": 1650,
   "facts": [
     {
       "id": "a_allot",
@@ -183,6 +183,14 @@
       "unit": "cents",
       "programs": [
         "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "additional_child_tax_credit_is_allowed",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },
@@ -437,6 +445,14 @@
       "unit": "bool",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "applies_for_meaf_in_county_of_residence",
+      "unit": "bool",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
       ],
       "ruleCount": 1
     },
@@ -1467,6 +1483,14 @@
       "ruleCount": 1
     },
     {
+      "id": "customer_payment_toward_termination_notice",
+      "unit": "cents",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "daa_center_fns_authorized_retailer",
       "unit": "bool",
       "programs": [
@@ -1763,6 +1787,14 @@
     },
     {
       "id": "earned_income_credit_claimed",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "earned_income_credit_is_allowed",
       "unit": "bool",
       "programs": [
         "eitc-ctc-aotc-adoption-credit"
@@ -2220,6 +2252,7 @@
         "chip",
         "liheap",
         "medicaid",
+        "peco-matching-energy-assistance-fund",
         "philadelphia-splash-utility-assistance",
         "philadelphia-utility-emergency-services-fund",
         "snap",
@@ -2227,7 +2260,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 382
+      "ruleCount": 384
     },
     {
       "id": "federal_snap_benefit_is_at_or_under_the_federal_minimum",
@@ -2688,6 +2721,7 @@
         "chip",
         "liheap",
         "national-school-lunch-program",
+        "peco-matching-energy-assistance-fund",
         "philadelphia-splash-utility-assistance",
         "philadelphia-utility-emergency-services-fund",
         "snap",
@@ -2695,7 +2729,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 266
+      "ruleCount": 268
     },
     {
       "id": "group_has_highest_income_standard",
@@ -2924,6 +2958,14 @@
       "ruleCount": 3
     },
     {
+      "id": "has_payment_arrangement_under_2021_puc_order",
+      "unit": "bool",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "has_qualifying_activity",
       "unit": "bool",
       "programs": [
@@ -2932,12 +2974,21 @@
       "ruleCount": 1
     },
     {
+      "id": "has_received_meaf_grant",
+      "unit": "bool",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "has_shutoff_notice",
       "unit": "bool",
       "programs": [
+        "peco-matching-energy-assistance-fund",
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "has_student_exemption",
@@ -3426,7 +3477,7 @@
         "unemployment-insurance",
         "wic"
       ],
-      "ruleCount": 53
+      "ruleCount": 97
     },
     {
       "id": "impairment_duration",
@@ -6799,6 +6850,14 @@
       "ruleCount": 4
     },
     {
+      "id": "months_since_last_meaf_grant",
+      "unit": "months",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "months_since_last_uesf_grant",
       "unit": "months",
       "programs": [
@@ -7171,6 +7230,14 @@
       "ruleCount": 1
     },
     {
+      "id": "other_grants_toward_termination_notice",
+      "unit": "cents",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "other_nonrefundable_credits",
       "unit": "cents",
       "programs": [
@@ -7383,6 +7450,14 @@
       "unit": "bool",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "peco_agreed_to_other_meaf_terms",
+      "unit": "bool",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
       ],
       "ruleCount": 1
     },
@@ -11233,17 +11308,19 @@
       "id": "utility_provider",
       "unit": "code",
       "programs": [
+        "peco-matching-energy-assistance-fund",
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 3
+      "ruleCount": 4
     },
     {
       "id": "utility_service_terminated",
       "unit": "bool",
       "programs": [
+        "peco-matching-energy-assistance-fund",
         "philadelphia-utility-emergency-services-fund"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "utility_shutoff_pending",
@@ -11258,6 +11335,14 @@
       "unit": "bool",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "utility_termination_notice_amount",
+      "unit": "cents",
+      "programs": [
+        "peco-matching-energy-assistance-fund"
       ],
       "ruleCount": 1
     },
