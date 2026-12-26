@@ -1,6 +1,14 @@
 // Reads published releases from the published schema (rule-publishing/neon-schema.sql). `query(text, params)` runs
 // one parameterized statement and resolves to its rows: neon(url).query in the worker, pg's client.query (wrapped)
 // in the tests. Every statement is read-only and takes its values as parameters, never as SQL text.
+const CATALOG_KEYS = new Set([
+  'programs',
+  'jurisdictions',
+  'facts',
+  'decisionRules',
+  'jurisdictionHierarchy',
+  'jurisdictionSource',
+]);
 const RELEASE_COLUMNS = `commit, version, repository, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count`;
 const RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE = `${RELEASE_COLUMNS}, catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source`;
 const release = (row) => row && ({
@@ -45,8 +53,35 @@ export function publishedRulesInPostgres(query) {
     },
     async release(commit) { return release(await one(`SELECT ${RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE} FROM published.releases WHERE commit = $1`, [commit])); },
     async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
-    async catalogs(commit) { return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs); },
+    async catalogs(commit, keys = null) {
+      if (!Array.isArray(keys) || keys.length === 0) {
+        return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs);
+      }
+      const requested = [...new Set(keys)];
+      for (const key of requested) {
+        if (!CATALOG_KEYS.has(key)) throw new Error(`Unknown catalog section: ${key}`);
+      }
+      const row = await one(
+        `SELECT json_object_agg(k, r.catalogs::json -> k) AS section
+         FROM published.releases r
+         CROSS JOIN unnest($2::text[]) AS k
+         WHERE r.commit = $1`,
+        [commit, requested],
+      );
+      if (!row || row.section == null) return null;
+      return typeof row.section === 'string' ? JSON.parse(row.section) : row.section;
+    },
     async engine(commit) { return (await one('SELECT engine FROM published.releases WHERE commit = $1', [commit])).engine; },
+    async rule(commit, id) {
+      const row = await one(
+        `SELECT rr.rule_id AS id, rr.path, rec.sha256, rec.record AS text
+         FROM published.release_rules rr
+         JOIN published.rule_records rec ON rec.sha256 = rr.sha256
+         WHERE rr.release_commit = $1 AND rr.rule_id = $2`,
+        [commit, id],
+      );
+      return row ? { id: row.id, path: row.path, sha256: row.sha256, text: row.text } : null;
+    },
     async rulePath(commit, id) { return (await one('SELECT path FROM published.release_rules WHERE release_commit = $1 AND rule_id = $2', [commit, id]))?.path ?? null; },
     async manifest(commit) { return (await one('SELECT manifest FROM published.releases WHERE commit = $1', [commit])).manifest; },
     async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {

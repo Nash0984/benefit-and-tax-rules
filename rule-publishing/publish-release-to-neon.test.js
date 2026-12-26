@@ -296,6 +296,13 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
         const storedCatalogs = await postgresStore.catalogs(NEWER);
         const builtCatalogs = JSON.parse(newer.catalogs);
         assert.deepEqual(storedCatalogs, builtCatalogs, 'catalogs round-trip unchanged through Postgres');
+        assert.deepEqual(await postgresStore.catalogs(NEWER, ['programs']), { programs: builtCatalogs.programs });
+        assert.deepEqual(await postgresStore.catalogs(NEWER, ['jurisdictionHierarchy']), { jurisdictionHierarchy: builtCatalogs.jurisdictionHierarchy });
+        const expectedAllotment = newer.rules.find((r) => r.id === 'snap.allotment');
+        assert.deepEqual(await postgresStore.rule(NEWER, 'snap.allotment'), {
+          id: expectedAllotment.id, path: expectedAllotment.path, sha256: expectedAllotment.sha256, text: expectedAllotment.record,
+        });
+        assert.equal(await postgresStore.rule(NEWER, 'no.such.rule'), null);
         assert.equal(storedCatalogs.decisionRules.format, 'program-decisions/1');
         assert.ok(storedCatalogs.decisionRules.decisions.length > 0, 'published release includes decisionRules');
         const usJurisdiction = storedCatalogs.jurisdictions.jurisdictions.find((entry) => entry.id === 'US');
@@ -305,9 +312,10 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
         const fromMemory = createWorkerApi(publishedRulesInMemory([older, newer], {
           channels: { production: NEWER, staging: NEWER },
         }));
-        for (const path of ['/v1/facts', '/v1/jurisdictions', '/v1/decisions', `/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`,
+        for (const path of ['/v1/programs', '/v1/facts', '/v1/jurisdictions', '/v1/decisions', `/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`,
           '/v1/decisions/snap/Pennsylvania', '/v1/rules?program=snap&q=allotment&limit=7&offset=1', '/v1/rules?kind=parameter&jurisdiction=US&limit=200&offset=400', '/v1/rules?q=zzzz-none',
           '/v1/rules/snap.allotment?on=2026-12-12', '/v1/rules/snap.allotment/explain?on=2026-12-12', `/v1/releases/${OLDER}/manifest`,
+          `/v1/releases/${NEWER}/jurisdiction-changes?since=${OLDER}`,
           `/v1/releases/${NEWER}/pack?roots=snap.allotment,federal.eitc.credit-amount&prefixes=medicaid.magi-income-standards.`, `/v1/releases/${NEWER}/pack?roots=snap.exp.issue-days&view=full`]) {
           const [a, b] = await Promise.all([fromPostgres, fromMemory].map(async (api) => (await api.answer(new Request(`https://rules.example${path}`))).text()));
           assert.equal(a, b, path);

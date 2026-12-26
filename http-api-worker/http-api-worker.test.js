@@ -947,3 +947,121 @@ test('Z3 checks never call back into this Worker and stop at their time limit', 
   const checked = await slow.verifyRule({ id: TEST, facts: FACTS, on: '2026-12-11', release: built, origin: 'https://rules.example', calculatedValue: true });
   assert.deepEqual([checked.status, checked.reasonCode], ['timeout', 'SOLVER_TIMEOUT']);
 });
+
+test('Worker routes request only needed catalog sections, single rules without closure, and Social Security feeds only for rosters', async () => {
+  const base = publishedRulesInMemory([buildRelease({ commit: OLDER }), built]);
+  const calls = { catalogs: [], rule: [], rulePath: [], closure: [] };
+  const spyStore = {
+    ...base,
+    async catalogs(commit, keys) {
+      calls.catalogs.push(keys);
+      return base.catalogs(commit, keys);
+    },
+    async rule(commit, id) {
+      calls.rule.push(id);
+      return base.rule(commit, id);
+    },
+    async rulePath(commit, id) {
+      calls.rulePath.push(id);
+      return base.rulePath(commit, id);
+    },
+    async closure(commit, options) {
+      calls.closure.push(options);
+      return base.closure(commit, options);
+    },
+  };
+  const spyApi = createWorkerApi(spyStore);
+  const ask = (path, init) => spyApi.answer(new Request(`https://rules.example${path}`, init));
+  const post = (path, body) => ask(path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+
+  assert.equal((await ask('/v1/programs')).status, 200);
+  assert.equal((await ask('/v1/jurisdictions')).status, 200);
+  assert.equal((await ask('/v1/facts')).status, 200);
+  assert.equal((await ask('/v1/decisions')).status, 200);
+  assert.equal((await ask('/v1/decisions/child-care-assistance-ccdf/US')).status, 200);
+  assert.equal((await ask(`/v1/releases/${NEWER}/jurisdiction-changes?since=${OLDER}`)).status, 200);
+  assert.deepEqual(calls.catalogs, [
+    ['programs'],
+    ['jurisdictions'],
+    ['facts'],
+    ['programs', 'jurisdictions', 'decisionRules'],
+    ['programs', 'jurisdictions', 'decisionRules'],
+    ['jurisdictionHierarchy'],
+    ['jurisdictionHierarchy'],
+  ]);
+
+  await assert.rejects(base.catalogs(NEWER, ['notACatalog']), /Unknown catalog section/u);
+  const { publishedRulesInPostgres } = await import('./published-rules-in-postgres.js');
+  await assert.rejects(publishedRulesInPostgres(async () => { throw new Error('must not query'); }).catalogs(NEWER, ['notACatalog']), /Unknown catalog section/u);
+
+  const single = await ask(`/v1/rules/${CONST}?on=2026-12-12`);
+  assert.equal(single.status, 200);
+  assert.deepEqual(await single.json(), service.getRule({ id: CONST, on: '2026-12-12' }));
+  assert.equal((await ask('/v1/rules/no.such.rule')).status, 404);
+  assert.deepEqual(calls.rule, [CONST, 'no.such.rule']);
+  assert.deepEqual(calls.rulePath, []);
+  assert.deepEqual(calls.closure, []);
+
+  assert.equal((await ask(`/v1/rules/${CONST}/explain?on=2026-12-12`)).status, 200);
+  assert.equal((await post(`/v1/rules/${TEST}/trace`, { facts: FACTS, on: '2026-12-11' })).status, 200);
+  assert.equal((await post('/v1/rules/fr-al-snap-gross-income-130fpl/flip-point', { facts: { gross_monthly_income: 150000, federal_poverty_level: 150000 }, fact: 'gross_monthly_income', on: '2026-03-01' })).status, 200);
+  assert.equal((await post(`/v1/rules/${TEST}/evaluate`, { facts: FACTS, on: '2026-12-11' })).status, 200);
+  const { SOCIAL_SECURITY_FEED_RULE_IDS } = await import('../rule-engine/rule-book.js');
+  for (const call of calls.closure) {
+    assert.ok(SOCIAL_SECURITY_FEED_RULE_IDS.every((id) => !call.roots.includes(id)));
+  }
+
+  const roster = { members: [{ id: 'p1', age: 40, relationship: 'self', monthly_earned_income: 200000 }] };
+  const rosterRes = await post('/v1/roster/evaluate', {
+    on: '2026-12-11',
+    roster,
+    ruleIds: [TEST],
+    facts: FACTS,
+  });
+  assert.equal(rosterRes.status, 200);
+  const rosterCall = calls.closure.at(-1);
+  assert.ok(SOCIAL_SECURITY_FEED_RULE_IDS.every((id) => rosterCall.roots.includes(id)));
+});
+
+test('answerThroughCache reuses cached GET entries for HEAD requests and populates cache from HEAD misses', async () => {
+  const cache = fakeCache();
+  const work = [];
+  let getCalls = 0;
+  const answer = (request) => {
+    if (request.method === 'GET') getCalls += 1;
+    return api.answer(request);
+  };
+  const ask = async (method, path, headers = {}) => {
+    const response = await answerThroughCache(new Request(`https://rules.example${path}`, { method, headers }), { answer, cache, waitUntil: (promise) => work.push(promise) });
+    await Promise.all(work);
+    return response;
+  };
+
+  const path = `/v1/rules/${CONST}?on=2026-12-12`;
+  const firstHead = await ask('HEAD', path, { origin: SITE });
+  assert.equal(firstHead.status, 200);
+  assert.equal(await firstHead.text(), '');
+  assert.equal(firstHead.headers.get('access-control-allow-origin'), SITE);
+  const etag = firstHead.headers.get('etag');
+  assert.ok(etag);
+  assert.equal(getCalls, 1);
+
+  const cachedGet = await ask('GET', path);
+  assert.equal(cachedGet.status, 200);
+  assert.equal(cachedGet.headers.get('etag'), etag);
+  assert.equal((await cachedGet.json()).rule.id, CONST);
+  assert.equal(getCalls, 1, 'HEAD miss populated the GET cache with an intact body');
+
+  const cachedHead = await ask('HEAD', path, { origin: SITE });
+  assert.equal(cachedHead.status, 200);
+  assert.equal(await cachedHead.text(), '');
+  assert.equal(cachedHead.headers.get('etag'), etag);
+  assert.equal(cachedHead.headers.get('access-control-allow-origin'), SITE);
+  assert.equal(getCalls, 1);
+
+  const notMod = await ask('HEAD', path, { 'if-none-match': etag });
+  assert.equal(notMod.status, 304);
+  assert.equal(await notMod.text(), '');
+  assert.equal(getCalls, 1);
+});
+
