@@ -1,0 +1,130 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.wv",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, West Virginia",
+  "statement": "The income a family may have to start and to keep child care assistance in West Virginia, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,394 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "West Virginia Bureau for Family Assistance",
+  "jurisdiction": "WV",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2024-05-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 436700,
+          "3": 539400,
+          "4": 642200
+        },
+        "income_limit_step_per_person_monthly_cents": 102800,
+        "continuing_income_limit_monthly_cents_family_of_3": 539400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 12000,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 2.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 40,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 86100,
+        "center_full_time_payment_rate": {
+          "infant_cents": 3900,
+          "toddler_cents": 3700,
+          "per": "day",
+          "area": "statewide, center, tier I"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "West Virginia Bureau for Family Assistance, 2024 85% of Median Income",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6781/download",
+          "locator": "Family sizes 2, 3 and 4",
+          "quote": "2 $52,402 $4,367 ... 3 $64,732 $5,394 ... 4 $77,062 $6,422",
+          "quote_sha256": "4698f35cc26b311b95b39eacb4d04f6be4bb49fb8c6bc7ed40f3d0c547de9431",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Child Care Policy, Appendix A, Sliding Fee Scale for Child Day Care Services",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6826/download",
+          "locator": "Three person family",
+          "quote": "40% 0.00 $861 $0.00",
+          "quote_sha256": "2b92b6f99cef7fde5fa03ff425c3f29045969a485b71d326ab0ebb7c71b02c6e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia Child Care Policy, Appendix B, Child Care Rate Structure",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/6831/download?inline",
+          "locator": "Child care center, tier I",
+          "quote": "Child Care Center TierI $39 $37 $35 $32",
+          "quote_sha256": "67c96953343b2c99445b879df5276ac750aa4f9728c90b963cc859fc5dde5744",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "West Virginia CCDF Plan, FFY 2025 to 2027, Initial Plan (approved 2024-11-09)",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/39915/download?inline",
+          "locator": "Tables: copayments for a family of three",
+          "quote": "3_ 861.01 25.00 3.00 5394.00 120.00 2.00",
+          "quote_sha256": "84b6912f9693642e03e3c56986f64cf6c401ece159ea5971d192b74194ab1dae",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "No newer chart was on the agency page. The rate for a child of 0 to 24 months is given as the infant rate and the rate for 25 to 36 months as the toddler rate. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "West Virginia child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 436700,
+          "3": 539400,
+          "4": 642200
+        },
+        "income_limit_step_per_person_monthly_cents": 102800,
+        "continuing_income_limit_monthly_cents_family_of_3": 539400,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 12000,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 2.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 40,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 86100,
+        "center_full_time_payment_rate": {
+          "infant_cents": 3900,
+          "toddler_cents": 3700,
+          "per": "day",
+          "area": "statewide, center, tier I"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WV/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-wv.json"
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.co",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Colorado",
+  "statement": "The income a family may have to start and to keep child care assistance in Colorado, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $5,122.50 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Colorado Department of Early Childhood",
+  "jurisdiction": "CO",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-10-01"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 405750,
+          "3": 512250,
+          "4": 618750
+        },
+        "income_limit_step_per_person_monthly_cents": 106500,
+        "continuing_income_limit_monthly_cents_family_of_3": 863803,
+        "copayment_at_initial_limit_family_of_3": null,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": null,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": null
+      },
+      "legal_basis": [
+        {
+          "citation": "City and County of Denver, Denver CCAP income requirements (effective October 1, 2026)",
+          "role": "sets",
+          "url": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-Human-Services/Be-Supported/Child-Care",
+          "locator": "Income table, household sizes 3 and 4",
+          "quote": "Denver CCAP income requirements (effective October 1, 2026) are as follows ... |3 |$5,122.50 |$8,638.03 | ... |4 |$6,187.50 |$10,283.37 |",
+          "quote_sha256": "fcde317fba3bf8a5147f6c43f985b460adb85cfe1f1e0f906b43f4229de2531a",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "Each Colorado county sets its own entry limit, at least 185 percent of the poverty guideline. These are the figures for Denver, which uses 225 percent. The continuing limit, 85 percent of the state median income, is the same in every county. Not sourced and left empty: the copayment as a share of income, a payment rate."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Colorado child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 405750,
+          "3": 512250,
+          "4": 618750
+        },
+        "income_limit_step_per_person_monthly_cents": 106500,
+        "continuing_income_limit_monthly_cents_family_of_3": 863803,
+        "copayment_at_initial_limit_family_of_3": null,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": null,
+        "no_copayment_up_to_percent_of_poverty_guideline": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CO/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-co.json"
+    }
+  ]
+}
