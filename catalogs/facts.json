@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1648,
+  "count": 1651,
   "facts": [
     {
       "id": "a_allot",
@@ -183,6 +183,14 @@
       "unit": "cents",
       "programs": [
         "section-8-housing-choice-voucher"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "additional_child_tax_credit_is_allowed",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },
@@ -1779,6 +1787,14 @@
     },
     {
       "id": "earned_income_credit_claimed",
+      "unit": "bool",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "earned_income_credit_is_allowed",
       "unit": "bool",
       "programs": [
         "eitc-ctc-aotc-adoption-credit"
@@ -3461,7 +3477,7 @@
         "unemployment-insurance",
         "wic"
       ],
-      "ruleCount": 100
+      "ruleCount": 97
     },
     {
       "id": "impairment_duration",
@@ -10921,6 +10937,14 @@
       "unit": "cents",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "tax_year_last_day",
+      "unit": "date",
+      "programs": [
+        "eitc-ctc-aotc-adoption-credit"
       ],
       "ruleCount": 1
     },

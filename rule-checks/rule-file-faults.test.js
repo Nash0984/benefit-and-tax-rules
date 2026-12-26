@@ -195,3 +195,31 @@ test('a count may not rise, a fall must be saved, and saving never raises a limi
   });
   assert.throws(() => compareWithLimits(Object.fromEntries(Object.keys(NEEDS).map((name) => [name, []])), {}), /no whole number for activeVersionsWithoutExample/u);
 });
+
+const inCourt = { case_name: 'A v. B', docket_number: '1:26-cv-1', court: 'D. Mass.', filed: '2026-12-23', court_action: 'none_yet', url: 'https://www.courtlistener.com/docket/1/a-v-b/' };
+/** The good rule with a label on where its newest version's law stands, and other changes to that version. */
+const labelled = (legal_status, extra = {}) => {
+  const rule = goodRule();
+  Object.assign(rule.versions[1], { legal_status }, extra);
+  return { [HOME]: rule };
+};
+
+test('legal_status is optional, and a full one passes', () => {
+  const law = { stage: 'final', in_force: 'not_in_force', in_force_from: '2027-02-22', court_cases: [inCourt], source: { citation: '91 FR 85190', url: 'https://www.govinfo.gov/content/pkg/FR-2026-12-23/html/2026-26208.htm' }, checked_at: '2026-12-26' };
+  const { status, stderr } = validate(labelled(law));
+  assert.equal(status, 0, stderr);
+});
+
+for (const [name, law, extra, message] of [
+  ['a proposal that reads as law', { stage: 'proposed', in_force: 'not_in_force', checked_at: '2026-12-26' }, {}, 'must hold a value with in_effect false'],
+  ['a proposal marked in force', { stage: 'proposed', in_force: 'in_force', checked_at: '2026-12-26' }, { status: 'draft' }, 'a proposed rule cannot be in force'],
+  ['a rule in force before its first day', { stage: 'final', in_force: 'in_force', in_force_from: '2027-02-22', checked_at: '2026-12-26' }, {}, 'in force before in_force_from'],
+  ['a court action with no date', { stage: 'final', in_force: 'in_force', court_cases: [{ ...inCourt, court_action: 'paused' }], checked_at: '2026-12-26' }, {}, 'a court action needs its date'],
+  ['a label with no day it was checked', { stage: 'final', in_force: 'in_force' }, {}, "'checked_at' is a required property"],
+]) {
+  test(`legal_status: ${name} fails`, () => {
+    const { status, stderr } = validate(labelled(law, extra));
+    assert.equal(status, 1);
+    assert.ok(stderr.includes(message), stderr);
+  });
+}

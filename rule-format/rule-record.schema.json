@@ -327,6 +327,9 @@
             }
           }
         },
+        "legal_status": {
+          "$ref": "#/$defs/legal_status"
+        },
         "title": {
           "type": "string",
           "description": "The version's own label, when it differs from the rule's title."
@@ -347,6 +350,111 @@
           ]
         }
       ]
+    },
+    "legal_status": {
+      "type": "object",
+      "description": "Optional. Where the law behind this version stands: final or only proposed, in force or not, and any court case about it, as of checked_at. It never changes what a rule answers. Terms follow the ELI ontology (in_force) and the Legal Status of OASIS LegalRuleML.",
+      "required": [
+        "stage",
+        "in_force",
+        "checked_at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "stage": {
+          "enum": [
+            "proposed",
+            "final",
+            "withdrawn"
+          ]
+        },
+        "in_force": {
+          "enum": [
+            "in_force",
+            "partially_in_force",
+            "not_in_force"
+          ],
+          "description": "On the day of checked_at."
+        },
+        "in_force_from": {
+          "$ref": "#/$defs/date"
+        },
+        "court_cases": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "case_name",
+              "docket_number",
+              "court",
+              "filed",
+              "court_action",
+              "url"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "case_name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "docket_number": {
+                "type": "string",
+                "minLength": 1
+              },
+              "court": {
+                "type": "string",
+                "minLength": 1
+              },
+              "filed": {
+                "$ref": "#/$defs/date"
+              },
+              "court_action": {
+                "enum": [
+                  "none_yet",
+                  "paused",
+                  "paused_in_part",
+                  "struck_down",
+                  "upheld",
+                  "closed"
+                ],
+                "description": "What the court has done to the rule, not what the parties ask for."
+              },
+              "court_action_date": {
+                "$ref": "#/$defs/date"
+              },
+              "asks_for": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "pattern": "^https://"
+              }
+            }
+          }
+        },
+        "source": {
+          "type": "object",
+          "required": [
+            "citation",
+            "url"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "citation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "checked_at": {
+          "$ref": "#/$defs/date"
+        }
+      }
     },
     "basis": {
       "type": "object",

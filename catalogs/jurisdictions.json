@@ -1056,7 +1056,7 @@
     {
       "id": "TX",
       "geoLevel": "state",
-      "ruleCount": 141,
+      "ruleCount": 138,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1075,7 +1075,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2644,
+      "ruleCount": 2647,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",

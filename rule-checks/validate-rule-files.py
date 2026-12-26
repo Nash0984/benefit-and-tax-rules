@@ -146,6 +146,18 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append(f'{where}: uprating is only allowed on parameter versions with a value')
             if rule.get('geoLevel') and 'value' in v and not isinstance(v['value'], dict):
                 problems.append(f'{where}: geoLevel parameter version must have an object value')
+            law = v.get('legal_status')
+            if isinstance(law, dict):
+                if law.get('stage') in ('proposed', 'withdrawn'):
+                    if law.get('in_force') != 'not_in_force':
+                        problems.append(f'{where}: a {law["stage"]} rule cannot be in force (legal_status)')
+                    if v.get('status') == 'active' and not (isinstance(v.get('value'), dict) and v['value'].get('in_effect') is False):
+                        problems.append(f'{where}: an active version whose law is {law["stage"]} must hold a value with in_effect false (legal_status)')
+                if law.get('in_force') == 'in_force' and str(law.get('in_force_from', '')) > str(law.get('checked_at', '')):
+                    problems.append(f'{where}: legal_status says in force before in_force_from')
+                for case in law.get('court_cases') or []:
+                    if isinstance(case, dict) and case.get('court_action') not in (None, 'none_yet') and not case.get('court_action_date'):
+                        problems.append(f'{where}: a court action needs its date (legal_status)')
             basis = v.get('legal_basis', [])
             has_citation = any(isinstance(b.get('citation'), str) and b['citation'].strip() for b in basis)
             if v.get('status') == 'active' and not has_citation:

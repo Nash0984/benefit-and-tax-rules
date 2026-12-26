@@ -406,7 +406,7 @@
     },
     {
       "id": "eitc-ctc-aotc-adoption-credit",
-      "ruleCount": 6,
+      "ruleCount": 8,
       "jurisdictions": [
         "US"
       ]
@@ -700,7 +700,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 957,
+      "ruleCount": 956,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2681,
+      "ruleCount": 2682,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 998,
+      "ruleCount": 996,
       "jurisdictions": [
         "AK",
         "AL",
