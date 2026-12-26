@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "medicaid.aged-blind-disabled-standards.ky",
   "title": "Medicaid limits for people 65 or older, blind or disabled, Kentucky",
-  "statement": "Kentucky's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $235 a month, or $291 for a couple, with resources up to $2,000, or $4,000 for a couple.",
+  "statement": "Kentucky's Medicaid limits for people 65 or older, blind or disabled who live in the community, on December 25, 2026. SSA gives Medicaid along with SSI. The approved state plan also covers people up to 100 percent of poverty. The SSI related limit is $994 a month, or $1,491 for a couple, with resources up to $2,000, or $3,000 for a couple. A person with more income can spend down to $235 a month, or $291 for a couple, with resources up to $2,000, or $4,000 for a couple.",
   "program": "medicaid",
   "agency": "Kentucky Cabinet for Health and Family Services",
   "jurisdiction": "KY",
@@ -19,10 +19,10 @@
       "status": "active",
       "value": {
         "ssi_recipient_method": "1634",
-        "poverty_level_group_income_percent": null,
+        "poverty_level_group_income_percent": 100,
         "poverty_level_group_resource_limit_individual_cents": null,
         "poverty_level_group_resource_limit_couple_cents": null,
-        "poverty_level_group_min_age_or_disabled": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
         "ssi_related_income_individual_cents": 99400,
         "ssi_related_income_couple_cents": 149100,
         "ssi_related_resource_individual_cents": 200000,
@@ -93,6 +93,23 @@
           "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
           "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky State Plan Amendment KY-25-0001, approved July 3, 2025, Age and Disability-Related Poverty Level",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KY-25-0001.pdf",
+          "quote": "The state covers the optional Age and Disability-Related Poverty Level eligibility group in accordance with the following provisions:",
+          "quote_sha256": "51f601792ba6bfc6d15102defc3ba88c0d67b116c6a215ef845733584ad9b2b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky State Plan Amendment KY-25-0001, approved July 3, 2025, Age and Disability-Related Poverty Level",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KY-25-0001.pdf",
+          "locator": "Approval letter",
+          "quote": "We approve Kentucky State Plan Amendment (SPA) KY-25-0001 with an effective date(s) of July 01, 2025.",
+          "quote_sha256": "9b3e415d1a276afced9b50d72ad3d9f9decf77c83fc666e32acfc1ec87c39ed7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -102,9 +119,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New rule. The repository had no Medicaid limits for people 65 or older or disabled."
+        "reason": "A second reading found the approved state plan amendment that covers the poverty level group."
       },
-      "notes": "A person 65 or older or disabled who does not get SSI is tested against the $235 level and can spend down to it. The SSI resource limits shown are those of SSI itself. Kentucky has no poverty level group for full Medicaid."
+      "notes": "A person 65 or older or disabled who does not get SSI is tested against the $235 level and can spend down to it. The SSI resource limits shown are those of SSI itself. The federal agency approved a group at up to 100 percent of poverty from July 1, 2025. The worker manual still tests at $235 and $291. The copy read does not show which resource limit was chosen for that group, $2,000 and $3,000 or $2,000 and $4,000, so it is left empty."
     },
     {
       "effective": {
@@ -113,10 +130,10 @@
       "status": "active",
       "value": {
         "ssi_recipient_method": "1634",
-        "poverty_level_group_income_percent": null,
+        "poverty_level_group_income_percent": 100,
         "poverty_level_group_resource_limit_individual_cents": null,
         "poverty_level_group_resource_limit_couple_cents": null,
-        "poverty_level_group_min_age_or_disabled": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
         "ssi_related_income_individual_cents": 102900,
         "ssi_related_income_couple_cents": 154400,
         "ssi_related_resource_individual_cents": 200000,
@@ -187,6 +204,23 @@
           "quote": "When a State requests SSA to make Medicaid eligibility determinations, the State completes a 1634 agreement with us.",
           "quote_sha256": "967dd180994472d7f24ffc91731225296e3ee03f22ae3bbbc9a25817493363b6",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky State Plan Amendment KY-25-0001, approved July 3, 2025, Age and Disability-Related Poverty Level",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KY-25-0001.pdf",
+          "quote": "The state covers the optional Age and Disability-Related Poverty Level eligibility group in accordance with the following provisions:",
+          "quote_sha256": "51f601792ba6bfc6d15102defc3ba88c0d67b116c6a215ef845733584ad9b2b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky State Plan Amendment KY-25-0001, approved July 3, 2025, Age and Disability-Related Poverty Level",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/KY-25-0001.pdf",
+          "locator": "Approval letter",
+          "quote": "We approve Kentucky State Plan Amendment (SPA) KY-25-0001 with an effective date(s) of July 01, 2025.",
+          "quote_sha256": "9b3e415d1a276afced9b50d72ad3d9f9decf77c83fc666e32acfc1ec87c39ed7",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -196,9 +230,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The 2027 amounts are published and start January 1, 2027."
+        "reason": "A second reading found the approved state plan amendment that covers the poverty level group."
       },
-      "notes": "A person 65 or older or disabled who does not get SSI is tested against the $235 level and can spend down to it. The SSI resource limits shown are those of SSI itself. Kentucky has no poverty level group for full Medicaid. The 2027 SSI rate is the amount CMS published on November 24, 2026."
+      "notes": "A person 65 or older or disabled who does not get SSI is tested against the $235 level and can spend down to it. The SSI resource limits shown are those of SSI itself. The 2027 SSI rate is the amount CMS published on November 24, 2026. The federal agency approved a group at up to 100 percent of poverty from July 1, 2025. The worker manual still tests at $235 and $291. The copy read does not show which resource limit was chosen for that group, $2,000 and $3,000 or $2,000 and $4,000, so it is left empty."
     }
   ],
   "tests": [
@@ -208,10 +242,10 @@
       "facts": {},
       "expect": {
         "ssi_recipient_method": "1634",
-        "poverty_level_group_income_percent": null,
+        "poverty_level_group_income_percent": 100,
         "poverty_level_group_resource_limit_individual_cents": null,
         "poverty_level_group_resource_limit_couple_cents": null,
-        "poverty_level_group_min_age_or_disabled": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
         "ssi_related_income_individual_cents": 99400,
         "ssi_related_income_couple_cents": 149100,
         "ssi_related_resource_individual_cents": 200000,
@@ -230,10 +264,10 @@
       "facts": {},
       "expect": {
         "ssi_recipient_method": "1634",
-        "poverty_level_group_income_percent": null,
+        "poverty_level_group_income_percent": 100,
         "poverty_level_group_resource_limit_individual_cents": null,
         "poverty_level_group_resource_limit_couple_cents": null,
-        "poverty_level_group_min_age_or_disabled": null,
+        "poverty_level_group_min_age_or_disabled": "65 or older, or disabled",
         "ssi_related_income_individual_cents": 102900,
         "ssi_related_income_couple_cents": 154400,
         "ssi_related_resource_individual_cents": 200000,
