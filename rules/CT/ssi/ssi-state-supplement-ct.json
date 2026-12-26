@@ -1,0 +1,96 @@
+{
+  "format": "rule-record/1",
+  "id": "ssi.state-supplement.ct",
+  "title": "SSI supplement paid by Connecticut, person or couple living independently",
+  "statement": "Connecticut works out its supplement from each person's needs. In 2026 it allows $197.35 a month for personal needs and up to $400 of rent for a person living alone, then subtracts income after leaving out $562 of unearned income. A person on full SSI alone gets at most $165.35.",
+  "program": "ssi",
+  "agency": "Connecticut Department of Social Services",
+  "jurisdiction": "CT",
+  "kind": "parameter",
+  "entity": "person",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "value": {
+        "personal_needs_living_alone_cents": 19735,
+        "personal_needs_married_each_cents": 19855,
+        "largest_shelter_allowance_living_alone_cents": 40000,
+        "largest_shelter_allowance_shared_each_cents": 20000,
+        "unearned_income_left_out_cents": 56200,
+        "most_with_full_ssi_living_alone_cents": 16535
+      },
+      "legal_basis": [
+        {
+          "citation": "Connecticut Medicaid State Plan Amendment CT-26-0004, independent living (Level 1)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/CT-26-0004.pdf",
+          "quote": "a fixed amount for personal needs of $197.35 for a single person and an allowance for shelter",
+          "quote_sha256": "a0ffa2f5f63fd2e04b6797dea40f7a99086762133121f4c44005d312c982de21",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut Medicaid State Plan Amendment CT-26-0004, independent living (Level 1)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/CT-26-0004.pdf",
+          "quote": "up the specific maximum of $400.00 for a single individual living alone",
+          "quote_sha256": "87515f98da2fd8e4f4702bf67a1abb8d620a4e9d1e3c9edf11a92f5a9868e865",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut Medicaid State Plan Amendment CT-26-0004, independent living (Level 2)",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/spa/downloads/CT-26-0004.pdf",
+          "quote": "a fixed amount for personal needs of $198.55 for a married person living with",
+          "quote_sha256": "6a015e153a5913b9e08f7f7ff875637db0a11578dc924c9dd707fbf0c0fc1eb3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS Program Standards Chart, October 1, 2026",
+          "role": "implements",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-100126.pdf?rev=f5b00ab1ef7a431db97e602bf31f9d00",
+          "quote": "New Horizons $156.82 Unearned Income $562 Couple",
+          "quote_sha256": "7b6514d4b9b2d56de1139d9d1c68bde8a75ffb2f4fd6aca186e47335aa330de8",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "SSI supplement paid by Connecticut, person or couple living independently",
+      "notes": "The most a person on full SSI alone can get is $597.35 less $432, which is $994 less $562. The sources read do not state how much unearned income is left out for a couple, so no couple amount is given. The $562 rises each January and the 2027 amount was not found, so this version ends with the year."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "personal_needs_living_alone_cents": 19735,
+        "personal_needs_married_each_cents": 19855,
+        "largest_shelter_allowance_living_alone_cents": 40000,
+        "largest_shelter_allowance_shared_each_cents": 20000,
+        "unearned_income_left_out_cents": 56200,
+        "most_with_full_ssi_living_alone_cents": 16535
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/CT/ssi/ssi-state-supplement-ct.json"
+    }
+  ]
+}

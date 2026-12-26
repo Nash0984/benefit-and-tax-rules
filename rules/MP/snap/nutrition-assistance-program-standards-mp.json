@@ -1,0 +1,120 @@
+{
+  "format": "rule-record/1",
+  "id": "nutrition-assistance-program.standards.mp",
+  "title": "Nutrition Assistance Program block grant standards, Northern Mariana Islands",
+  "statement": "The Northern Mariana Islands run their own nutrition program in place of SNAP. It is open to all households with low incomes. Monthly gross income can be up to $1,632 for one person and $3,380 for four. The program leaves out 10 percent of earned income and takes no standard deduction. On Saipan the most a household gets is $790 for two people and $1,437 for four.",
+  "program": "snap",
+  "agency": "CNMI Department of Community and Cultural Affairs, Nutrition Assistance Program",
+  "jurisdiction": "MP",
+  "kind": "parameter",
+  "entity": "snap_unit",
+  "unit": "json",
+  "period": "month",
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-08-19"
+      },
+      "status": "active",
+      "value": {
+        "only_people_elderly_blind_or_disabled": false,
+        "gross_income_limit_cents_by_household_size": {
+          "1": 163200,
+          "2": 221500,
+          "3": 279800,
+          "4": 338000,
+          "5": 396300,
+          "6": 454600,
+          "7": 512900,
+          "8": 571200
+        },
+        "gross_income_limit_each_additional_person_cents": 58300,
+        "earned_income_deduction_percent": 10,
+        "benefit_reduction_percent_of_net_income": 30,
+        "largest_monthly_benefit_saipan_cents_by_household_size": {
+          "2": 79000,
+          "4": 143700
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "CNMI NAP, Orientation for Applicants, August 19, 2025",
+          "role": "sets",
+          "url": "https://cnminap.gov.mp/wp-content/uploads/2025/12/Orientation-Paper-verson-1.1-_1_-12.02.25.pdf",
+          "locator": "Maximum Monthly Gross Income Limits for all CNMI islands",
+          "quote": "### $1,632\n\n12\n\n### $8,044\n\n2\n\n### $2,215",
+          "quote_sha256": "84062072515270ebcb4bc23e4061bc851e414977105bcbf8e691e9ca348de51f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CNMI NAP, Orientation for Applicants, August 19, 2025",
+          "role": "sets",
+          "url": "https://cnminap.gov.mp/wp-content/uploads/2025/12/Orientation-Paper-verson-1.1-_1_-12.02.25.pdf",
+          "quote": "Households with earned income shall be allowed a deduction of ten-percent (10%) of their earned income.",
+          "quote_sha256": "7470c1a23909f5968694a50b53b3a75f540986df151ada6a0cab043a043a0b7b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CNMI NAP, Orientation for Applicants, August 19, 2025",
+          "role": "sets",
+          "url": "https://cnminap.gov.mp/wp-content/uploads/2025/12/Orientation-Paper-verson-1.1-_1_-12.02.25.pdf",
+          "quote": "Maximum Monthly Allotment for Household Size of 4 on Saipan $ 1,437.00",
+          "quote_sha256": "89b42fe5ba732867d2c7e63c8a6a9496cf3b9fba6fe9fd05ae3183cb09383236",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CNMI NAP, Orientation for Applicants, August 19, 2025",
+          "role": "sets",
+          "url": "https://cnminap.gov.mp/wp-content/uploads/2025/12/Orientation-Paper-verson-1.1-_1_-12.02.25.pdf",
+          "quote": "Maximum Monthly Allotment for Household Size of 2 on Saipan $ 790.00",
+          "quote_sha256": "997ed657bf8c294df1d06233f47f4866b446322b857bcd2c92deee91d3eace7b",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "First version. The Navigator held this figure and the shared rules did not."
+      },
+      "title": "Nutrition Assistance Program block grant standards, Northern Mariana Islands",
+      "notes": "In effect by August 19, 2025, the date on the paper, which the agency posted again on December 2, 2025. The income table still carries an old heading, October 1, 2019 to September 30, 2020, but its amounts are SNAP's for fiscal year 2025. The paper's benefit and resource tables are pictures that could not be read, so other household sizes, Tinian, Rota and the resource limits are left out. The 2024 agreement with USDA set resources at $2,750, or $4,250 with a member 55 or older or disabled. No newer agreement was found. There is no limit on net income: net income only sets the benefit."
+    }
+  ],
+  "tests": [
+    {
+      "name": "In force on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "only_people_elderly_blind_or_disabled": false,
+        "gross_income_limit_cents_by_household_size": {
+          "1": 163200,
+          "2": 221500,
+          "3": 279800,
+          "4": 338000,
+          "5": 396300,
+          "6": 454600,
+          "7": 512900,
+          "8": 571200
+        },
+        "gross_income_limit_each_additional_person_cents": 58300,
+        "earned_income_deduction_percent": 10,
+        "benefit_reduction_percent_of_net_income": 30,
+        "largest_monthly_benefit_saipan_cents_by_household_size": {
+          "2": 79000,
+          "4": 143700
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MP/snap/nutrition-assistance-program-standards-mp.json"
+    }
+  ]
+}
