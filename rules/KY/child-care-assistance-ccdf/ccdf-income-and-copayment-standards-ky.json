@@ -1,0 +1,112 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.ky",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Kentucky",
+  "statement": "The income a family may have to start and to keep child care assistance in Kentucky, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $6,196 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Kentucky Division of Child Care",
+  "jurisdiction": "KY",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-12-25"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 501600,
+          "3": 619600,
+          "4": 737600
+        },
+        "income_limit_step_per_person_monthly_cents": 118000,
+        "continuing_income_limit_monthly_cents_family_of_3": 619600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 28100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 4700,
+          "toddler_cents": 4700,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "Kentucky Division of Child Care, Child Care Assistance Program Tip Sheet",
+          "role": "sets",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dcc/Documents/ccapprogramtipsheet.pdf",
+          "locator": "Table: 85% SMI monthly limit",
+          "quote": "2 $5,016 3 $6,196 4 $7,376",
+          "quote_sha256": "dfc42bc17f94275932f3212a34429418bd2d8281ec123d7296cc4b955cfef2fa",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kentucky CCDF Plan, FFY 2025 to 2027, Amendment 3 (approved 2026-07-01)",
+          "role": "sets",
+          "url": "https://www.chfs.ky.gov/agencies/dcbs/dcc/Documents/stateplan20252027.pdf",
+          "locator": "Tables: copayments for a family of three; base payment rates for centers",
+          "quote": "3_ 1400.00 108.00 7.00 5731.00 281.00 5.00 ... Center Care for Infants (6 months) 47.00 Per Day ... Center Care for Toddlers (18 months) 47.00 Per Day",
+          "quote_sha256": "02148d5e88e780d2ea71bf50fac5034e00796287c84d494966a9271c988415b9",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "In effect by December 25, 2026; the true start is not shown and may be earlier. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Kentucky child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 501600,
+          "3": 619600,
+          "4": 737600
+        },
+        "income_limit_step_per_person_monthly_cents": 118000,
+        "continuing_income_limit_monthly_cents_family_of_3": 619600,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 28100,
+          "per": "month",
+          "charged_per": "family"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 5.0,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "center_full_time_payment_rate": {
+          "infant_cents": 4700,
+          "toddler_cents": 4700,
+          "per": "day",
+          "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
+        }
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/KY/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-ky.json"
+    }
+  ]
+}

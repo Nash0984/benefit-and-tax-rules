@@ -1,0 +1,111 @@
+{
+  "format": "rule-record/1",
+  "id": "ccdf.income-and-copayment-standards.md",
+  "title": "Child care assistance (CCDF) income limits, copayments and center rates, Maryland",
+  "statement": "The income a family may have to start and to keep child care assistance in Maryland, the family's copayment, and what the agency pays a center for full time care. A family of three may start with up to $8,091.14 a month.",
+  "program": "child-care-assistance-ccdf",
+  "agency": "Maryland State Department of Education",
+  "jurisdiction": "MD",
+  "kind": "parameter",
+  "entity": "household",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-02-04"
+      },
+      "status": "active",
+      "value": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 654997,
+          "3": 809114,
+          "4": 963231
+        },
+        "income_limit_step_per_person_monthly_cents": 154117,
+        "continuing_income_limit_monthly_cents_family_of_3": 916996,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 2600,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": null
+      },
+      "legal_basis": [
+        {
+          "citation": "Maryland State Department of Education, Child Care Scholarship Program briefing (February 4, 2026)",
+          "role": "sets",
+          "url": "https://mgaleg.maryland.gov/meeting_material/2026/w&m%20-%20134146885147130127%20-%20Briefing%20materials.pdf",
+          "locator": "Slides 5, 21 and 22",
+          "quote": "a household of four (2 adults and 2 children) has an SMI of $154,117. ... Income eligibility thresholds at initial application are set at 75% of SMI. Families may continue to receive CCS benefits if their income increases if it remains below the federal maximum of 85% of SMI. ... 2026 75% of 2025 SMI $115,588",
+          "quote_sha256": "2280af60087b6333da64b32f1b2b06e288db6370f8276a8e1b6eb682b645f137",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ACF Office of Child Care, CCDF Family Co-Payments by State (January 2025)",
+          "role": "sets",
+          "url": "https://acf.gov/sites/default/files/documents/occ/CCDF-Family-Co-Payments-by-State.pdf",
+          "locator": "Table 1",
+          "quote": "Maryland $26 <.1% $39 0%",
+          "quote_sha256": "4924554b93499281143e784f5ff3f7e37378c1067453e3b299341a21d8be69c3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Maryland State Board of Education, Child Care Scholarship Sliding Fee Scale Policy 2026 to 2027 (August 2026)",
+          "role": "sets",
+          "url": "https://marylandpublicschools.org/stateboard/Documents/Policies/3000/CCS-Sliding-Fee-Scale-Board-Policy-A.pdf",
+          "locator": "Implementation timeline",
+          "quote": "The Sliding Fee Scale Policy will be implemented no sooner than January 1, 2027.",
+          "quote_sha256": "ae5e8db50eece22225f44af385195d4a9962c7cb42295cb7c392fdd36d65af37",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+      },
+      "notes": "In effect by February 4, 2026; the true start is not shown and may be earlier. The dollars are 75 and 85 percent of the federal fiscal year 2025 state median income, adjusted for family size as the federal table does; the agency prints only the figure for a family of four ($115,588 a year). ACF printed 60 percent ($6,302) from the plan, but the agency has used 75 percent since May 2022. New enrollment has been limited since May 2025. A new copayment scale capped at 7 percent of income will start no sooner than January 1, 2027. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart. Not sourced and left empty: a payment rate."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Maryland child care income and copayment standards on December 25, 2026",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "income_limit_applies": true,
+        "initial_income_limit_monthly_cents_by_family_size": {
+          "2": 654997,
+          "3": 809114,
+          "4": 963231
+        },
+        "income_limit_step_per_person_monthly_cents": 154117,
+        "continuing_income_limit_monthly_cents_family_of_3": 916996,
+        "copayment_at_initial_limit_family_of_3": {
+          "amount_cents": 2600,
+          "per": "month",
+          "charged_per": "child"
+        },
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.3,
+        "no_copayment_up_to_percent_of_poverty_guideline": 0,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
+        "center_full_time_payment_rate": null
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/MD/child-care-assistance-ccdf/ccdf-income-and-copayment-standards-md.json"
+    }
+  ]
+}
