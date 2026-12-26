@@ -1,0 +1,188 @@
+{
+  "format": "rule-record/1",
+  "id": "tanf.cash-assistance-figures.wi",
+  "title": "Cash assistance (TANF) figures, Wisconsin",
+  "statement": "The main cash assistance (TANF) figures for Wisconsin: the resource limit is $2,500. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "program": "tanf",
+  "agency": "Wisconsin Department of Children and Families",
+  "jurisdiction": "WI",
+  "kind": "parameter",
+  "entity": "tanf_unit",
+  "unit": "json",
+  "period": "none",
+  "versions": [
+    {
+      "effective": {
+        "from": "2023-07-01"
+      },
+      "status": "active",
+      "value": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 1,
+        "maximum_grant_other_tables_cents": {
+          "community_service_job": {
+            "any": 65300
+          },
+          "w_2_transition": {
+            "any": 60800
+          },
+          "custodial_parent_of_infant": {
+            "any": 67300
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 250000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Equity in the group's vehicles is not counted, up to the cap for all of them together.",
+        "vehicle_value_not_counted_cents": 1000000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": null,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-wi-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wi"
+          ],
+          "income_limits": [
+            "fr-wi-tanf-income-115fpl"
+          ]
+        },
+        "not_found": [
+          "child_only_cases_time_limited",
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      },
+      "legal_basis": [
+        {
+          "citation": "Wis. Stat. 49.148",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/148",
+          "locator": "(1)(b)1",
+          "quote": "a monthly grant of $653.",
+          "quote_sha256": "4032f0cc9919fb433b6943ce5db9c98902f2dc328eed5b1f84884557b2d04780",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.148",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/148",
+          "locator": "(1)(c)",
+          "quote": "a monthly grant of $608.",
+          "quote_sha256": "af30b24a71365bcee0bcd1b56447ba0b24c4e9f1778265bfe4defdc2de1253d9",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.148",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/148",
+          "locator": "(1m)(a)",
+          "quote": "(a) Any of the following may receive a monthly grant of $673:",
+          "quote_sha256": "c3297fa34aa44140d4740646eafda6a84f541aa52aab0a6245381f5db10685b6",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.145",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145",
+          "locator": "(3)(a)",
+          "quote": "whose assets do not exceed $2,500 in combined equity value.",
+          "quote_sha256": "c31d5e5fe5c4b3ecf9088986037db46838c6803e186af9e1d222047b6ef6b1b4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Wis. Stat. 49.145",
+          "role": "sets",
+          "url": "https://docs.legis.wisconsin.gov/statutes/statutes/49/iii/145",
+          "locator": "(3)(a)",
+          "quote": "shall exclude the equity value of vehicles up to a total equity value of $10,000",
+          "quote_sha256": "ecbb8e512025a602ddbff31c836db400f5bf694264e83cc7329854caf4287d2d",
+          "retrieved_at": "2026-12-25"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+      },
+      "notes": "July 1, 2023 is when the newest figure here began; the others are older. Wisconsin Works pays one amount for each kind of placement, whatever the family size."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Wisconsin on 2026-12-25",
+      "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "maximum_grant_by_family_size_cents": null,
+        "maximum_grant_larger_families_cents": null,
+        "maximum_grant_each_added_person_cents": 0,
+        "maximum_grant_added_person_counts_from_size": 1,
+        "maximum_grant_other_tables_cents": {
+          "community_service_job": {
+            "any": 65300
+          },
+          "w_2_transition": {
+            "any": 60800
+          },
+          "custodial_parent_of_infant": {
+            "any": 67300
+          }
+        },
+        "resource_test": true,
+        "resource_limit_cents": 250000,
+        "resource_limit_with_older_or_disabled_member_cents": null,
+        "resource_limit_recipient_cents": null,
+        "resource_limit_parts_cents": null,
+        "vehicles_not_counted": "Equity in the group's vehicles is not counted, up to the cap for all of them together.",
+        "vehicle_value_not_counted_cents": 1000000,
+        "earned_income_flat_deduction_cents": null,
+        "earned_income_percent_deducted": null,
+        "earned_income_deduction_note": null,
+        "lifetime_limit_months": null,
+        "periodic_limit_months": null,
+        "periodic_window_months": null,
+        "months_off_after_periodic_limit": null,
+        "child_only_cases_time_limited": null,
+        "children_keep_aid_when_adult_reaches_limit": null,
+        "held_in_other_rules": {
+          "time_limit": [
+            "fr-wi-tanf-lifetime-limit"
+          ],
+          "earned_income": [
+            "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wi"
+          ],
+          "income_limits": [
+            "fr-wi-tanf-income-115fpl"
+          ]
+        },
+        "not_found": [
+          "child_only_cases_time_limited",
+          "children_keep_aid_when_adult_reaches_limit"
+        ]
+      }
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/benefit-and-tax-rules",
+      "path": "rules/WI/tanf/tanf-cash-assistance-figures-wi.json",
+      "locator": "written from the official sources for this repository"
+    }
+  ]
+}
