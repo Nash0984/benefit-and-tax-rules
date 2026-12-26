@@ -1034,7 +1034,7 @@
     },
     {
       "id": "self-employment-tax",
-      "ruleCount": 14,
+      "ruleCount": 15,
       "jurisdictions": [
         "US"
       ]
@@ -1055,7 +1055,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2682,
+      "ruleCount": 2683,
       "jurisdictions": [
         "AK",
         "AL",
