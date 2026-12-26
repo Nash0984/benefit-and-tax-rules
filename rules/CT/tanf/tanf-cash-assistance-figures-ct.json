@@ -13,7 +13,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-10-01"
+        "from": "2026-03-01"
       },
       "status": "active",
       "value": {
@@ -40,7 +40,7 @@
         "vehicle_value_not_counted_cents": 950000,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": 100,
-        "earned_income_deduction_note": "For a family already on aid, all earnings up to 100 percent of the poverty guideline are left out. A new applicant gets $90 for each worker instead.",
+        "earned_income_deduction_note": "For a family already on aid, all earnings up to 100 percent of the poverty guideline are left out. A family that earns more can stay on for up to six months while its earnings are no more than 230 percent of the guideline; the grant is cut 20 percent in months between 171 and 230 percent. A new applicant gets $90 for each worker instead.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,
@@ -102,6 +102,33 @@
           "quote": "Once enrolled, a household’s earned income is excluded up to 100% FPL.",
           "quote_sha256": "c1c5073975408ccfd1439569454cc55152906977ccf591940416a4ff6c6df155",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS Program Standards Chart (October 1, 2026)",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/-/media/departments-and-agencies/dss/fact-sheets-and-issue-briefs/fact-sheets/dss-program-standards-chart-effective-100126.pdf",
+          "locator": "TFA payment standard, 73 percent of the standard of need",
+          "quote": "eff. 3/1/2026 eff. 3/1/2026 eff. 03/01/2026 eff. 03/01/2026 ... 3 2,960 4,554 2,277 808 2,277 ... 915 841",
+          "quote_sha256": "340e2ef46ee25877532ba8bf909f77849a1d1e0f6933cee9b298ac219db480b0",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Conn. Gen. Stat. 17b-112(d)",
+          "role": "sets",
+          "url": "https://www.cga.ct.gov/2026/sup/chap_319s.htm",
+          "locator": "subsection (d)",
+          "quote": "the department shall reduce the household's benefit by twenty per cent for the months in which earnings are between one hundred seventy-one per cent and two hundred thirty per cent of the federal poverty level.",
+          "quote_sha256": "a6571d8e1845ba0c0677a70b8320f63b8d9c162fdbfce105363c712b24fc6464",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Connecticut DSS, Temporary Family Assistance fact sheet",
+          "role": "sets",
+          "url": "https://portal.ct.gov/dss/knowledge-base/articles/fact-sheets-and-brochures-articles/fact-sheets-articles/tfa-fact-sheet",
+          "locator": "Time limit",
+          "quote": "Recipients cannot receive more than 60 months of TFA in a lifetime, counting benefits received in other states (federal rule).",
+          "quote_sha256": "291e8056b5e03ac160438b59e3727d1a0289a903b941e8ea8af2beb6aecf123c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -111,9 +138,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The agency's standards chart dates these amounts March 1, 2026, and the earnings rule now gives the six months between 100 and 230 percent of poverty."
       },
-      "notes": "October 1, 2026 is when the newest figure here began; the others are older. The amounts are set each year from 55 percent of the poverty guideline and change with it. The table stops at 8 people. The time limit is 36 months since April 1, 2024 (the linked rule keeps its old id, which says 21)."
+      "notes": "March 1, 2026 is when the newest figure here began; the others are older. The state plan prints the same amounts as effective October 1, 2026, the first day of the plan. The amounts are set each year from 55 percent of the poverty guideline and change with it. The table stops at 8 people. The time limit is 36 months since April 1, 2024 (the linked rule keeps its old id, which says 21). There is also a 60 month lifetime limit, which counts aid from other jurisdictions; extensions past 36 months cannot pass it. A family in subsidized housing gets 92 percent of the amount ($841 for 3)."
     }
   ],
   "tests": [
@@ -145,7 +172,7 @@
         "vehicle_value_not_counted_cents": 950000,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": 100,
-        "earned_income_deduction_note": "For a family already on aid, all earnings up to 100 percent of the poverty guideline are left out. A new applicant gets $90 for each worker instead.",
+        "earned_income_deduction_note": "For a family already on aid, all earnings up to 100 percent of the poverty guideline are left out. A family that earns more can stay on for up to six months while its earnings are no more than 230 percent of the guideline; the grant is cut 20 percent in months between 171 and 230 percent. A new applicant gets $90 for each worker instead.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,

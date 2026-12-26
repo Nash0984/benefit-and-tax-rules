@@ -24,13 +24,13 @@
           "4": 618800
         },
         "income_limit_step_per_person_monthly_cents": 106500,
-        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "continuing_income_limit_monthly_cents_family_of_3": 626100,
         "copayment_at_initial_limit_family_of_3": {
-          "amount_cents": 33500,
+          "amount_cents": 35100,
           "per": "month",
           "charged_per": "family"
         },
-        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.8,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.9,
         "no_copayment_up_to_percent_of_poverty_guideline": 0,
         "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
         "center_full_time_payment_rate": {
@@ -42,13 +42,22 @@
       },
       "legal_basis": [
         {
-          "citation": "Child Care Resource and Referral at Eastern Illinois University (the agency Illinois contracts with for this program), Fall 2026 newsletter, Income Guidelines Effective 07/01/26",
+          "citation": "Illinois Department of Early Childhood, CCAP Eligibility Rates, 2026 FPL and SMI levels",
           "role": "sets",
-          "url": "https://www.eiu.edu/ccrr/CCRR%20Newsletter-Fall%202026.pdf",
-          "locator": "Income guidelines table",
-          "quote": "$4,058 $5,123 $6,188 ... Income Guidelines Effective 07/01/26",
-          "quote_sha256": "27b7bc325016169ec9a7c04898b5f11df7390a7645009447dbd18e5ff071548d",
-          "retrieved_at": "2026-12-25"
+          "url": "https://idec.illinois.gov/forparents/child-care-assistance-program/ccap-eligibility-rates.html",
+          "locator": "Monthly Income Guideline",
+          "quote": "|2 |$4,058 |$4,959 |$6,172 | ... |3 |$5,123 |$6,261 |$7,624 | ... |4 |$6,188 |$7,563 |$9,077 |",
+          "quote_sha256": "1ebb2f37467e976fa0961f353c9cfef5f6eff871ec0252fc9dfc95e6027e31f8",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Illinois Department of Early Childhood, form IL444-3455B, Important Parent Co-Payment Information, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://idec.illinois.gov/content/dam/soi/en/web/idec/documents/pages/ccap-for-providers/IL444-3455B%20DEC%20-%20Important%20Parent%20Co-Payment%20Information%207.1.26.pdf",
+          "locator": "Table A, family size 3",
+          "quote": "0 - 2277 1.00 ... 5010 - 5123 351.00 ... 6148 - 6261 430.00",
+          "quote_sha256": "29e28e13a6359a4774ab28fa1565fdd478efe00aaa91356fa71ff5914bcf331e",
+          "retrieved_at": "2026-12-26"
         },
         {
           "citation": "Illinois CCDF Plan, FFY 2025 to 2027",
@@ -61,15 +70,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The agency's own tables for July 2026 fill the continuing limit and replace the 2024 copayment."
       },
-      "notes": "A family may continue up to 275 percent of the poverty guideline at redetermination; no dollar table for 2026 was read, so the figure is left out. The copayment is the July 2024 figure at the limit then in force. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart. Not sourced and left empty: the continuing limit in dollars."
+      "notes": "The continuing limit is 275 percent of the poverty guideline, for another 12 months. A family between that and 85 percent of the state median income ($7,624) keeps help for three more months. The lowest incomes pay $1 a month. The copayment is half as much in school months when every child is of school age and in part day care. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
     }
   ],
   "tests": [
@@ -85,13 +94,13 @@
           "4": 618800
         },
         "income_limit_step_per_person_monthly_cents": 106500,
-        "continuing_income_limit_monthly_cents_family_of_3": null,
+        "continuing_income_limit_monthly_cents_family_of_3": 626100,
         "copayment_at_initial_limit_family_of_3": {
-          "amount_cents": 33500,
+          "amount_cents": 35100,
           "per": "month",
           "charged_per": "family"
         },
-        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.8,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 6.9,
         "no_copayment_up_to_percent_of_poverty_guideline": 0,
         "no_copayment_up_to_monthly_income_cents_family_of_3": 0,
         "center_full_time_payment_rate": {

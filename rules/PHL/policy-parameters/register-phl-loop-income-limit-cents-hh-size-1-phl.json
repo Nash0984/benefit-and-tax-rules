@@ -114,7 +114,7 @@
         "reason": "The earlier versions repeated the figures the City adopted on June 30, 2026. These are the City's figures for the time."
       },
       "title": "PHL phl_loop_income_limit_cents (hh_size:1)",
-      "notes": "The City announced the new limits on June 30, 2026. That announcement prints $103,350 for one person; the City's program page and its July 2026 flyer print $103,050."
+      "notes": "The City announced the new limits on June 30, 2026. That announcement and the July 2026 application form print $103,350 for one person; the City's program page and its July 2026 flyer print $103,050. The lower figure is kept: four fifths of the 150 percent limit, $128,850, is $103,080, so $103,350 looks like a typing error."
     },
     {
       "effective": {

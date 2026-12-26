@@ -80,8 +80,8 @@
       },
       "status": "active",
       "value": {
-        "weekly_benefit_minimum_cents": null,
-        "weekly_benefit_minimum_with_dependents_cents": null,
+        "weekly_benefit_minimum_cents": 19100,
+        "weekly_benefit_minimum_with_dependents_cents": 21900,
         "high_quarter_divisor": null,
         "percent_of_average_weekly_wage": 60,
         "base_period_wages_minimum_cents": 1600000,
@@ -121,19 +121,27 @@
           "quote": "New Employer ... | 0.026825 | 0.00500 | 0.001175 | 0.000000 | July 1, 2026 to June 30, 2027 |",
           "quote_sha256": "66bc703f7a9d44796e36491b9fe4d6b3408b037ce628a51d54494093b637c9bd",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.J.S.A. 43:21-3(c)(1), (2)",
+          "role": "sets",
+          "url": "https://law.justia.com/codes/new-jersey/title-43/section-43-21-3/",
+          "quote": "his weekly benefit rate under each determination shall be 60% of his average weekly wage ... will be increased by 7% for the first dependent and 4% each for the next two dependents (up to a maximum of three dependents), computed to the next lower multiple of $1.00 if not already a multiple thereof",
+          "quote_sha256": "d78c206df5d67c95a4424996253fbbc38ce95164cd49035b3478a8ab928fb2e4",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "First version. The Navigator held this figure and the shared rules did not."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found figures this rule lacked. The 2027 minimum was worked out from the statute and marked so."
       },
       "title": "Unemployment insurance benefit formula and wage tests, New Jersey",
-      "notes": "The earnings amount is needed only by a person without 20 base weeks. The 2027 minimum weekly benefit was not found. The contribution rates shown are for July 2026 to June 2027. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
+      "notes": "The earnings amount is needed only by a person without 20 base weeks. Worked out, because no 2027 minimum is published: 60 percent of the $319 base week is $191.40, so $191, and three dependents add 15 percent, $219.65, so $219. The same steps give the published 2026 amounts, $186 and $213. The contribution rates shown are for July 2026 to June 2027. The maximum weekly benefit, the weeks payable and the taxable wage base are in their own rules for this jurisdiction. A null means the law sets no such figure or it was not found. Contribution figures are percents for experience rated employers and leave out surcharges."
     }
   ],
   "tests": [
@@ -165,8 +173,8 @@
       "on": "2027-01-01",
       "facts": {},
       "expect": {
-        "weekly_benefit_minimum_cents": null,
-        "weekly_benefit_minimum_with_dependents_cents": null,
+        "weekly_benefit_minimum_cents": 19100,
+        "weekly_benefit_minimum_with_dependents_cents": 21900,
         "high_quarter_divisor": null,
         "percent_of_average_weekly_wage": 60,
         "base_period_wages_minimum_cents": 1600000,

@@ -52,7 +52,7 @@
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
-        "earned_income_deduction_note": null,
+        "earned_income_deduction_note": "$108 and half of the rest, in the linked rules. A recipient who starts work or earns more while in the work program leaves out all of that person's earnings for three months, then 75 percent for the next three, when that gives a larger grant.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,
@@ -109,6 +109,15 @@
           "quote": "When an adult has received TANF assistance for 60 months, unless the adult has been exempted or granted an extension by the department, the family unit in which the adult is a member is ineligible for assistance.",
           "quote_sha256": "d33dfb4dabce537ce4da38de9535d7d32016f9e55bc7414158f5ed2887a4df07",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10-144 C.M.R. ch. 331, chapter IV, Step Disregard",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/maine/C-M-R-10-144-ch-331-IV",
+          "locator": "B(3)(c)(i)(a)",
+          "quote": "Step one: 100% of\nearned income for the individual is disregarded for a maximum of three months\nfor either an applicant with earned income or for a recipient with a change of\nearned income.",
+          "quote_sha256": "4008ad5d902395bb2ea932cc922bf1488ef1573ace7230e2143bd5e91efc4c5b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -118,7 +127,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It found the six month step disregard for new or higher earnings, which this rule left out."
       },
       "notes": "October 1, 2026 is when the newest figure here began; the others are older. Adult included amounts for October 2026 to September 2027. Child only amounts are in maximum_grant_other_tables_cents, with the same $241 for each added child. A family with high housing costs gets $300 more. The older TANF plan still prints a $2,000 asset limit; the statute sets $10,000."
     }
@@ -163,7 +172,7 @@
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
-        "earned_income_deduction_note": null,
+        "earned_income_deduction_note": "$108 and half of the rest, in the linked rules. A recipient who starts work or earns more while in the work program leaves out all of that person's earnings for three months, then 75 percent for the next three, when that gives a larger grant.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,

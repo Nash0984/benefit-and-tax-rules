@@ -92,19 +92,35 @@
           "quote": "|2027 | |$1,192.06 |",
           "quote_sha256": "657c597402372683692ff57e71ef5cd756709120465733075494164845f1329e",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2021",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2021.pdf",
+          "quote": "1% BPW or 1.9% wages in 2 HQs $183 $618 1/4 WBA",
+          "quote_sha256": "91153e3492f930543e833892088d1e0769a48bba6b591d3e00569c9a32714c7d",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Montana Department of Labor and Industry, Average Weekly Wages Used for Determining Unemployment Insurance Benefits",
+          "role": "explains",
+          "url": "https://lmi.mt.gov/qcewWkWage",
+          "quote": "|2022 | |$916.74 |",
+          "quote_sha256": "e3ca2f08f36fd429d379375ba71b6bc3f8426d0cb34bca7ce41aa346c49cc41e",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The amount was missing or wrong, so it was added from the linked source with the dates that source sets."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Two figures were reported, $804 and $805. The statute rounds down and earlier published maximums were rounded down, so $804 was kept."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "67.5 percent of $1,192.06 is $804.64, and a weekly amount rounds down, so the most a claimant can be paid is $804. The Labor Department table for July 2026 still prints the earlier $767. Two outside sites report that the agency's online estimator uses $805; its settings could not be read here."
+      "notes": "67.5 percent of $1,192.06 is $804.64, and a weekly amount rounds down, so the most a claimant can be paid is $804. Earlier years show that the maximum itself is rounded down: for July 2021, 67.5 percent of $916.74 is $618.80 and the published maximum was $618. The Labor Department table for July 2026 still prints the earlier $767. Outside sites report that the agency's online estimator uses $805. Its settings could not be read here, so check the first notice that prints an amount. Worked out the same way, the minimum is 20 percent of the wage, $238."
     }
   ],
   "tests": [

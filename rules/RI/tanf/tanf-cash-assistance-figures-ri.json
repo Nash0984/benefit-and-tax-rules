@@ -31,7 +31,7 @@
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
-        "earned_income_deduction_note": null,
+        "earned_income_deduction_note": "$525 and half of the rest, in the linked rules. An adult who gets a job while on the program leaves out those earnings for the first six months, or until the family's gross income passes 185 percent of poverty.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,
@@ -88,6 +88,24 @@
           "quote": "to a family or assistance unit that includes an adult member who has received cash assistance for a total of sixty (60) months",
           "quote_sha256": "820970850c079c83915ef651f355cf05d2fde557147d09f5215e9201a51cefd5",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(g)(3)(xiii)",
+          "quote": "This income is excluded for the first six (6) months of\nemployment in which the income is earned, or until the household’s total gross income\nexceeds one hundred eighty-five percent (185%) of the federal poverty level, unless\nthe household reaches its sixty-month (60) time limit first;",
+          "quote_sha256": "a414af6e40e3a19a573524cf8d218e649cc5a92713fbaf68db73e082b5a705f3",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Gen. Laws 40-5.2-10",
+          "role": "sets",
+          "url": "https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm",
+          "locator": "(h)(3)",
+          "quote": "shall not apply only in the instances\nof a minor child(ren) living with a parent who receives SSI benefits and a minor child(ren)\nliving with a responsible adult non-parent caretaker relative who is not in the cash\nassistance payment.",
+          "quote_sha256": "256644aaf910e92ffed5f9997fe0265126ee396ee4f97536e325fa9bf69e5590",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -97,9 +115,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The statute leaves out earnings from a new job for six months, and it names which child only cases have no limit."
       },
-      "notes": "July 1, 2024 is when the newest figure here began; the others are older. The grant with no income is the payment standard in the linked rule, $865 for 3 people. The limit stops a family that includes an adult member with 60 months. Some minor children have an exception in subsection (h)(3)."
+      "notes": "July 1, 2024 is when the newest figure here began; the others are older. The grant with no income is the payment standard in the linked rule, $865 for 3 people. The limit stops a family that includes an adult member with 60 months. Subsection (h)(3) takes children living with a parent on SSI, or with a relative who is not on the grant, out of the limit. No other child only case is named there."
     }
   ],
   "tests": [
@@ -122,7 +140,7 @@
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
-        "earned_income_deduction_note": null,
+        "earned_income_deduction_note": "$525 and half of the rest, in the linked rules. An adult who gets a job while on the program leaves out those earnings for the first six months, or until the family's gross income passes 185 percent of poverty.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,

@@ -28,7 +28,7 @@
         "weeks_combined": null,
         "earnings_minimum_cents": 1550000,
         "contribution_percent_total": null,
-        "contribution_percent_worker_maximum": null,
+        "contribution_percent_worker_maximum": 0.42,
         "contribution_wage_limit": 17110000,
         "base_week_cents": 31000,
         "base_weeks_minimum": 20
@@ -57,19 +57,27 @@
           "quote": "Your medical provider certifies how long you need to recover from your medical condition, up to a maximum of 26 weeks.",
           "quote_sha256": "f5eede91a40e81ac82a4e8398678ede9ff19aee58741699442dc6d1bc91b547f",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "NJ Division of Employer Accounts, Rate information",
+          "role": "sets",
+          "url": "https://www.nj.gov/labor/ea/employer-services/rate-info/",
+          "quote": "| 0.003825 | 0.0019 | 0.000425 | 0.0023 | January 1, 2026 to December 31, 2026 |",
+          "quote_sha256": "2332f88bf3b43d8e67af2f15ab6727108bf2167c78fd7e9357ecacdc53729c12",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "First version. The Navigator held this figure and the shared rules did not."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found figures this rule lacked. The 2026 worker rate was filled."
       },
       "title": "Paid family and medical leave limits, New Jersey",
-      "notes": "A person qualifies with 20 weeks at the base week amount or with the earnings amount shown. Leave taken in parts is limited to 56 days for family leave. Employers also pay a disability rate that varies. The 2026 worker rates were not read. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
+      "notes": "A person qualifies with 20 weeks at the base week amount or with the earnings amount shown. Leave taken in parts is limited to 56 days for family leave. Employers also pay a disability rate that varies. The worker rate is 0.19 percent for disability plus 0.23 percent for family leave. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
     },
     {
       "effective": {
@@ -157,7 +165,7 @@
         "weeks_combined": null,
         "earnings_minimum_cents": 1550000,
         "contribution_percent_total": null,
-        "contribution_percent_worker_maximum": null,
+        "contribution_percent_worker_maximum": 0.42,
         "contribution_wage_limit": 17110000,
         "base_week_cents": 31000,
         "base_weeks_minimum": 20

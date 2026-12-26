@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.il",
   "title": "Cash assistance (TANF) figures, Illinois",
-  "statement": "The main cash assistance (TANF) figures for Illinois: the grant for each family size is in the linked rules; there is no resource limit. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Illinois: the grant for each family size is in the linked rules; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Illinois Department of Human Services",
   "jurisdiction": "IL",
@@ -47,8 +47,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.il",
@@ -70,9 +70,7 @@
             "ontology.il-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -92,6 +90,24 @@
           "quote": "All assets are exempt when figuring eligibility for TANF.",
           "quote_sha256": "6e18aeb9efbf7f8e955df37431adee0aa32b6b3b5773622ced6dbc8e6378e056",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDHS Cash, SNAP and Medical Manual PM 03-06-00",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?Item=13316",
+          "locator": "TANF 60-Month Limit",
+          "quote": "The 60-month limit does not apply to child-only cases.",
+          "quote_sha256": "5f11bfa97682ba4536c1aac4e3983b792f76c25104b9857946738136efeabf5f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "IDHS Cash, SNAP and Medical Manual PM 03-06-04",
+          "role": "sets",
+          "url": "https://www.dhs.state.il.us/page.aspx?item=13351",
+          "locator": "Effect of the 60-month Limit",
+          "quote": "When the ineligible adult is a parent, their children who live with them are also ineligible for cash\nbenefits as children.",
+          "quote_sha256": "e76fd1bc51f79b62d0bab22b79434c1041e07282b4740848b440373d465ccb05",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -101,7 +117,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual answers both time limit points that this rule had left open."
       },
       "notes": "October 1, 2026 is when the newest figure here began; the others are older. Adult and child amounts. Each larger size adds $165 or $166, and the table stops at 18. The linked earned income rule leaves out three fourths of earnings."
     }
@@ -142,8 +158,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.il",
@@ -165,9 +181,7 @@
             "ontology.il-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       }
     }
   ],

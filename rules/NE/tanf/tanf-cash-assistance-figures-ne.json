@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.ne",
   "title": "Cash assistance (TANF) figures, Nebraska",
-  "statement": "The main cash assistance (TANF) figures for Nebraska: the most a family of 3 can get is $584 a month; each person from size 11 on adds $94; the resource limits are $4,000 (one person), $6,000 (two or more people); the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Nebraska: the most a family of 3 can get is $584 a month; each person from size 11 on adds $94; the resource limit is $6,000 for two or more people and $4,000 for one; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Nebraska Department of Health and Human Services",
   "jurisdiction": "NE",
@@ -34,7 +34,7 @@
         "maximum_grant_added_person_counts_from_size": 11,
         "maximum_grant_other_tables_cents": null,
         "resource_test": true,
-        "resource_limit_cents": 400000,
+        "resource_limit_cents": 600000,
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": {
@@ -116,6 +116,15 @@
           "quote": "the result will be the loss of Aid to Dependent Children for the entire family",
           "quote_sha256": "674e4dc06bb6c29cfb9930820438d60699ac90d24d0450dd3c9344d6c28ef08a",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Neb. Rev. Stat. 68-1726",
+          "role": "sets",
+          "url": "https://nebraskalegislature.gov/laws/statutes.php?statute=68-1726",
+          "locator": "(1)",
+          "quote": "Financial resources, excluding the primary home and furnishings and the primary automobile, shall not exceed four thousand dollars in value for a single individual and six thousand dollars in value for two or more individuals;",
+          "quote_sha256": "dda5e6e8eb9b7a080827617898d8fd8b2c9e4c3015b31bb56f3ef91135dc453d",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -125,9 +134,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The main limit held the one person amount; it now holds the amount for a family of 3, and the statute is cited."
       },
-      "notes": "July 1, 2025 is when the newest figure here began; the others are older. The resource limit is $4,000 for one person and $6,000 for two or more; that text is dated October 1, 1997 and is still posted. The 60 month limit covers families with an adult or minor parent who can work. No 24 month limit was found."
+      "notes": "July 1, 2025 is when the newest figure here began; the others are older. The resource limit is $4,000 for one person and $6,000 for two or more, in the statute and in rule text dated October 1, 1997. resource_limit_cents is for a family of 3. The statute leaves out the primary automobile with no test of its use; the agency's guidance leaves one vehicle out only when a member needs it for work or medical care, and this rule follows the guidance. The 60 month limit covers families with an adult or minor parent who can work. No 24 month limit was found. The need standard is due to change on July 1, 2027; no new table was published."
     }
   ],
   "tests": [
@@ -153,7 +162,7 @@
         "maximum_grant_added_person_counts_from_size": 11,
         "maximum_grant_other_tables_cents": null,
         "resource_test": true,
-        "resource_limit_cents": 400000,
+        "resource_limit_cents": 600000,
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": {

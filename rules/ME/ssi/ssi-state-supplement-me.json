@@ -68,6 +68,22 @@
           "quote": "Benefits for a couple must be equal to the sum of the amount of benefit for each individual in the couple.",
           "quote_sha256": "2a46822b923e78388998a75ac3cf0ec86539133e6749d3fc270f76f4e90b070a",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Fiscal note on LD 840, enacted as P.L. 2025, ch. 753",
+          "role": "explains",
+          "url": "https://legislature.maine.gov/legis/bills/bills_132nd/fiscalnotes/FN084005.htm",
+          "quote": "is equal to the sum of the benefit amount for each individual in the couple. Under current law, the benefit for a couple is equal to 150% of the benefit for an individual.",
+          "quote_sha256": "85f1aee36e6154a4fb4c45990e5795357af0686e7039f46ce55fd6d34d116b3f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Laws of Maine 2025, title page, on P.L. 2025, ch. 753",
+          "role": "explains",
+          "url": "https://lldc.mainelegislature.org/Open/Laws/2025/2025_PL_c752.pdf",
+          "quote": "THE GENERAL EFFECTIVE DATE FOR SECOND REGULAR SESSION NONEMERGENCY LAWS IS JULY 29, 2026",
+          "quote_sha256": "bd0f3a622b82367ba328ee1dfd633d6a16229086a448ba59b2819d98b153e96f",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -77,10 +93,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "First version. The Navigator held this figure and the shared rules did not."
+        "reason": "Checked again after a second reading: the law sets $20 for a couple, though the agency's chart still prints $15."
       },
       "title": "SSI supplement paid by Maine, person or couple living independently",
-      "notes": "The law makes the couple amount the sum of the two single amounts from July 29, 2026. The agency's chart still printed $15 on December 25, 2026."
+      "notes": "P.L. 2025, ch. 753 makes the couple amount the sum of the two single amounts from July 29, 2026, so it is $10 twice, or $20. The legislature paid for the change from fiscal year 2026-27. The agency's chart still printed $15 on December 25, 2026, and no agency notice of the $20 was found. The law governs. No change for 2027 was found."
     }
   ],
   "tests": [
@@ -96,6 +112,15 @@
     {
       "name": "In force on 2026-12-25",
       "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_cents": 1000,
+        "couple_cents": 2000
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
       "facts": {},
       "expect": {
         "individual_cents": 1000,

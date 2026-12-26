@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.tx",
   "title": "Cash assistance (TANF) figures, Texas",
-  "statement": "The main cash assistance (TANF) figures for Texas: the grant for each family size is in the linked rules; each person from size 16 on adds $89. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Texas: the grant for each family size is in the linked rules; each person from size 16 on adds $89; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Texas Health and Human Services Commission",
   "jurisdiction": "TX",
@@ -39,13 +39,13 @@
         "vehicle_value_not_counted_cents": 465000,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": 33.3,
-        "earned_income_deduction_note": "An applicant gets $120 and one third of the rest. After approval, 90 percent of the rest is left out for up to 4 months in 12.",
+        "earned_income_deduction_note": "An applicant gets $120 and one third of the rest in the first test. For the grant, $120 and then 90 percent of the rest, up to $1,400, is left out for 4 months in any 12. In other months only the $120 comes off.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.tx",
@@ -72,9 +72,7 @@
             "ontology.tx-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -121,6 +119,33 @@
           "quote": "* standard work-related expense (up to $120); * 1/3 earned income disregard for applicants; * 90 percent earned income deduction;",
           "quote_sha256": "4696881c1214bc480b2c8237a9d6713aa3ef6f373defc72d15d3ec91d7dcd8fb",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1425.3",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1420-types-deductions",
+          "locator": "A-1425.3",
+          "quote": "After subtracting the standard work-related expense, 90 percent of the remaining earnings (up to a cap of $1,400) is subtracted.",
+          "quote_sha256": "61f8889aac8bd6eb8ff71c6dd09eaf12e1aacb9c91ec85e83df361d06e64d418",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-1910",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-1910-general-policy",
+          "locator": "TANF",
+          "quote": "A household with a caretaker or second parent is limited to receiving TANF for 60 months.",
+          "quote_sha256": "fe91efc9c0fd54d821d2bf39d2622bef71a3bd9faf9895f282afa7f3b6f56169",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Texas Works Handbook A-2510",
+          "role": "sets",
+          "url": "https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy",
+          "locator": "TANF",
+          "quote": "When a caretaker or second parent receives 60 months of benefits, their entire household is ineligible.",
+          "quote_sha256": "382d8d4ad0be3020e5357d407f9e7148c1d50f4e2d6d272f78178558463f25fd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -130,9 +155,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The handbook limits only households with a caretaker or second parent, stops the whole household at 60 months, and caps the 90 percent deduction at $1,400."
       },
-      "notes": "October 1, 2026 is when the newest figure here began; the others are older. One caretaker with no second parent. The limit is 12, 24 or 36 months by tier, set by work history and schooling, and then the adult must wait 5 years. The linked rule holds the tiers."
+      "notes": "October 1, 2026 is when the newest figure here began; the others are older. One caretaker with no second parent. Two limits run. The first is 12, 24 or 36 months by tier, set by work history and schooling; the adult then comes off for 5 years and the children stay on. The second is 60 months, when the whole household stops. The linked rule holds the tiers. The 33.3 percent is the applicant's; the linked rules hold it as a divisor."
     }
   ],
   "tests": [
@@ -163,13 +188,13 @@
         "vehicle_value_not_counted_cents": 465000,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": 33.3,
-        "earned_income_deduction_note": "An applicant gets $120 and one third of the rest. After approval, 90 percent of the rest is left out for up to 4 months in 12.",
+        "earned_income_deduction_note": "An applicant gets $120 and one third of the rest in the first test. For the grant, $120 and then 90 percent of the rest, up to $1,400, is left out for 4 months in any 12. In other months only the $120 comes off.",
         "lifetime_limit_months": null,
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.tx",
@@ -196,9 +221,7 @@
             "ontology.tx-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       }
     }
   ],

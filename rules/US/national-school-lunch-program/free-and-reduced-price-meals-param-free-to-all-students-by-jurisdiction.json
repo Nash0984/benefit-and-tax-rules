@@ -23,9 +23,9 @@
         "AZ": "by-income",
         "CA": "breakfast-and-lunch",
         "CO": "breakfast-and-lunch",
-        "CT": "by-income",
+        "CT": "breakfast",
         "DC": "breakfast",
-        "DE": "by-income",
+        "DE": "breakfast",
         "FL": "by-income",
         "GA": "by-income",
         "GU": "breakfast-and-lunch",
@@ -212,6 +212,33 @@
           "quote": "universal free breakfast for all 1.7 million students",
           "quote_sha256": "8790a414d0dcbae89f1b10c0e6473719db198f4493813bcec4d9f0b020b6c631",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Governor of Connecticut, September 25, 2026, on Public Act 26-68",
+          "role": "sets",
+          "url": "https://portal.ct.gov/governor/news/press-releases/2026/09-2026/governor-lamont-and-lt-governor-bysiewicz-remind-families-and-students",
+          "locator": "Connecticut",
+          "quote": "All K-12 public school students are eligible to receive breakfast at no cost and there is no need to apply.",
+          "quote_sha256": "cc5cea20b519c4147d33a9d280092a1f4daca4af3faca3b9f509ba6fecd9a138",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "14 Del. C. 4137C(b), 85 Del. Laws ch. 110",
+          "role": "sets",
+          "url": "https://legis.delaware.gov/SessionLaws/Chapter?id=42272",
+          "locator": "Delaware",
+          "quote": "A public school that participates in the School Breakfast Program shall make available a breakfast free of charge to any attending student regardless of household income.",
+          "quote_sha256": "15bd66ad5b9b854932b51c778401d2ac5812c0c87f787ae245119849e9275522",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "85 Del. Laws ch. 110, section 2",
+          "role": "sets",
+          "url": "https://legis.delaware.gov/SessionLaws/Chapter?id=42272",
+          "locator": "Delaware",
+          "quote": "This Act takes effect immediately and is to be implemented beginning July 1, 2026.",
+          "quote_sha256": "df6168574c9230eb64d2763ff210c2dc01b8b0df2f45ed30aa47c3e7704d3061",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -221,10 +248,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "First version. The Navigator held this figure and the shared rules did not."
+        "reason": "A second reading found that breakfast became free to every public school student in Connecticut and Delaware in school year 2026-27."
       },
       "title": "School meals free to every student, by jurisdiction, school year 2026-27",
-      "notes": "Every jurisdiction set to by income has no law or notice that was found to make breakfast or lunch free to all students. That part was checked against a November 2026 policy report of the Education Commission of the States and a March 2026 journal review that names the same nine jurisdictions for breakfast and lunch. Single schools and districts anywhere may serve everyone free under the Community Eligibility Provision. In Colorado each district chooses whether to join. Michigan renews its program in each yearly budget. In Washington, schools with kindergarten to fourth grade serve everyone free when 30 percent of students qualify. In Hawaii meals are free up to 300 percent of the poverty guideline from school year 2026-27. American Samoa is left out, because no source was found. A city or county uses the answer of the jurisdiction it is in. The date is the start of the school year read, not the start of each law."
+      "notes": "Every jurisdiction set to by income has no law or notice that was found to make breakfast or lunch free to all students. That part was checked against a November 2026 policy report of the Education Commission of the States and a March 2026 journal review that names the same nine jurisdictions for breakfast and lunch. Single schools and districts anywhere may serve everyone free under the Community Eligibility Provision. In Colorado each district chooses whether to join. Michigan renews its program in each yearly budget. In Washington, schools with kindergarten to fourth grade serve everyone free when 30 percent of students qualify. In Hawaii meals are free up to 300 percent of the poverty guideline from school year 2026-27. Connecticut pays for free breakfast from this school year under its fiscal year 2027 budget, and also makes lunch free for students who qualify for reduced price. Delaware requires free breakfast from July 1, 2026. In both, the school must take part in the federal breakfast program. American Samoa is left out: its school lunch program says it serves affordable meals to all children, and no official page was found that says the meals are free to every student. A city or county uses the answer of the jurisdiction it is in. The date is the start of the school year read, not the start of each law."
     }
   ],
   "tests": [
@@ -239,9 +266,9 @@
         "AZ": "by-income",
         "CA": "breakfast-and-lunch",
         "CO": "breakfast-and-lunch",
-        "CT": "by-income",
+        "CT": "breakfast",
         "DC": "breakfast",
-        "DE": "by-income",
+        "DE": "breakfast",
         "FL": "by-income",
         "GA": "by-income",
         "GU": "breakfast-and-lunch",

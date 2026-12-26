@@ -76,6 +76,14 @@
           "quote": "Starting February 21, 2022, the income limits for the PACENET program will be as follows:",
           "quote_sha256": "06b86ec9fcdb33ab474b7ceed8378ed12cec49afbda384ec2666a5712e1806d0",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Pennsylvania General Assembly, Senate Bill 731 of 2025",
+          "role": "explains",
+          "url": "https://www.palegis.us/legislation/bills/2025/sb731",
+          "quote": "Referred to RULES AND EXECUTIVE NOMINATIONS, Nov. 12, 2025",
+          "quote_sha256": "bea647dd9e322cda181c7b1d7d3f0c35bfd9a141a0972253294f44f4b6eb9acc",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -88,7 +96,7 @@
         "reason": "First version. Another of the owner's tools needs this figure and the shared rules did not hold it."
       },
       "title": "PACE and PACENET income limits, age and copays",
-      "notes": "The date is when the PACENET limits last rose. PACE limits and the copays are older; their start was not looked up. Income is last calendar year's, and Medicare Part B premiums do not count. No change for 2027 has been enacted. Through December 31, 2027, a member whose Social Security raise puts them over the limit keeps the benefit, under Act 49 of 2025. A copay covers a 30 day supply."
+      "notes": "The date is when the PACENET limits last rose. PACE limits and the copays are older; their start was not looked up. Income is last calendar year's, and Medicare Part B premiums do not count. No change for 2027 has been enacted. Senate Bill 731, which would raise the PACENET limits to $45,000 and $55,000, passed both chambers in different forms but is not law; its last action is a Senate committee referral on November 12, 2025. Through December 31, 2027, a member whose Social Security raise puts them over the limit keeps the benefit, under Act 49 of 2025. A copay covers a 30 day supply."
     }
   ],
   "tests": [

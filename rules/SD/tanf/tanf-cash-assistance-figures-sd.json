@@ -42,7 +42,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "One main vehicle is not counted. A second one worth up to the cap in fair market value, used by the family for trips, work or school, is also not counted.",
+        "vehicles_not_counted": "One main vehicle is not counted. A second one worth up to the cap in fair market value, used by the family for trips, work or school, is also not counted, nor is one that earns income or that carries water or heating fuel to a home without them.",
         "vehicle_value_not_counted_cents": 465000,
         "earned_income_flat_deduction_cents": 9000,
         "earned_income_percent_deducted": null,
@@ -120,6 +120,24 @@
           "quote": "An assistance unit that includes a parent who has received assistance for 60 months is ineligible for assistance",
           "quote_sha256": "882d833aa4db2863df959ea69f1cfed1a0909ff20973f08878a372f05721e0ee",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD chapter 67:10:04",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:04",
+          "locator": "67:10:04, exempt resources",
+          "quote": "(7)  An income-producing vehicle;",
+          "quote_sha256": "72c76f15a3f38213344ffe2f5fe57e6c1075d8d98651912edafa955d50309138",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ARSD 67:10:01:16",
+          "role": "sets",
+          "url": "https://sdlegislature.gov/Rules/Administrative/67:10:01:16",
+          "locator": "67:10:01:16",
+          "quote": "This limit applies to those cases in which the parent is ineligible for assistance under the provisions of subdivision 67:10:01:05(1), (2), or (4) and to those cases in which the parent is disqualified from assistance under the provisions of chapter 67:10:09.",
+          "quote_sha256": "b9992ff134918d8a21958f8591c426a2c30f96005fdd838f165deecdb28d4e66",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -129,9 +147,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The rule holds some child only cases to the 60 months, those with an ineligible or disqualified parent in the home, and it leaves out more kinds of vehicle."
       },
-      "notes": "July 1, 2026 is when the newest figure here began; the others are older. The linked rule holds the amounts for a family with a parent ($672 for 3 people living on their own) up to 12 people. Each person after the twelfth adds $53."
+      "notes": "July 1, 2026 is when the newest figure here began; the others are older. The linked rule holds the amounts for a family with a parent ($672 for 3 people living on their own) up to 12 people. Each person after the twelfth adds $53. The 60 months do apply to a case with only children on the grant when a parent in the home is ineligible or disqualified. They do not when the children live with a relative who is not a parent."
     }
   ],
   "tests": [
@@ -165,7 +183,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "One main vehicle is not counted. A second one worth up to the cap in fair market value, used by the family for trips, work or school, is also not counted.",
+        "vehicles_not_counted": "One main vehicle is not counted. A second one worth up to the cap in fair market value, used by the family for trips, work or school, is also not counted, nor is one that earns income or that carries water or heating fuel to a home without them.",
         "vehicle_value_not_counted_cents": 465000,
         "earned_income_flat_deduction_cents": 9000,
         "earned_income_percent_deducted": null,

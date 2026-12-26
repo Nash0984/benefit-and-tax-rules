@@ -26,13 +26,13 @@
         "income_limit_step_per_person_monthly_cents": 194700,
         "continuing_income_limit_monthly_cents_family_of_3": 1021900,
         "copayment_at_initial_limit_family_of_3": {
-          "amount_cents": 119387,
+          "amount_cents": 123895,
           "per": "month",
           "charged_per": "family"
         },
         "copayment_percent_of_income_at_initial_limit_family_of_3": 12.1,
         "no_copayment_up_to_percent_of_poverty_guideline": 100,
-        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
         "center_full_time_payment_rate": {
           "infant_cents": 11080,
           "toddler_cents": 8696,
@@ -51,6 +51,15 @@
           "retrieved_at": "2026-12-25"
         },
         {
+          "citation": "Massachusetts Department of Early Education and Care, EEC Financial Assistance Parent Fee Table, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://www.mass.gov/doc/fy27-parent-fee-chart/download",
+          "locator": "Fee level 28 and instructions",
+          "quote": "EEC FINANCIAL ASSISTANCE PARENT FEE TABLE - EFFECTIVE OCTOBER 1, 2026 ... | 85% SMI | 28 | 8044 | 8272.6 | 9922 | 10219.1 | 11825 | 12165.6 |",
+          "quote_sha256": "93cb26160d09c788d65ce5f466d18d72b6e0c60f4f573e4b354de595a1823eb1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
           "citation": "Massachusetts CCDF Plan, FFY 2025 to 2027, Amendment 3 (approved 2026-08-31)",
           "role": "sets",
           "url": "https://www.mass.gov/doc/ma-eec-ccdf-state-plan-ffy-2025-2027-amend-3/download",
@@ -61,15 +70,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The fee table for October 2026 replaces the fee at the October 2025 limit from the plan."
       },
-      "notes": "Families may enter and continue up to 85 percent of the state median income since January 1, 2026. The copayment is the share at the October 2025 limit. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+      "notes": "Families may enter and continue up to 85 percent of the state median income since January 1, 2026. The copayment is worked out from the fee table: 15.6 percent of the part of $10,219 above the poverty guideline of $2,277, for full time care. Further children pay less. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
     }
   ],
   "tests": [
@@ -87,13 +96,13 @@
         "income_limit_step_per_person_monthly_cents": 194700,
         "continuing_income_limit_monthly_cents_family_of_3": 1021900,
         "copayment_at_initial_limit_family_of_3": {
-          "amount_cents": 119387,
+          "amount_cents": 123895,
           "per": "month",
           "charged_per": "family"
         },
         "copayment_percent_of_income_at_initial_limit_family_of_3": 12.1,
         "no_copayment_up_to_percent_of_poverty_guideline": 100,
-        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 227700,
         "center_full_time_payment_rate": {
           "infant_cents": 11080,
           "toddler_cents": 8696,

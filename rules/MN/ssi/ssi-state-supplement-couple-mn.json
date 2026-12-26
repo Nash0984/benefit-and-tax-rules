@@ -63,6 +63,14 @@
           "quote": "Married couple living alone $1,582.00",
           "quote_sha256": "85ed76e3a154b0c79990e5de950a90367ff0e5ce103664f73adcd0d9af472baf",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minnesota DHS Combined Manual 0020.21, draft for issue 01/2027",
+          "role": "explains",
+          "url": "https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-088214.pdf",
+          "quote": "Married couple living alone\n$1,635.00",
+          "quote_sha256": "a215100687e3b76ac4328a896c678e40bd30d2d77ee3b1c24f845067b6cd17fd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -75,7 +83,7 @@
         "reason": "First version. The Navigator held this figure and the shared rules did not."
       },
       "title": "SSI supplement paid by Minnesota, couple living independently",
-      "notes": "The federal couple payment rises $53, from $1,491 to $1,544, so the standard rises to $1,635. $1,635 less $1,544, plus $20, is $111. The agency had not posted the 2027 standard on December 25, 2026."
+      "notes": "The federal couple payment rises $53, from $1,491 to $1,544, so the standard rises to $1,635. $1,635 less $1,544, plus $20, is $111. The agency's draft manual pages for January 2027 print the same standard."
     }
   ],
   "tests": [

@@ -60,6 +60,22 @@
           "quote": "(2) The standard disregard shall be $20.00 for an individual and applicant or nonapplicant spouse",
           "quote_sha256": "09384986f9256f75cd2b38b9f0acd769b84932c92014ba5d2a09aa176be2a200",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Hampshire Bureau of Developmental Services, 2027 Standard of Need and Income Changes",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sites/g/files/ehbemt476/files/documents2/bdsstandardofneed.pdf",
+          "quote": "• **$1,043 per month** formerly $1,008",
+          "quote_sha256": "1b99d18c23f9475d678a602fee1262f72488cb94267d3408bc07bf4194a322b1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "N.H. Admin. Rules He-W 658.03(e)",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/new-hampshire/N-H-Admin-Code-SS-He-W-658.03",
+          "quote": "When SSI benefits change\ndue to a cost of living increase, the following method shall be used to\ndetermine the standard of need for each AG size",
+          "quote_sha256": "2b032cde1a81c0559b4629401e1fdf776b4354d18e4bdd6f45f4290624f6515a",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -72,13 +88,22 @@
         "reason": "First version. The Navigator held this figure and the shared rules did not."
       },
       "title": "SSI supplement paid by New Hampshire, person or couple living independently",
-      "notes": "In effect by January 1, 2011; the true start is not shown and may be earlier. The payment is the standard of need less income after the standard disregard. In 2026 that is $1,008 less $981 for one person and $1,492 less $1,471 for a couple. In 2027 the one person standard is $1,043, which again leaves $27. The 2027 couple standard was not found."
+      "notes": "In effect by January 1, 2011; the true start is not shown and may be earlier. The payment is the standard of need less income after the standard disregard. In 2026 that is $1,008 less $981 for one person and $1,492 less $1,471 for a couple. In 2027 the one person standard is $1,043, which again leaves $27. The 2027 couple standard was not found in print. The rule adds a fixed amount to the SSI couple rate, $1 in 2026, so the 2027 standard works out to $1,545 and leaves $21 again."
     }
   ],
   "tests": [
     {
       "name": "In force on 2026-12-25",
       "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_cents": 2700,
+        "couple_cents": 2100
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
       "facts": {},
       "expect": {
         "individual_cents": 2700,

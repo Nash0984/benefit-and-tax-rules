@@ -81,19 +81,27 @@
           "quote": "For beneficiaries with a maximum of five dependents, the maximum weekly benefit rate will be $971.",
           "quote_sha256": "1ea64f1bc97ec0ef7fbd707dec7d6083cbcc59cb0f529fc6bc460edfe27d2e9d",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "R.I. Department of Labor and Training, 2027 UI and TDI Quick Reference (effective January 1, 2027)",
+          "role": "explains",
+          "url": "https://dlt.ri.gov/sites/g/files/xkgbur571/files/2026-12/Jan.%202027%20Quick%20Reference.pdf",
+          "quote": "$87 per week $183 per week",
+          "quote_sha256": "2f1636bf4f56661abd72c8bcfeeea5fa6b724257befc8689f2246d08e9807423",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found figures this rule lacked. The 2027 minimum was added to the notes."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Applies to new claims with an effective date of July 1, 2026, or later. The first figure is without dependents and the second includes the most a claimant can get for dependents. Minimum WBA July 2026: $82 - $132. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to new claims with an effective date of July 1, 2026, or later. The first figure is without dependents and the second includes the most a claimant can get for dependents. Minimum WBA July 2026: $82 - $132. For claims from January 1, 2027 the minimum is $87. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

@@ -13,7 +13,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2024-01-01"
+        "from": "2024-02-01"
       },
       "status": "active",
       "value": {
@@ -30,7 +30,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "One vehicle the family uses to get around is not counted, whatever its value. A licensed vehicle needed to move a disabled member is also not counted. Any other vehicle counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -40,7 +40,7 @@
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
         "child_only_cases_time_limited": false,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.wa",
@@ -63,10 +63,7 @@
             "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wa"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit",
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -95,6 +92,24 @@
           "quote": "(ii) A parent who is ineligible due to citizenship, or (iii) A parent who is ineligible due to felony status; (c) An adult caretaker, other than an ineligible parent",
           "quote_sha256": "04ba894d30fca16bfcf458c67e1077355284ef7d5d226fe7a891e4ca71c4b35d",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "WAC 388-470-0070",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/wac/default.aspx?cite=388-470-0070",
+          "locator": "(3)",
+          "quote": "(3) The entire value of one vehicle is excluded when the vehicle is used by the assistance unit or household as a means of transportation.",
+          "quote_sha256": "8ea640eeddf6ae13708f7e618d117bb8cdc55da3240d4b7dc8e8b434da938572",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RCW 74.08A.010",
+          "role": "sets",
+          "url": "https://app.leg.wa.gov/rcw/default.aspx?cite=74.08A.010",
+          "locator": "(1)",
+          "quote": "(1) A family that includes an adult who has received temporary assistance for needy families for 60 months after July 27, 1997, shall be ineligible for further temporary assistance for needy families assistance.",
+          "quote_sha256": "7a0a132c35a3132800f8b88d72989b8cdae5622d96666f3fbed6808e8992eb6b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -104,9 +119,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It found the vehicle rule, which this rule had listed as not found."
       },
-      "notes": "January 1, 2024 is when the newest figure here began; the others are older. The size 10 amount is for 10 or more."
+      "notes": "February 1, 2024 is when the newest figure here, the $12,000 resource limit in the linked rule, began; the grants began January 1, 2024. The linked rule keeps its old id, which says 3000. Many families get more time after 60 months under WAC 388-484-0006. The size 10 amount is for 10 or more."
     }
   ],
   "tests": [
@@ -128,7 +143,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "One vehicle the family uses to get around is not counted, whatever its value. A licensed vehicle needed to move a disabled member is also not counted. Any other vehicle counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -138,7 +153,7 @@
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
         "child_only_cases_time_limited": false,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.wa",
@@ -161,10 +176,7 @@
             "workbook.yaml.tanf-tanf-eid-gross-earned-pct.wa"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit",
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       }
     }
   ],

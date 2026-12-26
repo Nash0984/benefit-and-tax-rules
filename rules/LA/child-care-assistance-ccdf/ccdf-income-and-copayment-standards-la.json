@@ -13,7 +13,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-12-25"
+        "from": "2026-02-01"
       },
       "status": "active",
       "value": {
@@ -42,6 +42,15 @@
       },
       "legal_basis": [
         {
+          "citation": "Louisiana Department of Education, 2026-2027 Early Childhood Family Eligibility Income Limits",
+          "role": "sets",
+          "url": "https://doe.louisiana.gov/docs/default-source/early-childhood/2026-2027-early-childhood-family-eligibility-income-limits.pdf?sfvrsn=ed801156_3",
+          "locator": "Child Care Assistance Program (CCAP) and CCAP B-3",
+          "quote": "Child Care Assistance Program (CCAP) and CCAP B-3: 85% SMI (effective February 1, 2026) ... 2 People ~ $4,727 3 People ~ $5,839 ... 4 People ~ $6,951",
+          "quote_sha256": "24c5a21602886a56620358d34ddfd8c5279e30edae6efdb8f727a1a9405e393c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
           "citation": "Louisiana Department of Education, 85% State Median Income 2026 Sliding Fee Scale",
           "role": "sets",
           "url": "https://doe.louisiana.gov/docs/default-source/early-childhood/ccap-sliding-fee-scale.pdf?sfvrsn=a5728c1f_3",
@@ -61,15 +70,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. A second agency chart gives the true start date, February 1, 2026."
       },
-      "notes": "In effect by December 25, 2026; the true start is not shown and may be earlier. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+      "notes": "The scale does not say whether the copayment is for each child or for the family; the agency says it is applied to the daily child care rate, which is set for each child. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
     }
   ],
   "tests": [

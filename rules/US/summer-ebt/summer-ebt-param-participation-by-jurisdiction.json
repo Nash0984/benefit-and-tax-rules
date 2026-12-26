@@ -123,6 +123,15 @@
           "quote": "Cards began mailing in early July, and will continue to be mailed weekly as more children are approved for SUN Bucks.",
           "quote_sha256": "0b4485b49fa1f58f27080e722b80041f614a24e2287293af6b4c79b6a2a8dd79",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "CNMI Public School System student portal, Nutrition Assistance Program press release of December 10, 2026",
+          "role": "explains",
+          "url": "https://cnmipss.infinitecampus.org/campus/portal/students/nmi.jsp",
+          "locator": "Northern Mariana Islands",
+          "quote": "CNMI Nutrition Assistance Program (NAP) Announced Sun Bucks Program Issuance Schedule for **December 2026** .",
+          "quote_sha256": "41d0e1c19241e95d46a68becca1112073a6efc49e16d7273ba023053d77e2e0b",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -135,7 +144,7 @@
         "reason": "First version. The Navigator held this figure and the shared rules did not."
       },
       "title": "Summer EBT: which jurisdictions take part, by jurisdiction, summer 2026",
-      "notes": "USDA shows who takes part only as map colors. The colors were read on December 6, 2026 for drive.fact-register.summer-ebt-jurisdictions-participating-in-summer-2026.us, and agree with two lists others made from the same map in October 2026. The map marks the Virgin Islands as planning to take part, while USDA's page for the Virgin Islands says the benefit is available. The Tribal Nations are the Cherokee Nation, Chickasaw Nation, Choctaw Nation of Oklahoma, Muscogee (Creek) Nation and Otoe-Missouria Tribe. USDA had published no list for summer 2027 on December 25, 2026, so this version ends with the year. Indiana told USDA on December 10, 2026 that it wants to take part in 2027, and Tennessee has said it will. A city or county uses the answer of the jurisdiction it is in."
+      "notes": "USDA shows who takes part only as map colors. The colors were read on December 6, 2026 for drive.fact-register.summer-ebt-jurisdictions-participating-in-summer-2026.us, and agree with two lists others made from the same map in October 2026. The map marks the Virgin Islands as planning to take part, while USDA's page for the Virgin Islands says the benefit is available. The Tribal Nations are the Cherokee Nation, Chickasaw Nation, Choctaw Nation of Oklahoma, Muscogee (Creek) Nation and Otoe-Missouria Tribe. USDA had published no list for summer 2027 on December 25, 2026, so this version ends with the year. Indiana told USDA on December 10, 2026 that it wants to take part in 2027, and Tennessee has said it will. A city or county uses the answer of the jurisdiction it is in. The Northern Mariana Islands gave out the 2026 benefit late: pickup began December 14, 2026 and stays open through January 29, 2027."
     }
   ],
   "tests": [

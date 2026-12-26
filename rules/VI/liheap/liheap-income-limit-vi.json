@@ -37,6 +37,14 @@
           "quote": "Applicant must be 60 years or older or have a senior residing in the household or 18 years & older with a",
           "quote_sha256": "5bd7aad04553a98a9660d4efbab902d8968ce84a92e628a3afc835be908b6e89",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Virgin Islands DHS, fiscal year 2027 budget testimony, August 5, 2026",
+          "role": "explains",
+          "url": "https://legvi.org/committeemeetings/Budget,%20Appropriations%20and%20Finance/FY%202027%20Budget%20Hearings/August%205,%202026%20DOH%20DHS%20VIHA/Block%20II/VI%20Department%20of%20Human%20Services/Testimony/VIDHS%20FY2027%20Budget%20Testimony-REV.pdf",
+          "quote": "Energy Crisis Assistance (ECAP / LIHEAP)",
+          "quote_sha256": "9d2211cfa7f5febf3edc5cd0de3bd019ab3bdda6cd3c926bfc9848d9ee3eefef",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -49,7 +57,7 @@
         "reason": "First version. The Navigator held this figure and the shared rules did not."
       },
       "title": "LIHEAP income limit, U.S. Virgin Islands",
-      "notes": "In effect by April 21, 2023, the date of an older copy with the same amounts; the true start is not shown and may be earlier. The amounts are before taxes and do not follow the poverty guideline."
+      "notes": "In effect by April 21, 2023, the date of an older copy with the same amounts; the true start is not shown and may be earlier. The amounts are before taxes and do not follow the poverty guideline. The agency's budget testimony names the program as its LIHEAP program. Its fiscal year 2027 plan was not found, and the LIHEAP Clearinghouse table drawn from the 2027 plans has no line for the Virgin Islands. Federal law caps LIHEAP at the higher of 150 percent of the poverty guideline or 60 percent of median income, so whether these dollar limits match the plan is not settled."
     }
   ],
   "tests": [

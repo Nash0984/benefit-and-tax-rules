@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.pa",
   "title": "Cash assistance (TANF) figures, Pennsylvania",
-  "statement": "The main cash assistance (TANF) figures for Pennsylvania: the grant for each family size is in the linked rules; each person from size 7 on adds $83. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Pennsylvania: the grant for each family size is in the linked rules; each person from size 7 on adds $83; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Pennsylvania Department of Human Services",
   "jurisdiction": "PA",
@@ -27,7 +27,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "One vehicle is not counted, whatever its value. The equity in any other vehicle counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -36,8 +36,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "tanf.family-size-allowance.pa"
@@ -55,10 +55,7 @@
             "ontology.pa-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit",
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -69,6 +66,33 @@
           "quote": "1 2 3 4 5 6 each additional person $215 $330 $421 $514 $607 $687 $83",
           "quote_sha256": "3db5ad79e29f304dc1030adf8765225538cbca00e838bb8fba57c8259263ffe1",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code 141.41",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter141/s141.41.html",
+          "locator": "(d)(1)",
+          "quote": "A family is ineligible for TANF assistance if it includes an adult head of household or spouse of head of household who has received 60 months of TANF assistance.",
+          "quote_sha256": "d4614ff134acc803fea37c89b5a053d56c65f75ad48fd1b0c47af63d309c5af1",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code 141.41",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter141/s141.41.html",
+          "locator": "(d)(2)",
+          "quote": "a family does not include a specified relative who is not included in the TANF mandatory filing unit",
+          "quote_sha256": "fd830045ef8efcf733add5510ebb8ea6561c3b74e857aa7813e5424d575a53d4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "55 Pa. Code 177.21",
+          "role": "sets",
+          "url": "https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/055/chapter177/s177.21.html",
+          "locator": "(a)(2)",
+          "quote": "The full value of one vehicle per TANF or GA budget group.",
+          "quote_sha256": "d3ad57d20b13543bcbe32a25869b2f494763fad4d7382b010dea188425498ee2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -78,9 +102,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The regulation answers both time limit points and the vehicle rule, which this rule had left open."
       },
-      "notes": "February 3, 1990 is when the newest figure here began; the others are older. Each person after the sixth adds $83 in every county schedule. The linked rule holds the grant by county."
+      "notes": "February 3, 1990 is when the newest figure here began; the others are older. Each person after the sixth adds $83 in every county schedule. The linked rule holds the grant by county. Families who meet a hardship test can go on past 60 months under Extended TANF, which has no limit of its own."
     }
   ],
   "tests": [
@@ -99,7 +123,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "One vehicle is not counted, whatever its value. The equity in any other vehicle counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -108,8 +132,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "tanf.family-size-allowance.pa"
@@ -127,10 +151,7 @@
             "ontology.pa-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit",
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       }
     }
   ],

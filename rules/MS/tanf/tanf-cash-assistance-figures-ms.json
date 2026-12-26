@@ -13,7 +13,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2021-07-01"
+        "from": "2021-04-01"
       },
       "status": "active",
       "value": {
@@ -103,6 +103,15 @@
           "quote": "The 60-month time limit does not apply to child only cases.",
           "quote_sha256": "297752c1b3bda603b0d5d661fff906a8cafb5f2150cdfc086d1d3c7818908c67",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi DHS, Historic TANF increase (April 30, 2021)",
+          "role": "sets",
+          "url": "https://www.mdhs.ms.gov/post/historic-tanf-increase-delivered-to-mississippi-tanf-recipients-beginning-today",
+          "locator": "April 2021 payments",
+          "quote": "On April 30, payments will be issued to make up the difference between the TANF benefit amount issued April 1 and the new amount for which the household will be eligible.",
+          "quote_sha256": "59fde92fb577f8b9845e71ffa29db16d6525c9d18cefc21155b20761d5e3bff2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -112,9 +121,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The agency's notice shows that the higher amounts were paid from April 2021, three months before the July 1 date this rule had."
       },
-      "notes": "In effect by July 1, 2021; the true start is not shown and may be earlier. The act took effect when it was passed in the 2021 session. It sets $200 for the first person, $36 for the second and $24 for each one after. A new worker may leave out all earnings once, for six months. The lifetime limit of 60 months, cut to 24 for an adult not in an approved work activity, is in the linked rule."
+      "notes": "April 1, 2021 is the first month paid at these amounts; the agency topped up April's payment on April 30, 2021. The other figures here are older. The amount for three people was $170 before. It sets $200 for the first person, $36 for the second and $24 for each one after. A new worker may leave out all earnings once, for six months. The lifetime limit of 60 months, cut to 24 for an adult not in an approved work activity, is in the linked rule."
     }
   ],
   "tests": [

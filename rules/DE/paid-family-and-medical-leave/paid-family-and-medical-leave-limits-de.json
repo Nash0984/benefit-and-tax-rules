@@ -95,8 +95,8 @@
         "weeks_medical": 6,
         "weeks_combined": 12,
         "earnings_minimum_cents": null,
-        "contribution_percent_total": null,
-        "contribution_percent_worker_maximum": null,
+        "contribution_percent_total": 0.8,
+        "contribution_percent_worker_maximum": 0.4,
         "contribution_wage_limit": null,
         "weeks_parental": 12,
         "hours_minimum": 1250
@@ -125,19 +125,35 @@
           "quote": "Delaware Paid Leave offers paid leave to employees who have been employed for at least one year and have worked at least 1,250 hours with a single employer. ... Employers can require employees to contribute up to half the cost.",
           "quote_sha256": "120822d601b5853fb70d421e39a72ea590f5f62edaa3872798f2025ad0a2c737",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "19 Del. Admin. Code 1401, section 6.6",
+          "role": "sets",
+          "url": "https://regulations.delaware.gov/AdminCode/title19/1401",
+          "quote": "Current rates are in effect for 52 weeks and will automatically renew at the same rates as stated in the Act. Beginning in 2027, if there is a new rate, the new rate will be changed by modification to this regulation. Employers will be provided at least 90 days' notice of any change in the payroll contributions rates for this program.",
+          "quote_sha256": "523784b5505935acf43ec0331231214117e3c61bef052690ecc96c8be8ca75c6",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "19 Del. C. 3705(b)",
+          "role": "sets",
+          "url": "https://delcode.delaware.gov/title19/c037/",
+          "quote": "For 2025 and 2026, the contribution rate for medical leave benefits as a percentage of wages is 0.4%. ... For 2025 and 2026, the contribution rate for family caregiving leave benefits as a percentage of wages is 0.08%. ... For 2025 and 2026, the contribution rate for parental leave benefits as a percentage of wages is 0.32%.",
+          "quote_sha256": "ee99e97312de22874fe1a0c0dcb662d5bd8d9c4a16076015391c19f15646b089",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "First version. The Navigator held this figure and the shared rules did not."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found figures this rule lacked. The 2027 contribution rate was filled from the regulation."
       },
       "title": "Paid family and medical leave limits, Delaware",
-      "notes": "There is no earnings test: the person needs one year and 1,250 hours with one employer. The 6 weeks for medical, caregiving and military leave together are counted over 24 months. The department sets the 2027 contribution rate. It was not found. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
+      "notes": "There is no earnings test: the person needs one year and 1,250 hours with one employer. The 6 weeks for medical, caregiving and military leave together are counted over 24 months. The 0.8 percent for 2027 follows from the department's regulation, which renews the rates by itself unless the regulation is changed with 90 days' notice. No page that prints a 2027 rate and no such change was found on December 26, 2026. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
     }
   ],
   "tests": [
@@ -176,8 +192,8 @@
         "weeks_medical": 6,
         "weeks_combined": 12,
         "earnings_minimum_cents": null,
-        "contribution_percent_total": null,
-        "contribution_percent_worker_maximum": null,
+        "contribution_percent_total": 0.8,
+        "contribution_percent_worker_maximum": 0.4,
         "contribution_wage_limit": null,
         "weeks_parental": 12,
         "hours_minimum": 1250

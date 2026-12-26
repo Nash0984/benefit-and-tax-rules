@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.la",
   "title": "Cash assistance (TANF) figures, Louisiana",
-  "statement": "The main cash assistance (TANF) figures for Louisiana: the grant for each family size is in the linked rules; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Louisiana: the grant for each family size is in the linked rules; there is no resource limit; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Louisiana Department of Health",
   "jurisdiction": "LA",
@@ -33,7 +33,7 @@
         "maximum_grant_each_added_person_cents": null,
         "maximum_grant_added_person_counts_from_size": null,
         "maximum_grant_other_tables_cents": null,
-        "resource_test": null,
+        "resource_test": false,
         "resource_limit_cents": null,
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
@@ -64,9 +64,7 @@
             "fr-la-tanf-state-time-limit"
           ]
         },
-        "not_found": [
-          "resource_test"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -104,6 +102,15 @@
           "quote": "has received benefits for 24 of the prior 60 months. There is a 60-month lifetime limit if the assistance unit includes a parent/caretaker relative.",
           "quote_sha256": "318b586af33f7480a3b8d00244b80a3bab4dd383611a0f9910befd512ec0ba62",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana TANF section, WIOA Combined State Plan, program years 2024 to 2027",
+          "role": "sets",
+          "url": "https://www.laworks.net/Downloads/WIOA/WIOA_Appendix_4_2024.pdf",
+          "locator": "Family Independence Temporary Assistance Program",
+          "quote": "Resources are assets or possessions that a household can convert to cash to meet needs. All resources are\nexcluded when determining eligibility.",
+          "quote_sha256": "32e32b60e9dad8f970800fc34b4fff473fb5fc34a8c0cadd46ae57801880f3a2",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -113,7 +120,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The state plan says that all resources are left out, a point this rule had left open."
       },
       "notes": "January 1, 2023 is when the newest figure here began; the others are older. Above 18 people the manual adds the grant for the extra number to the grant for 18 and takes off $100. The 24 month limit looks back 60 months. There is also a 60 month lifetime limit when a parent or relative is on the grant."
     }
@@ -140,7 +147,7 @@
         "maximum_grant_each_added_person_cents": null,
         "maximum_grant_added_person_counts_from_size": null,
         "maximum_grant_other_tables_cents": null,
-        "resource_test": null,
+        "resource_test": false,
         "resource_limit_cents": null,
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
@@ -171,9 +178,7 @@
             "fr-la-tanf-state-time-limit"
           ]
         },
-        "not_found": [
-          "resource_test"
-        ]
+        "not_found": null
       }
     }
   ],

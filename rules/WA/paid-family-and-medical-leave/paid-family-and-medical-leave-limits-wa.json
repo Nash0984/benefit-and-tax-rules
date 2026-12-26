@@ -28,7 +28,7 @@
         "weeks_combined": 16,
         "earnings_minimum_cents": null,
         "contribution_percent_total": 1.13,
-        "contribution_percent_worker_maximum": null,
+        "contribution_percent_worker_maximum": 0.8072,
         "contribution_wage_limit": "social-security-wage-base",
         "weeks_added_pregnancy_complications": 2,
         "hours_minimum": 820
@@ -73,19 +73,27 @@
           "quote": "The premium rate will be 1.2%. The rate for 2026 is 1.13%. Employers will pay 29.3% of the total premium and employees will pay 70.7%.",
           "quote_sha256": "6d46b5d9db69e39b1c287c1a48505932dd880f670d5cd70f2f4839169b4c7058",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Washington Employment Security Department, premium rate increases to 1.13% in 2026 (October 29, 2025)",
+          "role": "sets",
+          "url": "https://esd.wa.gov/about-us/news-release/2025/paid-family-medical-leave-premium-rate-increases-113-2026",
+          "quote": "The premium rate will be 1.13%. The rate for 2025 is 0.92%. ... Employers will pay 28.57% of the total premium and employees will pay 71.43%.",
+          "quote_sha256": "bd83a650de2dd0becbb2663ab5a23a1ad714cc42225212c0f1bea39d3914f6ec",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "First version. The Navigator held this figure and the shared rules did not."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found figures this rule lacked. The 2026 worker share was filled."
       },
       "title": "Paid family and medical leave limits, Washington",
-      "notes": "There is no earnings test: a person needs 820 hours of work. Serious complications in pregnancy add 2 weeks, for 14 medical and 18 combined. The line is half of the $1,830 average weekly wage. The 2026 worker share was not read. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
+      "notes": "There is no earnings test: a person needs 820 hours of work. Serious complications in pregnancy add 2 weeks, for 14 medical and 18 combined. The line is half of the $1,830 average weekly wage. Workers pay 71.43 percent of the 1.13 percent. Worked out: 1.13 x 0.7143 = 0.8072. A null means the source sets no such figure or it was not found. The contribution figures are percents of wages."
     },
     {
       "effective": {
@@ -180,7 +188,7 @@
         "weeks_combined": 16,
         "earnings_minimum_cents": null,
         "contribution_percent_total": 1.13,
-        "contribution_percent_worker_maximum": null,
+        "contribution_percent_worker_maximum": 0.8072,
         "contribution_wage_limit": "social-security-wage-base",
         "weeks_added_pregnancy_complications": 2,
         "hours_minimum": 820

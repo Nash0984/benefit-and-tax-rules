@@ -27,7 +27,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "No vehicle is counted. Only cash, investments, retirement plans, trusts and real property count.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -60,9 +60,7 @@
             "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mi"
           ]
         },
-        "not_found": [
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -91,6 +89,15 @@
           "quote": "### Individuals who do **not** receive a FIP time limit count are: ### • Dependent children age 18 and younger who are eligible in the FIP group. ### • Ineligible grantees (for example, grandparents, SSI recipients.)",
           "quote_sha256": "9a0a323bbb038e88fa945ce6055d2abb1d8c75845445a20719d749f6d5fde086",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Michigan Bridges Eligibility Manual BEM 400, Assets (November 1, 2026)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/OLMWeb/ex/BP/Public/BEM/400.pdf",
+          "locator": "Asset types",
+          "quote": "**FIP, SDA, RCA, G2U, G2C, CDC and RMA consider only the following types of assets:**",
+          "quote_sha256": "5dd79a8e2b620f810a3439266afbaa539af4e348a4f4f5fab7781203c675201c",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -100,9 +107,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual's list of countable assets has no vehicles, a point this rule had listed as not found."
       },
-      "notes": "In effect by January 1, 2026; the true start is not shown and may be earlier. The grant table dates from December 1, 2024."
+      "notes": "In effect by January 1, 2026; the true start is not shown and may be earlier. The grant table dates from December 1, 2024. The asset manual lists the kinds of property that count for this program, and vehicles are not on the list."
     }
   ],
   "tests": [
@@ -121,7 +128,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "No vehicle is counted. Only cash, investments, retirement plans, trusts and real property count.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": null,
         "earned_income_percent_deducted": null,
@@ -154,9 +161,7 @@
             "workbook.yaml.tanf-tanf-eid-gross-earned-pct.mi"
           ]
         },
-        "not_found": [
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       }
     }
   ],

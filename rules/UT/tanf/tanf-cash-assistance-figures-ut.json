@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.ut",
   "title": "Cash assistance (TANF) figures, Utah",
-  "statement": "The main cash assistance (TANF) figures for Utah: the grant for each family size is in the linked rules. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Utah: the grant for each family size is in the linked rules; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Utah Department of Workforce Services",
   "jurisdiction": "UT",
@@ -45,8 +45,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.ut",
@@ -72,9 +72,7 @@
             "ontology.ut-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -94,6 +92,24 @@
           "quote": "motorized vehicles exempt",
           "quote_sha256": "880930aa59700c28d9a3d5b9c2998bf13492ec7d97378b3cf29df303a941249d",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-217",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R986-200-217",
+          "locator": "(3)(a)",
+          "quote": "(a) months where both\nparents were absent from the home and dependent children were cared for by a\nspecified relative who elected to be excluded from the household\nunit;",
+          "quote_sha256": "82ab8920b750d2fe03773806cdf8d991367b146d1ddfdcfc015c8e0110715303",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Utah Admin. Code R986-200-217",
+          "role": "sets",
+          "url": "https://www.law.cornell.edu/regulations/utah/Utah-Admin-Code-R986-200-217",
+          "locator": "(1)",
+          "quote": "a family cannot\nreceive financial assistance under the FEP or FEPTP for more than 36\nmonths.",
+          "quote_sha256": "b2007adbb314a3622732067e2ef17659e7211211d9a031bab2a279b78a6d5936",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -103,9 +119,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The regulation answers both time limit points that this rule had left open."
       },
-      "notes": "October 1, 2022 is when the newest figure here began; the others are older. Added people bring $46 to $51 after the eighth, and the table stops at 16."
+      "notes": "October 1, 2022 is when the newest figure here began; the others are older. Added people bring $46 to $51 after the eighth, and the table stops at 16. Months with a parent on SSI do not count. Months do count when a parent in the home is off the grant as an ineligible noncitizen or for fraud, even though only the children are paid."
     }
   ],
   "tests": [
@@ -142,8 +158,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.ut",
@@ -169,9 +185,7 @@
             "ontology.ut-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       }
     }
   ],

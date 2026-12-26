@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.mt",
   "title": "Cash assistance (TANF) figures, Montana",
-  "statement": "The main cash assistance (TANF) figures for Montana: the most a family of 3 can get is $725 a month; the resource limit is $3,000. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Montana: the most a family of 3 can get is $725 a month; the resource limit is $3,000; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Montana Department of Public Health and Human Services",
   "jurisdiction": "MT",
@@ -48,7 +48,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "One vehicle, the one with the most equity, is not counted. Vehicles used to earn income, or one used as a home, are also not counted. The equity in any other vehicle counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": 20000,
         "earned_income_percent_deducted": null,
@@ -57,7 +57,7 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
+        "child_only_cases_time_limited": false,
         "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "time_limit": [
@@ -70,10 +70,7 @@
             "tanf.payment-standard.mt"
           ]
         },
-        "not_found": [
-          "child_only_cases_time_limited",
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -111,6 +108,24 @@
           "quote": "11. All members of a household which includes an adult who has received assistance ### for 60 months or more",
           "quote_sha256": "d3fd92b7f78590488f1ffac101c9ec3b3c0f6fe2485ab115194c3e844e8bfac2",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF Manual 403-1, Vehicles (January 1, 2018)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF403-1Jan012018.pdf",
+          "locator": "Excluded vehicles",
+          "quote": "One vehicle with the highest equity value.",
+          "quote_sha256": "5f0fdd0d8e2c1137084bff286a1c3e1a3da30f5ac52e6782a3e7cfe9494d3bcd",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Montana TANF Manual 801-1, Incrementing Time Clock (May 1, 2020)",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/tanfmanual/TANF801-1May012020.pdf",
+          "locator": "Clients not subject to time limits",
+          "quote": "Minor child(ren) living with a caretaker relative, who are under age 18 or up to age 19 and attending school full time;",
+          "quote_sha256": "0ce3947fc106fb8866e1eb9b16e52fa6399be6b40b650aa377c13752b23018f0",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -120,7 +135,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual answers the child only and vehicle points, which this rule had listed as not found."
       },
       "notes": "In effect by January 1, 2024; the true start is not shown and may be earlier. These are the payment standards. The linked rule holds the lower benefit standards that countable income must be under. Each larger size adds about $150 up to 20 people."
     }
@@ -162,7 +177,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": null,
+        "vehicles_not_counted": "One vehicle, the one with the most equity, is not counted. Vehicles used to earn income, or one used as a home, are also not counted. The equity in any other vehicle counts.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": 20000,
         "earned_income_percent_deducted": null,
@@ -171,7 +186,7 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
+        "child_only_cases_time_limited": false,
         "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "time_limit": [
@@ -184,10 +199,7 @@
             "tanf.payment-standard.mt"
           ]
         },
-        "not_found": [
-          "child_only_cases_time_limited",
-          "vehicles_not_counted"
-        ]
+        "not_found": null
       }
     }
   ],

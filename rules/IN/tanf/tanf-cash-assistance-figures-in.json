@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.cash-assistance-figures.in",
   "title": "Cash assistance (TANF) figures, Indiana",
-  "statement": "The main cash assistance (TANF) figures for Indiana: the grant for each family size is in the linked rules. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
+  "statement": "The main cash assistance (TANF) figures for Indiana: the grant for each family size is in the linked rules; each person from size 11 on adds $104; the time limit does not apply when only the children are on the grant. A null means the figure does not apply, is in a rule named under held_in_other_rules, or is on the not_found list.",
   "program": "tanf",
   "agency": "Indiana Family and Social Services Administration",
   "jurisdiction": "IN",
@@ -22,8 +22,8 @@
           "9": 113700,
           "10": 124100
         },
-        "maximum_grant_each_added_person_cents": null,
-        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_each_added_person_cents": 10400,
+        "maximum_grant_added_person_counts_from_size": 11,
         "maximum_grant_other_tables_cents": null,
         "resource_test": true,
         "resource_limit_cents": null,
@@ -39,8 +39,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.in",
@@ -66,9 +66,7 @@
             "ontology.in-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -88,6 +86,33 @@
           "quote": "each AG will be allowed an exclusion of $20,000 of total equity value in motor vehicles that belong to one or more members of a child’s family.",
           "quote_sha256": "9d9ed7b2cb88b66acb6d64a0c822bf468f379ea76208cfc735735a5801b4063b",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana FSSA, About TANF",
+          "role": "sets",
+          "url": "https://www.in.gov/FSSA/DFR/TANF-CASH-ASSISTANCE/ABOUT-TANF/",
+          "locator": "Net income standard",
+          "quote": "| Each Additional Member |  |  |\n|  | + $161 | + $104.00 |",
+          "quote_sha256": "a892dbc2d3ed875401c2c205f956742d364073c54d1c8d4a0f6e2e42b0dae13a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 2452.00.00",
+          "role": "sets",
+          "url": "https://secure.in.gov/fssa/dfr/files/2400.pdf",
+          "locator": "2452.00.00",
+          "quote": "Only months where a parent or caretaker relative is receiving TANF cash assistance in the assistance group will count in the 60-month limit.",
+          "quote_sha256": "796946a2af66d5c81726da4c34144c880a497a21c71a41e5eb685784c10c81db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Indiana SNAP and TANF Policy Manual 2452.00.00",
+          "role": "sets",
+          "url": "https://secure.in.gov/fssa/dfr/files/2400.pdf",
+          "locator": "2452.00.00",
+          "quote": "The 60-month limit results in ineligibility for the parent/caretaker as well as the children included in the assistance group while the 24-month period affects only the parent or caretaker.",
+          "quote_sha256": "1f1cd120532f37ab7fa188a41e6efe386f1ade1e8b0acfaafd67feb9f9df5cf6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -97,9 +122,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. It found the amount for each added person and the manual's words on child only cases and on what each time limit does."
       },
-      "notes": "July 1, 2025 is when the newest figure here began; the others are older. Each larger size adds $104 up to 10 people, where the chart that was read ends. The $20,000 vehicle amount began July 1, 2022."
+      "notes": "July 1, 2025 is when the newest figure here began; the others are older. Each larger size adds $104. The benefit chart ends at 10 people; the $104 past that is printed for the net income standard, which equals the benefit at every size. Two limits run: at 24 months an adult who must take part in the work program comes off the grant and the children stay; at 60 months the whole family stops. The $20,000 vehicle amount began July 1, 2022."
     }
   ],
   "tests": [
@@ -113,8 +138,8 @@
           "9": 113700,
           "10": 124100
         },
-        "maximum_grant_each_added_person_cents": null,
-        "maximum_grant_added_person_counts_from_size": null,
+        "maximum_grant_each_added_person_cents": 10400,
+        "maximum_grant_added_person_counts_from_size": 11,
         "maximum_grant_other_tables_cents": null,
         "resource_test": true,
         "resource_limit_cents": null,
@@ -130,8 +155,8 @@
         "periodic_limit_months": null,
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
-        "child_only_cases_time_limited": null,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "child_only_cases_time_limited": false,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.in",
@@ -157,9 +182,7 @@
             "ontology.in-tanf-child-only"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       }
     }
   ],

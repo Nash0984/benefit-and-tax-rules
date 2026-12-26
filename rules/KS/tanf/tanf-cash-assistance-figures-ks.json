@@ -13,7 +13,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2026-12-25"
+        "from": "2024-10-01"
       },
       "status": "active",
       "value": {
@@ -79,7 +79,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "One vehicle is not counted, whatever its value. Another vehicle may be left out if it is used mainly to earn income.",
+        "vehicles_not_counted": "One vehicle for each adult in the home is not counted, whatever its use. Others used to earn income, as a home, for a disabled member or to carry fuel or water are also not counted. Any other vehicle counts by its equity or by its market value over $4,650, whichever is more.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": 9000,
         "earned_income_percent_deducted": 60,
@@ -160,6 +160,42 @@
           "quote": "60% of the remainder of the person's monthly gross earnings after application of the $90 work expense.",
           "quote_sha256": "452bf0ab0e61bd13b0c8a787d0026118092df63cdcb43b71bac89afd45ef3a92",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Economic and Employment Services Manual 5510 (December 2026)",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/ees/keesm/Current/keesm5500.htm",
+          "locator": "5510",
+          "quote": "One licensed or unlicensed vehicle per adult in the household, regardless of the use of the vehicle is exempt.",
+          "quote_sha256": "77ee6d6144f9ba79510aa2e376933a51edd50fe4ecb58436a26df7696a285a8b",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas KEESM Revision 117, Summary of Changes effective October 1, 2024",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/EES/KEESM/SOC_Rev_117_10_24.html",
+          "locator": "Resource Limit",
+          "quote": "The maximum allowable nonexempt resource limit for cash is being increased to $3,000.",
+          "quote_sha256": "728383c41d9164147b4437ce32af96850383b8f98c9423782822a93d84c98d9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas TANF State Plan, federal fiscal years 2024 to 2026",
+          "role": "sets",
+          "url": "https://dcf.ks.gov/services/ees/Documents/Reports/TANF%20State%20Plan%20FFY%202024%20-%202026.pdf",
+          "locator": "Benefit amounts",
+          "quote": "3 $386 $391 $403 $429",
+          "quote_sha256": "05a94392ee991b7689f2f2f40872a947a9c62fd2bf21521d0cfc53627ee2dd3e",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Kansas Economic and Employment Services Manual 2240 (December 2026)",
+          "role": "sets",
+          "url": "https://content.dcf.ks.gov/ees/keesm/Current/keesm2240.htm",
+          "locator": "2240(2)",
+          "quote": "the family group has received TANF for any 24 calendar months beginning on and after October 1, 2000, while at least one adult member residing with the family group was disqualified for being",
+          "quote_sha256": "2b1e262c26bf0ea7ad39988871d3c88726343f50a09081582c566143186fc367",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -169,9 +205,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The current manual leaves out one vehicle for each adult, not one for the family, and the agency's change notice dates the $3,000 limit October 1, 2024."
       },
-      "notes": "In effect by December 25, 2026; the true start is not shown and may be earlier. The main table is for a family living on its own in a high cost, high population county. The others are in maximum_grant_other_tables_cents. For 5 or more people the page says to add $61 for each person. The page reads \"assets valued at less than $3,000\". The time limit runs when an adult in the family has had 24 months."
+      "notes": "October 1, 2024 is when the newest figure here, the $3,000 resource limit, began; the others are older (the grant table is dated July 2011). The vehicle rule was read in the December 2026 manual; the statute names one vehicle and the manual now leaves out one for each adult. The main table is for a family living on its own in a high cost, high population county. The others are in maximum_grant_other_tables_cents. For 5 or more people the page says to add $61 for each person. The page reads \"assets valued at less than $3,000\". The time limit runs when an adult in the family has had 24 months. A case with only children on the grant is held to 24 months when an adult in the home is disqualified, as for an ineligible noncitizen or a fraud conviction; it is not when every adult gets SSI, or when the caretaker is a relative who is not a parent and gets no aid."
     }
   ],
   "tests": [
@@ -242,7 +278,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "One vehicle is not counted, whatever its value. Another vehicle may be left out if it is used mainly to earn income.",
+        "vehicles_not_counted": "One vehicle for each adult in the home is not counted, whatever its use. Others used to earn income, as a home, for a disabled member or to carry fuel or water are also not counted. Any other vehicle counts by its equity or by its market value over $4,650, whichever is more.",
         "vehicle_value_not_counted_cents": null,
         "earned_income_flat_deduction_cents": 9000,
         "earned_income_percent_deducted": 60,

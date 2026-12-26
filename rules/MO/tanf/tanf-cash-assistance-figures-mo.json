@@ -52,7 +52,7 @@
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
         "child_only_cases_time_limited": false,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.mo",
@@ -71,9 +71,7 @@
             "tanf.screen.income-under-limit.mo"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -120,6 +118,15 @@
           "quote": "2. The first ninety dollars ($90) of each participant’s gross earned income will be dis- regarded;",
           "quote_sha256": "df89dc47f29cfeccc0cb2e993d6c1e6e2e582e28717b95dee1deb44bc13226db",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Missouri Temporary Assistance Manual 0205.075.00",
+          "role": "sets",
+          "url": "https://dssmanuals.mo.gov/temporary-assistance-case-management/0205-075-00",
+          "locator": "Forty-Five (45) Month Lifetime Limit",
+          "quote": "TA is not provided to a family that includes an adult who has received assistance for more than forty-five (45) months.",
+          "quote_sha256": "76b61393b3b6223f26b0c47f22d80f9393d18247368d665899eed960a2466d71",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -129,7 +136,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with the rules of 26 jurisdictions. This jurisdiction was not one of them; it was checked for the same kind of gap. The manual shows that the whole family stops, a point this rule had left open."
       },
       "notes": "In effect by August 1, 2024; the true start is not shown and may be earlier. Added people bring $38 to $41, and the table stops at 22. The $5,000 limit is for a recipient who has signed an Individual Employment Plan. The limit is for months received by an adult or a minor who heads the home; months a child gets do not count."
     }
@@ -175,7 +182,7 @@
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
         "child_only_cases_time_limited": false,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.mo",
@@ -194,9 +201,7 @@
             "tanf.screen.income-under-limit.mo"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       }
     }
   ],

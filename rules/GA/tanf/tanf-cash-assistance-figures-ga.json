@@ -31,7 +31,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "The equity in one vehicle is not counted, up to the cap, when it is used for work, job search or school. Otherwise the first $1,500 is not counted. Other vehicles count.",
+        "vehicles_not_counted": "Equity in one vehicle is not counted, up to the cap, when it is used for work, job search or school. A two parent family may leave out the cap for each of two vehicles used that way. If no vehicle is used that way, $1,500 of equity in one vehicle is not counted. The rest counts.",
         "vehicle_value_not_counted_cents": 465000,
         "earned_income_flat_deduction_cents": 25000,
         "earned_income_percent_deducted": 0,
@@ -41,7 +41,7 @@
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
         "child_only_cases_time_limited": false,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.ga",
@@ -60,9 +60,7 @@
             "fr-ga-tanf-lifetime-limit"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       },
       "legal_basis": [
         {
@@ -100,6 +98,24 @@
           "quote": "The lifetime limit does not apply to the non-parent grantee relative who is not receiving TANF cash assistance.",
           "quote_sha256": "5ac3764293d8163da55f9543e453cfa45abb6eb18754017c7809ef37f82ddc85",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia TANF Policy Manual 1515, Vehicles (October 2024)",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1515",
+          "locator": "Exclusions",
+          "quote": "A $4650.00 exclusion from the equity value may be given to two vehicles in a two parent AU if both vehicles are used for one of the above reasons.",
+          "quote_sha256": "07d0ee3cde88915869e1a018a34c2e7d6516e0bba0e3978e1b929c2d6faec993",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Georgia TANF Policy Manual 1390, Lifetime Limit",
+          "role": "sets",
+          "url": "https://pamms.dhs.ga.gov/dfcs/tanf/1390",
+          "locator": "Non-Parent Grantee Relative",
+          "quote": "A non-parent grantee relative who has received TANF cash assistance as a recipient for 48 months cannot receive TANF for his/her own children even if these children have never received TANF.",
+          "quote_sha256": "10e0dc5787424baa569047349b6ec4b4fd013e40313d5f0a9890baa2cb369d39",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -109,9 +125,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New table of the cash assistance figures that the Navigator holds and the shared rules did not. Each was read in the source, not copied from the Navigator."
+        "reason": "A second reading of the sources, made separately, was compared with this rule. The manual gives the vehicle exclusion for a second vehicle in a two parent family, and it shows that the children stop when their own parent reaches 48 months."
       },
-      "notes": "In effect by October 1, 2025; the true start is not shown and may be earlier. A flat $250 for each worker replaced the older $30 and one third. A relative who is not aided can go on getting the grant for the children, with no limit."
+      "notes": "In effect by October 1, 2025; the true start is not shown and may be earlier. A flat $250 for each worker replaced the older $30 and one third. A relative who is not aided can go on getting the grant for the children, with no limit. Child care and care of a disabled adult also come off earnings."
     }
   ],
   "tests": [
@@ -134,7 +150,7 @@
         "resource_limit_with_older_or_disabled_member_cents": null,
         "resource_limit_recipient_cents": null,
         "resource_limit_parts_cents": null,
-        "vehicles_not_counted": "The equity in one vehicle is not counted, up to the cap, when it is used for work, job search or school. Otherwise the first $1,500 is not counted. Other vehicles count.",
+        "vehicles_not_counted": "Equity in one vehicle is not counted, up to the cap, when it is used for work, job search or school. A two parent family may leave out the cap for each of two vehicles used that way. If no vehicle is used that way, $1,500 of equity in one vehicle is not counted. The rest counts.",
         "vehicle_value_not_counted_cents": 465000,
         "earned_income_flat_deduction_cents": 25000,
         "earned_income_percent_deducted": 0,
@@ -144,7 +160,7 @@
         "periodic_window_months": null,
         "months_off_after_periodic_limit": null,
         "child_only_cases_time_limited": false,
-        "children_keep_aid_when_adult_reaches_limit": null,
+        "children_keep_aid_when_adult_reaches_limit": false,
         "held_in_other_rules": {
           "maximum_grant": [
             "workbook.snap-tanf-config.tanf-max-benefit.hh1.ga",
@@ -163,9 +179,7 @@
             "fr-ga-tanf-lifetime-limit"
           ]
         },
-        "not_found": [
-          "children_keep_aid_when_adult_reaches_limit"
-        ]
+        "not_found": null
       }
     }
   ],

@@ -26,29 +26,48 @@
         "income_limit_step_per_person_monthly_cents": 158200,
         "continuing_income_limit_monthly_cents_family_of_3": 805400,
         "copayment_at_initial_limit_family_of_3": {
-          "amount_cents": 6860,
+          "amount_cents": 7100,
           "per": "month",
           "charged_per": "family"
         },
-        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.88,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.9,
         "no_copayment_up_to_percent_of_poverty_guideline": 150,
-        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 710699,
         "center_full_time_payment_rate": {
           "infant_cents": 40672,
           "toddler_cents": 40672,
           "per": "week",
           "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
-        }
+        },
+        "no_copayment_below_percent_of_state_median_income": 75
       },
       "legal_basis": [
         {
-          "citation": "California Department of Social Services, Child Care Bulletin 26-17, State Fiscal Year 2026-27 Schedule of Income Ceilings (85 percent of SMI)",
+          "citation": "California Department of Social Services, Child Care Bulletin 26-17, State Fiscal Year 2026-27 Schedule of Income Ceilings",
           "role": "sets",
-          "url": "https://www.mccd.edu/wp-content/uploads/2026/08/CCB_26-17-1.pdf",
-          "locator": "Income ceilings table; copy of the bulletin on a community college district site",
-          "quote": "State Fiscal Year 2026-27 Schedule of Income Ceilings (85 percent of SMI) ... 3 $8,054 $96,652 4 $9,636 $115,637",
-          "quote_sha256": "8cae0f803cdefa7687809f5da6effa5c3055f2ba5144b8c21fe22bd7f87ad7cc",
-          "retrieved_at": "2026-12-25"
+          "url": "https://www.cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/CCBs/2026/CCB_26-17.pdf",
+          "locator": "Schedule of Income Ceilings (85 percent of SMI)",
+          "quote": "The following Schedule of Income Ceilings must be used in determining income eligibility for families initially certified or recertified on or after July 1, 2026.",
+          "quote_sha256": "1c059d320d321b14382620f760ca39b721b503f094d68363dd99471fd8b47be9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California Department of Social Services, Family Fee Schedule 2026-27, effective July 1, 2026",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/Portals/9/CalWORKs/CCT/Family%20Fee%20Schedule2026_27_CB_dx.xlsx",
+          "locator": "Monthly full-time table, 85 percent row; part-time table, 75 percent row",
+          "quote": "| 71 | 0.85 | 7119 | 8054 | 9636 | 11178 | 12720 | 13009 | 13298 | ... | 31 | 0.75 | 6282 | 7107 | 8503 | 9863 | 11224 | 11479 | 11734 |",
+          "quote_sha256": "71465e8dc8c6d150d2f9700d13d54ad8e34222378eba3b5c045389d71dd47033",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "California Department of Social Services, Child Care Bulletin 26-16, Family Monthly Fee Schedule 2026-27",
+          "role": "sets",
+          "url": "https://cdss.ca.gov/Portals/9/Additional-Resources/Letters-and-Notices/CCBs/2026/CCB_26-16.pdf",
+          "locator": "Background",
+          "quote": "A family with an adjusted monthly family income below 75 percent of the state median income shall not be charged or assessed a family fee.",
+          "quote_sha256": "8d843814329dc5f0d55fe5f763cd1c1f16843997dfb25ece34ad1e6f4f8c7de9",
+          "retrieved_at": "2026-12-26"
         },
         {
           "citation": "California CCDF Plan, FFY 2025 to 2027, Amendment 3 (approved 2026-10-15)",
@@ -61,15 +80,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The shared rules had no such figures. They were added from the agency's own chart and its CCDF plan."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading of the sources differed from the first, and both sources were opened again. The fee schedule for July 2026 replaces the July 2025 fee from the plan, and the income where the fee starts is added."
       },
-      "notes": "No fee is charged below 75 percent of the state median income either. The copayment is the July 2025 figure in the plan; the July 2026 fee schedule was not read. Copayments and payment rates taken from a CCDF plan or the ACF fact sheets can be older than the income chart."
+      "notes": "The fee starts at 75 percent of the state median income, $7,107 a month for a family of three, and may not pass 1 percent of income. That line is higher than the 150 percent of poverty the plan gives. Part time care at the limit costs $35 a month. State Preschool has its own, higher limit. The payment rate is from the CCDF plan or the ACF fact sheet and can be older than the income chart."
     }
   ],
   "tests": [
@@ -87,19 +106,20 @@
         "income_limit_step_per_person_monthly_cents": 158200,
         "continuing_income_limit_monthly_cents_family_of_3": 805400,
         "copayment_at_initial_limit_family_of_3": {
-          "amount_cents": 6860,
+          "amount_cents": 7100,
           "per": "month",
           "charged_per": "family"
         },
-        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.88,
+        "copayment_percent_of_income_at_initial_limit_family_of_3": 0.9,
         "no_copayment_up_to_percent_of_poverty_guideline": 150,
-        "no_copayment_up_to_monthly_income_cents_family_of_3": null,
+        "no_copayment_up_to_monthly_income_cents_family_of_3": 710699,
         "center_full_time_payment_rate": {
           "infant_cents": 40672,
           "toddler_cents": 40672,
           "per": "week",
           "area": "whole jurisdiction, or its most populous region where rates vary, as the plan reports"
-        }
+        },
+        "no_copayment_below_percent_of_state_median_income": 75
       }
     }
   ],

@@ -66,13 +66,24 @@
         "reason": "First version. The Navigator held this figure and the shared rules did not."
       },
       "title": "SSI supplement paid by Nebraska, person or couple living independently",
-      "notes": "Worked out: the standard of need plus the largest shelter allowance, less full SSI. In 2016, $503 plus $281 less $733 is $51, and $796 plus $349 less $1,100 is $45. In 2026, $764 plus $281 less $994 is $51, and $1,187 plus $349 less $1,491 is $45. In 2027, $799 plus $281 less $1,029 is $51, and $1,240 plus $349 less $1,544 is $45. Lower housing costs lower the payment dollar for dollar. Other income lowers it too."
+      "notes": "Worked out: the standard of need plus the largest shelter allowance, less full SSI. In 2016, $503 plus $281 less $733 is $51, and $796 plus $349 less $1,100 is $45. In 2026, $764 plus $281 less $994 is $51, and $1,187 plus $349 less $1,491 is $45. In 2027, $799 plus $281 less $1,029 is $51, and $1,240 plus $349 less $1,544 is $45. Lower housing costs lower the payment dollar for dollar. Other income lowers it too. The agency's payment guidance for 2027 (Title 469) prints $800 and $1,241, a dollar more than the $799 and $1,240 used here, next to federal rates of $1,030 and $1,545, which are also a dollar above SSA's. Either set used whole gives $51 and $45."
     }
   ],
   "tests": [
     {
       "name": "In force on 2026-12-25",
       "on": "2026-12-25",
+      "facts": {},
+      "expect": {
+        "individual_most_cents": 5100,
+        "couple_most_cents": 4500,
+        "shelter_allowance_individual_most_cents": 28100,
+        "shelter_allowance_couple_most_cents": 34900
+      }
+    },
+    {
+      "name": "In force on 2027-01-01",
+      "on": "2027-01-01",
       "facts": {},
       "expect": {
         "individual_most_cents": 5100,

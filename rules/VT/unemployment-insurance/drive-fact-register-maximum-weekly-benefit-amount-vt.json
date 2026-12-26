@@ -84,19 +84,35 @@
           "quote": "The maximum weekly benefit amount shall be annually adjusted on the first day of the first calendar week in July",
           "quote_sha256": "334a6c36e17b4b8a231994fa8d80a3fefd2896a79f9caabc20830ea0f672039b",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Vermont Department of Labor, Calculating Your UI Benefits",
+          "role": "sets",
+          "url": "https://labor.vermont.gov/unemployment-insurance/ui-claimants/calculating-your-ui-benefits",
+          "quote": "The current maximum weekly benefit amount is $751.",
+          "quote_sha256": "29f7145f741bb53348840a6ed2e6d3d8218d8ffcb16e457d6fbb452e43952ccc",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "21 V.S.A. 1338(f)(2)(B)",
+          "role": "excepts",
+          "url": "https://legislature.vermont.gov/statutes/section/21/017/01338",
+          "quote": "Notwithstanding any provision of subdivision (1) of this subsection to the contrary: ... (B) The maximum weekly benefit amount shall not decrease.",
+          "quote_sha256": "eaa0a9e7ba91d959c8038b11b16daba7edcfbb3bd675e1eaa49fb1f4c8586828",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Two readings of the law and the agency differ. The agency's own page was added, and the amount it pays was kept and marked as not settled."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Applies from the first calendar week of July 2026. This is the amount the U.S. Department of Labor prints. The statute also says that the maximum \"shall not decrease\" (21 V.S.A. 1338(f)(2)(B)), which would keep $757; the agency should be asked which one it pays. Minimum WBA July 2026: $96. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies from the first calendar week of July 2026. NOT SETTLED. The Vermont Department of Labor and the U.S. Department of Labor both print $751, so it is kept here as the amount the agency applies. It follows a formula that adds $25 where the one before added $60. The statute also says that the maximum shall not decrease, whatever the formula gives, and on its plain words that would keep $757. No ruling or notice that explains the drop was found. Minimum WBA July 2026: $96. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [
