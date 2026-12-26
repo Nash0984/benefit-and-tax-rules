@@ -36,7 +36,7 @@ Set two environment variables where the compute backend runs:
 
 The Ethos build and the signatures must match the cvc5 version. Native binaries cannot run in the Cloudflare Worker, so this runs only on the backend that runs Z3.
 
-`requirements.lock` holds the hashed cvc5 wheel. `scripts/ci/install-proof-checker.sh` builds Ethos and fetches the signatures at pinned commits. Both the pull request workflow (`checks.yml`) and the publish workflow run it, and run the unit tests with `REQUIRE_PROOF_CHECK=1`, so a missing checker fails the run instead of skipping the proof tests.
+`requirements.lock` holds the hashed cvc5 wheel. `scripts/ci/install-proof-checker.sh` builds Ethos and fetches the signatures at pinned commits. Both the pull request workflow (`checks.yml`) and the publish workflow run it, and run the unit tests with `REQUIRE_PROOF_CHECK=1`, so a missing checker fails the run instead of skipping the proof tests. The `Dockerfile` also builds Ethos and bundles the matching CPC signatures in a multi-stage build, installing Python packages from `requirements.lock` and setting `ETHOS_BIN` and `CPC_SIGNATURE_DIR` automatically.
 
 ## What was measured
 
