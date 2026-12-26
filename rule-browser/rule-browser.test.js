@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
-import { catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
+import { catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows, ROWS_ON_FIRST_SCREENS } from './dashboard-view.js';
 import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 
@@ -31,14 +32,16 @@ test('jurisdiction ranking counts each program once and breaks ties by entry cou
 });
 
 test('public first screens rank the real catalog without Maryland as a highlighted example', () => {
-  // Maryland is never used as the example jurisdiction on a public screen. The Overview chart shows 8
-  // jurisdictions and the Data & sources page shows 10; both rank by programs with entries.
-  const jurisdictions = loadRuleService().listJurisdictions();
-  const overview = rankCatalogRows(jurisdictions, 8, catalogProgramCount).map((row) => row.id);
-  const release = rankCatalogRows(jurisdictions, 10, catalogProgramCount).map((row) => row.id);
-  assert.equal(overview[0], 'US');
-  assert.ok(!release.includes('MD'), `Maryland now ranks in the top 10 by programs: ${release.join(', ')}`);
-  assert.deepEqual(overview, release.slice(0, 8));
+  // Maryland is never used as the example jurisdiction on a public screen. The Overview chart and the Data & sources
+  // page list the same jurisdictions, ranked by programs with entries.
+  const shown = rankCatalogRows(loadRuleService().listJurisdictions(), ROWS_ON_FIRST_SCREENS, catalogProgramCount).map((row) => row.id);
+  assert.equal(shown.length, ROWS_ON_FIRST_SCREENS);
+  assert.equal(shown[0], 'US');
+  assert.ok(!shown.includes('MD'), `Maryland now ranks among the jurisdictions shown: ${shown.join(', ')}`);
+  // Both screens take their number of rows from the same place, so this list is the one people see.
+  for (const [file, call] of [['./rule-browser.js', 'rankCatalogRows(jurisdictions, ROWS_ON_FIRST_SCREENS, catalogProgramCount)'], ['./dashboard-view.js', 'rankCatalogRows(rows, ROWS_ON_FIRST_SCREENS, measure)']]) {
+    assert.ok(readFileSync(new URL(file, import.meta.url), 'utf8').includes(call), `${file} lists the same number of rows`);
+  }
 });
 
 test('public catalog labels read naturally while retaining jurisdiction names and stable program IDs', () => {

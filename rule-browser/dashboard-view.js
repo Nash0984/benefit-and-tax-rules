@@ -46,9 +46,12 @@ export function catalogProgramCount(row) {
   return Array.isArray(row?.programs) ? new Set(row.programs.map(String)).size : -1;
 }
 
+/** How many programs or jurisdictions the public first screens list: the Overview charts and Data & sources alike. */
+export const ROWS_ON_FIRST_SCREENS = 8;
+
 // Ranks by the given measure, highest first. Ties fall back to the entry count, then the id,
 // so the order is the same on every load.
-export function rankCatalogRows(rows, limit = 8, measure = catalogRuleCount) {
+export function rankCatalogRows(rows, limit = ROWS_ON_FIRST_SCREENS, measure = catalogRuleCount) {
   return [...rows].sort((a, b) => measure(b) - measure(a)
     || catalogRuleCount(b) - catalogRuleCount(a)
     || String(a.id).localeCompare(String(b.id))).slice(0, limit);
@@ -65,7 +68,7 @@ function metric(label, value, detail) {
 }
 
 function makeChart(title, description, rows, kind, measure = catalogRuleCount, unit = 'catalog entries') {
-  const top = rankCatalogRows(rows, 8, measure);
+  const top = rankCatalogRows(rows, ROWS_ON_FIRST_SCREENS, measure);
   const max = Math.max(1, ...top.map((row) => Math.max(0, measure(row))));
   const bars = top.map((row) => {
     const value = Math.max(0, measure(row));
