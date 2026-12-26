@@ -5,7 +5,7 @@
     {
       "id": "AK",
       "geoLevel": "state",
-      "ruleCount": 67,
+      "ruleCount": 71,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -15,7 +15,9 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "summer-ebt",
         "tanf",
         "unemployment-insurance",
@@ -25,13 +27,15 @@
     {
       "id": "AL",
       "geoLevel": "state",
-      "ruleCount": 63,
+      "ruleCount": 67,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -42,13 +46,14 @@
     {
       "id": "AR",
       "geoLevel": "state",
-      "ruleCount": 52,
+      "ruleCount": 55,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -59,10 +64,11 @@
     {
       "id": "AS",
       "geoLevel": "state",
-      "ruleCount": 12,
+      "ruleCount": 14,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
         "medicaid",
         "snap",
         "summer-ebt",
@@ -72,13 +78,15 @@
     {
       "id": "AZ",
       "geoLevel": "state",
-      "ruleCount": 99,
+      "ruleCount": 103,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -89,7 +97,7 @@
     {
       "id": "CA",
       "geoLevel": "state",
-      "ruleCount": 205,
+      "ruleCount": 211,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -100,6 +108,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
         "policy-parameters",
         "section-8-housing-choice-voucher",
         "snap",
@@ -117,7 +126,7 @@
       "state": "IL",
       "placeFips": "1714000",
       "countyFips": "17031",
-      "ruleCount": 31,
+      "ruleCount": 33,
       "programs": [
         "chicago-citykey",
         "chicago-emergency-aid",
@@ -132,15 +141,18 @@
     {
       "id": "CO",
       "geoLevel": "state",
-      "ruleCount": 87,
+      "ruleCount": 93,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "colorado-public-benefits",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -154,7 +166,7 @@
       "geoLevel": "county_fips",
       "state": "IL",
       "countyFips": "17031",
-      "ruleCount": 18,
+      "ruleCount": 21,
       "programs": [
         "cook-county-disability-exemption",
         "cook-county-homeowner-exemption",
@@ -166,7 +178,7 @@
     {
       "id": "CT",
       "geoLevel": "state",
-      "ruleCount": 43,
+      "ruleCount": 48,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -174,7 +186,10 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
+        "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
         "unemployment-insurance",
@@ -184,8 +199,9 @@
     {
       "id": "DC",
       "geoLevel": "state",
-      "ruleCount": 118,
+      "ruleCount": 123,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
         "chip",
         "cross-program-enrollment",
@@ -194,6 +210,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
         "policy-parameters",
         "section-8-housing-choice-voucher",
         "snap",
@@ -208,7 +225,7 @@
     {
       "id": "DE",
       "geoLevel": "state",
-      "ruleCount": 98,
+      "ruleCount": 102,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -216,6 +233,8 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "section-8-housing-choice-voucher",
         "snap",
         "ssi",
@@ -228,7 +247,7 @@
     {
       "id": "FL",
       "geoLevel": "state",
-      "ruleCount": 80,
+      "ruleCount": 84,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -236,6 +255,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -246,13 +266,15 @@
     {
       "id": "GA",
       "geoLevel": "state",
-      "ruleCount": 79,
+      "ruleCount": 83,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -263,20 +285,22 @@
     {
       "id": "GU",
       "geoLevel": "state",
-      "ruleCount": 24,
+      "ruleCount": 28,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
         "medicaid",
         "snap",
         "summer-ebt",
+        "tanf",
         "wic"
       ]
     },
     {
       "id": "HI",
       "geoLevel": "state",
-      "ruleCount": 66,
+      "ruleCount": 70,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -286,6 +310,8 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
         "state-and-local-refundable-tax-credits",
         "summer-ebt",
@@ -297,7 +323,7 @@
     {
       "id": "IA",
       "geoLevel": "state",
-      "ruleCount": 40,
+      "ruleCount": 43,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -305,6 +331,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
@@ -315,14 +342,17 @@
     {
       "id": "ID",
       "geoLevel": "state",
-      "ruleCount": 42,
+      "ruleCount": 47,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "tanf",
         "unemployment-insurance",
         "wic"
@@ -331,15 +361,17 @@
     {
       "id": "IL",
       "geoLevel": "state",
-      "ruleCount": 126,
+      "ruleCount": 131,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -352,7 +384,7 @@
     {
       "id": "IN",
       "geoLevel": "state",
-      "ruleCount": 124,
+      "ruleCount": 127,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -374,7 +406,7 @@
     {
       "id": "KS",
       "geoLevel": "state",
-      "ruleCount": 56,
+      "ruleCount": 59,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -382,6 +414,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
@@ -392,7 +425,7 @@
     {
       "id": "KY",
       "geoLevel": "state",
-      "ruleCount": 59,
+      "ruleCount": 62,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -400,6 +433,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -410,7 +444,7 @@
     {
       "id": "LA",
       "geoLevel": "state",
-      "ruleCount": 61,
+      "ruleCount": 64,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -418,6 +452,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -429,14 +464,18 @@
     {
       "id": "MA",
       "geoLevel": "state",
-      "ruleCount": 90,
+      "ruleCount": 97,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -448,9 +487,10 @@
     {
       "id": "MD",
       "geoLevel": "state",
-      "ruleCount": 180,
+      "ruleCount": 185,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -458,6 +498,8 @@
         "liheap",
         "maryland-income-tax",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "section-8-housing-choice-voucher",
         "snap",
         "ssi",
@@ -470,16 +512,20 @@
     {
       "id": "ME",
       "geoLevel": "state",
-      "ruleCount": 84,
+      "ruleCount": 90,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
+        "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
         "unemployment-insurance",
@@ -489,7 +535,7 @@
     {
       "id": "MI",
       "geoLevel": "state",
-      "ruleCount": 137,
+      "ruleCount": 141,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -512,14 +558,18 @@
     {
       "id": "MN",
       "geoLevel": "state",
-      "ruleCount": 90,
+      "ruleCount": 97,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -531,7 +581,7 @@
     {
       "id": "MO",
       "geoLevel": "state",
-      "ruleCount": 77,
+      "ruleCount": 80,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -539,6 +589,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -550,10 +601,11 @@
     {
       "id": "MP",
       "geoLevel": "state",
-      "ruleCount": 13,
+      "ruleCount": 16,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
         "medicaid",
         "snap",
         "summer-ebt",
@@ -563,13 +615,15 @@
     {
       "id": "MS",
       "geoLevel": "state",
-      "ruleCount": 36,
+      "ruleCount": 40,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "tanf",
         "unemployment-insurance",
@@ -579,7 +633,7 @@
     {
       "id": "MT",
       "geoLevel": "state",
-      "ruleCount": 58,
+      "ruleCount": 61,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -587,6 +641,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "state-and-local-refundable-tax-credits",
         "tanf",
@@ -597,13 +652,14 @@
     {
       "id": "NC",
       "geoLevel": "state",
-      "ruleCount": 82,
+      "ruleCount": 85,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -614,13 +670,14 @@
     {
       "id": "ND",
       "geoLevel": "state",
-      "ruleCount": 46,
+      "ruleCount": 49,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "tanf",
         "unemployment-insurance",
@@ -630,7 +687,7 @@
     {
       "id": "NE",
       "geoLevel": "state",
-      "ruleCount": 45,
+      "ruleCount": 49,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -638,7 +695,9 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
         "unemployment-insurance",
@@ -648,14 +707,16 @@
     {
       "id": "NH",
       "geoLevel": "state",
-      "ruleCount": 52,
+      "ruleCount": 56,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "tanf",
         "unemployment-insurance",
         "wic"
@@ -664,14 +725,17 @@
     {
       "id": "NJ",
       "geoLevel": "state",
-      "ruleCount": 117,
+      "ruleCount": 124,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "section-8-housing-choice-voucher",
         "snap",
         "ssi",
@@ -684,9 +748,10 @@
     {
       "id": "NM",
       "geoLevel": "state",
-      "ruleCount": 103,
+      "ruleCount": 107,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
@@ -707,14 +772,16 @@
     {
       "id": "NV",
       "geoLevel": "state",
-      "ruleCount": 33,
+      "ruleCount": 37,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "tanf",
         "unemployment-insurance",
         "wic"
@@ -723,15 +790,18 @@
     {
       "id": "NY",
       "geoLevel": "state",
-      "ruleCount": 163,
+      "ruleCount": 170,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "fair-hearings",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
         "policy-parameters",
         "section-8-housing-choice-voucher",
         "snap",
@@ -755,7 +825,7 @@
         "36081",
         "36085"
       ],
-      "ruleCount": 37,
+      "ruleCount": 41,
       "programs": [
         "child-care-assistance-ccdf",
         "liheap",
@@ -769,7 +839,7 @@
     {
       "id": "OH",
       "geoLevel": "state",
-      "ruleCount": 94,
+      "ruleCount": 98,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -790,15 +860,18 @@
     {
       "id": "OK",
       "geoLevel": "state",
-      "ruleCount": 42,
+      "ruleCount": 47,
       "programs": [
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
         "unemployment-insurance",
@@ -808,14 +881,18 @@
     {
       "id": "OR",
       "geoLevel": "state",
-      "ruleCount": 66,
+      "ruleCount": 72,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -827,7 +904,7 @@
     {
       "id": "PA",
       "geoLevel": "state",
-      "ruleCount": 220,
+      "ruleCount": 225,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -856,7 +933,7 @@
       "state": "PA",
       "placeFips": "4260000",
       "countyFips": "42101",
-      "ruleCount": 81,
+      "ruleCount": 86,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -880,16 +957,19 @@
     {
       "id": "PR",
       "geoLevel": "state",
-      "ruleCount": 24,
+      "ruleCount": 31,
       "programs": [
         "child-care-assistance-ccdf",
+        "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
         "policy-parameters",
         "snap",
         "state-and-local-refundable-tax-credits",
         "summer-ebt",
+        "tanf",
         "unemployment-insurance",
         "wic"
       ]
@@ -897,7 +977,7 @@
     {
       "id": "RI",
       "geoLevel": "state",
-      "ruleCount": 57,
+      "ruleCount": 62,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -905,7 +985,10 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
+        "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
         "unemployment-insurance",
@@ -915,7 +998,7 @@
     {
       "id": "SC",
       "geoLevel": "state",
-      "ruleCount": 61,
+      "ruleCount": 64,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -923,6 +1006,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -934,13 +1018,14 @@
     {
       "id": "SD",
       "geoLevel": "state",
-      "ruleCount": 47,
+      "ruleCount": 50,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "tanf",
         "unemployment-insurance",
@@ -950,13 +1035,14 @@
     {
       "id": "TN",
       "geoLevel": "state",
-      "ruleCount": 76,
+      "ruleCount": 79,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -967,7 +1053,7 @@
     {
       "id": "TX",
       "geoLevel": "state",
-      "ruleCount": 130,
+      "ruleCount": 134,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -986,7 +1072,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2607,
+      "ruleCount": 2639,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -1076,9 +1162,11 @@
     {
       "id": "UT",
       "geoLevel": "state",
-      "ruleCount": 138,
+      "ruleCount": 143,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "cross-program-enrollment",
         "earned-income-tax-credit",
@@ -1099,7 +1187,7 @@
     {
       "id": "VA",
       "geoLevel": "state",
-      "ruleCount": 168,
+      "ruleCount": 171,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1123,13 +1211,15 @@
     {
       "id": "VI",
       "geoLevel": "state",
-      "ruleCount": 19,
+      "ruleCount": 23,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
+        "liheap",
         "medicaid",
         "snap",
         "summer-ebt",
+        "tanf",
         "unemployment-insurance",
         "wic"
       ]
@@ -1137,15 +1227,19 @@
     {
       "id": "VT",
       "geoLevel": "state",
-      "ruleCount": 58,
+      "ruleCount": 64,
       "programs": [
+        "aca-marketplace",
         "child-care-assistance-ccdf",
+        "child-tax-credit",
         "chip",
         "earned-income-tax-credit",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "state-and-local-refundable-tax-credits",
         "tanf",
         "unemployment-insurance",
@@ -1155,7 +1249,7 @@
     {
       "id": "WA",
       "geoLevel": "state",
-      "ruleCount": 90,
+      "ruleCount": 97,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1163,6 +1257,8 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "paid-family-and-medical-leave",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -1174,7 +1270,7 @@
     {
       "id": "WI",
       "geoLevel": "state",
-      "ruleCount": 69,
+      "ruleCount": 73,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
@@ -1182,6 +1278,7 @@
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "state-and-local-refundable-tax-credits",
@@ -1193,13 +1290,14 @@
     {
       "id": "WV",
       "geoLevel": "state",
-      "ruleCount": 56,
+      "ruleCount": 59,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
         "ssi",
         "tanf",
@@ -1210,14 +1308,16 @@
     {
       "id": "WY",
       "geoLevel": "state",
-      "ruleCount": 49,
+      "ruleCount": 53,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",
         "foster-care-and-adoption-assistance-iv-e",
         "liheap",
         "medicaid",
+        "policy-parameters",
         "snap",
+        "ssi",
         "tanf",
         "unemployment-insurance",
         "wic"

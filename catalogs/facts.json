@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1589,
+  "count": 1613,
   "facts": [
     {
       "id": "a_allot",
@@ -205,7 +205,7 @@
         "policy-parameters",
         "saver-s-credit"
       ],
-      "ruleCount": 19
+      "ruleCount": 29
     },
     {
       "id": "adjusted_income",
@@ -228,6 +228,7 @@
       "id": "age",
       "unit": "count",
       "programs": [
+        "aca-marketplace",
         "chicago-citykey",
         "chip",
         "cook-county-senior-exemption",
@@ -239,7 +240,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 118
+      "ruleCount": 119
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -824,6 +825,14 @@
       "ruleCount": 1
     },
     {
+      "id": "child_income_tax_credit_qualifying_children",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "child_income_threshold",
       "unit": "cents",
       "programs": [
@@ -989,6 +998,14 @@
         "cross-program-enrollment"
       ],
       "ruleCount": 5
+    },
+    {
+      "id": "children_6_to_16_with_a_disability",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "chipEnrolled",
@@ -1336,6 +1353,14 @@
       "ruleCount": 1
     },
     {
+      "id": "credito_por_trabajo_dependents",
+      "unit": "count",
+      "programs": [
+        "earned-income-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "crisis_situation",
       "unit": "bool",
       "programs": [
@@ -1374,7 +1399,7 @@
         "child-tax-credit",
         "child-tax-credit-and-credit-for-other-dependents"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "cuban_haitian_entrant",
@@ -1529,6 +1554,54 @@
       "ruleCount": 1
     },
     {
+      "id": "dependents_17_or_older",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "dependents_65_or_older_or_with_a_disability",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "dependents_6_or_older",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "dependents_under_13",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "dependents_under_17",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "dependents_under_6",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "deportation_withheld_under_1231_b_3",
       "unit": "bool",
       "programs": [
@@ -1629,7 +1702,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 36
+      "ruleCount": 39
     },
     {
       "id": "earned_income_credit_claimed",
@@ -2025,12 +2098,29 @@
       "ruleCount": 3
     },
     {
+      "id": "federal_child_and_dependent_care_credit",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "federal_child_tax_credit",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "federal_eitc",
       "unit": "cents",
       "programs": [
+        "child-tax-credit",
         "earned-income-tax-credit"
       ],
-      "ruleCount": 28
+      "ruleCount": 29
     },
     {
       "id": "federal_poverty_level",
@@ -2120,6 +2210,7 @@
       "unit": "code",
       "programs": [
         "american-opportunity-tax-credit",
+        "child-tax-credit",
         "child-tax-credit-and-credit-for-other-dependents",
         "earned-income-tax-credit",
         "eitc-ctc-aotc-adoption-credit",
@@ -2127,12 +2218,14 @@
         "maryland-income-tax",
         "medicaid",
         "policy-parameters",
+        "saver-s-credit",
+        "saver-s-credit-and-saver-s-match",
         "self-employment-tax",
         "social-security-oasdi-and-ssdi",
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 23
+      "ruleCount": 35
     },
     {
       "id": "fip_closure",
@@ -3895,13 +3988,18 @@
       "id": "jurisdiction_code",
       "unit": "code",
       "programs": [
+        "aca-marketplace",
+        "chip",
         "earned-income-tax-credit",
         "liheap",
         "medicaid",
+        "medicare-savings-programs",
+        "national-school-lunch-program",
         "snap",
+        "summer-ebt",
         "tanf"
       ],
-      "ruleCount": 27
+      "ruleCount": 38
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -5279,6 +5377,14 @@
       "ruleCount": 2
     },
     {
+      "id": "me_adjusted_gross_income",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "medicaidEnrolled",
       "unit": "bool",
       "programs": [
@@ -6620,6 +6726,14 @@
       "ruleCount": 2
     },
     {
+      "id": "nj_taxable_income",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "no_other_creditable_coverage",
       "unit": "bool",
       "programs": [
@@ -6846,6 +6960,14 @@
         "snap"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "or_kids_credit_qualifying_income",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "oregon_exit_limit_increase_applies",
@@ -7334,6 +7456,15 @@
       "ruleCount": 1
     },
     {
+      "id": "qualified_retirement_savings_contributions",
+      "unit": "cents",
+      "programs": [
+        "saver-s-credit",
+        "saver-s-credit-and-saver-s-match"
+      ],
+      "ruleCount": 2
+    },
+    {
       "id": "qualifyingChildrenCount",
       "unit": "count",
       "programs": [
@@ -7378,6 +7509,62 @@
       "unit": "bool",
       "programs": [
         "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_children_18_or_older",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_children_4_to_16",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_children_under_12",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_children_under_18",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_children_under_4",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "qualifying_children_under_6",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 7
+    },
+    {
+      "id": "qualifying_children_under_7",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -7775,6 +7962,14 @@
       "unit": "bool",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "savers_match_modified_adjusted_gross_income",
+      "unit": "cents",
+      "programs": [
+        "saver-s-credit-and-saver-s-match"
       ],
       "ruleCount": 1
     },
@@ -10771,6 +10966,14 @@
       "unit": "cents",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "ut_modified_adjusted_gross_income",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
       ],
       "ruleCount": 1
     },

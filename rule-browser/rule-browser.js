@@ -4,7 +4,7 @@
 // All text from the service is added with textContent, never as HTML, and only http/https links are clickable.
 import { RuleBook } from '/v1/engine.js';
 import { buildMicrosimulationView } from './microsimulation-view.js';
-import { buildDashboardView, catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
+import { buildDashboardView, catalogLabel, catalogProgramCount, exampleJurisdictions, humanizeCatalogId, ROWS_ON_FIRST_SCREENS } from './dashboard-view.js';
 import { buildAuthoringView } from './authoring-view.js';
 import { buildRosterView } from './roster-view.js';
 import { verifyRuleWithServer } from './z3-verify-client.js';
@@ -175,8 +175,8 @@ async function renderRelease(current) {
     ['Published Cloudflare Worker', 'POST /v1/rules/{id}/evaluate; GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'The same calculation route offers an independent check when its configured solver service is available'],
     ['Pinned consumer releases', 'rules/ + rule-engine/rule-book.js + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
   ];
-  const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, 10);
-  const topJurisdictions = rankCatalogRows(jurisdictions, 10, catalogProgramCount);
+  const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, ROWS_ON_FIRST_SCREENS);
+  const topJurisdictions = exampleJurisdictions(jurisdictions);
   show(
     el('h1', {}, 'Data and release details'),
     el('p', { class: 'usa-intro' }, 'Rules Jawn is shared infrastructure for benefit and tax products. This page shows which catalog version the service provides, how rules are dated and sourced, and how software can connect to it. Technical terms below are intended for implementers.'),
@@ -191,7 +191,7 @@ async function renderRelease(current) {
       el('tbody', {}, integrationRows.map(([ch, iface, role]) => el('tr', {}, el('td', {}, ch), el('td', { class: 'rule-id' }, iface), el('td', {}, role)))))),
     el('div', { class: 'sim-grid sim-grid--two' },
       el('section', {}, el('h2', {}, 'Largest programs'), el('ul', { class: 'usa-list' }, topPrograms.map((p) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?program=${encodeURIComponent(p.id)}` }, catalogLabel(p, 'program')), ` — ${p.ruleCount.toLocaleString('en-US')} rules`)))),
-      el('section', {}, el('h2', {}, 'Jurisdictions with the most programs'), el('ul', { class: 'usa-list' }, topJurisdictions.map((j) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?jurisdiction=${encodeURIComponent(j.id)}` }, catalogLabel(j, 'jurisdiction')), ` — ${catalogProgramCount(j).toLocaleString('en-US')} programs, ${j.ruleCount.toLocaleString('en-US')} rules`))))),
+      el('section', {}, el('h2', {}, 'Examples of jurisdictions with many programs'), el('ul', { class: 'usa-list' }, topJurisdictions.map((j) => el('li', {}, el('a', { class: 'usa-link', href: `#/search?jurisdiction=${encodeURIComponent(j.id)}` }, catalogLabel(j, 'jurisdiction')), ` — ${catalogProgramCount(j).toLocaleString('en-US')} programs, ${j.ruleCount.toLocaleString('en-US')} rules`))))),
   );
 }
 

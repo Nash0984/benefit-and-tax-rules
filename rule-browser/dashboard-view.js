@@ -46,12 +46,24 @@ export function catalogProgramCount(row) {
   return Array.isArray(row?.programs) ? new Set(row.programs.map(String)).size : -1;
 }
 
+/** How many programs or jurisdictions the public first screens list: the Overview charts and Data & sources alike. */
+export const ROWS_ON_FIRST_SCREENS = 8;
+
 // Ranks by the given measure, highest first. Ties fall back to the entry count, then the id,
 // so the order is the same on every load.
-export function rankCatalogRows(rows, limit = 8, measure = catalogRuleCount) {
+export function rankCatalogRows(rows, limit = ROWS_ON_FIRST_SCREENS, measure = catalogRuleCount) {
   return [...rows].sort((a, b) => measure(b) - measure(a)
     || catalogRuleCount(b) - catalogRuleCount(a)
     || String(a.id).localeCompare(String(b.id))).slice(0, limit);
+}
+
+// The public first screens show a few jurisdictions as examples. Maryland is never one of them; the full
+// table under the chart lists every jurisdiction.
+const NOT_USED_AS_EXAMPLES = new Set(['MD']);
+
+/** The jurisdictions the public first screens show as examples: those with entries for many programs. */
+export function exampleJurisdictions(rows) {
+  return rankCatalogRows(rows.filter((row) => !NOT_USED_AS_EXAMPLES.has(row.id)), ROWS_ON_FIRST_SCREENS, catalogProgramCount);
 }
 
 function metric(label, value, detail) {
@@ -65,7 +77,7 @@ function metric(label, value, detail) {
 }
 
 function makeChart(title, description, rows, kind, measure = catalogRuleCount, unit = 'catalog entries') {
-  const top = rankCatalogRows(rows, 8, measure);
+  const top = kind === 'jurisdiction' ? exampleJurisdictions(rows) : rankCatalogRows(rows, ROWS_ON_FIRST_SCREENS, measure);
   const max = Math.max(1, ...top.map((row) => Math.max(0, measure(row))));
   const bars = top.map((row) => {
     const value = Math.max(0, measure(row));
@@ -120,7 +132,7 @@ export function buildDashboardView(snapshot, programs, jurisdictions) {
       el('p', {}, 'These views describe entries currently represented in this service—not all rules for any program, and not a measure of program coverage.')),
     el('div', { class: 'chart-comparison' },
       makeChart('Catalog entries by program', 'Top programs by number of catalog entries.', programRows, 'program'),
-      makeChart('Programs by jurisdiction', 'Jurisdictions with catalog entries for the most programs.', jurisdictionRows, 'jurisdiction', catalogProgramCount, 'programs with entries')),
+      makeChart('Programs by jurisdiction', 'Examples of jurisdictions with catalog entries for many programs. The table below lists every jurisdiction.', jurisdictionRows, 'jurisdiction', catalogProgramCount, 'programs with entries')),
     el('p', { class: 'data-note' }, 'Program counts show how many programs have at least one catalog entry for a jurisdiction. Other counts are per-program and per-jurisdiction catalog entries. A rule may be associated with more than one jurisdiction or program. These counts do not establish that every rule, condition, or local variation is represented.'),
     dataTable('Programs', programRows, 'program'),
     dataTable('Jurisdictions', jurisdictionRows, 'jurisdiction'));

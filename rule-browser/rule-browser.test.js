@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { buildCaseloadCsvData, serializeCsv } from './microsimulation-view.js';
-import { catalogLabel, catalogProgramCount, humanizeCatalogId, rankCatalogRows } from './dashboard-view.js';
+import { catalogLabel, catalogProgramCount, exampleJurisdictions, humanizeCatalogId, rankCatalogRows, ROWS_ON_FIRST_SCREENS } from './dashboard-view.js';
 import { formatCounterfactual, summarizeZ3Result } from './z3-verify-client.js';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 
@@ -30,15 +31,20 @@ test('jurisdiction ranking counts each program once and breaks ties by entry cou
   assert.deepEqual(rankCatalogRows(rows, 4, catalogProgramCount).map((row) => row.id), ['CC', 'BB', 'DD', 'AA']);
 });
 
-test('public first screens rank the real catalog without Maryland as a highlighted example', () => {
-  // Maryland is never used as the example jurisdiction on a public screen. The Overview chart shows 8
-  // jurisdictions and the Data & sources page shows 10; both rank by programs with entries.
-  const jurisdictions = loadRuleService().listJurisdictions();
-  const overview = rankCatalogRows(jurisdictions, 8, catalogProgramCount).map((row) => row.id);
-  const release = rankCatalogRows(jurisdictions, 10, catalogProgramCount).map((row) => row.id);
-  assert.equal(overview[0], 'US');
-  assert.ok(!release.includes('MD'), `Maryland now ranks in the top 10 by programs: ${release.join(', ')}`);
-  assert.deepEqual(overview, release.slice(0, 8));
+test('public first screens show example jurisdictions from the real catalog, and never Maryland', () => {
+  // Maryland is never used as the example jurisdiction on a public screen, however many programs it has.
+  const shown = exampleJurisdictions(loadRuleService().listJurisdictions()).map((row) => row.id);
+  assert.equal(shown.length, ROWS_ON_FIRST_SCREENS);
+  assert.equal(shown[0], 'US');
+  assert.ok(!shown.includes('MD'), `Maryland is shown: ${shown.join(', ')}`);
+  const many = [{ id: 'MD', ruleCount: 9, programs: ['snap', 'tanf', 'wic'] }, { id: 'BB', ruleCount: 1, programs: ['snap'] }];
+  assert.deepEqual(exampleJurisdictions(many).map((row) => row.id), ['BB']);
+  // Both screens take the list from the same place, and neither says that it is the complete ranking.
+  for (const [file, call] of [['./rule-browser.js', 'exampleJurisdictions(jurisdictions)'], ['./dashboard-view.js', "kind === 'jurisdiction' ? exampleJurisdictions(rows)"]]) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    assert.ok(source.includes(call), `${file} takes its jurisdictions from exampleJurisdictions`);
+    assert.ok(source.includes('Examples of jurisdictions'), `${file} says the list is examples`);
+  }
 });
 
 test('public catalog labels read naturally while retaining jurisdiction names and stable program IDs', () => {
