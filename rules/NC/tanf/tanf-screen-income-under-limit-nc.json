@@ -2,7 +2,7 @@
   "format": "rule-record/1",
   "id": "tanf.screen.income-under-limit.nc",
   "title": "North Carolina Work First (TANF) screening income test",
-  "statement": "True when a new applicant's monthly income passes North Carolina's test: gross earnings less 27.5 percent, plus unearned income, under the need standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
+  "statement": "True when a new applicant's monthly income passes North Carolina's test: gross earnings less 27.5 percent, plus unearned income, at least $25 under the need standard. It is a screening answer: child care costs and special cases are left out, so a family it screens out may still be found eligible, and the agency decides. It is for a family that got no TANF in the last 4 months.",
   "program": "tanf",
   "agency": "North Carolina Department of Health and Human Services",
   "jurisdiction": "NC",
@@ -32,7 +32,7 @@
       "status": "active",
       "logic": {
         "expr": {
-          "op": "lt",
+          "op": "le",
           "args": [
             {
               "op": "add",
@@ -54,7 +54,8 @@
                       "fact": "tanf_monthly_unearned_income"
                     }
                   ]
-                }
+                },
+                2500000
               ]
             },
             {
@@ -96,6 +97,14 @@
           "quote": "The maximum net family annual income eligibility standards for Work First Family Assistance are as provided in the table below.",
           "quote_sha256": "cf1291ab2923a5174a6ef2a11f00145a05d7d1eed2c470c8356c977b5b441827",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "North Carolina Work First Manual, Section 114",
+          "role": "sets",
+          "url": "https://policies.ncdhhs.gov/wp-content/uploads/WF-114_ADA.pdf",
+          "quote": "If the difference is $.01 to $24.99, the household is ineligible to receive a Work First cash assistance payment.",
+          "quote_sha256": "e5ef97036f08f1a246484670246e42ca2ed74dbb54c521810bb1b107e2371c95",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -105,48 +114,58 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "New record of the whole applicant income test, from earnings to the limit, for the screening tool."
+        "reason": "A family less than $25 under the need standard gets no payment, so the test now asks for the $25."
       },
-      "notes": "The manual pays nothing when the amount left is under $25, so a family very close to the limit can pass and get no payment. Seven counties set some of their own rules."
+      "notes": "Seven counties set some of their own rules."
     }
   ],
   "tests": [
     {
-      "name": "A parent and two children earning $750.34 a month pass",
+      "name": "A parent and two children earning $715.86 a month pass: $25 is left",
       "on": "2027-02-01",
       "facts": {
         "tanf_budget_group_size": 3,
-        "tanf_monthly_gross_earned_income": 75034,
+        "tanf_monthly_gross_earned_income": 71586,
         "tanf_monthly_unearned_income": 0
       },
       "expect": true
     },
     {
-      "name": "A parent and two children earning $750.35 fail",
+      "name": "A parent and two children earning $715.87 fail",
       "on": "2027-02-01",
       "facts": {
         "tanf_budget_group_size": 3,
-        "tanf_monthly_gross_earned_income": 75035,
+        "tanf_monthly_gross_earned_income": 71587,
         "tanf_monthly_unearned_income": 0
       },
       "expect": false
     },
     {
-      "name": "A parent and one child earning $513.10 a month and $100.00 unearned pass",
+      "name": "A parent and two children earning $750 are under the standard by less than $25 and fail",
+      "on": "2027-02-01",
+      "facts": {
+        "tanf_budget_group_size": 3,
+        "tanf_monthly_gross_earned_income": 75000,
+        "tanf_monthly_unearned_income": 0
+      },
+      "expect": false
+    },
+    {
+      "name": "A parent and one child earning $478.62 a month and $100.00 unearned pass",
       "on": "2027-02-01",
       "facts": {
         "tanf_budget_group_size": 2,
-        "tanf_monthly_gross_earned_income": 51310,
+        "tanf_monthly_gross_earned_income": 47862,
         "tanf_monthly_unearned_income": 10000
       },
       "expect": true
     },
     {
-      "name": "A parent and one child earning $513.11 and $100.00 unearned fail",
+      "name": "A parent and one child earning $478.63 and $100.00 unearned fail",
       "on": "2027-02-01",
       "facts": {
         "tanf_budget_group_size": 2,
-        "tanf_monthly_gross_earned_income": 51311,
+        "tanf_monthly_gross_earned_income": 47863,
         "tanf_monthly_unearned_income": 10000
       },
       "expect": false

@@ -62,13 +62,6 @@
           "quote": "|Ohio |All households are eligible (Ohio Benefit Bank info on approval notice) |No limit on assets |130% |",
           "quote_sha256": "36b9bd18481a5a80cb42918c326afd44e79796402c86679f7e8a842ec9acb4ec",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "OAC Sec. 5101:4-2-07; 7 CFR 273.2(j); 7 CFR 273.8; 7 U.S.C. Sec. 2014(g)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Ohio | All households are eligible (Ohio Benefit Bank info on approval notice) | No limit on assets | 130%",
-          "quote_sha256": "2e802a6e7894739b6d79b53cab1b32a526ceea3c25754e8e527b7b57c2601c08"
         }
       ],
       "evidence": {
@@ -78,10 +71,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Ohio dropped the asset test for these households on October 1, 2008. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Ohio SNAP - Asset Test Waived Under BBCE (OAC Sec. 5101:4-2-07; 7 CFR 273.2(j))",
-      "notes": "Ohio waives the SNAP asset (resource) test for BBCE households via OAC Sec. 5101:4-2-07. BBCE eliminates the standard federal asset test ($2,750 / $4,250 for elderly or disabled households) for qualifying households linked to the Ohio SNAP education and training service. Z3 encodes: ohSnapAssetTestApplies = 0 to confirm no asset test fires for BBCE households. 7 CFR 273.8 and 7 CFR 273.2(j) permit states to waive the SNAP asset test via BBCE. Workbook source file: oh.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test."
+      "notes": "Ohio waives the SNAP asset (resource) test for BBCE households via OAC Sec. 5101:4-2-07. BBCE eliminates the standard federal asset test ($2,750 / $4,250 for elderly or disabled households) for qualifying households linked to the Ohio SNAP education and training service. Z3 encodes: ohSnapAssetTestApplies = 0 to confirm no asset test fires for BBCE households. 7 CFR 273.8 and 7 CFR 273.2(j) permit states to waive the SNAP asset test via BBCE. Workbook source file: oh.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households that do not qualify this way, such as those with a disqualified member, still face the federal asset test. The words come from the USDA chart. The imported record cited OAC Sec. 5101:4-2-07; 7 CFR 273.2(j); 7 CFR 273.8; 7 U.S.C. Sec. 2014(g) for them."
     }
   ],
   "origin": [

@@ -37,13 +37,6 @@
           "quote": "|Maine |All households are eligible (resource guide) |No limit on assets |200% |",
           "quote_sha256": "ec91af4aa2ebb447c3a2cc409427d8cd54f2c1e5ee8ae97acbc8d0324d52ce29",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "Me. Rev. Stat. Ann. tit. 22, Sec. 3104; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Maine | All households are eligible (resource guide) | No limit on assets | 200%",
-          "quote_sha256": "1a77a041afd7e8e24ffdcf132a15256dc26b6aa5d9fe54e05d2cb58dd71c8167"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on July 1, 2022. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "ME SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent. The words come from the USDA chart. The imported record cited Me. Rev. Stat. Ann. tit. 22, Sec. 3104; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

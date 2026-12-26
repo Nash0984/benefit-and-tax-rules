@@ -37,13 +37,6 @@
           "quote": "|New Hampshire |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "d2eef177a4e2a60d40c11dca355cb2463d7d133073e8010fc208456fde4e1b86",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "N.H. Admin. Rules He-W 706; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "New Hampshire | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "68a80c7f8fae2867bf7245a3ff8c27a766adb8a3e44a21ac0b4000d75468c3f6"
         }
       ],
       "evidence": {
@@ -53,10 +46,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on January 1, 2023. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "NH SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent, for families with children only."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 185%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Before this the limit was 185 percent, for families with children only. The words come from the USDA chart. The imported record cited N.H. Admin. Rules He-W 706; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

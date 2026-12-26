@@ -89,13 +89,6 @@
           "quote": "|Colorado |All households are eligible (notice on application) |No limit on assets |200% |",
           "quote_sha256": "c367e572d0d1fd7d164c8c1e4f9544bb0b55bb07d30bac0ae4d3571c8cbd2818",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "9 CCR 2503-6 Sec. 3.400; CRS Sec. 26-2-714; 7 CFR 273.10(e)(1)(i)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Colorado | All households are eligible (notice on application) | No limit on assets | 200%",
-          "quote_sha256": "0038ab35375e8fc0888c5975f4ae21739a591f9e31e136e8f095bf3e98124f0b"
         }
       ],
       "evidence": {
@@ -105,10 +98,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on June 1, 2018. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Colorado SNAP - Gross Income Test (200% FPL BBCE; 9 CCR 2503-6 Sec. 3.400)",
-      "notes": "Colorado SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Colorado expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: co.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Before this the limit was 130 percent for most households."
+      "notes": "Colorado SNAP gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Colorado expanded the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: co.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Before this the limit was 130 percent for most households. The words come from the USDA chart. The imported record cited 9 CCR 2503-6 Sec. 3.400; CRS Sec. 26-2-714; 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
   "origin": [

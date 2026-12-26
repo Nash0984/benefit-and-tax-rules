@@ -80,13 +80,6 @@
           "quote": "|Alaska |All households are eligible (Support for you and your family notice) |No limit on assets |200% |",
           "quote_sha256": "63beecc787a5994cbba6d391ee9a01f808de326306216da6609fa6b14c326f62",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "7 AAC 45.010; 7 CFR 273.2(j); 48 U.S.C. Sec. 1469a",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Alaska | All households are eligible (Support for you and your family notice) | No limit on assets | 200%",
-          "quote_sha256": "cc9354c6e386b172695975cfba3da845ecb88f4853a3d0448ebc0aa8b881354c"
         }
       ],
       "evidence": {
@@ -96,10 +89,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on July 1, 2025. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Alaska SNAP - BBCE Gross Income Test (200% FPL; 7 AAC 45.010)",
-      "notes": "Alaska SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Alaska FPL thresholds are higher than continental U.S. per 48 U.S.C. Sec. 1469a. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Alaska had no broad-based categorical eligibility before this."
+      "notes": "Alaska SNAP uses Broad-Based Categorical Eligibility (BBCE) with a gross income limit of 200% of the Federal Poverty Level. BBCE eliminates the asset test (7 CFR 273.2(j)). Alaska FPL thresholds are higher than continental U.S. per 48 U.S.C. Sec. 1469a. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Genuinely new: bulk regional seed file, not in db.zip axiomData/ or any prior upload. Workbook source file: seedMtIdWyNdSdVtNhMeAkHiRiZ3Axioms.ts. Workbook evidence label: TIER-0 DIRECT (uploaded source file, read 2026-09-10). Alaska had no broad-based categorical eligibility before this. The words come from the USDA chart. The imported record cited 7 AAC 45.010; 7 CFR 273.2(j); 48 U.S.C. Sec. 1469a for them."
     }
   ],
   "origin": [

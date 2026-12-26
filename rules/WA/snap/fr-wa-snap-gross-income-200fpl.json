@@ -71,13 +71,6 @@
           "quote": "|Washington |All households are eligible (Info and Referral Services provided on approval letter) |No limit on assets |200% |",
           "quote_sha256": "45cdaa47255bb820591e8c2e7503c890e3c3a2f157d48f02e5fbf47977a8f966",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "WAC 388-489-0001; 7 CFR 273.10(e)(1)(i)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Washington | All households are eligible (Info and Referral Services provided on approval letter) | No limit on assets | 200%",
-          "quote_sha256": "cd4962945a793ed56844da63ec493cd84d91736d0c210fa358ef15cb95756c99"
         }
       ],
       "evidence": {
@@ -87,10 +80,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2008. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Washington Basic Food - Gross Income Test (200% FPL BBCE; WAC 388-489)",
-      "notes": "Washington Basic Food (SNAP) gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Washington eliminated the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: wa.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Before this the limit was 130 percent."
+      "notes": "Washington Basic Food (SNAP) gross monthly income test under broad-based categorical eligibility (BBCE): income must not exceed 200% of the Federal Poverty Level. Washington eliminated the federal 130% FPL floor via BBCE statewide, also waiving the resource test. Integer cross-multiply per ADR-006: 100 x monthlyGrossIncome <= 200 x federalPovertyLevel. Workbook source file: wa.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Before this the limit was 130 percent. The words come from the USDA chart. The imported record cited WAC 388-489-0001; 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
   "origin": [

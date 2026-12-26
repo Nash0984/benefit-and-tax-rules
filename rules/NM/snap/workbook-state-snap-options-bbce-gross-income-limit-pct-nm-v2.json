@@ -46,13 +46,6 @@
           "quote": "|New Mexico |All households are eligible (brochure) |No limit on assets |200% |",
           "quote_sha256": "4d5a345349ee414e5dea9c297d76822bd9ab66090ff2baa7e5cb3ad3b4a165b5",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "NMAC 8.139.410; 7 CFR 273.2",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "New Mexico | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "8662a9354ed0dc31be30c8d17345bd589733597e3d07bd5392b7bd2b690313f6"
         }
       ],
       "evidence": {
@@ -62,10 +55,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The limit took effect on October 1, 2024. The start moves from October 1, 2025."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "NM SNAP bbce gross income limit pct",
-      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 165%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M WIC Adjunct Jurisdictn, row 5, column snap_bbce_percent. Before this the limit was 165 percent. The permanent rule followed on March 1, 2025."
+      "notes": "_factcheck_note: CORRECTED 2026-09-06: was 165%, verified against official USDA FNA BBCE chart (fna.usda.gov/snap/broad-based-categorical-eligibility, page updated 2026-06-29) = 200%.. Workbook source file: jawn_ALL_jurisdiction_profiles_45.csv. Also in JAWN_Rules_and_Methods_Structured_2026-09-16_379sheets.xlsx, tab PRE M WIC Adjunct Jurisdictn, row 5, column snap_bbce_percent. Before this the limit was 165 percent. The permanent rule followed on March 1, 2025. The words come from the USDA chart. The imported record cited NMAC 8.139.410; 7 CFR 273.2 for them."
     }
   ],
   "origin": [

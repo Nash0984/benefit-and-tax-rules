@@ -38,13 +38,6 @@
           "quote": "|New York |Households with dependent care expenses are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |200% | ... |New York |Households with earned income are eligible (“Helping Hands” brochure mailed yearly) |No limit on assets |150% |",
           "quote_sha256": "cde93dcd53e8a008e829e9314f75680826c643d9e8feba1e4b489043a86fb826",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "18 NYCRR Sec. 387.12; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "role": "sets",
-          "url": "https://www.fna.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "|New York |Households with dependent care expenses are eligible (\"Helping Hands\" brochure mailed yearly) |No limit on assets |200% | ; |New York |Households with earned income are eligible (\"Helping Hands\" brochure mailed yearly) |No limit on assets |150% |",
-          "quote_sha256": "7ffb9750ed59aa93736b336a499512023d8647fab014312cd9833b179ebfcfab"
         }
       ],
       "evidence": {
@@ -54,10 +47,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "New York SNAP gross income limit, percent of poverty, for a household with dependent care costs or an older or disabled member",
-      "notes": "notes: New York uses Broad-Based Cat-El with a three-tier gross income test (18 NYCRR Sec. 387.14; OTDA 16-ADM-06): Tier A 200% FPL (elderly/disabled/dependent child), Tier B 150% FPL (earned income, no Tier A markers), Tier C 130% FPL (all other). bbce_gross_limit_pct stores the highest-tier primary threshold (200%). Resource test waived for all tiers. NY SUA varies by county: Rest-of-NY HC=$877, Nassau/Suffolk HC=$988, NYC HC=$1062 (see NYC row). SUA/HC/Phone updated to FY2026 rest-of-NY tier (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without. Retired 2026-12-25: One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny."
+      "notes": "notes: New York uses Broad-Based Cat-El with a three-tier gross income test (18 NYCRR Sec. 387.14; OTDA 16-ADM-06): Tier A 200% FPL (elderly/disabled/dependent child), Tier B 150% FPL (earned income, no Tier A markers), Tier C 130% FPL (all other). bbce_gross_limit_pct stores the highest-tier primary threshold (200%). Resource test waived for all tiers. NY SUA varies by county: Rest-of-NY HC=$877, Nassau/Suffolk HC=$988, NYC HC=$1062 (see NYC row). SUA/HC/Phone updated to FY2026 rest-of-NY tier (snapscreener, @2026-07-15).. Workbook source file: seedStateSnapOptions.ts. It applies to households with dependent care costs, and to older or disabled households since January 1, 2008. Other households have 150 percent with earned income and 130 percent without. Retired 2026-12-25: One number cannot hold New York's limit. It is 200 percent of poverty for a household with a member aged 60 or older, a disabled member or dependent care costs, 150 percent with earned income, and 130 percent for the rest. Use register.snap-gross-limit-bps.tier-aged-disabled-or-dep-care.ny, .tier-earned-income.ny and .tier-general.ny. The words come from the USDA chart. The imported record cited 18 NYCRR Sec. 387.12; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j) for them."
     }
   ],
   "origin": [

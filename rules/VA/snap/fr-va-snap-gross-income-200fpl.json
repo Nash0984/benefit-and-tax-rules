@@ -69,13 +69,6 @@
           "quote": "Virginia |All households are eligible (brochure) |No limit on assets |200%",
           "quote_sha256": "1f980e6e1b4f6d1141ebb1f0d3051f1a7db31d66fb039a2201f7138f1fe0c754",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "22VAC40-295-40; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "Virginia | All households are eligible (brochure) | No limit on assets | 200%",
-          "quote_sha256": "9dbc8dfa177cc7aa1b0c5af4c1b6a8ab25e05570d231646b9eb32a10886cb821"
         }
       ],
       "evidence": {
@@ -85,10 +78,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "Virginia had no such policy until July 2021."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "Virginia SNAP - Gross Income Test (200% FPL BBCE; 22VAC40-295-40)",
-      "notes": "Virginia SNAP broad-based categorical eligibility (BBCE) gross monthly income must not exceed 200% of the Federal Poverty Level. Virginia adopted BBCE at 200% FPL per 7 CFR 273.2(j). The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome <= 200 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The federal 130 percent limit applied before July 2021."
+      "notes": "Virginia SNAP broad-based categorical eligibility (BBCE) gross monthly income must not exceed 200% of the Federal Poverty Level. Virginia adopted BBCE at 200% FPL per 7 CFR 273.2(j). The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome <= 200 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The federal 130 percent limit applied before July 2021. The words come from the USDA chart. The imported record cited 22VAC40-295-40; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
   "origin": [

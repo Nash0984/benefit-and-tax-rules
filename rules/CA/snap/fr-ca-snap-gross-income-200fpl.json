@@ -69,13 +69,6 @@
           "quote": "California |All households are eligible (pamphlet) |No limit on assets |200%",
           "quote_sha256": "e83982c469feab3c70c3bac9301c67878d338789969cd171b0232b508a316b69",
           "retrieved_at": "2026-12-25"
-        },
-        {
-          "citation": "7 CCR Sec. 63-502.11; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i)",
-          "role": "sets",
-          "url": "https://www.fns.usda.gov/snap/broad-based-categorical-eligibility",
-          "quote": "California | All households are eligible (pamphlet) | No limit on assets | 200%",
-          "quote_sha256": "b664f0e73bb61e59d32d1709194a98a132a497bbdf34520ed4c49644dc4e4b6a"
         }
       ],
       "evidence": {
@@ -85,10 +78,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "California raised the limit for all households from 130 to 200 percent on July 1, 2014."
+        "reason": "The source is now named as the USDA chart that holds the quoted words, not a regulation that does not."
       },
       "title": "California SNAP (CalFresh) - Gross Income Test (200% FPL BBCE; 7 CCR Sec. 63-502.11)",
-      "notes": "California CalFresh broad-based categorical eligibility (BBCE) gross monthly income must not exceed 200% of the Federal Poverty Level. California adopted BBCE at 200% FPL per 7 CFR 273.2(j). The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome <= 200 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households must also be able to see the brochure that gives this status, which California puts online."
+      "notes": "California CalFresh broad-based categorical eligibility (BBCE) gross monthly income must not exceed 200% of the Federal Poverty Level. California adopted BBCE at 200% FPL per 7 CFR 273.2(j). The cross-multiply form avoids floating-point arithmetic: 100 * monthlyGrossIncome <= 200 * federalPovertyLevel. Workbook source file: state-energy.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). Households must also be able to see the brochure that gives this status, which California puts online. The words come from the USDA chart. The imported record cited 7 CCR Sec. 63-502.11; 7 CFR 273.2(j); 7 CFR 273.10(e)(1)(i) for them."
     }
   ],
   "origin": [
