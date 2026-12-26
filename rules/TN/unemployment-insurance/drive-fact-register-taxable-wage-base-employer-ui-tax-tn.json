@@ -15,59 +15,50 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2018-01-01",
+        "to": "2026-12-31"
       },
       "status": "active",
       "value": 700000,
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Tennessee Department of Labor and Workforce Development, UI Tax Rates",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, TN row: \"12-20 5 20 weeks or $1,500 in any qtr $7,000\" | July 2025 table: \"12-20 5 20 weeks or $1,500 in any qtr $7,000\"",
-          "quote_sha256": "606e398730721fd1a15453e70d217e3ef856d3a4d60f230e10883f1c31e03db1"
+          "url": "https://www.tn.gov/workforce/employers/tax-and-insurance-redirect/unemployment-insurance-tax/ui-tax-rates.html",
+          "locator": "Table by calendar year: $7,000 for 2018 through 2026",
+          "quote": "Tennessee's unemployment insurance taxable wage base varies based on the balance in the Unemployment Trust Fund.",
+          "quote_sha256": "76077365e9767b7704d2e07479f9f010114a7438a1950cb4e8d85f6a2290b125",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2026",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2026.pdf",
+          "locator": "Tennessee row, Wages Subject to Tax",
+          "quote": "weeks or $1,500 in any qtr $7,000 0.01% 10.00% 7, 8 2.70%",
+          "quote_sha256": "3bf70894ca2c43ad36a6be36ae7aeb6de61c41c3cdcb10a9442d67fc7eda7ad6",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.01% 10.00%7, 8. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
-    },
+      "notes": "The agency lists $7,000 for each year from 2018 through 2026. The base depends on the trust fund balance, and no 2027 figure was found on December 25, 2026. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.01% 10.00%7, 8. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": 700000,
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "July 2026 table, TN row: \"12-20 5 20 weeks or $1,500 in any qtr $7,000\" | July 2025 table: \"12-20 5 20 weeks or $1,500 in any qtr $7,000\"",
-          "quote_sha256": "606e398730721fd1a15453e70d217e3ef856d3a4d60f230e10883f1c31e03db1"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Taxable wage base (employer UI tax)",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.01% 10.00%7, 8. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "name": "From 2018-01-01",
+      "on": "2018-01-01",
+      "facts": {},
+      "expect": 700000
     }
   ],
   "origin": [
