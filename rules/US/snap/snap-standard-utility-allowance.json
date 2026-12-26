@@ -15021,6 +15021,35 @@
               ]
             },
             "then": 5700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NJ"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.nj"
+            }
           }
         ],
         "default": 0
@@ -15808,6 +15837,14 @@
           "quote": "Wyoming | 510 | 340 | 0 | 0 | 0 | 0 | 0 | 57 | 10",
           "quote_sha256": "d64c0fb7eeb9e6c62673c96ba364a8e37e1b23afcba3c3f789922772e427f503",
           "retrieved_at": "2026-12-12"
+        },
+        {
+          "citation": "New Jersey DMAHS, Medicaid Communication",
+          "role": "sets",
+          "url": "https://nj.gov/humanservices/dmahs/documents/providers-stakeholders/resources/medicaid/2025/25-07_Post-Eligibility_Treatment_of_Income-2025_Adjusted_Utility_Allowance.pdf",
+          "quote": "DFD has announced that the standard utility allowance will increase from $878.00 to $977.00 per month, effective October 1, 2025.",
+          "quote_sha256": "228bd6271f11162c314a7837b0fb5f6f56d6c06de4a08d1dffcb71537e0c0822",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -15819,7 +15856,7 @@
         "at": "2026-12-25",
         "reason": "Wisconsin's amounts for October 2025 to April 2026 were the ones that began on May 1, 2026."
       },
-      "notes": "Jurisdictions with a figure: AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, GU, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VI, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh1-3.va, snap.state.hcsua.hh4plus.az, snap.state.hcsua.hh4plus.va, snap.state.hcsua.md, snap.state.hcsua.me, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.pa, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.md, snap.state.phone-allowance.me, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.pa, snap.state.phone-allowance.va, snap.state.sua-nassau-suffolk, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.md, snap.state.sua.me, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.pa. Other figures are the FNS FY 2026 table (copy: screening-tool/fns-snap-standard-utility-allowances-fy2026-2026-12-12.md). A 0 in that table means the State has no such standard, so it has no figure here. New Jersey's row is pending. Wisconsin's amounts are read from its own rules, because they changed on May 1, 2026 and USDA's table shows only the later ones."
+      "notes": "Jurisdictions with a figure: AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, GU, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VI, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh1-3.va, snap.state.hcsua.hh4plus.az, snap.state.hcsua.hh4plus.va, snap.state.hcsua.md, snap.state.hcsua.me, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.pa, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.md, snap.state.phone-allowance.me, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.pa, snap.state.phone-allowance.va, snap.state.sua-nassau-suffolk, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.md, snap.state.sua.me, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.pa. Other figures are the FNS FY 2026 table (copy: screening-tool/fns-snap-standard-utility-allowances-fy2026-2026-12-12.md). A 0 in that table means the State has no such standard, so it has no figure here. USDA's table marks New Jersey as pending. Wisconsin's amounts are read from its own rules, because they changed on May 1, 2026 and USDA's table shows only the later ones. New Jersey's heating and cooling amount comes from its Medicaid agency's notice, which repeats the SNAP agency's figure; no limited or telephone amount is published."
     },
     {
       "effective": {
@@ -23247,6 +23284,35 @@
               ]
             },
             "then": 9100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NJ"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.nj"
+            }
           }
         ],
         "default": 0
@@ -23418,6 +23484,14 @@
           "quote": "10/26 ... HCS = $536 NHCS = $342 OUS = $91",
           "quote_sha256": "ca524eee3fd1419e6650fdc95a14ea9a63fa664687304bb99dce5535a9be9902",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "New Jersey DMAHS, Medicaid Communication 26-07",
+          "role": "sets",
+          "url": "https://www.nj.gov/humanservices/dmahs/documents/providers-stakeholders/resources/medicaid/2026/26-07%20Post-Eligibility%20Treatment%20of%20Income%20-%202026%20Adjusted%20Utillity%20Allowance.pdf",
+          "quote": "DFD has announced that the standard utility allowance will decrease from $977.00 to $934.00 per month, effective October 1, 2026",
+          "quote_sha256": "338302946faae8c6dc95ae52501c693e9bd4f2f4af02862759498db6dcbd3bdf",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -23429,7 +23503,7 @@
         "at": "2026-12-25",
         "reason": "The amounts for one utility alone were missing for 14 jurisdictions, and the limited allowance for Missouri."
       },
-      "notes": "Jurisdictions with a figure: AK, AR, AZ, CA, CO, CT, DC, FL, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MT, NC, ND, NE, NH, NM, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here.  Added December 25, 2026: AK for its six regions (heating, electricity, telephone, sewage and water; the agency lists no gas or trash amount) and NC for each household size. Each agency document was read that day. The amounts for the other jurisdictions are read through workbook.state-snap-options.heating-cooling-allowance, .standard-utility-allowance and .telephone-allowance. Tennessee has only the amount for one person. Maine is left out: its amounts for October 2026 are in a proposed rule (#248P) that is not adopted yet. Added December 25, 2026: the amounts for one utility alone in CO, DC, IN, MI, MN, MO, MT, ND, NE, NH, OR, SD, WI and WV, and Missouri's limited allowance, each read in the agency's own document. MN and NH have one for electricity only, ND none for cooking fuel and DC none for trash. In Michigan the amounts for each utility add up; elsewhere a household gets one. No amount from October 1, 2026 had been published by December 25, 2026 for AL, DE, GA, GU, HI, IA, ID, MS, NV or VI, for a telephone in VA, or for heating in a household of two or more in TN."
+      "notes": "Jurisdictions with a figure: AK, AR, AZ, CA, CO, CT, DC, FL, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MT, NC, ND, NE, NH, NM, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here.  Added December 25, 2026: AK for its six regions (heating, electricity, telephone, sewage and water; the agency lists no gas or trash amount) and NC for each household size. Each agency document was read that day. The amounts for the other jurisdictions are read through workbook.state-snap-options.heating-cooling-allowance, .standard-utility-allowance and .telephone-allowance. Tennessee has only the amount for one person. Maine is left out: its amounts for October 2026 are in a proposed rule (#248P) that is not adopted yet. Added December 25, 2026: the amounts for one utility alone in CO, DC, IN, MI, MN, MO, MT, ND, NE, NH, OR, SD, WI and WV, and Missouri's limited allowance, each read in the agency's own document. MN and NH have one for electricity only, ND none for cooking fuel and DC none for trash. In Michigan the amounts for each utility add up; elsewhere a household gets one. No amount from October 1, 2026 had been published by December 25, 2026 for AL, DE, GA, GU, HI, IA, ID, MS, NV or VI, for a telephone in VA, or for heating in a household of two or more in TN. New Jersey's heating and cooling amount comes from its Medicaid agency's notice, which repeats the SNAP agency's figure; no limited or telephone amount is published."
     }
   ],
   "tests": [
@@ -23703,16 +23777,6 @@
       "facts": {
         "jurisdiction_code": "MI",
         "snap_utility_allowance_kind": "limited",
-        "hh": 3
-      },
-      "expect": 0
-    },
-    {
-      "name": "New Jersey, FY 2026: pending in the FNS table, 0",
-      "on": "2026-03-01",
-      "facts": {
-        "jurisdiction_code": "NJ",
-        "snap_utility_allowance_kind": "heating-and-cooling",
         "hh": 3
       },
       "expect": 0
@@ -24338,6 +24402,26 @@
         "hh": 2
       },
       "expect": 15500
+    },
+    {
+      "name": "New Jersey heating, October 2025",
+      "on": "2026-03-01",
+      "facts": {
+        "jurisdiction_code": "NJ",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 2
+      },
+      "expect": 97700
+    },
+    {
+      "name": "New Jersey heating, October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "NJ",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 2
+      },
+      "expect": 93400
     }
   ],
   "origin": [
