@@ -5,13 +5,20 @@
     "register.chip_child_magi_limit_bps.default.nm"
   ],
   "title": "NM chip_child_magi_limit_bps (default)",
-  "statement": "NM chip_child_magi_limit_bps (default)",
+  "statement": "New Mexico's income limit for uninsured children through CHIP, as a percent of the poverty guideline: 300 under age 6 and 240 from age 6 through 18.",
   "program": "chip",
   "jurisdiction": "NM",
   "kind": "parameter",
   "entity": "medicaid_household",
   "unit": "percent",
   "period": "none",
+  "inputs": [
+    {
+      "fact": "age",
+      "unit": "count",
+      "description": "The child's age in years. The answer is for children under 19."
+    }
+  ],
   "versions": [
     {
       "effective": {
@@ -19,7 +26,24 @@
         "to": "2026-09-30"
       },
       "status": "active",
-      "value": 300,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "age"
+                },
+                6
+              ]
+            },
+            300,
+            240
+          ]
+        }
+      },
       "legal_basis": [
         {
           "citation": "8.295.400.11 NMAC, subsection A(1) (line breaks joined)",
@@ -36,6 +60,14 @@
           "quote": "if the assistance unit consists of the applicant age six or over and the assistance unit’s and budget group’s countable income is between one hundred-ninety and two hundred-forty percent of FPL for the countable household size.",
           "quote_sha256": "b3825bb67bce02987d5b4b39551d6974fcf51eb58babfe77f6709d9fac276303",
           "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, New Mexico",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133%",
+          "quote_sha256": "3726b8d418f2f661a758ff9d456852d5867c8d4638c35588ce6c8d9ed7c76132",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
@@ -45,10 +77,10 @@
       "change": {
         "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
         "at": "2026-12-26",
-        "reason": "The old address refuses readers. The regulation sets the limit."
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age, so a caller that leaves that out is asked for it."
       },
       "title": "NM chip_child_magi_limit_bps (default)",
-      "notes": "Unit in the source: bps. Source link is now the New Mexico Health Care Authority SPA 26-0010 materials at hca.nm.gov/sites/default/files/2026-11; the old wp-content link returns 404. The quote is the full sentence as it appears there (the old quote stopped before the ages 6 to 18 band). 300 percent is for children under 6. From age 6 the limit is 240 percent; see medicaid.magi-income-standards.nm."
+      "notes": "Unit in the source: bps. The percent does not include the 5 point disregard (305 and 245 with it). medicaid.magi-income-standards.nm holds the same limits."
     },
     {
       "effective": {
@@ -56,7 +88,24 @@
         "to": "2027-09-30"
       },
       "status": "active",
-      "value": 300,
+      "logic": {
+        "expr": {
+          "op": "if",
+          "args": [
+            {
+              "op": "lt",
+              "args": [
+                {
+                  "fact": "age"
+                },
+                6
+              ]
+            },
+            300,
+            240
+          ]
+        }
+      },
       "legal_basis": [
         {
           "citation": "8.295.400.11 NMAC, subsection A(1) (line breaks joined)",
@@ -73,6 +122,14 @@
           "quote": "if the assistance unit consists of the applicant age six or over and the assistance unit’s and budget group’s countable income is between one hundred-ninety and two hundred-forty percent of FPL for the countable household size.",
           "quote_sha256": "b3825bb67bce02987d5b4b39551d6974fcf51eb58babfe77f6709d9fac276303",
           "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "CMS, Medicaid, CHIP & Basic Health Program Eligibility Levels, New Mexico",
+          "role": "sets",
+          "url": "https://www.medicaid.gov/medicaid/national-medicaid-chip-program-information/medicaid-childrens-health-insurance-program-basic-health-program-eligibility-levels",
+          "quote": "New Mexico | 300% | 300% | 240% | N/A | 250% | N/A | 37%($) | 133%",
+          "quote_sha256": "3726b8d418f2f661a758ff9d456852d5867c8d4638c35588ce6c8d9ed7c76132",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
@@ -82,10 +139,36 @@
       "change": {
         "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
         "at": "2026-12-26",
-        "reason": "The old address refuses readers. The regulation sets the limit."
+        "reason": "One figure stood for children whom different limits cover. The rule now answers by age, so a caller that leaves that out is asked for it."
       },
       "title": "NM chip_child_magi_limit_bps (default)",
-      "notes": "Unit in the source: bps. Source link is now the New Mexico Health Care Authority SPA 26-0010 materials at hca.nm.gov/sites/default/files/2026-11; the old wp-content link returns 404. The quote is the full sentence as it appears there (the old quote stopped before the ages 6 to 18 band). 300 percent is for children under 6. From age 6 the limit is 240 percent; see medicaid.magi-income-standards.nm."
+      "notes": "Unit in the source: bps. The percent does not include the 5 point disregard (305 and 245 with it). medicaid.magi-income-standards.nm holds the same limits."
+    }
+  ],
+  "tests": [
+    {
+      "name": "Age 5",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 5
+      },
+      "expect": 300
+    },
+    {
+      "name": "Age 6",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 6
+      },
+      "expect": 240
+    },
+    {
+      "name": "Age 18",
+      "on": "2026-12-26",
+      "facts": {
+        "age": 18
+      },
+      "expect": 240
     }
   ],
   "origin": [

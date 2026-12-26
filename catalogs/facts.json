@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1639,
+  "count": 1640,
   "facts": [
     {
       "id": "a_allot",
@@ -240,7 +240,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 119
+      "ruleCount": 125
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -584,6 +584,14 @@
         "social-security-oasdi-and-ssdi"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "born_to_a_mother_in_the_medi_cal_access_program",
+      "unit": "bool",
+      "programs": [
+        "chip"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "bridges_income_match",
@@ -1348,9 +1356,10 @@
       "id": "county_fips",
       "unit": "code",
       "programs": [
+        "chip",
         "section-8-housing-choice-voucher"
       ],
-      "ruleCount": 2
+      "ruleCount": 4
     },
     {
       "id": "couple",
