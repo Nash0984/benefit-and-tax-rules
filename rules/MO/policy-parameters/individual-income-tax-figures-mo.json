@@ -3,7 +3,7 @@
   "id": "individual-income-tax.figures.mo",
   "title": "Individual income tax figures by tax year, Missouri",
   "description": "Holds, by tax year, what Missouri's individual income tax uses: the brackets for each filing status, the standard deduction, the personal and dependent exemptions or credits, and other set amounts. Amounts are in cents and rates in percent. In brackets, upTo is the top of the bracket in cents of taxable income and null means no top. A value that holds a rule id is kept in that rule. Personal amounts are the total for the filer, or for both spouses on a joint return. Dependent amounts are for each dependent. Where income limits apply, the largest amount is shown and limits says how it falls. Null means there is none, or that limits explains why it is left empty.",
-  "statement": "Missouri, tax year 2025: rates of 0 to 4.7 percent; the federal standard deduction. Tax year 2026: rates of 0 to 4.7 percent; the federal standard deduction. Tax year 2027: rates of 0 to 4.7 percent; the federal standard deduction.",
+  "statement": "Missouri, tax year 2025: rates of 0 to 4.7 percent; the federal standard deduction; an added $1,400 for a head of household. Tax year 2026: rates of 0 to 4.7 percent; the federal standard deduction; an added $1,400 for a head of household. Tax year 2027: rates of 0 to 4.7 percent; the federal standard deduction; an added $1,400 for a head of household.",
   "program": "policy-parameters",
   "agency": "Missouri Department of Revenue",
   "jurisdiction": "MO",
@@ -173,11 +173,19 @@
             "rule": "register.fed-standard-deduction-cents.hoh.us"
           }
         },
-        "personal_exemption_cents": null,
+        "personal_exemption_cents": {
+          "single": 0,
+          "married_filing_jointly": 0,
+          "married_filing_separately": 0,
+          "head_of_household": 140000
+        },
         "dependent_exemption_cents": null,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [
+          "The head of household amount is Missouri's added $1,400 exemption. Surviving spouses get it too. No one else gets a personal exemption while the federal exemption is zero.",
+          "On a combined return each spouse's own share of income goes through the brackets."
+        ]
       },
       "legal_basis": [
         {
@@ -197,16 +205,34 @@
           "quote": "• Single or Married Filing Separate-$15,750 • Head of Household-$23,625",
           "quote_sha256": "0dfe6f8d1fa356e20fd2c86c58c7da5517786d3065032174be1bc39fbd164dd9",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RSMo 143.161.2",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=143.161",
+          "locator": "Subsection 2",
+          "quote": "For all taxable years beginning on or after January 1, 1999, a resident who qualifies as an unmarried head of household or as a surviving spouse for federal income tax purposes may deduct an additional one thousand four hundred dollars.",
+          "quote_sha256": "53313b689af7168d770f1d458a04594de74c40e948d735fb55d5f2f0f57df3eb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Head of Household and Qualifying Widow(er) Credit FAQs",
+          "role": "implements",
+          "url": "https://dor.mo.gov/faq/taxation/individual/head-of-household-and-qualifying-widow-credit.html",
+          "locator": "2025 return",
+          "quote": "You can claim the $1,400 deduction on Line 15 of Form MO-1040, or on Line 6 of MO-1040A.",
+          "quote_sha256": "30cff34dbd7ad26f50897fd8d9847a01a8e457050ca1151c35cbd4b303959642",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Adds the $1,400 for heads of household, which this rule had left out."
       },
       "notes": "Missouri's standard deduction equals the federal one. Spouses who file together figure the tax on each spouse's own share of income. The deduction for federal income tax paid is left out."
     },
@@ -371,11 +397,19 @@
             "rule": "register.fed-standard-deduction-cents.hoh.us"
           }
         },
-        "personal_exemption_cents": null,
+        "personal_exemption_cents": {
+          "single": 0,
+          "married_filing_jointly": 0,
+          "married_filing_separately": 0,
+          "head_of_household": 140000
+        },
         "dependent_exemption_cents": null,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [
+          "The head of household amount is Missouri's added $1,400 exemption. Surviving spouses get it too. No one else gets a personal exemption while the federal exemption is zero.",
+          "On a combined return each spouse's own share of income goes through the brackets."
+        ]
       },
       "legal_basis": [
         {
@@ -395,16 +429,34 @@
           "quote": "The Missouri standard deduction is equal to the allowable federal standard deduction.",
           "quote_sha256": "d90b8bcd07c05f4774593f315f42147b5b4c54f49fd9f6c9e2f30d518767bc2b",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RSMo 143.161.2",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=143.161",
+          "locator": "Subsection 2",
+          "quote": "For all taxable years beginning on or after January 1, 1999, a resident who qualifies as an unmarried head of household or as a surviving spouse for federal income tax purposes may deduct an additional one thousand four hundred dollars.",
+          "quote_sha256": "53313b689af7168d770f1d458a04594de74c40e948d735fb55d5f2f0f57df3eb",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2026 Form MO-1040 instructions",
+          "role": "implements",
+          "url": "https://dor.mo.gov/forms/MO-1040%20Instructions_2026.pdf",
+          "locator": "Line 15",
+          "quote": "If your filing status is head of household or qualifying widow(er) enter the amount of $1,400 as your additional exemption on Line 15.",
+          "quote_sha256": "98eb4b08388e8a397804f5747a9af7a71087a9cb8c27fbe1bd3ba942a2f35c9e",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Adds the $1,400 for heads of household, which this rule had left out."
       },
       "notes": "Missouri's standard deduction equals the federal one. Spouses who file together figure the tax on each spouse's own share of income. The deduction for federal income tax paid is left out."
     },
@@ -569,11 +621,19 @@
             "rule": "register.fed-standard-deduction-cents.hoh.us"
           }
         },
-        "personal_exemption_cents": null,
+        "personal_exemption_cents": {
+          "single": 0,
+          "married_filing_jointly": 0,
+          "married_filing_separately": 0,
+          "head_of_household": 140000
+        },
         "dependent_exemption_cents": null,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [
+          "The head of household amount is Missouri's added $1,400 exemption. Surviving spouses get it too. No one else gets a personal exemption while the federal exemption is zero.",
+          "On a combined return each spouse's own share of income goes through the brackets."
+        ]
       },
       "legal_basis": [
         {
@@ -593,18 +653,27 @@
           "quote": "$33,200 Head of Household: $24,925.",
           "quote_sha256": "d5529e45b7ef5e07708d01ca58d7d0f7b81823bbdb1e23b94d630650b8a41503",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "RSMo 143.161.2",
+          "role": "sets",
+          "url": "https://revisor.mo.gov/main/OneSection.aspx?section=143.161",
+          "locator": "Subsection 2",
+          "quote": "For all taxable years beginning on or after January 1, 1999, a resident who qualifies as an unmarried head of household or as a surviving spouse for federal income tax purposes may deduct an additional one thousand four hundred dollars.",
+          "quote_sha256": "53313b689af7168d770f1d458a04594de74c40e948d735fb55d5f2f0f57df3eb",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Adds the $1,400 for heads of household, which this rule had left out."
       },
-      "notes": "Missouri's standard deduction equals the federal one. Spouses who file together figure the tax on each spouse's own share of income. The deduction for federal income tax paid is left out. The 2027 income levels come from the department's 2027 withholding formula. Check them against the 2027 return chart when it is out."
+      "notes": "Missouri's standard deduction equals the federal one. Spouses who file together figure the tax on each spouse's own share of income. The deduction for federal income tax paid is left out. The 2027 income levels come from the department's 2027 withholding formula. Check them against the 2027 return chart when it is out. No cut in the 4.7 percent top rate shows in that formula for 2027."
     }
   ],
   "tests": [
@@ -767,11 +836,19 @@
             "rule": "register.fed-standard-deduction-cents.hoh.us"
           }
         },
-        "personal_exemption_cents": null,
+        "personal_exemption_cents": {
+          "single": 0,
+          "married_filing_jointly": 0,
+          "married_filing_separately": 0,
+          "head_of_household": 140000
+        },
         "dependent_exemption_cents": null,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [
+          "The head of household amount is Missouri's added $1,400 exemption. Surviving spouses get it too. No one else gets a personal exemption while the federal exemption is zero.",
+          "On a combined return each spouse's own share of income goes through the brackets."
+        ]
       }
     },
     {
@@ -933,11 +1010,19 @@
             "rule": "register.fed-standard-deduction-cents.hoh.us"
           }
         },
-        "personal_exemption_cents": null,
+        "personal_exemption_cents": {
+          "single": 0,
+          "married_filing_jointly": 0,
+          "married_filing_separately": 0,
+          "head_of_household": 140000
+        },
         "dependent_exemption_cents": null,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [
+          "The head of household amount is Missouri's added $1,400 exemption. Surviving spouses get it too. No one else gets a personal exemption while the federal exemption is zero.",
+          "On a combined return each spouse's own share of income goes through the brackets."
+        ]
       }
     },
     {
@@ -1099,11 +1184,19 @@
             "rule": "register.fed-standard-deduction-cents.hoh.us"
           }
         },
-        "personal_exemption_cents": null,
+        "personal_exemption_cents": {
+          "single": 0,
+          "married_filing_jointly": 0,
+          "married_filing_separately": 0,
+          "head_of_household": 140000
+        },
         "dependent_exemption_cents": null,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [
+          "The head of household amount is Missouri's added $1,400 exemption. Surviving spouses get it too. No one else gets a personal exemption while the federal exemption is zero.",
+          "On a combined return each spouse's own share of income goes through the brackets."
+        ]
       }
     }
   ],

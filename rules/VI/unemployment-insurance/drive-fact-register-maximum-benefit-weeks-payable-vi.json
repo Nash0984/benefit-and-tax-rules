@@ -24,6 +24,14 @@
       },
       "legal_basis": [
         {
+          "citation": "Act No. 8827 (Bill No. 35-0218), section 1(a)(2), amending 24 V.I.C. 303(d)",
+          "role": "sets",
+          "url": "https://billtracking.legvi.org/view-pdf?pdf_path=RTpcaW5ldHB1Ylx3d3dyb290XEJpbGxUcmFja2luZzIwMnhCYWNrZW5kXEJpbGxUcmFja2luZ1BERlxBY3RcODgyNy5wZGY%3D",
+          "quote": "In subsection (d) strike “26” and insert “16”.",
+          "quote_sha256": "f0172fd7671cf25cb2e2ed628041ee20a7f07aa4471d0fec19eb0d43eab170f9",
+          "retrieved_at": "2026-12-26"
+        },
+        {
           "citation": "Bill No. 35-0218, section 1(a), amending 24 V.I.C. 303",
           "role": "sets",
           "url": "https://www.legvi.org/committeemeetings/Session/March%2025,%202024/Bills/Bill_35-0218.pdf",
@@ -50,16 +58,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The enacted text was read, which settles 16 weeks against older pages that say 26."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "In effect by July 1, 2024; the true start is not shown and may be earlier. The Governor approved the bill on April 16, 2024. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by July 1, 2024; the true start is not shown and may be earlier. The Governor announced his approval of the bill on April 16, 2024. The older handbook and unofficial copies of the code still say 26 weeks, but the act is newer and governs. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

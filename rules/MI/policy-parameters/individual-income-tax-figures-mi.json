@@ -45,7 +45,10 @@
         "dependent_exemption_cents": 580000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "special_exemption_disabled_cents": 340000
+        }
       },
       "legal_basis": [
         {
@@ -56,16 +59,25 @@
           "quote": "For tax year 2025, the personal and stillbirth exemption allowances are $5,800.",
           "quote_sha256": "79a6983f5a1a3b9f46af6c72388d5b10593bf9d1c5d33027cd07076fd72a2678",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "MCL 206.30; Tax Year 2025 Information",
+          "role": "implements",
+          "url": "https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance",
+          "locator": "Special Exemption, $3,400",
+          "quote": "Totally and permanently disabled may not be claimed if the taxpayer was age 66 by February 28, 2025",
+          "quote_sha256": "42bd73c4bb5e27e035dda634ea3e7be6d191ebc48fefbd4105ed09d8f1532d65",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "Michigan has no standard deduction for most filers under 67."
     },
@@ -124,7 +136,7 @@
         "at": "2026-12-25",
         "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
       },
-      "notes": "Michigan has no standard deduction for most filers under 67."
+      "notes": "Michigan has no standard deduction for most filers under 67. The 2026 special exemption for disabled filers ($3,400 for 2025) was not published where this was read, so it is left out. The 2027 rate is tested each spring and the 2027 exemption was not published."
     }
   ],
   "tests": [
@@ -159,7 +171,10 @@
         "dependent_exemption_cents": 580000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "special_exemption_disabled_cents": 340000
+        }
       }
     },
     {

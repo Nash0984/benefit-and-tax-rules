@@ -157,9 +157,17 @@
           "head_of_household": 11000
         },
         "dependent_exemption_credit_cents": 11000,
-        "limits": [],
+        "limits": [
+          "Spouses who file combined separate returns run each spouse's own income through the brackets, with $3,250 of standard deduction each."
+        ],
         "other_figures": {
-          "added_personal_credit_age_60_or_older_cents": 11000
+          "added_personal_credit_age_60_or_older_cents": 11000,
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 250000,
+            "married_filing_jointly": 250000,
+            "married_filing_separately": 250000,
+            "head_of_household": 250000
+          }
         }
       },
       "legal_basis": [
@@ -189,16 +197,34 @@
           "quote": "$110 for each personal exemption to which such individual is entitled for the taxable year for federal income tax purposes",
           "quote_sha256": "b1bbfb531be69cb014a90210f7e4c122b30c476b651d3271e92f3b14eb898335",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "30 Del. C. 1108(b); 2025 PIT-RES instructions",
+          "role": "implements",
+          "url": "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf",
+          "locator": "Line 21",
+          "quote": "Multiply the number of boxes checked on Line 21 by $2,500 and determine the total (a maximum of $5,000 per individual).",
+          "quote_sha256": "390271f1585b02cda2e18153eaa5bd7003bf08a9dd91ccb026a8213356117c2c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "2025 PIT-RES instructions",
+          "role": "implements",
+          "url": "https://revenuefiles.delaware.gov/2025/PITForms_Instructions/Instructions/PIT-RES_Instructions_2025-01.pdf",
+          "locator": "Filing Status",
+          "quote": "If you use Filing Status 4, you are in fact filing two separate returns which have been combined on the same form for convenience.",
+          "quote_sha256": "42cf5e5d55126e8479b0180e3ea53f111e343f6d9fa80be88b64c466e4c930c9",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "In effect by 2025-01-01; the true start is earlier. The amounts are fixed in statute and are not indexed."
     }
@@ -348,9 +374,17 @@
           "head_of_household": 11000
         },
         "dependent_exemption_credit_cents": 11000,
-        "limits": [],
+        "limits": [
+          "Spouses who file combined separate returns run each spouse's own income through the brackets, with $3,250 of standard deduction each."
+        ],
         "other_figures": {
-          "added_personal_credit_age_60_or_older_cents": 11000
+          "added_personal_credit_age_60_or_older_cents": 11000,
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 250000,
+            "married_filing_jointly": 250000,
+            "married_filing_separately": 250000,
+            "head_of_household": 250000
+          }
         }
       }
     }

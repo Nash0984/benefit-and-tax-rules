@@ -94,9 +94,9 @@
           "role": "implements",
           "url": "https://www.mass.gov/info-details/tax-rates",
           "locator": "Personal income",
-          "quote": "Tax year 2026 : For income exceeding $1,107,750, there is an additional",
-          "quote_sha256": "740804d28a36d27074a149b34cee894e6dcd3537cafac83395d6405245cc2b6c",
-          "retrieved_at": "2026-12-25"
+          "quote": "Tax year 2025 : For income exceeding $1,083,150, there is an additional surtax of 4%",
+          "quote_sha256": "86a875789e3dc26eee025b0eee1cad9b5ccda4aa5d8b13bda87c036d5ac97367",
+          "retrieved_at": "2026-12-26"
         },
         {
           "citation": "M.G.L. c. 62, section 3; Personal Income Tax Exemptions",
@@ -109,13 +109,13 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The quote now shows the 2025 threshold."
       },
       "notes": "The 9 percent is the 5 percent rate plus the 4 percent surtax on taxable income over the threshold, which is the same for every filing status. Massachusetts has no standard deduction. Short term capital gains are taxed at 8.5 percent and are left out."
     },

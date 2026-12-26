@@ -89,16 +89,53 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The note that no 2027 figure was found was removed, because one is now published."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "The base follows the procedure picked each year from the trust fund balance. The Labor Department table shows the 2026 amount that goes with Procedure 3. No official 2027 figure could be read on December 25, 2026, so this version ends with 2026. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.09% 6.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The base follows the procedure picked each year from the trust fund balance. The Labor Department table shows the 2026 amount that goes with Procedure 3. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.09% 6.00%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "value": 700000,
+      "legal_basis": [
+        {
+          "citation": "Louisiana Works, Louisiana Unemployment Insurance Tax Rates",
+          "role": "sets",
+          "url": "https://www.laworks.net/UnemploymentInsurance/UI_LAInsuranceTaxRates.asp",
+          "quote": "The 2027 wage base is $7,000.",
+          "quote_sha256": "e110c4f2f275013697ec1ae196a611dbecf7507ba503cf3984c030c3d4e704fc",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Louisiana Works, 2027 Unemployment Insurance Contribution Rate Table",
+          "role": "sets",
+          "url": "https://www.laworks.net/Downloads/UI/WTS/2027RateTable.pdf",
+          "quote": "2027 Wage Base = $7000",
+          "quote_sha256": "3242f831bd41c94ff1c125549f2a1d233209286d526cb3a75b46148cc7cc4c30",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2027 figure was missing. It was read on the agency page dated December 10, 2026."
+      },
+      "title": "Taxable wage base (employer UI tax)",
+      "notes": "The base applies to wages paid in the calendar year. It follows the procedure picked each year from the trust fund balance."
     }
   ],
   "tests": [
@@ -111,6 +148,12 @@
     {
       "name": "From 2026-01-01",
       "on": "2026-01-01",
+      "facts": {},
+      "expect": 700000
+    },
+    {
+      "name": "From 2027-01-01",
+      "on": "2027-01-01",
       "facts": {},
       "expect": 700000
     }

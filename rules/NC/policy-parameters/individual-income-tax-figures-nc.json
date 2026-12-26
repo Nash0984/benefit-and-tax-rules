@@ -644,15 +644,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Settles the 2027 rate at 3.49 percent against the department's older web page."
       },
-      "notes": "The child deduction is for each child who qualifies for the federal child tax credit. There is no personal exemption."
+      "notes": "The child deduction is for each child who qualifies for the federal child tax credit. There is no personal exemption. The department's rate page still says 3.99 percent for years after 2025, under Session Law 2023-134. Session Law 2026-41 replaced that. The statute and the department's own 2027 withholding tables both give 3.49 percent for 2027."
     }
   ],
   "tests": [

@@ -77,16 +77,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The agency was checked again for a 2027 amount and none was found."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Set for the calendar year. The 2027 amount was not found on December 25, 2026. Minimum WBA July 2026: $70. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Set for the calendar year. The 2027 amount was not found on December 26, 2026. It is half the average weekly wage for 2025, rounded down to an even dollar. Federal wage data put it at about $600 or $602, which is too loose to store. Minimum WBA July 2026: $70. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

@@ -107,7 +107,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "The standard deduction and the dependent exemption shrink at higher incomes."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 155000,
+            "married_filing_separately": 155000,
+            "head_of_household": 200000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -118,16 +126,25 @@
           "quote": "* Dependent exemption - $5,200",
           "quote_sha256": "394a4f366450c52f7bfd256393c35b1837b939196ed83fce0c66cdd917c1088e",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0123, subd. 2; Tax Year 2026 Desk Reference Chart",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/tax-year-2026-tax-professional-desk-reference-chart-final.pdf",
+          "locator": "2025 rows: $2,000 single and head of household, $1,550 married",
+          "quote": "Additional Minnesota Standard Deduction",
+          "quote_sha256": "fdc00429e21d2fe91cfb1fa8e3180e826ebe40a9c0d01b75f99d42d6dd0ba571",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "Minnesota has no personal exemption."
     },
@@ -226,7 +243,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "The standard deduction and the dependent exemption shrink at higher incomes."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -237,16 +262,25 @@
           "quote": "* Dependent exemption - $5,300",
           "quote_sha256": "f53834a07e3fd81b0243a5c42972c5905d4e061bf669952e2b0e3dddcd308193",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0123, subd. 2; Tax Year 2026 Desk Reference Chart",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-10/tax-year-2026-tax-professional-desk-reference-chart-final.pdf",
+          "locator": "Additional Minnesota Standard Deduction, 2026, second figure",
+          "quote": "Married Filing Jointly and Qualifying Surviving Spouse $1,650 $1,600",
+          "quote_sha256": "3122f31001ac7241c90b923d20c127b44248a0f52945175745ca30e4a94f6ea5",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "Minnesota has no personal exemption."
     },
@@ -345,7 +379,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "The standard deduction and the dependent exemption shrink at higher incomes."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 210000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 210000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -365,16 +407,25 @@
           "quote": "|7.85% |$99,876 |$174,445 |",
           "quote_sha256": "6c79d4ce0cb00525ab1cc0dc135347adc3182bb65efe97d3bad5dd3aab7646c3",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Minn. Stat. 290.0123, subd. 2; Tax Year 2027 Inflation-Adjusted Amounts",
+          "role": "implements",
+          "url": "https://www.revenue.state.mn.us/sites/default/files/2026-12/inflation-adjusted-amounts-2027.pdf",
+          "locator": "Additional Standard Deduction for Aged or Blind",
+          "quote": "Single, Head of Household 2023 $2,100",
+          "quote_sha256": "8b0b2a91eac005574d0d42c0b286a2cc4a98e7afdfee7e7ba4940f5c320a38e9",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "Minnesota has no personal exemption. The press release misprints two of the married filing separately edges ($9,876 and $175,445). The rates page gives $99,876 and $174,445."
     }
@@ -473,7 +524,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "The standard deduction and the dependent exemption shrink at higher incomes."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 155000,
+            "married_filing_separately": 155000,
+            "head_of_household": 200000
+          }
+        }
       }
     },
     {
@@ -569,7 +628,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "The standard deduction and the dependent exemption shrink at higher incomes."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 160000,
+            "married_filing_separately": 160000,
+            "head_of_household": 200000
+          }
+        }
       }
     },
     {
@@ -665,7 +732,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "The standard deduction and the dependent exemption shrink at higher incomes."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 210000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 210000
+          }
+        }
       }
     }
   ],

@@ -15,11 +15,27 @@
   "versions": [
     {
       "effective": {
-        "from": "2015-01-01"
+        "from": "2013-01-01"
       },
       "status": "active",
       "value": 950000,
       "legal_basis": [
+        {
+          "citation": "O.C.G.A. 34-8-49(b)(1)(E)",
+          "role": "sets",
+          "url": "https://law.justia.com/codes/georgia/title-34/chapter-8/article-2/section-34-8-49/",
+          "quote": "January 1, 2013, and thereafter — $9,500.00",
+          "quote_sha256": "e0ee8385788a67fd9b0b9ecb3a3248d1aa3a6acfa3d3b1fedd11164fc5b3966c",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Georgia Department of Labor, Employers FAQs, Unemployment Insurance",
+          "role": "explains",
+          "url": "https://dol.georgia.gov/faqs-employers/employers-faqs-unemployment-insurance",
+          "quote": "Effective January 1, 2013, the taxable wage base in Georgia is $9,500 in accordance with 2012 GA House Bill 347.",
+          "quote_sha256": "7e68d5b18120a1cac281d9d94cc78eb3001272c38e3b280b3a03f40bcd5649af",
+          "retrieved_at": "2026-12-26"
+        },
         {
           "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2015",
           "role": "sets",
@@ -40,22 +56,22 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A second reading found the true start date, now read in the statute."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "In effect by January 1, 2015; the true start is not shown and may be earlier. The amount has not changed in any Labor Department table since. The statute (O.C.G.A. 34-8-49) could not be opened to read its start date. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.04% 8.10%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The statute sets the amount for 2013 and every later year, so it also covers 2027. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.04% 8.10%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [
     {
-      "name": "From 2015-01-01",
-      "on": "2015-01-01",
+      "name": "From 2013-01-01",
+      "on": "2013-01-01",
       "facts": {},
       "expect": 950000
     },

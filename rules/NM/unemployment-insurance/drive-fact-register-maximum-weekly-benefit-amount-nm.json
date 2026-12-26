@@ -84,16 +84,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The agency was checked again for a 2027 amount and none was found."
       },
       "title": "Maximum weekly benefit amount",
-      "notes": "Applies to benefit years from the first Sunday of 2026. The 2027 amount was not found on December 25, 2026, so this version ends on January 2, 2027. The first figure is without dependents and the second includes the most a claimant can get for dependents. Minimum WBA July 2026: $116 - $166. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Applies to benefit years from the first Sunday of 2026. The 2027 amount was not found on December 26, 2026, so this version ends on January 2, 2027. It is 53.5 percent of the average weekly wage for the year to June 30, 2026. Federal wage data put it at about $646, which is too loose to store. The first figure is without dependents and the second includes the most a claimant can get for dependents. Minimum WBA July 2026: $116 - $166. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

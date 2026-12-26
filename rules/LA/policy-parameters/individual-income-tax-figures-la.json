@@ -155,18 +155,27 @@
           "quote": "For taxable periods beginning on or after January 1, 2025, the individual income tax rate is a flat 3%.",
           "quote_sha256": "4b4870f5f5d256307c7349cf690df807dcd880289be8a1ee33558ddccc73ec43",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Louisiana Legislature, 2024 State Tax Reform and Recent Federal Tax Updates",
+          "role": "explains",
+          "url": "https://legis.la.gov/LegisDocs/CLE/2025/Tax_Reform.pdf",
+          "locator": "What didn't pass, page 41",
+          "quote": "The constitutional amendment proposed in Act No. 1 was on the ballot of the March 29, 2025, statewide election and was defeated by a vote of 65% against and 35% in favor.",
+          "quote_sha256": "2149bdb2028e29a52f4cdfaa02a00360c52f65d14fa7486e7e6d2dd5ed8b621e",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Records why no larger deduction for age 65 is shown."
       },
-      "notes": "The standard deduction is adjusted each year for inflation. The 2027 amount was not published when this was read."
+      "notes": "The standard deduction is adjusted each year for inflation. The 2027 amount was not published when this was read. A department web page says the standard deduction doubles at age 65. That was part of a constitutional amendment that voters turned down on March 29, 2025, so it is not law."
     }
   ],
   "tests": [

@@ -61,7 +61,9 @@
           "The dependent credit of $100 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
         ],
         "other_figures": {
-          "dependent_credit_age_17_or_older_cents": 2500
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
         }
       },
       "legal_basis": [
@@ -91,16 +93,34 @@
           "quote": "Multiply line 45 by 2.5% (.025) and enter the result.",
           "quote_sha256": "ff4959aef6f4060503a8b6156c850bcb56a12aacb89cf9501a6f4325c752f262",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection E",
+          "quote": "A taxpayer is allowed an exemption of $2,100:",
+          "quote_sha256": "a80ef75ea14f596dec5cb828ad9a3c78eda0b34b5b79b1397f68034553b8b9db",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection A",
+          "quote": "A taxpayer is allowed an exemption of $1,500:",
+          "quote_sha256": "8192ae7bf2d4b8b3dde83b8432f05fb6bfa461973fbc7790363530d90110581c",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       }
     },
     {
@@ -152,7 +172,9 @@
           "The dependent credit of $125 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
         ],
         "other_figures": {
-          "dependent_credit_age_17_or_older_cents": 2500
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
         }
       },
       "legal_basis": [
@@ -182,18 +204,36 @@
           "quote": "Multiply line 8 by 2.5% (.025).",
           "quote_sha256": "b0291c4d32c8cfdedbfc01711607e0021ad4f83ced3f0aaaa186871ffe6556c7",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection E",
+          "quote": "A taxpayer is allowed an exemption of $2,100:",
+          "quote_sha256": "a80ef75ea14f596dec5cb828ad9a3c78eda0b34b5b79b1397f68034553b8b9db",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "A.R.S. 43-1023(A) and (E)",
+          "role": "sets",
+          "url": "https://www.azleg.gov/ars/43/01023.htm",
+          "locator": "Subsection A",
+          "quote": "A taxpayer is allowed an exemption of $1,500:",
+          "quote_sha256": "8192ae7bf2d4b8b3dde83b8432f05fb6bfa461973fbc7790363530d90110581c",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
-      "notes": "HB 4168 of 2026 raised the dependent credit from $100 to $125 from January 1, 2026."
+      "notes": "HB 4168 of 2026 raised the dependent credit from $100 to $125 from January 1, 2026. The 2027 standard deduction had not been published when this was read. The rate for 2027 stays 2.5 percent."
     }
   ],
   "tests": [
@@ -244,7 +284,9 @@
           "The dependent credit of $100 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
         ],
         "other_figures": {
-          "dependent_credit_age_17_or_older_cents": 2500
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
         }
       }
     },
@@ -295,7 +337,9 @@
           "The dependent credit of $125 is for a dependent under 17. It falls when federal adjusted gross income is over $200,000, or $400,000 on a joint return."
         ],
         "other_figures": {
-          "dependent_credit_age_17_or_older_cents": 2500
+          "dependent_credit_age_17_or_older_cents": 2500,
+          "added_exemption_age_65_or_older_cents": 210000,
+          "added_exemption_blind_cents": 150000
         }
       }
     }

@@ -157,15 +157,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Records that no finding on the 2027 cut had been published."
       },
-      "notes": "HB 463 was signed May 11, 2026 and reaches back to January 1, 2026. It schedules a cut to 4.865 percent and higher deductions for 2027 unless revenue tests judged on December 1, 2026 delay them. No result was published when this was read, so there is no 2027 version."
+      "notes": "HB 463 was signed May 11, 2026 and reaches back to January 1, 2026. It schedules a cut to 4.865 percent and higher deductions for 2027, but delays both by a year if any of three revenue tests fails on December 1, 2026. The Office of Planning and Budget reports the result to the department and the legislature. Its finding was looked for on December 26, 2026 and not found, so there is no 2027 version."
     }
   ],
   "tests": [

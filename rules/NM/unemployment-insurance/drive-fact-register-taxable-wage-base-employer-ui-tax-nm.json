@@ -62,16 +62,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The agency was checked again for a 2027 base and none was found."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "The base applies to wages paid in the calendar year. No official 2027 figure was found on December 25, 2026. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.33% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The base applies to wages paid in the calendar year. No official 2027 figure was found on December 26, 2026. A payroll company lists $36,000 without a source. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.33% 5.40%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

@@ -112,7 +112,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 125000,
+            "married_filing_jointly": 125000,
+            "married_filing_separately": 125000,
+            "head_of_household": 125000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -132,16 +140,25 @@
           "quote": "The Vermont personal exemption is $5,300 for tax year 2025.",
           "quote_sha256": "0b1c645e14a97778a16c39eade2ed8e0845bd630461a8a16ac62066048537289",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form IN-111 instructions",
+          "role": "implements",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/IN-111-Instr-2025.pdf",
+          "locator": "Line 4",
+          "quote": "You also receive an additional deduction of $1,250 for each standard deduction box checked on the federal Form 1040.",
+          "quote_sha256": "3bd1127ae454f358bd46cbb51cce2dd44073aba271adb26b55fb21f9532ecae7",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       }
     },
     {
@@ -244,7 +261,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 130000,
+            "married_filing_jointly": 130000,
+            "married_filing_separately": 130000,
+            "head_of_household": 130000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -264,18 +289,27 @@
           "quote": "Vermont Personal Exemption has increased to $5,400 for 2026.",
           "quote_sha256": "a1cd396a28f5a27c0558f801e10333571b611ea9a9503e0f1542314dc1ac8509",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Fall Tax Symposium, Department of Taxes",
+          "role": "implements",
+          "url": "https://tax.vermont.gov/sites/tax/files/documents/2026%20Fall%20Symposium%20-%20All%20Slides%20w%20alt%20text.pdf",
+          "locator": "2026 Personal Income Tax, Form IN-111",
+          "quote": "Additional Standard Deduction $1,300",
+          "quote_sha256": "831e3be4b24ae556b6a52f7f4aab2714905fe743e3378c0ea56867f98094793b",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
-      "notes": "The department calls the 2026 income levels preliminary. Check them against the 2026 return booklet. The 2027 amounts were not published when this was read."
+      "notes": "The department heads the 2026 income levels \"2026 Preliminary Vermont Tax Rates\", and the deduction and exemption come from its October 2026 slides for tax preparers. Check them against the 2026 return booklet. The department has posted a 2027 withholding guide, but its site refused the request to read it, so there is no 2027 version."
     }
   ],
   "tests": [
@@ -377,7 +411,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 125000,
+            "married_filing_jointly": 125000,
+            "married_filing_separately": 125000,
+            "head_of_household": 125000
+          }
+        }
       }
     },
     {
@@ -478,7 +520,15 @@
         "dependent_exemption_credit_cents": null,
         "limits": [
           "When adjusted gross income is over $150,000 the tax is at least 3 percent of adjusted gross income."
-        ]
+        ],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 130000,
+            "married_filing_jointly": 130000,
+            "married_filing_separately": 130000,
+            "head_of_household": 130000
+          }
+        }
       }
     }
   ],

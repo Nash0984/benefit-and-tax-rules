@@ -120,7 +120,10 @@
           "head_of_household": 15300
         },
         "dependent_exemption_credit_cents": 47500,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15300
+        }
       },
       "legal_basis": [
         {
@@ -140,16 +143,25 @@
           "quote": "|Dependent exemption credit |$461 |$475 |",
           "quote_sha256": "5e48e470c9edd0ed02a762eb94335216b15867b2a4d347eb7453d17089f1f381",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Form 540 booklet",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/forms/2025/2025-540-booklet.html",
+          "locator": "Line 9, Senior Exemptions; the $153 is in the description of fund code 400",
+          "quote": "If you were 65 years of age or older by December 31, 2025*, you should claim an additional exemption credit on line 9.",
+          "quote_sha256": "609fda9dd8e7d83915936dcf025200c9132997b98d36027d8406d4aedf8845d2",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "Leaves out the added 1 percent Behavioral Health Services Tax on taxable income over $1,000,000, and the drop in exemption credits at high incomes."
     },
@@ -261,7 +273,10 @@
           "head_of_household": 15800
         },
         "dependent_exemption_credit_cents": 49100,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15800
+        }
       },
       "legal_basis": [
         {
@@ -281,16 +296,25 @@
           "quote": "| Personal exemption credit amount for single, separate, and head of household taxpayers | $153 | $158 |",
           "quote_sha256": "83fdc4ecfec15ee129ca44ec6190c0c3ee7bc3dbd49a86bb83ebc7be154d03f6",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tax News, October 2026, 2026 Indexing",
+          "role": "implements",
+          "url": "https://www.ftb.ca.gov/about-ftb/newsroom/tax-news/2026/10.html",
+          "locator": "$316 for two, so $158 for each",
+          "quote": "Personal and senior exemption credit amount for joint filers or surviving spouses",
+          "quote_sha256": "756c9ba2cd182a89da54af0aa19ad76563e5685512eab174a93692fa46c42ab8",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
       "notes": "Leaves out the added 1 percent Behavioral Health Services Tax on taxable income over $1,000,000, and the drop in exemption credits at high incomes."
     }
@@ -402,7 +426,10 @@
           "head_of_household": 15300
         },
         "dependent_exemption_credit_cents": 47500,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15300
+        }
       }
     },
     {
@@ -511,7 +538,10 @@
           "head_of_household": 15800
         },
         "dependent_exemption_credit_cents": 49100,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_exemption_credit_age_65_or_older_cents": 15800
+        }
       }
     }
   ],

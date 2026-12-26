@@ -39,19 +39,27 @@
           "quote": "25% BPW or 12 x WBA 9-12 5 20 weeks or $1,500",
           "quote_sha256": "7eb9cb790cf714c80e7db61d0fafdc3cc3773038a5b6dfc64e53383eff30c9a0",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/FLUR.txt",
+          "quote": "| 2026-09-01 | 4.4 |",
+          "quote_sha256": "dafd36e215f6253c719264ca278392beede9b6325136e0295f6a998fd9432210",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The 2027 weeks were worked out from the statute and the published rates."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "In effect since January 1, 2022; the table for July 2021 shows 9 to 19. The most rises with the unemployment rate, up to 23 weeks, and is reset each year. The range is the fewest and the most full weeks a claimant can get. Source text: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect since January 1, 2022; the table for July 2021 shows 9 to 19. The most rises with the unemployment rate, up to 23 weeks, and is reset each calendar year from the July to September average. That average was 4.5 percent in 2026 (4.6, 4.5 and 4.4), which is under 5 percent, so claims filed in 2027 also get at most 12 weeks. The agency had printed only 2025 and 2026. The range is the fewest and the most full weeks a claimant can get. Source text: 9-12 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

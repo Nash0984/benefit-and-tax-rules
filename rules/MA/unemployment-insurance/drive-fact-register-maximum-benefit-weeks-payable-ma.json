@@ -15,7 +15,56 @@
   "versions": [
     {
       "effective": {
-        "from": "2024-01-01"
+        "from": "2023-07-02",
+        "to": "2025-04-19"
+      },
+      "status": "active",
+      "value": {
+        "min": 10,
+        "max": 26
+      },
+      "legal_basis": [
+        {
+          "citation": "M.G.L. c. 151A, s. 30(a)",
+          "role": "sets",
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section30",
+          "quote": "is equal to or below 5.1 per cent in each of the 10 metropolitan statistical areas of the commonwealth",
+          "quote_sha256": "15e16b6727083fdbe25f0a3f95d955f73a8da181c1d33294e1bbef01f88d6382",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "Massachusetts Executive Office of Labor and Workforce Development, press release, June 2, 2023",
+          "role": "sets",
+          "url": "https://www.mass.gov/news/low-employment-across-commonwealth-triggers-statutory-change-in-unemployment-insurance-maximum-benefit-week-allotment",
+          "quote": "The adjusted benefit period will apply only to new unemployment claims filed on or after July 2, 2023.",
+          "quote_sha256": "7567aa7357ceccc459c2f8252ea6e16799a1e3edaae2425b3ec57bae5815df17",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2023",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2023.pdf",
+          "locator": "Massachusetts row, Benefit Weeks Payable",
+          "quote": "Lesser of 36% BPW or 26 x WBA 10-26",
+          "quote_sha256": "7110f3ee7c6acf59fe376cc90212de1ffc15d46638adf9e81af737bf18b24ee8",
+          "retrieved_at": "2026-12-26"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
+      },
+      "change": {
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The rule showed 30 weeks for a period when the agency paid at most 26."
+      },
+      "title": "Maximum benefit weeks payable",
+      "notes": "Applies to new claims filed on or after July 2, 2023. The most was 26 weeks because unemployment was at or below 5.1 percent in every metropolitan area. The Labor Department table for January 2024 prints 10 to 30, which did not apply then. From the week of April 20, 2025, open claims could also go up to 30 weeks. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    },
+    {
+      "effective": {
+        "from": "2025-04-20"
       },
       "status": "active",
       "value": {
@@ -32,32 +81,49 @@
           "retrieved_at": "2026-12-25"
         },
         {
-          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2024",
+          "citation": "Massachusetts Department of Unemployment Assistance, FAQs about Unemployment Insurance",
+          "role": "sets",
+          "url": "https://www.mass.gov/info-details/faqs-about-unemployment-insurance-in-massachusetts",
+          "quote": "All eligible UI claimants with a benefit year that includes the week beginning April 20, 2025 and who would otherwise be eligible for benefits can certify for and collect UI for those additional weeks.",
+          "quote_sha256": "53d37762a4aee49218446b63e8fa9e5f3ef31b9160aa07307e0c5b9c7cba37ab",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2026",
           "role": "explains",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2024.pdf",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
           "locator": "Massachusetts row, Benefit Weeks Payable",
-          "quote": "36% BPW or 30 x WBA 10-30 ⁵ 13 weeks or $1,500",
-          "quote_sha256": "611f7712b5f1f5c33d86d731ec437e5e53eaa29f5e135eb4efc36cc5c08984bd",
-          "retrieved_at": "2026-12-25"
+          "quote": "Lesser of 36% BPW or 30 x WBA 10-30",
+          "quote_sha256": "4642ebbafe061d29a72c48eff2a8d904253e21551a90dafe9487c70b9eb569ee",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The true start of the 30 weeks was read on the agency page."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "In effect by January 1, 2024; the true start is not shown and may be earlier. The table for July 2023 shows 10 to 26. The most drops to 26 weeks when unemployment is at or below 5.1 percent in each of the ten metropolitan areas. The range is the fewest and the most full weeks a claimant can get. Source text: 10-30 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The most went back up from 26 to 30 weeks for benefit years that include the week of April 20, 2025, because one metropolitan area passed 5.1 percent. It drops to 26 weeks for new claims when unemployment is at or below 5.1 percent in each of the ten metropolitan areas. The agency page says 30 weeks, and no later change was found on December 26, 2026. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [
     {
-      "name": "From 2024-01-01",
-      "on": "2024-01-01",
+      "name": "From 2023-07-02",
+      "on": "2023-07-02",
+      "facts": {},
+      "expect": {
+        "min": 10,
+        "max": 26
+      }
+    },
+    {
+      "name": "From 2025-04-20",
+      "on": "2025-04-20",
       "facts": {},
       "expect": {
         "min": 10,

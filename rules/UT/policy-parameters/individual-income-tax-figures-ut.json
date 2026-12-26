@@ -169,15 +169,15 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says plainly which 2026 figures come from a draft."
       },
-      "notes": "Utah has no standard deduction. The taxpayer tax credit does that job. The base amounts come from the department's draft 2026 instructions and a legislative report that agree."
+      "notes": "Utah has no standard deduction. The taxpayer tax credit does that job. The base amounts and the $2,167 exemption come from the department's draft 2026 instructions of December 22, 2026 and a legislative report of 2026 that agree. Check them against the final booklet. The 2027 amounts had not been published when this was read."
     }
   ],
   "tests": [

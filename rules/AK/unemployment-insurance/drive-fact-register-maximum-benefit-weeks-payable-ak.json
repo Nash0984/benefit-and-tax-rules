@@ -15,7 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2010-01-01"
+        "from": "1980-10-01"
       },
       "status": "active",
       "value": {
@@ -40,25 +40,34 @@
           "quote": "Weighted schedule of BPW to HQW 16-26 Any size $34,100 1.00% 5.40%",
           "quote_sha256": "ec486668768550c9ef9c2562d7cba2e580adf73e0fd333c39b4fcb42bf002182",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Alaska Department of Labor and Workforce Development, Unemployment Insurance Actuarial Report 2025",
+          "role": "explains",
+          "url": "https://live.laborstats.alaska.gov/sites/default/files/2026-12/UI%20Actuarial%20Study%202025.pdf",
+          "locator": "Table 2.4, Schedule of Weekly Benefits Duration, effective October 1, 1980",
+          "quote": "ranges from 16 weeks with a ratio of less than 1.50 to 26 weeks with a ratio of 3.50 or more.",
+          "quote_sha256": "6b1cf51fe5b70a5f904c9e372c193fd3816451a970007d4eeb1859047fda9671",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The true start date was found in the agency report."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "In effect by January 1, 2010; the true start is not shown and may be earlier. The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The schedule took effect on October 1, 1980 (Ch. 9, SLA 1980). The range is the fewest and the most full weeks a claimant can get. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [
     {
-      "name": "From 2010-01-01",
-      "on": "2010-01-01",
+      "name": "From 1980-10-01",
+      "on": "1980-10-01",
       "facts": {},
       "expect": {
         "min": 16,

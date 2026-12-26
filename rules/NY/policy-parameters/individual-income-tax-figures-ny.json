@@ -279,23 +279,23 @@
           "retrieved_at": "2026-12-25"
         },
         {
-          "citation": "N.Y. Tax Law 614 and 616; 2025 Form IT-201 instructions",
+          "citation": "N.Y. Tax Law 614 and 616; 2026 Form IT-201 instructions",
           "role": "sets",
-          "url": "https://www.tax.ny.gov/forms/html-instructions/2025/it/it201i-2025.htm",
+          "url": "https://www.tax.ny.gov/forms/html-instructions/2026/it/it201i-2026.htm",
           "locator": "New York State standard deduction table; line 36",
           "quote": "The value of each New York State dependent exemption is $1,000.",
           "quote_sha256": "29a9ba4865bdae39c4200eebe9ca23cd602b57d9f62dcc89585ab5deeff01937",
-          "retrieved_at": "2026-12-25"
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Points the deduction and exemption to the 2026 instructions, now published."
       },
       "notes": "There is no exemption for the filer or spouse. New York City and Yonkers taxes are in ny.local-income-tax.rates."
     },

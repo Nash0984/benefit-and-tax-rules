@@ -110,7 +110,15 @@
           "head_of_household": 17100
         },
         "dependent_exemption_credit_cents": 17100,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 200000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -130,16 +138,25 @@
           "quote": "Jan. 1, 2025 7 2.46 3.51 5.01 5.20 171 8,600 17,200 5.20",
           "quote_sha256": "32b5ef69d934a7a9d5b44ae97e4d3e95b1e4b9e0fd34712ffce5acb4666c8ead",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2025 Nebraska Individual Income Tax Booklet",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2025/f_Individual_Income_Tax_Booklet.pdf",
+          "locator": "Nebraska Standard Deduction Chart: each box adds $2,000 unmarried, $1,650 married",
+          "quote": "Married, Filing Separately 0 $8,600",
+          "quote_sha256": "6726ba581f2278a68e78a1e9ddb44bbc4faf88c0f76f441a8a7c15e109926d73",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       }
     },
     {
@@ -240,7 +257,15 @@
           "head_of_household": 17600
         },
         "dependent_exemption_credit_cents": 17600,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "head_of_household": 205000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -260,16 +285,25 @@
           "quote": "enter $8,850 if single; $17,700 if married, filing jointly or qualifying surviving spouse; $8,850 if married, filing separately; or $12,950 if head of household",
           "quote_sha256": "71ba89737105565854b9c2c422903bd20fcf2837a0ef2102196290e14277b86c",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2026 Nebraska Individual Income Tax Booklet",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_Individual_Income_Tax_Booklet.pdf",
+          "locator": "Nebraska Standard Deduction Chart: each box adds $2,050 unmarried, $1,700 married",
+          "quote": "Married, Filing Separately 0 $8,850",
+          "quote_sha256": "6d275ad2a078508c0c67137a9f9281b6561df78b1f7bd015cdf164372f430c87",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       }
     },
     {
@@ -370,7 +404,15 @@
           "head_of_household": 18100
         },
         "dependent_exemption_credit_cents": 18100,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 215000,
+            "married_filing_jointly": 175000,
+            "married_filing_separately": 175000,
+            "head_of_household": 215000
+          }
+        }
       },
       "legal_basis": [
         {
@@ -390,18 +432,27 @@
           "quote": "Include $181 for each Nebraska personal exemption allowed on line 14 of the",
           "quote_sha256": "305c0bb9c25837358196d50f688d3402f01e3950aa65e6895a74a0a8fd836942",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "2027 Form 1040N-ES",
+          "role": "implements",
+          "url": "https://revenue.nebraska.gov/sites/default/files/doc/tax-forms/2026/f_1040n-es.pdf",
+          "locator": "Page 5: $2,150 unmarried, $1,750 married",
+          "quote": "Your Nebraska standard deduction is increased by this amount if, at the end of 2027, you will be:",
+          "quote_sha256": "9a1063522d18e2408663187424738852cca5befc5a27433a29871706f0c26b20",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Fills in a set amount this rule left out, found when a second reading was compared with it."
       },
-      "notes": "The 3.99 percent rate is set in law. The 2027 income levels, standard deduction and credit come from the department's 2027 estimated tax form, which says the schedule is for estimated tax. Check them against the 2027 return schedule when it is out."
+      "notes": "The 3.99 percent rate is set in law. The 2027 income levels, standard deduction and credit come from the department's published 2027 estimated tax form, which says the schedule is for estimated tax. A draft of that form dated September 25, 2026 has the same figures. Check them against the 2027 return schedule when it is out."
     }
   ],
   "tests": [
@@ -501,7 +552,15 @@
           "head_of_household": 17100
         },
         "dependent_exemption_credit_cents": 17100,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 200000,
+            "married_filing_jointly": 165000,
+            "married_filing_separately": 165000,
+            "head_of_household": 200000
+          }
+        }
       }
     },
     {
@@ -600,7 +659,15 @@
           "head_of_household": 17600
         },
         "dependent_exemption_credit_cents": 17600,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 205000,
+            "married_filing_jointly": 170000,
+            "married_filing_separately": 170000,
+            "head_of_household": 205000
+          }
+        }
       }
     },
     {
@@ -699,7 +766,15 @@
           "head_of_household": 18100
         },
         "dependent_exemption_credit_cents": 18100,
-        "limits": []
+        "limits": [],
+        "other_figures": {
+          "added_standard_deduction_age_65_or_blind_cents": {
+            "single": 215000,
+            "married_filing_jointly": 175000,
+            "married_filing_separately": 175000,
+            "head_of_household": 215000
+          }
+        }
       }
     }
   ],

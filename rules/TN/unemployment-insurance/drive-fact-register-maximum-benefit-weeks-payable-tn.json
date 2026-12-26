@@ -20,7 +20,7 @@
       "status": "active",
       "value": {
         "min": 12,
-        "max": 20
+        "max": 12
       },
       "legal_basis": [
         {
@@ -49,19 +49,35 @@
           "quote": "Section 1 and Section 2 take effect December 1, 2023, the public welfare requiring it;",
           "quote_sha256": "c50fc17f4f71b1da9e250786ee1acb15b75986ba46cf80228cf4206c757b0bb2",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Tennessee Department of Labor and Workforce Development, Apply for Unemployment Benefits",
+          "role": "explains",
+          "url": "https://www.tn.gov/workforce/unemployment/apply-for-benefits.html",
+          "quote": "Qualified applicants are only eligible for a maximum of 12 weeks of unemployment insurance in a year if the state average unemployment rate is at or below 5.5%.",
+          "quote_sha256": "1a751da6486116194521f97792418ba6215570e0c615c7679ac5bd4adf6dbca1",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "U.S. Bureau of Labor Statistics, seasonally adjusted unemployment rate, as listed by the Federal Reserve Bank of St. Louis",
+          "role": "explains",
+          "url": "https://fred.stlouisfed.org/data/TNUR.txt",
+          "quote": "| 2026-11-01 | 3.5 |",
+          "quote_sha256": "fc37ad5848e94fcd8fc0448f411c4156f3a6152b2e0606b9026360f46d178793",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "The range covered every unemployment rate. It now gives the weeks that apply at the rate in force."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "The act took effect on December 1, 2023. The most is 12 weeks at 5.5 percent unemployment or less and 20 weeks above 9 percent. Source text: 12-20 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "The act took effect on December 1, 2023. Every claimant gets the same number of weeks: 12 at 5.5 percent unemployment or less, and one more week for each half point above that, up to 20 weeks above 9 percent. The agency sets the rate twice a year. Every monthly rate from December 2023 to November 2026 is 3.6 percent or less, so 12 weeks applies as 2027 opens. Check again if the rate nears 5.5 percent. The Labor Department table prints 12 to 20, which covers every rate. Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [
@@ -71,7 +87,7 @@
       "facts": {},
       "expect": {
         "min": 12,
-        "max": 20
+        "max": 12
       }
     },
     {
@@ -80,7 +96,7 @@
       "facts": {},
       "expect": {
         "min": 12,
-        "max": 20
+        "max": 12
       }
     }
   ],

@@ -69,6 +69,22 @@
       "value": 900000,
       "legal_basis": [
         {
+          "citation": "Michigan Unemployment Insurance Agency, Michigan Employer Advisor, November 2026",
+          "role": "sets",
+          "url": "https://www.michigan.gov/leo/bureaus-agencies/uia/employers/michigan-employer-advisor/2026/10/29/november",
+          "quote": "Because the Trust Fund exceeded the $2.5 billion threshold on June 30, 2026, qualified employers will continue to benefit from the reduced $9,000 taxable wage base in 2027.",
+          "quote_sha256": "d52e85838236300525d44d96a35efd15f876cd772796d84cc0a20119f418fe84",
+          "retrieved_at": "2026-12-26"
+        },
+        {
+          "citation": "MCL 421.44",
+          "role": "sets",
+          "url": "https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-421-44",
+          "quote": "For calendar years beginning 2012, the taxable wage limit is $9,500.00",
+          "quote_sha256": "08d3e373850b70ba8d0a4787c9ceccfde4726587777f74465bf12479ad5a0329",
+          "retrieved_at": "2026-12-26"
+        },
+        {
           "citation": "Michigan Unemployment Insurance Agency, news release, December 1, 2026",
           "role": "sets",
           "url": "https://www.michigan.gov/leo/news/2026/12/01/uia-urges-employers-to-review-accounts-and-payments-for-tax-savings-in-2027",
@@ -78,16 +94,16 @@
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "A firmer agency statement was found, so the figure no longer rests on the word expected."
       },
       "title": "Taxable wage base (employer UI tax)",
-      "notes": "Employers behind on reports or payments pay on $9,500. The agency calls the 2027 figure expected. Source text: $9,000 or $9,500 for delinquent employers. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.06% 12.2%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "Employers behind on reports or payments pay on $9,500. The agency said in November 2026 that the $9,000 base continues in 2027, because the trust fund passed $2.5 billion on June 30, 2026. Its December 1 release calls the same figure expected. Source text: $9,000 or $9,500 for delinquent employers. Federal FUTA base is $7,000. Experience-rated tax rates as printed in the source (minimum, maximum): 0.06% 12.2%. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
     }
   ],
   "tests": [

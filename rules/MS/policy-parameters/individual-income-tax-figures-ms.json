@@ -78,7 +78,9 @@
         "dependent_exemption_cents": 150000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": [],
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
         "other_figures": {
           "added_exemption_age_65_or_blind_cents": 150000
         }
@@ -101,16 +103,25 @@
           "quote": "|Head of Family |$ 8,000 (with at least 1 dependent) |",
           "quote_sha256": "17bd81877088ff022c45df11dfb79d2366fcd35be8fed80a6bf56501e18c33f2",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Department of Revenue, General Information",
+          "role": "implements",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "If filing a combined return (both spouses work), each spouse can calculate their tax liability separately and add the results.",
+          "quote_sha256": "0157c0b061b0b4109b3a5e7a0d80062f414d58fbd92d7218811b9ed770649754",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says that each working spouse on a combined return gets the first $10,000 free of tax."
       }
     },
     {
@@ -179,7 +190,9 @@
         "dependent_exemption_cents": 150000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": [],
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
         "other_figures": {
           "added_exemption_age_65_or_blind_cents": 150000
         }
@@ -202,16 +215,25 @@
           "quote": "|Head of Family |$ 8,000 (with at least 1 dependent) |",
           "quote_sha256": "17bd81877088ff022c45df11dfb79d2366fcd35be8fed80a6bf56501e18c33f2",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Department of Revenue, General Information",
+          "role": "implements",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "If filing a combined return (both spouses work), each spouse can calculate their tax liability separately and add the results.",
+          "quote_sha256": "0157c0b061b0b4109b3a5e7a0d80062f414d58fbd92d7218811b9ed770649754",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says that each working spouse on a combined return gets the first $10,000 free of tax."
       }
     },
     {
@@ -280,7 +302,9 @@
         "dependent_exemption_cents": 150000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": [],
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
         "other_figures": {
           "added_exemption_age_65_or_blind_cents": 150000
         }
@@ -303,16 +327,25 @@
           "quote": "|Head of Family |$ 8,000 (with at least 1 dependent) |",
           "quote_sha256": "17bd81877088ff022c45df11dfb79d2366fcd35be8fed80a6bf56501e18c33f2",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Mississippi Department of Revenue, General Information",
+          "role": "implements",
+          "url": "https://www.dor.ms.gov/general-information",
+          "locator": "Tax Rates",
+          "quote": "If filing a combined return (both spouses work), each spouse can calculate their tax liability separately and add the results.",
+          "quote_sha256": "0157c0b061b0b4109b3a5e7a0d80062f414d58fbd92d7218811b9ed770649754",
+          "retrieved_at": "2026-12-26"
         }
       ],
       "evidence": {
-        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
-        "verified_at": "2026-12-25"
+        "verified_by": "Claude Code session, 2026-12-26, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-26"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
-        "at": "2026-12-25",
-        "reason": "Adds the figures the Navigator holds for this jurisdiction, each read again in the official source, with a dated version for each tax year."
+        "by": "Claude Code session, 2026-12-26, for Graham O'Neill",
+        "at": "2026-12-26",
+        "reason": "Says that each working spouse on a combined return gets the first $10,000 free of tax."
       },
       "notes": "The law sets later cuts to 3.5 percent for 2028, 3.25 percent for 2029 and 3 percent for 2030."
     }
@@ -382,7 +415,9 @@
         "dependent_exemption_cents": 150000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": [],
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
         "other_figures": {
           "added_exemption_age_65_or_blind_cents": 150000
         }
@@ -452,7 +487,9 @@
         "dependent_exemption_cents": 150000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": [],
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
         "other_figures": {
           "added_exemption_age_65_or_blind_cents": 150000
         }
@@ -522,7 +559,9 @@
         "dependent_exemption_cents": 150000,
         "personal_exemption_credit_cents": null,
         "dependent_exemption_credit_cents": null,
-        "limits": [],
+        "limits": [
+          "On a combined return, when both spouses have income, each spouse's own income goes through the brackets, so each gets the first $10,000 at zero."
+        ],
         "other_figures": {
           "added_exemption_age_65_or_blind_cents": 150000
         }
