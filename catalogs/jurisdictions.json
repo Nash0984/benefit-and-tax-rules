@@ -97,7 +97,7 @@
     {
       "id": "CA",
       "geoLevel": "state",
-      "ruleCount": 218,
+      "ruleCount": 219,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
@@ -1056,7 +1056,7 @@
     {
       "id": "TX",
       "geoLevel": "state",
-      "ruleCount": 138,
+      "ruleCount": 141,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

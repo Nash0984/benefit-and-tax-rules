@@ -700,7 +700,7 @@
     },
     {
       "id": "medicaid",
-      "ruleCount": 956,
+      "ruleCount": 957,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1269,7 +1269,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 996,
+      "ruleCount": 999,
       "jurisdictions": [
         "AK",
         "AL",
