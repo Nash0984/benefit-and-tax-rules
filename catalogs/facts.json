@@ -228,6 +228,7 @@
       "id": "age",
       "unit": "count",
       "programs": [
+        "aca-marketplace",
         "chicago-citykey",
         "chip",
         "cook-county-senior-exemption",
@@ -239,7 +240,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 118
+      "ruleCount": 119
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -3987,15 +3988,18 @@
       "id": "jurisdiction_code",
       "unit": "code",
       "programs": [
+        "aca-marketplace",
         "chip",
         "earned-income-tax-credit",
         "liheap",
         "medicaid",
         "medicare-savings-programs",
+        "national-school-lunch-program",
         "snap",
+        "summer-ebt",
         "tanf"
       ],
-      "ruleCount": 32
+      "ruleCount": 38
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",

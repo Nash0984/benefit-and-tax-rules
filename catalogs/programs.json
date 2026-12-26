@@ -1,12 +1,21 @@
 {
   "format": "catalog/1",
-  "count": 102,
+  "count": 103,
   "programs": [
     {
       "id": "aca-marketplace",
-      "ruleCount": 7,
+      "ruleCount": 24,
       "jurisdictions": [
-        "US"
+        "AL",
+        "DC",
+        "MA",
+        "MN",
+        "MS",
+        "NY",
+        "OR",
+        "US",
+        "UT",
+        "VT"
       ]
     },
     {
@@ -81,14 +90,14 @@
     },
     {
       "id": "chicago-emergency-aid",
-      "ruleCount": 6,
+      "ruleCount": 7,
       "jurisdictions": [
         "CHI"
       ]
     },
     {
       "id": "chicago-utility-billing-relief",
-      "ruleCount": 6,
+      "ruleCount": 7,
       "jurisdictions": [
         "CHI"
       ]
@@ -109,7 +118,7 @@
     },
     {
       "id": "child-care-assistance-ccdf",
-      "ruleCount": 208,
+      "ruleCount": 263,
       "jurisdictions": [
         "AK",
         "AL",
@@ -285,7 +294,7 @@
     },
     {
       "id": "cook-county-disability-exemption",
-      "ruleCount": 6,
+      "ruleCount": 7,
       "jurisdictions": [
         "CHI",
         "COOK"
@@ -293,7 +302,7 @@
     },
     {
       "id": "cook-county-homeowner-exemption",
-      "ruleCount": 6,
+      "ruleCount": 7,
       "jurisdictions": [
         "CHI",
         "COOK"
@@ -301,7 +310,7 @@
     },
     {
       "id": "cook-county-senior-exemption",
-      "ruleCount": 8,
+      "ruleCount": 9,
       "jurisdictions": [
         "CHI",
         "COOK"
@@ -617,11 +626,12 @@
     },
     {
       "id": "liheap",
-      "ruleCount": 411,
+      "ruleCount": 417,
       "jurisdictions": [
         "AK",
         "AL",
         "AR",
+        "AS",
         "AZ",
         "CA",
         "CO",
@@ -630,6 +640,7 @@
         "DE",
         "FL",
         "GA",
+        "GU",
         "HI",
         "IA",
         "ID",
@@ -644,6 +655,7 @@
         "MI",
         "MN",
         "MO",
+        "MP",
         "MS",
         "MT",
         "NC",
@@ -669,6 +681,7 @@
         "US",
         "UT",
         "VA",
+        "VI",
         "VT",
         "WA",
         "WI",
@@ -777,7 +790,7 @@
     },
     {
       "id": "national-school-lunch-program",
-      "ruleCount": 50,
+      "ruleCount": 52,
       "jurisdictions": [
         "US"
       ]
@@ -790,6 +803,28 @@
       ]
     },
     {
+      "id": "paid-family-and-medical-leave",
+      "ruleCount": 16,
+      "jurisdictions": [
+        "CA",
+        "CO",
+        "CT",
+        "DC",
+        "DE",
+        "HI",
+        "MA",
+        "MD",
+        "ME",
+        "MN",
+        "NJ",
+        "NY",
+        "OR",
+        "PR",
+        "RI",
+        "WA"
+      ]
+    },
+    {
       "id": "part-d-low-income-subsidy",
       "ruleCount": 7,
       "jurisdictions": [
@@ -798,7 +833,7 @@
     },
     {
       "id": "philadelphia-basic-systems-repair-program",
-      "ruleCount": 14,
+      "ruleCount": 15,
       "jurisdictions": [
         "PHL"
       ]
@@ -826,7 +861,7 @@
     },
     {
       "id": "philadelphia-longtime-owner-occupants-program",
-      "ruleCount": 7,
+      "ruleCount": 8,
       "jurisdictions": [
         "PHL"
       ]
@@ -847,7 +882,7 @@
     },
     {
       "id": "philadelphia-utility-emergency-services-fund",
-      "ruleCount": 3,
+      "ruleCount": 4,
       "jurisdictions": [
         "PHL"
       ]
@@ -861,7 +896,7 @@
     },
     {
       "id": "policy-parameters",
-      "ruleCount": 169,
+      "ruleCount": 175,
       "jurisdictions": [
         "CA",
         "DC",
@@ -971,7 +1006,7 @@
     },
     {
       "id": "snap",
-      "ruleCount": 2627,
+      "ruleCount": 2630,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1057,42 +1092,53 @@
     },
     {
       "id": "ssi",
-      "ruleCount": 114,
+      "ruleCount": 134,
       "jurisdictions": [
+        "AK",
         "AL",
         "AR",
         "AZ",
         "CA",
         "CO",
+        "CT",
         "DC",
         "DE",
         "FL",
         "GA",
+        "ID",
         "IL",
         "IN",
         "KY",
         "LA",
         "MA",
         "MD",
+        "ME",
         "MI",
         "MN",
         "MO",
         "NC",
+        "NE",
+        "NH",
         "NJ",
         "NM",
+        "NV",
         "NY",
         "OH",
+        "OK",
         "OR",
         "PA",
+        "RI",
         "SC",
         "TN",
         "TX",
         "US",
         "UT",
         "VA",
+        "VT",
         "WA",
         "WI",
-        "WV"
+        "WV",
+        "WY"
       ]
     },
     {
@@ -1153,7 +1199,7 @@
     },
     {
       "id": "summer-ebt",
-      "ruleCount": 37,
+      "ruleCount": 39,
       "jurisdictions": [
         "AK",
         "AS",
@@ -1174,7 +1220,7 @@
     },
     {
       "id": "tanf",
-      "ruleCount": 923,
+      "ruleCount": 977,
       "jurisdictions": [
         "AK",
         "AL",
@@ -1187,6 +1233,7 @@
         "DE",
         "FL",
         "GA",
+        "GU",
         "HI",
         "IA",
         "ID",
@@ -1215,6 +1262,7 @@
         "OK",
         "OR",
         "PA",
+        "PR",
         "RI",
         "SC",
         "SD",
@@ -1223,6 +1271,7 @@
         "US",
         "UT",
         "VA",
+        "VI",
         "VT",
         "WA",
         "WI",
@@ -1269,7 +1318,7 @@
     },
     {
       "id": "unemployment-insurance",
-      "ruleCount": 167,
+      "ruleCount": 177,
       "jurisdictions": [
         "AK",
         "AL",
