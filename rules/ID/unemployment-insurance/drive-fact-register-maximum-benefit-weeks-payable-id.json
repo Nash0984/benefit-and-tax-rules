@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2020-07-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,54 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "Idaho Code 72-1367(3)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... ID ... 10-26 5 ... [July 2025 edition: ID ... 10-26 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "eedbe6184fc640722c069df9114c424df3e4776d76cd924651c4398982b86185"
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/Title72/T72CH13/SECT72-1367/",
+          "quote": "a minimum of ten (10) weeks to a maximum of twenty-six (26) weeks",
+          "quote_sha256": "bd79683a28528488396382fe45d7403c9be63416af0129dbf7e336ed1d3af54c",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective July 2020",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2020.pdf",
+          "locator": "Idaho row, Benefit Weeks Payable",
+          "quote": "for # of weeks x WBA 10-26 ⁵ 20 weeks or $1,500",
+          "quote_sha256": "164d10b9a8dc774ebb98c89bb05b093ca9fc68d8b3ac4e4accd583e534292d72",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 10-26 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by July 1, 2020; the true start is not shown and may be earlier. The table for January 2020 shows 10 to 20. The most that applies moves each quarter with the forecast unemployment rate, so it can be under 26 weeks. Source text: 10-26 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2020-07-01",
+      "on": "2020-07-01",
+      "facts": {},
+      "expect": {
+        "min": 10,
+        "max": 26
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 10,
         "max": 26
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... ID ... 10-26 5 ... [July 2025 edition: ID ... 10-26 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "eedbe6184fc640722c069df9114c424df3e4776d76cd924651c4398982b86185"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 10-26 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [

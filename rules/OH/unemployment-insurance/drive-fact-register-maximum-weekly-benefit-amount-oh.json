@@ -55,7 +55,7 @@
     {
       "effective": {
         "from": "2025-12-28",
-        "to": "2027-01-02"
+        "to": "2026-12-26"
       },
       "status": "active",
       "value": {
@@ -86,7 +86,7 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The figure changes on the dates in the official source, so the dates were corrected. The 2027 maximum was not found, so the last version ends January 2, 2027."
+        "reason": "The statute starts each year's amounts on the Sunday of the week that includes January 1. For 2027 that Sunday is December 27, 2026, so the 2026 amounts end on December 26, 2026. The 2027 maximum could not be read on the agency's page."
       },
       "title": "Maximum weekly benefit amount",
       "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; the dates of this version are the ones the later source sets. Where a range is shown, the higher figure includes the dependents' allowance. Minimum WBA July 2026: $176. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."

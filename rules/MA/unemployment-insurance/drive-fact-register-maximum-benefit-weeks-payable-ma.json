@@ -15,8 +15,7 @@
   "versions": [
     {
       "effective": {
-        "from": "2025-07-01",
-        "to": "2026-06-30"
+        "from": "2024-01-01"
       },
       "status": "active",
       "value": {
@@ -25,55 +24,54 @@
       },
       "legal_basis": [
         {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
+          "citation": "M.G.L. c. 151A, s. 30(a)",
           "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... MA ... 10-30 5 ... [July 2025 edition: MA ... 10-30 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "84491c50434706e90c51f977a9bbae8a24a986c70e11bce582097d4518bec2e3"
+          "url": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXXI/Chapter151A/Section30",
+          "quote": "an amount equal to thirty times his benefit rate, whichever is less",
+          "quote_sha256": "783668f4ae2b6ccb5b6d6082dabecfb5883de12f0a1dc2e3da4bbe9af308fe95",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "U.S. Department of Labor, Significant Provisions of State Unemployment Insurance Laws, effective January 2024",
+          "role": "explains",
+          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/January2024.pdf",
+          "locator": "Massachusetts row, Benefit Weeks Payable",
+          "quote": "36% BPW or 30 x WBA 10-30 ⁵ 13 weeks or $1,500",
+          "quote_sha256": "611f7712b5f1f5c33d86d731ec437e5e53eaa29f5e135eb4efc36cc5c08984bd",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
+        "verified_by": "Claude Code session, 2026-12-25, for Graham O'Neill: read in the linked official source",
+        "verified_at": "2026-12-25"
       },
       "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "The versions ran from July to July because the Department of Labor prints a table each July. The dates now follow the law or the agency notice."
       },
       "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2025 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 10-30 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      "notes": "In effect by January 1, 2024; the true start is not shown and may be earlier. The table for July 2023 shows 10 to 26. The most drops to 26 weeks when unemployment is at or below 5.1 percent in each of the ten metropolitan areas. The range is the fewest and the most full weeks a claimant can get. Source text: 10-30 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+    }
+  ],
+  "tests": [
+    {
+      "name": "From 2024-01-01",
+      "on": "2024-01-01",
+      "facts": {},
+      "expect": {
+        "min": 10,
+        "max": 30
+      }
     },
     {
-      "effective": {
-        "from": "2026-07-01",
-        "to": "2027-06-30"
-      },
-      "status": "active",
-      "value": {
+      "name": "On 2027-01-01",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": {
         "min": 10,
         "max": 30
-      },
-      "legal_basis": [
-        {
-          "citation": "DOL OUI Significant Provisions July 2026 / July 2025",
-          "role": "sets",
-          "url": "https://oui.doleta.gov/unemploy/content/sigpros/2020-2029/July2026.pdf",
-          "quote": "EFFECTIVE JULY 2026 ... MA ... 10-30 5 ... [July 2025 edition: MA ... 10-30 5] FOOTNOTES: ... 5 Number of weeks is dependent on BPW and the state's unemployment rate.",
-          "quote_sha256": "84491c50434706e90c51f977a9bbae8a24a986c70e11bce582097d4518bec2e3"
-        }
-      ],
-      "evidence": {
-        "verified_by": "Proof task, 2026-12-06: quote read on the linked official page",
-        "verified_at": "2026-12-06"
-      },
-      "change": {
-        "by": "Claude Code session, 2026-12-19",
-        "at": "2026-12-19",
-        "reason": "Split from one multi-year text value into one dated numeric version per year. The figure, citation and quote are carried unchanged from the original record."
-      },
-      "title": "Maximum benefit weeks payable",
-      "notes": "Snapshot as of July 2026 in the DOL Significant Provisions of State UI Laws; this version runs to the next July snapshot. Source text: 10-30 (footnote 5: weeks depend on base period wages and the state unemployment rate). Excludes Extended Benefits and other special programs. Kind of fact in the source: state_specific_program_rule (no direct federal baseline equivalent, or state-administered detail). Source document: Significant Provisions of State UI Laws, effective July 2026 (prior: July 2025)."
+      }
     }
   ],
   "origin": [
