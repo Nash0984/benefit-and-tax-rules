@@ -18910,6 +18910,2672 @@
               ]
             },
             "then": 4300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "AR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ar"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "AR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ar"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "AR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ar"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.co"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.co"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.co"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ct"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ct"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ct"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.dc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.dc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.dc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "FL"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.fl"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "FL"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.fl"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "FL"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.fl"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.in"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.in"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.in"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "KS"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ks"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "KS"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ks"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "KS"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ks"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "KY"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ky"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "KY"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ky"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "KY"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ky"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "LA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.la"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "LA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.la"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ma"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ma"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ma"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.mi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.mi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.mn"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.mn"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.mo"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.mo"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.mt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.mt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.mt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.nd"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.nd"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.nd"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ne"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ne"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ne"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.nh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.nh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.nh"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NM"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.nm"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NM"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.nm"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NM"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.nm"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OK"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ok"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OK"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ok"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OK"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ok"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.or"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.or"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.or"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "RI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ri"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "RI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ri"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.sc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.sc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.sc"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.sd"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.sd"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.sd"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "TN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.tn"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "TN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.tn"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "TX"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.tx"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "TX"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.tx"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "TX"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.tx"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "UT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.ut"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "UT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.ut"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "UT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.ut"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "VT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.vt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "VT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.vt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "VT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.vt"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.wa"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.wa"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.wa"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.wv"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.wv"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WY"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.wy"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WY"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.wy"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WY"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.wy"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "LA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.la"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "telephone"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.wv"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "VA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                },
+                {
+                  "op": "le",
+                  "args": [
+                    {
+                      "ref": "snap.hh"
+                    },
+                    3
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.snap-tanf-config.standard-utility-allowance.va"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "VA"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                },
+                {
+                  "op": "ge",
+                  "args": [
+                    {
+                      "ref": "snap.hh"
+                    },
+                    4
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.va"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "TN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "heating-and-cooling"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "ref": "snap.hh"
+                    },
+                    1
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.tn"
+            }
           }
         ],
         "default": 0
@@ -18984,15 +21650,11 @@
         "verified_at": "2026-12-12"
       },
       "change": {
-        "by": "Claude, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Gathered for the screening tool's expedited SNAP check, medical costs and utility allowances (tool ideas 4 and 15, recheck of 2026-12-12).",
-        "ai_drafted": {
-          "model": "claude-opus-5-5",
-          "instructions_sha256": "9ede53f3a6b36bfa27dddc69f1bbcf24561bfc03c1ec10d0864a64de19bee186"
-        }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "From October 2026 the table held 10 jurisdictions and answered 0 for the rest, though their own rules held the amounts. It now reads them."
       },
-      "notes": "Jurisdictions with a figure: AK, AZ, CA, IL, MD, NC, NY, NYC, OH, PA. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here.  Added December 25, 2026: AK for its six regions (heating, electricity, telephone, sewage and water; the agency lists no gas or trash amount) and NC for each household size. Each agency document was read that day."
+      "notes": "Jurisdictions with a figure: AK, AR, AZ, CA, CO, CT, DC, FL, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MT, NC, ND, NE, NH, NM, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here.  Added December 25, 2026: AK for its six regions (heating, electricity, telephone, sewage and water; the agency lists no gas or trash amount) and NC for each household size. Each agency document was read that day. The amounts for the other jurisdictions are read through workbook.state-snap-options.heating-cooling-allowance, .standard-utility-allowance and .telephone-allowance. Tennessee has only the amount for one person. Maine is left out: its amounts for October 2026 are in a proposed rule (#248P) that is not adopted yet."
     }
   ],
   "tests": [
@@ -19321,6 +21983,396 @@
         "hh": 7
       },
       "expect": 58400
+    },
+    {
+      "name": "AR, heating-and-cooling, from October 2026: $354",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "AR",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 35400
+    },
+    {
+      "name": "CO, heating-and-cooling, from October 2026: $616",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "CO",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 61600
+    },
+    {
+      "name": "CT, heating-and-cooling, from October 2026: $1,010",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "CT",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 101000
+    },
+    {
+      "name": "DC, heating-and-cooling, from October 2026: $397",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "DC",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 39700
+    },
+    {
+      "name": "FL, heating-and-cooling, from October 2026: $445",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "FL",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 44500
+    },
+    {
+      "name": "FL, limited, from October 2026: $360",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "FL",
+        "snap_utility_allowance_kind": "limited",
+        "hh": 3
+      },
+      "expect": 36000
+    },
+    {
+      "name": "FL, telephone, from October 2026: $58",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "FL",
+        "snap_utility_allowance_kind": "telephone",
+        "hh": 3
+      },
+      "expect": 5800
+    },
+    {
+      "name": "IN, heating-and-cooling, from October 2026: $504",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "IN",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 50400
+    },
+    {
+      "name": "KS, heating-and-cooling, from October 2026: $485",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "KS",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 48500
+    },
+    {
+      "name": "KY, heating-and-cooling, from October 2026: $402",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "KY",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 40200
+    },
+    {
+      "name": "LA, heating-and-cooling, from October 2026: $478",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "LA",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 47800
+    },
+    {
+      "name": "MA, heating-and-cooling, from October 2026: $945",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "MA",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 94500
+    },
+    {
+      "name": "MI, heating-and-cooling, from October 2026: $706",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "MI",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 70600
+    },
+    {
+      "name": "MN, heating-and-cooling, from October 2026: $690",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "MN",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 69000
+    },
+    {
+      "name": "MO, heating-and-cooling, from October 2026: $527",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "MO",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 52700
+    },
+    {
+      "name": "MT, heating-and-cooling, from October 2026: $826",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "MT",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 82600
+    },
+    {
+      "name": "ND, heating-and-cooling, from October 2026: $802",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "ND",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 80200
+    },
+    {
+      "name": "NE, heating-and-cooling, from October 2026: $637",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "NE",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 63700
+    },
+    {
+      "name": "NH, heating-and-cooling, from October 2026: $1,054",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "NH",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 105400
+    },
+    {
+      "name": "NM, heating-and-cooling, from October 2026: $434",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "NM",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 43400
+    },
+    {
+      "name": "OK, heating-and-cooling, from October 2026: $426",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "OK",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 42600
+    },
+    {
+      "name": "OR, heating-and-cooling, from October 2026: $533",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "OR",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 53300
+    },
+    {
+      "name": "RI, heating-and-cooling, from October 2026: $874",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "RI",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 87400
+    },
+    {
+      "name": "SC, heating-and-cooling, from October 2026: $402",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "SC",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 40200
+    },
+    {
+      "name": "SD, heating-and-cooling, from October 2026: $984",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "SD",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 98400
+    },
+    {
+      "name": "TX, heating-and-cooling, from October 2026: $464",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 46400
+    },
+    {
+      "name": "TX, limited, from October 2026: $417",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "snap_utility_allowance_kind": "limited",
+        "hh": 3
+      },
+      "expect": 41700
+    },
+    {
+      "name": "TX, telephone, from October 2026: $64",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TX",
+        "snap_utility_allowance_kind": "telephone",
+        "hh": 3
+      },
+      "expect": 6400
+    },
+    {
+      "name": "UT, heating-and-cooling, from October 2026: $532",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "UT",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 53200
+    },
+    {
+      "name": "VT, heating-and-cooling, from October 2026: $1,135",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "VT",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 113500
+    },
+    {
+      "name": "WA, heating-and-cooling, from October 2026: $533",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "WA",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 53300
+    },
+    {
+      "name": "WI, heating-and-cooling, from October 2026: $930",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "WI",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 93000
+    },
+    {
+      "name": "WV, heating-and-cooling, from October 2026: $536",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "WV",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 53600
+    },
+    {
+      "name": "WY, heating-and-cooling, from October 2026: $528",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "WY",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 52800
+    },
+    {
+      "name": "LA, limited, from October 2026: $267",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "LA",
+        "snap_utility_allowance_kind": "limited",
+        "hh": 3
+      },
+      "expect": 26700
+    },
+    {
+      "name": "WV, telephone, from October 2026: $91",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "WV",
+        "snap_utility_allowance_kind": "telephone",
+        "hh": 3
+      },
+      "expect": 9100
+    },
+    {
+      "name": "VA, 3 people, from October 2026: $388",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "VA",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 3
+      },
+      "expect": 38800
+    },
+    {
+      "name": "VA, 4 people, from October 2026: $493",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "VA",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 4
+      },
+      "expect": 49300
+    },
+    {
+      "name": "TN, 1 person, from October 2026: $467",
+      "on": "2026-12-25",
+      "facts": {
+        "jurisdiction_code": "TN",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 1
+      },
+      "expect": 46700
     }
   ],
   "origin": [
