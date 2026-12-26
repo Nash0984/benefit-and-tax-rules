@@ -14545,7 +14545,9 @@
                 }
               ]
             },
-            "then": 87000
+            "then": {
+              "ref": "workbook.state-snap-options.heating-cooling-allowance.wi"
+            }
           },
           {
             "priority": 1,
@@ -14572,7 +14574,9 @@
                 }
               ]
             },
-            "then": 43600
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.wi"
+            }
           },
           {
             "priority": 1,
@@ -14599,7 +14603,9 @@
                 }
               ]
             },
-            "then": 13900
+            "then": {
+              "ref": "snap.state.sua-electricity.wi"
+            }
           },
           {
             "priority": 1,
@@ -14626,7 +14632,9 @@
                 }
               ]
             },
-            "then": 3400
+            "then": {
+              "ref": "snap.state.sua-gas-and-fuel.wi"
+            }
           },
           {
             "priority": 1,
@@ -14653,7 +14661,9 @@
                 }
               ]
             },
-            "then": 11200
+            "then": {
+              "ref": "snap.state.sua-water-and-sewage.wi"
+            }
           },
           {
             "priority": 1,
@@ -14680,7 +14690,9 @@
                 }
               ]
             },
-            "then": 11200
+            "then": {
+              "ref": "snap.state.sua-water-and-sewage.wi"
+            }
           },
           {
             "priority": 1,
@@ -14707,7 +14719,9 @@
                 }
               ]
             },
-            "then": 4700
+            "then": {
+              "ref": "snap.state.sua-trash.wi"
+            }
           },
           {
             "priority": 1,
@@ -14734,7 +14748,9 @@
                 }
               ]
             },
-            "then": 10600
+            "then": {
+              "ref": "workbook.state-snap-options.telephone-allowance.wi"
+            }
           },
           {
             "priority": 1,
@@ -15799,15 +15815,11 @@
         "verified_at": "2026-12-12"
       },
       "change": {
-        "by": "Claude, for Graham O'Neill",
-        "at": "2026-12-12",
-        "reason": "Gathered for the screening tool's expedited SNAP check, medical costs and utility allowances (tool ideas 4 and 15, recheck of 2026-12-12).",
-        "ai_drafted": {
-          "model": "claude-opus-5-5",
-          "instructions_sha256": "9ede53f3a6b36bfa27dddc69f1bbcf24561bfc03c1ec10d0864a64de19bee186"
-        }
+        "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
+        "at": "2026-12-25",
+        "reason": "Wisconsin's amounts for October 2025 to April 2026 were the ones that began on May 1, 2026."
       },
-      "notes": "Jurisdictions with a figure: AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, GU, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VI, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh1-3.va, snap.state.hcsua.hh4plus.az, snap.state.hcsua.hh4plus.va, snap.state.hcsua.md, snap.state.hcsua.me, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.pa, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.md, snap.state.phone-allowance.me, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.pa, snap.state.phone-allowance.va, snap.state.sua-nassau-suffolk, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.md, snap.state.sua.me, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.pa. Other figures are the FNS FY 2026 table (copy: screening-tool/fns-snap-standard-utility-allowances-fy2026-2026-12-12.md). A 0 in that table means the State has no such standard, so it has no figure here. New Jersey's row is pending. "
+      "notes": "Jurisdictions with a figure: AK, AL, AR, AZ, CA, CO, CT, DC, DE, FL, GA, GU, HI, IA, ID, IL, IN, KS, KY, LA, MA, MD, ME, MI, MN, MO, MS, MT, NC, ND, NE, NH, NM, NV, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VI, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh1-3.va, snap.state.hcsua.hh4plus.az, snap.state.hcsua.hh4plus.va, snap.state.hcsua.md, snap.state.hcsua.me, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.pa, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.md, snap.state.phone-allowance.me, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.pa, snap.state.phone-allowance.va, snap.state.sua-nassau-suffolk, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.md, snap.state.sua.me, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.pa. Other figures are the FNS FY 2026 table (copy: screening-tool/fns-snap-standard-utility-allowances-fy2026-2026-12-12.md). A 0 in that table means the State has no such standard, so it has no figure here. New Jersey's row is pending. Wisconsin's amounts are read from its own rules, because they changed on May 1, 2026 and USDA's table shows only the later ones."
     },
     {
       "effective": {
@@ -21576,6 +21588,1665 @@
             "then": {
               "ref": "workbook.state-snap-options.heating-cooling-allowance.tn"
             }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 7300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 7300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 7300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 7300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "CO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 7300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 9300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 9300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 9300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "DC"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 9300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "IN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 18700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 3400
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 12300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 12300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 3100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MN"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 24300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 16800
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 16800
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 16800
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 16800
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 16800
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MO"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "limited"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "workbook.state-snap-options.standard-utility-allowance.mo"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 12100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 12100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 12100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 12100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "MT"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 12100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 13000
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 13000
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 13000
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "ND"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 13000
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NE"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 6500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "NH"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 22500
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 6700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 6700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 6700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 6700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "OR"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 6700
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 11300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 11300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 11300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 11300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "SD"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 11300
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-electricity.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-gas-and-fuel.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-water-and-sewage.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-water-and-sewage.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WI"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": {
+              "ref": "snap.state.sua-trash.wi"
+            }
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "electricity"
+                  ]
+                }
+              ]
+            },
+            "then": 9100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "gas-and-fuel"
+                  ]
+                }
+              ]
+            },
+            "then": 9100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "water"
+                  ]
+                }
+              ]
+            },
+            "then": 9100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "sewage"
+                  ]
+                }
+              ]
+            },
+            "then": 9100
+          },
+          {
+            "priority": 1,
+            "when": {
+              "op": "and",
+              "args": [
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "jurisdiction_code"
+                    },
+                    "WV"
+                  ]
+                },
+                {
+                  "op": "eq",
+                  "args": [
+                    {
+                      "fact": "snap_utility_allowance_kind"
+                    },
+                    "trash"
+                  ]
+                }
+              ]
+            },
+            "then": 9100
           }
         ],
         "default": 0
@@ -21643,6 +23314,110 @@
           "quote": "Current SUA, BUA, and TUA Amounts ... Food and Nutrition Services Unit Size ... SUA BUA TUA ... 1 $659 $406 $43 ... 2 $723 $446 $43 ... 3 $795 $491 $43 ... 4 $866 $536 $43 ... 5 or more $944 $584 $43",
           "quote_sha256": "a28e4cca9dc84f502698ae1f5b628632740eaebf438d26f6d38a1daac445a99b",
           "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "10 CCR 2506-1, section 4.407.31 (emergency rule effective 10/01/2026) and the One Utility Allowance definition",
+          "role": "sets",
+          "url": "https://www.coloradosos.gov/CCR/GenerateRulePdf.do?fileName=10%20CCR%202506-1&ruleVersionId=12742",
+          "quote": "HCUA Standard Effective October 1, 2026 $616 ... BUA Standard Effective October 1, 2026 $390 ... OUA Standard Effective October 1, 2026 $73 ... Telephone Standard Effective October 1, 2026 $100 ... incurs only one (1) non-heating or non-cooling utility expense, such as electricity, water, sewer, trash, or cooking fuel. The OUA is not allowed if the household’s only utility expense is a telephone.",
+          "quote_sha256": "35f1698580a3306e62a6a03dbb318d9b7dbd199f80bac9c9a0e35bc73a724a90",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "ESA SNAP Policy Manual (9/24/26), Table 25.3.e and sections 12.7.3.2 to 12.7.3.5",
+          "role": "sets",
+          "url": "https://dhs.dc.gov/sites/default/files/2026-09/ESA%20SNAP%20Policy%20Manual_FY2026-9.24.26%20%281%29.pdf",
+          "quote": "Heating and cooling standard utility allowance (HCSUA) $397 Limited utility allowance (LUA) $360 One utility allowance (OUA) $93 Telephone $79 ... a Effective October 1, 2026",
+          "quote_sha256": "12338c6304e615533f1509077dd4a35cc4a16b6ef1de80510ec5ec45eb5c796f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DFR Program Policy Manual, section 3020.00.00 Utility Standards (S)",
+          "role": "sets",
+          "url": "https://www.in.gov/fssa/dfr/files/3000.pdf",
+          "quote": "AS OF 10/1/2026 HEATING AND COOLING (SUA 1) $486 $504 NON-HEATING AND COOLING (SUA 2) $283 $293 SINGLE UTILITY (SUA 3) $62 $65 TELEPHONE (SUA 4) $36 $38",
+          "quote_sha256": "cda4984d1f625cf05c5e1e75e490cba2a8a3883a2a7db941e8b1c1406bd28dcf",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Reference Tables Manual RFT 255, RFB 2026-008 (10-1-2026); use rules in BEM 554, BPB 2026-025 (10-1-2026)",
+          "role": "sets",
+          "url": "https://mdhhs-pres-prod.michigan.gov/olmweb/exf/RF/Public/RFT/255.pdf",
+          "quote": "Heat and utility $706.00 Non-heat electric $187.00 Water and/or sewer $123.00 Telephone $32.00 Cooking fuel $34.00 Trash/garbage removal $31.00",
+          "quote_sha256": "c0ec898ef24a4bcae631f10a8d5e6c542146340ae83eacddfe6ccf47dc5ae39a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Combined Manual 0018.15.09 Utility Deductions (issue date 10/2026); dates confirmed in the Eligibility Policy Manual, Appendix F",
+          "role": "sets",
+          "url": "https://www.dhs.state.mn.us/main/idcplg?IdcService=GET_DYNAMIC_CONVERSION&RevisionSelectionMethod=LatestReleased&dDocName=cm_00181509",
+          "quote": "Allow the electric standard utility deduction of $243 per month for units that are responsible for an electricity expense. ... Allow the phone standard utility deduction of $64 per month for units that are responsible for a phone expense. ... If the unit is responsible for both electric and phone expenses, both standard utility deductions are allowed.",
+          "quote_sha256": "a8258d40bf87272a76ebb2913fc31382f7f2aee103ff7bd71b73623e7469ec9a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "FSD Policy Manual 18.2 Income, Resource, and Benefit Tables (KB0010474); use rules in 10.17 (KB0010403)",
+          "role": "sets",
+          "url": "https://my.mo.gov/cms_fsd?id=fsd_policy_manual&sysparm_article=KB0010474",
+          "quote": "SNAP Utility Standards * SUA $527 * NHCS $386 * LUA $168 * Telephone $84",
+          "quote_sha256": "0f1ca00cb3c7a7d16a77d647a486de5580781ae1c70ea832cd88c29742ceaea4",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SNAP 602-4 Shelter Deductions, effective October 1, 2026",
+          "role": "sets",
+          "url": "https://dphhs.mt.gov/assets/hcsd/snapmanual/SNAP602.4.pdf",
+          "quote": "OUA is a $121.00 utility expense and is available to households incurring only one non- heating/cooling utility such as electricity, water, sewer, or garbage and the household does not incur telephone costs. ... LUA is a $276.00 utility expense ... The SUA is a $826.00 utility expense ... The telephone allowance is a $ 35.00 utility expense",
+          "quote_sha256": "af57efec5757e580f7561beca55d9e069cd1d8a7655edb934d8014d7f054823a",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SNAP Manual Letter 26.7, Appendix B Table of Standards (October 1, 2026); section 803 Shelter Deductions",
+          "role": "sets",
+          "url": "https://www.nd.gov/dhs/policymanuals/SNAP/Appendix%20B%20-%20Table%20of%20Standards.htm",
+          "quote": "Standard Utility Allowance (SUA) | $802 | | Limited Utility Allowance (LUSA) | $296 | | Minimum Utility Standard (MU) | $130 | | Telephone Standard | $36",
+          "quote_sha256": "e597d2bedfee6a18e392751c1aae8a2ea2c27b228b950a84904d3e221a613865",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DHHS Guidance Document, SNAP Monthly Deductions Effective October 1, 2026; 475 NAC 3-003.01(H)(iv) to (vi)",
+          "role": "sets",
+          "url": "https://dhhs.ne.gov/Guidance%20Docs/SNAP%20Monthly%20Deductions.pdf",
+          "quote": "$637 10-01-26 ... $332 10-01-26 ... One Utility Allowance (OUA) ... $65 10-01-26 ... $56 10-01-26",
+          "quote_sha256": "0440148779d150a7d5aca5116bfa2f62a35a06f524c1c1349dc8f9e22c9c52db",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "SR 26-26 Dated 10/26 (effective October 1, 2026); FSM 603.09 Utility Standards",
+          "role": "sets",
+          "url": "https://www.dhhs.nh.gov/sr_htm/html/sr_26-26_dated_10_26.htm",
+          "quote": "Effective October 1, 2026, the Standard Utility Allowances are as follows: ... Heating/Cooling (AC) | $1,054 | | Utilities Only | $386 | | Electric Only | $225 | | Telephone Only | $40",
+          "quote_sha256": "adbde3f91986de3c453a41d73e36cd2fbddd8b624222c4ef75ced0da37ead2e5",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "OAR 461-160-0420(4), Temporary Effective 10-1-26 through 3-28-27",
+          "role": "sets",
+          "url": "https://ch461rules.odhs.oregon.gov/rules/461-160-0420.pdf",
+          "quote": "(f) An individual utility allowance (IUA) of $67 is given if the filing group is not billed for heating or cooling costs but is billed for only one of the costs enumerated in subsection (4)(a) of this rule other than the service cost for a telephone, including the related taxes or fees. ... (g) A telephone utility allowance (TUA) of $84 is given if the filing group is billed only for telephone service",
+          "quote_sha256": "2439f01d7eaa170acf6cd7061618bd5d1ccfdb11e9640015484b002490b5f5ac",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "DSS SNAP Policy and Procedure Manual, sections 10410 to 10414 (October 2026 and December 2026 editions)",
+          "role": "sets",
+          "url": "https://dss.sd.gov/docs/economicassistance/snap/snapmanual.pdf",
+          "quote": "3. One utility allowance (OUA) of $113 Household must be responsible for only one non-heating/cooling utility expense. The OUA is not allowed if the household’s only utility expense is a telephone (the telephone standard should be allowed). ... 10413 ONE UTILITY ALLOWANCE (OUA): $113",
+          "quote_sha256": "99610719ebb2599530b2e1abaf527bfce274b6192b3f5b9e66d2f9c19f09ac7f",
+          "retrieved_at": "2026-12-25"
+        },
+        {
+          "citation": "Income Maintenance Manual, Chapter 4, Appendix B (10/26 row) and section 4.4.2.C.1",
+          "role": "sets",
+          "url": "https://bfa.wv.gov/media/40020/download?inline",
+          "quote": "10/26 ... HCS = $536 NHCS = $342 OUS = $91",
+          "quote_sha256": "ca524eee3fd1419e6650fdc95a14ea9a63fa664687304bb99dce5535a9be9902",
+          "retrieved_at": "2026-12-25"
         }
       ],
       "evidence": {
@@ -21652,9 +23427,9 @@
       "change": {
         "by": "Claude Code session, 2026-12-25, for Graham O'Neill",
         "at": "2026-12-25",
-        "reason": "From October 2026 the table held 10 jurisdictions and answered 0 for the rest, though their own rules held the amounts. It now reads them."
+        "reason": "The amounts for one utility alone were missing for 14 jurisdictions, and the limited allowance for Missouri."
       },
-      "notes": "Jurisdictions with a figure: AK, AR, AZ, CA, CO, CT, DC, FL, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MT, NC, ND, NE, NH, NM, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here.  Added December 25, 2026: AK for its six regions (heating, electricity, telephone, sewage and water; the agency lists no gas or trash amount) and NC for each household size. Each agency document was read that day. The amounts for the other jurisdictions are read through workbook.state-snap-options.heating-cooling-allowance, .standard-utility-allowance and .telephone-allowance. Tennessee has only the amount for one person. Maine is left out: its amounts for October 2026 are in a proposed rule (#248P) that is not adopted yet."
+      "notes": "Jurisdictions with a figure: AK, AR, AZ, CA, CO, CT, DC, FL, IL, IN, KS, KY, LA, MA, MD, MI, MN, MO, MT, NC, ND, NE, NH, NM, NY, NYC, OH, OK, OR, PA, RI, SC, SD, TN, TX, UT, VA, VT, WA, WI, WV, WY. State figures read through: snap.state.hcsua-nassau-suffolk, snap.state.hcsua.ca, snap.state.hcsua.hh1-3.az, snap.state.hcsua.hh4plus.az, snap.state.hcsua.il, snap.state.hcsua.md, snap.state.hcsua.ny, snap.state.hcsua.nyc, snap.state.hcsua.oh, snap.state.hcsua.pa, snap.state.il.sua-single, snap.state.phone-allowance-nassau-suffolk, snap.state.phone-allowance.az, snap.state.phone-allowance.ca, snap.state.phone-allowance.il, snap.state.phone-allowance.md, snap.state.phone-allowance.ny, snap.state.phone-allowance.nyc, snap.state.phone-allowance.oh, snap.state.phone-allowance.pa, snap.state.sua-nassau-suffolk, snap.state.sua-single.oh, snap.state.sua-single.pa, snap.state.sua.ca, snap.state.sua.hh1-3, snap.state.sua.hh4plus, snap.state.sua.il, snap.state.sua.md, snap.state.sua.ny, snap.state.sua.nyc, snap.state.sua.oh, snap.state.sua.pa. FNS has published no FY 2027 table; only the State figures the repository holds are here.  Added December 25, 2026: AK for its six regions (heating, electricity, telephone, sewage and water; the agency lists no gas or trash amount) and NC for each household size. Each agency document was read that day. The amounts for the other jurisdictions are read through workbook.state-snap-options.heating-cooling-allowance, .standard-utility-allowance and .telephone-allowance. Tennessee has only the amount for one person. Maine is left out: its amounts for October 2026 are in a proposed rule (#248P) that is not adopted yet. Added December 25, 2026: the amounts for one utility alone in CO, DC, IN, MI, MN, MO, MT, ND, NE, NH, OR, SD, WI and WV, and Missouri's limited allowance, each read in the agency's own document. MN and NH have one for electricity only, ND none for cooking fuel and DC none for trash. In Michigan the amounts for each utility add up; elsewhere a household gets one. No amount from October 1, 2026 had been published by December 25, 2026 for AL, DE, GA, GU, HI, IA, ID, MS, NV or VI, for a telephone in VA, or for heating in a household of two or more in TN."
     }
   ],
   "tests": [
@@ -22373,6 +24148,196 @@
         "hh": 1
       },
       "expect": 46700
+    },
+    {
+      "name": "CO electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "CO",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 7300
+    },
+    {
+      "name": "DC electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "DC",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 9300
+    },
+    {
+      "name": "IN electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "IN",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 6500
+    },
+    {
+      "name": "MI electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "MI",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 18700
+    },
+    {
+      "name": "MN electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "MN",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 24300
+    },
+    {
+      "name": "MO limited allowance from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "MO",
+        "snap_utility_allowance_kind": "limited",
+        "hh": 2
+      },
+      "expect": 38600
+    },
+    {
+      "name": "MO electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "MO",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 16800
+    },
+    {
+      "name": "MT electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "MT",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 12100
+    },
+    {
+      "name": "ND electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "ND",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 13000
+    },
+    {
+      "name": "NE electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "NE",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 6500
+    },
+    {
+      "name": "NH electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "NH",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 22500
+    },
+    {
+      "name": "OR electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "OR",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 6700
+    },
+    {
+      "name": "SD electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "SD",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 11300
+    },
+    {
+      "name": "WI electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "WI",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 14900
+    },
+    {
+      "name": "WV electricity alone from October 2026",
+      "on": "2026-12-26",
+      "facts": {
+        "jurisdiction_code": "WV",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 9100
+    },
+    {
+      "name": "WI heating before May 2026",
+      "on": "2026-04-30",
+      "facts": {
+        "jurisdiction_code": "WI",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 2
+      },
+      "expect": 55300
+    },
+    {
+      "name": "WI heating from May 2026",
+      "on": "2026-05-01",
+      "facts": {
+        "jurisdiction_code": "WI",
+        "snap_utility_allowance_kind": "heating-and-cooling",
+        "hh": 2
+      },
+      "expect": 87000
+    },
+    {
+      "name": "WI telephone before May 2026",
+      "on": "2026-04-30",
+      "facts": {
+        "jurisdiction_code": "WI",
+        "snap_utility_allowance_kind": "telephone",
+        "hh": 2
+      },
+      "expect": 3100
+    },
+    {
+      "name": "WI electricity alone before May 2026",
+      "on": "2025-10-01",
+      "facts": {
+        "jurisdiction_code": "WI",
+        "snap_utility_allowance_kind": "electricity",
+        "hh": 2
+      },
+      "expect": 15500
     }
   ],
   "origin": [
