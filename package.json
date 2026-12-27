@@ -2,7 +2,7 @@
   "name": "rules-jawn",
   "version": "1.2.0-pre",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "repository": "github:Nash0984/rules-jawn",
   "description": "Shared registry of dated, legally cited US benefit and tax rules, the engine that evaluates them with an optional Z3 cross-check, and the HTTP API, MCP server and rule browser that serve them.",
   "type": "module",
