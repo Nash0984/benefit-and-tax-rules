@@ -233,3 +233,8 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 - Unquoted parameter rows in `jawnarch` (`lib/policy-parameters/source/data/` and `seedProgramParameters.ts`) and `JAWNmono1` (`seedProgramParameters.ts`) that do not carry verbatim primary-source quotes or are already represented in v1.0.0.
 - `tax-benefits-policy-system` (`axiom_corpus_v1.json`): 580 of 581 registered axioms were already present in v1.0.0; the 1 unmatched Alabama Medicaid rule lacks a primary quote and conflicts with Alabama's published net-income schedule, and the 61 unmatched legacy adapter rules lack effective dates and authority records.
 - `partner-change-reporting` runtime partner-reporting constants remain in application code outside live Z3 per owner decision.
+
+## License
+
+- **Code and tooling:** Licensed under the Apache License, Version 2.0 (see `LICENSE`).
+- **Rule records (`rules/`):** Dedicated to the public domain under CC0 1.0 Universal (see `LICENSE-CC0`).
