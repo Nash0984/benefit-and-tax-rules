@@ -13,7 +13,7 @@ const CATALOG_KEYS = new Set([
 export function publishedRulesInMemory(releases, { channels = {} } = {}) {
   const stored = releases.map((built, i) => ({ built, publishedAt: new Date(Date.UTC(2026, 0, 1) + i * 1000).toISOString(), byId: new Map(built.rules.map((r) => [r.id, r])) }));
   const find = (commit) => stored.find((s) => s.built.commit === commit);
-  const release = (s) => s && ({ commit: s.built.commit, version: s.built.version, repository: s.built.repository, publishedAt: s.publishedAt, manifestSha256: s.built.manifestSha256, engineSha256: s.built.engineSha256, jurisdictionSource: s.built.jurisdictionSource, ...s.built.counts });
+  const release = (s) => s && ({ commit: s.built.commit, version: s.built.version, repository: s.built.repository, publishedAt: s.publishedAt, manifestSha256: s.built.manifestSha256, engineSha256: s.built.engineSha256, engineTypesSha256: s.built.engineTypesSha256 ?? null, jurisdictionSource: s.built.jurisdictionSource, ...s.built.counts });
   const channelRelease = (channel) => {
     const selected = channels[channel];
     const storedRelease = selected && find(selected.commit ?? selected);
@@ -39,6 +39,7 @@ export function publishedRulesInMemory(releases, { channels = {} } = {}) {
       return Object.fromEntries(requested.map((key) => [key, Object.hasOwn(all, key) ? all[key] : null]));
     },
     async engine(commit) { return find(commit).built.engine; },
+    async engineTypes(commit) { return find(commit).built.engineTypes ?? null; },
     async rule(commit, id) {
       const r = find(commit)?.byId.get(id);
       return r ? { id: r.id, path: r.path, sha256: r.sha256, text: r.record } : null;

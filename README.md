@@ -1,6 +1,6 @@
 # Rules Jawn (`rules-jawn`)
 
-Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->7,740 rule files across 104 programs, 61 jurisdictions, and 1,655 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
+Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->7,746 rule files across 104 programs, 61 jurisdictions, and 1,655 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
@@ -87,6 +87,7 @@ MCP client setup: `{"mcpServers": {"rules-jawn": {"command": "node", "args": ["m
 | `POST /v1/microsimulation/income-sweep` | `simulate_income_sweep` | Sweep monthly cents across selected rules. `incomeFactPeriods` maps each changing fact to `month` or `year`; annual inputs receive 12 times the monthly amount. |
 | `POST /v1/microsimulation/caseload` | `simulate_caseload` | Compare selected rules across weighted households and temporary rule overrides. |
 | `GET /v1/engine.js` | | The engine, for a browser that runs rules itself |
+| `GET /v1/engine.d.ts` | | TypeScript declarations for `rule-engine/rule-book.js` |
 | `GET /v1/openapi.json` | | The OpenAPI 3.1 description of every route, built from the release version and checked against the routes by a test |
 
 Decision routes use explicit, case-insensitive jurisdiction IDs and aliases listed by `GET /v1/jurisdictions`; they do not guess parent/child matches. The full decision catalog lists every program against every jurisdiction, including unsupported combinations. Registered decision roots are marked partial and include their limits. Missing facts are returned as `requiredFacts`; a result is never an official agency determination.
@@ -168,6 +169,7 @@ The public Rules Dashboard is available at `https://rules.appliedpolicysystems.c
 | `?channel=staging` on unversioned API routes | Inspect or evaluate against staging; production remains the default |
 | `GET /v1/releases/{commit}/manifest` | The manifest text |
 | `GET /v1/releases/{commit}/engine.js` | The engine at that commit |
+| `GET /v1/releases/{commit}/engine.d.ts` | TypeScript declarations for the engine at that commit |
 | `GET /v1/releases/{commit}/changes?since={commit}` | The rule ids added, removed and changed since another release, read from the two manifests, with whether each changed rule's running view changed |
 | `GET /v1/releases/{commit}/pack?roots=&prefixes=&view=running` | Every rule the roots (and ids starting with a prefix) read, the roots included, each with the SHA-256 of the record as sent |
 
@@ -209,7 +211,7 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
 
 ## What is in it
 
-<!-- counts:detail -->In `1.2.0-pre`: **7,740 rules** under `rules/` with **9,803 dated versions** (9,347 active, 49 draft, 407 retired), across **104 programs**, **61 jurisdictions**, **1,655 cataloged facts**, and **6,798 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+<!-- counts:detail -->In `1.2.0-pre`: **7,746 rules** under `rules/` with **9,809 dated versions** (9,353 active, 49 draft, 407 retired), across **104 programs**, **61 jurisdictions**, **1,655 cataloged facts**, and **6,804 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 | Came from | Scope |
 |---|---|

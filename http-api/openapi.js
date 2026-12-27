@@ -30,6 +30,7 @@ const PUBLISHED_RELEASE_PATHS = {
     responses: { 200: { description: 'The manifest. It never changes.', ...release, content: { 'text/plain': { schema: { type: 'string' } } } }, ...errors(404) },
   } },
   '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The ES module rule-engine/rule-book.js at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
+  '/v1/releases/{commit}/engine.d.ts': { get: { tags: ['Engine'], summary: 'TypeScript declarations for the engine of one release', operationId: 'getReleaseEngineTypes', parameters: [COMMIT], responses: { 200: { description: 'The TypeScript declarations rule-engine/rule-book.d.ts at that commit. It never changes.', ...release, content: { 'text/typescript': { schema: { type: 'string' } } } }, ...errors(404) } } },
   '/v1/releases/{commit}/changes': { get: {
     tags: ['Releases'], summary: 'The rules that differ from another release', operationId: 'getReleaseChanges',
     parameters: [COMMIT, { name: 'since', in: 'query', required: true, description: 'The 40 hex digit commit of the release to compare with.', schema: { type: 'string' } }],
@@ -289,6 +290,12 @@ export function buildOpenApiDocument({
           responses: { 200: { description: 'The ES module rule-engine/rule-book.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
         },
       },
+      '/v1/engine.d.ts': {
+        get: {
+          tags: ['Engine'], summary: 'TypeScript declarations for the engine', operationId: 'getEngineTypes',
+          responses: { 200: { description: 'The TypeScript declarations rule-engine/rule-book.d.ts.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/typescript': { schema: { type: 'string' } } } }, ...(publishedReleases ? errors(404) : {}) },
+        },
+      },
     },
     components: {
       securitySchemes: {
@@ -441,24 +448,24 @@ export function buildOpenApiDocument({
         JurisdictionSource: { type: 'object', required: ['repository', 'revision', 'path', 'sha256'], properties: {
           repository: { type: 'string', pattern: '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$' }, revision: { type: 'string', pattern: '^[a-f0-9]{40}$' },
           path: { type: 'string', const: 'reference_data/jurisdictions.json' }, sha256: { type: 'string', pattern: '^[a-f0-9]{64}$' } } },
-        PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'jurisdictionSource', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
-          commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' },
+        PublishedRelease: { type: 'object', required: ['commit', 'version', 'repository', 'publishedAt', 'manifestSha256', 'engineSha256', 'engineTypesSha256', 'jurisdictionSource', 'rules', 'versions', 'programs', 'jurisdictions', 'facts'], properties: {
+          commit: { type: 'string' }, version: { type: 'string' }, repository: { type: ['string', 'null'] }, publishedAt: { type: 'string', format: 'date-time' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' }, engineTypesSha256: { type: ['string', 'null'] },
           jurisdictionSource: ref('JurisdictionSource'),
           rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
         ReleaseChannel: { type: 'object', required: ['channel', 'updatedAt', 'commit', 'manifestSha256'], properties: {
           channel: { type: 'string', enum: ['production', 'staging'] }, updatedAt: { type: 'string', format: 'date-time' }, commit: { type: 'string', pattern: '^[0-9a-f]{40}$' },
           manifestSha256: { type: 'string', pattern: '^[0-9a-f]{64}$' }, version: { type: 'string' }, repository: { type: ['string', 'null'] },
-          publishedAt: { type: 'string', format: 'date-time' }, engineSha256: { type: 'string' },
+          publishedAt: { type: 'string', format: 'date-time' }, engineSha256: { type: 'string' }, engineTypesSha256: { type: ['string', 'null'] },
           rules: { type: 'integer' }, versions: { type: 'integer' }, programs: { type: 'integer' }, jurisdictions: { type: 'integer' }, facts: { type: 'integer' } } },
         Pack: { type: 'object', required: ['release', 'view', 'roots', 'prefixes', 'rules'], properties: {
-          release: { type: 'object', required: ['commit', 'version', 'manifestSha256', 'engineSha256'], properties: { commit: { type: 'string' }, version: { type: 'string' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' } } },
+          release: { type: 'object', required: ['commit', 'version', 'manifestSha256', 'engineSha256', 'engineTypesSha256'], properties: { commit: { type: 'string' }, version: { type: 'string' }, manifestSha256: { type: 'string' }, engineSha256: { type: 'string' }, engineTypesSha256: { type: ['string', 'null'] } } },
           view: { type: 'string', enum: ['running', 'full'] }, roots: { type: 'array', items: { type: 'string' } }, prefixes: { type: 'array', items: { type: 'string' } },
           rules: { type: 'array', items: { type: 'object', required: ['id', 'sha256', 'record'], properties: { id: { type: 'string' }, sha256: { type: 'string', description: 'SHA-256 of JSON.stringify(record).' }, record: { type: 'object' } } } } } },
       },
     },
   };
   if (publishedReleases) {
-    Object.assign(document.paths, PUBLISHED_RELEASE_PATHS);
+    Object.assign(document.paths, structuredClone(PUBLISHED_RELEASE_PATHS));
     document.info.description += ' This deployment reads immutable releases from a database. Unversioned routes use the production channel by default; add ?channel=staging to inspect or test the staging release. GET /v1/channels lists current pointers, and /v1/releases/{commit}/ routes stay fixed to one release.';
   }
   if (computeOnly) {

@@ -89,10 +89,12 @@ export function buildRelease({ root = ROOT, commit }) {
   const jurisdictionSource = { ...source, sha256: sha256(hierarchyBytes.toString('utf8')) };
   catalogs.jurisdictionSource = jurisdictionSource;
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
+  const engineTypes = readFileSync(join(root, 'rule-engine', 'rule-book.d.ts'), 'utf8');
   const manifest = manifestText(rules);
   return {
     commit, version, repository: readRepository(root), rules, manifest, manifestSha256: sha256(manifest),
     catalogs: JSON.stringify(catalogs), jurisdictionSource, engine, engineSha256: sha256(engine),
+    engineTypes, engineTypesSha256: sha256(engineTypes),
     counts: {
       rules: rules.length, versions: rules.reduce((n, r) => n + r.versions, 0),
       programs: new Set(rules.map((r) => r.program)).size, jurisdictions: new Set(rules.map((r) => r.jurisdiction)).size, facts: catalogs.facts.count,

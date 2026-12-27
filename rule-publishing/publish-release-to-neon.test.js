@@ -168,7 +168,7 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     await applyMigrations(client);
     await assertMigrationHistory(client);
     const { rows: [migrationCount] } = await client.query('SELECT count(*)::int AS count FROM public.pgmigrations');
-    assert.equal(migrationCount.count, 2, 'both versioned migrations should be recorded exactly once');
+    assert.equal(migrationCount.count, 3, 'all three versioned migrations should be recorded exactly once');
 
     await client.query('DROP SCHEMA IF EXISTS published CASCADE');
     await client.query('DROP TABLE IF EXISTS public.pgmigrations');
@@ -199,7 +199,7 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
     await applyMigrations(client);
     await assertMigrationHistory(client);
     const { rows: [legacyMigrationCount] } = await client.query('SELECT count(*)::int AS count FROM public.pgmigrations');
-    assert.equal(legacyMigrationCount.count, 2, 'migrations should adopt a legacy releases table exactly once');
+    assert.equal(legacyMigrationCount.count, 3, 'migrations should adopt a legacy releases table exactly once');
     const { rows: [foreignKeyIndex] } = await client.query(
       `SELECT indexdef FROM pg_indexes
        WHERE schemaname = 'published' AND indexname = 'releases_commit_manifest_unique'`,
@@ -314,7 +314,7 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
         }));
         for (const path of ['/v1/programs', '/v1/facts', '/v1/jurisdictions', '/v1/decisions', `/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('united states')}`,
           '/v1/decisions/snap/Pennsylvania', '/v1/rules?program=snap&q=allotment&limit=7&offset=1', '/v1/rules?kind=parameter&jurisdiction=US&limit=200&offset=400', '/v1/rules?q=zzzz-none',
-          '/v1/rules/snap.allotment?on=2026-12-12', '/v1/rules/snap.allotment/explain?on=2026-12-12', `/v1/releases/${OLDER}/manifest`,
+          '/v1/rules/snap.allotment?on=2026-12-12', '/v1/rules/snap.allotment/explain?on=2026-12-12', `/v1/releases/${OLDER}/manifest`, '/v1/engine.d.ts', `/v1/releases/${NEWER}/engine.d.ts`,
           `/v1/releases/${NEWER}/jurisdiction-changes?since=${OLDER}`,
           `/v1/releases/${NEWER}/pack?roots=snap.allotment,federal.eitc.credit-amount&prefixes=medicaid.magi-income-standards.`, `/v1/releases/${NEWER}/pack?roots=snap.exp.issue-days&view=full`]) {
           const [a, b] = await Promise.all([fromPostgres, fromMemory].map(async (api) => (await api.answer(new Request(`https://rules.example${path}`))).text()));

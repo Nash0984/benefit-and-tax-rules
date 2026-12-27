@@ -734,21 +734,29 @@ test('http api: error-codes.md has a heading for every error code the services c
   for (const code of documented) assert.ok(sent.has(code), `${code} is sent by something`);
 });
 
-test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs_url on every GET route', () => {
+test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs_url on every GET route', async () => {
   for (const publishedReleases of [false, true]) {
     const spec = buildOpenApiDocument({ version: 'x', publishedReleases });
+    const second = buildOpenApiDocument({ version: 'x', publishedReleases });
     let reads = 0;
-    for (const [path, item] of Object.entries(spec.paths)) {
+    for (const [path, item] of Object.entries(second.paths)) {
       if (!item.get) continue;
       reads += 1;
-      assert.ok(item.get.parameters.some((p) => p.$ref === '#/components/parameters/IfNoneMatch'), `${path} takes If-None-Match`);
+      assert.equal(item.get.parameters.filter((p) => p.$ref === '#/components/parameters/IfNoneMatch').length, 1, `${path} takes If-None-Match once`);
       assert.ok(item.get.responses[200].headers.ETag, `${path} sends ETag`);
       assert.deepEqual(item.get.responses[304], { $ref: '#/components/responses/NotModified' }, `${path} can answer 304`);
     }
-    assert.equal(reads, publishedReleases ? 22 : 15);
+    assert.deepEqual(second, spec);
+    assert.equal(reads, publishedReleases ? 24 : 16);
     assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
     assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
   }
+  await withApi(async (base) => {
+    const res = await fetch(`${base}/v1/engine.d.ts`);
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('content-type') ?? '', /^text\/typescript/u);
+    assert.match(await res.text(), /export class RuleBook/u);
+  });
 });
 
 test('http api: watched rules reflect edits without restarting and invalidate old ETags', async () => {

@@ -549,6 +549,18 @@ test('http api worker: releases are listed newest first, and each release keeps 
   assert.equal((await read(`/v1/releases/${OLDER}`)).body.manifestSha256, built.manifestSha256);
   const engine = await get(`/v1/releases/${OLDER}/engine.js`);
   assert.equal(sha256(await engine.text()), built.engineSha256);
+  assert.equal(latest.engineTypesSha256, built.engineTypesSha256);
+  for (const path of ['/v1/engine.d.ts', `/v1/releases/${OLDER}/engine.d.ts`]) {
+    const res = await get(path);
+    assert.equal(res.status, 200, path);
+    assert.equal(res.headers.get('content-type'), 'text/typescript; charset=utf-8', path);
+    assert.equal(sha256(await res.text()), built.engineTypesSha256, path);
+  }
+  const legacyCommit = 'c'.repeat(40);
+  const withLegacy = createWorkerApi(publishedRulesInMemory([{ ...built, commit: legacyCommit, engineTypes: null, engineTypesSha256: null }, built]));
+  const legacyRes = await withLegacy.answer(new Request(`https://rules.example/v1/releases/${legacyCommit}/engine.d.ts`));
+  assert.equal(legacyRes.status, 404);
+  assert.equal((await legacyRes.json()).error.code, 'engine_types_unavailable');
   assert.equal((await get('/v1/programs')).headers.get('cache-control'), 'public, max-age=300');
 });
 
@@ -565,6 +577,8 @@ test('http api worker: the OpenAPI document lists exactly the routes the worker 
   const listed = Object.entries(document.paths).flatMap(([path, item]) => Object.keys(item).map((method) => `${method.toUpperCase()} ${path}`)).sort();
   assert.deepEqual([...api.routes].sort(), listed);
   assert.deepEqual((await read('/v1/openapi.json')).body, document);
+  const openapiAgain = (await read('/v1/openapi.json')).body;
+  assert.equal(openapiAgain.paths['/v1/releases'].get.parameters.filter((p) => p.$ref === '#/components/parameters/IfNoneMatch').length, 1);
 });
 
 test('published Worker documents and lists the unified compute and authoring routes it proxies to Railway', async () => {
@@ -589,7 +603,7 @@ test('http api worker: before any release is published every rule route answers 
   // The other routes answer without a current release: a list is empty, and a release or channel asked for by name is unknown.
   const without = new Map([
     ['/healthz', 200], ['/v1/releases', 200], ['/v1/channels', 200], ['/v1/channels/{channel}', 404], ['/v1/releases/{commit}', 404], ['/v1/releases/{commit}/manifest', 404],
-    ['/v1/releases/{commit}/engine.js', 404], ['/v1/releases/{commit}/pack', 404], ['/v1/releases/{commit}/changes', 404], ['/v1/releases/{commit}/jurisdiction-changes', 404],
+    ['/v1/releases/{commit}/engine.js', 404], ['/v1/releases/{commit}/engine.d.ts', 404], ['/v1/releases/{commit}/pack', 404], ['/v1/releases/{commit}/changes', 404], ['/v1/releases/{commit}/jurisdiction-changes', 404],
   ]);
   const values = { id: CONST, program: 'snap', jurisdiction: 'US', channel: 'production', commit: NEWER };
   let refused = 0;
