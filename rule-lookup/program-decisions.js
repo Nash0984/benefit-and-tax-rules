@@ -407,8 +407,11 @@ function buildRuleComposition({ book, jurisdiction, decisionIndex, ruleId, trace
       }
     }
   }
-  const ancestors = new Set(decisionIndex.jurisdictionAncestors.get(jurisdiction) ?? []);
-  const inAreaLocal = new Set(decisionIndex.inAreaLocalJurisdictions.get(jurisdiction) ?? []);
+  const ancestorOrder = decisionIndex.jurisdictionAncestors.get(jurisdiction) ?? [jurisdiction];
+  const ancestors = new Set(ancestorOrder);
+  const localOrder = decisionIndex.inAreaLocalJurisdictions.get(jurisdiction) ?? [];
+  const inAreaLocal = new Set(localOrder);
+  const jurisdictionOrder = new Map([...ancestorOrder, ...localOrder].map((id, index) => [id, index]));
   const components = [];
   for (const id of [...ids].sort(byCodeUnit)) {
     let rule;
@@ -439,6 +442,9 @@ function buildRuleComposition({ book, jurisdiction, decisionIndex, ruleId, trace
       ...(rule.authority ? { authority: rule.authority } : {}),
     });
   }
+  components.sort((a, b) => (jurisdictionOrder.get(a.sourceJurisdiction) ?? Number.MAX_SAFE_INTEGER)
+    - (jurisdictionOrder.get(b.sourceJurisdiction) ?? Number.MAX_SAFE_INTEGER)
+    || byCodeUnit(a.ruleId, b.ruleId));
   return {
     method: 'explicit_rule_references',
     requestedJurisdiction: jurisdiction,
@@ -552,7 +558,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     result: null,
     requiredFacts: [],
     trace: [],
-    ruleComposition: { method: 'explicit_rule_references', requestedJurisdiction: jurisdiction, status: 'not_evaluated', components: [] },
+    ruleComposition: { method: 'explicit_rule_references', requestedJurisdiction: description.jurisdiction, status: 'not_evaluated', components: [] },
     legalSources: [],
     ...(derived ? { derivedUnits: derived.units, unitTrace: derived.trace } : {}),
     notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
@@ -625,7 +631,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
   }
 
   const ruleComposition = buildRuleComposition({
-    book, jurisdiction, decisionIndex, ruleId, trace, memberEvaluation, on: evaluatedOn,
+    book, jurisdiction: description.jurisdiction, decisionIndex, ruleId, trace, memberEvaluation, on: evaluatedOn,
   });
   return {
     ...description,
@@ -648,7 +654,19 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
 }
 
 /** Shared summary shape for a program decision inside a multi-program roster evaluation response. */
-function summarizeRosterDecision(res) {
+export function summarizeRosterDecision(res) {
+  const compositionByJurisdiction = new Map();
+  for (const component of res.ruleComposition?.components ?? []) {
+    const entry = compositionByJurisdiction.get(component.sourceJurisdiction) ?? {
+      sourceJurisdiction: component.sourceJurisdiction,
+      relationship: component.relationship,
+      ruleCount: 0,
+      appliedRuleCount: 0,
+    };
+    entry.ruleCount += 1;
+    if (component.status === 'applied') entry.appliedRuleCount += 1;
+    compositionByJurisdiction.set(component.sourceJurisdiction, entry);
+  }
   return {
     program: res.program,
     jurisdiction: res.jurisdiction,
@@ -663,7 +681,12 @@ function summarizeRosterDecision(res) {
     ...(res.memberEvaluations ? { memberEvaluations: res.memberEvaluations } : {}),
     result: res.result,
     requiredFacts: res.requiredFacts,
-    ruleComposition: res.ruleComposition,
+    ruleComposition: {
+      method: res.ruleComposition?.method ?? 'explicit_rule_references',
+      requestedJurisdiction: res.ruleComposition?.requestedJurisdiction ?? res.jurisdiction,
+      status: res.ruleComposition?.status ?? 'not_evaluated',
+      byJurisdiction: [...compositionByJurisdiction.values()],
+    },
     legalSources: res.legalSources,
   };
 }

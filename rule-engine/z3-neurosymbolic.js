@@ -1221,10 +1221,18 @@ function axiomCitations(version) {
   }));
 }
 
+function stableRuleData(value) {
+  if (Array.isArray(value)) return value.map(stableRuleData);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort((a, b) => a.localeCompare(b))
+      .map((key) => [key, stableRuleData(value[key])]));
+  }
+  return value;
+}
+
 /**
- * Selects active boolean eligibility axioms (TBox) for a (program, jurisdiction) pair on a given date.
- * Applies .v2 deduplication, state-over-federal floor precedence by fact signature, and vocabulary
- * filtering against supplied ABox facts while transparently reporting unverified axioms.
+ * Select active boolean eligibility axioms by the pinned jurisdiction graph.
+ * In-scope records with identical fact inputs but different logic require declared composition.
  */
 export function selectProgramAxioms(book, {
   program,
@@ -1275,11 +1283,7 @@ export function selectProgramAxioms(book, {
     allRecords.push({ record, version });
   }
 
-  let candidates = allRecords;
-  if (ruleIds === null) {
-    const activeIds = new Set(allRecords.map((x) => x.record.id));
-    candidates = allRecords.filter(({ record }) => !activeIds.has(`${record.id}.v2`));
-  }
+  const candidates = allRecords;
 
   const candidatesById = new Map(candidates.map(({ record, version }) => [record.id, { record, version }]));
   const replacedBy = new Map();
@@ -1301,17 +1305,26 @@ export function selectProgramAxioms(book, {
     .sort((a, b) => sourceJurisdictionOrder.get(a.record.jurisdiction) - sourceJurisdictionOrder.get(b.record.jurisdiction)
       || a.record.id.localeCompare(b.record.id));
   const compositionConflicts = [];
-  const factSignatures = ordered.map(({ record }) => ({
+  const factSignatures = ordered.map(({ record, version }) => ({
     record,
-    facts: [...new Set((record.inputs ?? []).map(({ fact }) => fact).filter((fact) => typeof fact === 'string'))].sort((a, b) => a.localeCompare(b)),
+    facts: [...new Set((version.inputs ?? record.inputs ?? []).map(({ fact }) => fact).filter((fact) => typeof fact === 'string'))].sort((a, b) => a.localeCompare(b)),
+    semantics: JSON.stringify(stableRuleData({
+      inputs: version.inputs ?? record.inputs ?? [],
+      kind: record.kind,
+      unit: record.unit,
+      period: record.period,
+      logic: version.logic ?? null,
+      value: version.value ?? null,
+      lookup: version.lookup ?? null,
+    })),
   })).filter(({ facts }) => facts.length > 0);
   for (let left = 0; left < factSignatures.length; left += 1) {
     for (let right = left + 1; right < factSignatures.length; right += 1) {
       const a = factSignatures[left];
       const b = factSignatures[right];
-      if (a.record.jurisdiction === b.record.jurisdiction
-        || a.facts.length !== b.facts.length
-        || a.facts.some((fact, index) => fact !== b.facts[index])) continue;
+      if (a.facts.length !== b.facts.length
+        || a.facts.some((fact, index) => fact !== b.facts[index])
+        || a.semantics === b.semantics) continue;
       compositionConflicts.push({
         ruleIds: [a.record.id, b.record.id].sort((x, y) => x.localeCompare(y)),
         jurisdictions: [a.record.jurisdiction, b.record.jurisdiction],
@@ -1376,7 +1389,7 @@ export function compileProgramToSmtLib(book, {
   if (selected.compositionConflicts.length > 0) {
     return {
       status: 'unresolved',
-      reasonCode: 'JURISDICTION_COMPOSITION_UNDECLARED',
+      reasonCode: 'RULE_COMPOSITION_UNDECLARED',
       program,
       jurisdiction,
       day,

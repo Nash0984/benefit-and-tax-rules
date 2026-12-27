@@ -59,3 +59,9 @@ test('a rule that replaces another without naming its authority type fails', { s
   assert.equal(status, 1);
   assert.ok(report.problems.some((p) => p.includes('must name its authority type')), report.problems.join('\n'));
 });
+
+test('a rule jurisdiction must exist in the release hierarchy', { skip: !hasZ3 }, () => {
+  const { status, report } = checkRules([rule('tmp.unknown', 'Unknown', [version('2020-01-01', null)])]);
+  assert.equal(status, 1);
+  assert.ok(report.problems.some((p) => p.includes("jurisdiction 'Unknown' is missing from the supplied hierarchy")), report.problems.join('\n'));
+});

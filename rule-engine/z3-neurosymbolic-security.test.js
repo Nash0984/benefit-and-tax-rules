@@ -278,7 +278,7 @@ test('selectProgramAxioms: multiple out-of-scope rules are all rejected', () => 
 });
 
 test('jurisdiction selection follows the pinned graph through local, state, and federal levels', () => {
-  const template = book.rule('fr-us-snap-gross-income');
+  const template = book.rule('fr-fed-snap-gross-income');
   const makeRecord = (id, jurisdiction, replaces) => ({
     ...structuredClone(template),
     id,
@@ -317,4 +317,18 @@ test('jurisdiction selection follows the pinned graph through local, state, and 
     includeFederalFloor: false,
   });
   assert.deepEqual([...noFederalFloor.applicable, ...noFederalFloor.unverified].map(({ ruleId }) => ruleId), ['fr-cook-example']);
+});
+
+test('selection does not treat a version-like id suffix as precedence', () => {
+  const result = selectProgramAxioms(book, {
+    program: 'snap',
+    jurisdiction: 'PA',
+    day,
+    facts: {},
+  });
+  const selectedIds = new Set([...result.applicable, ...result.unverified].map(({ ruleId }) => ruleId));
+  assert.equal(selectedIds.has('fr-pa-snap-gross-income-160fpl'), true);
+  assert.equal(selectedIds.has('fr-pa-snap-gross-income-160fpl.v2'), true);
+  assert.ok(result.compositionConflicts.some(({ ruleIds }) => ruleIds.includes('fr-fed-snap-gross-income')
+    && ruleIds.includes('fr-pa-snap-gross-income-160fpl.v2')));
 });

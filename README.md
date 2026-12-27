@@ -203,7 +203,7 @@ Test suites are separated by runtime dependency and fail loudly instead of silen
    - `rule-checks/check-worked-examples.py` and `rule-checks/check-worked-examples.mjs`: every worked example through a Python copy of the engine and through the engine apps copy, so the two must agree.
    - `catalogs/generate-catalogs.py --check`: the catalogs match the rule files. Without `--check` the command writes them.
    - `rule-checks/check-rule-coverage.js`: the number of active versions with no worked example or no source link, of quotes with no hash, and of yes/no rules whose examples all expect one answer may only fall. A new version therefore needs an example dated inside its period, a link, and a hash for each quote. When a number fell, save it with `--write`; `--list <name>` shows what a number is made of.
-   - `rule-checks/check-quotes-and-solver.py rules`: quotes, references, gaps, federal limits, and the Z3 proofs.
+   - `rule-checks/check-quotes-and-solver.py rules --jurisdiction-hierarchy catalogs/jurisdiction-hierarchy.json`: quotes, references, gaps, federal limits, jurisdiction ancestry, and the Z3 proofs.
 
    GitHub Actions (`.github/workflows/checks.yml`) runs the same checks, the unit and database tests and the browser tests on every pull request and on every push to `main`. "Rule checks and unit tests" is green only when all of them ran and passed. Cloudflare Workers Builds runs the rule checks and unit tests again before a release.
 4. Run `npm run readme-counts -- --write` if the rule or version counts changed. The two README sentences that quote the counts sit between `<!-- counts:... -->` markers and are written from the rule files and catalogs; the unit tests fail when they drift.

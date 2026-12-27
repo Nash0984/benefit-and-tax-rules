@@ -168,14 +168,14 @@ export function buildOpenApiDocument({
       ...(runtimeZ3 ? {
         '/v1/decisions/{program}/{jurisdiction}/verify': {
           post: {
-            tags: ['Decisions'], summary: 'Jointly verify all applicable program eligibility axioms with Z3 (TBox + ABox)', operationId: 'verifyProgramDecision',
-            description: 'Loads all active boolean eligibility axioms for the requested program and jurisdiction (with optional federal-floor layering), filters to axioms whose facts are provided, and solves them jointly in Z3. Returns joint SAT/UNSAT eligibility, exact unsat-core violated axioms with statutory citations, unverified axioms with missing facts, and joint counterfactuals.',
+            tags: ['Decisions'], summary: 'Check an explicitly scoped set of program rules with Z3', operationId: 'verifyProgramDecision',
+            description: 'Selects active boolean rules using the release-pinned jurisdiction graph. Explicit ruleIds only narrow selection. If automatically selected rules share the same inputs but use different logic, the endpoint returns unresolved instead of inferring precedence. A caller-selected ruleIds set checks only those axioms; it does not establish complete program coverage. Returns selected axioms, missing facts, and solver results when unambiguous.',
             parameters: [
               { name: 'program', in: 'path', required: true, schema: { type: 'string' } },
               { name: 'jurisdiction', in: 'path', required: true, schema: { type: 'string' } },
             ],
             requestBody: { required: false, content: { 'application/json': { schema: { type: 'object', properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, ruleIds: { type: 'array', items: { type: 'string' } }, includeFederalFloor: { type: 'boolean' }, scope: { type: 'string', enum: ['all', 'formal'] }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } } } } } },
-            responses: { 200: json({ type: 'object' }, 'Joint TBox + ABox Z3 eligibility result.'), ...errors(400, 404, 413, 415) },
+            responses: { 200: json({ type: 'object' }, 'Joint Z3 result or an unresolved composition report.'), ...errors(400, 404, 413, 415) },
           },
         },
         '/v1/rules/{id}/verify': {
@@ -423,7 +423,6 @@ export function buildOpenApiDocument({
                       value: { type: ['boolean', 'null'] },
                       requiredFacts: { type: 'array', items: { type: 'string' } },
                       trace: { type: 'array', items: { type: 'object' } },
-                      ruleComposition: { type: 'object' },
                       legalSources: { type: 'array', items: { type: 'object' } },
                     },
                   },

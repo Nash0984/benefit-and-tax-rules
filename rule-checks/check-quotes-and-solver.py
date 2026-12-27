@@ -2,7 +2,7 @@
 """Publish-time validation and native Z3 contradiction checker for rule-record/1 files.
 
 Run against a directory of rule-record/1 JSON files:
-    .pythonlibs/bin/python rule-checks/check-quotes-and-solver.py <rules_dir> [--schema <schema.json>] [--json]
+    .pythonlibs/bin/python rule-checks/check-quotes-and-solver.py <rules_dir> [--schema <schema.json>] [--jurisdiction-hierarchy <map.json>] [--json]
 
 Checks:
 1. Optional JSON Schema 2020-12 validation when --schema is provided.
@@ -678,6 +678,8 @@ def check_directory(
     bounds_checked = 0
 
     for rel, record in records:
+        if jurisdiction_ancestors is not None and record.get("jurisdiction") not in jurisdiction_ancestors:
+            problems.append(f"{rel}: jurisdiction {record.get('jurisdiction')!r} is missing from the supplied hierarchy")
         active_windows: list[tuple[str, str | None]] = []
         for idx, version in enumerate(record.get("versions") or []):
             # Quote SHA-256 verification
