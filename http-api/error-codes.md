@@ -108,6 +108,9 @@ Status 503. The Cloudflare Worker does not have `COMPUTE_BACKEND_ORIGIN` configu
 ## empty_release_channel
 Status 404. The named release channel does not currently point to a published release.
 
+## engine_types_unavailable
+Status 404. The requested historical release was published before `engine.d.ts` TypeScript declarations were stored (published releases only).
+
 ## insufficient_approval_level
 Status 403. The staff member's designated role level is below the authority level required for this review or approval step.
 

@@ -2,7 +2,7 @@
 // answer allows GET and OPTIONS only, so a page cannot send household facts to this service across origins.
 import { createServer } from 'node:http';
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { isIP } from 'node:net';
 import { extname, join } from 'node:path';
 import { RateLimiterMemory, RateLimiterRes } from 'rate-limiter-flexible';
@@ -123,7 +123,7 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, authoring, requireAuthoringActor, engine, openApi, pages, z3Available) {
+function routeTable(service, authoring, requireAuthoringActor, engine, openApi, pages, z3Available, engineTypes) {
   return [
     { method: 'GET', path: '/healthz', run: () => {
       const rel = service.release();
@@ -283,6 +283,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
       return authoring.getAuditLog();
     } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
+    { method: 'GET', path: '/v1/engine.d.ts', run: () => ({ asset: engineTypes, type: 'text/typescript; charset=utf-8' }) },
     // Not part of the API description: the dashboard and its static files.
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
   ].map((route) => ({
@@ -326,6 +327,10 @@ export function createApi(service, {
   });
   const z3Available = isZ3RuntimeAvailable();
   const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
+  const dtsPath = existsSync(join(root, 'rule-engine', 'rule-book.d.ts'))
+    ? join(root, 'rule-engine', 'rule-book.d.ts')
+    : join(ROOT, 'rule-engine', 'rule-book.d.ts');
+  const engineTypes = readFileSync(dtsPath, 'utf8');
   const version = service.release().version;
   const authoring = createAuthoringService({
     ruleService: service,
@@ -360,6 +365,7 @@ export function createApi(service, {
     }),
     pages,
     z3Available,
+    engineTypes,
   );
   const routes = apiMode === 'compute-only' ? allRoutes.filter((route) => isComputeOnlyRoute(route.path)) : allRoutes;
   const emitLog = typeof log === 'function' ? log : null;

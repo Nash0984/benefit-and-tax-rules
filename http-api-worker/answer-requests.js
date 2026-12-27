@@ -101,6 +101,11 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     return new RuleBook(rules);
   };
   const versionOrNull = (rules, id, d) => { try { return rules.versionOn(id, d); } catch (error) { if (error instanceof RuleError) return null; throw error; } };
+  const engineTypesAnswer = async (r, cache) => {
+    const dts = await store.engineTypes?.(r.commit) ?? null;
+    if (dts === null) throw new ServiceError(404, 'engine_types_unavailable', 'This release was published before TypeScript declarations were included.');
+    return text(dts, 'text/typescript; charset=utf-8', { cache, release: r });
+  };
 
   const pack = async (release, params, cache) => {
     const roots = listParam(params, 'roots', RULE_ID, MAX_ROOTS);
@@ -112,7 +117,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     const found = new Set(rules.map((r) => r.id));
     const missing = roots.filter((id) => !found.has(id));
     if (missing.length) throw new ServiceError(404, 'unknown_rule', `This release has no rule ${missing.slice(0, 5).join(', ')}.`);
-    const head = JSON.stringify({ commit: release.commit, version: release.version, manifestSha256: release.manifestSha256, engineSha256: release.engineSha256 });
+    const head = JSON.stringify({ commit: release.commit, version: release.version, manifestSha256: release.manifestSha256, engineSha256: release.engineSha256, engineTypesSha256: release.engineTypesSha256 ?? null });
     // The rule texts are sent as stored, so each one's SHA-256 can be checked against the manifest.
     const body = `{"release":${head},"view":"${view}","roots":${JSON.stringify(roots)},"prefixes":${JSON.stringify(prefixes)},"rules":[${rules.map((r) => `{"id":${JSON.stringify(r.id)},"sha256":"${r.sha256}","record":${r.text}}`).join(',')}]}\n`;
     return { status: 200, body, type: 'application/json; charset=utf-8', cache, release };
@@ -468,6 +473,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       }
     } },
     { method: 'GET', path: '/v1/engine.js', run: async (m, q) => { const r = await latest(q); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: LATEST, release: r }); } },
+    { method: 'GET', path: '/v1/engine.d.ts', run: async (m, q) => engineTypesAnswer(await latest(q), LATEST) },
     { method: 'GET', path: '/v1/releases', run: async () => { const list = await store.listReleases(100); return json(list, { release: list[0], cache: 'no-store' }); } },
     { method: 'GET', path: '/v1/releases/latest', run: async (m, q) => { const r = await latest(q); return json(r, { release: r, cache: 'no-store' }); } },
     { method: 'GET', path: '/v1/channels', run: async () => json(await store.listChannels(), { cache: 'no-store' }) },
@@ -479,6 +485,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/releases/{commit}', run: async (m) => { const r = await named(m[1]); return json(r, { release: r, cache: FOREVER }); } },
     { method: 'GET', path: '/v1/releases/{commit}/manifest', run: async (m) => { const r = await named(m[1]); return text(await store.manifest(r.commit), 'text/plain; charset=utf-8', { cache: FOREVER, release: r }); } },
     { method: 'GET', path: '/v1/releases/{commit}/engine.js', run: async (m) => { const r = await named(m[1]); return text(await store.engine(r.commit), 'text/javascript; charset=utf-8', { cache: FOREVER, release: r }); } },
+    { method: 'GET', path: '/v1/releases/{commit}/engine.d.ts', run: async (m) => engineTypesAnswer(await named(m[1]), FOREVER) },
     { method: 'GET', path: '/v1/releases/{commit}/pack', run: async (m, q) => pack(await named(m[1]), q, FOREVER) },
     { method: 'GET', path: '/v1/releases/{commit}/changes', run: async (m, q) => changes(await named(m[1]), q, FOREVER) },
     { method: 'GET', path: '/v1/releases/{commit}/jurisdiction-changes', run: async (m, q) => jurisdictionChanges(await named(m[1]), q, FOREVER) },

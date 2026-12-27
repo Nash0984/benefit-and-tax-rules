@@ -9,10 +9,11 @@ const CATALOG_KEYS = new Set([
   'jurisdictionHierarchy',
   'jurisdictionSource',
 ]);
-const RELEASE_COLUMNS = `commit, version, repository, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count`;
-const RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE = `${RELEASE_COLUMNS}, catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source`;
+const BASE_RELEASE_COLUMNS = 'commit, version, repository, published_at, manifest_sha256, engine_sha256, rule_count, version_count, program_count, jurisdiction_count, fact_count';
+const releaseCols = (withTypes, prefix = '') => `${BASE_RELEASE_COLUMNS}${withTypes ? ', engine_types_sha256' : ''}`
+  .split(', ').map((c) => `${prefix}${c}`).join(', ');
 const release = (row) => row && ({
-  commit: row.commit, version: row.version, repository: row.repository, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256,
+  commit: row.commit, version: row.version, repository: row.repository, publishedAt: new Date(row.published_at).toISOString(), manifestSha256: row.manifest_sha256, engineSha256: row.engine_sha256, engineTypesSha256: row.engine_types_sha256 ?? null,
   jurisdictionSource: row.jurisdiction_source,
   rules: row.rule_count, versions: row.version_count, programs: row.program_count, jurisdictions: row.jurisdiction_count, facts: row.fact_count,
 });
@@ -20,10 +21,20 @@ const channelRelease = (row) => row && ({ channel: row.channel, updatedAt: new D
 
 export function publishedRulesInPostgres(query) {
   const one = async (text, params) => (await query(text, params))[0];
+  let hasTypes = true;
+  const withTypesFallback = async (run) => {
+    try { return await run(hasTypes); } catch (error) {
+      if (hasTypes && (error?.code === '42703' || /engine_types/u.test(error?.message ?? ''))) {
+        hasTypes = false;
+        return run(false);
+      }
+      throw error;
+    }
+  };
   return {
     async latestRelease(channel = 'production') {
-      return release(await one(
-        `SELECT ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
+      return withTypesFallback(async (withTypes) => release(await one(
+        `SELECT ${releaseCols(withTypes, 'r.')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.releases r
          WHERE r.commit = coalesce(
            (SELECT c.release_commit FROM published.release_channels c WHERE c.channel = $1),
@@ -33,26 +44,36 @@ export function publishedRulesInPostgres(query) {
          )
          LIMIT 1`,
         [channel],
-      ));
+      )));
     },
     async channelRelease(channel) {
-      return channelRelease(await one(
-        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
+      return withTypesFallback(async (withTypes) => channelRelease(await one(
+        `SELECT c.channel, c.updated_at, ${releaseCols(withTypes, 'r.')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit
          WHERE c.channel = $1`,
         [channel],
-      ));
+      )));
     },
     async listChannels() {
-      return (await query(
-        `SELECT c.channel, c.updated_at, ${RELEASE_COLUMNS.split(', ').map((column) => `r.${column}`).join(', ')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
+      return withTypesFallback(async (withTypes) => (await query(
+        `SELECT c.channel, c.updated_at, ${releaseCols(withTypes, 'r.')}, r.catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source
          FROM published.release_channels c JOIN published.releases r ON r.commit = c.release_commit
          ORDER BY c.channel`,
         [],
-      )).map(channelRelease);
+      )).map(channelRelease));
     },
-    async release(commit) { return release(await one(`SELECT ${RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE} FROM published.releases WHERE commit = $1`, [commit])); },
-    async listReleases(limit) { return (await query(`SELECT ${RELEASE_COLUMNS_WITH_JURISDICTION_SOURCE} FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`, [limit])).map(release); },
+    async release(commit) {
+      return withTypesFallback(async (withTypes) => release(await one(
+        `SELECT ${releaseCols(withTypes)}, catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source FROM published.releases WHERE commit = $1`,
+        [commit],
+      )));
+    },
+    async listReleases(limit) {
+      return withTypesFallback(async (withTypes) => (await query(
+        `SELECT ${releaseCols(withTypes)}, catalogs::jsonb -> 'jurisdictionSource' AS jurisdiction_source FROM published.releases ORDER BY published_at DESC, commit LIMIT $1`,
+        [limit],
+      )).map(release));
+    },
     async catalogs(commit, keys = null) {
       if (!Array.isArray(keys) || keys.length === 0) {
         return JSON.parse((await one('SELECT catalogs FROM published.releases WHERE commit = $1', [commit])).catalogs);
@@ -72,6 +93,9 @@ export function publishedRulesInPostgres(query) {
       return typeof row.section === 'string' ? JSON.parse(row.section) : row.section;
     },
     async engine(commit) { return (await one('SELECT engine FROM published.releases WHERE commit = $1', [commit])).engine; },
+    async engineTypes(commit) {
+      return withTypesFallback(async (withTypes) => (withTypes ? (await one('SELECT engine_types FROM published.releases WHERE commit = $1', [commit]))?.engine_types ?? null : null));
+    },
     async rule(commit, id) {
       const row = await one(
         `SELECT rr.rule_id AS id, rr.path, rec.sha256, rec.record AS text

@@ -64,7 +64,7 @@
     {
       "id": "AS",
       "geoLevel": "state",
-      "ruleCount": 15,
+      "ruleCount": 16,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
@@ -286,7 +286,7 @@
     {
       "id": "GU",
       "geoLevel": "state",
-      "ruleCount": 29,
+      "ruleCount": 30,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
@@ -602,7 +602,7 @@
     {
       "id": "MP",
       "geoLevel": "state",
-      "ruleCount": 17,
+      "ruleCount": 18,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",
@@ -960,7 +960,7 @@
     {
       "id": "PR",
       "geoLevel": "state",
-      "ruleCount": 33,
+      "ruleCount": 34,
       "programs": [
         "child-care-assistance-ccdf",
         "earned-income-tax-credit",
@@ -1075,7 +1075,7 @@
     {
       "id": "US",
       "geoLevel": "federal",
-      "ruleCount": 2651,
+      "ruleCount": 2652,
       "programs": [
         "aca-marketplace",
         "aca-premium-tax-credit",
@@ -1214,7 +1214,7 @@
     {
       "id": "VI",
       "geoLevel": "state",
-      "ruleCount": 24,
+      "ruleCount": 25,
       "programs": [
         "child-care-assistance-ccdf",
         "foster-care-and-adoption-assistance-iv-e",

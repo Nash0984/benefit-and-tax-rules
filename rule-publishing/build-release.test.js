@@ -11,6 +11,8 @@ const release = buildRelease({ commit: 'f'.repeat(40) });
 test('build release: every rule is listed once in the manifest with hashes anyone can recompute', () => {
   assert.equal(release.rules.length, loadRuleService().release().rules);
   assert.equal(sha256(release.manifest), release.manifestSha256);
+  assert.equal(sha256(release.engineTypes), release.engineTypesSha256);
+  assert.match(release.engineTypes, /export class RuleBook/u);
   const lines = release.manifest.trim().split('\n');
   assert.equal(lines.length, release.rules.length);
   const byId = new Map(release.rules.map((r) => [r.id, r]));
@@ -70,7 +72,7 @@ test('build release: reads follows ref, table, addl and schedule at any depth', 
 function buildAfter(path, spoil) {
   const root = mkdtempSync(join(tmpdir(), 'build-release-'));
   try {
-    for (const part of ['package.json', 'catalogs', 'rule-engine/rule-book.js', RULE]) cpSync(join(ROOT, part), join(root, part), { recursive: true });
+    for (const part of ['package.json', 'catalogs', 'rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts', RULE]) cpSync(join(ROOT, part), join(root, part), { recursive: true });
     const value = JSON.parse(readFileSync(join(root, path), 'utf8'));
     spoil(value);
     writeFileSync(join(root, path), JSON.stringify(value));

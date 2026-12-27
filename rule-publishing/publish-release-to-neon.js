@@ -111,6 +111,15 @@ async function seedLegacyProduction(client) {
   return true;
 }
 
+async function hasEngineTypesColumn(client) {
+  return (await client.query(
+    `SELECT EXISTS (
+       SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'published' AND table_name = 'releases' AND column_name = 'engine_types'
+     ) AS present`,
+  )).rows[0].present;
+}
+
 /**
  * Inserts `release` and advances one named channel in the same transaction. A channel that already holds a newer
  * release stays there; `channelCommit` in the result is the commit the channel holds afterward.
@@ -146,10 +155,13 @@ export async function publishRelease(client, release, { channel = 'staging', ord
         );
       }
       const c = release.counts;
+      const includeTypes = await hasEngineTypesColumn(client);
+      const values = [release.commit, release.version, release.manifestSha256, release.manifest, c.rules, c.versions, c.programs, c.jurisdictions, c.facts, release.catalogs, release.engine, release.engineSha256, release.repository];
+      if (includeTypes) values.push(release.engineTypes ?? null, release.engineTypesSha256 ?? null);
       await client.query(
-        `INSERT INTO published.releases (commit, version, repository, manifest_sha256, manifest, rule_count, version_count, program_count, jurisdiction_count, fact_count, catalogs, engine, engine_sha256)
-         VALUES ($1, $2, $13, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)`,
-        [release.commit, release.version, release.manifestSha256, release.manifest, c.rules, c.versions, c.programs, c.jurisdictions, c.facts, release.catalogs, release.engine, release.engineSha256, release.repository],
+        `INSERT INTO published.releases (commit, version, repository, manifest_sha256, manifest, rule_count, version_count, program_count, jurisdiction_count, fact_count, catalogs, engine, engine_sha256${includeTypes ? ', engine_types, engine_types_sha256' : ''})
+         VALUES ($1, $2, $13, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12${includeTypes ? ', $14, $15' : ''})`,
+        values,
       );
       for (let i = 0; i < release.rules.length; i += CHUNK) {
         const rows = release.rules.slice(i, i + CHUNK);
@@ -209,11 +221,14 @@ export async function promoteRelease(client, { commit, manifestSha256 }, { order
  * sent back: it is over a megabyte, and Neon limits the data sent out each month. Throws on the first difference.
  */
 export async function checkPublishedRelease(client, release) {
+  const includeTypes = await hasEngineTypesColumn(client);
   const { rows: [stored] } = await client.query(
     `SELECT manifest_sha256, engine_sha256, rule_count,
             encode(sha256(convert_to(manifest, 'UTF8')), 'hex') AS manifest_hash,
             encode(sha256(convert_to(catalogs, 'UTF8')), 'hex') AS catalogs_hash,
-            encode(sha256(convert_to(engine, 'UTF8')), 'hex') AS engine_hash
+            encode(sha256(convert_to(engine, 'UTF8')), 'hex') AS engine_hash${includeTypes ? `,
+            engine_types_sha256,
+            CASE WHEN engine_types IS NULL THEN NULL ELSE encode(sha256(convert_to(engine_types, 'UTF8')), 'hex') END AS engine_types_hash` : ''}
      FROM published.releases WHERE commit = $1`,
     [release.commit],
   );
@@ -221,6 +236,9 @@ export async function checkPublishedRelease(client, release) {
   if (stored.manifest_sha256 !== release.manifestSha256 || stored.manifest_hash !== release.manifestSha256) throw new Error(`Release ${release.commit}: the stored manifest does not match.`);
   if (stored.catalogs_hash !== sha256(release.catalogs)) throw new Error(`Release ${release.commit}: the stored catalogs do not match.`);
   if (stored.engine_sha256 !== release.engineSha256 || stored.engine_hash !== release.engineSha256) throw new Error(`Release ${release.commit}: the stored engine does not match.`);
+  if (includeTypes && stored.engine_types_sha256 !== null && (stored.engine_types_sha256 !== release.engineTypesSha256 || stored.engine_types_hash !== release.engineTypesSha256)) {
+    throw new Error(`Release ${release.commit}: the stored engine declarations do not match.`);
+  }
   const { rows: [check] } = await client.query(
     `SELECT count(*)::int AS rules,
             count(*) FILTER (WHERE encode(sha256(convert_to(rec.record, 'UTF8')), 'hex') <> rec.sha256
