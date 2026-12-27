@@ -55,6 +55,7 @@ export function toolDefinitions(service) {
       const { limit, offset } = page(a.limit ?? 100, a.offset ?? 0);
       return { total: all.length, limit, offset, decisions: all.slice(offset, offset + limit) };
     }],
+    ['summarize_program_decision_coverage', 'Counts assessed and unresolved program-jurisdiction pairs by applicability and rule coverage. Unresolved applicability is not inferred from rule-material holdings.', {}, () => service.summarizeProgramDecisionCoverage()],
     ['get_program_decision', 'The applicability and coverage assessment plus rule IDs from this jurisdiction and its ancestors; state lookups also include in-area local records, labeled separately. Rule IDs link to get_rule; source material does not by itself establish complete program coverage.', {
       program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'),
     }, (a) => service.getProgramDecision(a), ['program', 'jurisdiction']],

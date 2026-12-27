@@ -85,6 +85,9 @@ test('program decisions: every catalog pair separates unknown applicability from
   assert.ok(decisions.filter((entry) => entry.coverage === 'not_assessed').every((entry) => (
     entry.applicability === 'unknown' && entry.lifecycle === null && entry.ruleId === null
   )));
+  assert.ok(decisions.every((entry) => typeof entry.assessmentReason === 'string' && entry.assessmentReason.length > 0),
+    'every pair explains its assessed or unresolved status');
+  assert.match(decisions.find((entry) => entry.applicability === 'unknown').assessmentReason, /no pair-specific primary-source applicability finding/u);
   const listedMaterial = decisions.find((entry) => entry.program === 'aca-premium-tax-credit' && entry.jurisdiction === 'CA');
   assert.equal(listedMaterial.applicability, 'unknown', 'material references do not invent an applicability assessment');
   assert.ok(listedMaterial.ruleMaterials.totalRuleCount > 0, 'catalog rows expose inherited rule-material counts');
@@ -140,6 +143,20 @@ test('program decisions: every catalog pair separates unknown applicability from
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).ruleId, 'fr-ca-snap-calfresh-financial-abawd-eligibility');
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'nyc' }).jurisdiction, 'NYC');
   assert.throws(() => service.getProgramDecision({ program: 'snap', jurisdiction: 'Atlantis' }), { status: 404, code: 'unknown_jurisdiction' });
+});
+
+test('program decisions: coverage summary accounts for every pair and keeps unassessed pairs visible', () => {
+  const summary = service.summarizeProgramDecisionCoverage();
+  assert.equal(summary.totalPairs, service.listPrograms().length * service.listJurisdictions().length);
+  assert.equal(summary.assessedPairs, summary.byApplicability.applicable + summary.byApplicability.not_applicable);
+  assert.equal(summary.byApplicability.unknown, summary.byCoverage.not_assessed);
+  assert.equal(summary.byApplicability.applicable, 52);
+  assert.equal(summary.byApplicability.not_applicable, 0);
+  assert.equal(summary.byApplicability.unknown, 6109);
+  assert.equal(summary.byCoverage.partial, 52);
+  assert.equal(summary.byCoverage.complete_for_scope, 0);
+  assert.equal(summary.byProgram.length, service.listPrograms().length);
+  assert.equal(summary.byJurisdiction.length, service.listJurisdictions().length);
 });
 
 test('Medicaid state screens keep group, income, and exemption facts unresolved until provided', () => {

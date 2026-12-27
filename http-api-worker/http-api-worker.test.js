@@ -238,6 +238,7 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.equal(checkedBody.verification.enginesAgree, null);
   const decisionCatalog = (await read('/v1/decisions')).body;
   assert.deepEqual(decisionCatalog, service.listProgramDecisions());
+  assert.deepEqual((await read('/v1/decisions/coverage')).body, service.summarizeProgramDecisionCoverage());
   const listedFederalRules = decisionCatalog.find((entry) => entry.program === 'aca-premium-tax-credit' && entry.jurisdiction === 'CA');
   assert.equal(listedFederalRules.applicability, 'unknown');
   assert.ok(listedFederalRules.ruleMaterials.totalRuleCount > 0);

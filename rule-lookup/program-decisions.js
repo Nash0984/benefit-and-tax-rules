@@ -3,7 +3,7 @@ import { indexJurisdictionScope } from '../rule-engine/jurisdiction-scope.js';
 import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
-const UNSUPPORTED_LIMITATION = 'No program decision rule is registered; applicability has not been assessed.';
+const UNSUPPORTED_LIMITATION = 'No program decision rule is registered; primary-source applicability has not been assessed.';
 const APPLICABILITY_STATES = new Set(['unknown', 'applicable', 'not_applicable']);
 const COVERAGE_STATES = new Set(['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
 const LIFECYCLE_STATES = new Set(['draft', 'active', 'retired']);
@@ -112,6 +112,42 @@ function indexDecisionJurisdictionScope(jurisdictions, hierarchy) {
   return { ancestors: graph.ancestors, inAreaLocalJurisdictions };
 }
 
+/** Link a decision root to the active rule citations and worked examples that back it. */
+export function enrichProgramDecisionEvidence(decisionRules, rules) {
+  if (!(rules instanceof Map)) return decisionRules;
+  return {
+    ...decisionRules,
+    decisions: decisionRules.decisions.map((decision) => {
+      if (!decision.ruleId || decision.validationEvidence?.length) return decision;
+      const rule = rules.get(decision.ruleId);
+      if (!rule) return decision;
+      const evidence = [];
+      const seenAuthorities = new Set();
+      for (const version of rule.versions ?? []) {
+        if (version.status !== 'active') continue;
+        for (const source of version.legal_basis ?? []) {
+          const key = `${source.citation}\u0000${source.url ?? ''}`;
+          if (seenAuthorities.has(key)) continue;
+          seenAuthorities.add(key);
+          evidence.push({
+            kind: 'authority',
+            reference: source.citation,
+            description: `${rule.id}, active version from ${version.effective.from}${source.url ? `, ${source.url}` : ''}`,
+          });
+        }
+      }
+      for (const example of rule.tests ?? []) {
+        evidence.push({
+          kind: 'test',
+          reference: `${rule.id}: ${example.name}`,
+          description: `Worked example dated ${example.on}.`,
+        });
+      }
+      return { ...decision, validationEvidence: evidence };
+    }),
+  };
+}
+
 /** Validate the explicit decision-rule register and build its pair lookup. */
 export function indexProgramDecisions({
   programs, jurisdictions, decisionRules, rules = null, ruleMaterialIndex = null, jurisdictionHierarchy,
@@ -196,8 +232,9 @@ export function indexProgramDecisions({
   const jurisdictionNames = indexJurisdictionNames(jurisdictions);
   const materialIndex = indexRuleMaterials({ programs, jurisdictions, rules, ruleMaterialIndex });
   const jurisdictionScope = indexDecisionJurisdictionScope(jurisdictions, jurisdictionHierarchy);
+  const assessedDecisionRules = enrichProgramDecisionEvidence(decisionRules, rules);
   const index = new Map();
-  for (const decision of decisionRules.decisions) {
+  for (const decision of assessedDecisionRules.decisions) {
     if (!knownPrograms.has(decision.program)) throw new Error(`decision rule names unknown program ${decision.program}`);
     if (jurisdictionNames.get(normalizeJurisdiction(decision.jurisdiction)) !== decision.jurisdiction) {
       throw new Error(`decision rule must use canonical jurisdiction id ${decision.jurisdiction}`);
@@ -234,6 +271,12 @@ export function indexProgramDecisions({
     if (assessment.coverage === 'partial'
       && (!Array.isArray(decision.limitations) || decision.limitations.length === 0 || decision.limitations.some((item) => typeof item !== 'string' || !item.trim()))) {
       throw new Error(`partial decision ${decision.ruleId} must list its coverage limitations`);
+    }
+    if (assessment.applicability === 'applicable' && assessment.coverage === 'partial' && rules) {
+      const kinds = new Set(assessment.validationEvidence.map((item) => item.kind));
+      if (!kinds.has('authority') || !kinds.has('test')) {
+        throw new Error(`partial decision ${decision.ruleId} needs active authority and worked-example evidence`);
+      }
     }
     if (decision.limitations !== undefined
       && (!Array.isArray(decision.limitations) || decision.limitations.some((item) => typeof item !== 'string' || !item.trim()))) {
@@ -274,6 +317,21 @@ function publicProgramDecision({ program, jurisdiction, decision, defaults, deci
   const assessment = decision ?? defaults.unregistered;
   const activeRule = Boolean(decision?.ruleId) && assessment.lifecycle === 'active'
     && ['partial', 'complete_for_scope'].includes(assessment.coverage);
+  const assessmentReason = decision?.assessmentReason ?? (assessment.applicability === 'unknown'
+    ? 'Unresolved: no pair-specific primary-source applicability finding is recorded. Nearby rule materials do not establish this pair’s applicability.'
+    : assessment.applicability === 'not_applicable'
+      ? `Not applicable according to authority evidence: ${assessment.validationEvidence
+        .filter((item) => item.kind === 'authority')
+        .map((item) => item.reference)
+        .join('; ')}`
+      : assessment.coverage === 'not_modelled'
+        ? `Applicable, but no decision is modelled. Authority evidence: ${assessment.validationEvidence
+          .filter((item) => item.kind === 'authority')
+          .map((item) => item.reference)
+          .join('; ')}`
+        : assessment.coverage === 'complete_for_scope'
+          ? `Complete only for the declared scope: ${assessment.scope.decision} for ${assessment.scope.population}.`
+          : `A registered root rule covers only a partial scope. See ${decision.ruleId} for its cited authority and worked examples. Limitations: ${(decision.limitations ?? []).join(' ')}`);
   return {
     program,
     jurisdiction,
@@ -283,6 +341,7 @@ function publicProgramDecision({ program, jurisdiction, decision, defaults, deci
     coverage: assessment.coverage,
     lifecycle: assessment.lifecycle,
     validationEvidence: assessment.validationEvidence,
+    assessmentReason,
     ...(assessment.scope ? { scope: assessment.scope } : {}),
     ruleId: decision?.ruleId ?? null,
     ruleMaterials: ruleMaterialsFor({ program, jurisdiction, decisionIndex, includeRuleIds }),
@@ -302,6 +361,35 @@ export function listProgramDecisions({ programs, jurisdictions, decisionIndex })
       decisionIndex,
     });
   }));
+}
+
+/** Count assessed and unresolved program/jurisdiction pairs without treating rule holdings as applicability evidence. */
+export function summarizeProgramDecisionCoverage({ programs, jurisdictions, decisionIndex }) {
+  const decisions = listProgramDecisions({ programs, jurisdictions, decisionIndex });
+  const count = (rows, field, values) => Object.fromEntries(values.map((value) => [
+    value,
+    rows.filter((row) => row[field] === value).length,
+  ]));
+  const summarizeGroup = (rows, key) => {
+    const ids = [...new Set(rows.map((row) => row[key]))].sort(byCodeUnit);
+    return ids.map((id) => {
+      const group = rows.filter((row) => row[key] === id);
+      return {
+        id,
+        totalPairs: group.length,
+        byApplicability: count(group, 'applicability', ['applicable', 'not_applicable', 'unknown']),
+        byCoverage: count(group, 'coverage', ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
+      };
+    });
+  };
+  return {
+    totalPairs: decisions.length,
+    assessedPairs: decisions.filter((row) => row.applicability !== 'unknown').length,
+    byApplicability: count(decisions, 'applicability', ['applicable', 'not_applicable', 'unknown']),
+    byCoverage: count(decisions, 'coverage', ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
+    byProgram: summarizeGroup(decisions, 'program'),
+    byJurisdiction: summarizeGroup(decisions, 'jurisdiction'),
+  };
 }
 
 export function describeProgramDecision({ program, jurisdiction, programs, jurisdictions, decisionIndex, includeRuleIds = true }) {
@@ -675,6 +763,7 @@ export function summarizeRosterDecision(res) {
     status: res.status,
     runtimeOutcome: res.runtimeOutcome,
     applicability: res.applicability,
+    assessmentReason: res.assessmentReason,
     coverage: res.coverage,
     lifecycle: res.lifecycle,
     derivedUnit: res.derivedUnit ?? null,

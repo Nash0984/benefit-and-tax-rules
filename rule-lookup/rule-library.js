@@ -9,7 +9,7 @@ import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep a
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
-import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
+import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage, summarizeRosterDecision } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 
@@ -129,6 +129,9 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,
     listFacts: () => catalogs.facts.facts,
     listProgramDecisions: () => listProgramDecisions({
+      programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+    }),
+    summarizeProgramDecisionCoverage: () => summarizeProgramDecisionCoverage({
       programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
     }),
     getProgramDecision: ({ program, jurisdiction } = {}) => describeProgramDecision({
@@ -428,6 +431,7 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     listJurisdictions: () => current.listJurisdictions(),
     listFacts: () => current.listFacts(),
     listProgramDecisions: () => current.listProgramDecisions(),
+    summarizeProgramDecisionCoverage: () => current.summarizeProgramDecisionCoverage(),
     getProgramDecision: (args) => current.getProgramDecision(args),
     evaluateProgramDecision: (args) => current.evaluateProgramDecision(args),
     evaluateRoster: (args) => current.evaluateRoster(args),

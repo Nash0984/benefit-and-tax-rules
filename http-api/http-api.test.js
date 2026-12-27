@@ -138,6 +138,8 @@ test('http api: program decisions include every pair and accept case-insensitive
     const catalog = await json(await fetch(`${base}/v1/decisions`));
     assert.equal(catalog.body.length, service.listPrograms().length * service.listJurisdictions().length);
     assert.deepEqual(catalog.body, service.listProgramDecisions());
+    const coverage = await json(await fetch(`${base}/v1/decisions/coverage`));
+    assert.deepEqual(coverage.body, service.summarizeProgramDecisionCoverage());
     assert.ok(catalog.body.some((entry) => entry.program === 'snap'
       && entry.jurisdiction === 'CA'
       && entry.status === 'partial'
@@ -150,6 +152,7 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.equal(metadata.body.coverage, 'partial');
     assert.equal(metadata.body.lifecycle, 'active');
     assert.deepEqual(metadata.body.validationEvidence, []);
+    assert.match(metadata.body.assessmentReason, /registered root rule covers only a partial scope/u);
     assert.equal(metadata.body.ruleId, 'fr-us-ccdf-overall-eligible-gate');
 
     const decision = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/${encodeURIComponent('u.s.')}/evaluate`, {
@@ -186,6 +189,7 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.equal(unassessed.body.runtimeOutcome, 'not_assessed');
     assert.equal(unassessed.body.applicability, 'unknown');
     assert.equal(unassessed.body.coverage, 'not_assessed');
+    assert.match(unassessed.body.assessmentReason, /no pair-specific primary-source applicability finding/u);
     const notInForce = await json(await fetch(`${base}/v1/decisions/snap/CA/evaluate`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: '2026-09-30' }),
     }));
@@ -506,7 +510,10 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
     assert.deepEqual(decisionSchema.properties.coverage.enum, ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
     assert.equal(decisionSchema.properties.status.deprecated, true);
     assert.ok(decisionSchema.required.includes('ruleMaterials'));
+    assert.ok(decisionSchema.required.includes('assessmentReason'));
     assert.equal(decisionSchema.properties.ruleMaterials.$ref, '#/components/schemas/ProgramRuleMaterials');
+    assert.equal(spec.paths['/v1/decisions/coverage'].get.responses[200].content['application/json'].schema.$ref, '#/components/schemas/ProgramDecisionCoverageSummary');
+    assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('byProgram'));
     assert.deepEqual(spec.components.schemas.ProgramRuleMaterialSource.properties.relationship.enum, ['direct', 'inherited', 'in_area_local']);
     assert.match(spec.components.schemas.ProgramRuleMaterials.properties.totalRuleCount.description, /not a claim that every rule is active/u);
     assert.match(outcomeReasons.find((reason) => reason.const === 'RULE_EXPRESSION_UNSUPPORTED').description, /Rule limitation/u);

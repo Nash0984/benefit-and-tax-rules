@@ -8,7 +8,7 @@
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RosterError, RuleBook, RuleError, SOCIAL_SECURITY_FEED_RULE_IDS, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
-import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
+import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
@@ -220,6 +220,14 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/programs', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['programs'])).programs.programs, { release: r }); } },
     { method: 'GET', path: '/v1/jurisdictions', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['jurisdictions'])).jurisdictions.jurisdictions, { release: r }); } },
     { method: 'GET', path: '/v1/facts', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['facts'])).facts.facts, { release: r }); } },
+    { method: 'GET', path: '/v1/decisions/coverage', run: async (m, q) => {
+      const r = await latest(q);
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);
+      const indexedDecisions = await decisionIndex(r.commit, catalogs);
+      return json(summarizeProgramDecisionCoverage({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex: indexedDecisions,
+      }), { release: r });
+    } },
     { method: 'GET', path: '/v1/decisions', run: async (m, q) => {
       const r = await latest(q);
       const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);

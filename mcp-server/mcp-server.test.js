@@ -27,7 +27,7 @@ test('mcp server: initialize, ping and the tool list', () => {
   assert.deepEqual(request('ping').result, {});
   const tools = request('tools/list').result.tools;
   assert.deepEqual(tools.map((t) => t.name), [
-    'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'get_program_decision', 'evaluate_program_decision', 'evaluate_roster',
+    'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'summarize_program_decision_coverage', 'get_program_decision', 'evaluate_program_decision', 'evaluate_roster',
     'search_rules', 'get_rule', 'explain_rule',
     'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
     'simulate_caseload', 'simulate_income_sweep',
@@ -155,6 +155,7 @@ test('mcp server: tools return text and structured content, and refuse with a re
   }
   assert.equal(decisionPairs.length, service.listPrograms().length * service.listJurisdictions().length);
   assert.deepEqual(decisionPairs, service.listProgramDecisions());
+  assert.deepEqual(call('summarize_program_decision_coverage', {}).structuredContent, service.summarizeProgramDecisionCoverage());
   const newYorkCitySnap = call('get_program_decision', { program: 'snap', jurisdiction: 'new york city' }).structuredContent;
   assert.equal(newYorkCitySnap.jurisdiction, 'NYC');
   assert.ok(newYorkCitySnap.ruleMaterials.totalRuleCount > 0);

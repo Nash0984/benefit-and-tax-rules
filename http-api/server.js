@@ -141,6 +141,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
     { method: 'GET', path: '/v1/jurisdictions', run: () => service.listJurisdictions() },
     { method: 'GET', path: '/v1/facts', run: () => service.listFacts() },
+    { method: 'GET', path: '/v1/decisions/coverage', run: () => service.summarizeProgramDecisionCoverage() },
     { method: 'GET', path: '/v1/decisions', run: () => service.listProgramDecisions() },
     { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: (m) => service.getProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction') }) },
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, req, res) => {
