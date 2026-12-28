@@ -1033,8 +1033,8 @@ test('Worker routes request only needed catalog sections, single rules without c
     ['programs'],
     ['jurisdictions'],
     ['facts'],
-    ['programs', 'jurisdictions', 'decisionRules'],
-    ['programs', 'jurisdictions', 'decisionRules'],
+    ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy'],
+    ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy'],
     ['jurisdictionHierarchy'],
     ['jurisdictionHierarchy'],
   ]);

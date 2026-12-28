@@ -318,7 +318,7 @@ function publicProgramDecision({ program, jurisdiction, decision, defaults, deci
   const activeRule = Boolean(decision?.ruleId) && assessment.lifecycle === 'active'
     && ['partial', 'complete_for_scope'].includes(assessment.coverage);
   const assessmentReason = decision?.assessmentReason ?? (assessment.applicability === 'unknown'
-    ? 'Unresolved: no pair-specific primary-source applicability finding is recorded. Nearby rule materials do not establish this pair’s applicability.'
+    ? 'Unresolved: no pair-specific primary-source applicability finding; rule holdings do not establish it.'
     : assessment.applicability === 'not_applicable'
       ? `Not applicable according to authority evidence: ${assessment.validationEvidence
         .filter((item) => item.kind === 'authority')
@@ -646,7 +646,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
       : description.coverage === 'not_modelled'
         ? 'not_modelled'
         : 'not_assessed';
-  const unavailableResult = (runtimeOutcome) => ({
+  const unavailableResult = (runtimeOutcome, reason = null) => ({
     ...description,
     decisionStatus: description.status,
     status: 'unsupported',
@@ -659,6 +659,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     trace: [],
     ruleComposition: { method: 'explicit_rule_references', requestedJurisdiction: description.jurisdiction, status: 'not_evaluated', components: [] },
     legalSources: [],
+    ...(reason?.message ? { message: reason.message } : {}),
     ...(derived ? { derivedUnits: derived.units, unitTrace: derived.trace } : {}),
     notice: `${NOT_OFFICIAL} ${FACTS_NOTICE}`,
   });
@@ -693,7 +694,14 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     requiredFacts = book.missingFacts(ruleId, effectiveFacts, evaluatedOn);
     explanation = book.explain(ruleId, evaluatedOn);
   } catch (error) {
-    if (error instanceof RuleError && ['no_version_in_force', 'ambiguous_version'].includes(error.code)) throw refusal(error);
+    if (error instanceof RuleError && error.code === 'no_version_in_force') {
+      const activeVersions = rootRule.versions.filter((version) => version.status === 'active');
+      const rootEndedBeforeDate = activeVersions.length > 0
+        && activeVersions.every((version) => version.effective?.to && version.effective.to < evaluatedOn);
+      if (derived && rootEndedBeforeDate) throw refusal(error);
+      return unavailableResult('not_in_force', error);
+    }
+    if (error instanceof RuleError && error.code === 'ambiguous_version') throw refusal(error);
     throw error;
   }
 
@@ -782,8 +790,6 @@ export function summarizeRosterDecision(res) {
     result: res.result,
     requiredFacts: res.requiredFacts,
     ruleComposition: {
-      method: res.ruleComposition?.method ?? 'explicit_rule_references',
-      requestedJurisdiction: res.ruleComposition?.requestedJurisdiction ?? res.jurisdiction,
       status: res.ruleComposition?.status ?? 'not_evaluated',
       byJurisdiction: [...compositionByJurisdiction.values()],
     },
@@ -800,25 +806,35 @@ const hasNoFigures = (error) => error instanceof ServiceError && error.code === 
  */
 export function evaluateRosterDecision(request) {
   try {
-    return summarizeRosterDecision(evaluateProgramDecision(request));
+    const result = evaluateProgramDecision(request);
+    if (result.runtimeOutcome !== 'not_in_force') return summarizeRosterDecision(result);
+    return noFiguresRosterDecision(request, result.message);
   } catch (error) {
     if (!hasNoFigures(error)) throw error;
-    const { program, jurisdiction, ruleId } = describeProgramDecision({
-      program: request.program, jurisdiction: request.jurisdiction, programs: request.catalogs.programs, jurisdictions: request.catalogs.jurisdictions, decisionIndex: request.decisionIndex,
-    });
-    return {
-      program,
-      jurisdiction,
-      ruleId,
-      entity: request.book.rule(ruleId).entity ?? 'household',
-      status: NO_FIGURES,
-      derivedUnit: null,
-      result: null,
-      requiredFacts: [],
-      legalSources: [],
-      message: `No figures for ${program} in ${jurisdiction} on ${day(request.on)}, so this program was not evaluated: ${error.message}.`,
-    };
+    return noFiguresRosterDecision(request, error);
   }
+}
+
+function noFiguresRosterDecision(request, reason) {
+  const { program, jurisdiction, ruleId } = describeProgramDecision({
+    program: request.program,
+    jurisdiction: request.jurisdiction,
+    programs: request.catalogs.programs,
+    jurisdictions: request.catalogs.jurisdictions,
+    decisionIndex: request.decisionIndex,
+  });
+  return {
+    program,
+    jurisdiction,
+    ruleId,
+    entity: request.book.rule(ruleId).entity ?? 'household',
+    status: NO_FIGURES,
+    derivedUnit: null,
+    result: null,
+    requiredFacts: [],
+    legalSources: [],
+    message: `No figures for ${program} in ${jurisdiction} on ${day(request.on)}, so this program was not evaluated: ${typeof reason === 'string' ? reason : reason?.message ?? 'no active rule version covers this date'}.`,
+  };
 }
 
 /** One rule's answer inside a roster evaluation. A rule with no version for the day says so without failing the others. */

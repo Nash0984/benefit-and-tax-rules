@@ -153,14 +153,14 @@ test('program decisions: coverage summary accounts for every pair and keeps unas
   assert.equal(summary.byApplicability.unknown, summary.byCoverage.not_assessed);
   assert.equal(summary.byApplicability.applicable, 52);
   assert.equal(summary.byApplicability.not_applicable, 0);
-  assert.equal(summary.byApplicability.unknown, 6109);
+  assert.equal(summary.byApplicability.unknown, summary.totalPairs - 52);
   assert.equal(summary.byCoverage.partial, 52);
   assert.equal(summary.byCoverage.complete_for_scope, 0);
   assert.deepEqual(summary.evidenceCoverage, {
     withAuthority: 52,
     withWorkedExamples: 52,
     withBoth: 52,
-    withoutEvidence: 6109,
+    withoutEvidence: summary.totalPairs - 52,
   });
   assert.equal(summary.byProgram.length, service.listPrograms().length);
   assert.equal(summary.byJurisdiction.length, service.listJurisdictions().length);

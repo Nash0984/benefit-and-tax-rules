@@ -17,7 +17,7 @@ test('the rule checks are these six, and none of them publishes or deploys', () 
     'node rule-checks/check-worked-examples.mjs',
     'python3 catalogs/generate-catalogs.py --check',
     'node rule-checks/check-rule-coverage.js',
-    'python3 rule-checks/check-quotes-and-solver.py rules',
+    'python3 rule-checks/check-quotes-and-solver.py rules --jurisdiction-hierarchy catalogs/jurisdiction-hierarchy.json',
   ]);
   const { scripts } = JSON.parse(readFileSync(join(REPO_ROOT, 'package.json'), 'utf8'));
   assert.equal(scripts['check-rules'], 'node rule-checks/run-all-checks.js');
@@ -121,6 +121,6 @@ test('runAllChecks fails when a check cannot start, or is killed before it ends'
     assert.doesNotMatch(logs.join('\n'), /rule checks passed/u);
     return errors.join('\n');
   };
-  assert.match(endWith({ status: null, error: new Error('spawn python3 EAGAIN') }), /Failed to run python3 rule-checks\/check-quotes-and-solver\.py rules: spawn python3 EAGAIN/u);
+  assert.match(endWith({ status: null, error: new Error('spawn python3 EAGAIN') }), /Failed to run python3 rule-checks\/check-quotes-and-solver\.py rules --jurisdiction-hierarchy catalogs\/jurisdiction-hierarchy\.json: spawn python3 EAGAIN/u);
   assert.match(endWith({ status: null, signal: 'SIGKILL' }), /Rule check failed: Quotes and Z3 solver/u);
 });

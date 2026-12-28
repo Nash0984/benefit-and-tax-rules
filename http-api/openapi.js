@@ -402,6 +402,7 @@ export function buildOpenApiDocument({
           lifecycle: { type: ['string', 'null'], enum: ['draft', 'active', 'retired', null] },
           validationEvidence: { type: 'array', items: ref('ValidationEvidence') },
           assessmentReason: { type: 'string' },
+          message: { type: 'string', description: 'Explains why the decision could not be evaluated for the selected date, when applicable.' },
           ruleMaterials: ref('ProgramRuleMaterials'),
           scope: ref('DecisionScope'),
           ruleId: { type: ['string', 'null'] }, entity: { type: ['string', 'null'] }, day: { type: 'string', format: 'date' },
