@@ -37,6 +37,17 @@ test('build release: publishes the verified jurisdiction hierarchy source identi
   );
 });
 
+test('build release: decision roots carry their active authority and worked-example evidence', () => {
+  const decisions = JSON.parse(release.catalogs).decisionRules.decisions;
+  const ccdf = decisions.find((decision) => decision.program === 'child-care-assistance-ccdf' && decision.jurisdiction === 'US');
+  assert.ok(ccdf.validationEvidence.some((item) => item.kind === 'authority' && item.reference.includes('45 CFR § 98.20')));
+  assert.ok(ccdf.validationEvidence.some((item) => item.kind === 'test' && item.reference.startsWith(`${ccdf.ruleId}: `)));
+  assert.equal(decisions.filter((decision) => (
+    decision.validationEvidence.some((item) => item.kind === 'authority')
+    && decision.validationEvidence.some((item) => item.kind === 'test')
+  )).length, 52);
+});
+
 test('build release: the running view keeps what the engine and a citation need and drops the quotes', () => {
   const rule = JSON.parse(release.rules.find((r) => r.id === 'snap.allotment').record);
   const view = runningView(rule);

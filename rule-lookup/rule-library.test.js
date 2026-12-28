@@ -117,7 +117,8 @@ test('program decisions: every catalog pair separates unknown applicability from
   assert.equal(ccdfUs.applicability, 'applicable');
   assert.equal(ccdfUs.coverage, 'partial');
   assert.equal(ccdfUs.lifecycle, 'active');
-  assert.deepEqual(ccdfUs.validationEvidence, []);
+  assert.ok(ccdfUs.validationEvidence.some((item) => item.kind === 'authority' && item.reference.includes('45 CFR § 98.20')));
+  assert.equal(ccdfUs.validationEvidence.filter((item) => item.kind === 'test').length, 2);
   assert.equal(ccdfUs.ruleId, 'fr-us-ccdf-overall-eligible-gate');
   assert.ok(ccdfUs.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, ruleIds }) => (
     sourceJurisdiction === 'US' && ruleIds.includes(ccdfUs.ruleId)
@@ -155,6 +156,12 @@ test('program decisions: coverage summary accounts for every pair and keeps unas
   assert.equal(summary.byApplicability.unknown, 6109);
   assert.equal(summary.byCoverage.partial, 52);
   assert.equal(summary.byCoverage.complete_for_scope, 0);
+  assert.deepEqual(summary.evidenceCoverage, {
+    withAuthority: 52,
+    withWorkedExamples: 52,
+    withBoth: 52,
+    withoutEvidence: 6109,
+  });
   assert.equal(summary.byProgram.length, service.listPrograms().length);
   assert.equal(summary.byJurisdiction.length, service.listJurisdictions().length);
 });

@@ -151,7 +151,8 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.equal(metadata.body.applicability, 'applicable');
     assert.equal(metadata.body.coverage, 'partial');
     assert.equal(metadata.body.lifecycle, 'active');
-    assert.deepEqual(metadata.body.validationEvidence, []);
+    assert.ok(metadata.body.validationEvidence.some((item) => item.kind === 'authority' && item.reference.includes('45 CFR § 98.20')));
+    assert.equal(metadata.body.validationEvidence.filter((item) => item.kind === 'test').length, 2);
     assert.match(metadata.body.assessmentReason, /registered root rule covers only a partial scope/u);
     assert.equal(metadata.body.ruleId, 'fr-us-ccdf-overall-eligible-gate');
 
@@ -514,6 +515,7 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
     assert.equal(decisionSchema.properties.ruleMaterials.$ref, '#/components/schemas/ProgramRuleMaterials');
     assert.equal(spec.paths['/v1/decisions/coverage'].get.responses[200].content['application/json'].schema.$ref, '#/components/schemas/ProgramDecisionCoverageSummary');
     assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('byProgram'));
+    assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('evidenceCoverage'));
     assert.deepEqual(spec.components.schemas.ProgramRuleMaterialSource.properties.relationship.enum, ['direct', 'inherited', 'in_area_local']);
     assert.match(spec.components.schemas.ProgramRuleMaterials.properties.totalRuleCount.description, /not a claim that every rule is active/u);
     assert.match(outcomeReasons.find((reason) => reason.const === 'RULE_EXPRESSION_UNSUPPORTED').description, /Rule limitation/u);

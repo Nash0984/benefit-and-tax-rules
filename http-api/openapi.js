@@ -353,7 +353,7 @@ export function buildOpenApiDocument({
           applicability: { type: 'string', enum: ['unknown', 'applicable', 'not_applicable'], description: 'Whether this program is known to apply in this jurisdiction. Missing assessment is unknown, not not_applicable.' },
           coverage: { type: 'string', enum: ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable'], description: 'How much of the declared program decision is represented by active rules.' },
           lifecycle: { type: ['string', 'null'], enum: ['draft', 'active', 'retired', null], description: 'Lifecycle of the coverage assessment; null means no assessment is registered.' },
-          validationEvidence: { type: 'array', items: ref('ValidationEvidence'), description: 'Coverage-level evidence records. Empty means none are registered here; rule sources and worked examples remain on the referenced rule.' },
+          validationEvidence: { type: 'array', items: ref('ValidationEvidence'), description: 'Coverage evidence linked from the active root rule: legal citations and worked-example identifiers. Empty means no evidence is recorded.' },
           assessmentReason: { type: 'string', description: 'Why the pair is applicable, not applicable, or unresolved. Unresolved pairs explicitly say that no primary-source applicability assessment is recorded.' },
           scope: { ...ref('DecisionScope'), description: 'Required when coverage is complete_for_scope.' },
           ruleId: { type: ['string', 'null'], description: 'The root rule when this coverage assessment is backed by a rule.' },
@@ -378,11 +378,15 @@ export function buildOpenApiDocument({
          DecisionCoverageCounts: { type: 'object', required: ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable'], properties: {
            not_assessed: { type: 'integer', minimum: 0 }, not_modelled: { type: 'integer', minimum: 0 }, partial: { type: 'integer', minimum: 0 },
            complete_for_scope: { type: 'integer', minimum: 0 }, not_applicable: { type: 'integer', minimum: 0 } } },
-         DecisionCoverageGroup: { type: 'object', required: ['id', 'totalPairs', 'byApplicability', 'byCoverage'], properties: {
-           id: { type: 'string' }, totalPairs: { type: 'integer', minimum: 0 }, byApplicability: ref('DecisionApplicabilityCounts'), byCoverage: ref('DecisionCoverageCounts') } },
-         ProgramDecisionCoverageSummary: { type: 'object', required: ['totalPairs', 'assessedPairs', 'byApplicability', 'byCoverage', 'byProgram', 'byJurisdiction'], properties: {
+          DecisionEvidenceCoverage: { type: 'object', required: ['withAuthority', 'withWorkedExamples', 'withBoth', 'withoutEvidence'], properties: {
+            withAuthority: { type: 'integer', minimum: 0 }, withWorkedExamples: { type: 'integer', minimum: 0 },
+            withBoth: { type: 'integer', minimum: 0 }, withoutEvidence: { type: 'integer', minimum: 0 } } },
+          DecisionCoverageGroup: { type: 'object', required: ['id', 'totalPairs', 'byApplicability', 'byCoverage', 'evidenceCoverage'], properties: {
+            id: { type: 'string' }, totalPairs: { type: 'integer', minimum: 0 }, byApplicability: ref('DecisionApplicabilityCounts'),
+            byCoverage: ref('DecisionCoverageCounts'), evidenceCoverage: ref('DecisionEvidenceCoverage') } },
+          ProgramDecisionCoverageSummary: { type: 'object', required: ['totalPairs', 'assessedPairs', 'byApplicability', 'byCoverage', 'evidenceCoverage', 'byProgram', 'byJurisdiction'], properties: {
            totalPairs: { type: 'integer', minimum: 0 }, assessedPairs: { type: 'integer', minimum: 0 },
-           byApplicability: ref('DecisionApplicabilityCounts'), byCoverage: ref('DecisionCoverageCounts'),
+            byApplicability: ref('DecisionApplicabilityCounts'), byCoverage: ref('DecisionCoverageCounts'), evidenceCoverage: ref('DecisionEvidenceCoverage'),
            byProgram: { type: 'array', items: ref('DecisionCoverageGroup') }, byJurisdiction: { type: 'array', items: ref('DecisionCoverageGroup') } } },
         ProgramDecisionRequest: { type: 'object', properties: {
           facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },

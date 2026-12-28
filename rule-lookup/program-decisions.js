@@ -370,6 +370,15 @@ export function summarizeProgramDecisionCoverage({ programs, jurisdictions, deci
     value,
     rows.filter((row) => row[field] === value).length,
   ]));
+  const evidenceCoverage = (rows) => {
+    const has = (row, kind) => row.validationEvidence.some((item) => item.kind === kind);
+    return {
+      withAuthority: rows.filter((row) => has(row, 'authority')).length,
+      withWorkedExamples: rows.filter((row) => has(row, 'test')).length,
+      withBoth: rows.filter((row) => has(row, 'authority') && has(row, 'test')).length,
+      withoutEvidence: rows.filter((row) => row.validationEvidence.length === 0).length,
+    };
+  };
   const summarizeGroup = (rows, key) => {
     const ids = [...new Set(rows.map((row) => row[key]))].sort(byCodeUnit);
     return ids.map((id) => {
@@ -379,6 +388,7 @@ export function summarizeProgramDecisionCoverage({ programs, jurisdictions, deci
         totalPairs: group.length,
         byApplicability: count(group, 'applicability', ['applicable', 'not_applicable', 'unknown']),
         byCoverage: count(group, 'coverage', ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
+        evidenceCoverage: evidenceCoverage(group),
       };
     });
   };
@@ -387,6 +397,7 @@ export function summarizeProgramDecisionCoverage({ programs, jurisdictions, deci
     assessedPairs: decisions.filter((row) => row.applicability !== 'unknown').length,
     byApplicability: count(decisions, 'applicability', ['applicable', 'not_applicable', 'unknown']),
     byCoverage: count(decisions, 'coverage', ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
+    evidenceCoverage: evidenceCoverage(decisions),
     byProgram: summarizeGroup(decisions, 'program'),
     byJurisdiction: summarizeGroup(decisions, 'jurisdiction'),
   };
