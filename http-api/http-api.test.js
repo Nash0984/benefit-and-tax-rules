@@ -296,6 +296,10 @@ test('http api: a cross-site post is refused and its answer cannot be read by a 
     const engine = await fetch(`${base}/v1/engine.js`);
     assert.match(engine.headers.get('content-type'), /javascript/);
     assert.match(await engine.text(), /export class RuleBook/);
+    const jurisdictionScope = await fetch(`${base}/v1/jurisdiction-scope.js`);
+    assert.equal(jurisdictionScope.status, 200);
+    assert.match(jurisdictionScope.headers.get('content-type'), /javascript/);
+    assert.match(await jurisdictionScope.text(), /export function indexJurisdictionScope/);
   });
 });
 
@@ -789,7 +793,7 @@ test('http api: the OpenAPI document describes ETag, If-None-Match, 304 and docs
       assert.deepEqual(item.get.responses[304], { $ref: '#/components/responses/NotModified' }, `${path} can answer 304`);
     }
     assert.deepEqual(second, spec);
-    assert.equal(reads, publishedReleases ? 25 : 17);
+    assert.equal(reads, publishedReleases ? 26 : 18);
     assert.ok(spec.components.schemas.Error.properties.error.required.includes('docs_url'));
     assert.equal(spec.components.schemas.Error.properties.error.properties.docs_url.format, 'uri');
   }

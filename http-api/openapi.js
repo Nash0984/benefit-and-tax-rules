@@ -291,6 +291,12 @@ export function buildOpenApiDocument({
           responses: { 200: { description: 'The ES module rule-engine/rule-book.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
         },
       },
+      '/v1/jurisdiction-scope.js': {
+        get: {
+          tags: ['Engine'], summary: 'The jurisdiction hierarchy helper imported by the browser engine', operationId: 'getJurisdictionScopeHelper',
+          responses: { 200: { description: 'The ES module rule-engine/jurisdiction-scope.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
+        },
+      },
       '/v1/engine.d.ts': {
         get: {
           tags: ['Engine'], summary: 'TypeScript declarations for the engine', operationId: 'getEngineTypes',
