@@ -303,7 +303,7 @@ test('publishing: a release loads once, reads back unchanged, and the worker ans
           id: expectedAllotment.id, path: expectedAllotment.path, sha256: expectedAllotment.sha256, text: expectedAllotment.record,
         });
         assert.equal(await postgresStore.rule(NEWER, 'no.such.rule'), null);
-        assert.equal(storedCatalogs.decisionRules.format, 'program-decisions/1');
+        assert.equal(storedCatalogs.decisionRules.format, 'program-decisions/3');
         assert.ok(storedCatalogs.decisionRules.decisions.length > 0, 'published release includes decisionRules');
         const usJurisdiction = storedCatalogs.jurisdictions.jurisdictions.find((entry) => entry.id === 'US');
         assert.ok(usJurisdiction?.aliases?.includes('United States') && usJurisdiction.aliases.includes('U.S.'), 'published release includes jurisdiction aliases');

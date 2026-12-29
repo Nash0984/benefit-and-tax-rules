@@ -66,26 +66,81 @@ test('rule library: evaluate runs the engine and matches a rule\'s own worked ex
   assert.ok(result.explanation.sources.length > 0, 'the explanation cites at least one source');
 });
 
-test('program decisions: every catalog pair is listed and unsupported pairs stay explicit', () => {
+test('program decisions: every catalog pair has source-based applicability or an explicit scope exclusion', () => {
   const decisions = service.listProgramDecisions();
   assert.equal(decisions.length, service.listPrograms().length * service.listJurisdictions().length);
   assert.equal(new Set(decisions.map(({ program, jurisdiction }) => `${program}\u0000${jurisdiction}`)).size, decisions.length);
   const register = JSON.parse(readFileSync(join(ROOT, 'catalogs', 'decision-rules.json'), 'utf8'));
-  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, register.decisions.length);
-  assert.ok(register.decisions.length > 7);
+  assert.equal(register.format, 'program-decisions/3');
+  assert.equal(decisions.length, register.decisions.length);
+  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 52);
+  assert.equal(decisions.filter((entry) => entry.applicability === 'reviewed_unresolved').length, 0);
+  assert.equal(decisions.filter((entry) => entry.applicability === 'unknown').length, 0);
+  assert.equal(decisions.filter((entry) => entry.applicability === 'out_of_scope').length, 122);
   for (const decision of register.decisions) {
     const described = service.getProgramDecision(decision);
-    assert.equal(described.ruleId, decision.ruleId);
-    assert.deepEqual(described.limitations, decision.limitations);
+    assert.equal(described.applicability, decision.applicability ?? 'applicable');
+    assert.equal(described.coverage, decision.coverage ?? 'partial');
+    assert.equal(described.ruleId, decision.ruleId ?? null);
+    if (decision.applicability === 'reviewed_unresolved') {
+      assert.ok(['release_rule_inventory', 'workbook_evidence_review'].includes(described.assessmentMethod));
+      assert.equal(described.lifecycle, null);
+      assert.equal(described.coverage, 'unresolved');
+      assert.ok(described.validationEvidence.some((item) => item.kind === 'source_inventory'));
+      assert.match(described.assessmentReason, /remains unresolved/u);
+    } else if (decision.applicability === 'out_of_scope') {
+      assert.equal(described.assessmentMethod, 'program_scope_classification');
+      assert.equal(described.lifecycle, null);
+      assert.equal(described.coverage, 'not_applicable');
+      assert.ok(described.validationEvidence.some((item) => item.kind === 'source_inventory'));
+    } else {
+      assert.deepEqual(described.limitations, decision.limitations);
+      assert.equal(described.lifecycle, 'active');
+    }
   }
-  assert.ok(decisions.filter((entry) => entry.status === 'unsupported').every((entry) => entry.ruleId === null && entry.limitations.length === 0));
-  assert.deepEqual(service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'uNiTeD sTaTeS' }), {
-    program: 'child-care-assistance-ccdf',
-    jurisdiction: 'US',
-    status: 'partial',
-    ruleId: 'fr-us-ccdf-overall-eligible-gate',
-    limitations: ['Federal gate only; state-specific income limits and other state-plan requirements are not evaluated.'],
-  });
+  assert.ok(decisions.every((entry) => entry.applicability !== 'unknown' && entry.coverage !== 'not_assessed'),
+    'every current catalog pair has an explicit assessment rather than an unassessed fallback');
+  assert.ok(decisions.every((entry) => typeof entry.assessmentReason === 'string' && entry.assessmentReason.length > 0),
+    'every pair explains its assessed or unresolved status');
+  const listedMaterial = decisions.find((entry) => entry.program === 'aca-premium-tax-credit' && entry.jurisdiction === 'CA');
+  assert.equal(listedMaterial.applicability, 'applicable', 'active federal source rules apply through the jurisdiction hierarchy');
+  assert.equal(listedMaterial.coverage, 'not_modelled');
+  assert.ok(listedMaterial.ruleMaterials.totalRuleCount > 0, 'catalog rows expose inherited rule-material counts');
+  assert.ok(listedMaterial.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, relationship }) => (
+    sourceJurisdiction === 'US' && relationship === 'inherited'
+  )));
+  assert.ok(listedMaterial.ruleMaterials.byJurisdiction.every((source) => !Object.hasOwn(source, 'ruleIds')),
+    'catalog pages stay compact and omit rule-id arrays');
+
+  const federalMaterial = service.getProgramDecision({ program: 'aca-premium-tax-credit', jurisdiction: 'CA' });
+  const federalSource = federalMaterial.ruleMaterials.byJurisdiction.find(({ sourceJurisdiction }) => sourceJurisdiction === 'US');
+  assert.ok(federalSource.ruleIds.length > 0, 'single-pair lookups expose exact source rule IDs');
+  assert.equal(federalSource.ruleCount, federalSource.ruleIds.length);
+
+  const illinoisLocalMaterial = service.getProgramDecision({ program: 'chicago-citykey', jurisdiction: 'IL' });
+  assert.equal(illinoisLocalMaterial.applicability, 'applicable');
+  assert.match(illinoisLocalMaterial.limitations.join(' '), /not a statewide program finding/u);
+  const chicagoSource = illinoisLocalMaterial.ruleMaterials.byJurisdiction.find(({ sourceJurisdiction }) => sourceJurisdiction === 'CHI');
+  assert.equal(chicagoSource.relationship, 'in_area_local');
+  assert.ok(chicagoSource.ruleIds.length > 0);
+  const nationalLocalMaterial = service.getProgramDecision({ program: 'chicago-citykey', jurisdiction: 'US' });
+  assert.equal(nationalLocalMaterial.applicability, 'not_applicable');
+  assert.ok(!nationalLocalMaterial.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction }) => sourceJurisdiction === 'CHI'),
+    'a federal-level lookup does not treat one city’s rules as national material');
+
+  const ccdfUs = service.getProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'uNiTeD sTaTeS' });
+  assert.equal(ccdfUs.jurisdiction, 'US');
+  assert.equal(ccdfUs.status, 'partial');
+  assert.equal(ccdfUs.applicability, 'applicable');
+  assert.equal(ccdfUs.coverage, 'partial');
+  assert.equal(ccdfUs.lifecycle, 'active');
+  assert.ok(ccdfUs.validationEvidence.some((item) => item.kind === 'authority' && item.reference.includes('45 CFR § 98.20')));
+  assert.equal(ccdfUs.validationEvidence.filter((item) => item.kind === 'test').length, 2);
+  assert.equal(ccdfUs.ruleId, 'fr-us-ccdf-overall-eligible-gate');
+  assert.ok(ccdfUs.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, ruleIds }) => (
+    sourceJurisdiction === 'US' && ruleIds.includes(ccdfUs.ruleId)
+  )));
+  assert.deepEqual(ccdfUs.limitations, ['Federal gate only; state-specific income limits and other state-plan requirements are not evaluated.']);
   for (const [program, jurisdiction, ruleId] of [
     ['medicaid', 'AK', 'ontology.ak-medicaid-work-req-4001'],
     ['medicaid', 'CA', 'medicaid.coverage-group-pathways.ca'],
@@ -106,6 +161,50 @@ test('program decisions: every catalog pair is listed and unsupported pairs stay
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'California' }).ruleId, 'fr-ca-snap-calfresh-financial-abawd-eligibility');
   assert.equal(service.getProgramDecision({ program: 'snap', jurisdiction: 'nyc' }).jurisdiction, 'NYC');
   assert.throws(() => service.getProgramDecision({ program: 'snap', jurisdiction: 'Atlantis' }), { status: 404, code: 'unknown_jurisdiction' });
+
+  const snapCnmi = service.getProgramDecision({ program: 'snap', jurisdiction: 'MP' });
+  assert.equal(snapCnmi.applicability, 'not_applicable');
+  assert.match(snapCnmi.assessmentReason, /separate Nutrition Assistance Program/u);
+  const summerEbtTexas = service.getProgramDecision({ program: 'summer-ebt', jurisdiction: 'TX' });
+  assert.equal(summerEbtTexas.applicability, 'not_applicable');
+  assert.match(summerEbtTexas.scope.decision, /summer 2026/u);
+  const countyOverlay = service.getProgramDecision({ program: 'cook-county-homeowner-exemption', jurisdiction: 'CHI' });
+  assert.equal(countyOverlay.applicability, 'applicable');
+  assert.ok(countyOverlay.ruleMaterials.byJurisdiction.some((source) => (
+    source.sourceJurisdiction === 'COOK' && source.relationship === 'inherited'
+  )));
+  const pecoNewYork = service.getProgramDecision({ program: 'peco-matching-energy-assistance-fund', jurisdiction: 'NY' });
+  assert.equal(pecoNewYork.applicability, 'not_applicable');
+  const caseLifecycle = service.getProgramDecision({ program: 'case-lifecycle', jurisdiction: 'US' });
+  assert.equal(caseLifecycle.applicability, 'out_of_scope');
+  assert.equal(caseLifecycle.assessmentMethod, 'program_scope_classification');
+});
+
+test('program decisions: coverage summary accounts for evidence, non-applicability and scope exclusions', () => {
+  const summary = service.summarizeProgramDecisionCoverage();
+  assert.equal(summary.totalPairs, service.listPrograms().length * service.listJurisdictions().length);
+  assert.equal(summary.assessedPairs, summary.totalPairs);
+  assert.equal(summary.decidedPairs, summary.byApplicability.applicable + summary.byApplicability.not_applicable);
+  assert.equal(summary.outOfScopePairs, 122);
+  assert.equal(summary.unresolvedPairs, 0);
+  assert.equal(summary.byApplicability.out_of_scope, 122);
+  assert.equal(summary.byApplicability.reviewed_unresolved, 0);
+  assert.equal(summary.byApplicability.unknown, 0);
+  assert.equal(summary.byCoverage.unresolved, 0);
+  assert.equal(summary.byCoverage.not_assessed, 0);
+  assert.equal(summary.byCoverage.partial, 52);
+  assert.equal(summary.byCoverage.complete_for_scope, 0);
+  const hasEvidence = (row, kind) => row.validationEvidence.some((item) => item.kind === kind);
+  const decisions = service.listProgramDecisions();
+  assert.deepEqual(summary.evidenceCoverage, {
+    withAuthority: decisions.filter((row) => hasEvidence(row, 'authority')).length,
+    withWorkedExamples: decisions.filter((row) => hasEvidence(row, 'test')).length,
+    withBoth: decisions.filter((row) => hasEvidence(row, 'authority') && hasEvidence(row, 'test')).length,
+    withSourceInventory: decisions.filter((row) => hasEvidence(row, 'source_inventory')).length,
+    withoutEvidence: decisions.filter((row) => row.validationEvidence.length === 0).length,
+  });
+  assert.equal(summary.byProgram.length, service.listPrograms().length);
+  assert.equal(summary.byJurisdiction.length, service.listJurisdictions().length);
 });
 
 test('Medicaid state screens keep group, income, and exemption facts unresolved until provided', () => {
@@ -314,11 +413,12 @@ test('non-MAGI Medicaid pathways ask only for facts relevant to the selected sta
   }
 });
 
-test('program decisions: partial results carry missing facts, trace, release, sources, and explicit limits', () => {
+test('program decisions: partial and unmodelled results carry facts, sources and coverage limits', () => {
   const missing = service.evaluateProgramDecision({
     program: 'child-care-assistance-ccdf', jurisdiction: 'U.S.', on: '2026-12-15',
   });
   assert.equal(missing.status, 'needs_facts');
+  assert.equal(missing.runtimeOutcome, 'needs_facts');
   assert.equal(missing.decisionStatus, 'partial');
   assert.equal(missing.coverage, 'partial');
   assert.equal(missing.result, null);
@@ -336,6 +436,7 @@ test('program decisions: partial results carry missing facts, trace, release, so
     facts: { child_age: 10, gross_income: 150000, smi85PctCents: 200000, has_qualifying_activity: true },
   });
   assert.equal(resolved.status, 'resolved');
+  assert.equal(resolved.runtimeOutcome, 'resolved');
   assert.deepEqual(resolved.result, { value: true, unit: 'bool', period: 'none' });
   assert.deepEqual(resolved.requiredFacts, []);
   assert.equal(resolved.trace[0].id, resolved.ruleId);
@@ -343,8 +444,13 @@ test('program decisions: partial results carry missing facts, trace, release, so
 
   const unsupported = service.evaluateProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'CA', on: '2026-12-15' });
   assert.equal(unsupported.status, 'unsupported');
+  assert.equal(unsupported.runtimeOutcome, 'not_modelled');
+  assert.equal(unsupported.applicability, 'applicable');
+  assert.equal(unsupported.coverage, 'not_modelled');
   assert.equal(unsupported.result, null);
   assert.equal(unsupported.effectiveDate, null);
+  assert.equal(unsupported.assessmentMethod, 'workbook_source_evidence');
+  assert.ok(unsupported.ruleMaterials.totalRuleCount > 0, 'evaluation reports source material, and its decision coverage remains explicit');
   assert.deepEqual(unsupported.trace, []);
   assert.throws(
     () => service.evaluateProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'CA', on: '2026-12-15', facts: [] }),
@@ -352,8 +458,8 @@ test('program decisions: partial results carry missing facts, trace, release, so
   );
 });
 
-test('program decisions: every registered root has cited active versions and passing worked examples', () => {
-  for (const decision of service.listProgramDecisions().filter((entry) => entry.status === 'partial')) {
+test('program decisions: every partial root has cited active versions and passing worked examples', () => {
+  for (const decision of service.listProgramDecisions().filter((entry) => entry.coverage === 'partial')) {
     const { rule } = service.getRule({ id: decision.ruleId });
     const active = rule.versions.filter((version) => version.status === 'active');
     assert.ok(active.length, `${rule.id}: active version required`);
@@ -365,6 +471,7 @@ test('program decisions: every registered root has cited active versions and pas
         program: decision.program, jurisdiction: decision.jurisdiction, facts: example.facts, on: example.on,
       });
       assert.equal(answer.status, 'resolved', `${rule.id}: ${example.name}`);
+      assert.equal(answer.runtimeOutcome, 'resolved', `${rule.id}: ${example.name}`);
       assert.deepEqual(answer.result, { value: example.expect, unit: rule.unit, period: rule.period });
       assert.equal(answer.coverage, 'partial');
       assert.deepEqual(answer.limitations, decision.limitations);
@@ -699,11 +806,9 @@ test('CalFresh decision lists its required member facts, active authorities, and
     && source.effectiveFrom === '2026-10-01'
     && source.effectiveTo === '2027-09-30'));
   for (const on of ['2026-09-30', '2027-10-01']) {
-    assert.throws(
-      () => service.evaluateProgramDecision({ program: 'snap', jurisdiction: 'CA', on }),
-      { status: 404, code: 'no_version_in_force' },
-      `${on} is outside the verified California utility period`,
-    );
+    const answer = service.evaluateProgramDecision({ program: 'snap', jurisdiction: 'CA', on });
+    assert.equal(answer.runtimeOutcome, 'not_in_force', `${on} is outside the verified California utility period`);
+    assert.equal(answer.result, null);
   }
 });
 
@@ -746,8 +851,9 @@ test('program decisions: state and multi-step roots expose missing facts and res
     ['national-school-lunch-program', 'US', '2026-06-30'],
     ['summer-ebt', 'US', '2026-06-30'],
   ]) {
-    assert.throws(() => service.evaluateProgramDecision({ program, jurisdiction, on }),
-      { status: 404, code: 'no_version_in_force' });
+    const answer = service.evaluateProgramDecision({ program, jurisdiction, on });
+    assert.equal(answer.runtimeOutcome, 'not_in_force');
+    assert.equal(answer.result, null);
   }
 });
 
@@ -766,8 +872,8 @@ test('rule library: watchRuleService reloads edits, survives invalid JSON, and l
   mkdirSync(join(dir, 'catalogs'), { recursive: true });
   mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
   copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
-  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
-  writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/1","decisions":[]}\n');
+  for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json', 'jurisdiction-hierarchy.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
+  writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/3","coverage":{"defaults":{"registered":{"applicability":"applicable","coverage":"partial","lifecycle":"active","validationEvidence":[]},"unregistered":{"applicability":"unknown","coverage":"not_assessed","lifecycle":null,"validationEvidence":[]}}},"decisions":[]}\n');
   const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
   copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);
 

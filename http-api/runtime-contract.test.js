@@ -670,6 +670,7 @@ test('runtime contract: HTTP, MCP, and the published Worker return the same prog
   try {
     const register = JSON.parse(readFileSync(new URL('../catalogs/decision-rules.json', import.meta.url), 'utf8'));
     for (const decision of register.decisions) {
+      if (!decision.ruleId) continue;
       const { rule } = service.getRule({ id: decision.ruleId });
       for (const example of rule.tests) {
         const args = { program: decision.program, jurisdiction: decision.jurisdiction, facts: example.facts, on: example.on };

@@ -16,6 +16,7 @@
     "promote-release": "node rule-publishing/promote-release-channel.js",
     "db:migrate": "node-pg-migrate",
     "check-rules": "node rule-checks/run-all-checks.js",
+    "decisions:refresh": "python3 catalogs/generate-decision-assessments.py --write",
     "readme-counts": "node rule-checks/readme-counts.js",
     "sonar:report": "node scripts/read-sonar-report.mjs",
     "test:unit": "node --test \"rule-engine/*.test.js\" \"rule-lookup/*.test.js\" \"rule-authoring/*.test.js\" \"http-api/http-api.test.js\" \"http-api/runtime-contract.test.js\" \"mcp-server/*.test.js\" \"rule-browser/*.test.js\" \"rule-publishing/build-release.test.js\" \"rule-publishing/release-approved-rules.test.js\" \"rule-publishing/release-order.test.js\" \"http-api-worker/*.test.js\" \"rule-checks/*.test.js\" \"rule-import/*.test.js\"",
@@ -26,6 +27,7 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "esbuild": "^0.28.2",
     "pg": "^8.23.1",
     "rate-limiter-flexible": "^11.9.0"
   },

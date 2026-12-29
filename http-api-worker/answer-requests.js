@@ -8,7 +8,7 @@
 // browsers: it takes only application/json and its answer carries no CORS header, so a page cannot send facts to it.
 import { RosterError, RuleBook, RuleError, SOCIAL_SECURITY_FEED_RULE_IDS, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { FACTS_NOTICE, ServiceError, day, page, unavailableVerification } from '../rule-lookup/rule-answers.js';
-import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions } from '../rule-lookup/program-decisions.js';
+import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage } from '../rule-lookup/program-decisions.js';
 import { buildOpenApiDocument, listOpenApiRoutes } from '../http-api/openapi.js';
 import { entityTag, sameEntity } from '../http-api/entity-tags.js';
 import { errorDocsUrl } from '../http-api/error-links.js';
@@ -100,6 +100,13 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     if (!rules.some((r) => r.id === id)) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${id}.`);
     return new RuleBook(rules);
   };
+  const decisionIndex = async (commit, catalogs) => indexProgramDecisions({
+    programs: catalogs.programs.programs,
+    jurisdictions: catalogs.jurisdictions.jurisdictions,
+    decisionRules: catalogs.decisionRules,
+    jurisdictionHierarchy: catalogs.jurisdictionHierarchy?.jurisdictions,
+    ruleMaterialIndex: await store.ruleMaterialIndex(commit),
+  });
   const versionOrNull = (rules, id, d) => { try { return rules.versionOn(id, d); } catch (error) { if (error instanceof RuleError) return null; throw error; } };
   const engineTypesAnswer = async (r, cache) => {
     const dts = await store.engineTypes?.(r.commit) ?? null;
@@ -213,35 +220,38 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     { method: 'GET', path: '/v1/programs', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['programs'])).programs.programs, { release: r }); } },
     { method: 'GET', path: '/v1/jurisdictions', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['jurisdictions'])).jurisdictions.jurisdictions, { release: r }); } },
     { method: 'GET', path: '/v1/facts', run: async (m, q) => { const r = await latest(q); return json((await store.catalogs(r.commit, ['facts'])).facts.facts, { release: r }); } },
+    { method: 'GET', path: '/v1/decisions/coverage', run: async (m, q) => {
+      const r = await latest(q);
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);
+      const indexedDecisions = await decisionIndex(r.commit, catalogs);
+      return json(summarizeProgramDecisionCoverage({
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex: indexedDecisions,
+      }), { release: r });
+    } },
     { method: 'GET', path: '/v1/decisions', run: async (m, q) => {
       const r = await latest(q);
-      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
-      const decisionIndex = indexProgramDecisions({
-        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
-      });
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);
+      const indexedDecisions = await decisionIndex(r.commit, catalogs);
       return json(listProgramDecisions({
-        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex: indexedDecisions,
       }), { release: r });
     } },
     { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: async (m, q) => {
       const r = await latest(q);
-      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
-      const decisionIndex = indexProgramDecisions({
-        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
-      });
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);
+      const indexedDecisions = await decisionIndex(r.commit, catalogs);
       return json(describeProgramDecision({
-        program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+        program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex: indexedDecisions,
       }), { release: r });
     } },
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, request) => {
       const body = await readJsonBody(request);
       const r = await latest(q);
-      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
-      const decisionIndex = indexProgramDecisions({
-        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
-      });
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);
+      const indexedDecisions = await decisionIndex(r.commit, catalogs);
       const description = describeProgramDecision({
-        program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+        program: m[1], jurisdiction: decodeJurisdiction(m[2]), programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions,
+        decisionIndex: indexedDecisions, includeRuleIds: false,
       });
       const includeSocialSecurityFeeds = body.roster !== null && body.roster !== undefined;
       const rules = description.ruleId ? await book(r.commit, description.ruleId, { includeSocialSecurityFeeds }) : null;
@@ -254,7 +264,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         memberId: body.memberId ?? null,
         on: body.on,
         catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
-        decisionIndex,
+        decisionIndex: indexedDecisions,
         book: rules,
         release: r,
       });
@@ -280,17 +290,16 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
       if (!Array.isArray(programs) || !Array.isArray(ruleIds)) {
         throw new ServiceError(400, 'bad_roster', 'programs and ruleIds must be arrays.');
       }
-      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules']);
-      const decisionIndex = indexProgramDecisions({
-        programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionRules: catalogs.decisionRules,
-      });
+      const catalogs = await store.catalogs(r.commit, ['programs', 'jurisdictions', 'decisionRules', 'jurisdictionHierarchy']);
+      const indexedDecisions = await decisionIndex(r.commit, catalogs);
       const defaultJurisdiction = body.jurisdiction ?? 'US';
       const decisions = [];
       for (const spec of programs) {
         const prog = typeof spec === 'string' ? spec : spec?.program;
         const juris = typeof spec === 'string' ? defaultJurisdiction : (spec?.jurisdiction ?? defaultJurisdiction);
         const desc = describeProgramDecision({
-          program: prog, jurisdiction: juris, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+          program: prog, jurisdiction: juris, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions,
+          decisionIndex: indexedDecisions, includeRuleIds: false,
         });
         const rules = desc.ruleId ? await book(r.commit, desc.ruleId, { includeSocialSecurityFeeds: true }) : null;
         decisions.push(evaluateRosterDecision({
@@ -302,7 +311,7 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
           memberId: typeof spec === 'object' ? (spec?.memberId ?? body.memberId ?? null) : (body.memberId ?? null),
           on: d,
           catalogs: { programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions },
-          decisionIndex,
+          decisionIndex: indexedDecisions,
           book: rules,
           release: r,
         }));

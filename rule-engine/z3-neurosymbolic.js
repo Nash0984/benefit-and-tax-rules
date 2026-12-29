@@ -1213,16 +1213,6 @@ export async function solveRuleWithZ3Async(book, id, { facts = {}, roster = null
   return scoped.derivedUnit ? { ...res, entity: scoped.entity, derivedUnit: scoped.derivedUnit } : res;
 }
 
-function factSignature(record, book, day) {
-  const inputs = (record.inputs ?? []).map((i) => i.fact).filter(Boolean);
-  if (inputs.length > 0) return [...new Set(inputs)].sort((a, b) => a.localeCompare(b)).join('\u0000');
-  try {
-    return book.missingFacts(record.id, {}, day).sort((a, b) => a.localeCompare(b)).join('\u0000');
-  } catch {
-    return '';
-  }
-}
-
 function axiomCitations(version) {
   return (version.legal_basis ?? []).map((b) => ({
     citation: b.citation,
@@ -1231,10 +1221,18 @@ function axiomCitations(version) {
   }));
 }
 
+function stableRuleData(value) {
+  if (Array.isArray(value)) return value.map(stableRuleData);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.keys(value).sort((a, b) => a.localeCompare(b))
+      .map((key) => [key, stableRuleData(value[key])]));
+  }
+  return value;
+}
+
 /**
- * Selects active boolean eligibility axioms (TBox) for a (program, jurisdiction) pair on a given date.
- * Applies .v2 deduplication, state-over-federal floor precedence by fact signature, and vocabulary
- * filtering against supplied ABox facts while transparently reporting unverified axioms.
+ * Select active boolean eligibility axioms by the pinned jurisdiction graph.
+ * In-scope records with identical fact inputs but different logic require declared composition.
  */
 export function selectProgramAxioms(book, {
   program,
@@ -1252,6 +1250,19 @@ export function selectProgramAxioms(book, {
     return { status: 'unresolved', reasonCode: 'RULE_FACTS_INVALID', message: 'ruleIds must be an array of rule identifier strings.' };
   }
 
+  const jurisdictionScope = book.jurisdictionScope;
+  const jurisdictionChain = jurisdictionScope?.ancestors.get(jurisdiction);
+  if (jurisdiction !== 'US' && !jurisdictionScope) {
+    return { status: 'unresolved', reasonCode: 'JURISDICTION_HIERARCHY_UNAVAILABLE' };
+  }
+  if (jurisdictionScope && !jurisdictionChain) {
+    return { status: 'unresolved', reasonCode: 'UNKNOWN_JURISDICTION' };
+  }
+  const sourceJurisdictions = jurisdiction === 'US'
+    ? ['US']
+    : (jurisdictionChain ?? [jurisdiction]).filter((id) => includeFederalFloor || id !== 'US');
+  const sourceJurisdictionOrder = new Map(sourceJurisdictions.map((id, index) => [id, index]));
+
   const allRecords = [];
   const allIds = typeof book.ids === 'function' ? book.ids() : book.rules.keys();
   for (const id of allIds) {
@@ -1259,9 +1270,7 @@ export function selectProgramAxioms(book, {
     // Explicit rule IDs may only narrow the selection; they must never widen it beyond the requested program and jurisdiction.
     if (ruleIds !== null && !ruleIds.includes(id)) continue;
     if (record.program !== program) continue;
-    const matchesJurisdiction = record.jurisdiction === jurisdiction
-      || (includeFederalFloor && jurisdiction !== 'US' && record.jurisdiction === 'US');
-    if (!matchesJurisdiction) continue;
+    if (!sourceJurisdictionOrder.has(record.jurisdiction)) continue;
     if (ruleIds === null && scope === 'formal' && !id.startsWith('fr-')) continue;
     if (record.unit !== 'bool') continue;
     let version;
@@ -1274,19 +1283,56 @@ export function selectProgramAxioms(book, {
     allRecords.push({ record, version });
   }
 
-  let candidates = allRecords;
-  if (ruleIds === null) {
-    const activeIds = new Set(allRecords.map((x) => x.record.id));
-    candidates = allRecords.filter(({ record }) => !activeIds.has(`${record.id}.v2`));
+  const candidates = allRecords;
+
+  const candidatesById = new Map(candidates.map(({ record, version }) => [record.id, { record, version }]));
+  const replacedBy = new Map();
+  for (const { record } of candidates) {
+    const replacedId = record.authority?.replaces;
+    if (typeof replacedId === 'string' && candidatesById.has(replacedId)) {
+      const replacingIds = replacedBy.get(replacedId) ?? [];
+      replacingIds.push(record.id);
+      replacedBy.set(replacedId, replacingIds);
+    }
   }
-
-  const stateRecords = candidates.filter(({ record }) => record.jurisdiction === jurisdiction);
-  const stateSignatures = new Set(stateRecords.map(({ record }) => factSignature(record, book, day)).filter(Boolean));
-  const federalRecords = jurisdiction === 'US'
-    ? []
-    : candidates.filter(({ record }) => record.jurisdiction === 'US' && !stateSignatures.has(factSignature(record, book, day)));
-
-  const ordered = [...stateRecords, ...federalRecords].sort((a, b) => a.record.id.localeCompare(b.record.id));
+  const superseded = [...replacedBy].map(([ruleId, replacingRuleIds]) => ({
+    ruleId,
+    replacedBy: replacingRuleIds.sort((a, b) => a.localeCompare(b)),
+    jurisdiction: candidatesById.get(ruleId).record.jurisdiction,
+  })).sort((a, b) => a.ruleId.localeCompare(b.ruleId));
+  const ordered = candidates
+    .filter(({ record }) => !replacedBy.has(record.id))
+    .sort((a, b) => sourceJurisdictionOrder.get(a.record.jurisdiction) - sourceJurisdictionOrder.get(b.record.jurisdiction)
+      || a.record.id.localeCompare(b.record.id));
+  const compositionConflicts = [];
+  const factSignatures = ordered.map(({ record, version }) => ({
+    record,
+    facts: [...new Set((version.inputs ?? record.inputs ?? []).map(({ fact }) => fact).filter((fact) => typeof fact === 'string'))].sort((a, b) => a.localeCompare(b)),
+    semantics: JSON.stringify(stableRuleData({
+      inputs: version.inputs ?? record.inputs ?? [],
+      kind: record.kind,
+      unit: record.unit,
+      period: record.period,
+      logic: version.logic ?? null,
+      value: version.value ?? null,
+      lookup: version.lookup ?? null,
+    })),
+  })).filter(({ facts }) => facts.length > 0);
+  for (let left = 0; left < factSignatures.length; left += 1) {
+    for (let right = left + 1; right < factSignatures.length; right += 1) {
+      const a = factSignatures[left];
+      const b = factSignatures[right];
+      if (a.facts.length !== b.facts.length
+        || a.facts.some((fact, index) => fact !== b.facts[index])
+        || a.semantics === b.semantics) continue;
+      compositionConflicts.push({
+        ruleIds: [a.record.id, b.record.id].sort((x, y) => x.localeCompare(y)),
+        jurisdictions: [a.record.jurisdiction, b.record.jurisdiction],
+        sharedFacts: a.facts,
+      });
+    }
+  }
+  compositionConflicts.sort((a, b) => a.ruleIds[0].localeCompare(b.ruleIds[0]) || a.ruleIds[1].localeCompare(b.ruleIds[1]));
 
   const applicable = [];
   const unverified = [];
@@ -1302,6 +1348,8 @@ export function selectProgramAxioms(book, {
       title: record.title ?? record.id,
       jurisdiction: record.jurisdiction,
       layer: record.jurisdiction === 'US' && jurisdiction !== 'US' ? 'federal_floor' : 'jurisdiction',
+      relationship: record.jurisdiction === jurisdiction ? 'direct' : 'inherited',
+      ...(record.authority?.replaces ? { replaces: record.authority.replaces, authorityType: record.authority.type } : {}),
       citations: axiomCitations(version),
     };
     if (missing.length === 0) {
@@ -1318,6 +1366,8 @@ export function selectProgramAxioms(book, {
     day,
     applicable,
     unverified,
+    superseded,
+    compositionConflicts,
   };
 }
 
@@ -1336,6 +1386,17 @@ export function compileProgramToSmtLib(book, {
 } = {}) {
   const selected = selectProgramAxioms(book, { program, jurisdiction, day, facts, ruleIds, includeFederalFloor, scope });
   if (selected.status !== 'ready') return selected;
+  if (selected.compositionConflicts.length > 0) {
+    return {
+      status: 'unresolved',
+      reasonCode: 'RULE_COMPOSITION_UNDECLARED',
+      program,
+      jurisdiction,
+      day,
+      compositionConflicts: selected.compositionConflicts,
+      supersededAxioms: selected.superseded,
+    };
+  }
   if (selected.applicable.length === 0) {
     return {
       status: 'unresolved',
@@ -1344,6 +1405,8 @@ export function compileProgramToSmtLib(book, {
       jurisdiction,
       day,
       unverifiedAxioms: selected.unverified,
+      supersededAxioms: selected.superseded,
+      compositionConflicts: selected.compositionConflicts,
       missingFacts: [...new Set(selected.unverified.flatMap((u) => u.missingFacts))].sort((a, b) => a.localeCompare(b)),
     };
   }
@@ -1385,6 +1448,8 @@ export function compileProgramToSmtLib(book, {
       title: item.title,
       jurisdiction: item.jurisdiction,
       layer: item.layer,
+      relationship: item.relationship,
+      ...(item.replaces ? { replaces: item.replaces, authorityType: item.authorityType } : {}),
       citations: item.citations,
       quoteHashes: qc.quoteHashes,
     });
@@ -1399,6 +1464,8 @@ export function compileProgramToSmtLib(book, {
       day,
       skippedAxioms,
       unverifiedAxioms: selected.unverified,
+      supersededAxioms: selected.superseded,
+      compositionConflicts: selected.compositionConflicts,
     };
   }
 
@@ -1419,6 +1486,8 @@ export function compileProgramToSmtLib(book, {
     compiledAxioms,
     skippedAxioms,
     unverifiedAxioms: selected.unverified,
+    supersededAxioms: selected.superseded,
+    compositionConflicts: selected.compositionConflicts,
     declarations: compiler.declarations,
     ruleAssertions: compiler.ruleAssertions,
     factAssertions: compiler.factAssertions,
@@ -1487,6 +1556,8 @@ function finalizeProgramSolvedResult(book, facts, day, compiled, raw) {
     satisfiedAxioms: (solved.satisfiedAxioms ?? []).map((id) => axiomMap.get(id)).filter(Boolean),
     violatedAxioms: (solved.violatedAxioms ?? []).map((id) => axiomMap.get(id)).filter(Boolean),
     unverifiedAxioms: compiled.unverifiedAxioms,
+    supersededAxioms: compiled.supersededAxioms,
+    compositionConflicts: compiled.compositionConflicts,
     skippedAxioms: compiled.skippedAxioms,
     unsatCore: solved.unsatCore ?? null,
     counterfactuals: solved.counterfactuals ?? [],

@@ -1,0 +1,15 @@
+{
+  "format": "program-scope-anchors/1",
+  "anchors": [
+    {
+      "program": "peco-matching-energy-assistance-fund",
+      "jurisdiction": "PA",
+      "scopeDescription": "The Matching Energy Assistance Fund is limited to eligible PECO customers in PECO's Pennsylvania service territory; it is not a statewide benefit."
+    },
+    {
+      "program": "tax-pa40",
+      "jurisdiction": "PA",
+      "scopeDescription": "Pennsylvania personal income tax rules apply to Pennsylvania filers; Philadelphia tax rules remain separately labeled local components."
+    }
+  ]
+}

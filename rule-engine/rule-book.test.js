@@ -21,9 +21,10 @@ import {
   verifyUniqueDecisionTableWithZ3,
 } from './z3-neurosymbolic.js';
 import { Z3WorkerPool } from './z3-worker-pool.js';
-import { readRuleFiles } from '../rule-lookup/rule-library.js';
+import { readCatalogs, readRuleFiles } from '../rule-lookup/rule-library.js';
 
 const sha256 = (s) => crypto.createHash('sha256').update(s, 'utf8').digest('hex');
+const jurisdictionHierarchy = readCatalogs().jurisdictionHierarchy;
 
 const makeRule = (id, version, extra = {}) => ({
   format: 'rule-record/1',
@@ -224,21 +225,21 @@ test('checkGovernance flags missing authority.replaces and bounded_by violations
 
 test('checkGovernance needs a replaced rule that sits above and an authority type, as the publish check does', () => {
   const fed = makeRule('fed.rule', { value: 100 }, { jurisdiction: 'US' });
-  const ok = new RuleBook([fed, makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { type: 'jurisdiction_only', replaces: 'fed.rule' } })]);
+  const ok = new RuleBook([fed, makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { type: 'jurisdiction_only', replaces: 'fed.rule' } })], { jurisdictionHierarchy });
   assert.deepEqual(ok.checkGovernance('2026-03-01'), { ok: true, problems: [] });
 
   const sideways = new RuleBook([fed,
     makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { type: 'jurisdiction_only', replaces: 'fed.rule' } }),
-    makeRule('ak.rule', { value: 40 }, { jurisdiction: 'AK', authority: { type: 'jurisdiction_only', replaces: 'al.rule' } })]);
+    makeRule('ak.rule', { value: 40 }, { jurisdiction: 'AK', authority: { type: 'jurisdiction_only', replaces: 'al.rule' } })], { jurisdictionHierarchy });
   const sidewaysResult = sideways.checkGovernance('2026-03-01');
   assert.equal(sidewaysResult.ok, false);
-  assert.match(sidewaysResult.problems[0], /ak\.rule: authority\.replaces targets al\.rule of jurisdiction AL, which is not above AK/u);
+  assert.match(sidewaysResult.problems[0], /ak\.rule: authority\.replaces targets al\.rule of jurisdiction AL, which is not an ancestor of AK/u);
 
-  const noType = new RuleBook([fed, makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { replaces: 'fed.rule' } })]);
+  const noType = new RuleBook([fed, makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL', authority: { replaces: 'fed.rule' } })], { jurisdictionHierarchy });
   assert.match(noType.checkGovernance('2026-03-01').problems[0], /must name its authority type/u);
 
-  const county = new RuleBook([makeRule('al.rule', { value: 50 }, { jurisdiction: 'AL' }),
-    makeRule('al-cook.rule', { value: 40 }, { jurisdiction: 'AL-COOK', authority: { type: 'option', replaces: 'al.rule' } })]);
+  const county = new RuleBook([makeRule('al.rule', { value: 50 }, { jurisdiction: 'IL' }),
+    makeRule('cook.rule', { value: 40 }, { jurisdiction: 'COOK', authority: { type: 'option', replaces: 'al.rule' } })], { jurisdictionHierarchy });
   assert.equal(county.checkGovernance('2026-03-01').ok, true);
 });
 
@@ -717,24 +718,50 @@ test('pre-compiled SMT-LIB 2 closure cache and non-blocking out-of-process Z3Wor
   }
 });
 
-test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal floor layering, unsat core, and joint counterfactuals', async () => {
-  const book = new RuleBook(readRuleFiles().map((f) => f.rule));
+test('joint Z3 program solver reports undeclared cross-jurisdiction composition and verifies an explicit axiom set', async () => {
   const day = '2026-03-01';
+  const incomeRule = (id, jurisdiction, fact, percent) => makeRule(id, {
+    inputs: [{ fact, unit: 'cents' }, { fact: 'federal_poverty_level', unit: 'cents' }],
+    logic: { expr: { op: 'le', args: [{ fact }, { op: 'div', args: [{ op: 'mul', args: [percent, { fact: 'federal_poverty_level' }] }, 100] }] } },
+  }, { program: 'snap', jurisdiction, unit: 'bool', period: 'none' });
+  const book = new RuleBook([
+    incomeRule('test.us-snap-gross', 'US', 'gross_monthly_income', 130),
+    incomeRule('test.pa-snap-gross', 'PA', 'gross_monthly_income', 160),
+    incomeRule('test.us-snap-net', 'US', 'net_monthly_income', 100),
+    makeRule('test.pa-snap-household-size', {
+      inputs: [{ fact: 'household_size', unit: 'count' }],
+      logic: { expr: { op: 'ge', args: [{ fact: 'household_size' }, 1] } },
+    }, { program: 'snap', jurisdiction: 'PA', unit: 'bool', period: 'none' }),
+    makeRule('test.pa-snap-resources', {
+      inputs: [{ fact: 'countable_resources', unit: 'cents' }],
+      logic: { expr: { op: 'le', args: [{ fact: 'countable_resources' }, 300000] } },
+    }, { program: 'snap', jurisdiction: 'PA', unit: 'bool', period: 'none' }),
+  ], { jurisdictionHierarchy });
   const pool = new Z3WorkerPool({ poolSize: 1, maxQueueSize: 4 });
   try {
-    // 1. Household at 150% FPL with $2,000 resources and net income <= 100% FPL:
-    //    PA BBCE (200% FPL) supersedes federal 130% FPL floor, while federal net income (100% FPL) layers in.
+    const implicitComposition = await solveProgramWithZ3Async(book, {
+      program: 'snap',
+      jurisdiction: 'PA',
+      day,
+      facts: { gross_monthly_income: 225000, federal_poverty_level: 150000 },
+      pool,
+    });
+    assert.equal(implicitComposition.status, 'unresolved');
+    assert.equal(implicitComposition.reasonCode, 'RULE_COMPOSITION_UNDECLARED');
+    assert.deepEqual(implicitComposition.compositionConflicts[0].ruleIds, ['test.pa-snap-gross', 'test.us-snap-gross']);
+
+    const selectedRules = ['test.pa-snap-gross', 'test.pa-snap-household-size', 'test.pa-snap-resources', 'test.us-snap-net'];
+    // Solver mechanics are tested only after the applicable set is explicitly declared.
     const eligible = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
+      ruleIds: selectedRules,
       facts: {
-        gross_monthly_income: 225000,   // 150% of $1,500 FPL -> passes PA BBCE 200%, would fail federal 130%
-        net_monthly_income: 140000,     // 93% of $1,500 FPL -> passes federal 100% net floor
+        gross_monthly_income: 225000,
+        net_monthly_income: 140000,
         federal_poverty_level: 150000,
-        countable_resources: 200000,    // $2,000 -> passes PA $3,000 resource limit
-        elderly_or_disabled: false,
-        snap_categorically_eligible: false,
+        countable_resources: 200000,
       },
       pool,
     });
@@ -743,25 +770,22 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
     assert.equal(eligible.sat, 'sat');
     assert.equal(eligible.jsAgreement, true);
     const eligibleIds = eligible.applicableAxioms.map((a) => a.ruleId);
-    assert.ok(eligibleIds.includes('fr-pa-snap-gross-income-160fpl.v2'));
-    assert.ok(eligibleIds.includes('fr-pa-snap-resource-limit'));
-    assert.ok(eligibleIds.includes('fr-fed-snap-net-income'));
-    assert.equal(eligibleIds.includes('fr-fed-snap-gross-income'), false, 'PA BBCE gross income supersedes federal 130% floor');
+    assert.ok(eligibleIds.includes('test.pa-snap-gross'));
+    assert.ok(eligibleIds.includes('test.pa-snap-resources'));
+    assert.ok(eligibleIds.includes('test.us-snap-net'));
     assert.ok(eligible.unverifiedAxioms.length > 0, 'Unprovided-fact axioms are transparently reported');
 
-    // 2. Household exceeding BOTH PA BBCE gross income (200% FPL = $3,000) AND resource limit ($3,000):
-    //    Z3 returns UNSAT with both violated axioms, unsat core, and joint counterfactuals.
+    // Joint denial includes both deliberately selected failing axioms and yields a combined unsat core.
     const denied = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
+      ruleIds: selectedRules,
       facts: {
-        gross_monthly_income: 320000,   // $3,200 > $3,000 (200% of $1,500)
+        gross_monthly_income: 300000,
         net_monthly_income: 140000,
         federal_poverty_level: 150000,
-        countable_resources: 400000,    // $4,000 > $3,000 limit
-        elderly_or_disabled: false,
-        snap_categorically_eligible: false,
+        countable_resources: 400000,
       },
       pool,
     });
@@ -770,17 +794,18 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
     assert.equal(denied.sat, 'unsat');
     assert.equal(denied.jsAgreement, true);
     const violatedIds = denied.violatedAxioms.map((a) => a.ruleId);
-    assert.ok(violatedIds.includes('fr-pa-snap-gross-income-160fpl.v2'));
-    assert.ok(violatedIds.includes('fr-pa-snap-resource-limit'));
+    assert.ok(violatedIds.includes('test.pa-snap-gross'));
+    assert.ok(violatedIds.includes('test.pa-snap-resources'));
     assert.ok(denied.unsatCore.rules.length >= 1);
 
-    // 3. Single-fact denial on gross income produces an exact joint-TBox counterfactual (gross_monthly_income -> 300000)
+    // Single-fact denial produces the exact nearest passing gross-income counterfactual.
     const incomeDenied = await solveProgramWithZ3Async(book, {
       program: 'snap',
       jurisdiction: 'PA',
       day,
+      ruleIds: selectedRules,
       facts: {
-        gross_monthly_income: 320000,   // $3,200 > $3,000
+        gross_monthly_income: 260000,
         net_monthly_income: 140000,
         federal_poverty_level: 150000,
         countable_resources: 200000,
@@ -790,7 +815,7 @@ test('joint TBox + ABox Z3 program solver verifies real PA SNAP axioms, federal 
       pool,
     });
     assert.equal(incomeDenied.decision, 'ineligible');
-    assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'gross_monthly_income')?.to, 300000);
+    assert.equal(incomeDenied.counterfactuals.find((c) => c.fact === 'gross_monthly_income')?.to, 240000);
   } finally {
     await pool.shutdown();
   }

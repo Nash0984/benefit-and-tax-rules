@@ -4,9 +4,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RuleBook } from './rule-book.js';
 import { selectProgramAxioms } from './z3-neurosymbolic.js';
-import { readRuleFiles } from '../rule-lookup/rule-library.js';
+import { readCatalogs, readRuleFiles } from '../rule-lookup/rule-library.js';
 
-const book = new RuleBook(readRuleFiles().map((f) => f.rule));
+const book = new RuleBook(readRuleFiles().map((f) => f.rule), { jurisdictionHierarchy: readCatalogs().jurisdictionHierarchy });
 const day = '2026-03-01';
 
 test('selectProgramAxioms: explicit ruleIds must not bypass program validation', () => {
@@ -275,4 +275,60 @@ test('selectProgramAxioms: multiple out-of-scope rules are all rejected', () => 
   const allRuleIds = [...result.applicable, ...result.unverified].map(r => r.ruleId);
   assert.ok(!allRuleIds.includes(medicaidRuleId), 'Medicaid rule should be rejected');
   assert.ok(!allRuleIds.includes(tanfRuleId), 'TANF rule should be rejected');
+});
+
+test('jurisdiction selection follows the pinned graph through local, state, and federal levels', () => {
+  const template = book.rule('fr-fed-snap-gross-income');
+  const makeRecord = (id, jurisdiction, replaces) => ({
+    ...structuredClone(template),
+    id,
+    program: 'snap',
+    jurisdiction,
+    inputs: [{ fact: `${id}.input`, unit: 'cents' }],
+    ...(replaces ? { authority: { type: 'local_option', replaces } } : {}),
+  });
+  const hierarchyBook = new RuleBook([
+    makeRecord('fr-us-example', 'US'),
+    makeRecord('fr-il-example', 'IL'),
+    makeRecord('fr-cook-example', 'COOK', 'fr-il-example'),
+    makeRecord('fr-wi-example', 'WI'),
+  ], { jurisdictionHierarchy: readCatalogs().jurisdictionHierarchy });
+
+  const selected = selectProgramAxioms(hierarchyBook, {
+    program: 'snap',
+    jurisdiction: 'COOK',
+    day,
+    facts: {},
+  });
+  const selectedIds = [...selected.applicable, ...selected.unverified].map(({ ruleId }) => ruleId);
+  assert.deepEqual(selectedIds, ['fr-cook-example', 'fr-us-example']);
+  assert.deepEqual(selected.superseded, [{
+    ruleId: 'fr-il-example',
+    replacedBy: ['fr-cook-example'],
+    jurisdiction: 'IL',
+  }]);
+  assert.equal(selectedIds.includes('fr-wi-example'), false);
+
+  const noFederalFloor = selectProgramAxioms(hierarchyBook, {
+    program: 'snap',
+    jurisdiction: 'COOK',
+    day,
+    facts: {},
+    includeFederalFloor: false,
+  });
+  assert.deepEqual([...noFederalFloor.applicable, ...noFederalFloor.unverified].map(({ ruleId }) => ruleId), ['fr-cook-example']);
+});
+
+test('selection does not treat a version-like id suffix as precedence', () => {
+  const result = selectProgramAxioms(book, {
+    program: 'snap',
+    jurisdiction: 'PA',
+    day,
+    facts: {},
+  });
+  const selectedIds = new Set([...result.applicable, ...result.unverified].map(({ ruleId }) => ruleId));
+  assert.equal(selectedIds.has('fr-pa-snap-gross-income-160fpl'), true);
+  assert.equal(selectedIds.has('fr-pa-snap-gross-income-160fpl.v2'), true);
+  assert.ok(result.compositionConflicts.some(({ ruleIds }) => ruleIds.includes('fr-fed-snap-gross-income')
+    && ruleIds.includes('fr-pa-snap-gross-income-160fpl.v2')));
 });

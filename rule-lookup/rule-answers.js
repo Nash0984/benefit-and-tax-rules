@@ -4,7 +4,7 @@
 import { isIsoDate } from '../rule-engine/rule-book.js';
 
 export { isIsoDate };
-export const FACTS_NOTICE = 'The facts you send reach this service and, when an independent check is requested, its configured solver service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run rule-engine/rule-book.js itself.';
+export const FACTS_NOTICE = 'The facts you send reach this service and, when an independent check is requested, its configured solver service. Do not send a household\'s real personal facts unless that is acceptable for this deployment. A browser can instead fetch rules and run the bundled engine itself.';
 const UNSUPPORTED_VERIFICATION = new Set([
   'RULE_UNSUPPORTED',
   'RULE_LOGIC_UNSUPPORTED',

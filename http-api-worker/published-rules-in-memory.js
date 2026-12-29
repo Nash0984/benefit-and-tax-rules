@@ -1,5 +1,7 @@
 // The same reads as published-rules-in-postgres.js, answered from releases built in memory by
 // rule-publishing/build-release.js. The tests run the worker on it, and on Postgres, and expect the same answers.
+import { buildRuleMaterialIndex } from '../rule-lookup/program-decisions.js';
+
 const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 const CATALOG_KEYS = new Set([
   'programs',
@@ -46,6 +48,7 @@ export function publishedRulesInMemory(releases, { channels = {} } = {}) {
     },
     async rulePath(commit, id) { return find(commit).byId.get(id)?.path ?? null; },
     async manifest(commit) { return find(commit).built.manifest; },
+    async ruleMaterialIndex(commit) { return buildRuleMaterialIndex(find(commit).built.rules); },
     async searchRules(commit, { program, jurisdiction, kind, words, limit, offset }) {
       const hits = find(commit).built.rules.filter((r) => (!program || r.program === program) && (!jurisdiction || r.jurisdiction === jurisdiction)
         && (!kind || r.kind === kind) && words.every((w) => r.searchText.includes(w)));

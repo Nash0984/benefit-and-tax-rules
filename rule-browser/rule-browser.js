@@ -173,7 +173,7 @@ async function renderRelease(current) {
     ['Local HTTP API', 'POST /v1/rules/{id}/evaluate (verify: true enables Z3)', 'RuleBook calculation with an optional independent check; facts are sent only when the route is called'],
     ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and automated rule-checking engine exposed to AI assistants'],
     ['Published Cloudflare Worker', 'POST /v1/rules/{id}/evaluate; GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'The same calculation route offers an independent check when its configured solver service is available'],
-    ['Pinned consumer releases', 'rules/ + rule-engine/rule-book.js + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
+    ['Pinned consumer releases', 'Rules + bundled browser engine + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
   ];
   const topPrograms = [...programs].sort((a, b) => b.ruleCount - a.ruleCount).slice(0, ROWS_ON_FIRST_SCREENS);
   const topJurisdictions = exampleJurisdictions(jurisdictions);

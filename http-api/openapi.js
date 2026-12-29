@@ -29,7 +29,7 @@ const PUBLISHED_RELEASE_PATHS = {
     description: 'One line per rule, in id order: the SHA-256 of the whole record, the SHA-256 of its running view, and its id, separated by spaces. Its own SHA-256 is the release\'s manifestSha256.',
     responses: { 200: { description: 'The manifest. It never changes.', ...release, content: { 'text/plain': { schema: { type: 'string' } } } }, ...errors(404) },
   } },
-  '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The ES module rule-engine/rule-book.js at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
+  '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The self-contained browser engine bundle at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
   '/v1/releases/{commit}/engine.d.ts': { get: { tags: ['Engine'], summary: 'TypeScript declarations for the engine of one release', operationId: 'getReleaseEngineTypes', parameters: [COMMIT], responses: { 200: { description: 'The TypeScript declarations rule-engine/rule-book.d.ts at that commit. It never changes.', ...release, content: { 'text/typescript': { schema: { type: 'string' } } } }, ...errors(404) } } },
   '/v1/releases/{commit}/changes': { get: {
     tags: ['Releases'], summary: 'The rules that differ from another release', operationId: 'getReleaseChanges',
@@ -83,18 +83,19 @@ export function buildOpenApiDocument({
       '/v1/programs': { get: { tags: ['Catalogs'], summary: 'Every program with its rule count and jurisdictions', operationId: 'listPrograms', responses: { 200: json({ type: 'array', items: ref('Program') }, 'The programs.') } } },
       '/v1/jurisdictions': { get: { tags: ['Catalogs'], summary: 'Every jurisdiction with its rule count and programs', operationId: 'listJurisdictions', responses: { 200: json({ type: 'array', items: ref('Jurisdiction') }, 'The jurisdictions.') } } },
       '/v1/facts': { get: { tags: ['Catalogs'], summary: 'Every fact a rule can read, with its unit', operationId: 'listFacts', responses: { 200: json({ type: 'array', items: ref('Fact') }, 'The facts.') } } },
-      '/v1/decisions': { get: { tags: ['Catalogs'], summary: 'Every program and jurisdiction decision mapping, including unsupported pairs', operationId: 'listProgramDecisions', responses: { 200: json({ type: 'array', items: ref('ProgramDecision') }, 'Every program-by-jurisdiction pair.') } } },
+      '/v1/decisions/coverage': { get: { tags: ['Catalogs'], summary: 'Counts pair applicability and rule coverage', operationId: 'summarizeProgramDecisionCoverage', responses: { 200: json(ref('ProgramDecisionCoverageSummary'), 'Counts applicable, non-applicable, out-of-scope, unresolved and unassessed pairs separately.') } } },
+      '/v1/decisions': { get: { tags: ['Catalogs'], summary: 'Every program and jurisdiction coverage assessment', operationId: 'listProgramDecisions', responses: { 200: json({ type: 'array', items: ref('ProgramDecision') }, 'Every program-by-jurisdiction pair, including pairs whose applicability has not been assessed.') } } },
       '/v1/decisions/{program}/{jurisdiction}': {
         get: {
-          tags: ['Catalogs'], summary: 'A program and jurisdiction decision mapping', operationId: 'getProgramDecision',
+          tags: ['Catalogs'], summary: 'A program and jurisdiction coverage assessment', operationId: 'getProgramDecision',
           parameters: [PROGRAM_ID, JURISDICTION_ID],
-          responses: { 200: json(ref('ProgramDecision'), 'The explicit mapping or unsupported status.'), ...errors(400, 404) },
+          responses: { 200: json(ref('ProgramDecision'), 'Applicability, rule coverage, lifecycle and recorded validation evidence.'), ...errors(400, 404) },
         },
       },
       '/v1/decisions/{program}/{jurisdiction}/evaluate': {
         post: {
-          tags: ['Rules'], summary: 'Run the registered decision rule for a program and jurisdiction', operationId: 'evaluateProgramDecision',
-          description: 'Uses the platform-registered rule, reports partial or unsupported coverage and required facts, and never represents the result as an official agency determination. For California SNAP, supplying a roster evaluates each selected SNAP-unit member with the active ABAWD, general work, and student rules; unresolved member facts are returned by member.',
+          tags: ['Rules'], summary: 'Evaluate the registered decision rule for a program and jurisdiction', operationId: 'evaluateProgramDecision',
+          description: 'Uses an active registered rule when one is available. The runtimeOutcome is separate from applicability and rule coverage: it can report resolved, needs_facts, not_assessed, not_applicable, out_of_scope, not_modelled, not_active, or not_in_force. An applicable assessment does not mean a complete member decision is modeled, and no result is an official agency determination. For California SNAP, supplying a roster evaluates each selected SNAP-unit member with the active ABAWD, general work, and student rules; unresolved member facts are returned by member.',
           parameters: [PROGRAM_ID, JURISDICTION_ID],
           requestBody: { required: false, content: { 'application/json': { schema: ref('ProgramDecisionRequest') } } },
           responses: { 200: json(ref('ProgramDecisionResult'), 'The decision result, required facts, trace, legal sources, and coverage limits.'), ...errors(400, 404, 413, 415, 422) },
@@ -168,14 +169,14 @@ export function buildOpenApiDocument({
       ...(runtimeZ3 ? {
         '/v1/decisions/{program}/{jurisdiction}/verify': {
           post: {
-            tags: ['Decisions'], summary: 'Jointly verify all applicable program eligibility axioms with Z3 (TBox + ABox)', operationId: 'verifyProgramDecision',
-            description: 'Loads all active boolean eligibility axioms for the requested program and jurisdiction (with optional federal-floor layering), filters to axioms whose facts are provided, and solves them jointly in Z3. Returns joint SAT/UNSAT eligibility, exact unsat-core violated axioms with statutory citations, unverified axioms with missing facts, and joint counterfactuals.',
+            tags: ['Decisions'], summary: 'Check an explicitly scoped set of program rules with Z3', operationId: 'verifyProgramDecision',
+            description: 'Selects active boolean rules using the release-pinned jurisdiction graph. Explicit ruleIds only narrow selection. If automatically selected rules share the same inputs but use different logic, the endpoint returns unresolved instead of inferring precedence. A caller-selected ruleIds set checks only those axioms; it does not establish complete program coverage. Returns selected axioms, missing facts, and solver results when unambiguous.',
             parameters: [
               { name: 'program', in: 'path', required: true, schema: { type: 'string' } },
               { name: 'jurisdiction', in: 'path', required: true, schema: { type: 'string' } },
             ],
             requestBody: { required: false, content: { 'application/json': { schema: { type: 'object', properties: { facts: { type: 'object' }, on: { type: 'string', format: 'date' }, ruleIds: { type: 'array', items: { type: 'string' } }, includeFederalFloor: { type: 'boolean' }, scope: { type: 'string', enum: ['all', 'formal'] }, explainDenial: { type: 'boolean' }, findCounterfactuals: { type: 'boolean' } } } } } },
-            responses: { 200: json({ type: 'object' }, 'Joint TBox + ABox Z3 eligibility result.'), ...errors(400, 404, 413, 415) },
+            responses: { 200: json({ type: 'object' }, 'Joint Z3 result or an unresolved composition report.'), ...errors(400, 404, 413, 415) },
           },
         },
         '/v1/rules/{id}/verify': {
@@ -287,7 +288,7 @@ export function buildOpenApiDocument({
       '/v1/engine.js': {
         get: {
           tags: ['Engine'], summary: 'The engine, for a browser that runs rules itself', operationId: 'getEngine',
-          responses: { 200: { description: 'The ES module rule-engine/rule-book.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
+          responses: { 200: { description: 'The self-contained browser engine bundle for the current release.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
         },
       },
       '/v1/engine.d.ts': {
@@ -346,25 +347,82 @@ export function buildOpenApiDocument({
           today: { type: 'string', format: 'date' }, capabilities: { type: 'object', properties: { ruleCalculation: { type: 'object', properties: { optionalZ3Verification: { type: 'object', required: ['available'], properties: { available: { type: 'boolean' }, reasonCode: { ...ref('Z3CapabilityReasonCode'), description: 'Present when available is false. Use this stable code rather than message to explain the reason.' }, message: { type: 'string', description: 'A plain-language explanation; wording may change.' } } } } } } }, endpoints: { type: 'array', items: { type: 'string' } } } },
         Program: { type: 'object', required: ['id', 'ruleCount', 'jurisdictions'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, jurisdictions: { type: 'array', items: { type: 'string' } } } },
         Jurisdiction: { type: 'object', required: ['id', 'ruleCount', 'programs', 'aliases'], properties: { id: { type: 'string' }, ruleCount: { type: 'integer' }, programs: { type: 'array', items: { type: 'string' } }, aliases: { type: 'array', items: { type: 'string' }, description: 'Explicit aliases accepted case-insensitively by program-decision routes.' } } },
-        ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'ruleId', 'limitations'], properties: {
-          program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['partial', 'unsupported'] },
-          ruleId: { type: ['string', 'null'], description: 'The explicit decision rule, or null when unsupported.' },
-          limitations: { type: 'array', items: { type: 'string' }, description: 'Coverage limits for partial rules; empty when unsupported.' } } },
+        ProgramDecision: { type: 'object', required: ['program', 'jurisdiction', 'status', 'applicability', 'coverage', 'lifecycle', 'validationEvidence', 'assessmentReason', 'ruleId', 'ruleMaterials', 'limitations'], properties: {
+          program: { type: 'string' }, jurisdiction: { type: 'string' },
+          status: { type: 'string', enum: ['partial', 'complete', 'unsupported'], deprecated: true, description: 'Legacy summary. Use applicability, coverage and lifecycle instead.' },
+          applicability: { type: 'string', enum: ['unknown', 'reviewed_unresolved', 'applicable', 'not_applicable', 'out_of_scope'], description: 'Whether this program is known to apply. reviewed_unresolved means the release inventory and available workbook evidence did not settle legal scope; it is not a finding of non-applicability. out_of_scope identifies internal workflow entries that are not public-benefit programs.' },
+          coverage: { type: 'string', enum: ['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable'], description: 'How much of the declared program decision is represented by active rules, or whether scope remains unresolved.' },
+          lifecycle: { type: ['string', 'null'], enum: ['draft', 'active', 'retired', null], description: 'Lifecycle of a legal applicability and coverage determination; null is used when no such determination is made.' },
+          validationEvidence: { type: 'array', items: ref('ValidationEvidence'), description: 'Evidence used for this assessment. Source-inventory evidence identifies records inspected but does not establish legal scope.' },
+          assessmentReason: { type: 'string', description: 'Why the pair is applicable, not applicable, unassessed, or unresolved.' },
+          assessmentMethod: { type: 'string', enum: ['release_rule_inventory', 'workbook_evidence_review', 'workbook_source_evidence', 'program_scope_classification'], description: 'How the pair was reviewed: release inventory, workbook evidence, a source-backed finding, or a product-scope classification.' },
+          scope: { ...ref('DecisionScope'), description: 'Required when coverage is complete_for_scope.' },
+          ruleId: { type: ['string', 'null'], description: 'The root rule when this coverage assessment is backed by a rule.' },
+          ruleMaterials: ref('ProgramRuleMaterials'),
+          limitations: { type: 'array', items: { type: 'string' }, description: 'Known limits of a partial decision; empty when no decision rule is registered.' } } },
+        ProgramRuleMaterials: { type: 'object', required: ['totalRuleCount', 'byJurisdiction'], properties: {
+          totalRuleCount: { type: 'integer', minimum: 0, description: 'Number of records at this jurisdiction or its ancestors; state lookups also include in-area local records. This is a material inventory, not a claim that every rule is active or decides the whole program.' },
+          byJurisdiction: { type: 'array', items: ref('ProgramRuleMaterialSource') } } },
+        ProgramRuleMaterialSource: { type: 'object', required: ['sourceJurisdiction', 'relationship', 'ruleCount'], properties: {
+          sourceJurisdiction: { type: 'string', description: 'Jurisdiction where these rule records are maintained.' },
+          relationship: { type: 'string', enum: ['direct', 'inherited', 'in_area_local'], description: 'Direct means the requested jurisdiction issued the records; inherited means an ancestor issued them; in_area_local means a local government within a state issued them. Local records are listed as material, not treated as statewide rules.' },
+          ruleCount: { type: 'integer', minimum: 1 },
+          ruleIds: { type: 'array', items: { type: 'string' }, description: 'Included on a single program/jurisdiction lookup; use get_rule for each record. Omitted from catalog lists to keep them compact.' } } },
+        ValidationEvidence: { type: 'object', required: ['kind', 'reference'], properties: {
+          kind: { type: 'string', enum: ['authority', 'test', 'independent_review', 'source_inventory'] },
+          reference: { type: 'string', description: 'A citation, test identifier or review reference.' },
+          description: { type: 'string' } } },
+        DecisionScope: { type: 'object', required: ['decision', 'population', 'exclusions'], properties: {
+          decision: { type: 'string' }, population: { type: 'string' }, exclusions: { type: 'array', items: { type: 'string' } } } },
+          DecisionApplicabilityCounts: { type: 'object', required: ['applicable', 'not_applicable', 'out_of_scope', 'reviewed_unresolved', 'unknown'], properties: {
+           applicable: { type: 'integer', minimum: 0 }, not_applicable: { type: 'integer', minimum: 0 }, out_of_scope: { type: 'integer', minimum: 0 }, reviewed_unresolved: { type: 'integer', minimum: 0 }, unknown: { type: 'integer', minimum: 0 } } },
+          DecisionCoverageCounts: { type: 'object', required: ['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable'], properties: {
+            not_assessed: { type: 'integer', minimum: 0 }, unresolved: { type: 'integer', minimum: 0 }, not_modelled: { type: 'integer', minimum: 0 }, partial: { type: 'integer', minimum: 0 },
+           complete_for_scope: { type: 'integer', minimum: 0 }, not_applicable: { type: 'integer', minimum: 0 } } },
+           DecisionEvidenceCoverage: { type: 'object', required: ['withAuthority', 'withWorkedExamples', 'withBoth', 'withSourceInventory', 'withoutEvidence'], properties: {
+             withAuthority: { type: 'integer', minimum: 0 }, withWorkedExamples: { type: 'integer', minimum: 0 }, withSourceInventory: { type: 'integer', minimum: 0 },
+            withBoth: { type: 'integer', minimum: 0 }, withoutEvidence: { type: 'integer', minimum: 0 } } },
+          DecisionCoverageGroup: { type: 'object', required: ['id', 'totalPairs', 'byApplicability', 'byCoverage', 'evidenceCoverage'], properties: {
+            id: { type: 'string' }, totalPairs: { type: 'integer', minimum: 0 }, byApplicability: ref('DecisionApplicabilityCounts'),
+            byCoverage: ref('DecisionCoverageCounts'), evidenceCoverage: ref('DecisionEvidenceCoverage') } },
+           ProgramDecisionCoverageSummary: { type: 'object', required: ['totalPairs', 'assessedPairs', 'decidedPairs', 'outOfScopePairs', 'unresolvedPairs', 'byApplicability', 'byCoverage', 'evidenceCoverage', 'byProgram', 'byJurisdiction'], properties: {
+            totalPairs: { type: 'integer', minimum: 0 }, assessedPairs: { type: 'integer', minimum: 0 }, decidedPairs: { type: 'integer', minimum: 0 }, outOfScopePairs: { type: 'integer', minimum: 0 }, unresolvedPairs: { type: 'integer', minimum: 0 },
+            byApplicability: ref('DecisionApplicabilityCounts'), byCoverage: ref('DecisionCoverageCounts'), evidenceCoverage: ref('DecisionEvidenceCoverage'),
+           byProgram: { type: 'array', items: ref('DecisionCoverageGroup') }, byJurisdiction: { type: 'array', items: ref('DecisionCoverageGroup') } } },
         ProgramDecisionRequest: { type: 'object', properties: {
           facts: { type: 'object', description: 'Fact names from /v1/facts and their values.', additionalProperties: { type: ['number', 'boolean', 'string'] } },
           roster: { type: 'object', description: 'Optional person-level household roster used to derive entity-scoped assistance units. For California SNAP, each member may include a facts object with that member’s m.* rule facts.' },
           unitId: { type: 'string' },
           memberId: { type: 'string' },
           on: { type: 'string', format: 'date' } } },
-        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'decisionStatus', 'ruleId', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'legalSources', 'notice', 'limitations'], properties: {
+        ProgramDecisionResult: { type: 'object', required: ['program', 'jurisdiction', 'status', 'runtimeOutcome', 'decisionStatus', 'applicability', 'lifecycle', 'validationEvidence', 'assessmentReason', 'ruleId', 'ruleMaterials', 'day', 'release', 'effectiveDate', 'coverage', 'result', 'requiredFacts', 'trace', 'ruleComposition', 'legalSources', 'notice', 'limitations'], properties: {
           program: { type: 'string' }, jurisdiction: { type: 'string' }, status: { type: 'string', enum: ['resolved', 'needs_facts', 'unsupported'] },
-          decisionStatus: { type: 'string', enum: ['partial', 'unsupported'], description: 'Coverage status of the registered program/jurisdiction mapping.' },
+          runtimeOutcome: { type: 'string', enum: ['resolved', 'needs_facts', 'not_assessed', 'reviewed_unresolved', 'not_applicable', 'out_of_scope', 'not_modelled', 'not_active', 'not_in_force'], description: 'What happened in this evaluation, independent of applicability or rule coverage.' },
+          decisionStatus: { type: 'string', enum: ['partial', 'complete', 'unsupported'], deprecated: true, description: 'Legacy summary; use applicability, coverage and lifecycle.' },
+          applicability: { type: 'string', enum: ['unknown', 'reviewed_unresolved', 'applicable', 'not_applicable', 'out_of_scope'] },
+          lifecycle: { type: ['string', 'null'], enum: ['draft', 'active', 'retired', null] },
+          validationEvidence: { type: 'array', items: ref('ValidationEvidence') },
+          assessmentReason: { type: 'string' },
+           assessmentMethod: { type: 'string', enum: ['release_rule_inventory', 'workbook_evidence_review', 'workbook_source_evidence', 'program_scope_classification'] },
+          message: { type: 'string', description: 'Explains why the decision could not be evaluated for the selected date, when applicable.' },
+          ruleMaterials: ref('ProgramRuleMaterials'),
+          scope: ref('DecisionScope'),
           ruleId: { type: ['string', 'null'] }, entity: { type: ['string', 'null'] }, day: { type: 'string', format: 'date' },
           derivedUnit: { type: ['object', 'null'] }, derivedUnits: { type: 'object' }, unitTrace: { type: 'array', items: { type: 'object' } },
           release: { type: 'object', required: ['name', 'version'], properties: { name: { type: 'string' }, version: { type: 'string' } } },
-          effectiveDate: { type: ['string', 'null'], format: 'date' }, coverage: { type: 'string', enum: ['partial', 'unsupported'] },
+          effectiveDate: { type: ['string', 'null'], format: 'date' }, coverage: { type: 'string', enum: ['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable'] },
           result: { type: ['object', 'null'], properties: { value: { type: ['number', 'boolean', 'string', 'object'] }, unit: { type: 'string' }, period: { type: 'string' } } },
           requiredFacts: { type: 'array', items: { type: 'string' } }, trace: { type: 'array', items: { type: 'object' } },
+          ruleComposition: { type: 'object', required: ['method', 'requestedJurisdiction', 'status', 'components'], properties: {
+            method: { type: 'string', const: 'explicit_rule_references' }, requestedJurisdiction: { type: 'string' },
+            status: { type: 'string', enum: ['applied', 'not_evaluated'] },
+            components: { type: 'array', items: { type: 'object', required: ['ruleId', 'title', 'sourceJurisdiction', 'relationship', 'effectiveFrom', 'effectiveTo', 'status'], properties: {
+              ruleId: { type: 'string' }, title: { type: 'string' }, sourceJurisdiction: { type: 'string' },
+              relationship: { type: 'string', enum: ['direct', 'inherited', 'in_area_local', 'outside_requested_jurisdiction'] },
+              effectiveFrom: { type: 'string', format: 'date' }, effectiveTo: { type: ['string', 'null'], format: 'date' },
+              status: { type: 'string', enum: ['applied', 'not_evaluated'] }, authority: { type: 'object' },
+            } } },
+          } },
           memberEvaluations: {
             type: 'array',
             description: 'Present for roster-based California SNAP decisions; one entry per member in the selected SNAP unit, with the three member-rule outcomes and missing facts.',

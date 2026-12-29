@@ -16,7 +16,11 @@ export function checkRules(records) {
   const dir = mkdtempSync(join(tmpdir(), 'solver-check-'));
   try {
     records.forEach((record, i) => writeFileSync(join(dir, `r${i}.json`), JSON.stringify(record)));
-    const run = spawnSync('python3', ['rule-checks/check-quotes-and-solver.py', dir, '--json'], { cwd: REPO_ROOT, encoding: 'utf8' });
+    const run = spawnSync('python3', [
+      'rule-checks/check-quotes-and-solver.py', dir,
+      '--jurisdiction-hierarchy', 'catalogs/jurisdiction-hierarchy.json',
+      '--json',
+    ], { cwd: REPO_ROOT, encoding: 'utf8' });
     return { status: run.status, report: JSON.parse(run.stdout) };
   } finally {
     rmSync(dir, { recursive: true, force: true });

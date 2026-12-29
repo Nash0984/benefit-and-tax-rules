@@ -2,7 +2,7 @@
 """Publish-time validation and native Z3 contradiction checker for rule-record/1 files.
 
 Run against a directory of rule-record/1 JSON files:
-    .pythonlibs/bin/python rule-checks/check-quotes-and-solver.py <rules_dir> [--schema <schema.json>] [--json]
+    .pythonlibs/bin/python rule-checks/check-quotes-and-solver.py <rules_dir> [--schema <schema.json>] [--jurisdiction-hierarchy <map.json>] [--json]
 
 Checks:
 1. Optional JSON Schema 2020-12 validation when --schema is provided.
@@ -472,11 +472,42 @@ class Z3RuleBuilder:
         raise ValueError(f"Unsupported op {op!r} in publish checker")
 
 
-def is_jurisdiction_above(parent: Any, child: Any) -> bool:
-    """True when `parent` is US and `child` is not, or `parent` is the State that `child` sits in (a code 'XX' or 'XX-...')."""
-    if not isinstance(parent, str) or not isinstance(child, str) or parent == child:
-        return False
-    return parent == "US" or (len(parent) == 2 and child.startswith(parent + "-"))
+def read_jurisdiction_ancestors(path: Path) -> dict[str, set[str]]:
+    data = json.loads(path.read_text(encoding="utf-8"))
+    entries = data.get("jurisdictions") if isinstance(data, dict) else data
+    if not isinstance(entries, list):
+        raise ValueError("jurisdiction hierarchy must be an array or an object containing jurisdictions")
+    parents: dict[str, list[str]] = {}
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not isinstance(entry.get("parents"), list):
+            raise ValueError("each jurisdiction needs a string id and a parents array")
+        if entry["id"] in parents:
+            raise ValueError(f"duplicate jurisdiction {entry['id']!r}")
+        parents[entry["id"]] = entry["parents"]
+    for jurisdiction, parent_ids in parents.items():
+        if any(not isinstance(parent, str) or parent not in parents for parent in parent_ids):
+            raise ValueError(f"{jurisdiction!r} has an unknown parent jurisdiction")
+    state: dict[str, int] = {}
+    ancestors: dict[str, set[str]] = {}
+
+    def visit(jurisdiction: str) -> set[str]:
+        status = state.get(jurisdiction, 0)
+        if status == 1:
+            raise ValueError(f"jurisdiction hierarchy contains a cycle at {jurisdiction!r}")
+        if status == 2:
+            return ancestors[jurisdiction]
+        state[jurisdiction] = 1
+        result: set[str] = set()
+        for parent in parents[jurisdiction]:
+            result.add(parent)
+            result.update(visit(parent))
+        state[jurisdiction] = 2
+        ancestors[jurisdiction] = result
+        return result
+
+    for jurisdiction in parents:
+        visit(jurisdiction)
+    return ancestors
 
 
 def prove_logic(record: dict[str, Any], logic: dict[str, Any], builder: Z3RuleBuilder) -> tuple[list[str], bool]:
@@ -589,10 +620,20 @@ def compare_with_limit(record: dict[str, Any], bound: dict[str, Any]) -> tuple[i
     return compared, violations
 
 
-def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[str, Any]:
+def check_directory(
+    rules_dir: Path,
+    schema_path: Path | None = None,
+    jurisdiction_hierarchy_path: Path | None = None,
+) -> dict[str, Any]:
     problems: list[str] = []
     warnings: list[str] = []
     gaps: list[str] = []
+    jurisdiction_ancestors: dict[str, set[str]] | None = None
+    if jurisdiction_hierarchy_path:
+        try:
+            jurisdiction_ancestors = read_jurisdiction_ancestors(jurisdiction_hierarchy_path)
+        except (OSError, json.JSONDecodeError, ValueError) as err:
+            problems.append(f"jurisdiction hierarchy could not be loaded: {err}")
     validator = None
     if schema_path:
         resolved_schema = schema_path.resolve()
@@ -637,6 +678,8 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
     bounds_checked = 0
 
     for rel, record in records:
+        if jurisdiction_ancestors is not None and record.get("jurisdiction") not in jurisdiction_ancestors:
+            problems.append(f"{rel}: jurisdiction {record.get('jurisdiction')!r} is missing from the supplied hierarchy")
         active_windows: list[tuple[str, str | None]] = []
         for idx, version in enumerate(record.get("versions") or []):
             # Quote SHA-256 verification
@@ -729,10 +772,14 @@ def check_directory(rules_dir: Path, schema_path: Path | None = None) -> dict[st
             replaced = rules_by_id.get(authority["replaces"])
             if replaced is None:
                 problems.append(f"{rel}: authority.replaces targets missing rule '{authority['replaces']}'")
-            elif not is_jurisdiction_above(replaced.get("jurisdiction"), record.get("jurisdiction")):
+            elif jurisdiction_ancestors is None:
+                problems.append(f"{rel}: jurisdiction hierarchy is required to validate authority.replaces")
+            elif record.get("jurisdiction") not in jurisdiction_ancestors or replaced.get("jurisdiction") not in jurisdiction_ancestors:
+                problems.append(f"{rel}: authority.replaces uses a jurisdiction missing from the supplied hierarchy")
+            elif replaced.get("jurisdiction") not in jurisdiction_ancestors[record.get("jurisdiction")]:
                 problems.append(
                     f"{rel}: authority.replaces targets '{authority['replaces']}' of jurisdiction {replaced.get('jurisdiction')!r}, "
-                    f"which is not above {record.get('jurisdiction')!r} (a rule replaces a rule of US or of its own State)"
+                    f"which is not an ancestor of {record.get('jurisdiction')!r}"
                 )
             if not (isinstance(authority.get("type"), str) and authority["type"].strip()):
                 problems.append(f"{rel}: a rule that replaces '{authority['replaces']}' must name its authority type")
@@ -767,10 +814,11 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Publish-time checker for rule-record/1 rules using Python Z3.")
     parser.add_argument("rules_dir", type=Path)
     parser.add_argument("--schema", type=Path, default=None)
+    parser.add_argument("--jurisdiction-hierarchy", type=Path, default=None)
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
-    report = check_directory(args.rules_dir, args.schema)
+    report = check_directory(args.rules_dir, args.schema, args.jurisdiction_hierarchy)
     if args.json:
         print(json.dumps(report, indent=2))
     else:

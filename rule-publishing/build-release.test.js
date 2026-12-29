@@ -13,6 +13,8 @@ test('build release: every rule is listed once in the manifest with hashes anyon
   assert.equal(sha256(release.manifest), release.manifestSha256);
   assert.equal(sha256(release.engineTypes), release.engineTypesSha256);
   assert.match(release.engineTypes, /export class RuleBook/u);
+  assert.match(release.engine, /indexJurisdictionScope/u);
+  assert.doesNotMatch(release.engine, /from\s*["']\.\/jurisdiction-scope\.js["']/u);
   const lines = release.manifest.trim().split('\n');
   assert.equal(lines.length, release.rules.length);
   const byId = new Map(release.rules.map((r) => [r.id, r]));
@@ -35,6 +37,17 @@ test('build release: publishes the verified jurisdiction hierarchy source identi
     JSON.parse(release.catalogs).jurisdictionHierarchy.jurisdictions,
     JSON.parse(readFileSync(join(ROOT, 'catalogs', 'jurisdiction-hierarchy.json'), 'utf8')).jurisdictions,
   );
+});
+
+test('build release: decision roots carry their active authority and worked-example evidence', () => {
+  const decisions = JSON.parse(release.catalogs).decisionRules.decisions;
+  const ccdf = decisions.find((decision) => decision.program === 'child-care-assistance-ccdf' && decision.jurisdiction === 'US');
+  assert.ok(ccdf.validationEvidence.some((item) => item.kind === 'authority' && item.reference.includes('45 CFR § 98.20')));
+  assert.ok(ccdf.validationEvidence.some((item) => item.kind === 'test' && item.reference.startsWith(`${ccdf.ruleId}: `)));
+  assert.equal(decisions.filter((decision) => (
+    decision.validationEvidence.some((item) => item.kind === 'authority')
+    && decision.validationEvidence.some((item) => item.kind === 'test')
+  )).length, 52);
 });
 
 test('build release: the running view keeps what the engine and a citation need and drops the quotes', () => {
@@ -72,7 +85,7 @@ test('build release: reads follows ref, table, addl and schedule at any depth', 
 function buildAfter(path, spoil) {
   const root = mkdtempSync(join(tmpdir(), 'build-release-'));
   try {
-    for (const part of ['package.json', 'catalogs', 'rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts', RULE]) cpSync(join(ROOT, part), join(root, part), { recursive: true });
+    for (const part of ['package.json', 'catalogs', 'rule-engine/rule-book.js', 'rule-engine/rule-book.d.ts', 'rule-engine/jurisdiction-scope.js', RULE]) cpSync(join(ROOT, part), join(root, part), { recursive: true });
     const value = JSON.parse(readFileSync(join(root, path), 'utf8'));
     spoil(value);
     writeFileSync(join(root, path), JSON.stringify(value));

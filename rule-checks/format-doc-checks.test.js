@@ -44,7 +44,12 @@ test('a rule that replaces another must replace a rule above it', { skip: !hasZ3
   const sideways = rule('tmp.other_state', 'AK', [version('2020-01-01', null, 3)], { authority: { type: 'jurisdiction_only', replaces: 'tmp.state' } });
   const bad = checkRules([federal, good, sideways]);
   assert.equal(bad.status, 1);
-  assert.ok(bad.report.problems.some((p) => p.includes('is not above')), bad.report.problems.join('\n'));
+  assert.ok(bad.report.problems.some((p) => p.includes('is not an ancestor')), bad.report.problems.join('\n'));
+
+  const illinois = rule('tmp.illinois', 'IL', [version('2020-01-01', null)]);
+  const cookCounty = rule('tmp.cook-county', 'COOK', [version('2020-01-01', null, 2)], { authority: { type: 'local_option', replaces: 'tmp.illinois' } });
+  const local = checkRules([illinois, cookCounty]);
+  assert.equal(local.status, 0, local.report.problems.join('\n'));
 });
 
 test('a rule that replaces another without naming its authority type fails', { skip: !hasZ3 }, () => {
@@ -53,4 +58,10 @@ test('a rule that replaces another without naming its authority type fails', { s
   const { status, report } = checkRules([federal, noType]);
   assert.equal(status, 1);
   assert.ok(report.problems.some((p) => p.includes('must name its authority type')), report.problems.join('\n'));
+});
+
+test('a rule jurisdiction must exist in the release hierarchy', { skip: !hasZ3 }, () => {
+  const { status, report } = checkRules([rule('tmp.unknown', 'Unknown', [version('2020-01-01', null)])]);
+  assert.equal(status, 1);
+  assert.ok(report.problems.some((p) => p.includes("jurisdiction 'Unknown' is missing from the supplied hierarchy")), report.problems.join('\n'));
 });

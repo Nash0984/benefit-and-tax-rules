@@ -1,0 +1,21 @@
+{
+  "format": "program-scope-exclusions/1",
+  "exclusions": [
+    {
+      "program": "case-lifecycle",
+      "reason": "This catalog entry contains internal case-status transitions, not a public-benefit eligibility program. It is outside jurisdictional member-eligibility assessment.",
+      "sourceRuleIds": [
+        "workbook.case-transitions.base.active.close.us",
+        "workbook.case-transitions.base.submitted.intake-accept.us"
+      ]
+    },
+    {
+      "program": "philadelphia-city-program",
+      "reason": "This catalog entry contains generic Philadelphia case deadlines, not a named public-benefit eligibility program. It is outside jurisdictional member-eligibility assessment.",
+      "sourceRuleIds": [
+        "workbook.case-deadlines.phl-municipal-generic-city-program-base.certificationperiodmonths.phl",
+        "workbook.case-deadlines.phl-municipal-generic-city-program-base.hearingrequestdays.phl"
+      ]
+    }
+  ]
+}

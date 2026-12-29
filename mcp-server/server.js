@@ -47,7 +47,7 @@ export function toolDefinitions(service) {
     ['list_programs', 'Every program code with its rule count and the jurisdictions that have rules for it.', {}, () => service.listPrograms()],
     ['list_jurisdictions', 'Every jurisdiction (US, States, counties, cities) with its rule count and programs.', {}, () => service.listJurisdictions()],
     ['list_facts', 'Every fact a rule can read, with its unit and the programs that use it. Use it to know what facts evaluate_rule needs.', {}, () => service.listFacts()],
-    ['list_program_decisions', 'Every program-by-jurisdiction pair, including unsupported pairs. Use offset to read the complete catalog page by page.', {
+    ['list_program_decisions', 'Every program-by-jurisdiction pair, including rule-material counts grouped by issuing jurisdiction. State rows include in-area local material as a separate source. Each row separates source material from assessed program coverage. Use offset to read the catalog page by page.', {
       limit: { type: 'integer', minimum: 1, maximum: 200, description: 'Page size, default 100.' },
       offset: { type: 'integer', minimum: 0, description: 'Rows to skip, default 0.' },
     }, (a) => {
@@ -55,10 +55,11 @@ export function toolDefinitions(service) {
       const { limit, offset } = page(a.limit ?? 100, a.offset ?? 0);
       return { total: all.length, limit, offset, decisions: all.slice(offset, offset + limit) };
     }],
-    ['get_program_decision', 'The explicit decision-rule mapping or unsupported status for one program and jurisdiction.', {
+    ['summarize_program_decision_coverage', 'Counts applicable, not-applicable, out-of-scope, unresolved and unassessed program-jurisdiction pairs by applicability and rule coverage. Workbook source rows and active cited rules support pair assessments; rule coverage still distinguishes whether a member decision is modeled.', {}, () => service.summarizeProgramDecisionCoverage()],
+    ['get_program_decision', 'The applicability and coverage assessment plus rule IDs from this jurisdiction and its governing sources; state lookups also include in-area local records, labeled separately. Rule IDs link to get_rule; applicable does not mean a complete member decision is modeled.', {
       program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'),
     }, (a) => service.getProgramDecision(a), ['program', 'jurisdiction']],
-    ['evaluate_program_decision', `Runs the registered program decision rule through the shared engine. Accepts flat facts or a person-level household roster. Partial coverage is stated, required facts are returned, and results are not official agency determinations. ${FACTS_NOTICE}`, {
+    ['evaluate_program_decision', `Runs an active registered program decision rule when available. Accepts flat facts or a person-level household roster. The runtimeOutcome is separate from applicability and coverage; required facts are returned, and results are not official agency determinations. ${FACTS_NOTICE}`, {
       program: str('A program code from list_programs.'), jurisdiction: str('A jurisdiction code from list_jurisdictions.'),
       facts: { type: 'object', description: 'Fact names and values from list_facts.' },
       roster: { type: 'object', description: 'Optional person-level household roster to derive entity-scoped assistance units.' },

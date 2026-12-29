@@ -7,6 +7,7 @@ import { isIP } from 'node:net';
 import { extname, join } from 'node:path';
 import { RateLimiterMemory, RateLimiterRes } from 'rate-limiter-flexible';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
+import { buildBrowserEngine } from '../rule-engine/browser-engine.js';
 import { isZ3RuntimeAvailable } from '../rule-engine/z3-neurosymbolic.js';
 import { createAuthoringAuthenticator, createAuthoringService } from '../rule-authoring/authoring-service.js';
 import { buildOpenApiDocument } from './openapi.js';
@@ -141,6 +142,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     { method: 'GET', path: '/v1/programs', run: () => service.listPrograms() },
     { method: 'GET', path: '/v1/jurisdictions', run: () => service.listJurisdictions() },
     { method: 'GET', path: '/v1/facts', run: () => service.listFacts() },
+    { method: 'GET', path: '/v1/decisions/coverage', run: () => service.summarizeProgramDecisionCoverage() },
     { method: 'GET', path: '/v1/decisions', run: () => service.listProgramDecisions() },
     { method: 'GET', path: '/v1/decisions/{program}/{jurisdiction}', run: (m) => service.getProgramDecision({ program: m[1], jurisdiction: decodedSegment(m[2], 'jurisdiction') }) },
     { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/evaluate', run: async (m, q, req, res) => {
@@ -326,7 +328,7 @@ export function createApi(service, {
     keyPrefix: 'rules-jawn-compute',
   });
   const z3Available = isZ3RuntimeAvailable();
-  const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
+  const engine = buildBrowserEngine(root);
   const dtsPath = existsSync(join(root, 'rule-engine', 'rule-book.d.ts'))
     ? join(root, 'rule-engine', 'rule-book.d.ts')
     : join(ROOT, 'rule-engine', 'rule-book.d.ts');

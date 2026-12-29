@@ -9,7 +9,7 @@ import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep a
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
-import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions } from './program-decisions.js';
+import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage, summarizeRosterDecision } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 
@@ -57,6 +57,7 @@ export function readCatalogs(root = ROOT) {
       ...jurisdictions,
       jurisdictions: jurisdictions.jurisdictions.map((entry) => ({ ...entry, aliases: aliases[entry.id] })),
     },
+    jurisdictionHierarchy: readJson(join(root, 'catalogs', 'jurisdiction-hierarchy.json')).jurisdictions,
     facts: readJson(join(root, 'catalogs', 'facts.json')),
     decisionRules: readJson(join(root, 'catalogs', 'decision-rules.json')),
   };
@@ -73,10 +74,11 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     jurisdictions: catalogs.jurisdictions.jurisdictions,
     decisionRules: catalogs.decisionRules,
     rules,
+    jurisdictionHierarchy: catalogs.jurisdictionHierarchy,
   });
   const repository = readRepository(root);
   const manifestSha256 = manifestSha256ForRules([...rules.values()]);
-  const book = new RuleBook([...rules.values()]);
+  const book = new RuleBook([...rules.values()], { jurisdictionHierarchy: catalogs.jurisdictionHierarchy });
   const index = [...rules.values()].map((rule) => ({ rule, summary: summary(rule), text: searchText(rule) }));
   const find = (id) => {
     const rule = typeof id === 'string' ? rules.get(id) : undefined;
@@ -127,6 +129,9 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     listJurisdictions: () => catalogs.jurisdictions.jurisdictions,
     listFacts: () => catalogs.facts.facts,
     listProgramDecisions: () => listProgramDecisions({
+      programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+    }),
+    summarizeProgramDecisionCoverage: () => summarizeProgramDecisionCoverage({
       programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
     }),
     getProgramDecision: ({ program, jurisdiction } = {}) => describeProgramDecision({
@@ -187,6 +192,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     verifyProgramDecision({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
       const desc = describeProgramDecision({
         program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+        includeRuleIds: false,
       });
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
@@ -199,6 +205,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     async verifyProgramDecisionAsync({ program, jurisdiction, facts = {}, roster = null, unitId = null, memberId = null, on, ruleIds = null, includeFederalFloor = true, scope = 'all', explainDenial = true, findCounterfactuals = true } = {}) {
       const desc = describeProgramDecision({
         program, jurisdiction, programs: catalogs.programs.programs, jurisdictions: catalogs.jurisdictions.jurisdictions, decisionIndex,
+        includeRuleIds: false,
       });
       const d = day(on);
       if (facts === null || typeof facts !== 'object' || Array.isArray(facts)) throw new ServiceError(400, 'bad_facts', 'facts must be an object of fact names and values.');
@@ -424,6 +431,7 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     listJurisdictions: () => current.listJurisdictions(),
     listFacts: () => current.listFacts(),
     listProgramDecisions: () => current.listProgramDecisions(),
+    summarizeProgramDecisionCoverage: () => current.summarizeProgramDecisionCoverage(),
     getProgramDecision: (args) => current.getProgramDecision(args),
     evaluateProgramDecision: (args) => current.evaluateProgramDecision(args),
     evaluateRoster: (args) => current.evaluateRoster(args),
