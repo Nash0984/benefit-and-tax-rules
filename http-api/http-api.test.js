@@ -184,13 +184,14 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.equal(missingFacts.body.runtimeOutcome, 'needs_facts');
     assert.equal(missingFacts.body.requiredFacts.length, 4);
     assert.deepEqual(missingFacts.body.trace, []);
-    const unassessed = await json(await fetch(`${base}/v1/decisions/child-care-assistance-ccdf/CA/evaluate`, {
+    const outOfScope = await json(await fetch(`${base}/v1/decisions/case-lifecycle/US/evaluate`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}',
     }));
-    assert.equal(unassessed.body.runtimeOutcome, 'not_assessed');
-    assert.equal(unassessed.body.applicability, 'unknown');
-    assert.equal(unassessed.body.coverage, 'not_assessed');
-    assert.match(unassessed.body.assessmentReason, /no pair-specific primary-source applicability finding/u);
+    assert.equal(outOfScope.body.runtimeOutcome, 'out_of_scope');
+    assert.equal(outOfScope.body.applicability, 'out_of_scope');
+    assert.equal(outOfScope.body.coverage, 'not_applicable');
+    assert.equal(outOfScope.body.assessmentMethod, 'program_scope_classification');
+    assert.match(outOfScope.body.assessmentReason, /internal case-status transitions/u);
     const notInForce = await json(await fetch(`${base}/v1/decisions/snap/CA/evaluate`, {
       method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: '2026-09-30' }),
     }));
@@ -507,15 +508,18 @@ test('http api: the OpenAPI document lists exactly the routes the server answers
     }
     assert.match(outcomeSchema.description, /do not mean the rule is unsupported/u);
     const decisionSchema = spec.components.schemas.ProgramDecision;
-    assert.deepEqual(decisionSchema.properties.applicability.enum, ['unknown', 'applicable', 'not_applicable']);
-    assert.deepEqual(decisionSchema.properties.coverage.enum, ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
+    assert.deepEqual(decisionSchema.properties.applicability.enum, ['unknown', 'reviewed_unresolved', 'applicable', 'not_applicable', 'out_of_scope']);
+    assert.deepEqual(decisionSchema.properties.coverage.enum, ['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
     assert.equal(decisionSchema.properties.status.deprecated, true);
     assert.ok(decisionSchema.required.includes('ruleMaterials'));
     assert.ok(decisionSchema.required.includes('assessmentReason'));
+    assert.deepEqual(decisionSchema.properties.assessmentMethod.enum, ['release_rule_inventory', 'workbook_evidence_review', 'workbook_source_evidence', 'program_scope_classification']);
     assert.equal(decisionSchema.properties.ruleMaterials.$ref, '#/components/schemas/ProgramRuleMaterials');
     assert.equal(spec.paths['/v1/decisions/coverage'].get.responses[200].content['application/json'].schema.$ref, '#/components/schemas/ProgramDecisionCoverageSummary');
     assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('byProgram'));
     assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('evidenceCoverage'));
+    assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('unresolvedPairs'));
+    assert.ok(spec.components.schemas.ProgramDecisionCoverageSummary.required.includes('outOfScopePairs'));
     assert.deepEqual(spec.components.schemas.ProgramRuleMaterialSource.properties.relationship.enum, ['direct', 'inherited', 'in_area_local']);
     assert.match(spec.components.schemas.ProgramRuleMaterials.properties.totalRuleCount.description, /not a claim that every rule is active/u);
     assert.match(outcomeReasons.find((reason) => reason.const === 'RULE_EXPRESSION_UNSUPPORTED').description, /Rule limitation/u);
@@ -803,7 +807,7 @@ test('http api: watched rules reflect edits without restarting and invalidate ol
   mkdirSync(join(dir, 'rules', 'US', 'snap'), { recursive: true });
   copyFileSync(join(ROOT, 'package.json'), join(dir, 'package.json'));
   for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json', 'jurisdiction-hierarchy.json']) copyFileSync(join(ROOT, 'catalogs', name), join(dir, 'catalogs', name));
-  writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/2","coverage":{"defaults":{"registered":{"applicability":"applicable","coverage":"partial","lifecycle":"active","validationEvidence":[]},"unregistered":{"applicability":"unknown","coverage":"not_assessed","lifecycle":null,"validationEvidence":[]}}},"decisions":[]}\n');
+    writeFileSync(join(dir, 'catalogs', 'decision-rules.json'), '{"format":"program-decisions/3","coverage":{"defaults":{"registered":{"applicability":"applicable","coverage":"partial","lifecycle":"active","validationEvidence":[]},"unregistered":{"applicability":"unknown","coverage":"not_assessed","lifecycle":null,"validationEvidence":[]}}},"decisions":[]}\n');
   const rulePath = join(dir, 'rules', 'US', 'snap', 'snap-exp-issue-days.json');
   copyFileSync(join(ROOT, 'rules', 'US', 'snap', 'snap-exp-issue-days.json'), rulePath);
 

@@ -4,10 +4,17 @@ import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
 const UNSUPPORTED_LIMITATION = 'No program decision rule is registered; primary-source applicability has not been assessed.';
-const APPLICABILITY_STATES = new Set(['unknown', 'applicable', 'not_applicable']);
-const COVERAGE_STATES = new Set(['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
+const UNRESOLVED_LIMITATION = 'The release inventory and available workbooks did not settle legal applicability or the full program decision. Do not treat this as an eligibility or denial result.';
+const APPLICABILITY_STATES = new Set(['unknown', 'reviewed_unresolved', 'applicable', 'not_applicable', 'out_of_scope']);
+const COVERAGE_STATES = new Set(['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']);
 const LIFECYCLE_STATES = new Set(['draft', 'active', 'retired']);
-const VALIDATION_EVIDENCE_KINDS = new Set(['authority', 'test', 'independent_review']);
+const VALIDATION_EVIDENCE_KINDS = new Set(['authority', 'test', 'independent_review', 'source_inventory']);
+const ASSESSMENT_METHODS = new Set([
+  'release_rule_inventory',
+  'workbook_evidence_review',
+  'workbook_source_evidence',
+  'program_scope_classification',
+]);
 export const CALIFORNIA_SNAP_DECISION_RULE_ID = 'fr-ca-snap-calfresh-financial-abawd-eligibility';
 export const CALIFORNIA_SNAP_MEMBER_CHECKS = Object.freeze([
   { fact: 'all_members_abawd_eligible', ruleId: 'snap.elig.member.abawd-ok' },
@@ -152,8 +159,8 @@ export function enrichProgramDecisionEvidence(decisionRules, rules) {
 export function indexProgramDecisions({
   programs, jurisdictions, decisionRules, rules = null, ruleMaterialIndex = null, jurisdictionHierarchy,
 }) {
-  if (decisionRules?.format !== 'program-decisions/2' || !Array.isArray(decisionRules.decisions)) {
-    throw new Error('decision rules must use the program-decisions/2 format');
+  if (decisionRules?.format !== 'program-decisions/3' || !Array.isArray(decisionRules.decisions)) {
+    throw new Error('decision rules must use the program-decisions/3 format');
   }
   const defaults = decisionRules.coverage?.defaults;
   if (!defaults || !defaults.registered || !defaults.unregistered) {
@@ -173,6 +180,8 @@ export function indexProgramDecisions({
       coverage: value('coverage'),
       lifecycle: value('lifecycle'),
       validationEvidence: value('validationEvidence'),
+      ...(source.assessmentMethod !== undefined ? { assessmentMethod: source.assessmentMethod } : {}),
+      ...(source.assessmentReason !== undefined ? { assessmentReason: source.assessmentReason } : {}),
       ...(source.scope !== undefined ? { scope: source.scope } : {}),
     };
     if (!APPLICABILITY_STATES.has(assessment.applicability)) {
@@ -183,9 +192,26 @@ export function indexProgramDecisions({
       throw new Error(`${label} has an invalid lifecycle state`);
     }
     validateEvidence(assessment.validationEvidence, label);
+    if (assessment.assessmentMethod !== undefined && !ASSESSMENT_METHODS.has(assessment.assessmentMethod)) {
+      throw new Error(`${label} has an invalid assessment method`);
+    }
     if (assessment.applicability === 'unknown') {
       if (assessment.coverage !== 'not_assessed' || assessment.lifecycle !== null) {
         throw new Error(`${label} with unknown applicability must be not_assessed with no lifecycle`);
+      }
+    } else if (assessment.applicability === 'reviewed_unresolved') {
+      if (assessment.coverage !== 'unresolved' || assessment.lifecycle !== null
+        || !['release_rule_inventory', 'workbook_evidence_review'].includes(assessment.assessmentMethod)
+        || typeof assessment.assessmentReason !== 'string' || !assessment.assessmentReason.trim()
+        || !assessment.validationEvidence.some((item) => item.kind === 'source_inventory')) {
+        throw new Error(`${label} with unresolved applicability needs a source inventory review, reason, source inventory evidence, unresolved coverage and no lifecycle`);
+      }
+    } else if (assessment.applicability === 'out_of_scope') {
+      if (assessment.coverage !== 'not_applicable' || assessment.lifecycle !== null
+        || assessment.assessmentMethod !== 'program_scope_classification'
+        || typeof assessment.assessmentReason !== 'string' || !assessment.assessmentReason.trim()
+        || !assessment.validationEvidence.some((item) => item.kind === 'source_inventory')) {
+        throw new Error(`${label} marked out_of_scope needs a program-scope classification, reason, source inventory evidence, not_applicable coverage and no lifecycle`);
       }
     } else if (assessment.applicability === 'not_applicable') {
       if (assessment.coverage !== 'not_applicable' || !assessment.lifecycle) {
@@ -324,6 +350,8 @@ function publicProgramDecision({ program, jurisdiction, decision, defaults, deci
         .filter((item) => item.kind === 'authority')
         .map((item) => item.reference)
         .join('; ')}`
+      : assessment.applicability === 'out_of_scope'
+        ? assessment.assessmentReason
       : assessment.coverage === 'not_modelled'
         ? `Applicable, but no decision is modelled. Authority evidence: ${assessment.validationEvidence
           .filter((item) => item.kind === 'authority')
@@ -342,10 +370,13 @@ function publicProgramDecision({ program, jurisdiction, decision, defaults, deci
     lifecycle: assessment.lifecycle,
     validationEvidence: assessment.validationEvidence,
     assessmentReason,
+    ...(assessment.assessmentMethod ? { assessmentMethod: assessment.assessmentMethod } : {}),
     ...(assessment.scope ? { scope: assessment.scope } : {}),
     ruleId: decision?.ruleId ?? null,
     ruleMaterials: ruleMaterialsFor({ program, jurisdiction, decisionIndex, includeRuleIds }),
-    limitations: decision?.limitations ?? (decision ? [] : [UNSUPPORTED_LIMITATION]),
+    limitations: decision?.limitations ?? (assessment.applicability === 'reviewed_unresolved'
+      ? [UNRESOLVED_LIMITATION]
+      : decision ? [] : [UNSUPPORTED_LIMITATION]),
   };
 }
 
@@ -363,7 +394,7 @@ export function listProgramDecisions({ programs, jurisdictions, decisionIndex })
   }));
 }
 
-/** Count assessed and unresolved program/jurisdiction pairs without treating rule holdings as applicability evidence. */
+/** Count source-backed applicability separately from modeled decision-rule coverage. */
 export function summarizeProgramDecisionCoverage({ programs, jurisdictions, decisionIndex }) {
   const decisions = listProgramDecisions({ programs, jurisdictions, decisionIndex });
   const count = (rows, field, values) => Object.fromEntries(values.map((value) => [
@@ -376,6 +407,7 @@ export function summarizeProgramDecisionCoverage({ programs, jurisdictions, deci
       withAuthority: rows.filter((row) => has(row, 'authority')).length,
       withWorkedExamples: rows.filter((row) => has(row, 'test')).length,
       withBoth: rows.filter((row) => has(row, 'authority') && has(row, 'test')).length,
+      withSourceInventory: rows.filter((row) => has(row, 'source_inventory')).length,
       withoutEvidence: rows.filter((row) => row.validationEvidence.length === 0).length,
     };
   };
@@ -386,8 +418,8 @@ export function summarizeProgramDecisionCoverage({ programs, jurisdictions, deci
       return {
         id,
         totalPairs: group.length,
-        byApplicability: count(group, 'applicability', ['applicable', 'not_applicable', 'unknown']),
-        byCoverage: count(group, 'coverage', ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
+        byApplicability: count(group, 'applicability', ['applicable', 'not_applicable', 'out_of_scope', 'reviewed_unresolved', 'unknown']),
+        byCoverage: count(group, 'coverage', ['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
         evidenceCoverage: evidenceCoverage(group),
       };
     });
@@ -395,8 +427,11 @@ export function summarizeProgramDecisionCoverage({ programs, jurisdictions, deci
   return {
     totalPairs: decisions.length,
     assessedPairs: decisions.filter((row) => row.applicability !== 'unknown').length,
-    byApplicability: count(decisions, 'applicability', ['applicable', 'not_applicable', 'unknown']),
-    byCoverage: count(decisions, 'coverage', ['not_assessed', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
+    decidedPairs: decisions.filter((row) => ['applicable', 'not_applicable'].includes(row.applicability)).length,
+    outOfScopePairs: decisions.filter((row) => row.applicability === 'out_of_scope').length,
+    unresolvedPairs: decisions.filter((row) => ['reviewed_unresolved', 'unknown'].includes(row.applicability)).length,
+    byApplicability: count(decisions, 'applicability', ['applicable', 'not_applicable', 'out_of_scope', 'reviewed_unresolved', 'unknown']),
+    byCoverage: count(decisions, 'coverage', ['not_assessed', 'unresolved', 'not_modelled', 'partial', 'complete_for_scope', 'not_applicable']),
     evidenceCoverage: evidenceCoverage(decisions),
     byProgram: summarizeGroup(decisions, 'program'),
     byJurisdiction: summarizeGroup(decisions, 'jurisdiction'),
@@ -641,8 +676,12 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
   }
   const unavailableOutcome = description.lifecycle !== null && description.lifecycle !== 'active'
     ? 'not_active'
+    : description.applicability === 'out_of_scope'
+      ? 'out_of_scope'
     : description.applicability === 'not_applicable'
       ? 'not_applicable'
+      : description.applicability === 'reviewed_unresolved'
+        ? 'reviewed_unresolved'
       : description.coverage === 'not_modelled'
         ? 'not_modelled'
         : 'not_assessed';
@@ -783,6 +822,7 @@ export function summarizeRosterDecision(res) {
     runtimeOutcome: res.runtimeOutcome,
     applicability: res.applicability,
     assessmentReason: res.assessmentReason,
+    ...(res.assessmentMethod ? { assessmentMethod: res.assessmentMethod } : {}),
     coverage: res.coverage,
     lifecycle: res.lifecycle,
     derivedUnit: res.derivedUnit ?? null,

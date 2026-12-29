@@ -9,13 +9,14 @@ import {
   runAllChecks,
 } from './run-all-checks.js';
 
-test('the rule checks are these six, and none of them publishes or deploys', () => {
+test('the rule checks are these seven, and none of them publishes or deploys', () => {
   const commands = RULE_CHECKS.map((c) => `${c.displayCommand ?? c.command} ${c.args.join(' ')}`);
   assert.deepEqual(commands, [
     'python3 rule-checks/validate-rule-files.py',
     'python3 rule-checks/check-worked-examples.py',
     'node rule-checks/check-worked-examples.mjs',
     'python3 catalogs/generate-catalogs.py --check',
+    'python3 catalogs/generate-decision-assessments.py --check',
     'node rule-checks/check-rule-coverage.js',
     'python3 rule-checks/check-quotes-and-solver.py rules --jurisdiction-hierarchy catalogs/jurisdiction-hierarchy.json',
   ]);
@@ -64,7 +65,7 @@ test('runAllChecks runs every check in order when dependencies are present', () 
   assert.equal(code, 0);
   assert.equal(errors.length, 0);
   assert.deepEqual(calls.slice(1), RULE_CHECKS.map(({ command, args }) => [command, args]), 'the probe, then each check with its own command');
-  assert.match(logs.at(-1), /All 6 rule checks passed/);
+  assert.match(logs.at(-1), /All 7 rule checks passed/);
 });
 
 test('runAllChecks stops immediately when Python dependencies are missing', () => {

@@ -240,7 +240,7 @@ test('http api worker: unversioned routes give the same answers as the HTTP API 
   assert.deepEqual(decisionCatalog, service.listProgramDecisions());
   assert.deepEqual((await read('/v1/decisions/coverage')).body, service.summarizeProgramDecisionCoverage());
   const listedFederalRules = decisionCatalog.find((entry) => entry.program === 'aca-premium-tax-credit' && entry.jurisdiction === 'CA');
-  assert.equal(listedFederalRules.applicability, 'unknown');
+  assert.equal(listedFederalRules.applicability, 'applicable');
   assert.ok(listedFederalRules.ruleMaterials.totalRuleCount > 0);
   assert.ok(listedFederalRules.ruleMaterials.byJurisdiction.some(({ sourceJurisdiction, relationship }) => (
     sourceJurisdiction === 'US' && relationship === 'inherited'
@@ -807,6 +807,7 @@ test('jurisdiction changes identify added, removed, and reassigned locality pare
     { jurisdictionId: 'NYC', parentId: 'NJ' },
   ]);
   assert.deepEqual(result.removedRelationships, [
+    { jurisdictionId: 'CHI', parentId: 'COOK' },
     { jurisdictionId: 'CHI', parentId: 'IL' },
     { jurisdictionId: 'NYC', parentId: 'NY' },
   ]);
@@ -817,7 +818,7 @@ test('jurisdiction changes identify added, removed, and reassigned locality pare
     jurisdictionsAdded: 1,
     jurisdictionsRemoved: 1,
     relationshipsAdded: 2,
-    relationshipsRemoved: 2,
+    relationshipsRemoved: 3,
     jurisdictionsWithChangedParents: 1,
   });
   assert.equal(response.headers.get('cache-control'), 'public, max-age=31536000, immutable');

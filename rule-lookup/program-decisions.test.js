@@ -16,7 +16,7 @@ function describe(decisions, program, jurisdiction) {
     programs,
     jurisdictions,
     decisionRules: {
-      format: 'program-decisions/2',
+      format: 'program-decisions/3',
       coverage: { defaults },
       decisions,
     },
@@ -28,7 +28,7 @@ function makeIndex(decisions) {
   return indexProgramDecisions({
     programs,
     jurisdictions,
-    decisionRules: { format: 'program-decisions/2', coverage: { defaults }, decisions },
+    decisionRules: { format: 'program-decisions/3', coverage: { defaults }, decisions },
   });
 }
 
@@ -69,6 +69,20 @@ test('decision coverage distinguishes unknown, not applicable, not modelled and 
         { kind: 'test', reference: 'rule worked examples' },
       ],
     },
+    {
+      program: 'child-care-assistance-ccdf',
+      jurisdiction: 'NYC',
+      applicability: 'reviewed_unresolved',
+      coverage: 'unresolved',
+      lifecycle: null,
+      assessmentMethod: 'release_rule_inventory',
+      assessmentReason: 'The release inventory does not settle primary-source scope for this pair.',
+      validationEvidence: [{
+        kind: 'source_inventory',
+        reference: 'child-care-assistance-ccdf/NYC release rule-material inventory',
+        description: 'Source material was checked but does not establish legal applicability.',
+      }],
+    },
   ];
 
   assert.deepEqual(
@@ -88,6 +102,8 @@ test('decision coverage distinguishes unknown, not applicable, not modelled and 
     },
   );
   assert.equal(describe(entries, 'child-care-assistance-ccdf', 'CA').coverage, 'not_modelled');
+  assert.equal(describe(entries, 'child-care-assistance-ccdf', 'NYC').applicability, 'reviewed_unresolved');
+  assert.equal(describe(entries, 'child-care-assistance-ccdf', 'NYC').coverage, 'unresolved');
   assert.equal(describe(entries, 'child-care-assistance-ccdf', 'US').coverage, 'complete_for_scope');
   assert.equal(describe(entries, 'child-care-assistance-ccdf', 'US').status, 'complete');
   assert.equal(describe([], 'child-care-assistance-ccdf', 'CA').applicability, 'unknown');
@@ -144,6 +160,18 @@ test('runtime outcomes remain distinct from applicability and coverage states', 
         limitations: ['Draft decision coverage is not active.'],
       },
       expected: 'not_active',
+    },
+    {
+      jurisdiction: 'NYC',
+      entry: {
+        applicability: 'reviewed_unresolved',
+        coverage: 'unresolved',
+        lifecycle: null,
+        assessmentMethod: 'release_rule_inventory',
+        assessmentReason: 'The release inventory does not settle primary-source scope for this pair.',
+        validationEvidence: [{ kind: 'source_inventory', reference: 'source inventory review' }],
+      },
+      expected: 'reviewed_unresolved',
     },
   ];
 

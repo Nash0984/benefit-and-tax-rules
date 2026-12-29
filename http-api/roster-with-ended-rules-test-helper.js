@@ -58,7 +58,7 @@ export async function withEndedRules(run) {
     copyFileSync(join(ROOT, 'rule-engine', 'rule-book.d.ts'), join(root, 'rule-engine', 'rule-book.d.ts'));
     for (const name of ['programs.json', 'jurisdictions.json', 'facts.json', 'jurisdiction-aliases.json', 'jurisdiction-hierarchy.json', 'jurisdiction-source.json']) copyFileSync(join(ROOT, 'catalogs', name), join(root, 'catalogs', name));
     writeFileSync(join(root, 'catalogs', 'decision-rules.json'), JSON.stringify({
-      format: 'program-decisions/2',
+      format: 'program-decisions/3',
       coverage: {
         defaults: {
           registered: { applicability: 'applicable', coverage: 'partial', lifecycle: 'active', validationEvidence: [] },
