@@ -7,6 +7,7 @@ import { isIP } from 'node:net';
 import { extname, join } from 'node:path';
 import { RateLimiterMemory, RateLimiterRes } from 'rate-limiter-flexible';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
+import { buildBrowserEngine } from '../rule-engine/browser-engine.js';
 import { isZ3RuntimeAvailable } from '../rule-engine/z3-neurosymbolic.js';
 import { createAuthoringAuthenticator, createAuthoringService } from '../rule-authoring/authoring-service.js';
 import { buildOpenApiDocument } from './openapi.js';
@@ -123,7 +124,7 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, authoring, requireAuthoringActor, engine, jurisdictionScope, openApi, pages, z3Available, engineTypes) {
+function routeTable(service, authoring, requireAuthoringActor, engine, openApi, pages, z3Available, engineTypes) {
   return [
     { method: 'GET', path: '/healthz', run: () => {
       const rel = service.release();
@@ -284,7 +285,6 @@ function routeTable(service, authoring, requireAuthoringActor, engine, jurisdict
       return authoring.getAuditLog();
     } },
     { method: 'GET', path: '/v1/engine.js', run: () => ({ asset: engine, type: 'text/javascript; charset=utf-8' }) },
-    { method: 'GET', path: '/v1/jurisdiction-scope.js', run: () => ({ asset: jurisdictionScope, type: 'text/javascript; charset=utf-8' }) },
     { method: 'GET', path: '/v1/engine.d.ts', run: () => ({ asset: engineTypes, type: 'text/typescript; charset=utf-8' }) },
     // Not part of the API description: the dashboard and its static files.
     ...pages.map(([path, file, type]) => ({ method: 'GET', path, hidden: true, run: () => ({ asset: file, type }) })),
@@ -328,8 +328,7 @@ export function createApi(service, {
     keyPrefix: 'rules-jawn-compute',
   });
   const z3Available = isZ3RuntimeAvailable();
-  const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
-  const jurisdictionScope = readFileSync(join(root, 'rule-engine', 'jurisdiction-scope.js'), 'utf8');
+  const engine = buildBrowserEngine(root);
   const dtsPath = existsSync(join(root, 'rule-engine', 'rule-book.d.ts'))
     ? join(root, 'rule-engine', 'rule-book.d.ts')
     : join(ROOT, 'rule-engine', 'rule-book.d.ts');
@@ -359,7 +358,6 @@ export function createApi(service, {
     authoring,
     requireAuthoringActor,
     engine,
-    jurisdictionScope,
     buildOpenApiDocument({
       version,
       computeOnly: apiMode === 'compute-only',

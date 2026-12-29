@@ -29,7 +29,7 @@ const PUBLISHED_RELEASE_PATHS = {
     description: 'One line per rule, in id order: the SHA-256 of the whole record, the SHA-256 of its running view, and its id, separated by spaces. Its own SHA-256 is the release\'s manifestSha256.',
     responses: { 200: { description: 'The manifest. It never changes.', ...release, content: { 'text/plain': { schema: { type: 'string' } } } }, ...errors(404) },
   } },
-  '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The ES module rule-engine/rule-book.js at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
+  '/v1/releases/{commit}/engine.js': { get: { tags: ['Engine'], summary: 'The engine of one release', operationId: 'getReleaseEngine', parameters: [COMMIT], responses: { 200: { description: 'The self-contained browser engine bundle at that commit. It never changes.', ...release, content: { 'text/javascript': { schema: { type: 'string' } } } }, ...errors(404) } } },
   '/v1/releases/{commit}/engine.d.ts': { get: { tags: ['Engine'], summary: 'TypeScript declarations for the engine of one release', operationId: 'getReleaseEngineTypes', parameters: [COMMIT], responses: { 200: { description: 'The TypeScript declarations rule-engine/rule-book.d.ts at that commit. It never changes.', ...release, content: { 'text/typescript': { schema: { type: 'string' } } } }, ...errors(404) } } },
   '/v1/releases/{commit}/changes': { get: {
     tags: ['Releases'], summary: 'The rules that differ from another release', operationId: 'getReleaseChanges',
@@ -288,13 +288,7 @@ export function buildOpenApiDocument({
       '/v1/engine.js': {
         get: {
           tags: ['Engine'], summary: 'The engine, for a browser that runs rules itself', operationId: 'getEngine',
-          responses: { 200: { description: 'The ES module rule-engine/rule-book.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
-        },
-      },
-      '/v1/jurisdiction-scope.js': {
-        get: {
-          tags: ['Engine'], summary: 'The jurisdiction hierarchy helper imported by the browser engine', operationId: 'getJurisdictionScopeHelper',
-          responses: { 200: { description: 'The ES module rule-engine/jurisdiction-scope.js.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
+          responses: { 200: { description: 'The self-contained browser engine bundle for the current release.', headers: { 'Rules-Release-Version': { $ref: '#/components/headers/RulesReleaseVersion' } }, content: { 'text/javascript': { schema: { type: 'string' } } } } },
         },
       },
       '/v1/engine.d.ts': {

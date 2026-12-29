@@ -27,6 +27,7 @@
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.2",
+    "esbuild": "^0.28.2",
     "pg": "^8.23.1",
     "rate-limiter-flexible": "^11.9.0"
   },

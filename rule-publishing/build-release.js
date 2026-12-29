@@ -9,6 +9,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { ROOT, readCatalogs, readRepository, readRuleFiles, searchText, summary } from '../rule-lookup/rule-library.js';
+import { buildBrowserEngine } from '../rule-engine/browser-engine.js';
 import { enrichProgramDecisionEvidence } from '../rule-lookup/program-decisions.js';
 import { manifestText, runningView, sha256 } from './manifest.js';
 
@@ -93,7 +94,7 @@ export function buildRelease({ root = ROOT, commit }) {
   }
   const jurisdictionSource = { ...source, sha256: sha256(hierarchyBytes.toString('utf8')) };
   catalogs.jurisdictionSource = jurisdictionSource;
-  const engine = readFileSync(join(root, 'rule-engine', 'rule-book.js'), 'utf8');
+  const engine = buildBrowserEngine(root);
   const engineTypes = readFileSync(join(root, 'rule-engine', 'rule-book.d.ts'), 'utf8');
   const manifest = manifestText(rules);
   return {
