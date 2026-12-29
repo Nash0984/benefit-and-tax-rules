@@ -28,7 +28,7 @@ export async function loadPlaywrightChromium() {
 export function findChromiumExecutable(playwrightChromium) {
   const pathExecutables = (process.env.PATH ?? '').split(delimiter).flatMap((directory) =>
     ['chromium', 'chromium-browser', 'google-chrome'].map((name) => join(directory, name)));
-  const candidates = [process.env.CHROMIUM_PATH, playwrightChromium?.executablePath?.(), ...pathExecutables].filter(Boolean);
+  const candidates = [process.env.CHROMIUM_PATH, ...pathExecutables, playwrightChromium?.executablePath?.()].filter(Boolean);
   for (const executable of candidates) {
     try {
       accessSync(executable, constants.X_OK);
