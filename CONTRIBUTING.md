@@ -15,10 +15,11 @@ python3 -m pip install -r requirements.txt
 
 1. Add a new entry to the rule's `versions`, with a new `effective.from`, and set the previous version's `effective.to` to the day before. Earlier versions stay, so past dates keep the rule in force then.
 2. Give the version its `legal_basis` (citation and role, with a source link and locator when available; quotes are optional, and a supplied `quote_sha256` must match the quote) and its `change` (who, when, why).
-3. Run `python3 -m pip install -r requirements.txt` once, then `npm run check-rules`. It runs six checks in order, locally, without publishing or deploying anything, and all of them must pass:
+3. Run `python3 -m pip install -r requirements.txt` once, then `npm run check-rules`. It runs seven checks in order, locally, without publishing or deploying anything, and all of them must pass:
    - `rule-checks/validate-rule-files.py`: each file against the schema, plus paths, ids, quote hashes and dates.
    - `rule-checks/check-worked-examples.py` and `rule-checks/check-worked-examples.mjs`: every worked example through a Python copy of the engine and through the engine apps copy, so the two must agree.
    - `catalogs/generate-catalogs.py --check`: the catalogs match the rule files. Without `--check` the command writes them.
+   - `catalogs/generate-decision-assessments.py --check`: every program and jurisdiction has an explicit decision assessment. `npm run decisions:refresh` rewrites them.
    - `rule-checks/check-rule-coverage.js`: the number of active versions with no worked example or no source link, of quotes with no hash, and of yes/no rules whose examples all expect one answer may only fall. A new version therefore needs an example dated inside its period, a link, and a hash for each quote. When a number fell, save it with `--write`; `--list <name>` shows what a number is made of.
    - `rule-checks/check-quotes-and-solver.py rules --jurisdiction-hierarchy catalogs/jurisdiction-hierarchy.json`: quotes, references, gaps, federal limits, jurisdiction ancestry, and the Z3 proofs.
 

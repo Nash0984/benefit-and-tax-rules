@@ -5,7 +5,7 @@ const ID = 'snap-abawd-medically-unfit-exception';
 const FACTS = { receivesDisabilityBenefits: true, obviouslyUnfitPerStateAgency: false, hasMedicalPersonnelStatementOfUnfitness: false };
 
 export async function runApiExample({ baseUrl = process.env.RULES_API ?? 'https://rules.appliedpolicysystems.com' } = {}) {
-  const response = await fetch(`${baseUrl}/v1/rules/${ID}/evaluate`, {
+  const response = await fetch(`${baseUrl.replace(/\/+$/, '')}/v1/rules/${ID}/evaluate`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ facts: FACTS, on: '2026-12-30' }),

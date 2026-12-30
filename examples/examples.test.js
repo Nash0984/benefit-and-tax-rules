@@ -6,6 +6,7 @@ import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
 import { createApi } from '../http-api/server.js';
+import { RULE_CHECKS } from '../rule-checks/run-all-checks.js';
 import { runEngineExample } from './engine.mjs';
 import { runApiExample } from './api.mjs';
 import { runMcpExample } from './mcp.mjs';
@@ -52,4 +53,18 @@ test('readme quickstart and contributing guide', () => {
       assert.ok(existsSync(new URL(link, new URL(`../${doc}`, import.meta.url))), `${doc}: ${link}`);
     }
   }
+});
+
+test('api example accepts a base URL with a trailing slash', async (t) => {
+  const server = createApi(service, { log() {} });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  assert.equal((await runApiExample({ baseUrl: `http://127.0.0.1:${server.address().port}/` })).value, true);
+});
+
+test('contributing guide names every rule check and the readme keeps folder notes', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  for (const check of RULE_CHECKS) assert.ok(read('CONTRIBUTING.md').includes(check.args[0]), check.args[0]);
+  assert.match(read('CONTRIBUTING.md'), /seven checks/);
+  for (const part of ['docs/jawn-wordmark.md', 'utility allowance table', 'Run it again']) assert.ok(read('README.md').includes(part), part);
 });

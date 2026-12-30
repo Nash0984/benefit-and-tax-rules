@@ -65,7 +65,7 @@ An agency's own changes are saved as its own versions in its deployment (see "Ed
 | `http-api-worker/` | Cloudflare Worker that serves releases |
 | `docs/` | Longer notes |
 | `scripts/` | Build, deploy and report scripts |
-| `screening-tool/` | Writes the screening tool's SNAP rules |
+| `screening-tool/` | Writes the screening tool's SNAP rules, with FNS's FY 2026 utility allowance table. Run it again after a change |
 
 ## Where rules live
 
@@ -80,6 +80,7 @@ Sources are listed in [Rule sources](docs/rule-sources.md).
 ## More
 
 - [Contributing](CONTRIBUTING.md)
+- [Using the JAWN logo](docs/jawn-wordmark.md)
 - [Deployment and published releases](docs/deployment.md)
 - [Repository name and the older `benefit-and-tax-rules` names](docs/repository-name.md)
 - [Rule distribution and architecture comparison](docs/rule-distribution-and-comparison.md)
