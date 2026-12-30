@@ -100,10 +100,23 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
     if (!rules.some((r) => r.id === id)) throw new ServiceError(404, 'unknown_rule', `No rule has the id ${id}.`);
     return new RuleBook(rules);
   };
+  const normalizePublishedDecisionRules = (decisionRules) => {
+    if (decisionRules?.format !== 'program-decisions/1' || !Array.isArray(decisionRules.decisions)) return decisionRules;
+    return {
+      format: 'program-decisions/3',
+      coverage: {
+        defaults: {
+          registered: { applicability: 'applicable', coverage: 'partial', lifecycle: 'active', validationEvidence: [] },
+          unregistered: { applicability: 'unknown', coverage: 'not_assessed', lifecycle: null, validationEvidence: [] },
+        },
+      },
+      decisions: decisionRules.decisions,
+    };
+  };
   const decisionIndex = async (commit, catalogs) => indexProgramDecisions({
     programs: catalogs.programs.programs,
     jurisdictions: catalogs.jurisdictions.jurisdictions,
-    decisionRules: catalogs.decisionRules,
+    decisionRules: normalizePublishedDecisionRules(catalogs.decisionRules),
     jurisdictionHierarchy: catalogs.jurisdictionHierarchy?.jurisdictions,
     ruleMaterialIndex: await store.ruleMaterialIndex(commit),
   });

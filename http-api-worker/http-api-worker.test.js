@@ -1115,3 +1115,42 @@ test('answerThroughCache reuses cached GET entries for HEAD requests and populat
   assert.equal(getCalls, 1);
 });
 
+test('serves published releases whose decisionRules catalog uses legacy program-decisions/1 format', async () => {
+  const base = publishedRulesInMemory([built]);
+  const legacyStore = {
+    ...base,
+    async catalogs(commit, keys) {
+      const loaded = await base.catalogs(commit, keys);
+      if (loaded?.decisionRules) {
+        return {
+          ...loaded,
+          decisionRules: {
+            format: 'program-decisions/1',
+            decisions: loaded.decisionRules.decisions
+              .filter((d) => typeof d.ruleId === 'string' && d.ruleId && d.coverage !== 'complete_for_scope' && d.applicability !== 'not_applicable' && d.applicability !== 'out_of_scope')
+              .map(({ program, jurisdiction, ruleId, limitations }) => ({ program, jurisdiction, ruleId, limitations })),
+          },
+        };
+      }
+      return loaded;
+    },
+  };
+  const legacyApi = createWorkerApi(legacyStore);
+  const ask = (path) => legacyApi.answer(new Request(`https://rules.example${path}`));
+
+  const listRes = await ask('/v1/decisions');
+  assert.equal(listRes.status, 200);
+  const list = await listRes.json();
+  assert.ok(list.length > 0);
+  assert.ok(list.some((item) => item.coverage === 'partial' && item.ruleId));
+
+  const covRes = await ask('/v1/decisions/coverage');
+  assert.equal(covRes.status, 200);
+  const cov = await covRes.json();
+  assert.equal(cov.byCoverage.partial, list.filter((item) => item.coverage === 'partial').length);
+
+  const sample = list.find((item) => item.coverage === 'partial' && item.ruleId);
+  const oneRes = await ask(`/v1/decisions/${sample.program}/${encodeURIComponent(sample.jurisdiction)}`);
+  assert.equal(oneRes.status, 200);
+  assert.equal((await oneRes.json()).ruleId, sample.ruleId);
+});
