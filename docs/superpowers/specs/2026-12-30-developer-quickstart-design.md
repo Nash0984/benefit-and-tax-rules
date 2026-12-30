@@ -1,6 +1,6 @@
 # Developer quickstart: design
 
-Status: awaiting approval.
+Status: approved.
 
 ## Intent
 A developer who wants to reuse the rules gets a first correct result from the README.
