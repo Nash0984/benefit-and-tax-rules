@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { loadRuleService } from '../rule-lookup/rule-library.js';
@@ -34,5 +35,21 @@ test('each local example runs from another directory', () => {
     const run = spawnSync(process.execPath, [fileURLToPath(new URL(file, import.meta.url))], { cwd: tmpdir(), encoding: 'utf8' });
     assert.equal(run.status, 0, run.stderr);
     assert.match(run.stdout, /true/);
+  }
+});
+
+test('readme quickstart and contributing guide', () => {
+  const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+  const readme = read('README.md');
+  for (const part of ['Node 22', 'npm ci', 'examples/engine.mjs', 'examples/api.mjs', 'examples/mcp.mjs', 'CONTRIBUTING.md']) {
+    assert.ok(readme.includes(part), part);
+  }
+  assert.ok(readme.indexOf('npm ci') < readme.indexOf('node examples/engine.mjs'));
+  assert.ok(readme.split(/\s+/).length < 1000, `${readme.split(/\s+/).length} words`);
+  assert.match(read('CONTRIBUTING.md'), /npm run check-rules/);
+  for (const doc of ['README.md', 'CONTRIBUTING.md', 'docs/repository-name.md', 'docs/api-and-mcp.md', 'docs/deployment.md', 'docs/rule-sources.md']) {
+    for (const [, link] of read(doc).matchAll(/\]\((?!https?:|#)([^)#]+)/g)) {
+      assert.ok(existsSync(new URL(link, new URL(`../${doc}`, import.meta.url))), `${doc}: ${link}`);
+    }
   }
 });
