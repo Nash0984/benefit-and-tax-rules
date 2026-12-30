@@ -1,6 +1,6 @@
 # Rules Jawn (`rules-jawn`)
 
-Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `jawn_the_younger`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->7,746 rule files across 104 programs, 61 jurisdictions, and 1,655 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
+Rules Jawn is the shared registry of dated, legally cited US benefit and tax rules for the JAWN platform suite (`jawnarch`, `tax-and-benefits-jawn`, `JAWNmono1`, `qc_platform`, `partner-change-reporting`, `tax-benefits-policy-system`, `tax-roundtable-companion-site`, `apsllccode`, and `graham-oneill-website`), and the engine and services that run them. It holds <!-- counts:summary -->7,746 rule files across 104 programs, 61 jurisdictions, and 1,655 facts<!-- /counts:summary -->. One JavaScript engine (`rule-engine/rule-book.js`) evaluates a rule on household facts for a day, and an optional Z3 check (`rule-engine/z3-neurosymbolic.js`) works the same rule out independently. The rules are served three ways: an HTTP API with a rule browser (rule search, legal quotes, household roster screening, microsimulation and a workflow for proposing rule changes), an MCP server, and a Cloudflare Worker that serves immutable published releases to browsers and other apps.
 
 Following standard Rules-as-Code practice (OpenFisca, PolicyEngine, Catala, and OASIS LegalRuleML), runtime inclusion is governed by lifecycle `status` (`active`, `draft`, `retired`) and `effective` dates, with legal provenance carried by `legal_basis` citations (optional verbatim excerpts, no bespoke numeric evidence-tier gates). `rule-format/rule-format.md` describes the format in full.
 
@@ -146,7 +146,7 @@ Limited requests return `429` with a `Retry-After` header. The limit uses proces
 
 ## Published releases in Neon and the HTTP API worker
 
-When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published to the `staging` channel in the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`). The public API continues to serve the separately selected `production` release until an authorized promotion. The rule files in this repository stay the source of truth: release content is not edited by hand, and a published release never changes.
+Each commit of `main` that passes its Cloudflare Workers Builds checks is published to the `staging` channel in the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`). The public API continues to serve the separately selected `production` release until an authorized promotion. The rule files in this repository stay the source of truth: release content is not edited by hand, and a published release never changes.
 
 A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](docs/github-actions-publishing.md).
 
@@ -162,9 +162,9 @@ The versioned migrations in `rule-publishing/migrations/` create the `published`
 
 The migration workflow is manual and uses a separate, environment-scoped migration credential. It does not run automatically on pushes and this repository change does not alter the live database.
 
-The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the production channel by default, plus:
-
 The public Rules Dashboard is available at `https://rules.appliedpolicysystems.com/`. The published API remains available under `/v1`; its route index is `GET /v1`, its health check is `GET /healthz`, and its catalogs include `/v1/programs` and `/v1/decisions`. For example, `GET /v1/decisions/child-care-assistance-ccdf/US` looks up a program decision.
+
+The worker (`http-api-worker/`) answers the same routes as `http-api/`, from the production channel by default, plus:
 
 | HTTP | What it gives |
 |---|---|
