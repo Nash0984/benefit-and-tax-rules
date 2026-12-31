@@ -220,7 +220,7 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     { method: 'POST', path: '/v1/verify-explanation', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
       const verifyFn = typeof service.verifyExplanationAsync === 'function' ? service.verifyExplanationAsync : service.verifyExplanation;
-      return verifyFn({ explanation: body.explanation, rule: body.rule, verification: body.verification, quotedExcerpts: body.quotedExcerpts ?? [] });
+      return verifyFn({ explanation: body.explanation, rule: body.rule, verification: body.verification, quotedExcerpts: body.quotedExcerpts ?? [], claims: body.claims ?? null });
     } },
     { method: 'POST', path: '/v1/microsimulation/caseload', run: async (m, q, req, res) => {
       const body = await readBody(req, res);
