@@ -31502,7 +31502,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "97ef0a3dd6a7d2e338023039088ad8dc9ab5acc00610f4955134b550f642c026",
+      "assessmentFingerprint": "c68203dde7c10dad17395c28f69308cba6bb121365d5dc7e622337eda184824a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31525,7 +31525,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "def7a7b4851757ae5c18df3b7c1423cb3f3d48034a7b9d03c3bd2430fe2883f0",
+      "assessmentFingerprint": "0dfbe5e2684923673136d24e4afe441e20b642d98342ca0d3ea54fa75b55d544",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31548,7 +31548,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "506ddff26a475b6974ea05dffd25121f13b5f16f40f7a65380280fe8c2d151d9",
+      "assessmentFingerprint": "57e4b89f4fc2c82d30f63725076f6f2c0ed4021b47e357e61232c25ce7e3a1dd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31571,7 +31571,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "ed5ad4475810b7c8043a70e6c550a3303294d77ecd5af5bde583a9b1bc0d357b",
+      "assessmentFingerprint": "33259ef532a8386d46aed3097a6f89a2fc9a01a3f98cfdd1f227498c1a4ac326",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31605,7 +31605,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 78 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -31630,7 +31630,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "29e7be43a973a3772431e326a7e99591b065ae038c9d8effda2d83e568bd612e",
+      "assessmentFingerprint": "90f5a7c085d21f26fa2bfebb0de41dc956dc336d509621793f18935c3ceb7fe2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31681,7 +31681,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "657b8807d7c6e5dd1cc7121818bb49483ae898edbaf0dbe4b7553fb76f6b8a9b",
+      "assessmentFingerprint": "41fc6ad7107df6712f0de3d8cfe0221cdc5f8307b6072294e8aea5bebfc98db5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31724,7 +31724,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "58ee3c80599ebfbee392295ed9ca1cb96441b3fbadb317dfbea98d0bea2c3494",
+      "assessmentFingerprint": "ae516cd7d1b1232958c5d6b20392ea9f4b98aa1c60f36e21e16c283cc5de41ac",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31747,7 +31747,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "fc7b84c0bc77e8da52469a16ab06771840af7f0a388f0a604785eaf2af1cd795",
+      "assessmentFingerprint": "5b811b8c7c8f1f728fff91d11bf67e04511a8634ec5b36b08b3e6ad152164ff7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31770,7 +31770,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "cc17d19bede83eee6ab55b0d4e647d09aed7b274935431c860263d3915424014",
+      "assessmentFingerprint": "66358ecda7908b4f42bb0c5d23ed05792b1c2e035cbb15b1dc861218d3a88378",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31793,7 +31793,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "b4949d9696930ad94cdcdb3db6e886da991b33735b2852412d4207e7dd5ec4de",
+      "assessmentFingerprint": "6c173939cb35ce10f95c1090b913539615acfb676e196e12da94c7e959ed5399",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31824,7 +31824,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "e32ef248f6c05b82bb685507bcdbeb4efcff476a30b706e300ecc729d6959ced",
+      "assessmentFingerprint": "6855f714d98307c9a6c488c6621bddfb827611487faff6b1e273c93e21c46695",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31858,7 +31858,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 78 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -31867,7 +31867,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "d694ccc036f264bdca53c3465f80e9d2992433a19bc2313775cb8f4bb7b4d3b9",
+      "assessmentFingerprint": "96a0107fafe13e0fa55440d45d4a9bee337ecea040a987c4db9a2eaeef7effe9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31890,7 +31890,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "60ca8291b0dacc5156453271565660a12c99558175d8c50f6328b9a5b294819c",
+      "assessmentFingerprint": "6489189871975a0c56e7cb5d6ddd333f012507022acb3a711ba1c73151d30bdf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31929,7 +31929,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "b473b534e6fbeb1171e56d68c08e2f39e263e17c47cc282389213206e15fedc8",
+      "assessmentFingerprint": "c996900652efab97c701477515e23353af12f2cdfce358b61bfb388d21fb1146",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31952,7 +31952,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "8cc787f49f0ef90ee1d1999fdc0b420cd173cfddccd86703e1d9c3041b569c97",
+      "assessmentFingerprint": "7b8886dd53473a80c5cd9799b7883824ab8dee102ef808358e655227f0bb5c31",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31975,7 +31975,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "d02f7a76cc09be3037e79ba9d0c1cdbb5e4faa04110170bf9ac813c094113e09",
+      "assessmentFingerprint": "273ef4411edd86079d7e8c5cdd0b712815c8c88e69841456e8a0be3006097d56",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31998,7 +31998,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "92e4b9f77fb31ae4a0448ceaf6c6c80050d561deabcb77dd3c34c87ce22c17b9",
+      "assessmentFingerprint": "28c9533ef3f0b19154a2ceca957e8480dc659a806063466b60d9721710a698ec",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32045,7 +32045,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "c0b087251df28bed5cdc2d12d925a877b04c8cad7cd83a5e14dd9c094057b43a",
+      "assessmentFingerprint": "3c7728aca8f608795e74fafe423e957c94108030e68e95fa8e89c38ecb7e78e3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32076,7 +32076,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "403829c2a51f5aef3e80dc7500802e719e06f658152cf855ebbd38e6c0057d9b",
+      "assessmentFingerprint": "7eda993abffe469553add9627c25fd67fb529083c1e05a4e801d54b2282f6440",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32099,7 +32099,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "881b4d7a46acf050c5e414bc4b6265371bb89622a5b87ad55b4370c1f5e3d65f",
+      "assessmentFingerprint": "1029b15a384b8917ba9b5d94bca5dc00a2849341b230d522362a3fd7af4478b8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32133,7 +32133,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 78 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -32142,7 +32142,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "24c7184a337f6aa878ca49bb68af72c1e91d8910bd01cea37fb3088f0fcd1241",
+      "assessmentFingerprint": "f86ae0d7a49db6efecc18342e2d75439a2eb3ce461908dfec540b7d9987d8f90",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32165,7 +32165,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "8a22d7f14b683a8c34f78c307c1fcd6e99e56db6c9a4060d34adf905e41945cc",
+      "assessmentFingerprint": "7aede1a3865110f009574d06754bd1c2a8278162e97af15bbf200dd8e893c95c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32188,7 +32188,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "7bb98d71c4f209ee6039ed7059442177cbd78c16d53cda2d43a86f5070d82d20",
+      "assessmentFingerprint": "d7abf846476483819d398cce1a608b1f2bc40045c8f9c9c04f9f3c5a17b699cd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32211,7 +32211,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "4336a5eac30612420bc6dda2d804a663f9d9ade7a38d0d0f2f379bafb8f64cbd",
+      "assessmentFingerprint": "8993ad6afc97e77bcba7ad717934bb2054d883d9dfaf413bc9205be83d24f09b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32234,7 +32234,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "37e5d58ad349ab83adcb6b5763ee3b3e8a4bf0da7950203cf3953f1b0776cd1f",
+      "assessmentFingerprint": "64645fd27bcce8a06c77e86a67eb3f30c159d8998c93ffe52ffe50986eeb9b6c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32257,7 +32257,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "317c7a93a7b29468a04c74da68245ede8b127a55be7e10b3cf53b1fec89d1c1e",
+      "assessmentFingerprint": "e0e29d20a5a016adf9c1d78c275c0abd53566689ec0c4b7a411bdb98fce40552",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32296,7 +32296,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "f0552f3aa8af0e08810b1a070e907d28e1126c59921febc829f868b3c3e2152b",
+      "assessmentFingerprint": "153784a6ec005f828f50b862cde0c8c901c007dd33804e7d615b3d3b7fad0e3d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32327,7 +32327,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "dfb48ef7339f12883521e4e6d0b97f653e0ce0988e1893d640b1f6c0e061ec73",
+      "assessmentFingerprint": "a4ace9485be5f9f37762a91476a79890581225ea15b09a827ed4757e6cec1b8a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32370,7 +32370,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "48649132faae9ff0295e2bfa6e165bb9a5381bcf0c99f48335da328f8b4628f6",
+      "assessmentFingerprint": "6d707911c907bfd396b16aeb5fb710a39bf65fdd24ee455b160480096b1ff0dc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32409,7 +32409,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "a5cf7e9bef4bcbfea69d35a46af6dfd178f7b5acf347d6a4d8d017b145a9932f",
+      "assessmentFingerprint": "3572b6f9da89ca8d4207ab6be34b4543f159552549fde35c2fd16d29b8c0ffbe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32432,7 +32432,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "c4024135a32a03d32de0f295c117495c0370d256ab8178a5d77042d2cea48994",
+      "assessmentFingerprint": "828e3012d09ab1d37c38e481ad3a6e8a6e3dbb3edcea0ca9fa8201c89c83cf7a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32455,7 +32455,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "6ec628df0889a8c4992c27e48ecbb99e02914f11977b508f80f0eca7c0973ac0",
+      "assessmentFingerprint": "a3aaf85fedd67ef7d5b8b813fe971fac6bcfbafb3053bea24cab2e9a7a850568",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32489,7 +32489,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 78 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -32498,7 +32498,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "dc9539ef5ad05188d5935e023be57bf6f5e69abff6a68c8c2bd3d7e08a1c1499",
+      "assessmentFingerprint": "dcf48e3b6efc4dfc47698b7f198448df378605e05a9fdaff2df1c07fa1faf422",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32521,7 +32521,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "901562ee79436edde34bc969b6755accfea0a357347118ab762156c437f98b45",
+      "assessmentFingerprint": "4c8eb31cb079d548da55915c367bca099b561f8944267bc506d8ec33bb8fdc2e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32544,7 +32544,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "5b982caa3751c74feffaa3cb834b4db24611138417a411eb1437c52aa1de60fe",
+      "assessmentFingerprint": "e45b86fe88d682dd4912506402822826ecf94d5d3ab503408ab454cafb179acb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32567,7 +32567,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "fcec093e232584c75b9a9dcd04ec00a793811c8b6c9ca20bbb5773a04c812d74",
+      "assessmentFingerprint": "ccb69fcef3aa794b4f556493bf812ae4b2e012e016f6e820fdfa4f83c4931395",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32590,7 +32590,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "0331cf1904c305b78fa780d9ba3bba0109706f9a3b3ee2d0193ec6e729b00ce2",
+      "assessmentFingerprint": "cf405e8be369fedbde5ba105966d906b604edabb56725d42b7436c33986b2af8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32629,7 +32629,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "e464cdceec76285f2912bfbc6d5730376d6b59d357226277b068013e601e4752",
+      "assessmentFingerprint": "e294546525e0a0bc42ac5b1a05a858d1abf12e22f1d95324cf3dcdc1358dcd56",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32652,7 +32652,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "92fdf61c91cdf0d8084e2bb21941d776d259218768a30a0fadbb05544f97b0b1",
+      "assessmentFingerprint": "f5ce843338fe3ca86532a13704f850e2e81c3ed85d51c390b0ac919291198249",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32686,7 +32686,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 78 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -32703,7 +32703,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "b6118186e58eecb06c274f68ad2b0cde83344b004aa2795abfb2fe393e71787c",
+      "assessmentFingerprint": "12764c632db46d4922012f4a1fa42a6f87dbb20032103f6727bf74c5aa1e71fc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32726,7 +32726,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "7469d21d5fecfd34e075290240624446827961d558e1e7cf881ed12dd90a61bf",
+      "assessmentFingerprint": "cb56930c36d1142ca90b4fa207dbfd9660247745fe884b8f08056617696335ea",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32749,7 +32749,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "68341452e20c76b79226bb49d5c0588932ba5f7f3e58ec79a23bd04719a99ceb",
+      "assessmentFingerprint": "eccb52b527fc131e864e8600d7c580ce7d83f33fc714ba67bcc39d393d0a54a4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32772,7 +32772,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "773e9bbd91dce64c3683940185b6e1305d93c7626274517209538c8c4bad851b",
+      "assessmentFingerprint": "16c2e7bed732c3a6828f30dbdae09d1cafcf04d07c6bfaaae04811955a883467",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50078,7 +50078,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "d105e17040bb2006d9a931b682476a82dcf670886e9ac6bed84bdb22c920df36",
+      "assessmentFingerprint": "f3a8101442f3730d8a6dd30c4a22a2fc97506ee5478716971fc69c01db2903c5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50101,7 +50101,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "52637932705d1ae141d49f6c0601e5d3ed21e52e2539f0e7c4c65285dcb12583",
+      "assessmentFingerprint": "de6756369e1494c90dd10ff34315491feb587e85c5165e92fe5423472f196cb7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50130,7 +50130,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50139,7 +50139,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "cea9c694bc1d668a3a877bbf2122fe3c11783c9789e67253424c221b7fc56983",
+      "assessmentFingerprint": "d5911eba61595003860bc06513fce21f1e04f2e2794edc832b1c6eb250ffda24",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50168,7 +50168,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50177,7 +50177,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "6721491379e7e5c65a3730b3334c54daec76e2eabcb2b6894eda080ab6d80927",
+      "assessmentFingerprint": "624df1e761c0643ca96acf841d9e83211e7a26dd1bb00b0525fc169ac78b70a0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50206,7 +50206,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50215,7 +50215,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "06ed30c17034ed44327a91810bdba8b4acc97574dcf0607d1d84365e8ec3cf41",
+      "assessmentFingerprint": "d68bf763239d1635aee9bc69ab02b463583dac2a9eff7c8af0039ce25a334e32",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50244,7 +50244,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50253,7 +50253,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "64956d76dbeb639cf4575f1a20bdb0b1cbcda789160c2470d3535a15cfb02884",
+      "assessmentFingerprint": "2924e2e723b064b6b09555298413a98a35f670fe7880301986111f504b0849fc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50276,7 +50276,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "d322bd089de4a5f4e0c9ed087973697a3508a54ffc48320199b011e881040bff",
+      "assessmentFingerprint": "716b1b3d3498b1d38129474a235f3884206f693f6522ebd98a993edbca5e329f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50305,7 +50305,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50314,7 +50314,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "4414e8c960a2dbce265f0f8380cd259758ba725db1c405c30e6c2a232386bcb4",
+      "assessmentFingerprint": "3b807bddb6a0f51061d275515b317ee7c8e9fe43ab32f897c8202fa638af1b01",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50343,7 +50343,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50352,7 +50352,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "01f51821ec2718de3850f9c24b88a973bbd9e50b3ba82012e1791cb895acfd97",
+      "assessmentFingerprint": "2d0cc9cd4fa1c19ecc3147cabf6fc163126529f2d76d9660453bc37889728fc7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50381,7 +50381,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50390,7 +50390,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "87a95a5f17c301a5b853d06825d8beb8386041f03c5a4ebd4cfee2ad6309835d",
+      "assessmentFingerprint": "c7f36f197aa847ee756cc1fbd9de6a28ab14fa7a545740269558ee2c7184803d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50419,7 +50419,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50428,7 +50428,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "3f8dbe98ef692e5c72e747c9d18e40c5b509abfdac9d3decf8edd2185014af54",
+      "assessmentFingerprint": "f118ff32ab8e8eb7b7debad5bcf36f95c4af7d7aca1e44fb8d8365483beb2d86",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50451,7 +50451,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "f4c31c809a3d9f9ec23a531a8d05891fc42ec36fe22bcee18aa42212155524c2",
+      "assessmentFingerprint": "95402c63d4d6d214110d4ebbd7a2a1212f4ac673e867e321961f5a4f9bf886e6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50480,7 +50480,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50489,7 +50489,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "cf0d926639f842a75b91d478a9bf86bc53902968c610251fd68bfe454588dca7",
+      "assessmentFingerprint": "ff2e1d1400523d676ece71d3ba432ef6feac89667e961ce9a8f52daec7a218d2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50518,7 +50518,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50527,7 +50527,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "491a66fd7e57adeafbc7a0a4bb6de52a93002330186ae9cd83193ecdc58265dc",
+      "assessmentFingerprint": "fa61609187ba3cafe2dcf448758771c95af98bc871885438a4a6832c9710b69d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50556,7 +50556,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50565,7 +50565,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "f04c34e6f3623782fec6248e1c57ac4ea963c3f4f07afea2977a881c0fa1ba24",
+      "assessmentFingerprint": "28d827713ef54a22b6d6d9992e50c53c031b3811cbb5c95d61f90a2f971dbc97",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50594,7 +50594,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50603,7 +50603,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "ad2e9c3aff0119dfdd065ff0ad96669527316f0ff1b31a82c67da928e8e6c9c5",
+      "assessmentFingerprint": "fe6f718926b567353f8fa1e159cf0fdf57ee9977bd1a3be505a7730197765d01",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50626,7 +50626,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "a017bf880ad2062e8c6bbfbb1a651c4ece01c01ced38b36262eec0bcc04bae87",
+      "assessmentFingerprint": "1540594c38289dbd5b63583b3302e387114f3979e5ba6e5dae17c5ddb77b496b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50655,7 +50655,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50664,7 +50664,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "a0f9fadbbf84a9ab16be4d1dd1293f6aa031b258f22888b9bfc73ef7ef5b6910",
+      "assessmentFingerprint": "00220a57817edaad67297f981c241c1ba4878a281ff049407852e0177726ed05",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50693,7 +50693,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50702,7 +50702,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "5d6cb9a0952a7f1b53a2bca94c3e89aeea3a8da6c421e22813c6256ed39c8135",
+      "assessmentFingerprint": "fed3fa6d7103bbfaa179a29c433e85657a43136ad3f9f0562680163ea6a1ed12",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50731,7 +50731,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50740,7 +50740,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "06087181c026befbe4f9c67b490fa68425a2f18bc84dffd92c864f0cd3bfec71",
+      "assessmentFingerprint": "2facd86b43286c7c035b9449c2a6f01532dd3deccc40329a5ceac1a0317193e0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50769,7 +50769,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50778,7 +50778,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "4057dc5d129236574bc7efa4ed19d2784c8bce395e6583e9e0e9dbd0b329f3e3",
+      "assessmentFingerprint": "57919dc52346b1944d071eb49829b3a02eb4e6938bc58c6ab874847b52a06c35",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50807,7 +50807,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50816,7 +50816,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "9a2d512928332188e3051dd8f0ce02f459aaac23bea188adb0ecda66e7a8183e",
+      "assessmentFingerprint": "fc4743507ef1a10619c626ce08079cb4491ce0253a4621c1799928c28468055c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50845,7 +50845,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50854,7 +50854,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "4f480d5829bad3baf959535b31e3202f68dc2ae738c3c6d815ffec6f8b84a174",
+      "assessmentFingerprint": "4fe9f0096442988674e5275dfe72e5862e1c08d520d64e9b403a0c37cdbfc650",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50883,7 +50883,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50892,7 +50892,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "437c2f09b84ec3179babfaea517e40cb258c2dfdcbb983c1f8c5ddcca67e33cc",
+      "assessmentFingerprint": "e6c74c1da44037152af8e75e048f177312f0b97f039467e983622d019bd3880f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50921,7 +50921,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50930,7 +50930,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "25cc62674ff56015da00789c0915c14f2583f445483001fb14075e5f20aeecb9",
+      "assessmentFingerprint": "1a954c40e661a383fee2da9569dbc2f3d23fd276699d92414cf87ee590497e57",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50959,7 +50959,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -50968,7 +50968,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "99644cdaf89156139e79d50f4b9b96a9524bb8e96e7a7b829e3175b2acf67c93",
+      "assessmentFingerprint": "757178c95bdd92a8bbe1f0d74aecd3e39909cf209c7a0854f85835d083865966",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -50997,7 +50997,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51006,7 +51006,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "502ea6a64c9805c93bb52fbc069f658eb63e3a44c032f4072fafa858511c0395",
+      "assessmentFingerprint": "f09ac352b10f49df8a21272b1d0cab09a53901745e6aeea1cd5d47818115f86d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51029,7 +51029,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "50f270e6641f4b88ff3853aac1fcf71d96376e8e55ef22622543f35257858937",
+      "assessmentFingerprint": "e61bff54a2d6186321920570cb0071f4aaeeefb001e2406cb9174529628f8f3a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51058,7 +51058,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51067,7 +51067,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "72dc4d0c6060a81223e784cffeeec568a9255e5b1c937c3d77779ba00c5d51a3",
+      "assessmentFingerprint": "63c166cab0486c134ed8388a14906d7b5155ffba6aaa90612654a4330f655bb2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51096,7 +51096,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51105,7 +51105,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "9364d62107575313d789c05e6f2df4ecba594eefa74109d22467ec8663912ead",
+      "assessmentFingerprint": "5950a6ab19ebc39de80b9039366fc59fcaa845596e8388d06639dd6205ab746e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51134,7 +51134,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51143,7 +51143,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "553c44b83e0faf57530729e87c6105bd4d80ce98672e8baef4767f2b3be0df9a",
+      "assessmentFingerprint": "9b597e05dcd4c9e91aa412e93454ffc6a9be4c8cd823bd4fa2aac7f8be36dc1d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51172,7 +51172,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51181,7 +51181,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "c0152cdff186a0b582ea58ffa7eab7ced1491759bde0325f4d83e4a408001af3",
+      "assessmentFingerprint": "fbffc9cb33529089b3c992bb6367b0ad9a9ef81b0adfc1b2d5f0a75dd343065b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51210,7 +51210,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51219,7 +51219,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "1e5d03f2722783258fcd1152aa3a041f8d1f593d0dc2d561ef5f33c583e96e71",
+      "assessmentFingerprint": "9470ad875f80d075e4b9cbdd5491730206336d2f5de0452b9714f62ef0eeba54",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51248,7 +51248,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51257,7 +51257,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "57faea8a3c82b7c12ca53b4f51122919b8bbddd3b13c948661ea1ad2eb504bd1",
+      "assessmentFingerprint": "0cd9a91629f70639aa63b8756240debeff4d3e088d1f277ab2651a1886bcc8d1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51286,7 +51286,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51295,7 +51295,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "f61c466f3596dbe104ef8252f970aa2d17457234432d107638c9350f8ebf2e7a",
+      "assessmentFingerprint": "2c1a1cacb45e0b1224e481259f4c264555dc7525ff833ab013f84518a9dc3022",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51324,7 +51324,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51333,7 +51333,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "179b68f2eae280170666bc61e68ffb29b11b6c9aa184b6ef0132a25b2f7bdcd1",
+      "assessmentFingerprint": "e31f233b66c295c2995ce849ff90a5467e3c03dd35bb52a8e9117264b9aa0825",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51362,7 +51362,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51371,7 +51371,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "12c682ece3c62e1edf54d6f6de164333c1fd8822fd13f437c547eebc7308d35c",
+      "assessmentFingerprint": "41fb54d905bb85dba62c7a0a2d663d65350b1341a2309441d4b5988ca13f1574",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51400,7 +51400,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51409,7 +51409,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "7a18b15301496377384fe296241e1dc1474c5d389eddac95727ce19a7d59513a",
+      "assessmentFingerprint": "9c1d420f1c20647929bdbc0ae714d17893af67481c0de3f9d601ae87fc775ff8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51438,7 +51438,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51447,7 +51447,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "e80447d7d02b804e963c974330dec71ac5d6986c8a90c32ba8a1be51b7009437",
+      "assessmentFingerprint": "b495eefb3a55fb1f0324fc0a5cc05748ade89fc012ddd82d42850ab10d9a940c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51476,7 +51476,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51485,7 +51485,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "f6566f495f95d993ccffcf8f0a6619bcd6fef8f355e390622ebb262456cd2f93",
+      "assessmentFingerprint": "258cfca7bcd33fd4dbd95299b62a8b50a89fadebb25aa7d657f65fcfd4ddb261",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51514,7 +51514,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51523,7 +51523,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "2e16678d23ab56cb161a1ceaab0c5dddfde51b156a09b50016088894645f4e72",
+      "assessmentFingerprint": "b90f16729d054edd20e424a4e40a991669a33a95c35830daf9de4a4af1ad7a64",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51552,7 +51552,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51561,7 +51561,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "7338fa967b021eff6cd9dc833b36dd5746f98d5644c039c5724b676462e8f967",
+      "assessmentFingerprint": "ff262b657db3d0b39b646eb10d534de12f2951c5608c8fff6c453298e236e991",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51590,7 +51590,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51599,7 +51599,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "6d1a1204df67736ca7906d251d961e9154266b7d403827753cdf6519df24b86c",
+      "assessmentFingerprint": "ef0d49bc044ca9cb5bc7796b1ba6fcd5306154d2db3f17b7114be9f85927ff0b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51628,7 +51628,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51637,7 +51637,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "85c01df7556d87ad4b815ec112e4752e57d1697c036b650d559d44a0dea5ff74",
+      "assessmentFingerprint": "b64a970afc4d2491d827f9c6db1b24d5bdf8aa22e8dc44d119a7df792681664e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51666,7 +51666,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51675,7 +51675,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "0ec0bf57823a88e8baa4410e3739bb4c3bdabda17d8b00de810d4b10a7f50b8f",
+      "assessmentFingerprint": "c2108de6dba47004f8603f9e9da0e7931a0fcb3b9a4fb7cbb1886280c6223cbc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51698,7 +51698,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "9721228cd24073a1209294db091045ab22ddcbf9b60b57554ad764a90bed1352",
+      "assessmentFingerprint": "dc1545de85c30fd91d861b1ff847a7a76366fac43c3da68c26f2926676148d98",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51721,7 +51721,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "d3479ff40d500ffcd890e1ccbccc3706f5f0b137e85596d9274f256656747550",
+      "assessmentFingerprint": "f7b9b68c0a8f62bd537b3833ad26fb0c0e739d118e08017f8eedfda20741f9ad",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51750,7 +51750,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51759,7 +51759,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "12ab506ab705243164f3b6b0bca0139f37ac92f2ce87ef7b8ad649d9d4da3046",
+      "assessmentFingerprint": "7457714e8d797f7c1b67b160bc5b7d51e78399d161551d7747121dd67cd1ea8f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51788,7 +51788,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51797,7 +51797,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "5a3d2313aa1a2932194f61f086304f44addf9d7336157a8d37308830d2e3b5dd",
+      "assessmentFingerprint": "6bad3db81da31ab20377c44fe71791a9785f97d1af3e58df34af48a67a8b60b0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51826,7 +51826,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51835,7 +51835,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "f555d41763a1ed860c0336077c6359ee303c6c0a4ed552e12a2816a634c27a98",
+      "assessmentFingerprint": "1475cc948ad8bca4ea4a7bc0b5afdcbd68f054c67fab812b4436bf4e5f496199",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51864,7 +51864,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51873,7 +51873,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "2df045e1d135006f99216692e2cdc84e06502b58f1f96f335b9a81108df20599",
+      "assessmentFingerprint": "609954222e85581164ee28ab189143b958cc394bd5f221970c5f252023a45923",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51902,7 +51902,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51911,7 +51911,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "ca747a906e8c85591967aaee09c9412b50c829f80d267fd8c24e98b1af99adfc",
+      "assessmentFingerprint": "9dbf8b192df909e9b9ddd14218ce57f63af482ddd2c4abc83e24447a784071e2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51940,7 +51940,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51949,7 +51949,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "US",
-      "assessmentFingerprint": "fba4bcb5ad7457adab514fb7f0b661150008fcd50567fdcc18c748ecb85f71fd",
+      "assessmentFingerprint": "0ca876a49e37772c25e2ae068d5b5589f60d059b3676debf898219e1a217ba1f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -51978,7 +51978,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "direct evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "direct evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -51987,7 +51987,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "ff3d3a4d390cd5ee683be5df796b4bfda3f77006c9bff77490bfb3e38779cfc6",
+      "assessmentFingerprint": "fe73da5b4140da452373b42682300cb1b24641ea3e0df84653893afda1cd6d91",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52010,7 +52010,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "95b8aca816aadddaf872992c5f9f42858c264160b3299394d74d7bc3e73660ca",
+      "assessmentFingerprint": "ed8e2c9e7a2772d70b9247a28047784a9342e01bc798131469e5f1df5cffa63f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52033,7 +52033,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "bb0c1ae014a7cf943efee5085c137d3b0c97d5d449e191c41c9cb30dc3b1b014",
+      "assessmentFingerprint": "e2d7115e88a58d1171d5179a392d8e41eee340c7bcf4603a54ba84086887cc29",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52062,7 +52062,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -52071,7 +52071,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "2c455c08b69947a3fa3cf27369cb9bde59765644a6aee9d06a93d10fa1cd4ab1",
+      "assessmentFingerprint": "db97a689a9a90f6a35af010d3d1f0d61481e3d32a0d6b0f14a30845148a26e8e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52100,7 +52100,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -52109,7 +52109,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "1441e224eda3acfefe0ce9f77ba0daecd9ee2d1198d57180dd9b9b2130bc2e0b",
+      "assessmentFingerprint": "c6ecb5e8bdfd74ec41abac7f54767bd87dcbb3238c6785ab6f092e7dda008744",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52138,7 +52138,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -52147,7 +52147,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "2e6b60acb54f9d8e38dbed6fe876c1ec7e8066bb8ae4396ecc6fc2cb5b0fe982",
+      "assessmentFingerprint": "a1d3a2a92d93304731073a0a6b52dcf064ec97f12504a2d5bb234a376e4b9bac",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52176,7 +52176,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -52185,7 +52185,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "dc9a1691f2225e041060022255286a36529c750a0b22bf28586bb24af0610940",
+      "assessmentFingerprint": "6bb15a8183d7d43ba3cbeaf4b2ba9e9b817ecdea53e8026c8d4e47b90b99aea8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52214,7 +52214,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -52223,7 +52223,7 @@
     {
       "program": "cross-program-enrollment",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "2b81b8e01cd38455383a2ab51b4a28aa830d446a53b3dbf19fa87b7121b1cfed",
+      "assessmentFingerprint": "38e9be892529bed5a29dcbd7742f5f089876f440ee574d93052fde5c7fa8a04b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -52252,7 +52252,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: cross-program-enrollment/US",
-          "description": "inherited evidence for cross-program-enrollment/US: 38 active cited source(s)."
+          "description": "inherited evidence for cross-program-enrollment/US: 62 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -56747,7 +56747,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "ffa32362beded12df15bed3fb4b3092334fe35954e4951bf913677762e245b14",
+      "assessmentFingerprint": "3c562a3a0e3adde13c85c14cf115304c0cef8bd73b6da98d901a7a4369569c88",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56770,7 +56770,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "6bb20238988dae0f1ee4c1d2116d19def0d643c06e27058341864ea582af6b8f",
+      "assessmentFingerprint": "6635aa60eb69d265811a57c4f92bd5ce61ae1f07094506602216ad2efd1947d8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56793,7 +56793,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "5cd83a9993458fa9093e01f1ad598355944d5a8f69b160f8dd927402c9bcdbc5",
+      "assessmentFingerprint": "3aa6913b077122ca1d978435187d117d774be0396e6d6e0759a2d15c1bf3845a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56816,7 +56816,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "e9d3e094aeeda521e657975e04b51bd01111c5e8036352b8cbd99b556a91f94b",
+      "assessmentFingerprint": "f1c16ef6a263299f09b3d937a7e27a889ae8e5711f1c7c50d9b1ce583cd06d22",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56839,7 +56839,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "e6076cda220b833abcec77e703b19e8003f1a572c55fda838e81a7839f9499da",
+      "assessmentFingerprint": "ed639311faeccc76383888ae94a737dc8d7b50e710d3f8f6a30df88de6baa13f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56862,7 +56862,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "2af0770396507ab9ba05fa41b3aadd4bc9f5a3b78f76f9321593f70415e108d0",
+      "assessmentFingerprint": "b63c9098838b6f831c15de718ec3566bd4a2b825a3fa7b09d0b7eb0e1386a029",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56905,7 +56905,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "8027cbb34c35168e1db4857b8cf0858e16ff353983bd338fe18533ced70cc8bc",
+      "assessmentFingerprint": "68a73cdb4ace1f7c862b20b0252bfd24e3ca80557eb6a9fe4a02c63bd22424af",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56956,7 +56956,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "baf32f5737d4e5b63b9159ad30bb1f8f2e0f294763fff2a6b54379d0966af6cd",
+      "assessmentFingerprint": "dd9420cab1a1f18a1bfa1c56742367a62a3cdca16976fd9d7723822ca73a61ae",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57015,7 +57015,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "006a3dafac42fb27022f21ac3b0bac1acb2687e5ede50f10bfc5b715a1715a3a",
+      "assessmentFingerprint": "d25288db6935dc89593e66ea506f67dff90216c655e0ffd63f0ab6a71a74587a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57058,7 +57058,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "6e36197561c8c37e219dbee9b08d398928a05b13c52b00f0f59f2c5b916faecf",
+      "assessmentFingerprint": "002f7878758648f5f6bbf252d865ae0826bf4ff422b93c66940dcc2b41a8741c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57081,7 +57081,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "4d0cf7e9062b97813f722ed602ad8dd42b50ffe6e0b64ba78eab4b89ba5cf416",
+      "assessmentFingerprint": "f0ba78bb5672c9d3a39ad461d898e6200435c6d5992931c3bd9ed2b8dc6667d0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57104,7 +57104,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "7d5739e51269edf3e7083d66ab552461f195f977160e340313bceb33da92ba15",
+      "assessmentFingerprint": "8b483abfe170821a2a4d59fbebb2a167357b00eb97b003b00a2c221f8d38a47d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57143,7 +57143,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "7843047b34eeceb04196a50752460dbb06a3ec609b5d872e55ccbb65bae77c8c",
+      "assessmentFingerprint": "df93debe34b0c5fe2c59ab4efb645e2cb540b268090f37d61617f40492fb61b5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57190,7 +57190,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "6e62014910c5209153634256a8ca5973d85ecd78fad634b50c13e5d6ff4a6415",
+      "assessmentFingerprint": "296f770dd8e3f172d52baf6f6c006865827296e530071f7c7217a13c4b6e99a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57229,7 +57229,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "6a93eff456f74d9e5db8c19db1c8da6d5b96b54de0f020b854a988a6640bfcc5",
+      "assessmentFingerprint": "64e757d9eb034e2df506b9639187d07684b438881aade3c8a9ba5ef269a87dce",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57288,7 +57288,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "b5234a8f33b0e982759ce234c790aa3d62006c01a85ec43ce6377958213daa2b",
+      "assessmentFingerprint": "756de9f9bf97c5c5774021b08d281068ef5808810727003dc8b8dd278bba1abd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57331,7 +57331,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "38caa630362c9769a0345fd9b1e18e4bafc95cd63f5626e7b6325a166826e11d",
+      "assessmentFingerprint": "9237e4bb5dffcce51e1e81058272f43175cb23582495a9a1fbb88bb49d116ae6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57374,7 +57374,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "f6ea02a44ef9a805c4f64a729d9b436c27216fe536d88f1986c73a9332de7ff2",
+      "assessmentFingerprint": "1c49fbd9d82d1db1fbecc9cc08ed16e5ed55d0dc46ab8e78c7281170f3aba96a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57397,7 +57397,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "5247b19892f7a37fd6dc327097a0334bc19bcc3aec48be5e0aad48195440192c",
+      "assessmentFingerprint": "b49ba636cb24a70f373192c961fceed33bd47d698351f886244b32e4ca762165",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57428,7 +57428,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "f62a8ef12ac4ceb4882171c35d739bb9cbea4362ad8c2e010ac7e03d32b97450",
+      "assessmentFingerprint": "346a0bec863c09b3bd96f16d775aa685144ac5a200922d30be856722d22f7b8c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57451,7 +57451,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "5da66b53b11dd41d9c9c9334bf98f1718d21f21340b0b10f18c51c5b2285dc0a",
+      "assessmentFingerprint": "137ecb260c1e0eb366a410d334b6284126b4ff59c72af4605cbb6b4743b13cc6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57482,7 +57482,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "999fa3143dcef63ca14b63039cc4423ab46b33d2902aadbbb85291abcea26f76",
+      "assessmentFingerprint": "2b5a8fb0b83fa2386ba1e578d9539357656d61ef9e7aed0930bf377da37e0707",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57521,7 +57521,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "865f64fc1d7f069297d65ed5a9bd4a76991319dd3a366eb6612d22878d2418c7",
+      "assessmentFingerprint": "674087ac95b305e7b998135fcfaeef7ba08568e6cc97a2f5137915989ab46f99",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57552,7 +57552,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "0614e2c6c82ddd410d211f8c8e829f4a52876010ccc1bb03e7913f4795c1af6f",
+      "assessmentFingerprint": "18957ddd5ebffadf693d39fb6e1c3ef702cc97b290dd97a741fd2cf035afb440",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57588,7 +57588,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "3885ae9e2884a19d5431ec9b2eb20b3714328a1e032b0e6566ec320a2660cd1c",
+      "assessmentFingerprint": "13ab5d5b03474c5313d8585e4852ee335d1509323d40782a6d820fc058746122",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57647,7 +57647,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "3c45eef1245760f441538fdfa306c5f5d7f7e86f6876d967a7430baffe331c74",
+      "assessmentFingerprint": "ed9d9275775df0059ff7c04f7a858ad27dcb504d52c3f46bc9d7c39cd9b51907",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57714,7 +57714,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "1d4358cc0527485d016f4141017d86f11917d75a0ea4da0f255b5df08035d63a",
+      "assessmentFingerprint": "1a37ebc5ca7dc287b58af39d1bc8acfd7edcf5ea0a339de35338f29926ff6ea2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57737,7 +57737,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "685bfc751df709afba491c0c059e1d6746c342c515223ff48ad66e2ed6922acc",
+      "assessmentFingerprint": "65fa277474cef5e70378b657c1c0be8a9ce73fae7bc2b4e898d80c69917778aa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57760,7 +57760,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "913fbbed054a6a076f4571bfc59bf4f732e644924d8c60f757cfb56345314f84",
+      "assessmentFingerprint": "69eac84ef85d62ec668189ca4087fac2a710773e3c235784f650cb19104aac53",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57926,7 +57926,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "8ee814950ce89fdd53e44a99f8620277215fecaf3eb643a8466dd24325388e0c",
+      "assessmentFingerprint": "c98653bb72be124a7a8551ce95b39c6ae599bd5184bf824a8988266dad7cc226",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57957,7 +57957,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "b5c6da78fcf7fe70e373e0ecb3c8e7689f19f05b6c88592de6159c8d038c5cf3",
+      "assessmentFingerprint": "c2eed17d56028009a7e8f5c3b6b192d86766400fd0ee1c5ecdb46784acf56117",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -58008,7 +58008,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "e485e13c68a60d615226ac176acd065201e88a39ec57d9a8cc96f9e272cb9242",
+      "assessmentFingerprint": "cf4f4b5becad59eafeaa8cc0edc9fc4ba00ac100f3828a08cb6facd45182c9f1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -58031,7 +58031,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "3a70fd1a52c215a0d7ac1c5c6ddaa1d6d20eede7f6acf4b7462ce17d64841798",
+      "assessmentFingerprint": "852189c2a6fd02324fbf846b0898792de5ccd19ba5a33872ac8c24f31f0d9835",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168628,7 +168628,7 @@
     {
       "program": "snap",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "a26c583060ab326ae2648177ab0e40898fa3bc980ef6bc97db2819c65d55611d",
+      "assessmentFingerprint": "3c2d005d674e1b68606765e0c1e07ea636316d474b81a49ad8ac1ee1ec23656b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168671,7 +168671,7 @@
     {
       "program": "snap",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "47ce660e3280638a19faffa46707adfb8aecb7f6d6336763e23347efd4f87289",
+      "assessmentFingerprint": "d842ea5a4d835e406d375d91859b44d479740abc044e415af95648a96b2d1524",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168714,7 +168714,7 @@
     {
       "program": "snap",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "ed792186132f651f5dfa9ecaa641bc8c2b3c11edbf55c5835ee20f1553ee92c1",
+      "assessmentFingerprint": "d25eddf1995a1304cd33dbcd8ef8392ef96e5e2cf6333d39fcc9ebfd96e170ca",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168757,7 +168757,7 @@
     {
       "program": "snap",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "961044a60a2cbd5c80ab6c0c6bbae166e988325fd0372b1cfc15779a63371088",
+      "assessmentFingerprint": "a4e04a074ad65c6144feb9ac44ec141b4228d90e4cb0601d8686ff78406fc2f7",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -168775,7 +168775,7 @@
     {
       "program": "snap",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "0e9aabcf9915cf99f71a2f68b6f0a747aadef3249fba46f71d894e7092045719",
+      "assessmentFingerprint": "1bd175944a81073689ed03c6c9bd4dfa4c43c05b6a56fbc1db130c981057c6d2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168826,7 +168826,7 @@
     {
       "program": "snap",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "b33498669896256eb2861f6e5e1e8a95204eae7580c9cb87621bb91adfba9364",
+      "assessmentFingerprint": "02786dbf7e6fe43def9c4bb02ccbf43208bd494c5fbba1b2e78caffaa7b5d4f7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168869,7 +168869,7 @@
     {
       "program": "snap",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "c559df125ac49c6e088e7b494f2862bc7e17b5e824a33d41b84e5ff5ca14be49",
+      "assessmentFingerprint": "a51c838f053970af7d68e334358de56311598aa1943521f6fcf137d26b0e996f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168912,7 +168912,7 @@
     {
       "program": "snap",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "b71efd4ca49e2e19600260d133a4f968c107e499f18bfda31594e027165c636b",
+      "assessmentFingerprint": "e026387e5b27884817d6d480c5bbbf8779ff77302312ab328d86e73bb4d2cab3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168955,7 +168955,7 @@
     {
       "program": "snap",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "3ea8a125e4550975cd7581af6f343656a2dec147db8d4588ff94c207089fe835",
+      "assessmentFingerprint": "63f13adb9e63bb21f10a72b1c1724b7e980aa6e79436dcbae5c6540762ed662d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168998,7 +168998,7 @@
     {
       "program": "snap",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "344507d88f404d2aa673401e3265facae924021a0735e223ce84ff8f04ecd93a",
+      "assessmentFingerprint": "65f7487cb0d9d65e651cfbf90f2bbc0b2ceefbdc50cdb2d12dcf5f1eac94e86a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169041,7 +169041,7 @@
     {
       "program": "snap",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "e462c645b4bf49c15fd49214710c10b2272dd889682057ec3520e19ff4cee42c",
+      "assessmentFingerprint": "d3dfe8820a5e19303c1a540aa1a4a32e0373388a6f0695d93209e7be570a1ca2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169084,7 +169084,7 @@
     {
       "program": "snap",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "c409e13cf9115515fcd8dbfca64af8997149b6b9491d85b9f287f288227b5fda",
+      "assessmentFingerprint": "fea29e347dfe0260c5fc3d641fae32819681ad429cc21855fa6b4b2dbe95b587",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169127,7 +169127,7 @@
     {
       "program": "snap",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "af5fb24a47ca8db817d45eccd5c04fa0b6b605339b45891efb4ee053e6343be4",
+      "assessmentFingerprint": "5745fc5d318b13e7146ef8a8a2c7fcc4e614e4e309fbf788724d679d02c5aadb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169170,7 +169170,7 @@
     {
       "program": "snap",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "b4fd4bd8caa4be583c4b3ee6c7bb290e982df7c37c47ee6b6095db9bf202a99b",
+      "assessmentFingerprint": "d883c9987b077232ed37ce508d88062c97ddcd4c1f2e77a2196178a7ccddbbf9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169213,7 +169213,7 @@
     {
       "program": "snap",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "3f22546adc78b27c7c1ca059aa9471ef66c003d6aec8997783aab23ba3de99b6",
+      "assessmentFingerprint": "089e4706e8e69a18aa60e2386ce46c9661c4e4a00f1bb98d32e4e487eb3cbe0f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169256,7 +169256,7 @@
     {
       "program": "snap",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "cb238395345892f2b1b672ea11d539915459b650db90ed8509c9cebab6de2ea0",
+      "assessmentFingerprint": "3f49aaca3655b0b1856ae8502e59ba665f617d277e0f023900310b763b2a5c04",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169299,7 +169299,7 @@
     {
       "program": "snap",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "06ca9edbda1fbdbb3fd838dc6dbbae302fe92cef3a0f2e8072605e546bae2e2a",
+      "assessmentFingerprint": "69831cfe9c878933b5e78f512879481c94e6ac4a4311bb33e2f07f33e8361333",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169342,7 +169342,7 @@
     {
       "program": "snap",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "b6aae8dcd1bf293f4c3d8e209d6dcedcb676c2d3e5df0d58a9409959da62c9e5",
+      "assessmentFingerprint": "d37c59f58ba8d58aef2b6c345564d51d791a6cb20a5c9caf18dc1ba94569ee98",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169385,7 +169385,7 @@
     {
       "program": "snap",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "a5c9d5a937b2184e3b8a888a2254debd71d7880266325a9eb67f4ba693bba9ce",
+      "assessmentFingerprint": "28ff6f1fe7ff4ca6ca11c7b552ed32fcde8400b4222e671228deef2f407beb08",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169428,7 +169428,7 @@
     {
       "program": "snap",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "683f3057ccdc1dee81fc9ca6fe3c5c8ff80574efe4e4cecae7b92eac5a7e33b9",
+      "assessmentFingerprint": "fc03c821e147847e87f531449a2b6f89acdc9569ec86264b355844bc456453db",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169471,7 +169471,7 @@
     {
       "program": "snap",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "6076e94c5dbf0d5ab93c89981ebc5de73cc0d90dc4b67817c732eedde8ff0c48",
+      "assessmentFingerprint": "c3b61103380698016b69a886db43eec94a70d2d47074440af3f5efa055a6c6cc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169514,7 +169514,7 @@
     {
       "program": "snap",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "40416dc92bdac3164f80ea30e18fa4039c8c7cb937ed7b69388f27acdae17d68",
+      "assessmentFingerprint": "e4c8f4cfae51c9e999ed9560457db1c62ec461236112cc423e8f4b9959c840bd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169557,7 +169557,7 @@
     {
       "program": "snap",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "0bba82857dadd1e94d48cbcd81142f98df8639c85f9b3a796dfa450eb04b00b8",
+      "assessmentFingerprint": "3ed64d0a0edfa33174287bb6cd8576070e203d50648d083d4d228474833d1e9e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169600,7 +169600,7 @@
     {
       "program": "snap",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "fc0963f876a0b3a46797c6f9db8c4104e61c076a3d616b4bc2306e9ef103854e",
+      "assessmentFingerprint": "39809117ec8d3d91e773cd568195f268cdec5ea7f8eda12e5bcd948e31fe6018",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169643,7 +169643,7 @@
     {
       "program": "snap",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "10f9b37b111da054d02b40a94068ea1cc68555fc768be36ea29e9e7d283ad553",
+      "assessmentFingerprint": "63f04e58a0984164b747dfb20f00c1a72f062df912f5d5983828487d0bf04379",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169686,7 +169686,7 @@
     {
       "program": "snap",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "b3d15a8bc6c1000f539454fca87c6431f5f7c7895192a05d132dff175b8d5564",
+      "assessmentFingerprint": "e790f54c0c093b544745d130a63de7fb373f734448112e00f985270cd23b1017",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169729,7 +169729,7 @@
     {
       "program": "snap",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "26f0e22a6651fbd3d2180a3bcd7017f9a2ce5946c41de761581cd68ae338c58c",
+      "assessmentFingerprint": "dcdeab56c40a6230a99480e5f04478d5731347fef7e6b0c0d82c0d4f395b856d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169772,7 +169772,7 @@
     {
       "program": "snap",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "06805a84e3bca93adfc0ab8fbdfe7886aea0153c1a31791ba180af8048a2ed98",
+      "assessmentFingerprint": "d6b90c1df254225a227b5efe3743ee7f5bfedd59f989656b21dec02800d2a727",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169815,7 +169815,7 @@
     {
       "program": "snap",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "9be4797ba718ac6f86e2d348526499f50ea04b7b615882c35c4497fdcba8f7ba",
+      "assessmentFingerprint": "4e8fc2f707a92ec76901fe08d8f57cf9f4b0cc41a7d0cd9d86796540f9206683",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -169833,7 +169833,7 @@
     {
       "program": "snap",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "4a4aa01d32adb3d1d4cba411654a389d1f3fbcd13980135526b9e97d44e6e132",
+      "assessmentFingerprint": "217eea0a9293a4f6b5c474709cd0babc023d2e2fba678ce81c64b2be3b85df2a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169876,7 +169876,7 @@
     {
       "program": "snap",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "3b63cd361c1ccca007e0f221c419f59a77e1a4a34be2f9176cfb93432ccf6016",
+      "assessmentFingerprint": "1ce2af57f890ca51fb8a02dacb918b4fbb604f0e642b2f6ac9ba9fc834bede14",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169919,7 +169919,7 @@
     {
       "program": "snap",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "15f79619c07a0f6bc042d1266676d6549ab226497c33a12c377669858e21e0e8",
+      "assessmentFingerprint": "a6a06bc0e89752db129f766234a21059ef69399f55101a6a424326c140343a94",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169962,7 +169962,7 @@
     {
       "program": "snap",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "0f6137db20b908f59c14ff79fa0420efddf672a1df73df1e788a140d98c0b916",
+      "assessmentFingerprint": "f81da2a9a621b58305b79798b8b4b4d209d7c1acca7be1e5df605794915812f9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170005,7 +170005,7 @@
     {
       "program": "snap",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "cc93ce5b97f46b9ae879b4cbda2bcec68a9a1f77ab8c04768ea029d382e6bfde",
+      "assessmentFingerprint": "b629729c95fc71c695ea0b078533cb3b16de6ac8e824bfab6c1d316563fc6843",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170048,7 +170048,7 @@
     {
       "program": "snap",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "6ac229149f4f7ba471a303bb54620ef50278d1e281051a39354ee752c9a0663d",
+      "assessmentFingerprint": "26b84361056215d7442940c83b92da45971b17c898edb633d5ac098993ef6cc9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170091,7 +170091,7 @@
     {
       "program": "snap",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "6622125a6a190bc1ffbd481240f0681f43cfbcf052a8bb98aa79bbc612d886fe",
+      "assessmentFingerprint": "6943678dc6fa83174981900f9f03355ba7127b38ba7c348962fc661592b7d309",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170134,7 +170134,7 @@
     {
       "program": "snap",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "ede17d7c69e3d386e83befcc8395221ebefa24117c4d201d79a229f3a971eeb6",
+      "assessmentFingerprint": "cf7957db3e3e71c320f3c87ddaf44c45a4f466af5fabc0cebf42f94ea07bfd5a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170177,7 +170177,7 @@
     {
       "program": "snap",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "7bc3f9ddfbe42605515ec5b2763cc1a5603f3e549a62d0d7de504483f032f696",
+      "assessmentFingerprint": "eaca3bbc67e6277575c8688b2eba7725ebe087b64f2bb402c6c7f6fb5894805f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170220,7 +170220,7 @@
     {
       "program": "snap",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "643985cad76a4388238d99d59eebf3de4d96c087edb21d3f132ddb82ed1d9cb2",
+      "assessmentFingerprint": "ba978af9644827fd5e5d4dd4798b9f21bb6b1a2aab88c6d539b045bb467444af",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170263,7 +170263,7 @@
     {
       "program": "snap",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "25bdc7fd48c00e6ca19ff00bb67285ef93589b0bff36a0554186af0b748e0361",
+      "assessmentFingerprint": "3cb30e99b0766223c5be6ac6647c7fcfe57637a793257781e32bf2bc99e202d5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170306,7 +170306,7 @@
     {
       "program": "snap",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "26bb650cb8fef2fc405f28554dedd559906529e373703fc83aa24a09b1f3ece6",
+      "assessmentFingerprint": "9af6582ed3d4de1c13a3f2adb53422403c0f411a7c5e1fad1f35a1a36afc8394",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170349,7 +170349,7 @@
     {
       "program": "snap",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "05fce984041519dacc68660bf81d6b95b924ef4564a5cfa1bbaeeb2fa81fe7aa",
+      "assessmentFingerprint": "9d5814857ffeea65cf20ac4b3cfb154e5f1ff94a0ae21f74ff17e7c15fbe326b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170392,7 +170392,7 @@
     {
       "program": "snap",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "84e2ef5376ddc0022aef1e6f97eafcd46cce4ad4de40be61cbd5d0f447081873",
+      "assessmentFingerprint": "b2f6806abf5de18ee693331628d7b289b5d5cf8e441dc33d846896bf4a6e4e27",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170435,7 +170435,7 @@
     {
       "program": "snap",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "3670b2234bafe5f081dbfd69ba1562f3ac486cd0c651ed5497e1af1ddde1128d",
+      "assessmentFingerprint": "12a7bd3185c85b602aef4c434942aea9863005999630c166ca6ed82c9c99466b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170478,7 +170478,7 @@
     {
       "program": "snap",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "b47cbe203711acfd81fde5901de60441783dec1ce57406a2e7a557ee3516545a",
+      "assessmentFingerprint": "0f4167c04af3d9ee5215101920c8e4f000a590801ea9cfde03533e44365d45c4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170521,7 +170521,7 @@
     {
       "program": "snap",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "41e5ea715115a94265bf284d0b590e4cfbdfb7ebca45deac4dc94df720690183",
+      "assessmentFingerprint": "dc8b8945a6dbb892566698d013d236a3c4072a8ce5a96f38b80423bf8a39b473",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -170539,7 +170539,7 @@
     {
       "program": "snap",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "312aa128eee5e185593577b8b6fb55e84266b40931852a969e2fe29bab294352",
+      "assessmentFingerprint": "67758ec7c495359e29e1e720e49957a32b73e7abda3847b62a19edaf1071c2c4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170582,7 +170582,7 @@
     {
       "program": "snap",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "9e62e49ce52b0fb25fa7a9b1df7b5fcca7e39e18d5779b6fd0a77fc6728be62d",
+      "assessmentFingerprint": "34f9f89d91e8622cf159ce25e5b2874a6a119e804455600c38968168bdbaf8ed",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170625,7 +170625,7 @@
     {
       "program": "snap",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "05df1a9fa0d8acad0f3d38e9295fd1daef55fa08e3d57db3ecacc8a0872e0a38",
+      "assessmentFingerprint": "84cf1b57b51489f9f1583377a8bb5ba0429f58c37bf72e37073b7b105083b9cc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170668,7 +170668,7 @@
     {
       "program": "snap",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "08b20d279c81eac4f96faa7c3a2c11efc91d69eaf1874e78d03ebb57a5ae8660",
+      "assessmentFingerprint": "6dedcb9859213e951fa76b5ca85fcb6624e7039a28f0d4048230f28e37723fb4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170711,7 +170711,7 @@
     {
       "program": "snap",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "08637c5f9cd15bf87a0fdbf15a0217bd5e3fb8505e877e969f08b8524d4b5292",
+      "assessmentFingerprint": "b4455fe11a52490261c9a2f8fe5e7c6edd98adbf1eb1a2404f55dc19ba9c165c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170762,7 +170762,7 @@
     {
       "program": "snap",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "ca9a088ba825e4ac79bda8694f78a8d5ef2ea47d00583d1f755ff9ce30b82939",
+      "assessmentFingerprint": "c6e29ed904104c87fd896ec6b354a6a83ae70519dc80be5d2b60e912568b912d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170805,7 +170805,7 @@
     {
       "program": "snap",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "b3edaebc9f856bdea83ec8bee562bb08d991dc5fcf7d9ddbf2ded3271806cdea",
+      "assessmentFingerprint": "dfe3c5a5f29ac4080195db58cca1fd48eff1cbca809fab1b9d9f81e4b63386a8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170848,7 +170848,7 @@
     {
       "program": "snap",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "ce443853e3cc419e1a049a1c83bc4c23750f4f2e1612d88332b76871037e2b3f",
+      "assessmentFingerprint": "511c2c696366f2c3c85fa8662ba5ff56045915c4b8ecf2a7fe4892dae4cba44f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170891,7 +170891,7 @@
     {
       "program": "snap",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "2f68aaa1c765c0bdc784bf6e8673452361861b21f47f02bd9a48fd4ccd3ac5ab",
+      "assessmentFingerprint": "7140afad5c96dd7f6b434232d934eef7bb79ac731a53904680f3ee767603cd95",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170934,7 +170934,7 @@
     {
       "program": "snap",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "43fefc24ab39b86485b623d3eb99f37ae857dda15a5dec179acf9d9176894d2d",
+      "assessmentFingerprint": "b43e025198ad5d44751d5eaa0aa4e03cff0ebcfafb6486041fde69a58026d0e3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170977,7 +170977,7 @@
     {
       "program": "snap",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "6cdd604bb775231fb7eb336e9f3d27700ecc9f5e2bcfe801a141dd7b8ef5e474",
+      "assessmentFingerprint": "8ee8c73f9338765c95460cc8e88e205c5660a9437a6f60d7665bc2053f9f5adc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -171020,7 +171020,7 @@
     {
       "program": "snap",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "d8596d20c0f55284a901167f55beae5d0c0c4f745e472357e78c90fb15608cf9",
+      "assessmentFingerprint": "8a34b2d2ddd11539327f206f200dcdadc9a70947c1a4d4fc8cd3f26be382742f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -171063,7 +171063,7 @@
     {
       "program": "snap",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "46c41a957912ab86dbe88680f97186f109629c8679ed67408ae11c1b23bfdb59",
+      "assessmentFingerprint": "66f592724ffc1793d124d12c7e79ec06c09c4f2a7c56116e2ef427800d71aec6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183214,7 +183214,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "85dbad7c32c239489e3ef2ef617dc4929bec90061788c3e4d4b1cf9d7b964898",
+      "assessmentFingerprint": "19940f22e7653ccebb3042dfd1d31de5cd2f83db174a83c0ac75a7382cff9930",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -183239,7 +183239,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "aa43ef619942380a9939e24f91633f90f4d0585bc79fecc819ccb1a048f2ac7f",
+      "assessmentFingerprint": "79d69cce35c206874bf336bab14a39cf6c76472756da099cd649f6c35533a845",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183262,7 +183262,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "43207c87a06dad057cd835a9446b669500c7ec9286d41b82872080d2306746da",
+      "assessmentFingerprint": "665f80726dbb576c473f39c69267dee6e6d4703508cb2d7bba031d32fb2525dc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183285,7 +183285,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "980127054818d9fb390da15a57b0a12f8a7170870c1dace7de6985d8e8147856",
+      "assessmentFingerprint": "3415a174f895cacd730138d9236c24427257487e4d8be04845c51518450df1da",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183323,7 +183323,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "ef088adf250fbf69f3adbe03f6485f3b7b59cce5f83729319ffc5c0229c3cf72",
+      "assessmentFingerprint": "29a20fda95737a9733e5068c4fbae3c5ed156ebb6e5ce728128e7d69479744ae",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183346,7 +183346,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "831658b27817412d517a42b75da98abd06371fefc175c3fbf70233934984fcc6",
+      "assessmentFingerprint": "909b6c7d2f507526771f461bca0134d3c632eda4bd8e3be074f77d144c631ad8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183369,7 +183369,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "6b6f01b856b939c9efa483d337864693b195247c335fe311da8de8861948900e",
+      "assessmentFingerprint": "077c7ed3bb820312c6ed28909517d3b1c51fa0611ed774c4bb81fca2c4216698",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183392,7 +183392,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "fcb83582224dc1d9459c7d95f7fcdd59592f3a10c451ce63180d6b9d71d900b8",
+      "assessmentFingerprint": "151b4000fab767ae6028d5ad3f843f59c46e7d441ec651caf545de741e49efc6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183425,7 +183425,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "dcd16e2a6e7552f2e77885381094b4545c8991bb392f5eccee946e9702f3e40a",
+      "assessmentFingerprint": "7b3e11af3f4a48dfe847fbff18394d0ce03d5839d93631bd3e1ec486c1806d54",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183448,7 +183448,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "6e592e804e30331bd3e5cb6481b0a6d50d764f96755eb68b31d1217edcf399eb",
+      "assessmentFingerprint": "0abb8ef8b73e675d1a651f1c9604afde1b183d3727469b83cbac20bd095c7092",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183471,7 +183471,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "704c6b4b6cca3b08f69c0de1bf57730966fb8e96a72cf76b82993b6ce68304e0",
+      "assessmentFingerprint": "e4a35b04e9274e236db8d93abd6df6d659c3583fbd4acf3d4f523465d3362558",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183494,7 +183494,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "8448df93d87d0774dc5ace46000b9c556a3cf9b6c7e53b566319f6c1a3d65ff8",
+      "assessmentFingerprint": "d5d9363b9b35822ee659b3efa465c6397fc0be8ddcecae4ab4b7ea993ff4dc05",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183517,7 +183517,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "b3fc84c2081f9dfb3ee954709f903e652b59d3afde6eeda0268178e84f5d85d8",
+      "assessmentFingerprint": "9b5293cf6db02a6e9bc59fec2925cb2d29238068a5ff23f6280fec74f1368427",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -183542,7 +183542,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "4b42047da59a85e6f400d7d038e109ce43caf7553a0a30222a7e836ac867d081",
+      "assessmentFingerprint": "f669946f23935a76d449d078b873bfd00f324c86a1a92d835ce90a35bc415667",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -183567,7 +183567,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "addc94d4227e876bca3b5390b80442fc9b34566b32a86677fb5f6f67b148f0e6",
+      "assessmentFingerprint": "90a5ca8d6e3dca215f5c3499989812488277fc51c8fc2bb71720fb5c3038fe89",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183605,7 +183605,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "3aaf4fa3a1283846622c292584380f1a181bc64ebf874368e639bdfacc5f6b7b",
+      "assessmentFingerprint": "7617a3b0a8a367aaa428432e79027e4facfa810900740ed76ede239710bcef8a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183643,7 +183643,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "a757e7614887c637586274a84f516f5564acc291ddc9cadb9e6ea94e062d26b2",
+      "assessmentFingerprint": "36cf48731e13eae2ff27f383c725044f841b98e0a3479170f07dbe8bd535ebf6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183666,7 +183666,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "975874dbe514a25a4047f5eb78214d03af1e6802363dd19594d2861502bef6c5",
+      "assessmentFingerprint": "2d35ad63de1f398b501dbc2e4f56e50c066c2230ad1bb5d837025d5adbc8dfa5",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -183691,7 +183691,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "bab3e8f807b2c9477dff1458a62073d99a0a8f729cf49ab73852719da70b0872",
+      "assessmentFingerprint": "3b5297b794428ddbc2ec0f0387a4b197c54fd53e2f702b0b136596b7d800c928",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183714,7 +183714,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "03499522af526b7227d309ea2888b3e9d7374f33e5496010052641a700586b4d",
+      "assessmentFingerprint": "d29f6b6bccb3c74887aa3a0a1e802077ecb1fb4b6d409eb81ed893d727cce26b",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -183739,7 +183739,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "b0fa1b216ced5a7eec370707a932dad64608ca266a80ac3c52ee2745da261889",
+      "assessmentFingerprint": "a92f386d2d8759837e33b920a7478d11e2af9a3adc9ac48a84a1e0afb37af2a3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183772,7 +183772,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "81771e632e0898628a332e6fe02edbe7ca50af8c8685b75b2f61798113502d8f",
+      "assessmentFingerprint": "38c53adccc82a6be02b9cbc4d38350e24ae8fb587d60af0a49a9b1450e9bdc69",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183795,7 +183795,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "5354ad06a514fd1307be2602382b427ea030a1de4d8feededbaa0907776b77db",
+      "assessmentFingerprint": "cd4864e674b3642afd4fbfd7c89f9d07a7ce6801274a7233b64e495121590adc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183818,7 +183818,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "2d3757713b4879ecbaba66d8ff4146b57029e5cfb18f9da7bdf373ee692f6996",
+      "assessmentFingerprint": "e2998c3a930d1b8dcefad04773de1ce693272fae363f4b4bc4fc8a27a048fc45",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183841,7 +183841,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "8e6fd5e006173d034823c7f267e74dbf7b64e0dbbbcb4289a47567ecc5cbcaf6",
+      "assessmentFingerprint": "2677e417ff6627225cb4d92c15af23e65ee0b9581eb9e600be009655f51ac88d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183864,7 +183864,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "ceb27ce3498184ed65d3fc49758abea2ecd11701c7a87419b4b6d778ac6098d7",
+      "assessmentFingerprint": "65d7d3ae59800e8f811ff41017b8782e9929b40bcaaeca7717670c2c4c189c1e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183887,7 +183887,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "d1796bb89774a9de2e6a5716972325d7a98fcd9ee42a40c73efd23f1d0b4cc10",
+      "assessmentFingerprint": "54eec6219bfc3ab6aee4646c02e7619c874b4d4d8243b9610700bfb3edcd4130",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183920,7 +183920,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "192c253f7313b6d96f957fc8a0926198040476f09f3ab22140125ad0ba06e406",
+      "assessmentFingerprint": "3ea3433054e5bee71a16ef381c2b385015e01935d3546256b82c7c543afe5a35",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183943,7 +183943,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "43594044e9995b6eff7ee9f06d78d4712a496fed8a3d62053d6075295adb67b7",
+      "assessmentFingerprint": "026ce0067b41934c0e8d4660264ef9e3d6b4b71c51b56e4bb727a70126520f09",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -183976,7 +183976,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "a552cb693b722d9572bfd0bd73ad80d9da8b3a9f29bceb2a22e37345c486d265",
+      "assessmentFingerprint": "37a446ea6342bd42643bf4c95b90832dfe970258ebbbabc87a9b0ac323a39047",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184014,7 +184014,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "2602895d2d140c0791b6392cf246383fc722d74e63be4ff0ac3db9425fde9642",
+      "assessmentFingerprint": "a746a2d349f652585c6266d7179b5af528529c6ab59b99e7bd0a123abd71acfb",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184039,7 +184039,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "79d91c1397ca84ac1b28ea325117d83bd34bba39b0f24d8e7fbb788447ab7375",
+      "assessmentFingerprint": "a031e62b2998b7fa8b93c6ea2230b69ca243055230f2eb8fb2c680d280f72673",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184072,7 +184072,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "516b7d40c18e4ec9ae42bc83fd29e1e1657cf75c16f5e7fadcb06b70991617e4",
+      "assessmentFingerprint": "2d5d5db9c7ab7a8baa3a4e540d173aa80c0fa874ca6799dd5296fd025686ceac",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184095,7 +184095,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "2a10ccbbea3025d8dce95c713eccf790967a5fecb1db3a36fe4666190488bf82",
+      "assessmentFingerprint": "c628eb54ae6388dffad7508781d12bf87f7e3deb6637693e23b000ffa7fea8e9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184118,7 +184118,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "e44ebf99f5404ccc9ceea7e153982d55aba728dfae3f2e5aee18747375d70f66",
+      "assessmentFingerprint": "06fb917bd6015c98eb959b077b1cbdeefa045942116c9cfa4af35385b58e4247",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184151,7 +184151,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "501f98fd5f86b47df73b0e33c360e09f2166f925a00f756be07845013da3a7ba",
+      "assessmentFingerprint": "67b625d46798a131b80771322a0c02d355a78ce93e021dd12b8c4f37e13d26f2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184174,7 +184174,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "3fbabdc47375a8f2533f65b86f54c37f67377401bccee192e35922bf47de8f76",
+      "assessmentFingerprint": "8ae013982bab2f7f8af80879923ad908b8378be0826985d6f0c419c4176f5f81",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184197,7 +184197,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "acc9b4deffbfb7380b5e9782a833af30d31bd4df430835aef55e8126d6d6a4d4",
+      "assessmentFingerprint": "30016dabac4743a7a1d072d66617baf99b74e70e5c1b08822c62f200780a3a64",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184220,7 +184220,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "866f878feeacd6222edf7af67d2307a6a8b18d310778764627620060f3da1905",
+      "assessmentFingerprint": "086438f150d1e7b6ee5172e05317e06d4e62b9c2cb7a70ad10738b0170344ac9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184243,7 +184243,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "c9e1add765137f33ea11aa054496958344fae6cf3c23cd5c85d11f13c743482d",
+      "assessmentFingerprint": "9482e19b0a33969dd78e5c37602f1792398cc5afae428308c6338d6765ad4b03",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184266,7 +184266,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "e922cdfe3a268fd8b33359161d3692f1887d7a8d93dfc4a0243485ff68b4fd03",
+      "assessmentFingerprint": "082610fabafdf04b2e6a1e1f7d0253feef60cb0cd061e5e7aaf15f838cedeed1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184289,7 +184289,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "67f161c1c1e3e808da00740d2c1a503ce5839b5d56da4c71f536a7e3458371a6",
+      "assessmentFingerprint": "bcfc1f8cea409a5bb2e424251384e9ef1ec1447c46b6a219a210b5f3d1f8e04e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184312,7 +184312,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "4beed66be9bdd38d20e5836a8024e298f738d5467316cd53328cf078f5553d73",
+      "assessmentFingerprint": "376b4b2014f7ebff83f72c45746686c7baf8775d48b72a3cc66adbe9d55f33c7",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184337,7 +184337,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "f4121a5a760b4c8024ba8b03ef7fa0e6882053147e47ccac50a5ceec58cd8f27",
+      "assessmentFingerprint": "e4bc8f553b5cfff543d797f756d3965c2bf21ce0ae6dd972d36cd40d9e9ce0d1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184360,7 +184360,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "7d22d898b287b9e62bbe61ec5d117588d7eb33341abef5a8a7a66ec64f541d67",
+      "assessmentFingerprint": "e77a2f5fd41aa4e17a848b6982310704251620c1a3de1af7a595320f401d9a65",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184383,7 +184383,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "4f9322bf824774b80023d0572f4bb7bd33c12c84c50b49a0dc0d3451eb1eb11f",
+      "assessmentFingerprint": "e4a9c5a39499714fadd01e0ae644cfbf74e8717c3cc766746add75cf1cfad3bc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184406,7 +184406,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "f2288e479996e32f33f8b83adb1456265e6b18725c65497ac7e86319605b35c9",
+      "assessmentFingerprint": "4fc8708d7d3b96533084be1477246a0cce8ab7d0cd547441131188d0fe3d6c5e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184444,7 +184444,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "ba0a14fe1282ae5cc6b83bf67661b27bdd72a7f02383b26467654cd7a6cca042",
+      "assessmentFingerprint": "adb418b4ccd294d812c5acb9a9dc399610294e88cc2b9a14c9cfea2d817f9ff2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184467,7 +184467,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "66eb3f4ceaf4bf178f94581059bb8bb1fd83cb17737dd874c6cb85de703e0df3",
+      "assessmentFingerprint": "4bbe406981b37d032510da09df19f33e3774ab0f417435a81375ec1295ccd2f7",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184492,7 +184492,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "fce69447321b572a3f272d97dca66ce08b52b3514ffadf85cf3ac0bef40f8726",
+      "assessmentFingerprint": "ba7fdbbdf23666e648f2e1af00002421420459c5bb9a87d1c983ac7e66187f83",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184517,7 +184517,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "d18021d9d5fb07f517ec8beb3a8861e897918155b363ab3db606accb4e1e5ba9",
+      "assessmentFingerprint": "e14ddda890792d0cec52d9c8360afa2eeb22240b5c0e39196b9aaf24e6808349",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184542,7 +184542,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "74b464f3baeab193ee1299b39fe1342a638c9f0f7bf654bbfcf1fb245ace7ed8",
+      "assessmentFingerprint": "2fa3e010707411746d9d3dd7bbe92253b5250902fdd2c3f7944e9ccdbbabe5c1",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184575,7 +184575,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "a03e27238a316ed9e612ef83b36af02d4abececf1a11127724ac8802e02d4b49",
+      "assessmentFingerprint": "d694b6898df5876ba6828f53ed37593e912d2038c10b97fe86b19d9eebd5bde6",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -184600,7 +184600,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "b9ed2675f9f297d3d21ff2a2a2aebcbf083200d2864146834394a9a4d42f3f1d",
+      "assessmentFingerprint": "4380f2bb0d079480e85bb9fc1a076cb40a5741cacb7d9f6c1542c1cf096a7de7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184623,7 +184623,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "2611afb0bec6eb1937458620b71ed3cf2e155828921eb32ddfe6e08b15d79ea6",
+      "assessmentFingerprint": "d35df882ace6c556eb91b1576609718011a9becd9d90891db2e5c450a56449c3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184661,7 +184661,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "f6b6b5d6fcb0e32038ee25ebdec410af976d8b954763201eb210288b75416614",
+      "assessmentFingerprint": "bb0b6ec758e94e7959ce96d9324e14e31e98df118e520e340d7d11cdea88e0a3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184684,7 +184684,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "4f91e657fdd53798a479c2bd296d53ce87a6026241f0516b631634e107e156b5",
+      "assessmentFingerprint": "517447d47422c7b95ad39ad2d62a5c2aed3d5a0ab228b0dbd1b15e9db232ca6d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184707,7 +184707,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "cff239a2c58102147da6efc635e71789231d312644ecf66acef47d260fd9f7c6",
+      "assessmentFingerprint": "6796218de387806f434373a87faaf220fcf1608bac87d5a8d5ed99d34ae32887",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184730,7 +184730,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "c5fc2ffbd889fec376b57015f6f97bb2c50ece92aaee0a50fea4acd8e9a893ff",
+      "assessmentFingerprint": "7042cc92c3d71cb1a505a6cd7fd7d8b332735f355985f043a63ef3e8478854a8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -184753,7 +184753,7 @@
     {
       "program": "summer-ebt",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "f63b68cb74870c47e495597b2469f173f0c93e1c97b4d3697245c693c56422d1",
+      "assessmentFingerprint": "793fb19fb031fb8455123e0ad4f8f719308455a30f6ab44af879431db122f954",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
