@@ -30,3 +30,8 @@ export {
   verifyExplanationAgainstRule,
   verifyExplanationAgainstRuleAsync,
 } from './explanation-gate.js';
+export {
+  STRUCTURED_CLAIMS_CHECKED,
+  validateStructuredClaims,
+  checkStructuredClaims,
+} from './explanation-claims.js';
