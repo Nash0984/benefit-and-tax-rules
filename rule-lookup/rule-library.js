@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { ProjectionError, projectRuleEligibility } from '../rule-engine/eligibility-projection.js';
-import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
+import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, validateStructuredClaims, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { ROOT, readCatalogs, readJson, readRepository, readRuleFiles } from './rule-files.js';
@@ -39,7 +39,7 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     return rule;
   };
   // Reads the request of the explanation gate. The caller names a rule and its facts; it never supplies a verification result.
-  const explanationInput = ({ explanation, rule, verification, quotedExcerpts = [] } = {}) => {
+  const explanationInput = ({ explanation, rule, verification, quotedExcerpts = [], claims = null } = {}) => {
     if (verification !== undefined) {
       throw new ServiceError(400, 'verification_not_accepted', 'The server solves the rule itself and does not accept a verification result. Send rule: { id, facts, on } instead.');
     }
@@ -55,7 +55,11 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
     }
     const overrides = null;
     if (!Array.isArray(quotedExcerpts)) throw new ServiceError(400, 'bad_quoted_excerpts', 'quotedExcerpts must be an array of strings.');
-    return { explanation, id: rule.id, facts, day: day(rule.on), overrides, quotedExcerpts };
+    if (claims !== undefined && claims !== null) {
+      const checked = validateStructuredClaims(claims);
+      if (!checked.ok) throw new ServiceError(400, 'bad_claims', checked.message);
+    }
+    return { explanation, id: rule.id, facts, day: day(rule.on), overrides, quotedExcerpts, claims: claims ?? null };
   };
   // The version of a rule in force on a day, or null when none is (a rule may start later or have ended).
   const versionOrNull = (id, d) => { try { return book.versionOn(id, d); } catch (error) { if (error instanceof RuleError) return null; throw error; } };
