@@ -9,7 +9,7 @@ const organization = process.env.SONAR_ORGANIZATION || 'nash0984';
 const projectKey = process.env.SONAR_PROJECT_KEY || 'Nash0984_benefit-and-tax-rules';
 
 if (!token) {
-  console.error('SONAR_TOKEN is not set. Add it to Replit Secrets before running this script.');
+  console.error('SONAR_TOKEN is not set. Set the SONAR_TOKEN environment variable before running this script.');
   process.exit(1);
 }
 
