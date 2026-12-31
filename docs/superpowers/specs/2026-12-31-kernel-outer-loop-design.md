@@ -1,6 +1,6 @@
 # Inner kernel and outer loop
 
-Date: 2026-12-31. Read at commit `8989724`. Status: changes 1, 2 and 4 are built. Change 3 is proposed.
+Date: 2026-12-31. Read at commit `8989724`. Status: changes 1 to 4 are built.
 
 ## Decision
 

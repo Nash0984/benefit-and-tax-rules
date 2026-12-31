@@ -19,7 +19,7 @@
     "decisions:refresh": "python3 catalogs/generate-decision-assessments.py --write",
     "readme-counts": "node rule-checks/readme-counts.js",
     "sonar:report": "node scripts/read-sonar-report.mjs",
-    "test:unit": "node --test \"rule-engine/*.test.js\" \"rule-lookup/*.test.js\" \"rule-authoring/*.test.js\" \"http-api/http-api.test.js\" \"http-api/runtime-contract.test.js\" \"mcp-server/*.test.js\" \"rule-browser/*.test.js\" \"rule-publishing/build-release.test.js\" \"rule-publishing/release-approved-rules.test.js\" \"rule-publishing/release-order.test.js\" \"http-api-worker/*.test.js\" \"rule-checks/*.test.js\" \"rule-import/*.test.js\" \"examples/*.test.js\"",
+    "test:unit": "node --test \"rule-engine/*.test.js\" \"rule-lookup/*.test.js\" \"rule-authoring/*.test.js\" \"http-api/http-api.test.js\" \"http-api/runtime-contract.test.js\" \"mcp-server/*.test.js\" \"rule-browser/*.test.js\" \"rule-publishing/build-release.test.js\" \"rule-publishing/release-approved-rules.test.js\" \"rule-publishing/release-order.test.js\" \"rule-publishing/release-imports.test.js\" \"http-api-worker/*.test.js\" \"rule-checks/*.test.js\" \"rule-import/*.test.js\" \"examples/*.test.js\"",
     "test:db": "node --test \"rule-publishing/publish-release-to-neon.test.js\"",
     "test:browser": "node --test \"http-api/*.browser.test.js\"",
     "test:all": "npm run test:unit && npm run test:db && npm run test:browser",

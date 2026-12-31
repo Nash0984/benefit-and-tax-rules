@@ -8,7 +8,8 @@
 // each in id order, and the release's manifest_sha256 is the SHA-256 of that text.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, readCatalogs, readRepository, readRuleFiles, searchText, summary } from '../rule-lookup/rule-library.js';
+import { searchText, summary } from '../rule-lookup/rule-answers.js';
+import { ROOT, readCatalogs, readRepository, readRuleFiles } from '../rule-lookup/rule-files.js';
 import { buildBrowserEngine } from '../rule-engine/browser-engine.js';
 import { enrichProgramDecisionEvidence } from '../rule-lookup/program-decisions.js';
 import { manifestText, runningView, sha256 } from './manifest.js';
