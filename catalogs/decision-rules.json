@@ -15077,45 +15077,10 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "US",
-      "assessmentFingerprint": "82520a4e623eb717ca7c461b171c9d1ce2db9bd503539615946aecfb2a881ca2",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25A(g)(1); P.L. 119-21 sec. 70606",
-          "description": "Master Rules Registry, row 6635: American Opportunity credit identification rule; https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25A(b), (i)",
-          "description": "Master Rules Registry, row 6636: American Opportunity credit maximum; https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "IRC Sec. 25A(d)(2); Rev. Proc. 2024-40",
-          "description": "Master Rules Registry, row 6637: American Opportunity Credit MAGI Ceiling (IRC Sec. 25A(d)(2)) - MFJ $180,000; https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "IRC Sec. 25A(b)(1)",
-          "description": "Master Rules Registry, row 6638: American Opportunity Credit Qualified Education Expenses > 0 (IRC Sec. 25A(b)(1)); https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: american-opportunity-tax-credit/US",
-          "description": "direct evidence for american-opportunity-tax-credit/US: 21 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: american-opportunity-tax-credit/US",
-          "description": "direct evidence for american-opportunity-tax-credit/US: 43 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that american-opportunity-tax-credit applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-tax-aoc-magi-ceiling",
+      "limitations": [
+        "American Opportunity Tax Credit MAGI ceiling test only; omits qualified education expenses, enrollment status, four-year limit, felony drug-conviction restriction, and credit calculation."
+      ]
     },
     {
       "program": "american-opportunity-tax-credit",
@@ -20636,42 +20601,10 @@
     {
       "program": "chicago-emergency-aid",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "af87c0714ce314beb79d8de4da69cbaa64eeb6ee544c88590d9cde1ee2c7f135",
+      "ruleId": "fr-chi-emergency-aid-income-200fpl",
       "limitations": [
-        "Source-backed rules for chicago-emergency-aid are issued within Chicago."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "City of Chicago DFSS, Rental Assistance Program FAQ, updated February 2025",
-          "description": "Active rule chi.rental-assistance-program.most-months-of-rent at CHI, effective 2025-02-14; https://www.chicago.gov/content/dam/city/depts/fss/supp_info/RentalAssistance/DFSS_RAP_FAQ.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "City of Chicago DFSS, Rental Assistance Program FAQ, updated March 2026",
-          "description": "Active rule chi.rental-assistance-program.most-months-of-rent at CHI, effective 2025-02-14; https://www.chicago.gov/content/dam/city/depts/fss/supp_info/RentalAssistance/RAP%20FAQ%20English%202026_Rev2.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "City of Chicago DFSS, Rental Assistance Information (August 22, 2016)",
-          "description": "Active rule fr-chi-emergency-aid-documented-emergency at CHI, effective 2016-08-22; https://www.chicago.gov/content/dam/city/depts/fss/supp_info/Homeless/RentalAssistanceInfo082216.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "MCC Sec. 2-200-010 (DFSS enabling ordinance)",
-          "description": "Active rule fr-chi-emergency-aid-documented-emergency at CHI, effective 2016-08-22; https://www.chicago.gov/city/en/depts/fss/provdrs/serv/svcs/how_to_find_rentalassistanceinchicago.html"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: chicago-emergency-aid/CHI",
-          "description": "direct evidence for chicago-emergency-aid/CHI: 9 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that chicago-emergency-aid applies in CHI; the catalog does not yet contain a complete member-level decision for this pair."
+        "Chicago DFSS rental assistance income screen (30% AMI) only; omits hardship documentation, lease/eviction criteria, prior-assistance limits, and funding availability."
+      ]
     },
     {
       "program": "chicago-emergency-aid",
@@ -22959,42 +22892,10 @@
     {
       "program": "chicago-utility-billing-relief",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "bd786c609ea6c4d7c99f98c54075108188bdd2778705ae3fd4ec1faf0fdb6b4c",
+      "ruleId": "fr-chi-ubr-income-400fpl",
       "limitations": [
-        "Source-backed rules for chicago-utility-billing-relief are issued within Chicago."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Municipal Code of Chicago 11-12-545",
-          "description": "Active rule chi.utility-billing-relief.discount-percent at CHI, effective 2020-04-01; https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985"
-        },
-        {
-          "kind": "authority",
-          "reference": "City of Chicago, Mayor Lightfoot Launches Signature Chicago Utility Billing Relief Program, July 6, 2020",
-          "description": "Active rule fr-chi-ubr-account-holder at CHI, effective 2020-04-01; https://www.chicago.gov/city/en/depts/mayor/press_room/press_releases/2020/july/UtilityBillingRelief.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "MCC Sec. 11-12-545(d)(1)",
-          "description": "Active rule fr-chi-ubr-account-holder at CHI, effective 2020-04-01; https://www.chicago.gov/content/dam/city/depts/fin/Utility/UBR%20Annual%20Report%202025.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Municipal Code of Chicago 11-12-545(d)(1) and Editor's note",
-          "description": "Active rule fr-chi-ubr-account-holder at CHI, effective 2020-04-01; https://codelibrary.amlegal.com/codes/chicago/latest/chicago_il/0-0-0-2656985"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: chicago-utility-billing-relief/CHI",
-          "description": "direct evidence for chicago-utility-billing-relief/CHI: 12 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that chicago-utility-billing-relief applies in CHI; the catalog does not yet contain a complete member-level decision for this pair."
+        "Chicago Utility Billing Relief income screen only; omits account residency, debt-forgiveness terms, active-payment requirements, and Department of Finance review."
+      ]
     },
     {
       "program": "chicago-utility-billing-relief",
@@ -32238,88 +32139,18 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "6dcaad8a19f29fe93fa08a7822e5091b20198e1c4ad8fa1a461df73d451ff8a0",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6693: AZ State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Arizona Form 140 instructions, line 49",
-          "description": "Active rule child-tax-credit.amount.az at AZ, effective 2019-01-01; https://azdor.gov/sites/default/files/document/FORMS%5FINDIVIDUAL%5F2025%5F140i.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "2026 Arizona Form 140 instructions, line 49",
-          "description": "Active rule child-tax-credit.amount.az at AZ, effective 2026-01-01; https://azdor.gov/sites/default/files/document/FORMS_INDIVIDUAL_2026_140_i.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "A.R.S. 43-1073.01(B)(1)",
-          "description": "Active rule child-tax-credit.amount.az at AZ, effective 2026-01-01; https://www.azleg.gov/ars/43/01073-01.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/AZ",
-          "description": "direct evidence for child-tax-credit/AZ: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/AZ",
-          "description": "direct evidence for child-tax-credit/AZ: 7 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in AZ; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.az",
+      "limitations": [
+        "AZ state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "9c13535449e258a49d880297d85e417fe32baa274496f4e179defd0737a5897f",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Cal. Rev. & Tax. Code sec. 17052.1 & CA FTB 2024 Form 3514 Booklet",
-          "description": "Master Rules Registry, row 6694: California Young Child Tax Credit AGI ceiling, tax year 2024; https://www.ftb.ca.gov/forms/2024/2024-3514-booklet.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "Cal. Rev. & Tax. Code Sec. 17052.1; Cal. Rev. & Tax. Code Sec. 17052(b)",
-          "description": "Master Rules Registry, row 6695: California Young Child Tax Credit - AGI Ceiling $${(CA_YCTC_AGI_CEILING_CENTS / 100).toLocaleString()} (Cal. Rev. & Tax. Code Sec. 17052.1); https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "Cal. Rev. & Tax. Code Sec. 17052.1",
-          "description": "Master Rules Registry, row 6696: California Young Child Tax Credit - Qualifying Child Count > 0 (Cal. Rev. & Tax. Code Sec. 17052.1); https://www.ftb.ca.gov/forms/2025/2025-3514-booklet.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6697: CA State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/CA",
-          "description": "direct evidence for child-tax-credit/CA: 4 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/CA",
-          "description": "direct evidence for child-tax-credit/CA: 15 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in CA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.ca",
+      "limitations": [
+        "CA state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -32367,45 +32198,10 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "c81455c53dc539851bf2ebe092b33196811d881a381b46850831f152c0800678",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6698: CO State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 form DR 0104CN, Regular Child Tax Credit Table",
-          "description": "Active rule child-tax-credit.amount.co at CO, effective 2025-01-01; https://tax.colorado.gov/sites/default/files/documents/DR_0104CN_2025.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Colorado Child Tax Credit and Family Affordability Tax Credit Assistant",
-          "description": "Active rule child-tax-credit.amount.co at CO, effective 2026-01-01; https://tax.colorado.gov/colorado-child-tax-credit"
-        },
-        {
-          "kind": "authority",
-          "reference": "Income Tax Topics: Child Tax Credit, Claiming the credit",
-          "description": "Active rule child-tax-credit.amount.co at CO, effective 2025-01-01; https://tax.colorado.gov/income-tax-topics-child-tax-credit"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/CO",
-          "description": "direct evidence for child-tax-credit/CO: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/CO",
-          "description": "direct evidence for child-tax-credit/CO: 9 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in CO; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.co",
+      "limitations": [
+        "CO state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -32545,45 +32341,10 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "585ba47dd9dae952f6b80c273a1373da1c357a143718a1af28bf49bff3a1d458",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6703: GA State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "O.C.G.A. 48-7-29.27(a)",
-          "description": "Active rule child-tax-credit.amount.ga at GA, effective 2026-01-01; https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download"
-        },
-        {
-          "kind": "authority",
-          "reference": "O.C.G.A. 48-7-29.27(b), added by 2025 House Bill 136, section 1-2",
-          "description": "Active rule child-tax-credit.amount.ga at GA, effective 2026-01-01; https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download"
-        },
-        {
-          "kind": "authority",
-          "reference": "O.C.G.A. 48-7-29.27(e)",
-          "description": "Active rule child-tax-credit.amount.ga at GA, effective 2026-01-01; https://gov.georgia.gov/document/2025-signed-legislation/hb-136/download"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/GA",
-          "description": "direct evidence for child-tax-credit/GA: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/GA",
-          "description": "direct evidence for child-tax-credit/GA: 3 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in GA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.ga",
+      "limitations": [
+        "GA state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -32677,88 +32438,18 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "0620ff65afb5119e0779b0d2604f266b171328708ad26a034f0a3de2cdb22a2e",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6706: ID State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Idaho individual income tax instructions, Form 40, line 24",
-          "description": "Active rule child-tax-credit.amount.id at ID, effective 2018-01-01; https://tax.idaho.gov/wp-content/uploads/forms/EIN00046/EIN00046%5F03-02-2026.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Idaho Code 63-3029L(1)",
-          "description": "Active rule child-tax-credit.amount.id at ID, effective 2018-01-01; https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029L/"
-        },
-        {
-          "kind": "authority",
-          "reference": "Idaho Code 63-3029L(1)",
-          "description": "Active rule child-tax-credit.amount.id at ID, effective 2026-01-01; https://legislature.idaho.gov/statutesrules/idstat/Title63/T63CH30/SECT63-3029L/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/ID",
-          "description": "direct evidence for child-tax-credit/ID: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/ID",
-          "description": "direct evidence for child-tax-credit/ID: 4 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in ID; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.id",
+      "limitations": [
+        "ID state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "d4ceeb544febf8ecc150c18de03afd728497712fb6480ec62c00579793285fb9",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6707: IL State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "35 ILCS 5/212(a)",
-          "description": "Active rule child-tax-credit.amount.il at IL, effective 2025-01-01; https://ilga.gov/documents/legislation/ilcs/documents/003500050K212.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "35 ILCS 5/244(a)",
-          "description": "Active rule child-tax-credit.amount.il at IL, effective 2025-01-01; https://ilga.gov/legislation/ilcs/documents/003500050K244.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "35 ILCS 5/244(b)",
-          "description": "Active rule child-tax-credit.amount.il at IL, effective 2025-01-01; https://ilga.gov/legislation/ilcs/documents/003500050K244.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/IL",
-          "description": "direct evidence for child-tax-credit/IL: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/IL",
-          "description": "direct evidence for child-tax-credit/IL: 4 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in IL; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.il",
+      "limitations": [
+        "IL state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -32855,126 +32546,26 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "555b8e8e5bc1e72171b7c83122514a1e176696ba2fc83e5023f44d1ce60b6a64",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6712: MA State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "M.G.L. c. 62, section 6(x)",
-          "description": "Active rule child-tax-credit.amount.ma at MA, effective 2024-01-01; https://www.mass.gov/info-details/mass-general-laws-c-62-ss-6"
-        },
-        {
-          "kind": "authority",
-          "reference": "Massachusetts Department of Revenue, Child and Family Tax Credit",
-          "description": "Active rule child-tax-credit.amount.ma at MA, effective 2024-01-01; https://www.mass.gov/info-details/massachusetts-child-and-family-tax-credit"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/MA",
-          "description": "direct evidence for child-tax-credit/MA: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/MA",
-          "description": "direct evidence for child-tax-credit/MA: 5 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in MA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.ma",
+      "limitations": [
+        "MA state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "bad0bb0cb3a89169afb72a68cbe2374081fd424ab683cf77a76bc84700a85468",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6713: MD State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Form 502CR instructions, Refundable Child Tax Credit Worksheet (21C)",
-          "description": "Active rule child-tax-credit.amount.md at MD, effective 2025-01-01; https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/forms/2025/502cr.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Md. Code, Tax-General 10-751(b)",
-          "description": "Active rule child-tax-credit.amount.md at MD, effective 2025-01-01; https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-751"
-        },
-        {
-          "kind": "authority",
-          "reference": "Md. Code, Tax-General 10-751(c)",
-          "description": "Active rule child-tax-credit.amount.md at MD, effective 2025-01-01; https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-751"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/MD",
-          "description": "direct evidence for child-tax-credit/MD: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/MD",
-          "description": "direct evidence for child-tax-credit/MD: 4 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in MD; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.md",
+      "limitations": [
+        "MD state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "e2b511663da2c0c71e51ecfc39f39d49536292a9fd5504eeccce912e52c5e500",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6714: ME State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "36 M.R.S. 5219-SS(4)",
-          "description": "Active rule child-tax-credit.amount.me at ME, effective 2025-01-01; https://legislature.maine.gov/statutes/36/title36sec5219-SS.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "36 M.R.S. 5403(9)",
-          "description": "Active rule child-tax-credit.amount.me at ME, effective 2025-01-01; https://legislature.maine.gov/statutes/36/title36sec5403.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "Dependent Exemption Tax Credit Worksheet for Tax Year 2025, line 2",
-          "description": "Active rule child-tax-credit.amount.me at ME, effective 2025-01-01; https://www.maine.gov/revenue/sites/maine.gov.revenue/files/inline-files/25_dependent_exemption_tx_cr_fillable.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/ME",
-          "description": "direct evidence for child-tax-credit/ME: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/ME",
-          "description": "direct evidence for child-tax-credit/ME: 6 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in ME; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.me",
+      "limitations": [
+        "ME state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -33002,45 +32593,10 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "c0b3c0040822605304d9478fb2a9b6f1ead66cd7eb8d0e6ed6daaf821caff05a",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6716: MN State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Schedule M1CWFC instructions",
-          "description": "Active rule child-tax-credit.amount.mn at MN, effective 2025-01-01; https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Schedule M1CWFC, line 5",
-          "description": "Active rule child-tax-credit.amount.mn at MN, effective 2025-01-01; https://www.revenue.state.mn.us/sites/default/files/2026-07/m1cwfc-25.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "2026 Schedule M1CWFC instructions",
-          "description": "Active rule child-tax-credit.amount.mn at MN, effective 2026-01-01; https://www.revenue.state.mn.us/sites/default/files/2026-10/m1cwfc-26.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/MN",
-          "description": "direct evidence for child-tax-credit/MN: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/MN",
-          "description": "direct evidence for child-tax-credit/MN: 24 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in MN; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.mn",
+      "limitations": [
+        "MN state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -33249,88 +32805,18 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "655ff9f23449042374fcd17ad412cf1d5b5309bd8812bc827e6091438e9587c6",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6724: NJ State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.J.S.A. 54A:4-17.1(a)",
-          "description": "Active rule child-tax-credit.amount.nj at NJ, effective 2023-01-01; https://pub.njleg.gov/Bills/2026/PL26/26_.HTM"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.J.S.A. 54A:4-17.1(a)",
-          "description": "Active rule child-tax-credit.amount.nj at NJ, effective 2026-01-01; https://pub.njleg.gov/Bills/2026/PL26/26_.HTM"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.J.S.A. 54A:4-17.1(a)",
-          "description": "Active rule child-tax-credit.amount.nj at NJ, effective 2029-01-01; https://pub.njleg.gov/Bills/2026/PL26/26_.HTM"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/NJ",
-          "description": "direct evidence for child-tax-credit/NJ: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/NJ",
-          "description": "direct evidence for child-tax-credit/NJ: 12 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in NJ; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.nj",
+      "limitations": [
+        "NJ state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "624e4d16d22a2e17185fdc7ebdfacc775ae83a73a5f88f78dc9a2aa944bb7f83",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6725: NM State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 PIT-RC instructions, Table 4",
-          "description": "Active rule child-tax-credit.amount.nm at NM, effective 2025-01-01; https://realfile.tax.newmexico.gov/2025pit-rc-ins.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "FYI-109, Inflation Adjustments, 2026 Child Income Tax Credit",
-          "description": "Active rule child-tax-credit.amount.nm at NM, effective 2026-01-01; https://realfile.tax.newmexico.gov/FYI-109.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "NMSA 1978, 7-2-18.34(F)",
-          "description": "Active rule child-tax-credit.amount.nm at NM, effective 2025-01-01; https://realfile.tax.newmexico.gov/Income%20Tax%20Act.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/NM",
-          "description": "direct evidence for child-tax-credit/NM: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/NM",
-          "description": "direct evidence for child-tax-credit/NM: 8 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in NM; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.nm",
+      "limitations": [
+        "NM state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -33358,45 +32844,10 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "1922759454eeb3dc07b70a004a46d8e3e3de98c8f24afaaf714f53533b802d02",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6727: NY State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 instructions for Form IT-213, New for 2025",
-          "description": "Active rule child-tax-credit.amount.ny at NY, effective 2025-01-01; https://www.tax.ny.gov/forms/html-instructions/2025/it/it213i-2025.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "2026 instructions for Form IT-213, line 6",
-          "description": "Active rule child-tax-credit.amount.ny at NY, effective 2025-01-01; https://www.tax.ny.gov/forms/current-forms/it/it213i.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "2026 instructions for Form IT-213, line 6",
-          "description": "Active rule child-tax-credit.amount.ny at NY, effective 2026-01-01; https://www.tax.ny.gov/forms/current-forms/it/it213i.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/NY",
-          "description": "direct evidence for child-tax-credit/NY: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/NY",
-          "description": "direct evidence for child-tax-credit/NY: 10 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in NY; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.ny",
+      "limitations": [
+        "NY state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -33467,88 +32918,18 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "6bbb290fc3a947aaa2f35332909c9141eb16e1275c7593bfb4f64cb2d0fbdcfb",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6729: OK State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2026 Form 511 packet, Schedule 511-F",
-          "description": "Active rule child-tax-credit.amount.ok at OK, effective 2008-01-01; https://oklahoma.gov/content/dam/ok/en/tax/documents/forms/individuals/current/511-Pkt.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Oklahoma Administrative Code 710:50-15-71",
-          "description": "Active rule child-tax-credit.amount.ok at OK, effective 2008-01-01; https://oklahoma.gov/content/dam/ok/en/tax/documents/resources/rules-and-policies/agency-rules/2026/Chapter50-Income-2026.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Oklahoma Tax Commission presentation to the Oklahoma Senate, 68 O.S. 2357",
-          "description": "Active rule child-tax-credit.amount.ok at OK, effective 2008-01-01; https://oksenate.gov/sites/default/files/2025-10/OTC%20Presentation%20IS-25-064.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/OK",
-          "description": "direct evidence for child-tax-credit/OK: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/OK",
-          "description": "direct evidence for child-tax-credit/OK: 4 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in OK; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.ok",
+      "limitations": [
+        "OK state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "7dd9f174106377fecefd13f2c65783d7cd2b1f7f02211183984eb3fd44e7a65e",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6730: OR State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Publication OR-40-FY, Oregon Kids Credit",
-          "description": "Active rule child-tax-credit.amount.or at OR, effective 2025-01-01; https://www.oregon.gov/DOR/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Publication OR-40-FY, Oregon Kids Credit worksheet",
-          "description": "Active rule child-tax-credit.amount.or at OR, effective 2025-01-01; https://www.oregon.gov/DOR/forms/FormsPubs/form-or-40-inst_101-040-1_2025.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "ORS 315.273(1)(a)",
-          "description": "Active rule child-tax-credit.amount.or at OR, effective 2025-01-01; https://www.oregonlegislature.gov/bills_laws/ors/ors315.html"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/OR",
-          "description": "direct evidence for child-tax-credit/OR: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/OR",
-          "description": "direct evidence for child-tax-credit/OR: 12 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in OR; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.or",
+      "limitations": [
+        "OR state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -33757,88 +33138,18 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "US",
-      "assessmentFingerprint": "6af69f31aca9dca15555f58581277ef62e9fe555d843a5354b217c34f602927f",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. Sec. 24(c)(1)",
-          "description": "Master Rules Registry, row 6657: CTC-CHILD-AGE: childAge lt; https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 24(h)(4)",
-          "description": "Master Rules Registry, row 6658: Credit for other dependents (nonrefundable); https://www.govinfo.gov/content/pkg/USCODE-2024-title26/html/USCODE-2024-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec24.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. Sec. 24(d)(1)(B)(i)",
-          "description": "Master Rules Registry, row 6659: US actc_earned_income_floor_cents (default); https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title26-section24&num=0&edition=prelim"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. sec. 24(d)(1)(B)(i)",
-          "description": "Master Rules Registry, row 6660: actc_earned_income_floor_cents (default); https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/US",
-          "description": "direct evidence for child-tax-credit/US: 32 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH, VERIFIED_TY2027."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "direct evidence for child-tax-credit/US: 78 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-us-ctc-child-tax-credit-eligible-gate",
+      "limitations": [
+        "Federal Child Tax Credit eligibility gate only; does not calculate the credit amount, Additional Child Tax Credit refundability, or state child tax credits."
+      ]
     },
     {
       "program": "child-tax-credit",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "d9d6a2185a206668f02e0be911e47f8def2425898c2ff157e6cce9a1b3ede68e",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6737: UT State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 House Bill 106, section 9",
-          "description": "Active rule child-tax-credit.amount.ut at UT, effective 2025-01-01; https://le.utah.gov/Session/2025/bills/enrolled/HB0106.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "2026 House Bill 290, section 3",
-          "description": "Active rule child-tax-credit.amount.ut at UT, effective 2026-01-01; https://le.utah.gov/Session/2026/bills/enrolled/HB0290.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Utah Code 59-10-1018(1)(b)(ii)",
-          "description": "Active rule child-tax-credit.amount.ut at UT, effective 2025-01-01; https://le.utah.gov/xcode/Title59/Chapter10/59-10-S1018.html"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/UT",
-          "description": "direct evidence for child-tax-credit/UT: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/UT",
-          "description": "direct evidence for child-tax-credit/UT: 14 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in UT; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.ut",
+      "limitations": [
+        "UT state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -33909,45 +33220,10 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "52e471abe4cee8bcb4ac9e4ea2932f97a981543de19c1f421d05d072285adc0a",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "NCSL Child Tax Credit Overview (Nov 12, 2026); ITEP",
-          "description": "Master Rules Registry, row 6739: VT State Child Tax Credit (CTC) Status (2026); https://www.ncsl.org/human-services/child-tax-credit-overview"
-        },
-        {
-          "kind": "authority",
-          "reference": "2025 Act No. 71, section 6",
-          "description": "Active rule child-tax-credit.amount.vt at VT, effective 2025-01-01; https://legislature.vermont.gov/Documents/2026/Docs/ACTS/ACT071/ACT071%20As%20Enacted.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "32 V.S.A. 5830f(a)",
-          "description": "Active rule child-tax-credit.amount.vt at VT, effective 2025-01-01; https://legislature.vermont.gov/statutes/section/32/151/05830f"
-        },
-        {
-          "kind": "authority",
-          "reference": "32 V.S.A. 5830f(b)",
-          "description": "Active rule child-tax-credit.amount.vt at VT, effective 2025-01-01; https://legislature.vermont.gov/statutes/section/32/151/05830f"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: child-tax-credit/VT",
-          "description": "direct evidence for child-tax-credit/VT: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit/VT",
-          "description": "direct evidence for child-tax-credit/VT: 5 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit applies in VT; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "child-tax-credit.amount.vt",
+      "limitations": [
+        "VT state Child Tax Credit amount calculation only from supplied facts; does not evaluate full tax-return filing eligibility, part-year residency, or non-modeled state adjustments."
+      ]
     },
     {
       "program": "child-tax-credit",
@@ -35240,40 +34516,10 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "US",
-      "assessmentFingerprint": "4726822340b5654b0f89525792c0b6598027d99f87aa676243d8565ffe1976a7",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
-          "description": "Active rule drive.fact-register.child-tax-credit-maximum-per-qualifying-child.us at US, effective 2025-01-01; https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 24(h)(2); Rev. Proc. 2025-32 secs. 2.03, 4.05",
-          "description": "Active rule drive.fact-register.child-tax-credit-maximum-per-qualifying-child.us at US, effective 2026-01-01; https://www.irs.gov/pub/irs-drop/rp-25-32.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Rev. Proc. 2026-35, section 3.05(1)",
-          "description": "Active rule drive.fact-register.child-tax-credit-maximum-per-qualifying-child.us at US, effective 2027-01-01; https://www.irs.gov/pub/irs-drop/rp-26-35.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 24(h)(1), as amended by Pub. L. 119-21, sec. 70104(a)(1)",
-          "description": "Active rule drive.fact-register.credit-for-other-dependents-nonrefundable.us at US, effective 2018-01-01; https://www.law.cornell.edu/uscode/text/26/24"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: child-tax-credit-and-credit-for-other-dependents/US",
-          "description": "direct evidence for child-tax-credit-and-credit-for-other-dependents/US: 21 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that child-tax-credit-and-credit-for-other-dependents applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "federal.ctc.credit-used-against-tax",
+      "limitations": [
+        "Federal Child Tax Credit and credit for other dependents applied against tax liability only; omits qualifying-dependent verification, Additional Child Tax Credit refundability, and state credits."
+      ]
     },
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
@@ -37653,45 +36899,10 @@
     {
       "program": "chip",
       "jurisdiction": "US",
-      "assessmentFingerprint": "bdf8ada9414fa705c02be28d3d15f9c975c8366bcd821b6a16ec30e3b824be81",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 CFR Sec. 457.10",
-          "description": "Master Rules Registry, row 2835: US chip_child_magi_limit_bps (default); https://www.ecfr.gov/current/title-42/chapter-IV/subchapter-D/part-457/subpart-A/section-457.10"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 CFR Sec. 457.310; 42 U.S.C. Sec. 1397bb(b)(1)(B) (federal floor)",
-          "description": "Master Rules Registry, row 2836: US CHIP income limit (% FPL); https://www.ecfr.gov/current/title-42/section-457.310"
-        },
-        {
-          "kind": "authority",
-          "reference": "CHIP State Plan Federal Requirements",
-          "description": "Master Rules Registry, row 2837: CHIP: income_limit_fpl_pct; https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXXI-sec1397jj.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. Sec. 1397bb; 42 CFR Sec. 457.310",
-          "description": "Master Rules Registry, row 2838: CHIP income_limit_fpl_pct; https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXXI-sec1397jj.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: chip/US",
-          "description": "direct evidence for chip/US: 10 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: chip/US",
-          "description": "direct evidence for chip/US: 109 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that chip applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-us-medicaid-chip-children-eligible-gate",
+      "limitations": [
+        "Federal CHIP children eligibility gate only; state-specific income thresholds, waiting periods, premiums, and enrollment procedures are not evaluated."
+      ]
     },
     {
       "program": "chip",
@@ -58975,45 +58186,10 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "7925708ff7bc2c01d125c5e5851495514fa123eb9500757f991a3c7ac7d793e5",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. sec. 32; IRS Pub. 570; IRM 21.8.1",
-          "description": "Master Rules Registry, row 7294: Puerto Rico Federal EITC Territorial Exclusion & Local Tax Regime (IRS Pub. 570); https://www.irs.gov/pub/irs-pdf/p570.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "BI RI 26-01, part A",
-          "description": "Active rule credito-por-trabajo.credit-amount.pr at PR, effective 2025-01-01; https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01"
-        },
-        {
-          "kind": "authority",
-          "reference": "BI RI 26-01, part B",
-          "description": "Active rule credito-por-trabajo.credit-amount.pr at PR, effective 2025-01-01; https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01"
-        },
-        {
-          "kind": "authority",
-          "reference": "BI RI 26-01, part C",
-          "description": "Active rule credito-por-trabajo.credit-amount.pr at PR, effective 2025-01-01; https://hacienda.pr.gov/publicaciones/boletin-informativo-de-rentas-internas-num-26-01-bi-ri-26-01"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: earned-income-tax-credit/PR",
-          "description": "direct evidence for earned-income-tax-credit/PR: 1 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: earned-income-tax-credit/PR",
-          "description": "direct evidence for earned-income-tax-credit/PR: 5 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that earned-income-tax-credit applies in PR; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "credito-por-trabajo.credit-amount.pr",
+      "limitations": [
+        "Tax year 2025 Puerto Rico Crédito por Trabajo credit calculation only from supplied facts; does not evaluate filing status verification, residency exceptions, or Hacienda adjustments."
+      ]
     },
     {
       "program": "earned-income-tax-credit",
@@ -63549,40 +62725,10 @@
     {
       "program": "eitc-ctc-aotc-adoption-credit",
       "jurisdiction": "US",
-      "assessmentFingerprint": "e414b1b70174bb5f3429cf086d16636170a0df9bc995cef101883d74d14665f9",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "91 FR 53812",
-          "description": "Active rule drive.fact-register.treasury-proposed-rule-comment-close.us at US, effective 2026-01-01; https://www.govinfo.gov/content/pkg/FR-2026-08-20/html/2026-16985.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 6402(m)",
-          "description": "Active rule federal.refund-hold.applies at US, effective 2017-01-01; https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleF-chap65-subchapA-sec6402.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "IRS, When to expect your refund if you claimed the Earned Income Tax Credit or Additional Child Tax Credit",
-          "description": "Active rule federal.refund-hold.applies at US, effective 2017-01-01; https://www.irs.gov/credits-deductions/individuals/earned-income-tax-credit/when-to-expect-your-refund-if-you-claimed-the-earned-income-tax-credit-or-additional-child-tax-credit"
-        },
-        {
-          "kind": "authority",
-          "reference": "Pub. L. 114-113, div. Q, sec. 201(d)(2)",
-          "description": "Active rule federal.refund-hold.applies at US, effective 2017-01-01; https://www.congress.gov/114/plaws/publ113/PLAW-114publ113.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: eitc-ctc-aotc-adoption-credit/US",
-          "description": "direct evidence for eitc-ctc-aotc-adoption-credit/US: 42 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that eitc-ctc-aotc-adoption-credit applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "federal.refundable-credits.eligible-to-receive-refunded-portion",
+      "limitations": [
+        "Tests eligibility to receive the refunded portion of affected refundable federal tax credits only; does not determine underlying qualification for each individual credit."
+      ]
     },
     {
       "program": "eitc-ctc-aotc-adoption-credit",
@@ -101064,45 +100210,10 @@
     {
       "program": "lifetime-learning-credit",
       "jurisdiction": "US",
-      "assessmentFingerprint": "6ad13499619fedf85372d53b55f88b8ed71da0a6d7f951c1d66ce15ef2792b60",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 USC Section 25A(c), Section 25A(d)(2)",
-          "description": "Master Rules Registry, row 7407: LLC TY2024: expenseLimit_cents; https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "IRC Sec. 25A(d)(2); Rev. Proc. 2024-40",
-          "description": "Master Rules Registry, row 7421: Lifetime Learning Credit MAGI Ceiling (IRC Sec. 25A(d)(2)) - MFJ $180,000; https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "IRC Sec. 25A(c)(1)",
-          "description": "Master Rules Registry, row 7422: Lifetime Learning Credit Qualified Education Expenses > 0 (IRC Sec. 25A(c)(1)); https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25A.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25A(g)(1)(A)(ii), as amended by P.L. 119-21 sec. 70606(a)",
-          "description": "Active rule federal.lifetime-learning-credit.identification-rule at US, effective 2026-01-01; https://www.govinfo.gov/content/pkg/PLAW-119publ21/html/PLAW-119publ21.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: lifetime-learning-credit/US",
-          "description": "direct evidence for lifetime-learning-credit/US: 16 row(s), VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: lifetime-learning-credit/US",
-          "description": "direct evidence for lifetime-learning-credit/US: 33 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that lifetime-learning-credit applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-tax-llc-magi-ceiling",
+      "limitations": [
+        "Lifetime Learning Credit MAGI ceiling test only; omits qualified tuition and fees, eligible educational institution verification, and final credit calculation."
+      ]
     },
     {
       "program": "lifetime-learning-credit",
@@ -104876,42 +103987,10 @@
     {
       "program": "maryland-income-tax",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "a0cf07a5ef292da984a19c3201e69b3fc67d74a481bd9ba06699bb5ad9525460",
+      "ruleId": "maryland.income-tax.state-tax-liability",
       "limitations": [
-        "Source-backed rules for maryland-income-tax are issued within Maryland."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Comptroller of Maryland, 2024 Maryland State & Local Tax Forms & Instructions, Tax Rate Schedules I and II",
-          "description": "Active rule maryland.income-tax.brackets at MD, effective 2024-01-01; https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/instructions/2024/Resident-Booklet.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Maryland Revenue Structure, Exhibit 3.1, Tax Year 2026",
-          "description": "Active rule maryland.income-tax.brackets at MD, effective 2025-01-01; https://dls.maryland.gov/pubs/prod/RecurRpt/Handbook_Volume_3_MDs_Revenue_Structure.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Md. Code, Tax-Gen. 10-105(a)",
-          "description": "Active rule maryland.income-tax.brackets at MD, effective 2025-01-01; https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gtg&section=10-105"
-        },
-        {
-          "kind": "authority",
-          "reference": "Anne Arundel County Code 4-4-101(1)",
-          "description": "Active rule maryland.income-tax.county-local-rates at MD, effective 2027-01-01; https://codelibrary.amlegal.com/codes/annearundel/latest/annearundelco_md/0-0-0-151985"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: maryland-income-tax/MD",
-          "description": "direct evidence for maryland-income-tax/MD: 30 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that maryland-income-tax applies in MD; the catalog does not yet contain a complete member-level decision for this pair."
+        "Maryland state personal income tax liability estimate only from supplied facts; omits local county piggyback taxes, itemized deductions, credits, and part-year residency adjustments."
+      ]
     },
     {
       "program": "maryland-income-tax",
@@ -106703,45 +105782,10 @@
     {
       "program": "medicaid",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "a8312d5341f3131a096ec45fe1d85632404ed500aa0d8dd66fdf9f1d6008b28b",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. 1396d(b); 42 U.S.C. 1397ee(b)",
-          "description": "Master Rules Registry, row 3338: FMAP and enhanced FMAP, FY2026 (October 1, 2025 to September 30, 2026, prior year); https://www.govinfo.gov/content/pkg/FR-2024-11-29/html/2024-27910.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. 1396d(b); 42 U.S.C. 1397ee(b)",
-          "description": "Master Rules Registry, row 3339: FMAP and enhanced FMAP, FY2027 (October 1, 2026 to September 30, 2027); https://www.govinfo.gov/content/pkg/FR-2025-11-28/html/2025-21332.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 1396b(v)(4)(A)(ii)",
-          "description": "Master Rules Registry, row 3340: Ichia Children No 5Yr Bar Flag; https://www.kff.org/affordable-care-act/state-indicator/medicaid-chip-coverage-of-lawfully-residing-immigrant-children-and-pregnant-women/"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 1396b(v)(4)(A)(i)",
-          "description": "Master Rules Registry, row 3341: Ichia Pregnant No 5Yr Bar Flag; https://www.kff.org/affordable-care-act/state-indicator/medicaid-chip-coverage-of-lawfully-residing-immigrant-children-and-pregnant-women/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: medicaid/GA",
-          "description": "direct evidence for medicaid/GA: 16 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: medicaid/GA",
-          "description": "direct evidence for medicaid/GA: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that medicaid applies in GA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "ontology.ga-medicaid-pathways-adult-100fpl",
+      "limitations": [
+        "Georgia Pathways adult coverage screen (100% FPL and qualifying activity) only; omits other Medicaid eligibility categories, citizenship/residency verification, and agency enrollment determinations."
+      ]
     },
     {
       "program": "medicaid",
@@ -124958,42 +124002,10 @@
     {
       "program": "peco-matching-energy-assistance-fund",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "92ff110ecc237a2ec37dea2d1eaf86632afb6e2fab4378f31057d3676ca6ae71",
+      "ruleId": "pa.peco-matching-energy-assistance-fund.eligible",
       "limitations": [
-        "The Matching Energy Assistance Fund is limited to eligible PECO customers in PECO's Pennsylvania service territory; it is not a statewide benefit."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
-          "description": "Active rule pa.peco-matching-energy-assistance-fund.agency-by-county at PA, effective 2026-03-12; https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "PECO, MEAF: Matching Energy Assistance Fund",
-          "description": "Active rule pa.peco-matching-energy-assistance-fund.agency-by-county at PA, effective 2026-12-26; https://www.peco.com/meaf"
-        },
-        {
-          "kind": "authority",
-          "reference": "PECO Universal Service and Energy Conservation Plan 2019 to 2028, as amended March 12, 2026 (approved by the Pennsylvania Public Utility Commission April 30, 2026), section 3",
-          "description": "Active rule pa.peco-matching-energy-assistance-fund.eligible at PA, effective 2025-02-26; https://www.puc.pa.gov/media/3923/peco_2019-2028_usecp_rev2026.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "PECO compliance filing, February 26, 2025, Dockets R-2024-3046931 and R-2024-3046932",
-          "description": "Active rule pa.peco-matching-energy-assistance-fund.eligible at PA, effective 2025-02-26; https://www.puc.pa.gov/pcdocs/1867749.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: peco-matching-energy-assistance-fund/PA",
-          "description": "direct evidence for peco-matching-energy-assistance-fund/PA: 20 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that peco-matching-energy-assistance-fund applies in PA; the catalog does not yet contain a complete member-level decision for this pair."
+        "PECO Matching Energy Assistance Fund eligibility screen from supplied facts; actual grant award depends on participating agency verification, account status, and available fund balance."
+      ]
     },
     {
       "program": "peco-matching-energy-assistance-fund",
@@ -127326,47 +126338,10 @@
     {
       "program": "philadelphia-basic-systems-repair-program",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "42af189f2eb9a8692ec3563e7ff59556cdbf6ecffe5ffc5fa2baaadeee46e6ab",
+      "ruleId": "ontology.phl-bsrp-income-ownership",
       "limitations": [
-        "Source-backed rules for philadelphia-basic-systems-repair-program are issued within Philadelphia."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 9-1703",
-          "description": "Master Rules Registry, row 5954: PHL-BSRP-OWNERSHIP-MIN: yearsOwned gte; https://phdcphila.org/repair/basic-systems-repair-program"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 9-1703",
-          "description": "Master Rules Registry, row 5955: PHL BSRP - Minimum Ownership Duration (Philadelphia Code Sec. 9-1703); https://www.phila.gov/programs/basic-systems-repair-program/"
-        },
-        {
-          "kind": "authority",
-          "reference": "HUD FY2025 Section 8 Income Limits (42 U.S.C. sec. 1437a(b)(2))",
-          "description": "Master Rules Registry, row 5956: Philadelphia BSRP income limit (80% AMI), household of 1; https://huduser.gov/portal/datasets/il/il25/Section8-IncomeLimits-FY25.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 9-1703; 24 CFR Part 570 (CDBG); 24 CFR Sec. 570.208(a)(3)",
-          "description": "Master Rules Registry, row 5964: Philadelphia Basic Systems Repair Program (BSRP) 100% AMI Household Income Limit; https://www.phila.gov/departments/division-of-housing-and-community-development/about/income-guidelines/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: philadelphia-basic-systems-repair-program/PHL",
-          "description": "direct evidence for philadelphia-basic-systems-repair-program/PHL: 15 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: philadelphia-basic-systems-repair-program/PHL",
-          "description": "direct evidence for philadelphia-basic-systems-repair-program/PHL: 67 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that philadelphia-basic-systems-repair-program applies in PHL; the catalog does not yet contain a complete member-level decision for this pair."
+        "Philadelphia BSRP income and ownership screen only; omits inspection scope, contractor scheduling, title clearance, and program funding availability."
+      ]
     },
     {
       "program": "philadelphia-basic-systems-repair-program",
@@ -129659,47 +128634,10 @@
     {
       "program": "philadelphia-city-id",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "3cad14399927b788a4beb4b93e42f935b5bc74264cd5a6889eb5cc8734badecb",
+      "ruleId": "ontology.phl-city-id-residency",
       "limitations": [
-        "Source-backed rules for philadelphia-city-id are issued within Philadelphia."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "City of Philadelphia PHL City ID Applicant Document Guide",
-          "description": "Master Rules Registry, row 147: PHL-CITY-ID-GUARDIAN-CONSENT: guardianConsentPresent conditional_if_age_under_14; https://www.phila.gov/media/20190717161315/PHL-City-ID-Applicant-Document-Guide-English-FINAL.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 9-3201(3)",
-          "description": "Master Rules Registry, row 148: PHL-CITY-ID-RESIDENCY: isPhiladelphiaResident eq; https://www.phila.gov/programs/phl-city-id"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 9-3201(3)",
-          "description": "Master Rules Registry, row 149: PHL City ID - Residency Test (Philadelphia Code Sec. 9-3201); https://www.phila.gov/programs/phl-city-id/"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 9-3201(4)",
-          "description": "Master Rules Registry, row 151: PHL City ID - Guardian Consent for Minors Under 14 (Philadelphia Code Sec. 9-3201); https://www.phila.gov/media/20190325155725/Philadelphia_Municipal_ID_regulations_020419_final.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: philadelphia-city-id/PHL",
-          "description": "direct evidence for philadelphia-city-id/PHL: 5 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: philadelphia-city-id/PHL",
-          "description": "direct evidence for philadelphia-city-id/PHL: 7 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that philadelphia-city-id applies in PHL; the catalog does not yet contain a complete member-level decision for this pair."
+        "Philadelphia City ID residency and age screen only; actual issuance requires presenting accepted identity and address documentation in person."
+      ]
     },
     {
       "program": "philadelphia-city-id",
@@ -135408,42 +134346,10 @@
     {
       "program": "philadelphia-longtime-owner-occupants-program",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "a668b663eb9d1b51be569f73b6b8420c6e99504b38eaa5e2bdefa1231e3fb031",
+      "ruleId": "ontology.phl-loop-ownership-residency",
       "limitations": [
-        "Source-backed rules for philadelphia-longtime-owner-occupants-program are issued within Philadelphia."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "City of Philadelphia, Apply for the Longtime Owner Occupants Program (LOOP)",
-          "description": "Active rule fr-phl-loop-assessment-increase at PHL, effective 2022-07-27; https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-longtime-owner-occupants-program-loop"
-        },
-        {
-          "kind": "authority",
-          "reference": "City of Philadelphia, July 27, 2022 release",
-          "description": "Active rule fr-phl-loop-assessment-increase at PHL, effective 2022-07-27; https://www.phila.gov/2022-07-27-mayor-kenney-signs-property-tax-relief-measures-into-law/"
-        },
-        {
-          "kind": "authority",
-          "reference": "Phila. Code Sec. 19-3901(4)",
-          "description": "Active rule fr-phl-loop-assessment-increase at PHL, effective 2022-07-27; https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-300544"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia City Council, Bill No. 220497",
-          "description": "Active rule fr-phl-loop-assessment-increase at PHL, effective 2022-07-27; https://city-council.org/files/220497"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: philadelphia-longtime-owner-occupants-program/PHL",
-          "description": "direct evidence for philadelphia-longtime-owner-occupants-program/PHL: 29 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that philadelphia-longtime-owner-occupants-program applies in PHL; the catalog does not yet contain a complete member-level decision for this pair."
+        "Philadelphia LOOP ownership, residency, assessment-increase, and income screen only; omits property-tax payment status, abatement interactions, and OPA application verification."
+      ]
     },
     {
       "program": "philadelphia-longtime-owner-occupants-program",
@@ -137731,42 +136637,10 @@
     {
       "program": "philadelphia-property-tax-freeze",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "81b095032719f74f18bf98d2543567da4d3c3e0d0f8879d107387d8f8f590078",
+      "ruleId": "ontology.phl-tax-freeze-age-income",
       "limitations": [
-        "Source-backed rules for philadelphia-property-tax-freeze are issued within Philadelphia."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code 19-2902(4)",
-          "description": "Active rule fr-phl-tax-freeze-age at PHL, effective 1996-01-01; https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-299623"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code 19-2903(1)",
-          "description": "Active rule fr-phl-tax-freeze-age at PHL, effective 1996-01-01; https://codelibrary.amlegal.com/codes/philadelphia/latest/philadelphia_pa/0-0-0-299633"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 19-1306(2)(a)",
-          "description": "Active rule fr-phl-tax-freeze-age at PHL, effective 1996-01-01; https://www.phila.gov/services/payments-assistance-taxes/payment-plans-and-assistance-programs/income-based-programs-for-residents/apply-for-the-low-income-senior-citizen-real-estate-tax-freeze/"
-        },
-        {
-          "kind": "authority",
-          "reference": "City of Philadelphia, September 24, 2026 post on the senior tax freeze",
-          "description": "Active rule fr-phl-tax-freeze-income at PHL, effective 2022-01-01; https://www.phila.gov/2026-09-24-philly-seniors-heres-how-to-permanently-freeze-your-property-taxes/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: philadelphia-property-tax-freeze/PHL",
-          "description": "direct evidence for philadelphia-property-tax-freeze/PHL: 14 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that philadelphia-property-tax-freeze applies in PHL; the catalog does not yet contain a complete member-level decision for this pair."
+        "Philadelphia Senior Property Tax Freeze age, homeownership, and income screen only; omits deed/residency documentation, property-tax status, and City review."
+      ]
     },
     {
       "program": "philadelphia-property-tax-freeze",
@@ -142077,47 +140951,10 @@
     {
       "program": "philadelphia-utility-emergency-services-fund",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "d64e811caccef7bc0ff389eef7089d91bff54f0a0864cdebe5103fc3f1f775b4",
+      "ruleId": "ontology.phl-uesf-income-shutoff",
       "limitations": [
-        "Source-backed rules for philadelphia-utility-emergency-services-fund are issued within Philadelphia."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.",
-          "description": "Master Rules Registry, row 5976: PHL-UESF-INCOME-175FPL: grossMonthlyIncomeCents lte_or_categorical; https://www.pgworks.com/about-your-bill/financial-support-programs/liheap-crisis-hardship-grants"
-        },
-        {
-          "kind": "authority",
-          "reference": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.",
-          "description": "Master Rules Registry, row 5977: Philadelphia UESF Utility Grant Income Limits (150% FPL PECO / 300% FPL Water); https://uesfacts.org/our-programs/utility-grant-program/"
-        },
-        {
-          "kind": "authority",
-          "reference": "UESF Operating Agreement (PECO/PGW/PURA); 52 Pa. Code Sec. 56.1 et seq.; 42 U.S.C. Sec. 8624 (LIHEAP - UESF administered as a sub-fund)",
-          "description": "Master Rules Registry, row 5978: Philadelphia UESF Utility Grant Income Limits (150% FPL PECO / 300% FPL Water); https://uesfacts.org/our-programs/utility-grant-program"
-        },
-        {
-          "kind": "authority",
-          "reference": "UESF Operating Agreement; 52 Pa. Code Sec. 56.81",
-          "description": "Master Rules Registry, row 5979: PHL UESF - Utility Shutoff Emergency Pre-condition (UESF Agreement; 52 Pa. Code Sec. 56); https://uesfacts.org/our-programs/utility-grant-program/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: philadelphia-utility-emergency-services-fund/PHL",
-          "description": "direct evidence for philadelphia-utility-emergency-services-fund/PHL: 5 row(s), RECONCILED_FROM_SOURCE."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: philadelphia-utility-emergency-services-fund/PHL",
-          "description": "direct evidence for philadelphia-utility-emergency-services-fund/PHL: 14 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that philadelphia-utility-emergency-services-fund applies in PHL; the catalog does not yet contain a complete member-level decision for this pair."
+        "Philadelphia UESF income, shutoff, balance, and repeat-grant screen only; actual grant approval depends on utility verification, agency review, and available funding."
+      ]
     },
     {
       "program": "philadelphia-utility-emergency-services-fund",
@@ -144410,47 +143247,10 @@
     {
       "program": "philadelphia-wage-tax-refund",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "e8dd1428f0c63013bb8e5ed4db31f9b524632e12d62118cd513d3039970b3715",
+      "ruleId": "ontology.phl-wage-tax-refund-income",
       "limitations": [
-        "Source-backed rules for philadelphia-wage-tax-refund are issued within Philadelphia."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Phila. Code Sec. 19-1504 & PA-40 Schedule SP",
-          "description": "Master Rules Registry, row 7490: PHL phl_wage_tax_reduced_rate_bps (default); https://www.phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers/"
-        },
-        {
-          "kind": "authority",
-          "reference": "Phila. Code sec. 19-1504 & Phila. Earnings Tax",
-          "description": "Master Rules Registry, row 7491: phl_wage_tax_reduced_rate_bps (default); https://www.phila.gov/services/payments-assistance-taxes/taxes/income-taxes/earnings-tax-employees/"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 19-509(3)(a)",
-          "description": "Master Rules Registry, row 7492: PHL-WAGE-TAX-REFUND-INCOME: grossAnnualIncomeCents lte; https://www.phila.gov/media/20260128153824/Philadelphia-Income-Based-Wage-Tax-Refund-Petition-form-fillable.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Philadelphia Code Sec. 19-509(3)(b)",
-          "description": "Master Rules Registry, row 7493: PHL-WAGE-TAX-REFUND-PAYMENT: wageTaxPaidCents gt; https://www.phila.gov/documents/income-based-wage-tax-refund-petition/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: philadelphia-wage-tax-refund/PHL",
-          "description": "direct evidence for philadelphia-wage-tax-refund/PHL: 20 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH, VERIFIED_TY2027."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: philadelphia-wage-tax-refund/PHL",
-          "description": "direct evidence for philadelphia-wage-tax-refund/PHL: 12 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that philadelphia-wage-tax-refund applies in PHL; the catalog does not yet contain a complete member-level decision for this pair."
+        "Philadelphia Wage Tax income-based refund screen only; omits refund amount calculation, withholding verification, filing deadlines, and non-resident days-worked allocation."
+      ]
     },
     {
       "program": "philadelphia-wage-tax-refund",
@@ -158181,40 +156981,10 @@
     {
       "program": "saver-s-credit",
       "jurisdiction": "US",
-      "assessmentFingerprint": "cc1078addaac6b2dcd96dd0972db0494511e1ad9d7176168d9f2b41e3640a803",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25B(a)",
-          "description": "Active rule federal.savers-credit.credit-amount at US, effective 2025-01-01; https://uscode.house.gov/us/usc/t26/s25B"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25B(a)",
-          "description": "Active rule federal.savers-credit.credit-amount at US, effective 2026-01-01; https://uscode.house.gov/us/usc/t26/s25B"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25B(b)(1)",
-          "description": "Active rule federal.savers-credit.credit-amount at US, effective 2025-01-01; https://uscode.house.gov/us/usc/t26/s25B"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25B(b)(1)",
-          "description": "Active rule federal.savers-credit.credit-amount at US, effective 2026-01-01; https://uscode.house.gov/us/usc/t26/s25B"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: saver-s-credit/US",
-          "description": "direct evidence for saver-s-credit/US: 21 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that saver-s-credit applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "federal.savers-credit.credit-amount",
+      "limitations": [
+        "Federal Saver's Credit calculation only (tax years 2025–2027) from supplied facts; does not verify full retirement-plan eligibility, rollover exclusions, or tax-liability limits outside the rule."
+      ]
     },
     {
       "program": "saver-s-credit",
@@ -160759,45 +159529,10 @@
     {
       "program": "saver-s-credit-and-saver-s-match",
       "jurisdiction": "US",
-      "assessmentFingerprint": "a6ea5bd9137b1bb984cd050e041ca5ae6b6a4958c44da5a28cd5e547d7fb71f4",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "IRC Sec. 25B(c)",
-          "description": "Master Rules Registry, row 7510: Retirement Savings Contributions Credit Filer Age >= 18 (IRC Sec. 25B(c)); https://www.govinfo.gov/content/pkg/USCODE-2023-title26/html/USCODE-2023-title26-subtitleA-chap1-subchapA-partIV-subpartA-sec25B.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 25B(a)",
-          "description": "Master Rules Registry, row 7511: Saver's credit contribution cap; https://uscode.house.gov/us/usc/t26/s25B"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 6433(a),(b)",
-          "description": "Master Rules Registry, row 7513: Saver's Match; https://uscode.house.gov/us/usc/t26/s6433"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. sec. 6433(a)(1) & IRS Notice 2026-48",
-          "description": "Master Rules Registry, row 7514: savers_match_max_contribution_cents (per_person); https://www.irs.gov/pub/irs-drop/n-26-48.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: saver-s-credit-and-saver-s-match/US",
-          "description": "direct evidence for saver-s-credit-and-saver-s-match/US: 13 row(s), VERIFIED_MATCH, VERIFIED_TY2027."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: saver-s-credit-and-saver-s-match/US",
-          "description": "direct evidence for saver-s-credit-and-saver-s-match/US: 9 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that saver-s-credit-and-saver-s-match applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "federal.savers-match.match-amount",
+      "limitations": [
+        "Federal Saver's Match calculation only (effective tax year 2027) from supplied facts; does not evaluate account-type qualification, distribution recapture, or filing compliance."
+      ]
     },
     {
       "program": "saver-s-credit-and-saver-s-match",
@@ -164545,45 +163280,10 @@
     {
       "program": "section-8-housing-choice-voucher",
       "jurisdiction": "US",
-      "assessmentFingerprint": "ac9fa7d6a2b269a2011f7301e6479a581ed5c42f64c720fac0ef9be0453338ab",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "24 CFR 982.201(b)(3); 42 U.S.C. Sec. 1436a",
-          "description": "Master Rules Registry, row 5981: Section 8 HCV Citizenship/Eligible Non-Citizen Requirement; https://www.ecfr.gov/current/title-24/section-982.201"
-        },
-        {
-          "kind": "authority",
-          "reference": "24 CFR sec. 5.611(a)(1) (HOTMA)",
-          "description": "Master Rules Registry, row 5982: Sec8 Dependent Deduction Annual Cents; https://www.ecfr.gov/current/title-24/subtitle-A/part-5/subpart-F"
-        },
-        {
-          "kind": "authority",
-          "reference": "24 CFR sec. 5.611(a)(2) (HOTMA)",
-          "description": "Master Rules Registry, row 5983: Sec8 Elderly Disabled Deduction Annual Cents; https://www.ecfr.gov/current/title-24/subtitle-A/part-5/subpart-F"
-        },
-        {
-          "kind": "authority",
-          "reference": "24 CFR sec. 5.618 (HOTMA)",
-          "description": "Master Rules Registry, row 5984: Sec8 Hotma Asset Limit Cents; https://www.ecfr.gov/current/title-24/subtitle-A/part-5/subpart-F"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: section-8-housing-choice-voucher/US",
-          "description": "direct evidence for section-8-housing-choice-voucher/US: 43 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: section-8-housing-choice-voucher/US",
-          "description": "direct evidence for section-8-housing-choice-voucher/US: 89 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that section-8-housing-choice-voucher applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-us-hcv-housing-voucher-eligible-gate",
+      "limitations": [
+        "Federal Section 8 HCV income gate only; omits local PHA area median income limits, citizenship/immigration rules, background checks, preferences, and waitlist availability."
+      ]
     },
     {
       "program": "section-8-housing-choice-voucher",
@@ -166848,40 +165548,10 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "US",
-      "assessmentFingerprint": "06dee1cdd6ab9f1bca7bb0186c71ee17bb08a2d761c4069b6f2d8ef762602d82",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 1401(b)(2)(A)",
-          "description": "Active rule federal.additional-medicare-tax.on-self-employment-income at US, effective 2025-01-01; https://www.law.cornell.edu/uscode/text/26/1401"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 1401(b)(2)(B)",
-          "description": "Active rule federal.additional-medicare-tax.on-self-employment-income at US, effective 2025-01-01; https://www.law.cornell.edu/uscode/text/26/1401"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 1401(b)(2)(A)(i)",
-          "description": "Active rule federal.additional-medicare-tax.threshold at US, effective 2025-01-01; https://www.law.cornell.edu/uscode/text/26/1401"
-        },
-        {
-          "kind": "authority",
-          "reference": "26 U.S.C. 1401(b)(2)(A)(ii)",
-          "description": "Active rule federal.additional-medicare-tax.threshold at US, effective 2025-01-01; https://www.law.cornell.edu/uscode/text/26/1401"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "direct evidence for self-employment-tax/US: 31 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that self-employment-tax applies in US; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "federal.self-employment-tax.tax-owed",
+      "limitations": [
+        "Federal self-employment tax calculation only from supplied net earnings and wages; omits Schedule C business-expense determination, optional methods, and Additional Medicare Tax unless evaluated separately."
+      ]
     },
     {
       "program": "self-employment-tax",
@@ -188989,45 +187659,10 @@
     {
       "program": "tanf",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "be12dedfd126542285dbecb31b069995e5347918b75f71726456f2e4a4a9577f",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4422: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "AS 47.27.005; 7 AAC 45; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 4426: Alaska ATAP - Federal 60-Month Lifetime Limit (AS 47.27.005); https://www.akleg.gov/basis/statutes.asp#47.27.015"
-        },
-        {
-          "kind": "authority",
-          "reference": "AS 47.27.005; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 4427: Alaska ATAP TANF conforms to the federal 60-month lifetime limit; Alaska does not impose a shorter state time limit.; http://dpaweb.hss.state.ak.us/manuals/ta/701/701_60-month_time_limit.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4428: AK TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/AK",
-          "description": "direct evidence for tanf/AK: 13 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/AK",
-          "description": "direct evidence for tanf/AK: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in AK; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ak",
+      "limitations": [
+        "AK TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -189075,45 +187710,10 @@
     {
       "program": "tanf",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "d42c5f257eee0adc8b38f26d6a1f3ffaa7353600ad4ce741402d38c300c7896c",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Ark. Act 266 of 2023 & Ark. Code Ann. sec. 20-76-404",
-          "description": "Master Rules Registry, row 4455: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "Ark. Act 266 of 2023; Arkansas DHS, TEA Work Pays time limit page",
-          "description": "Master Rules Registry, row 4459: Arkansas TEA - 12-Month State Time Limit (Act 266 of 2023); https://humanservices.arkansas.gov/divisions-shared-services/county-operations/temporary-assistance-for-needy-families/transitional-employment-assistance-tea-work-pays/tea-work-pays-time-limit/"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4460: AR TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "AR TANF Official Policy Manual / State Plan (codeofarrules.arkansas.gov)",
-          "description": "Master Rules Registry, row 4461: Arkansas TANF maximum benefit, household of 1; https://codeofarrules.arkansas.gov/Rules/Rule?chapterID=186&levelType=section&partID=792&sectionID=52681&subChapterID=230&subPartID=7993&titleID=20"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/AR",
-          "description": "direct evidence for tanf/AR: 17 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/AR",
-          "description": "direct evidence for tanf/AR: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in AR; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ar",
+      "limitations": [
+        "AR TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -189270,45 +187870,10 @@
     {
       "program": "tanf",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "2d726ded306a359457759541c6841c3ac3c687e6961a4fd077cbfe33b0e5aa09",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4524: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "CRS Sec. 26-2-714(4); 9 CCR 2503-6 Sec. 3.400; 45 CFR 264.0(b)(1)",
-          "description": "Master Rules Registry, row 4528: Colorado Works - 48-Month State Lifetime Limit (CRS Sec. 26-2-714(4)); https://leg.colorado.gov/laws/session-laws/SB26-181/313/download"
-        },
-        {
-          "kind": "authority",
-          "reference": "C.R.S. Sec. 26-2-706; 9 CCR 2503-6; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 4529: Colorado Works - Federal 60-Month Lifetime Limit (C.R.S. Sec. 26-2-706); https://leg.colorado.gov/laws/session-laws/SB26-181/313/download"
-        },
-        {
-          "kind": "authority",
-          "reference": "9 CCR 2503-6; C.R.S. Sec. 26-2-703; 45 CFR 260.30",
-          "description": "Master Rules Registry, row 4530: Colorado Works - Gross Income Test Against Need Standard (9 CCR 2503-6); https://training.colorado.gov/sites/training/files/documents/CDHSProgramsGuide_Dec2025.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/CO",
-          "description": "direct evidence for tanf/CO: 25 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/CO",
-          "description": "direct evidence for tanf/CO: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in CO; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.co",
+      "limitations": [
+        "CO TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -189399,45 +187964,10 @@
     {
       "program": "tanf",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "5f41e02df1efc19ace25a9d93a5b370d9817c4b8955cc2d034d78fb44311f51e",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "29 DCMR sec. 5813 & D.C. Official Code sec. 4-205.11b",
-          "description": "Master Rules Registry, row 4557: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19; 42 U.S.C. Sec. 608(a)(7)(A)",
-          "description": "Master Rules Registry, row 4561: District of Columbia TANF - 60-Month Lifetime Time Limit (DCMR 29 Sec. 5204; D.C. Code Sec. 4-205.19); https://code.dccouncil.gov/us/dc/council/code/sections/4-205.11a"
-        },
-        {
-          "kind": "authority",
-          "reference": "29 DCMR Sec. 5204; 42 USC 608(a)(7)",
-          "description": "Master Rules Registry, row 4562: DC follows the federal 60-month lifetime limit for TANF; DC does not impose a shorter state-level time limit; https://dhs.dc.gov/sites/default/files/2026-09/DC%20TANF%20State%20Plan_October%202026_Final.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4563: DC TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/DC",
-          "description": "direct evidence for tanf/DC: 14 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/DC",
-          "description": "direct evidence for tanf/DC: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in DC; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.dc",
+      "limitations": [
+        "DC TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -189958,45 +188488,10 @@
     {
       "program": "tanf",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "42693e999767beab7a8ce5f379105ca016359ce50ab81184c1c0d104808827e7",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "106 CMR 203.200",
-          "description": "Master Rules Registry, row 4800: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "106 CMR 204.120; M.G.L. c. 18, Sec. 2; 45 CFR 264.0(b)(1)",
-          "description": "Master Rules Registry, row 4804: Massachusetts TAFDC - 24-Month State Time Limit (106 CMR 204.120); https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download"
-        },
-        {
-          "kind": "authority",
-          "reference": "M.G.L. c. 18 Sec. 2; 106 CMR 704.410; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 4805: Massachusetts TAFDC - 24-Month State Time Limit (M.G.L. c. 18 Sec. 2); https://www.mass.gov/doc/106-cmr-703-transitional-cash-assistance-program-nonfinancial-eligibility/download"
-        },
-        {
-          "kind": "authority",
-          "reference": "M.G.L. c. 18 Sec. 2; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 4806: Massachusetts TAFDC imposes a 24-month cumulative state time limit within any 60-month period, significantly shorter than the federal 60-month lifetime limit.; https://www.mass.gov/doc/tanf-massachusetts-state-plan-2024-pdf/download"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/MA",
-          "description": "direct evidence for tanf/MA: 25 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/MA",
-          "description": "direct evidence for tanf/MA: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in MA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ma",
+      "limitations": [
+        "MA TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -190044,174 +188539,34 @@
     {
       "program": "tanf",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "c6ca3dd3e04831226eaa36591426c61a000291cb1cd07e5a314e7e2d5d099ec6",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4865: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "22 M.R.S. Sec. 3769; 10-144 CMR 601; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 4869: Maine ASPIRE - Federal 60-Month Lifetime Limit (22 M.R.S. Sec. 3769); https://legislature.maine.gov/statutes/22/title22sec3762.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "22 M.R.S. Sec. 3769; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 4870: Maine ASPIRE TANF conforms to the federal 60-month lifetime limit; Maine does not impose a shorter state time limit.; https://www.maine.gov/dhhs/sites/maine.gov.dhhs/files/rule-2025-04/ASPIRE%2029P%20Rule%20Pages%20(TC).pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4871: ME TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/ME",
-          "description": "direct evidence for tanf/ME: 14 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/ME",
-          "description": "direct evidence for tanf/ME: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in ME; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.me",
+      "limitations": [
+        "ME TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "d3bfc7dd5180d494c4b81bc8532e98a227baddf79e8bf18879fd74b5a9684ef2",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4879: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "MI TANF Official Policy Manual / State Plan (michigan.gov)",
-          "description": "Master Rules Registry, row 4883: MI TANF: workHoursRequired; https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e"
-        },
-        {
-          "kind": "authority",
-          "reference": "Mich Admin Code R 400.3118; 42 USC 607",
-          "description": "Master Rules Registry, row 4884: Michigan FIP requires single parents with children over 6 to participate in work activities for 40 hours per week; parents with children under 6 require 20 hours per week; https://www.michigan.gov/mdhhs/-/media/Project/Websites/mdhhs/Doing-Business-with-MDHHS/Boards-and-Commissions/Community-Action-and-Economic-Opportunity/State_of_Michigan_Work_Verification_Plan.pdf?rev=de8e98b950ca44b7a209d518a1d68a0e"
-        },
-        {
-          "kind": "authority",
-          "reference": "Mich Admin Code R 400.3117; 42 USC 608(a)(7)",
-          "description": "Master Rules Registry, row 4885: Michigan imposes a 48-month state time limit for FIP cash assistance within any 120-month period; the federal 60-month lifetime limit also applies; https://www.michigan.gov/mdhhs/assistance-programs/cash/fip"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/MI",
-          "description": "direct evidence for tanf/MI: 35 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/MI",
-          "description": "direct evidence for tanf/MI: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in MI; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.mi",
+      "limitations": [
+        "MI TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "1fb6372303c937442f87b35f52058dfe7cb11f6bc7b50d1503b0ca70c76a9262",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4914: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "Minn. Stat. Sec. 256J.42; DHS-2987 MFIP Manual; 45 CFR 264.0(b)(1)",
-          "description": "Master Rules Registry, row 4918: Minnesota MFIP - 60-Month Federal Lifetime Limit (Minn. Stat. Sec. 256J.42); https://www.revisor.mn.gov/statutes/2023/cite/256J.42/pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4919: MN TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "MN TANF Official Policy Manual / State Plan (dhs.state.mn.us)",
-          "description": "Master Rules Registry, row 4920: Minnesota TANF maximum benefit, household of 1; https://www.dhs.state.mn.us/main/groups/county_access/documents/pub/mndhs-072967.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/MN",
-          "description": "direct evidence for tanf/MN: 20 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/MN",
-          "description": "direct evidence for tanf/MN: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in MN; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.mn",
+      "limitations": [
+        "MN TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "0d5daf3fda67c55f2b7f1b7f26a421f7bd784ea3758156dd8e27e3150c2b21cc",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "RSMo sec. 208.040.5(5)",
-          "description": "Master Rules Registry, row 4934: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "Mo. Rev. Stat. Sec. 208.040; 13 CSR 40-26.010; 45 CFR 264.0(b)(1)",
-          "description": "Master Rules Registry, row 4938: Missouri MWA - 60-Month Federal Lifetime Limit (Mo. Rev. Stat. Sec. 208.040); https://revisor.mo.gov/main/OneSection.aspx?section=208.040"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4939: MO TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "MO TANF Official Policy Manual / State Plan (dssmanuals.mo.gov)",
-          "description": "Master Rules Registry, row 4940: Missouri TANF maximum benefit, household of 1; https://dssmanuals.mo.gov/wp-content/uploads/2024/09/TA-AppendixC.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/MO",
-          "description": "direct evidence for tanf/MO: 19 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/MO",
-          "description": "direct evidence for tanf/MO: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in MO; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.mo",
+      "limitations": [
+        "MO TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -190234,260 +188589,50 @@
     {
       "program": "tanf",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "9784dc720a5a9b04d1a0145b45145ee0ec6500936c9bedced708427ae263e2ce",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4953: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "Miss. Code Ann. Sec. 43-17-1; Miss. Admin. Code Sec. 23-101; 45 CFR 264.0(b)(1)",
-          "description": "Master Rules Registry, row 4957: Mississippi TANF - 24-Month State Time Limit (Miss. Code Ann. Sec. 43-17-1); https://www.mdhs.ms.gov/help/tanf/"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4958: MS TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Miss. Code Ann. Sec. 43-17-1; Miss. Admin. Code Sec. 23-101; Mississippi MDHS TANF Manual; 45 CFR 260.30",
-          "description": "Master Rules Registry, row 4960: MS TANF Countable Income Eligibility Standard; https://www.mdhs.ms.gov/help/tanf/"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/MS",
-          "description": "direct evidence for tanf/MS: 8 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/MS",
-          "description": "direct evidence for tanf/MS: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in MS; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ms",
+      "limitations": [
+        "MS TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "28f08480780b552346d2d949e5126008272ae80d473812cbbcaac7a7de861345",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4961: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "ARM 37.78.101; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 4965: Montana TANF conforms to the federal 60-month lifetime limit; Montana does not impose a shorter state time limit.; http://www.dphhs.mt.gov/assets/hcsd/TANF/TANFStatePlan.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "ARM 37.78.101; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 4966: Montana TANF - Federal 60-Month Lifetime Limit (ARM 37.78.101); https://dphhs.mt.gov/assets/hcsd/TANF/DraftMontanaTANFStatePlan2027-2029.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 4967: MT TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/MT",
-          "description": "direct evidence for tanf/MT: 13 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/MT",
-          "description": "direct evidence for tanf/MT: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in MT; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.mt",
+      "limitations": [
+        "MT TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "b18f0d310d44b44d9f9e6ae474459eeb59d1b6ea6a3f9e2e01c83e5e9d109aee",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "N.C. Gen. Stat. sec. 108A-27.7",
-          "description": "Master Rules Registry, row 4974: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "NCGS Sec. 108A-27.7; 10A NCAC 71W .0501; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 4978: North Carolina Work First - 24-Month State Time Limit (NCGS Sec. 108A-27.7); https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_108A/GS_108A-27.1.html"
-        },
-        {
-          "kind": "authority",
-          "reference": "NCGS Sec. 108A-27; 10A NCAC 71A; 45 CFR 264.0(b)(1)",
-          "description": "Master Rules Registry, row 4979: North Carolina Work First - 60-Month Federal Lifetime Limit (NCGS Sec. 108A-27); https://policies.ncdhhs.gov/wp-content/uploads/WF-105_11.04.2026_ADA.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "10A NCAC 71W .0501; NCGS Sec. 108A-27; 45 CFR 260.30",
-          "description": "Master Rules Registry, row 4980: North Carolina Work First - Gross Income Test Against Payment Standard (10A NCAC 71W); https://www.ncdhhs.gov/2026-2028-tanf-state-plan/download?attachment="
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/NC",
-          "description": "direct evidence for tanf/NC: 24 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/NC",
-          "description": "direct evidence for tanf/NC: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in NC; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.nc",
+      "limitations": [
+        "NC TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "c617ff48727c1dd6b901252eb5e686f075d29a79f29331fdd4398f5617ec7085",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 4998: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.D. Admin. Code ch. 75-02-01.2; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5002: North Dakota TANF conforms to the federal 60-month lifetime limit; North Dakota does not impose a shorter state time limit.; https://www.nd.gov/dhs/policymanuals/40019/400_19_45_35_05.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.D. Admin. Code ch. 75-02-01.2; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 5003: North Dakota TANF - Federal 60-Month Lifetime Limit (N.D. Admin. Code 75-02-01.2); https://www.hhs.nd.gov/applyforhelp/tanf/temporary-assistance-needy-families-program-faqs"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5004: ND TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/ND",
-          "description": "direct evidence for tanf/ND: 13 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/ND",
-          "description": "direct evidence for tanf/ND: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in ND; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.nd",
+      "limitations": [
+        "ND TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "7ee998f28b6ce4d2e7c9ff5d0bc48136581ddbc15622591413bfe53b68233b3e",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Neb. Rev. Stat. sec. 68-1724",
-          "description": "Master Rules Registry, row 5011: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "Neb. Rev. Stat. Sec. 68-1721; Neb. Admin. Code Title 473; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5015: Nebraska Employment First - 60-Month Federal Lifetime Limit (Neb. Rev. Stat. Sec. 68-1721; 45 CFR 264.0(b)(1)); https://nebraskalegislature.gov/laws/statutes.php?statute=68-1724"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5016: NE TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Neb. Rev. Stat. Sec. 68-1721; Neb. Admin. Code Title 473; Nebraska DHHS Employment First Manual; 45 CFR 260.30",
-          "description": "Master Rules Registry, row 5018: NE TANF Countable Income Eligibility Standard; https://dhhs.ne.gov/Documents/Nebraska-State-TANF-Plan-2025.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/NE",
-          "description": "direct evidence for tanf/NE: 8 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/NE",
-          "description": "direct evidence for tanf/NE: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in NE; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ne",
+      "limitations": [
+        "NE TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "ae66999043640a340bf1c3063456e660bd6d531a0e42f2ef882ee839adc4a0f8",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 5019: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.H. Rev. Stat. Sec. 167:82; He-W 600; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 5023: New Hampshire Family Assistance - Federal 60-Month Lifetime Limit (N.H. Rev. Stat. Sec. 167:82); https://www.dhhs.nh.gov/temporary-assistance-needy-families-tanf"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.H. Rev. Stat. Sec. 167:82; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5024: New Hampshire Family Assistance TANF conforms to the federal 60-month lifetime limit; New Hampshire does not impose a shorter state time limit.; https://www.dhhs.nh.gov/temporary-assistance-needy-families-tanf"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5025: NH TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/NH",
-          "description": "direct evidence for tanf/NH: 13 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/NH",
-          "description": "direct evidence for tanf/NH: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in NH; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.nh",
+      "limitations": [
+        "NH TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -190621,45 +188766,10 @@
     {
       "program": "tanf",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "47d566b30d5bd6bbf459a14fb1c6fc8de001ecc421f37c8240d73d33ee23df87",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "N.Y. Soc. Serv. Law sec. 350",
-          "description": "Master Rules Registry, row 5078: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "NY SSL Sec. 349-w; NY SSL Secs. 349-358; 18 NYCRR Sec. 370.2; 45 CFR 264.0(b)(1); 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5082: New York Family Assistance - 60-Month Federal Lifetime Limit (NY SSL Sec. 349-w); https://www.nysenate.gov/legislation/laws/SOS/350"
-        },
-        {
-          "kind": "authority",
-          "reference": "NY SSL Sec. 341(2)(b); 18 NYCRR Sec. 385.2(d)(2); 42 USC 607(b)(5)(B)",
-          "description": "Master Rules Registry, row 5083: New York Family Assistance - Work Exemption: Caretaker of Child Under 12 Months (NY SSL Sec. 341(2)(b)); https://www.nysenate.gov/legislation/laws/SOS/332"
-        },
-        {
-          "kind": "authority",
-          "reference": "NY SSL Sec. 341(2)(a); 18 NYCRR Sec. 385.2(d)(1); 42 USC 607(b)(5)(A)",
-          "description": "Master Rules Registry, row 5084: New York Family Assistance - Work Exemption: Certified Disability (NY SSL Sec. 341(2)(a)); https://www.nysenate.gov/legislation/laws/SOS/332"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/NY",
-          "description": "direct evidence for tanf/NY: 21 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/NY",
-          "description": "direct evidence for tanf/NY: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in NY; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ny",
+      "limitations": [
+        "NY TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -190910,45 +189020,10 @@
     {
       "program": "tanf",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "2731f2118ef1ccb90d6e34792165751aedabb7176b81d0c9fe04b019ce6660fe",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 5224: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "R.I. Gen. Laws Sec. 40-5.2-12; RI 218 RICR; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 5228: Rhode Island FIP - 48-Month State Time Limit (R.I. Gen. Laws Sec. 40-5.2-12); https://webserver.rilegislature.gov/Statutes/TITLE40/40-5.2/40-5.2-10.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "R.I. Gen. Laws Sec. 40-5.2-12; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5229: Rhode Island FIP TANF imposes a 48-month cumulative state time limit on cash assistance, shorter than the federal 60-month lifetime limit.; http://dhs.ri.gov/media/12196/download?language=en"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5230: RI TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/RI",
-          "description": "direct evidence for tanf/RI: 14 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/RI",
-          "description": "direct evidence for tanf/RI: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in RI; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ri",
+      "limitations": [
+        "RI TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -190996,45 +189071,10 @@
     {
       "program": "tanf",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "675fb5d6101107677c49ee9f085c2aed9d7f234b0e00333a061f7854061007e1",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 5257: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "S.D. Admin. R. 67:46:01; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5261: South Dakota TANF conforms to the federal 60-month lifetime limit; South Dakota does not impose a shorter state time limit.; https://dss.sd.gov/economicAssistance/tanf.aspx"
-        },
-        {
-          "kind": "authority",
-          "reference": "S.D. Admin. R. 67:46:01; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 5262: South Dakota TANF - Federal 60-Month Lifetime Limit (S.D. Admin. R. 67:46:01); https://dss.sd.gov/economicassistance/tanf.aspx"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5263: SD TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/SD",
-          "description": "direct evidence for tanf/SD: 13 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/SD",
-          "description": "direct evidence for tanf/SD: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in SD; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.sd",
+      "limitations": [
+        "SD TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -191082,45 +189122,10 @@
     {
       "program": "tanf",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "ce066ee40e2765314cff01cee867531bf9c17d382bdf04763430d0f1600ff5d5",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Tex. Hum. Res. Code sec. 31.0065 & 1 TAC sec. 372.354",
-          "description": "Master Rules Registry, row 5295: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5299: TX TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "1 Tex. Admin. Code Sec. 372.321; 42 USC 607",
-          "description": "Master Rules Registry, row 5300: Texas Choices program requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 combined hours per week; https://www.twc.texas.gov/sites/default/files/wf/docs/choices-guide-twc.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "1 Tex. Admin. Code Sec. 372.314; 42 USC 608(a)(7)",
-          "description": "Master Rules Registry, row 5301: Texas conforms to the federal 60-month lifetime limit for TANF cash assistance and does not impose a shorter state time limit; https://fhb.hhs.texas.gov/handbooks/texas-works-handbook/a-2510-general-policy"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/TX",
-          "description": "direct evidence for tanf/TX: 31 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/TX",
-          "description": "direct evidence for tanf/TX: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in TX; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.tx",
+      "limitations": [
+        "TX TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -191133,88 +189138,18 @@
     {
       "program": "tanf",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "a0a2aae7c8d8a697ba954ed90d7faf8604cb634645b5b6de2b23942fe093bf98",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "Utah Admin Code R986-200-203; 42 USC 607",
-          "description": "Master Rules Registry, row 5326: Utah FEP requires single parents to participate in work activities for 30 hours per week; two-parent families require 35 hours per week of combined work participation; https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules?searchText=undefined"
-        },
-        {
-          "kind": "authority",
-          "reference": "Utah Admin. Code R986-200-205",
-          "description": "Master Rules Registry, row 5327: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "Utah Admin. Code R986-200",
-          "description": "Master Rules Registry, row 5331: UT TANF: workHoursRequired; https://adminrules.utah.gov/public/rule/R986-200/Current%20Rules"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5332: UT TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/UT",
-          "description": "direct evidence for tanf/UT: 35 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/UT",
-          "description": "direct evidence for tanf/UT: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in UT; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.ut",
+      "limitations": [
+        "UT TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "e1c8a3ccc3036480ff39c405ac73f9b48f9e964f41d552b8000a48651c6f0fbe",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "22 VAC 40-295-130",
-          "description": "Master Rules Registry, row 5361: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "VA TANF Official Policy Manual / State Plan (dss.virginia.gov)",
-          "description": "Master Rules Registry, row 5365: VA TANF: workHoursRequired; https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/tanfview/tanf/Combined-Full-Manual-07-24_1.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5366: VA TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "22 VAC 40-295-130; 42 USC 608(a)(7)",
-          "description": "Master Rules Registry, row 5367: Virginia imposes a 24-month state time limit for VIEW cash assistance within any 60-month period, shorter than the federal 60-month lifetime limit; hardship extensions may apply; https://law.lis.virginia.gov/vacode/63.2-612"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/VA",
-          "description": "direct evidence for tanf/VA: 28 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/VA",
-          "description": "direct evidence for tanf/VA: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in VA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.va",
+      "limitations": [
+        "VA TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -191262,45 +189197,10 @@
     {
       "program": "tanf",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "ec6905cb6cfe06bf242021ecc41433c807e5efe1e18767b8af6f7d6b1248df38",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "33 V.S.A. sec. 1108",
-          "description": "Master Rules Registry, row 5389: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5393: VT TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "33 V.S.A. Sec. 1124; 12-000 Code of Vermont Rules; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 5394: Vermont Reach Up - Federal 60-Month Lifetime Limit (33 V.S.A. Sec. 1124); https://legislature.vermont.gov/statutes/section/33/011/01108"
-        },
-        {
-          "kind": "authority",
-          "reference": "33 V.S.A. Sec. 1124; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5395: Vermont Reach Up TANF conforms to the federal 60-month lifetime limit; Vermont does not impose a shorter state time limit.; http://legislature.vermont.gov/statutes/section/33/011/01108"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/VT",
-          "description": "direct evidence for tanf/VT: 14 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/VT",
-          "description": "direct evidence for tanf/VT: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in VT; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.vt",
+      "limitations": [
+        "VT TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tanf",
@@ -191434,45 +189334,10 @@
     {
       "program": "tanf",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "5b9aae7c0fd6e6cbea92ab74292cdd22e64e450cf5e5e922ab8c1fbbd64b2ffd",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7) & State TANF Plan",
-          "description": "Master Rules Registry, row 5472: Tanf Child Only Continues Flag; https://acf.gov/opre/report/welfare-rules-databook-state-territory-tanf-2024"
-        },
-        {
-          "kind": "authority",
-          "reference": "42 U.S.C. sec. 608(a)(7); ACF Welfare Time Limits / State TANF Plans (2026)",
-          "description": "Master Rules Registry, row 5476: WY TANF Adult Cash Assistance Time Limit Policy; https://acf.gov/sites/default/files/documents/opre/welfare_time_limits_an_update_on_state_policies_implementation_and.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "W.S. Sec. 42-2-103; 42 U.S.C. Sec. 608(a)(7)",
-          "description": "Master Rules Registry, row 5477: Wyoming TANF conforms to the federal 60-month lifetime limit; Wyoming does not impose a shorter state time limit.; https://rules.wyo.gov/AjaxHandler.ashx?RULE_VERSION_ID=12715&handler=GetRuleVersionHTML"
-        },
-        {
-          "kind": "authority",
-          "reference": "W.S. Sec. 42-2-103; 42 USC 608(a)(7); 45 CFR 264.0",
-          "description": "Master Rules Registry, row 5478: Wyoming TANF - Federal 60-Month Lifetime Limit (W.S. Sec. 42-2-103); https://wyoleg.gov/statutes/compress/title42.pdf"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: tanf/WY",
-          "description": "direct evidence for tanf/WY: 14 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: tanf/WY",
-          "description": "direct evidence for tanf/WY: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tanf applies in WY; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "tanf.screen.income-under-limit.wy",
+      "limitations": [
+        "WY TANF income screening estimate only. Omits non-modeled deductions, resources, sponsor and stepparent income, sanctions, time limits, and non-income eligibility conditions; the administering agency decides."
+      ]
     },
     {
       "program": "tax-credits",
@@ -197755,42 +195620,10 @@
     {
       "program": "tax-pa40",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "1a653c0af583bb3289512800636d04abd112de341e92ef31e5ddb10cc7ee0f80",
+      "ruleId": "pa.income-tax.tax-liability",
       "limitations": [
-        "Pennsylvania personal income tax rules apply to Pennsylvania filers; Philadelphia tax rules remain separately labeled local components."
-      ],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "2026 Instructions for Estimating PA Personal Income Tax, REV-413 (I)",
-          "description": "Active rule pa.income-tax.flat-rate at PA, effective 2026-01-01; https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2026/2026_rev-413i.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Pennsylvania Department of Revenue, 2025 PA-40 Instructions",
-          "description": "Active rule pa.income-tax.flat-rate at PA, effective 2025-01-01; https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/formsforindividuals/pit/documents/2025/2025_pa-40in.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Pennsylvania Department of Revenue, Personal Income Tax Rates",
-          "description": "Active rule pa.income-tax.flat-rate at PA, effective 2026-01-01; https://www.pa.gov/agencies/revenue/resources/tax-rates/personal-income-tax-rates"
-        },
-        {
-          "kind": "authority",
-          "reference": "Tax Reform Code sec. 302(a) (72 P.S. 7302)",
-          "description": "Active rule pa.income-tax.flat-rate at PA, effective 2026-01-01; https://www.palegis.us/statutes/consolidated/view-statute&txtType=PDF&SessYr=1971&SessInd=0&ActNum=0002.&chpt=003.&subchpt=000.&sctn=002.&subsctn=000."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: tax-pa40/PA",
-          "description": "direct evidence for tax-pa40/PA: 7 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that tax-pa40 applies in PA; the catalog does not yet contain a complete member-level decision for this pair."
+        "Pennsylvania PA-40 personal income tax liability calculation only from supplied taxable income; omits tax forgiveness (Schedule SP), credits, and class-of-income reconciliation."
+      ]
     },
     {
       "program": "tax-pa40",

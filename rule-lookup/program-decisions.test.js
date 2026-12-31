@@ -245,3 +245,28 @@ test('the California SNAP rule ids are data in catalogs/decision-member-checks.j
     }
   }
 });
+
+test('newly registered federal, state, and local decision roots are active, evidenced, and evaluate cleanly', () => {
+  const samples = [
+    ['chip', 'US', 'fr-us-medicaid-chip-children-eligible-gate'],
+    ['section-8-housing-choice-voucher', 'US', 'fr-us-hcv-housing-voucher-eligible-gate'],
+    ['child-tax-credit', 'US', 'fr-us-ctc-child-tax-credit-eligible-gate'],
+    ['child-tax-credit', 'CA', 'child-tax-credit.amount.ca'],
+    ['tanf', 'NY', 'tanf.screen.income-under-limit.ny'],
+    ['peco-matching-energy-assistance-fund', 'PA', 'pa.peco-matching-energy-assistance-fund.eligible'],
+    ['philadelphia-property-tax-freeze', 'PHL', 'ontology.phl-tax-freeze-age-income'],
+    ['chicago-utility-billing-relief', 'CHI', 'fr-chi-ubr-income-400fpl'],
+  ];
+  for (const [program, jurisdiction, expectedRuleId] of samples) {
+    const described = service.getProgramDecision({ program, jurisdiction });
+    assert.equal(described.ruleId, expectedRuleId, `${program}/${jurisdiction}`);
+    assert.equal(described.applicability, 'applicable', `${program}/${jurisdiction}`);
+    assert.equal(described.coverage, 'partial', `${program}/${jurisdiction}`);
+    assert.equal(described.lifecycle, 'active', `${program}/${jurisdiction}`);
+    assert.ok(described.validationEvidence.some((e) => e.kind === 'authority'), `${program}/${jurisdiction} authority`);
+    assert.ok(described.validationEvidence.some((e) => e.kind === 'test'), `${program}/${jurisdiction} test`);
+    assert.ok(described.limitations.length > 0, `${program}/${jurisdiction} limitations`);
+    const evaluated = service.evaluateProgramDecision({ program, jurisdiction, facts: {}, on: '2026-12-26' });
+    assert.ok(['needs_facts', 'resolved'].includes(evaluated.status), `${program}/${jurisdiction} status=${evaluated.status}`);
+  }
+});
