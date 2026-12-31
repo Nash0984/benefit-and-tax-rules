@@ -238,8 +238,10 @@ test('the California SNAP rule ids are data in catalogs/decision-member-checks.j
   assert.deepEqual(CALIFORNIA_SNAP_MEMBER_RULE_IDS, californiaSnap.memberChecks.map((check) => check.ruleId));
   assert.equal(Object.isFrozen(CALIFORNIA_SNAP_MEMBER_CHECKS), true);
 
-  const source = readFileSync(new URL('./program-decisions.js', import.meta.url), 'utf8');
-  for (const id of [CALIFORNIA_SNAP_DECISION_RULE_ID, ...CALIFORNIA_SNAP_MEMBER_RULE_IDS]) {
-    assert.equal(source.includes(id), false, `${id} is written in program-decisions.js`);
+  for (const file of ['./program-decisions.js', './decision-index.js', './decision-catalog.js', './decision-evaluation.js', './roster-decisions.js']) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    for (const id of [CALIFORNIA_SNAP_DECISION_RULE_ID, ...CALIFORNIA_SNAP_MEMBER_RULE_IDS]) {
+      assert.equal(source.includes(id), false, `${id} is written in ${file}`);
+    }
   }
 });

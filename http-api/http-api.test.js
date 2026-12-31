@@ -768,7 +768,7 @@ test('http api: every error carries a docs_url that leads to a paragraph for its
 test('http api: error-codes.md has a heading for every error code the services can send', () => {
   const page = readFileSync(new URL('./error-codes.md', import.meta.url), 'utf8');
   const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
-  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
+  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-lookup/decision-index.js', '../rule-lookup/decision-catalog.js', '../rule-lookup/decision-evaluation.js', '../rule-lookup/roster-decisions.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
     .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
   const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+|errorAnswer\(\d+), '([a-z_]+)'/gu)].map((m) => m[1]));
   // Built from a template in the worker, chosen by a condition, or passed on from the engine's own refusal.
