@@ -74,10 +74,10 @@ test('the wordmark takes any product name, keeps each note separate, and follows
       assert.equal(await partner.locator('.jawn-wordmark__note').isVisible(), false, 'one note at a time');
       assert.equal(await page.locator('header .jawn-wordmark__note').isVisible(), false);
       assert.equal(await qc.locator('.jawn-wordmark__note').innerText(),
-        'Jawn is Philadelphia slang for \u201Cthing.\u201D QC Jawn is one of the JAWN family of benefit and tax products.');
+        'Jawn is Philadelphia slang for \u201Cthing.\u201D QC Jawn is one of the JAWN (Joint Access Welfare Network) family of benefit and tax products.');
       await qc.evaluate((element) => element.setAttribute('name', 'Quality'));
       assert.equal((await qc.locator('.jawn-wordmark__name').innerText()).trim(), 'QUALITY');
-      assert.match(await qc.locator('.jawn-wordmark__note').innerText(), /^Jawn is Philadelphia slang for \u201Cthing\.\u201D Quality Jawn is one of the JAWN family of benefit and tax products\.$/u);
+      assert.match(await qc.locator('.jawn-wordmark__note').innerText(), /^Jawn is Philadelphia slang for \u201Cthing\.\u201D Quality Jawn is one of the JAWN \(Joint Access Welfare Network\) family of benefit and tax products\.$/u);
     });
   });
 });
@@ -90,7 +90,7 @@ test('the rule browser header shows RULES in capitals with the explanation of th
       assert.equal(await header.locator('.jawn-wordmark__word').innerText(), 'JAWN');
       await header.locator('.jawn-wordmark__word').hover();
       assert.equal(await header.locator('.jawn-wordmark__note').innerText(),
-        'Jawn is Philadelphia slang for \u201Cthing.\u201D Rules Jawn is one of the JAWN family of benefit and tax products.');
+        'Jawn is Philadelphia slang for \u201Cthing.\u201D Rules Jawn is one of the JAWN (Joint Access Welfare Network) family of benefit and tax products.');
     });
   });
 });

@@ -32,7 +32,7 @@ Every product in the JAWN ecosystem can carry the same logo: the product word in
 | `name` | The product word. Shown in capitals. The note uses it as written, so `Rules` reads "Rules Jawn is ...". |
 | `href` | Where the product word links. Without it the product word is plain text. |
 
-The note is the same for every product, so the logo reads the same across the ecosystem. For `QC` it says: "Jawn is Philadelphia slang for 'thing.' QC Jawn is one of the JAWN family of benefit and tax products." There is no per-product description.
+The note is the same for every product, so the logo reads the same across the ecosystem. For `QC` it says: "Jawn is Philadelphia slang for 'thing.' QC Jawn is one of the JAWN (Joint Access Welfare Network) family of benefit and tax products." There is no per-product description.
 
 Changing `name` or `href` on the element updates the logo.
 

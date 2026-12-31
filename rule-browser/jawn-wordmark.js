@@ -11,7 +11,7 @@
 // elsewhere closes it. The file has no dependencies and sets no inline styles, so a page whose content security policy
 // allows only its own files can load a copy. Content inside the tag is shown until the script runs.
 const SLANG = 'Jawn is Philadelphia slang for \u201Cthing.\u201D';
-const FAMILY = 'is one of the JAWN family of benefit and tax products.';
+const FAMILY = 'is one of the JAWN (Joint Access Welfare Network) family of benefit and tax products.';
 let lastId = 0;
 
 class JawnWordmark extends HTMLElement {
