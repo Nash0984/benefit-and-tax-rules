@@ -19,6 +19,7 @@ const isComputeBackendPath = (pathname) => (
   || pathname === '/v1/microsimulation/caseload'
   || pathname === '/v1/microsimulation/income-sweep'
   || pathname === '/v1/projections/eligibility'
+  || /^\/v1\/decisions\/[^/]+\/[^/]+\/determination$/u.test(pathname)
 );
 
 function isDisallowedBackendHost(hostname) {

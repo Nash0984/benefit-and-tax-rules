@@ -66,6 +66,9 @@ Status 400. `fact` must be a non-empty fact name string.
 ## bad_facts
 Status 400. `facts` must be an object of fact names and values.
 
+## bad_fact_verification
+Status 400. `factVerification` must map non-empty fact names to objects with `status` set to `verified`, `self_attested`, or `pending_verification`, optional non-empty `source`/`documentType`, and optional valid `YYYY-MM-DD` `verifiedAt`.
+
 ## bad_json
 Status 400. The body is not valid JSON.
 

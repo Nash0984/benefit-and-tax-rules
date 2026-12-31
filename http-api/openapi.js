@@ -239,6 +239,25 @@ export function buildOpenApiDocument({
             responses: { 200: json({ type: 'object' }, 'Deterministic forward-looking eligibility projection timeline, transitions, and analytics.'), ...errors(400, 404, 413, 415, 422, 502, 503) },
           },
         },
+        '/v1/decisions/{program}/{jurisdiction}/determination': {
+          post: {
+            tags: ['Decisions'], summary: 'Build a read-only agency determination and verification package', operationId: 'buildProgramDetermination',
+            description: 'Evaluates a program/jurisdiction decision and returns fact verification provenance (verified, derived_from_roster, self_attested, pending_verification, or missing), a verification checklist enriched with units from catalogs/facts.json, active procedural deadline/notice/hearing rules across the jurisdiction chain, and a structured draft notice skeleton. Read-only; stores no PII and makes no external agency calls.',
+            parameters: [
+              { name: 'program', in: 'path', required: true, schema: { type: 'string' } },
+              { name: 'jurisdiction', in: 'path', required: true, schema: { type: 'string' } },
+            ],
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', properties: {
+              facts: { type: 'object' },
+              roster: { type: 'object', description: 'Optional person-level household roster.' },
+              unitId: { type: 'string' },
+              memberId: { type: 'string' },
+              on: { type: 'string', format: 'date' },
+              factVerification: { type: 'object', description: 'Optional map of factName to { status: verified|self_attested|pending_verification, source?, documentType?, verifiedAt? }.' },
+            } } } } },
+            responses: { 200: json({ type: 'object' }, 'Read-only agency determination and verification package.'), ...errors(400, 404, 413, 415, 422, 502, 503) },
+          },
+        },
         '/v1/authoring/proposals': {
           get: {
             tags: ['Authoring'], summary: 'List policy change requests (create, amend, retire)', operationId: 'listAuthoringProposals',

@@ -30,7 +30,7 @@ test('mcp server: initialize, ping and the tool list', () => {
     'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'summarize_program_decision_coverage', 'get_program_decision', 'evaluate_program_decision', 'evaluate_roster',
     'search_rules', 'get_rule', 'explain_rule',
     'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
-    'simulate_caseload', 'simulate_income_sweep', 'project_eligibility',
+    'simulate_caseload', 'simulate_income_sweep', 'project_eligibility', 'build_program_determination',
   ]);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
   const apiReasonCodes = buildOpenApiDocument({ version: service.release().version })
@@ -278,4 +278,12 @@ test('mcp server: the stdio server answers over a real process', async () => {
   const replies = out.trim().split('\n').map((l) => JSON.parse(l));
   assert.equal(replies.length, 2);
   assert.equal(replies[1].result.structuredContent.value, 7);
+});
+
+test('mcp server: build_program_determination returns provenance, deadlines, and draft notice', () => {
+  const body = call('build_program_determination', { program: 'snap', jurisdiction: 'CA', on: '2026-12-15', facts: {} }).structuredContent;
+  assert.equal(body.runtimeOutcome, 'needs_facts');
+  assert.equal(body.notice.kind, 'agency_determination_draft');
+  assert.ok(body.proceduralDeadlines.some((d) => d.ruleId === 'workbook.jurisdiction-contacts.appeal-deadline-days.ca' && d.value === 90));
+  assert.ok(body.verificationChecklist.length > 0);
 });
