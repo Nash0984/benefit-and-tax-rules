@@ -13,6 +13,8 @@ export {
   CALIFORNIA_SNAP_DECISION_RULE_ID,
   CALIFORNIA_SNAP_MEMBER_CHECKS,
   CALIFORNIA_SNAP_MEMBER_RULE_IDS,
+  memberChecksForDecision,
+  memberCheckRuleIdsForDecision,
   evaluateProgramDecision,
 } from './decision-evaluation.js';
 export {

@@ -5,11 +5,24 @@ import { byCodeUnit } from './decision-index.js';
 import { describeProgramDecision } from './decision-catalog.js';
 
 const NOT_OFFICIAL = 'This is a Rules Jawn rules-engine result, not an official agency determination.';
+const freezeChecks = (checks) => Object.freeze(checks.map(({ fact, ruleId }) => Object.freeze({ fact, ruleId })));
 export const CALIFORNIA_SNAP_DECISION_RULE_ID = memberChecks.californiaSnap.decisionRuleId;
-export const CALIFORNIA_SNAP_MEMBER_CHECKS = Object.freeze(
-  memberChecks.californiaSnap.memberChecks.map(({ fact, ruleId }) => Object.freeze({ fact, ruleId })),
-);
+export const CALIFORNIA_SNAP_MEMBER_CHECKS = freezeChecks(memberChecks.californiaSnap.memberChecks);
 export const CALIFORNIA_SNAP_MEMBER_RULE_IDS = Object.freeze(CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ ruleId }) => ruleId));
+const DEFAULT_SNAP_MEMBER_CHECKS = memberChecks.snapMemberWorkChecks?.defaultMemberChecks
+  ? freezeChecks(memberChecks.snapMemberWorkChecks.defaultMemberChecks)
+  : CALIFORNIA_SNAP_MEMBER_CHECKS;
+const SNAP_MEMBER_CHECKS_BY_RULE_ID = new Map([
+  [CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_CHECKS],
+  ...(memberChecks.snapMemberWorkChecks?.decisions ?? []).map(({ decisionRuleId, memberChecks: customChecks }) => [
+    decisionRuleId,
+    customChecks ? freezeChecks(customChecks) : DEFAULT_SNAP_MEMBER_CHECKS,
+  ]),
+]);
+export const memberChecksForDecision = (ruleId) => SNAP_MEMBER_CHECKS_BY_RULE_ID.get(ruleId) ?? null;
+export const memberCheckRuleIdsForDecision = (ruleId) => (
+  SNAP_MEMBER_CHECKS_BY_RULE_ID.get(ruleId)?.map(({ ruleId: memberRuleId }) => memberRuleId) ?? []
+);
 
 function reachableRules(book, rootId) {
   const reached = new Set();
@@ -143,10 +156,10 @@ function buildRuleComposition({ book, jurisdiction, decisionIndex, ruleId, trace
   };
 }
 
-function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
+function evaluateDecisionMemberChecks({ derived, unit, book, on, checks }) {
   const memberEvaluations = unit.memberIds.map((memberId) => {
     const { facts: rawFacts } = factsForMember(derived, memberId);
-    const rules = CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ ruleId }) => {
+    const rules = checks.map(({ ruleId }) => {
       const memberFacts = {};
       const ruleIds = reachableRules(book, ruleId);
       const memberFactNames = new Set(ruleIds.flatMap((id) => book.rule(id).inputs ?? [])
@@ -199,7 +212,7 @@ function evaluateCaliforniaSnapMembers({ derived, unit, book, on }) {
   });
 
   const aggregateFacts = {};
-  for (const { fact, ruleId } of CALIFORNIA_SNAP_MEMBER_CHECKS) {
+  for (const { fact, ruleId } of checks) {
     const results = memberEvaluations.map((member) => member.rules.find((result) => result.ruleId === ruleId));
     if (results.every((result) => result.status === 'resolved')) {
       aggregateFacts[fact] = results.every((result) => result.value === true);
@@ -267,15 +280,16 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
   let effectiveFacts = facts;
   let derivedUnit = null;
   let memberEvaluation = null;
+  const activeMemberChecks = program === 'snap' ? memberChecksForDecision(ruleId) : null;
   if (derived) {
     try {
       const scoped = factsForEntity(derived, entity, { unitId, memberId, baseFacts: facts, book, day: evaluatedOn });
       effectiveFacts = scoped.facts;
       derivedUnit = { id: scoped.unit.id, entity: scoped.unit.entity, memberIds: scoped.unit.memberIds, size: scoped.unit.size, basis: scoped.unit.basis };
-      if (program === 'snap' && description.jurisdiction === 'CA' && ruleId === CALIFORNIA_SNAP_DECISION_RULE_ID) {
-        memberEvaluation = evaluateCaliforniaSnapMembers({ derived, unit: scoped.unit, book, on: evaluatedOn });
+      if (activeMemberChecks) {
+        memberEvaluation = evaluateDecisionMemberChecks({ derived, unit: scoped.unit, book, on: evaluatedOn, checks: activeMemberChecks });
         effectiveFacts = { ...effectiveFacts };
-        for (const { fact } of CALIFORNIA_SNAP_MEMBER_CHECKS) delete effectiveFacts[fact];
+        for (const { fact } of activeMemberChecks) delete effectiveFacts[fact];
         Object.assign(effectiveFacts, memberEvaluation.aggregateFacts);
       }
     } catch (error) {
@@ -317,7 +331,7 @@ export function evaluateProgramDecision({ program, jurisdiction, facts = {}, ros
     legalSources = possibleLegalSources(book, ruleId, evaluatedOn);
   }
   if (memberEvaluation) {
-    const memberFactNames = new Set(CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ fact }) => fact));
+    const memberFactNames = new Set(activeMemberChecks.map(({ fact }) => fact));
     requiredFacts = [...new Set([
       ...requiredFacts.filter((fact) => !memberFactNames.has(fact)),
       ...memberEvaluation.requiredFacts,
