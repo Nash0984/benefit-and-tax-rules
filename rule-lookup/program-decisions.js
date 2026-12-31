@@ -1,3 +1,4 @@
+import memberChecks from '../catalogs/decision-member-checks.json' with { type: 'json' };
 import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity, factsForMember } from '../rule-engine/rule-book.js';
 import { indexJurisdictionScope } from '../rule-engine/jurisdiction-scope.js';
 import { FACTS_NOTICE, ServiceError, day } from './rule-answers.js';
@@ -15,12 +16,10 @@ const ASSESSMENT_METHODS = new Set([
   'workbook_source_evidence',
   'program_scope_classification',
 ]);
-export const CALIFORNIA_SNAP_DECISION_RULE_ID = 'fr-ca-snap-calfresh-financial-abawd-eligibility';
-export const CALIFORNIA_SNAP_MEMBER_CHECKS = Object.freeze([
-  { fact: 'all_members_abawd_eligible', ruleId: 'snap.elig.member.abawd-ok' },
-  { fact: 'all_members_general_work_eligible', ruleId: 'snap.elig.member.work-requirements-ok' },
-  { fact: 'all_members_student_eligible', ruleId: 'snap.elig.member.student-ok' },
-]);
+export const CALIFORNIA_SNAP_DECISION_RULE_ID = memberChecks.californiaSnap.decisionRuleId;
+export const CALIFORNIA_SNAP_MEMBER_CHECKS = Object.freeze(
+  memberChecks.californiaSnap.memberChecks.map(({ fact, ruleId }) => Object.freeze({ fact, ruleId })),
+);
 export const CALIFORNIA_SNAP_MEMBER_RULE_IDS = Object.freeze(CALIFORNIA_SNAP_MEMBER_CHECKS.map(({ ruleId }) => ruleId));
 
 function pairKey(program, jurisdiction) {
