@@ -3,7 +3,10 @@
 // is entered once per member; each program's rules read it as that program's regulation says.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { RuleBook, applySocialSecurityIncome, deriveAssistanceUnits, factsForEntity } from './rule-book.js';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { buildBrowserEngine } from './browser-engine.js';
+import { RuleBook, SOCIAL_SECURITY_FEED_RULE_IDS, SOCIAL_SECURITY_INCOME_FEEDS, applySocialSecurityIncome, deriveAssistanceUnits, factsForEntity } from './rule-book.js';
 import { readRuleFiles } from '../rule-lookup/rule-library.js';
 
 const book = new RuleBook(readRuleFiles().map((f) => f.rule));
@@ -96,4 +99,17 @@ test('a feed rule missing from the book is an error with code bad_roster, never 
   const roster = { members: [{ id: 'adult', age: 70, relationship: 'self', social_security_monthly_benefit: 80000 }] };
   assert.throws(() => partial.evaluateRoster('snap.l9', roster, DAY), (e) => e.code === 'bad_roster' && /snap-social-security-counted-income/.test(e.message));
   assert.doesNotThrow(() => partial.evaluateRoster('snap.l9', { members: [{ id: 'adult', age: 70, relationship: 'self' }] }, DAY), 'no benefit, no feed needed');
+});
+
+test('the feed rules are data in catalogs/income-feeds.json, and the published engine carries them', async () => {
+  const { feeds } = JSON.parse(readFileSync(new URL('../catalogs/income-feeds.json', import.meta.url), 'utf8'));
+  assert.deepEqual(SOCIAL_SECURITY_INCOME_FEEDS, feeds);
+  assert.equal(Object.isFrozen(SOCIAL_SECURITY_INCOME_FEEDS.medicaid_household[0].adds), true);
+
+  const source = readFileSync(new URL('./rule-book.js', import.meta.url), 'utf8');
+  for (const id of SOCIAL_SECURITY_FEED_RULE_IDS) assert.equal(source.includes(id), false, `${id} is written in rule-book.js`);
+
+  const bundle = buildBrowserEngine(fileURLToPath(new URL('../', import.meta.url)));
+  const engine = await import(`data:text/javascript;base64,${Buffer.from(bundle).toString('base64')}`);
+  assert.deepEqual(engine.SOCIAL_SECURITY_INCOME_FEEDS, feeds);
 });

@@ -1,6 +1,6 @@
 # Inner kernel and outer loop
 
-Date: 2026-12-31. Read at commit `8989724`. Status: change 4 (the boundary test) is built. Changes 1 to 3 are proposed.
+Date: 2026-12-31. Read at commit `8989724`. Status: changes 1 and 4 are built. Changes 2 and 3 are proposed.
 
 ## Decision
 

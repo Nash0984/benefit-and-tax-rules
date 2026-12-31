@@ -17,6 +17,7 @@
 // - spm_unit: U.S. Census Supplemental Poverty Measure (related family + cohabiting partners & their children)
 // - household: all individuals sharing the residence
 // - person: each individual member
+import incomeFeeds from '../catalogs/income-feeds.json' with { type: 'json' };
 import { indexJurisdictionScope } from './jurisdiction-scope.js';
 
 export const VALID_ENTITIES = Object.freeze([
@@ -401,20 +402,10 @@ export function deriveAssistanceUnits(roster) {
  * Selects the unit for `entity` (by explicit `unitId`, `memberId`, or primary/first unit)
  * and returns `{ unit, facts }` merging shared household facts, derived unit facts, and explicit caller overrides.
  */
-/**
- * The roster income totals that include Social Security, by entity. Each feed names the rule that says how much of the
- * household fact social_security_monthly_benefit that program counts, and the roster facts it is added to. SSI is not
- * fed: its rule ssi-social-security-countable-income already applies the $20 exclusion, which the SSI income rules
- * apply again to a total, so a caller reads that rule directly.
- */
-export const SOCIAL_SECURITY_INCOME_FEEDS = Object.freeze({
-  snap_unit: Object.freeze([{ rule: 'snap-social-security-counted-income', adds: Object.freeze(['gross_monthly_income', 'unearned_monthly_income', 'unearned']) }]),
-  tax_unit: Object.freeze([{ rule: 'social-security-taxable-benefits', adds: Object.freeze(['adjusted_gross_income']) }]),
-  medicaid_household: Object.freeze([
-    { rule: 'social-security-taxable-benefits', adds: Object.freeze(['annual_magi', 'modified_adjusted_gross_income']) },
-    { rule: 'medicaid-magi-social-security-addition', adds: Object.freeze(['annual_magi', 'modified_adjusted_gross_income']) },
-  ]),
-});
+/** The roster income totals that include Social Security, by entity. catalogs/income-feeds.json holds them. */
+export const SOCIAL_SECURITY_INCOME_FEEDS = Object.freeze(Object.fromEntries(Object.entries(incomeFeeds.feeds).map(
+  ([entity, feeds]) => [entity, Object.freeze(feeds.map(({ rule, adds }) => Object.freeze({ rule, adds: Object.freeze([...adds]) })))],
+)));
 
 /** Every rule id a Social Security feed can run, for callers that load only part of a release. */
 export const SOCIAL_SECURITY_FEED_RULE_IDS = Object.freeze([...new Set(Object.values(SOCIAL_SECURITY_INCOME_FEEDS).flat().map((f) => f.rule))]);
