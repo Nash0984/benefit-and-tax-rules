@@ -106300,7 +106300,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "eb281dfb4997d81d01acb10a261f5571aa5c3014709da50c7b9eda368eedd316",
+      "assessmentFingerprint": "26e60e4a886918f8925ef663a8b45caba1a097c5b5f26c1d60fcdae3e402fe70",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106343,7 +106343,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "b83363ab52ab745bd4428ed9ce3a7f808c50bb25595979936fb6e3ee80605628",
+      "assessmentFingerprint": "ee77048d57d7dbb7075a87d642e4195366e09dc8546d1de3050a001704c3236c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106386,7 +106386,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "ac03be350697aa7e602f4c7691fac17737b1251411a3888d4df8ab67ea472384",
+      "assessmentFingerprint": "6f0e50e17622cceec4d1812d8ed53e1e503a75ab09e7a08b95532e735cbd6cc3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106437,7 +106437,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "74cc8dee2408d0fccd854f29aa51e82c2cf3647eab1c044816f281dcca334619",
+      "assessmentFingerprint": "05788e1db3e65979b03eb49669d097e1d7b28059489f4f7fc810389140846673",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106480,7 +106480,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "552857dd9c048fcc1cccd8ee22f143acb603e19bc21314bc087559c532eb1772",
+      "assessmentFingerprint": "027a87f0241c125c8993d68580cb3c3caee1ce34876163565fa2bd883e472aaa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106523,7 +106523,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "be6efbdaf65c04c2515f54c5550883a28bccf2ab9499688033f52e6c57f4123b",
+      "assessmentFingerprint": "0d31524181b922a49375516b0b679a43d503f447b1651f1db42c7020557d196b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106566,7 +106566,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "6707a45152e07cffe5187278d74c8806bb98df614041565585fbba3cbf6f1ccc",
+      "assessmentFingerprint": "6bae7c29b936977ade4d9bf7b86fb451bf2a65d02a61a1310958292da42f8df8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106617,7 +106617,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "8e13bbe2f6ad9bd7bc93fe438ede3b96eeb8442ee691ebc7deb633339338e95c",
+      "assessmentFingerprint": "bad9a4be36c38444631348050f38a55941d525fb99356303bf41d1584ff7b37f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106660,7 +106660,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "aac168264a573cca4662387a606af06974be2da0f2f0159eb254d1a81ec77b71",
+      "assessmentFingerprint": "238e805f35d3c05bac730d0840c67c0c3c4ea5e78b64d18bfa2fd426667c6f5c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106703,7 +106703,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "545d42d2f6b171c08a200d74f1a80a5c1db528d4fb642b569bcdfc7a2ef2371f",
+      "assessmentFingerprint": "a8312d5341f3131a096ec45fe1d85632404ed500aa0d8dd66fdf9f1d6008b28b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106746,7 +106746,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "5668ed73911a1ceeeb3d3ceb86dfe224a29e00585d2520f891fa57ec6741fae8",
+      "assessmentFingerprint": "fae0cb8ad85f467a7834675ce527d422e5749936d94a045d9d14484626a339ad",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106789,7 +106789,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "e7ba5e6abb6465f463a50f09d97378dbd896170c97f0522a8f7dbe022489c36b",
+      "assessmentFingerprint": "a56721ab924efef806769d853a3ca5d0ed0441ff0839244b3f4e6b34b7b8349e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106832,7 +106832,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "8de4172f67b3333f8effc365641e1761422d2aba999cc0dde5b961ee46e625ea",
+      "assessmentFingerprint": "04f6ebc2637cb5467af4b4b0e3d76b139ee2750d98a973d8983b833741e4f50f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106875,7 +106875,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "cf786db27c4befafa76271f92b2c485463aca604b37758ee1a46d468686a4738",
+      "assessmentFingerprint": "07bd87ab5d8d4dfe6b9fa5a80078ced5aa70ae7f53d2cda28a9d049f4fc759fb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106918,7 +106918,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "2386e29f0a9d273b734aa6b5efb4be2d373f5faf20061f6093c84cb4bec5f365",
+      "assessmentFingerprint": "e233bac1ce760648da5b98e2c2aa99a64a5d9525618b807ad8f33616670bed30",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -106969,7 +106969,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "a4f80baef311f4d594b72ef721e64f2a41d6ae4650d665f167e3c5208604b5e5",
+      "assessmentFingerprint": "782e6757b4382a06f6f6adbe8e3903d6feb393b0935fa6a868622b06e6f69a7d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107012,7 +107012,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "a38fd2f253bdb89629db48cfc4ccdcac071f7c6f515de4d160493929ea6e7065",
+      "assessmentFingerprint": "5f2961ed04339622f3f67b5da071dd8d91b7a7d0b24b134beeb2425cf230f869",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107055,7 +107055,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "8dede117b824512e9c474cee6792e4a367095fb19e4632b32ad6bed8b1b8e564",
+      "assessmentFingerprint": "8ef009291d78a7c81ce6f612343297725c62b06d9a9a0857857862ea1912a9b7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107098,7 +107098,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "e285a0fd0b487e41c6c270f9d06d6cca9710d46e0217cae4a3af4aba1dfc582d",
+      "assessmentFingerprint": "f5514d34028cbe75c0ce947358c22c10e452c2562166e8ec552855ca7f1bf949",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107149,7 +107149,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "d51ceeb71c5b8055cbdf34e00a545d72d56fe7d10f7b56f329849d375002ae9a",
+      "assessmentFingerprint": "b89c586818ef1ceb075653b66a2cd6e1d7de1349d59bb1fe3c69629b2f805e7d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107200,7 +107200,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "b160248e635ab73cd90a9231e007972f192af7115193a7e0ba5300a0446dea98",
+      "assessmentFingerprint": "0410eb0ca3aa5b5af7dd61d8fea98191237e9d29fa4902a9b8b27c21102794c5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107243,7 +107243,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "1d59910f1160de3d53bf8eb592912db0613d1880ff26f90e14b51bda7765558f",
+      "assessmentFingerprint": "0954b3fc81664df509a3ad0ba93a2b2b740fe6cb7775c088058aafb80576d2ef",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107286,7 +107286,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "0907dd450bd43362c2b0a9349557c0cb888d791a27a966075d06eadf746c5248",
+      "assessmentFingerprint": "d05a616032ce701e034f948e9a3e1869db1f0ac8f4e78505a848fa2873901c6a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107329,7 +107329,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "9d097c5edf789a661cf6121dfa22b06d5011c014603532619c0cf9fbfd54296a",
+      "assessmentFingerprint": "f2ffa8bade8f3a99d196a44d588d909c2296fee0c19b2ff1f59ad7b5017443a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107372,7 +107372,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "9a764314f7e51a0186117dd1ea80c82e0dc51f4590c5cbe14326e8e293c56db8",
+      "assessmentFingerprint": "7febacb3f76248995d4e2d29e90847fdcec357bca2b4553a7ba6aeea3902bc39",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107415,7 +107415,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "0a370cdcdc256f706934b3543289534a64865ded1bfe30af043559f99d0103dc",
+      "assessmentFingerprint": "d764254e96bfe69a2df3f706e6aff2c6ebc13c3a8f79fd8df8810b4eeff41701",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107458,7 +107458,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "5a7d35f97a61476eb11a20aaa985f4b375d7cc25957eee9e56aca3b3156ff1b1",
+      "assessmentFingerprint": "8f02c8562f9cdfab06506d147ae8cdfc58da17d8b68938c798c98b7ac3d6c824",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107501,7 +107501,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "c85b6c2c029925ddef76cea1186393d7649f32d8136acfa60f0d42eec3c8da23",
+      "assessmentFingerprint": "36efd3037657967e40f45863f900bec30b5051120a8552e6d92ae93eaaacc333",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107544,7 +107544,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "8008151a916dc9ae0512174aab60d4bbd90ce7d96b08f4f96845f8544fad60fb",
+      "assessmentFingerprint": "63ca177945efe6c30f629e2059e39d70889def5efdff8110c0c3a2b5b848c092",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107587,7 +107587,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "6dc438fd7650af9d26ef0cf7053a908421018b004d4e10c3dd2e28e01b4ae72a",
+      "assessmentFingerprint": "7b164b69146ca1bca92cbe947d482cc632506455cf3f6e64f708f294fbd48714",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107638,7 +107638,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "42db82f8b8c02388bc03c740c919a168a5abddd9f5f1cfda25620b039e396a50",
+      "assessmentFingerprint": "38e851cde7da897e736bcd8ae58b5004fe7a1e1be3bd44066f7511c245e705a0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107681,7 +107681,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "2c4763661039a47d1691728188b5abc1d5179fbabd493f33ed3aa97961da004f",
+      "assessmentFingerprint": "376d3743799f318afb9fa7f71e78022700a6dbecb4e061bf68625c4200c724b4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107724,7 +107724,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "3479d392b8e54ad0169f13f3d16966271d1d11c2f94248125b5834fac6c1fc44",
+      "assessmentFingerprint": "1281eeececfaf91750cf19fecf1b3add09e68cbe65bd82f4bdcd91a08702b88d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107767,7 +107767,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "b65828cc3ab90c3be96a3910322f2d9d487bc60e5a5613d2c44caf0312fda676",
+      "assessmentFingerprint": "b877291fc3c3a3d896d5319afcd71152c8d81f7c04b75375544815a61a66b943",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107810,7 +107810,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "e923434b8817cbef17dcabd22713f560c9c3efbacefd1ad4842d98960ca3f605",
+      "assessmentFingerprint": "e32d5bdb27eb3763f336d1e4a399bfef3fe4814c45d8117f9515e1dcc971e90d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107853,7 +107853,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "31937c7e7e6a3a5c5e23bde7b5449d0c20dd0b5f7e5487fd11c417403a235b92",
+      "assessmentFingerprint": "9f3eedd00d247491b47620cf145e512c67b8d962337c9adc93f58261c69469d7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107904,7 +107904,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "ed0cf898033390be8f4640b36d5a4b162569a8217e22b72464ab29756897ad9d",
+      "assessmentFingerprint": "75135728cd307a5ca9c3371388a2202b78b19def481a516bca416471ffca3726",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107947,7 +107947,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "fcd084b9fe77b425af5268aa4b80389b28448928493b0ef8666b46ed9850c95e",
+      "assessmentFingerprint": "ac2d666413ff1e7547bc275356a81312c49a34ff10ece95ce9a8a93cfd66bee7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -107990,7 +107990,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "9ab6198c59cb822a0495cad7a41660b3266011a82e81252151a7a4aacb21af83",
+      "assessmentFingerprint": "9e6a05769d40b1d7790743f50434fbc5e360e807ad29d4205f807d46f0369fdc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108033,7 +108033,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "f7a9f002a6eed722fb4bf3fb3cd03e0f53f11919d3f331d9b5fabb1488cb6d3e",
+      "assessmentFingerprint": "2052d1e2d34b065632c6320969fba7dc80da5cfb125ddd0212753e9851486b3a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108076,7 +108076,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "8e121522c66bddc059dabb4d929457d4164ef814742770d04df3f6de5dda3099",
+      "assessmentFingerprint": "13e3465a65a6f300cf528e84a48d844ec348fb3541c94536a619c93d24df7e4b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108119,7 +108119,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "f1da857f019eab0dde7335d09b418b82e814fdab866fb4657fa45a9413a5aec3",
+      "assessmentFingerprint": "f19550aff85bc95a8409668427f598c682a2e92894d3e933dae3d9996f465123",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108162,7 +108162,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "c569bff19404a827b74e63d5efd36b204a80788e3b70c9a07326e81c47756cb7",
+      "assessmentFingerprint": "bd1a950f3fa163603d0070908c64f034f2a1234068aa98c26be25c1df6b60d95",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108229,7 +108229,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "a880617b094c5980fbc557f7dbcc6c63b51c06d37fa46b7bcc760d30909724e1",
+      "assessmentFingerprint": "9d04315d563951d5bba6520fc8a48b03b5cf4941e15834b074a73763e415ca5b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108272,7 +108272,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "46e0cab7b9f84cfeb881d43599de262e5f44d88bf507dab424d26ed4c0e1b8cf",
+      "assessmentFingerprint": "eff45b8acfb52eb9ce4669dbd9cc2d605b4bd8192317b48ad64cf8bf0bd01b36",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108315,7 +108315,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "d6fc14808a867464341bc515f0c28fa5a93ca8c2b6780ed35ade9ecb9a4e213d",
+      "assessmentFingerprint": "a9110bfdcde6916e859cfdbf0cb9eb353f9d2eba74a85a1036ed9ff5dabee7bc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108358,7 +108358,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "15b4529913c08791f66ea25523e6a9363fe0ba2529ed3edc9c08da8c51bfb233",
+      "assessmentFingerprint": "1f59f3424a5bd9c531cb187fbcd0ef26dfd8762d35827e2fb9bc7cb315c96817",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108401,7 +108401,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "f7040f595da437fb75d221aa20b91b84528ff2b7b811f6cbe304bab21f2c8400",
+      "assessmentFingerprint": "b064bce1f3f792647b172ab90b83e0ef24b11aebac29ab6ef2d8b2a679731d85",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -108444,7 +108444,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "bd340f798d178cb107537d9af7a61174d8cf4ce60783bf42c0c4d121b75b0328",
+      "assessmentFingerprint": "3e51cebefceacebc0ccf90fb380666a0b2d6a1042563ed624826ba13d615d1dd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112413,7 +112413,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "06dd69f7f74eef78f3729e6f3e724dad9831b03796afb54c72281adb2764cb03",
+      "assessmentFingerprint": "1ed74394c2dc3684fc5899e121991c6499a9efcdefe05c6b68dd8ac230faf2af",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112436,7 +112436,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "803ffa6b522ea991ab66753a17e56e7aba6eab31d242d7894d5895a5cb0e5315",
+      "assessmentFingerprint": "8a7e6298506a1da27978855b1d24c9ddb489d178858d2e6ce3675be7ffc97091",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112459,7 +112459,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "5e7f3164a2f9d513f25f3184208a21998e879ec9616e3b2bcc586ec236a3294b",
+      "assessmentFingerprint": "10bfdb86e4c78a361f196b6dc197a2dda6fc0cae1c245e6924b1102fdd9bc99a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112482,7 +112482,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "3510fdcfcddbd4e6e711956a4d828aebfbb81c526a28cc93cd11a11d073f7e44",
+      "assessmentFingerprint": "d34afef4af9edfc5402ee130ad5602b827cf77a9f734c568aa18d93b796a40d6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112505,7 +112505,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "c637d92f2e99c9f64b4264318883b4594b5f49601ff5f0f17a084b242469029a",
+      "assessmentFingerprint": "c8e3719fc3b3696dee2f2c4715478229cfd818e8b8b8465bcab33012dfadec29",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112528,7 +112528,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "fdc6149e446efcdb158fd18958db6dc1944fc63b6bfc82f27968a031a801bef4",
+      "assessmentFingerprint": "80438cad88a8e30591bb6e309c798607dfe64d3e37ce218278d15838fc076f58",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112551,7 +112551,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "1779a50cb35735384dc98609e43121c07e00c900e85a90f1514412dadde90d92",
+      "assessmentFingerprint": "4232759e442c7a86a3215dc9e41f9471f4fb83936b177203b32f669cf18e3249",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112574,7 +112574,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "59206a01195a1e305d340b2aeb6fcee51313fb0292dd9c3ed2e045326d12ca22",
+      "assessmentFingerprint": "65d7a1277bdb37f72a5f3a0da854590b74dae8ecda32109074f1b1f838cf8ffb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112597,7 +112597,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "733bb4b9fa183dfbddbd57fc4e863a4adb0b7d396b69ad83b813cb094650b1ef",
+      "assessmentFingerprint": "3251a17b7e9be81b255f469612d1175b1463723726e14bdbd7ab7bb9a1baed8e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112620,7 +112620,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "b01b47e28bcd6d824d06040215859d6f48d0cac726da833cdd17a5cc50d62703",
+      "assessmentFingerprint": "ad27a574c35efd96a3e829e540fb17abe8a1f205b3c0d2ee13e126c2d41aeaee",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112643,7 +112643,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "e9d1aee3684ddb61cb027da47c5d0518615f9230b9822715ca026c227935abcd",
+      "assessmentFingerprint": "df6e84481774a1a3c506856fb20f5a94724cc0a8a3ce18787b1155a199fc655b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112666,7 +112666,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "1c5c875881e6e730dae686c0060e6bacf1aff09becca69c22d615ae83a68fcf1",
+      "assessmentFingerprint": "6388795c7c5a67919285d2a794711f3dd9c1fadb22a14187d674f90fafc59024",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112689,7 +112689,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "adda9e432ed5ca129cad386f6752f71a169c642469fe83b2cb99a4baf983c648",
+      "assessmentFingerprint": "f1bbd4270d2cdb7402b749dbdf98c746deda2eef7545f0c7d10ff4a3323c31f5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112712,7 +112712,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "f145a7f6a09f0fbb9216e1693d837dd519816c97e5db67de9634ccaf8fb50ebb",
+      "assessmentFingerprint": "8abda0fb0a4acccee57f286701746bc33db843ad03ca13948116fe0044322166",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112735,7 +112735,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "a000cfe72ea49c5bbf272b58ea45d3f550f698627513ad69d86bf6a1ea5a96ae",
+      "assessmentFingerprint": "179479c763053592af10e57419f67598831979c58332ccd93afc99594e017f10",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112758,7 +112758,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "dc74bee00dea5daad8a9187ff0b2394a3415771c3c8d24824ebbf97826808f4a",
+      "assessmentFingerprint": "0284bfd737872997954e027e0e7c3cabd05ff62385ff1a5ffdaf765fb005001f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112781,7 +112781,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "e4f4548363788d57cedf5ae8be34df85157d7d8ad9aac4caff171e8bcdb78a30",
+      "assessmentFingerprint": "d40d7359980361d0425bcd0b8662e03847f92fba758650a7840aad40d8f66d40",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112804,7 +112804,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "49f7edb2609dc4128aeec1ee03f79a900b0517e969609a694fd47e85bf7cade2",
+      "assessmentFingerprint": "1209e897ef2c72d07eb2df1d9e0b8170ab09aa2a00b4d242f901eaa0b96ebcd2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112827,7 +112827,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "fa8adf74b8e2bb6de49d17170beb728269a37ae7cb73c6adcc2d4aa77583c682",
+      "assessmentFingerprint": "a90fae88bc587287862fc3b8bdb217cfc3c19e79b159e9380e1796ed734abcf7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112850,7 +112850,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "5612887bed6735209ae1c8fb18d96861dfc5a1768c575a0072bcb5bfed410113",
+      "assessmentFingerprint": "3c14e4463ffb119cf95d153f54588c2aaea81c6e97e33d94d175c0f039e82c1f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112873,7 +112873,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "3780ae90c300d6ad43342c4eed34342c3534b94e9e2bdfae8bcd30eeaf4c32d3",
+      "assessmentFingerprint": "e5ce17c93bf214bee2c04256c3cc56feb29ce0ff38432f2ee81a340614f14369",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112896,7 +112896,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "955d125369f77153861bbe4e743c8e937bfe9e3b3d58aeeb166c5573d5c76e47",
+      "assessmentFingerprint": "04d0ce4940700b781caee62083080cbad8e68d57d297fa80ba329c0e17f18e11",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112919,7 +112919,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "702b64b50564a5c51be30389511718b42ff3700c30f03f7b8ac20b33e3e88b60",
+      "assessmentFingerprint": "97de6e811fea199bdeded54e9b8e474ff749b6c9cfd744c02e1cd4fb1412de47",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112942,7 +112942,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "2c7a14bc8e0245c5c6d5fad36ca18776d728ed53c67e262a847db85dbddd6187",
+      "assessmentFingerprint": "9198daf7e7751b7bd42e2da170f3e6d55dd192be6f6464f1bb134f021e469595",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112965,7 +112965,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "97cb642c9c38744ee78793e8cebe86ef66ea8e0f96f1f7c4283e0e2872ed0fd0",
+      "assessmentFingerprint": "978cfd7b8c1698b23bdc95a8470ef183968998f237de43c2f3d3fb06e31976ab",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -112988,7 +112988,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "17b20e1c3c58b2602aa34c9e485d85e821e009fe00d5000790bd8d260bffdfc7",
+      "assessmentFingerprint": "8b9067ddb3864ff8c1bffb6db13c45a9bfe45a4e3e12f2caf87da647e0974182",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113011,7 +113011,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "752bac2bd4d9a62d28f76b3f698fd661bb5f6b891f5291259b3783f649247ddf",
+      "assessmentFingerprint": "3382f27565a7eea79363965687a00a656fdcf1d3c99492392f3e39c4cfef0e52",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113034,7 +113034,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "ba4161aece3b460f7a937f29013bd39a0ecae82327efce2cd5a283d487731f01",
+      "assessmentFingerprint": "f2536f18d17eb30f86caace74d052df599ec533f01b1ff8765013193795a3867",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113057,7 +113057,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "69fb7ce390d5f4a0c045174c2b01ac63d2394fec83f3b465469dfc85b1b56e05",
+      "assessmentFingerprint": "1bdb294a0e5320f685b345f973fd78892b7c3512898be069d07a438c3ca4b322",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113080,7 +113080,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "72bbc13e6e92a7022ed3bbaae191011daabd6d163427295a9f37060e60a06360",
+      "assessmentFingerprint": "53b57ad2abfe96e0eedad6340c7b4e9baa34266d62b6972608f23b55d4f98e4a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113103,7 +113103,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "9354850bcbd638afa94b026b927f88a203dc4768e3427de57a7801826e830640",
+      "assessmentFingerprint": "9fd46abea6a93b006e5e31f393fcd0b941e28ec115d5bd35a94bf35db33029e4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113126,7 +113126,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "fac4462bd9d76062fd2f72433f835df20f0efe43680d0a84ef61eeda9a710d4b",
+      "assessmentFingerprint": "5b030df705e891c414510e954142f2195601402f05435203f769b0a2c942b56f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113149,7 +113149,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "60be8a0664b982003a33c02b82e29812eb7a9d1f7d0654b4bd3bdb927d500e38",
+      "assessmentFingerprint": "167ee728e94fcd4b9136f1991f9653292ccab36a36bdeaf2ef4e0a4492701f36",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113172,7 +113172,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "7d3f2b0760813317e52dc3a992cea709e304aeedac0da099596652eda48bd834",
+      "assessmentFingerprint": "9e68669d5e4d0f675986b95815b615bfd49d265d8bd2632e43caa7156e7b4bbc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113195,7 +113195,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "19737ff0f6b7487fdcf5b41e470b468564d0feee790a7c8509ebf53278d80dfb",
+      "assessmentFingerprint": "42784b77c7e501720505766c80e86216fffbb281a0fc32baf5bcd155ac526f52",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113218,7 +113218,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "0ee44033a69fe33f14a40be763b1a9494c2bb336aabc0701aac3fd18d33b4830",
+      "assessmentFingerprint": "9ab79e3ca3318a7f0ff03296bdf03df7ebd7664ede85b88dc277003ad4b54c24",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113241,7 +113241,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "d65bd07d767e3dfbe37402dfc6cebcb2140f6f0a75a1cbe76c59ae395c628000",
+      "assessmentFingerprint": "f32a29e56e07bb59f8d9c3c7f0673085f40869f847b76d96cb5889b3e6ceb691",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113264,7 +113264,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "ed4ac255aa3d0866815b9ec86c5bf725dc95576746ca3a2c9f5af7107ba04b8f",
+      "assessmentFingerprint": "d67c9faf293b9ddd57b560798c403bce69933511a3d2cd230ba10a0cedf0ccbe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113287,7 +113287,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "58cb9677e086c18243aafa49a1c2b826df034d4fd781d6448a130d250b8b7101",
+      "assessmentFingerprint": "fdd96a99bc0173acbd8b732e6bfa3c697cfd6ec5a6f483bf82daf43134cdd256",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113310,7 +113310,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "5d5e2a28633f3b08138505a5fcd899bf5deb5da5b5c0ba7cde4a7594a63f36f2",
+      "assessmentFingerprint": "1cef1aa4fd507469edb5b3f73b2a79762d386d75d3fa2dc53ff610ccbb31410d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113333,7 +113333,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "321c2b1ea93a664ab5a7da8fcd49349f9a55e0b05d96524986f78e280d43c4ae",
+      "assessmentFingerprint": "25744ff4bb0229f4be3d35a7a3d66560b9b95be88c58dffe2e9cc5e318a5a025",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113356,7 +113356,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "43f71bbd8d4c371bb4dca429a37e6d84ce6b6bf3768c17c79b8369ef0eac69a7",
+      "assessmentFingerprint": "45733cef0dfdffc053dff2168402ec1c4854ca3056fddc78ca420483cdc9ca7c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113379,7 +113379,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "64888019989b3f791550a5d522438b95380fe3059f53f11b67abc46d4b950d1f",
+      "assessmentFingerprint": "58c2ca8b032c6010dac6a00bfbded1c6cb6dda7d85046a4cfb04fecd4efd6e85",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113402,7 +113402,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "45069aa564805e7107925060d6f3e718839fadba345e696ad6b835260678bfc4",
+      "assessmentFingerprint": "146258727e68e4b6093f62da111d751e55f05e2bc731a8fb063ace9c35dd10fa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113425,7 +113425,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "9e2c141e9372e7b560bb5bc720799b65ac97acb94072ec72c1bc0991fc6b7e79",
+      "assessmentFingerprint": "f15a9f48bb809253be238b6fca4cbbd366fec5e222ff4c17aba6fc14d8b9defb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113448,7 +113448,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "660585e954fcd2192fda18dbe34c6daaeb9d169d3a00fe914a673e7bb4a7d4cd",
+      "assessmentFingerprint": "bb51f693fa39c23ef582df72f8f2692cf28b9449367e339efc20633f4051bc7b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113471,7 +113471,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "f8355c69c70c70ebaef49de5ee235fe5644070c878d40fd38323037baa3f3ee9",
+      "assessmentFingerprint": "f4e08bf79bcf0f1f825f09b65f80c56e4ebd442c0ee6d5d8cbc4c643e9f1216a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113494,7 +113494,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "797eba53dfbe2b76088af32441defffa840e725836a194da780307753e95e8d1",
+      "assessmentFingerprint": "44430b39f19d522f2a3e1416d5828fd4945af7fbdba27c73fb2aacbcfb912b07",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113517,7 +113517,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "a65082320118a3eda40ff24961bceb88bc8b4e6d5ee167d6c1279fbf3922dcd7",
+      "assessmentFingerprint": "8f39c9ba37ededad78c79e176a810569ec43432d07b8909ac07c83ba3102c242",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113540,7 +113540,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "f58211a34bf1c12dbf515bd6e8c97410b77ea51ead73c3d18ccc15fc4749cf18",
+      "assessmentFingerprint": "4b3280e79f7542a4244dee58e82d204d1c394fa96b65e395cd2ee0fc0fb936f2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113563,7 +113563,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "172c8e279a6c99b130ce203e1e00f2a641b546d1092752cc7f5984822190a1fd",
+      "assessmentFingerprint": "6328c08f29941641586c39d0e902d29ae2de63e7c695f05fcc173c59ea4a2930",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113586,7 +113586,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "e879f008c1fdbf6940ee9ad2127df3fa6e1119d00b9ee2ae6cd55ee5fa9488ce",
+      "assessmentFingerprint": "e3ea96260fc6d43849bd9d02c9ebdd738cf18538cef535146e32b5cd63edf1f4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113609,7 +113609,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "US",
-      "assessmentFingerprint": "8f279da3619debecf69181b0d4d709d552d805a73bec8ff6b361aee35324dd40",
+      "assessmentFingerprint": "84ec90e54b0e218b492d6f8ed926fb1cf13c217a5c26309f5028905d9f275068",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113632,13 +113632,13 @@
         },
         {
           "kind": "authority",
-          "reference": "42 U.S.C. 1395i-2",
-          "description": "Active rule drive.fact-register.part-a-late-enrollment-increase.us at US, effective 2026-10-25; https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partA-sec1395i-2.htm"
+          "reference": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "description": "Active rule drive.fact-register.part-a-inpatient-hospital-deductible-2026.us at US, effective 2027-01-01; https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"
         },
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: medicare-eligibility-and-enrollment/US",
-          "description": "direct evidence for medicare-eligibility-and-enrollment/US: 16 active cited source(s)."
+          "description": "direct evidence for medicare-eligibility-and-enrollment/US: 24 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -113647,7 +113647,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "4dccb9b245540e04e6bf258cb8a82de8faa1482dd32e044c83f7541f1f777534",
+      "assessmentFingerprint": "cfe4f5c8acadffb35a8ad958b5de92dfe7cfe53f01080b305874255ae3e09dd8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113670,7 +113670,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "b5d16def2a62028b0c80a6f504f8fbb861e7c8fe1155b3a5a679d8600614578a",
+      "assessmentFingerprint": "1f050625e6eb957779cb7df022d03319d2bb6082289ad57d64c62bcbe02cfcf6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113693,7 +113693,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "73f74fcfc38da211730a1c5a7ffd2e20f61740b5b7401cf15e1335a1638634ee",
+      "assessmentFingerprint": "60032d405d7c6b6a47bed67f24012316e97b8a34efaa7e73a604c269359c97cb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113716,7 +113716,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "78e7f0f2c74e25d4f281f22fb2ea7868e131e88287ce17e44fd9990efdce6b59",
+      "assessmentFingerprint": "e3d2d43a2f7d6db3e296a3ef40afd4d772a2e8c8f7a728919ec83aab27532e1a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113739,7 +113739,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "a8265de5654d6dceadba32b17e3e7f58c6d4eba08247f72e62e8081c12b44ccc",
+      "assessmentFingerprint": "134ca27d149d228858f323179efa499956ae76678825b5e607ab6d04de803578",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113762,13 +113762,13 @@
         },
         {
           "kind": "authority",
-          "reference": "42 U.S.C. 1395i-2",
-          "description": "Active rule drive.fact-register.part-a-late-enrollment-increase.us at US, effective 2026-10-25; https://www.govinfo.gov/content/pkg/USCODE-2023-title42/html/USCODE-2023-title42-chap7-subchapXVIII-partA-sec1395i-2.htm"
+          "reference": "CMS, 2027 Medicare Parts A & B Premiums and Deductibles (November 17, 2026)",
+          "description": "Active rule drive.fact-register.part-a-inpatient-hospital-deductible-2026.us at US, effective 2027-01-01; https://www.cms.gov/newsroom/fact-sheets/2027-medicare-parts-b-premiums-deductibles"
         },
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: medicare-eligibility-and-enrollment/US",
-          "description": "inherited evidence for medicare-eligibility-and-enrollment/US: 16 active cited source(s)."
+          "description": "inherited evidence for medicare-eligibility-and-enrollment/US: 24 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -113777,7 +113777,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "174e945d79341bba2e14ea9d1b0ea72629db6ac3817f2193fd40a8898ec266e1",
+      "assessmentFingerprint": "2435721ca00b93b8b5d8d3a6c13e210c2682fcfafef7628c91029882bff6e00c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113800,7 +113800,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "1e857348d17883037f7931cd5fad4b7707a34903d81ed4c008c63e29377b9747",
+      "assessmentFingerprint": "a0c4b1998182d90443783206853b5ec68f8093a571e54fec5fe7381562fc1ebe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113823,7 +113823,7 @@
     {
       "program": "medicare-eligibility-and-enrollment",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "b25d952cfecdbe7fc1129ea5e1a89668cfa0ad26bd659f7fa61185fea7016eed",
+      "assessmentFingerprint": "c3aaf61458d98ab5867f5b04ec19e7690fa84e290ced91b063ad72a555b6fa7f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113846,7 +113846,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "86c0ceedee7f658ad52fb2cdb95df3235708663491529bee21b22ec34b55956e",
+      "assessmentFingerprint": "55f2296ab50d1d559f3ce39624d414a97028d5de814abd02941886cb83eb8f35",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113879,7 +113879,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "8007875751dadd2832f9ff66157226ec167f49fb728b7ee48332ef11ae5e985c",
+      "assessmentFingerprint": "0c616b319223fe523274965aafec60c2738b9fb6e45193a683355c9ec19c533d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113912,7 +113912,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "8598eb4440bc0668a7de97f237474d5ce9eea601a35da1c66182d8743bb633bb",
+      "assessmentFingerprint": "8e865ace83edaa672e681e6736f156d011a9fbcde84a5c3a0cbe1d66f8f83282",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113945,7 +113945,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "904ff79bfbf7fc75cefed4da1d1013a685e2864fa348091f7a191600db99cf0a",
+      "assessmentFingerprint": "7f89f8a7bc8135d0ff83822ae649100388e8c482ad6627a47f36b755f5b0e75d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -113968,7 +113968,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "2e429eb951186d0bdd8bb7c34d556f971fe951568f886a5dc1282b8f39db49ae",
+      "assessmentFingerprint": "1ad044da8fc3e9b6658d67852234ad5187f812f98246f3401fa4d16cb68790eb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114001,7 +114001,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "59ae18fca8c499c8a4c09597ccb994351c43f8f49aa3a6a87468d9273b49754d",
+      "assessmentFingerprint": "a1d487da95d5297301c2f354e5db36d3acc7be07bc451c2eae5e2c8726b0ee64",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114034,7 +114034,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "a6e32688cb84748a78a8515e4f524914065ba08e194d76557ba929e1ea440702",
+      "assessmentFingerprint": "b5001d28766430ac15d0f822761b0173934ed0c42b79375aad557c25e8077a38",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114067,7 +114067,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "ca0806b5607fb13341b9bc1500b8a10398289f03b84b32a268be1f92cbba6c00",
+      "assessmentFingerprint": "4ebf5867cba960561c1a4672d237807683c3d7a6c19a16fede027906529c1631",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114100,7 +114100,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "7c62fd191d0bdd70cc40d0dfb412c93ba1cbbb2d1341380406c10aa8df5ebf12",
+      "assessmentFingerprint": "c86d4da53ba276b9629145dfd719202f3e1131d38e395b72d1d7ac43387b2ab8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114133,7 +114133,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "5e6491b48448244b31b74b84e1fcdc6b1f71cba71058f5440785eb10df581698",
+      "assessmentFingerprint": "7eaf2e7c79cdec425dd221b5d102b3a664ff09dc64644e8a4c8e181762078f43",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114166,7 +114166,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "742866bc93e17ebcdf94abacbcf2e760118f49b8b41dec84b2a58d6cd3e24ca0",
+      "assessmentFingerprint": "eea3ac9f9739fad1407da00aaa3ea7e8f1a0fa627c2ffa4f3a39346371b9f4d6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114199,7 +114199,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "a0518fb75cd5c4abd9e5e9a636e7da784d5a97511f0ffabbd9c9019694a4cd4f",
+      "assessmentFingerprint": "081c4202658b1a2259f21b9ef49f4a099168f982e9155939c2a2812f4efac02f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114232,7 +114232,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "ca8eb7a0018d11f3fb260a4268b00601d275043803fb0a3a5826f23d0b3d6a4c",
+      "assessmentFingerprint": "771344c9839e79f773947b40bca4b6926b4587f2f62d3ee7a52119b1937790bc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114265,7 +114265,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "efe3fb78899a1f089d5e4788b205f31fcf729794ff24210787136eddec82421a",
+      "assessmentFingerprint": "60c7e82519ee236140b18efd275f45183c5c39b64d3547cb454fa9a6eaa47451",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114298,7 +114298,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "b2a01f942eb2c604fa86a8d2ab4fa9aa6cfbc59518f098c65e1adeb02da960d7",
+      "assessmentFingerprint": "d90f8ffb2aed407d3d4be68df88f3af7d9094ea414b67a00210e9c5e9ae83f58",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114321,7 +114321,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "dbbd107a140fb7fdccf077fa171ca63d2f0fe0d1e5f6cda834c7eb4431884109",
+      "assessmentFingerprint": "d7e1b29efd3169d255f4321e07efbe0777c51e5a39fcda310ca9685686b957a1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114354,7 +114354,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "369b3e2df48ce9321d2405ab5baf9e38de4f038f6f2febd0214ad05baad73624",
+      "assessmentFingerprint": "4112bf012f2097ca3733a62ca069c87bb6b69aa2782459145cde1e112da886d3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114387,7 +114387,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "8886d50d6db67aea16882bcb165ad14b409f7caf66e8c85db0cdc691f1242ab8",
+      "assessmentFingerprint": "1a2d88872709f47288b142916c367f7b6835af95605a300178aca51780b0cc1c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114420,7 +114420,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "2e1613f8ad1669b3892296b008c0961fc8a5ee0f9fc7af3deecde09f931228af",
+      "assessmentFingerprint": "895dbb211415feb79a3db3ba2901fb8c1d05f3ebd32bb9588d79b2e03f85bf2e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114453,7 +114453,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "4060130c81e80d44b88e2f7bcad04b8765eb390c5c0066c7fe7b892f474f4fbb",
+      "assessmentFingerprint": "7fb8617d0fda6b8ea2ca5e4541a44b11f30581be3661ba28a85229eff64c76a6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114486,7 +114486,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "97e60949ece62dcd4fc421445c6e49361e4b227662dc381f7fc97d5cb45122fa",
+      "assessmentFingerprint": "be9d28c963c773594c7cbf720d382fe6f4c1ca6c69c536bff925c16d2cbabc22",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114519,7 +114519,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "19babbe1c343f5308ebf17a4742525f84910e74f442c5ce877c03af79733c0a6",
+      "assessmentFingerprint": "d80e2476c5ca34af8bfb46d3ae1bd755373e1a786feda1bfb9db96fb2aa9d1ca",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114552,7 +114552,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "d3b505fcf5cedc21085d2d9cd519a832de865c59bbc983f86a93c9e71d28b528",
+      "assessmentFingerprint": "286aed8afba7d509a7d87268a7eb9a0d111714375ceb3138d7b1bd96224817d2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114585,7 +114585,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "80fc09bc92c2bfef69b6e8ddd338ac266f4962ed42af48affd5cf25cb9aa1ce4",
+      "assessmentFingerprint": "04af59be9a10eb46b8608f2d6e271155ec53d3d65a681e7ac5b731a4e0144220",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114618,7 +114618,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "e3035a37ac519f8738ed0cacec8635790b3813da2661554fb8ea90ef0eff0696",
+      "assessmentFingerprint": "2b0183b5759886d19c6eff9d23fabc73d64ed97cd96baa65f23712393f446211",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114651,7 +114651,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "3177d050f425f7abefd9cc7c50b779242ef7fe227f23828f9db1e59a1aa73fe9",
+      "assessmentFingerprint": "1bee981540c59f04d8ec15f958bdb22f6ab2ea3283f0f842ea298af0038c1a64",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114684,7 +114684,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "d5f3295b3f0f1bf5fbad3a2754ab40ab7eb926686e29230de86a1fd21e085a41",
+      "assessmentFingerprint": "333cceb6336a1250d21ce99c434041cf4d056dfbf52f16e13673a3f5b4922610",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114717,7 +114717,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "e34fec8bbf7be1bfc9b089617b7055922a7c1bbe5b717d44baa0efb59acceb50",
+      "assessmentFingerprint": "b7eb48dde2bbdea11dd5f979c56c8f7e1ee4d787627c636a97854872186ff86e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114750,7 +114750,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "7a82b6a716cf9438ea77b1759897cd4985c8448e6c1292b35591c2f0d543a28c",
+      "assessmentFingerprint": "0438cad071b099dd023f34124337f460c6aeafd289c9a2d0f785ad1ac05445c6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114783,7 +114783,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "c2b1aceafbface23e66aff4f6463293a6fc4cdf21baa31466ddf46722e1ac630",
+      "assessmentFingerprint": "1229db02789f890d6e4fa6e3bd84d284443ae449e88433e3e2637b1949bd399f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114806,7 +114806,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "1583385d06e0c479a356e5fc4d298727f13e05df37091a18fcdb661c10c5ca3c",
+      "assessmentFingerprint": "d3d9a48b12092d4652fb8c1cbb37b0d2ccc4e6d1a8e674f35327f7b150b97fe8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114839,7 +114839,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "609cf2ff9094be1297e35ee12df23bb5e56a28063e5b8fd33d7c4f7d6a484ce9",
+      "assessmentFingerprint": "d3a1471fbf38ab4b1ad8c4ca20dc0022249c9d009931604e6227d2957eca6358",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114872,7 +114872,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "f57571e2f071b1a06aa5ab8760dbde7ad5a07f6411cf3eb9f75b7dc264d41227",
+      "assessmentFingerprint": "f312f8c32139f1d6d25f2dd15cd3c440331e98a3cf66366494686c08699fa409",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114905,7 +114905,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "e05e34982fddea1fd85d57969d5ade5007ab3e8521386306896c504bc95684e3",
+      "assessmentFingerprint": "2bfa5829107a9677c7bd1672ac9a3e0a647043a8dfab41de3fc8afa37b2e6ce2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114938,7 +114938,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "ae0b07091f0a7681f64c0b16aaae08add31e4b75c720180d5f36570fdb92d8e1",
+      "assessmentFingerprint": "c555cb18fedc78f4c62cd6177fee1ca83656d8b396be1194b37a7ccbc5b49930",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -114971,7 +114971,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "c1d23aa35388de806c4bac5a65a2c76b18166ad7637286e2501886fd0e34723e",
+      "assessmentFingerprint": "266fba3c951c811d952c825777eb9bfa7d33d85b59dc31c502a0a901b67cf912",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115004,7 +115004,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "cf7b2e9015028dd836d09c921038fb2acac03716e77c45e061e42c00b87b21b9",
+      "assessmentFingerprint": "b9344458b5810187894c09367a8e1177b5425d5819ac2f3434c0708b3707636a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115037,7 +115037,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "2490e65bae5152394a89a6a8a2bbd65a0baf3d5068cf63aa69271964416859ef",
+      "assessmentFingerprint": "6293d66bf785798116014702c853842320f439026edd30afb3078fc59899ffd8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115070,7 +115070,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "ddaaca10f9b9c00f2f6afebe5b0b6a9e3c1e218b57693d7d0158e9d13050d601",
+      "assessmentFingerprint": "504922d090268bd5abe40655016f87a81eefc9da6c7b419d221c780864d2e58a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115103,7 +115103,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "13ad205ba740a74c5f3d01b6e60f0d2defded81db719b5b7752e424aef801374",
+      "assessmentFingerprint": "ff40788630dc3d7960e29001ad931045cbf9a596f8794e3ee3f87dde910392d7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115136,7 +115136,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "19c552a1ac2361373c428986eb49ba1cb76dc73e00c8d59290f39319adbf109b",
+      "assessmentFingerprint": "1e654b0a2a708db5c13a2bdba358d81238d71c7480fe98737b1c7d0d2ac9b1ca",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115169,7 +115169,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "cc4566ddf1befe2d959c53ea8d80f0e0692e9225c9c9d9408fb005ea6bf607e5",
+      "assessmentFingerprint": "85dc05218d2b52346569187357c52cace4ee2ee6ccdaaac1b39d54c56e9eb86b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115202,7 +115202,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "f79602faed21d17287869fd1b2b4fae363e800738bc9dc68219cc4f7bbde5fd5",
+      "assessmentFingerprint": "29236914fa8a46173bbb14c46b5097261ce6fbae53006c06c82bd0136b739f10",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115235,7 +115235,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "d9147426db2e2ff53a8d0d8348a9c47fa42d0b89d6ef2844a967d9d0d99b63a1",
+      "assessmentFingerprint": "25f51f291b812efc3db65569b57cabd541f3714024aa7ab96f171e39111458a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115268,7 +115268,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "2778d4e0f75810878b8044d5b07f4c4fd08fbdb182359dd77d3362eacf918c4b",
+      "assessmentFingerprint": "52c6d346b16ad8d7cf6a764cad4fde04e6c7c5ba7dc91293053bed729843c406",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115301,7 +115301,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "be512dd885c450748b241784fe4c607241ec0feee23be11235414722125f6df6",
+      "assessmentFingerprint": "4228b23d4f9b6b6b85edf62c44bf318b54f19b9ba033d571e565d0dd3db66f42",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115334,7 +115334,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "9f5c4eb18eeb777b14287a2b3b1d7d3bccb2992a46d7b3cffb64fcd0081f0bc6",
+      "assessmentFingerprint": "21af4d5b9d9872c2bbb5b9917e026303ea80e1784f324634a04d6545120acf2f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115357,7 +115357,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "2efae30b00c7d966eca741049350be96cff3113061d6f835f8c5ac3c03d523d1",
+      "assessmentFingerprint": "1c76b5fa55f01382c43ecd19e2857c60e49a435a02c377c9feac164629483559",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115390,7 +115390,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "2633eb5eb8552e88ef7957814c3ba4bd838183b8183126561541deb893f49bcc",
+      "assessmentFingerprint": "8a08d1378df2323c8c07ace6571f36c31f7d8290a8cf59b591df36174d729738",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115423,7 +115423,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "37ddfb5ce424d9e6ed4917b4ead4fd69e762497fe573dc7a47e613d32a7a7681",
+      "assessmentFingerprint": "48082a064247e888f5b96ca2c316c25a3580d78f3257cee12acf32571b079080",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115456,7 +115456,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "44792510c2a934c70b9778a339f5067df68253401e9f659f9367650e9ef15ab9",
+      "assessmentFingerprint": "bad1347618f7b8ddd239927fb4de69fe8db7fc25e0cb9bc6e0c1f1f2be01ad72",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115489,7 +115489,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "69c713e11245a98db32e516ff635bcb7be668c2736d45c20599924716270e5cd",
+      "assessmentFingerprint": "e08c07b9e5f53d8e258bb10fcf63f5ca271a89d8ea5b416c1c6d7cf565ecae30",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115522,7 +115522,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "US",
-      "assessmentFingerprint": "a1aecbe78574984ea16efa3aba2dcc25d5e1688add70a6a0c8a96743131bb9b8",
+      "assessmentFingerprint": "31449142de52c261a09c012a55249a7a6b663be4346302b73eeaed1910c3eefe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115556,7 +115556,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: medicare-savings-programs/US",
-          "description": "direct evidence for medicare-savings-programs/US: 105 active cited source(s)."
+          "description": "direct evidence for medicare-savings-programs/US: 106 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -115565,7 +115565,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "e14fdf8a95e169dba9808dd12a88946ca70f517b8c552663c10b75fbef9fe5ea",
+      "assessmentFingerprint": "92e4e6375644e5376bb8de0a7b5b13391dc513039b4639cdc37ce4fd09c94d3f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115598,7 +115598,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "8d8284b86e84a806a7760dc64b681768b7e28b34ac8b2825e14537dafddb3bdb",
+      "assessmentFingerprint": "8da0c13389bed1f8bf46c5d2739a294684c29c060f76dc9fa8e1428230d4b04f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115631,7 +115631,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "ee45d9e558e92591812b248069d45c2bccaf9d8955b9c0598bddd8b624b89c86",
+      "assessmentFingerprint": "c3c73b055a7f25a0e0659b79e19ec44be2a1b39f31468e36f42609e5992b7d12",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115654,7 +115654,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "25407af9b97c13db9111539093c874f6a21acdc83d86ed99d2bfb6203d725888",
+      "assessmentFingerprint": "9d25cae7ca115505b7ca9b262477f0a42cf33fa5cb7938ac1e88a62ac89d87a2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115687,7 +115687,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "a39356960a155afd8f8b5c0cca73df91e63289c8d0068e76e19bc4e99b88925d",
+      "assessmentFingerprint": "7313d6d7484b0bb0ec49189cf6606ca911422d6aca85e984333e4aeb677050a5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115710,7 +115710,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "ded1d439565a32ea7ec93942073e4c2fbe2cba31d47424ba27641e13c6462553",
+      "assessmentFingerprint": "b9ea12771da131b694783f75085a3a02f2fc540faeacfc99b49c9ce355391aa1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115743,7 +115743,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "98621b08635c6e208d58ece1b1a2280ae03fd590b018a5e1466bec8bbab36d9d",
+      "assessmentFingerprint": "c1ecfa0e8f15a454e5832241e1ccaa7fc531d3c023c3e89a6153329052a5224b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -115776,7 +115776,7 @@
     {
       "program": "medicare-savings-programs",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "1424ebf1048c6b641aa96c57128453a526038113294b105dd1006a072e42707f",
+      "assessmentFingerprint": "88be2e012d915c65413194e6c567a4aaf168a8e93c93d1653014f876b7a007a3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121793,7 +121793,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "241630f4996d81eb62251ba1aa41df3b87a74769c40a0227471d69c120097a94",
+      "assessmentFingerprint": "43ccea09789b779474c5e3c9859cc8f5c1215a7f228fb9d5783096978e3d4106",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121816,7 +121816,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "b09d6c700db543f2f4fc483bb62e6b94e858ec048f3cf01fae81dc43cfa85e63",
+      "assessmentFingerprint": "faf87c8dc9b369ea567aed652df1c6f55a88ba8bea776944dfe4708da786670f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121839,7 +121839,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "242090a12ae40ab806d7caac4d9826b4c6ae3f63e015ce7a5e469a6c4561b7b4",
+      "assessmentFingerprint": "922b1b00dc9dfbbf4e997491fba4b056ee019f88ada51b0eafeb02581e44d4a4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121862,7 +121862,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "d9b3481de8a50dc51b04aa28a1751f4e8cd341a81ce24b6f1a89c39dfd75129a",
+      "assessmentFingerprint": "2679d4f56c6f8f36acab9274369c0aa02dc5c6e5fc0af7a9cf24d774f15fcb55",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121895,7 +121895,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "03a2a4ffbe6ae86c95d4d6ad003393d9cbf17e4545d00dda9ad5c5c64eaf8c27",
+      "assessmentFingerprint": "6a81cadc9d0c5dc9c6546f522bcf668509f37d2822243b1c5180989c875dc977",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121918,7 +121918,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "8c27ac31fc1bd06a674b48a23050c4d37a309cd5c81b57f163e3ffb442065285",
+      "assessmentFingerprint": "19ffcc62090ee42fe6b982e2c93ea7e0a1a1ce0d296756174a5e305b30f18399",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121941,7 +121941,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "2c2b5efb6746ab267711ace04177672de65f8b922452ebf509be3f6cb2126a72",
+      "assessmentFingerprint": "12a28fa20984cd9a45a748e0340c715ae273643d7cbfa5c5b93dc1f656c82b3a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121964,7 +121964,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "13c6ba257a4a58636fc86fc7cbe7410a86a94d9c99525490a816fb6185f552b8",
+      "assessmentFingerprint": "cc8471db47db8f73ba30efea1520027de057f25956187b4a47db747bc9ea5b0d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -121987,7 +121987,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "ac4a604ce02c988a05fe3535ecefc51cb16b245f0e64a5d972d9d7f64498b2be",
+      "assessmentFingerprint": "b98f994b00e0a16a8e6bf2273ef27e95229d5de283c5e82a66c99bc1236f7dc5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122010,7 +122010,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "6ff17997f15e8eda4bdace5742f613d75f376a692462d99c638534dc989d6fe2",
+      "assessmentFingerprint": "1b382177aa85f8e56e27fd97d0ab0912bfc370afad158c88322f0697c99c5cb5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122033,7 +122033,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "d9402642db777ba8dec45f25d643b5173ab67237e77cf74936afb1f75ba09023",
+      "assessmentFingerprint": "72e84d6babe3eb947207786449e04649f3a147af96d657d9715e2540268de2b5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122056,7 +122056,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "8a2952c18babdc3efba6beebdc4f3689d6cc7bfda2e79e7566b713929848169d",
+      "assessmentFingerprint": "a13822d5686864d4dca08c2380b54ff2818d79e0cde3be686dcf07c9ea18dc00",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122079,7 +122079,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "4f0632295484682ef674e362d909eb491bdf7ea7ec34799b231b4eb4ad507a1e",
+      "assessmentFingerprint": "e0755e003cbe29dd4ec14234ae92abcdde0393a58adb330dc17405e023f45b1a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122102,7 +122102,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "c3ef595b1878905eaa924b183cbca2756752f3d0bc3800fe5065cdaf68742f5b",
+      "assessmentFingerprint": "e962b7fb3e4dab8f8cdb33efb816c4247db09b2a552a4af4e7412286aadc80f1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122125,7 +122125,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "8173fcca3372156c528dab85db7d763b74bf967eb63f63d7179882b1f99e8028",
+      "assessmentFingerprint": "63af2eda4dc22548e03ec846a32d4d0a64091e894526aec535443137d5539ace",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122158,7 +122158,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "0d6b04cd13f7919b213e724bb06f0abbbe48669edd7af5a151bb7354621abf37",
+      "assessmentFingerprint": "7ef5061eb25465fb15601c72d53e2f795c9041e91a02a150dc6178bcf797ccfe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122181,7 +122181,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "d77b3f1fffb318491fa3b7439427ebea7c3d835d8ee4a59b1d185b1937b6f3c0",
+      "assessmentFingerprint": "6c7be598957a4cb65ee212bdc2ecd82eee3feeba4fa8e5479d0d1a7312c862a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122204,7 +122204,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "a2f52f1bbc23f98a54fac1b1849641575a865dceb5dbaec9d05bf69db17057ac",
+      "assessmentFingerprint": "d9642938614e2435f57901ce60d1144879c79c71d86151bcc8e0977ba65e43bc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122227,7 +122227,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "73e9d8d38b2753a06e1038ed3d5e18011557997284ee3b332c4026ba7fc34a00",
+      "assessmentFingerprint": "c970c7809a264a61686947973297428d0bbc88b4f5a2c372e28bc7d2c41d2a56",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122250,7 +122250,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "b7b3a57f4df1c74a7452e2ca37db72e73131b6b4aa5922ad7c6402d74537df23",
+      "assessmentFingerprint": "8ea6f64a8d72dff2f7e6ea389975f70192ca36c050eb3f3a4d2b745b6ce43ec0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122273,7 +122273,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "02c2691cafc01de7f7fbfb2057cc11b9fd5e47db0d6b524db4e04aff11dae70c",
+      "assessmentFingerprint": "4441310808fe5e4965133791c75fcd7f6843f1e8b850f6d6537c6ff9f196ae01",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122296,7 +122296,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "75c4eded721731fbacd854223b804773e79d1880eff0edd1d40e7ce1bd20fe97",
+      "assessmentFingerprint": "b20885b21e09242ebca2f476d50587cb106bbaefb3f8ea255709c36b513b6d87",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122319,7 +122319,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "6a91a6d33a6bef0d0a0450383b7ebe75f6960a07d9cad0519d72d958fecb70ae",
+      "assessmentFingerprint": "029d05f037d4a25dd66be93ea56df6c0aac508a5c74c3cf4ba39fbc118346009",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122342,7 +122342,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "7727a3283078d3b53f9b9907189e5a1fd38a20e76c7655b760c19740311efbea",
+      "assessmentFingerprint": "ce3fcdfd33be41ea8af599fff5c42856531bacb2c86e0a2dee620e8ddd4aba4c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122365,7 +122365,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "ff46d0a493673e92eea53bc4c3b19151f4741c4e5deb6ab1e517700ec073fbaf",
+      "assessmentFingerprint": "35872032ddb6a486324135f0479d9d4649c1bfaecfa75fcdca91928f10b7178a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122388,7 +122388,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "50513815ea97635bc04bb78eb0d4d0e12b5a6839286d2c9eb0af90fc5175b23a",
+      "assessmentFingerprint": "c3b6d99a396d13aab5632892f3e54ec5dd600ee5a01c7a538118e92449cba2ed",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122411,7 +122411,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "6e499c89030dc889b48c14f8b370fa259347b9920b0e7e87ca1819cbcd88558f",
+      "assessmentFingerprint": "9dae0f8d016280343dc5518dc25ca5e52f153b008538406dc3885a1e503c98a2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122434,7 +122434,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "f8851e01aa4ed32ebba1f9a90c28966e31aa6b31ce3d0597a1f915ef1d964234",
+      "assessmentFingerprint": "a75cac596c55a0cfa9ec360f8880016266580a4b993af84b89c611a843d433c8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122457,7 +122457,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "83357a9c7f9ab978860406d9d18ce2e5885af6b90e41ab22f0a09619f28f4d88",
+      "assessmentFingerprint": "b1a3f2beb787f882a63e627da6efce5ae103763a84e9c8ec622a97b0e895dfa3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122480,7 +122480,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "e435cf48d53553e5b247037f6b998fdc14cafbbf19a851cc18cdad96556538f5",
+      "assessmentFingerprint": "0056925c4a81442436508a3f8784dfe1c300f2e8172662b7611dab114693ec2c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122513,7 +122513,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "69d2b4870a14792ae4a3ba7e49ced7d61953282d42b9fed475acd2832c1e9ed2",
+      "assessmentFingerprint": "cb58e76d85d2e7039db7997fcb3f9f07c61666f699d9e8e9f08aee31c7ea2269",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122536,7 +122536,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "778452a510eb195afd75e9ee04704543aee84ca81f6d6ebfd2e367cb1245b1a9",
+      "assessmentFingerprint": "374c0bff8af4d10c25ca3b14a587d2f1d3e15aae94f6c9c3eef9ee4266dca416",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122559,7 +122559,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "6d018d2562ca24ca1c6a72a6ad031b85a8f863c7697e7e305144fb820ec2c33d",
+      "assessmentFingerprint": "1e74143811567e4003b01ccd6de2a9e294483baca70f4dc5a8d5679b9b562bed",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122582,7 +122582,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "e52569b91eb842aa30a563423d3b3dfb812607a688703ff3b36805a8a29381e1",
+      "assessmentFingerprint": "bdc2f734c12c759fcf10858c5e0bce1fd9ac03ea8d8847326e36bb531cc27da7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122605,7 +122605,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "bc9ccc93e507adb0831f0e3ff60133c7a68e5cbf28dea1423fe89a59559aba9c",
+      "assessmentFingerprint": "aa848f24385dee14c934fe3b02e98e40c28921fc58bf8b149035a0c3b3106b81",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122628,7 +122628,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "c2ffc80fccd82f5b58428872e0a1e81f6f4a56c7262944c39f429c1f809a6939",
+      "assessmentFingerprint": "d0d4af920fb0eb5c03d3a46c2fbb1df09a9dc0f64931c1712d2e9ea3e9ade782",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122651,7 +122651,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "8774a0aaa5607f79b9e4cf00006272f7763fa54c92f4c3bb51969a17344baca7",
+      "assessmentFingerprint": "6febd41143cc7b51976b3af061981deb9806ab4e5e2239727baea122c5b43a34",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122674,7 +122674,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "be480d27ffd929005098c2d4327a10862a05f30a8f6c5190b411ccbb181cfd7f",
+      "assessmentFingerprint": "6124d16009710186c37986aa2874eb90b22d4b432af54da9df4d0e7c216f0dab",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122697,7 +122697,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "8d8ea1edfe8435bde9360af4ea620437c7bd1dbe1052f66b7746d4fb3db9da5c",
+      "assessmentFingerprint": "c46fb7d97c91cc638d803def33c0ca632d25bcf88df8690d759525ac3666c032",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122720,7 +122720,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "c7420406ac73e8a415e9e862c055b3e14f36311494597879f077af9e72892d83",
+      "assessmentFingerprint": "971e229238ad84927472c9d6ce8471f8e983c1d253a8df210da67ffeda4e97a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122743,7 +122743,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "bae56e3e7da79ebb682f8519ae3dc22e2ddc4f0d30b0f83cdee01d242fca4183",
+      "assessmentFingerprint": "603bd433a239dc8f018a10b9264b06022888f7bbe8b80a3ebdbfd138a1277380",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122766,7 +122766,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "9d27aa72f937cb6e654d59a1cecaa33100a6784333617674af00782a54d7f178",
+      "assessmentFingerprint": "eba4d8fc37c9b88dac9dcc827f5f58e9e88c9ddec1da54f6ba75e308a7e7c57b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122789,7 +122789,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "98b77c9d0cbdfa8e7e25a48c2796eff43fce5ea3573694c85fb722d384dbf3bb",
+      "assessmentFingerprint": "d15aefc2bc90fb01c21fdba40985ce702e5e03745690914582a2712e763ac29c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122812,7 +122812,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "693961f4f96e4103bb5b7991349ca59f638405506d064a72468dd6479e032df2",
+      "assessmentFingerprint": "3816c5b906305730bc4d94c19420a8ce10bb7d45d5313727be242390f2a6a3fd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122835,7 +122835,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "aa31aed4f729f82c3d59357200b79057546951a399633f7a0f02c0591cfe7fcf",
+      "assessmentFingerprint": "d3a4821f641367b61fc283d21c280d855d70c85f548df01e1a05764e38b63eee",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122858,7 +122858,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "cf018b4eac9016ef5be65179f0ed7a3540f19e8be5fffa273581f4e4cd0b45a3",
+      "assessmentFingerprint": "ae6e2098f046d3d96b0fe8c6beaf44cae1349a1b9803fb086babc21f315328e5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122881,7 +122881,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "965ddcf40d8cec2ee5a45a7838745de318e7b21ad6bb0cc13da6e7a0256825f5",
+      "assessmentFingerprint": "e6656dc7c3ec313efcb8dcdbf9a91f57eb43d606887cafa4f79e560c832a88dd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122914,7 +122914,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "c6a60c29dda354ae74066b13f08e770d4c9bb4b4c270e3ad9f8de2921ed3cacc",
+      "assessmentFingerprint": "de935d702c330b98fbfa03bd79f028776f5a1b0f722105067c28663e90fe43e0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122937,7 +122937,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "42c0ef2d60cc26c3cb40fbbae1659cbe3c080aa02dfb50eac77a8cc741f6b1b0",
+      "assessmentFingerprint": "0faf63af7e7261041fe324349168b112f4a8adc48c69d47df7e322bd9bbdabc6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122960,7 +122960,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "5e1e6f3a9da51e95b0c6950f30b5bba246fb677ed061451035eed22906e575e5",
+      "assessmentFingerprint": "997104365793c5374c8862c01ffe48f0e472e8372f787bf134f184f6562b477d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -122983,7 +122983,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "40d27f93c9d811e1efcba6ed89ec016303581f818340f8cb9aebbb25af9a0e45",
+      "assessmentFingerprint": "2312cd8be7599549620ed34b41b0245e6e7918ef2463253d1bd0b4671e49b3cb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123006,7 +123006,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "3b20d4d7701b01ad3f16dc39511ff5df9fe2155c45212cbd2b34beca22805b02",
+      "assessmentFingerprint": "3b300a248b06224f35fdad9ebcdcae2a73ab250d2d7b05644c3161ab1b996c84",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123029,7 +123029,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "US",
-      "assessmentFingerprint": "dbbbc35593a8b32903d943c7cbb490b9f676785f490cfea66e8b24a850ea4238",
+      "assessmentFingerprint": "4408f2986dfeb4c283a0db3ae367b1283beb848c54830e5caf608481045f84f7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123063,7 +123063,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: part-d-low-income-subsidy/US",
-          "description": "direct evidence for part-d-low-income-subsidy/US: 9 active cited source(s)."
+          "description": "direct evidence for part-d-low-income-subsidy/US: 12 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -123072,7 +123072,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "0d0fb3f37b71580b485e4137ca54dd7273bedc74d91b1386b8cd630f1777a656",
+      "assessmentFingerprint": "d08d66194535086f89f916b056d01d755bc77d3f97383f6830b5de7b56d335fa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123095,7 +123095,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "75cd138b3ffbbfd9859e98589ce300eb2de5f31b7289505b65d3bfcadc29837d",
+      "assessmentFingerprint": "afd330542487783d0ca5788b8bdc2bbad4a8107fb2800c3137b72df851ff1637",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123118,7 +123118,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "958571fa31169a18db3b4ce75a770a435d3590faff32461d9e3ca603e52e2372",
+      "assessmentFingerprint": "0ccccc0476a7819e95c3f87067c129a17221bb467456825d6d0689108498e62a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123151,7 +123151,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "137aec58c530aba4d51c91f8ac1545d77b254fbc07c7445c80b11694f7d0f4e1",
+      "assessmentFingerprint": "bef1d3ad1f6daaa64ee7ad8ea65c55f1e6ab1cabb1e3ad58e60bed4b678a5a3d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123174,7 +123174,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "898c4422199cd4da26905968603aa2c66627bee30bd8a64acef2f5155af67598",
+      "assessmentFingerprint": "265832d36b63bae1374abce195ff3fd1219040d066b228238d3f491f26b7674a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123208,7 +123208,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: part-d-low-income-subsidy/US",
-          "description": "inherited evidence for part-d-low-income-subsidy/US: 9 active cited source(s)."
+          "description": "inherited evidence for part-d-low-income-subsidy/US: 12 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -123217,7 +123217,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "700701018935b56a4c0ff5fdd0c8243c6abe22158158f8405980254ba7e1c1f3",
+      "assessmentFingerprint": "b1ceaefcaaa46669bec3b909096b52f73a8141843302b7778ab621c3d957912f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123240,7 +123240,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "54bf1b4dac027709d0aa51931f422d68c51247e151814666d3e3c2330279c7e8",
+      "assessmentFingerprint": "8cb3433737748c74a4fc15d9cb836687a76e9add3a327eae0714fef6da5a5d6f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -123263,7 +123263,7 @@
     {
       "program": "part-d-low-income-subsidy",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "15cd89955c726efd862aa9fe80bef96f44d6253b156b136d894ab9a01ec71061",
+      "assessmentFingerprint": "c72a1acee21ee1e987d15d8b688ca122af21fdc08f4ab315fea65d78933eb2cc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -164872,7 +164872,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "f8ce58d7338f397713b29cd902f23abcbe877bb3ba02ea8d9535aeb2192ea3f2",
+      "assessmentFingerprint": "0d318217347212c179e4edc59129c8acd6c52f553f43f689bc371b0e18b34d0e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -164901,7 +164901,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -164910,7 +164910,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "debd53425ac1522c2c1f4286ed9862810613df509f40066b3a66d76f4b9c7889",
+      "assessmentFingerprint": "769eeee6ed7b71169ca3f149b0045316b37945e3b4ec31897ded753f9ccb1ae0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -164939,7 +164939,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -164948,7 +164948,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "22c459c8e335b1e48ea2e24ac215334fa4642703a20969fe9f299fc58a945cb4",
+      "assessmentFingerprint": "75a67a29e9376deebaaba820c571ecbb2eeaee0798aeaf11255cd80a0a6b788a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -164977,7 +164977,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -164986,7 +164986,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "6b106c9be98b727670d32e5a3479be8af9980f1e613a17e5ad0b0c9c64c54d07",
+      "assessmentFingerprint": "3fc1f1f03f9efac94afe9bf4ff955a63da279c7db0757d45d8461c73ec8dbb7e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165015,7 +165015,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165024,7 +165024,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "ddaed7ae3b56abdd68cfe09be9092bd25d26632225428be3a588b551f2cc1527",
+      "assessmentFingerprint": "2cdcc6d7333c6b4033dd7a9129a190901066f240cb7dc3b8efec89dcf1f2429d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165053,7 +165053,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165062,7 +165062,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "105235a9547eb0d491f1440e066f6774f00fdb7dec744e3c8b40fecbe04261bc",
+      "assessmentFingerprint": "b3f34fa16a7cfa408c3a0c0594b0a173dc1e952eb7e84d73a81afa8fb064c1be",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165091,7 +165091,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165100,7 +165100,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "e454a66b4896489d27e8be11e84be292c1a2e33f3e8e51ef95c27ef0d4a0a6e9",
+      "assessmentFingerprint": "b084128d4cf64be3f0e87f1ff0c9d52b8e490162fd04b17bf918b703286a59b5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165129,7 +165129,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165138,7 +165138,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "f1f5e62fc8891052d4d2608268bcfe0ef7dee570d56068fbbfe7561ea3e6cc76",
+      "assessmentFingerprint": "97efc4b2dc5b76d889000774d6871931c613af5cb3f62ee4631cc3ff5cd784cf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165167,7 +165167,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165176,7 +165176,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "8eb3cc46cebfc46aa05794ab5340322e741cbd945c8dfd14665c4703638ba79d",
+      "assessmentFingerprint": "416b52cf194073f79b5d9fe454fd9ef9f0f9953b0d4d0c584654fe48d4caf4a0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165205,7 +165205,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165214,7 +165214,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "c2ebddd5855fa1ae0472f8d7e669219bf9cbbaf32ac3b26e8bc3dee5151766f2",
+      "assessmentFingerprint": "0c47131c59402f57499ecaad3fb760bcd21688ce0f7f418363a31dc80a54f372",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165243,7 +165243,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165252,7 +165252,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "a8a5a74f1921cbc6021b13ed7680fbd97e0f4e4560d36d130ed32b1a7b76ba04",
+      "assessmentFingerprint": "9b2d2ad8dde1bf2bdbf55ae1f098b069b29bcc8b470c9ec08debf50780ad58b7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165281,7 +165281,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165290,7 +165290,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "826f46ef03c6fbf6f69fea46c17e13d7a0396b36f1a356a5c1d4bcc134a7b13e",
+      "assessmentFingerprint": "c11dae74e4fce7b24fdef1eabfd3ea84b3b92e753f1294e2762e88b26e88c7f9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165319,7 +165319,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165328,7 +165328,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "a8ee8f40896cc68aae8e8f0c230b74a112800151d97d02361a3d640e8033e2ae",
+      "assessmentFingerprint": "89982fae5636938d53d480ed3ae9767064c25df7fb37eaba867d0a9c1e841af0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165357,7 +165357,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165366,7 +165366,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "ea97d36ed04c613fd0503de46add91e12a6240b85c66c5cc44f9b8f2552181cb",
+      "assessmentFingerprint": "8d3df3579fdf723854118f01d289b7288df6e7879e29e8a519d0dd197e846f39",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165395,7 +165395,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165404,7 +165404,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "1953c9af4a10e5e904d2694de19e3a43b52487e97c897658266074c24b17b42a",
+      "assessmentFingerprint": "8d900f10b86ab6a9c358b9601749ba4b78278dc83d9f8369828c307f94fff785",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165433,7 +165433,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165442,7 +165442,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "bd7f424cd423189a838a8d29f42e67573495a683587e580a076a95ededa1bf69",
+      "assessmentFingerprint": "ee8b7a535929a6dd40951aefb0d8b0044aab31196d986e17cbcf3d1cc086e40e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165471,7 +165471,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165480,7 +165480,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "97df75355e457800af0c8c4b71c336a610fdb338ec6e2a1b4cecdd686dc41f80",
+      "assessmentFingerprint": "8a74092fc713f725bba69768f4965c404fd0fa096b8270ac464f4e288d542a33",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165509,7 +165509,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165518,7 +165518,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "7488fa859b0494345072ba7a2c0cba1f421ee247723d8a6c5f72f038902f230f",
+      "assessmentFingerprint": "e76fecf0f8b72e6f7d562a0152cf7c91d9b5ebb62fc094437c3be49a67723ab3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165547,7 +165547,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165556,7 +165556,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "5eb31ce3a9f29ae17a0a17f959e35314a28096359e69b6e7da5753c49aadc43b",
+      "assessmentFingerprint": "c403cf3ac6f4625db0533e16f09da92aced46af3dc4cb5ad6dcd2b80baa66e24",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165585,7 +165585,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165594,7 +165594,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "873f78688f4026553700d85880f0ab13ab74b9a82b2718cd00083d7d2f28fc77",
+      "assessmentFingerprint": "06ad671dd59e4a29bb09a6e50a866c5e563474aa590c9970ddbd8c701308a39c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165623,7 +165623,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165632,7 +165632,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "11679f6040471400695da33d3e299d42eecfcd90f468c0d4ad90a3826f4294c2",
+      "assessmentFingerprint": "4f2aa689c0b71a5792882615426db0dc6e74ca2c59f9d2c6fe7e0b1f728b072a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165661,7 +165661,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165670,7 +165670,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "161cd93c1c45a7d07381d3dad07533ddd5a6517bd23f0603107e171698971a5d",
+      "assessmentFingerprint": "79304e64e70fea749f73153613fad243ce724aa338da55bc4fa1dd57b4bf0125",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165699,7 +165699,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165708,7 +165708,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "554fa9fea9ba5e1bbd3d928347b5863f54c626ff743af5f44749f11ce572bed1",
+      "assessmentFingerprint": "2f66bc78205a2b9e140422a97c0010aebd238cbebb2baecf240d894b9f2bfa8c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165737,7 +165737,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165746,7 +165746,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "c52c71adf924c019790c45249c03ccb602be2b3858569661c9ad9087b6d10e02",
+      "assessmentFingerprint": "d03e9273f4a64531b496b28530c8a99e3f06cb92d914aaba6021c2e7b8bf8873",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165775,7 +165775,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165784,7 +165784,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "b531638e80208de39624f388ade96f1f4f7af7a8ad5a6bcdec30fe735343c5f5",
+      "assessmentFingerprint": "68eb750044e862172d0c9096bb32f0f46d26d24cb967c313eb118ef51f8911ed",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165813,7 +165813,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165822,7 +165822,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "094c3ab922d92e6e5da4306b8118478ba613bf8ed87643894b6c32fb9acc5057",
+      "assessmentFingerprint": "9f5ca0ecfafa3a78530deb67bc1a9740436913e4a4c9d3daaeb03c4531d0b5d6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165851,7 +165851,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165860,7 +165860,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "50d703727b39f05b3987cdfe0afb8f25413fc929b2c5c331beadd7020ce6e2ec",
+      "assessmentFingerprint": "bfd8d13b87ab47ccb8d0e454c88771e46290c67a3126205c9c09bd562eba87c2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165889,7 +165889,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165898,7 +165898,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "f9beb92311921701bf983d8bea908f05b44932d801e4ec0da45298357c085dce",
+      "assessmentFingerprint": "d83a1ae8037cd1633fecad083178ae1def3fcb0e583b545ad7e33757bd14f87b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165927,7 +165927,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165936,7 +165936,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "c073375c561d89144b5036a050b8d605d593c984b8ea83766a21dcc91f5c7113",
+      "assessmentFingerprint": "1453c3c376d90b7963857eac731b272b88746fdf7f08b24cfb1d4779f878d91e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -165965,7 +165965,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -165974,7 +165974,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "fc7fa8490ba0654f1b017842fafc43aa01796ebf46f84ca8f6ab00fe8df38c76",
+      "assessmentFingerprint": "24b8790930308d3a1a34330d47ca9656dc39cee793888f02a567aaff793db901",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166003,7 +166003,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166012,7 +166012,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "5e250cb2633bd526a0236db4394eaadd50b0166b24d0307f30ae6f57057f79ad",
+      "assessmentFingerprint": "c955af06db4631ec6fea90a74a72414f5c7a2e43dcff0c6107636bd3d8cd668f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166041,7 +166041,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166050,7 +166050,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "52a3b6a4f9abe36aca22515fbc3c335818d6405bfc6ee7a56007d30034365a42",
+      "assessmentFingerprint": "bffe8750360a092a16a3187675310284c0e4e84c954e9e872e21216888df3ecc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166079,7 +166079,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166088,7 +166088,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "4d8e08530b63cebae6162390107cb9c0f288298859666e8da27a379aef8a6146",
+      "assessmentFingerprint": "0c14be0c2280ac929ebfb0e88c7130951cd0eced21354ba8a4dcf898bf3be42d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166117,7 +166117,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166126,7 +166126,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "5f9cadcc8c20b0c0f773ed8ac483593ce913b2bcd59957af7213ef5ec746c92e",
+      "assessmentFingerprint": "cd7d68f098decc2d1d71f2520517a3ffe2f50bc68ed86cfb5826431c9e99dbbe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166155,7 +166155,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166164,7 +166164,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "25274847983500217a4468954109c57f43e445400de604f6cdbc8d87ad0b4103",
+      "assessmentFingerprint": "c6f7739e68ce65f6f611b2a12e0fac75959dc9ac1a0d94ab4456cccfc6f583c2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166193,7 +166193,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166202,7 +166202,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "07075f67f5573882564aa6a2b283dfa08a16a75d04dbe8a8bf1fe67eb7b28db3",
+      "assessmentFingerprint": "97c59fc39f4e096f5dbc1acc5a8004f69544de5354f214e4e3c0b7dd124e82b7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166231,7 +166231,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166240,7 +166240,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "f497a90551398db513f69c136dd4bab43f2a5ec93debd7ae5730ba939e8f115f",
+      "assessmentFingerprint": "675094949ff5282f9cff490564d73bdb4ede437aaaf215ce326b889e27e19a56",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166269,7 +166269,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166278,7 +166278,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "738cee7402d2d9104d1d03ebab20b8b67e466b6ce3f04baa9fc2c965f5cb025d",
+      "assessmentFingerprint": "a78cfe121935bd3cd3b07c509beccc43fc329dbb2454fee6a8fcf266adecaf2f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166307,7 +166307,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166316,7 +166316,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "391395d0aed571d00daa11fdab2186336ce74e9f64be87709d51714d72678eb0",
+      "assessmentFingerprint": "9d698c260869d2dc3e608e176d967568a7dcd09ea711faa4e4c4528aa809b16e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166345,7 +166345,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166354,7 +166354,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "3bb30e1c5d210d92da0c4aff98117b7a760b0fc2afd10165350cb96b4ab55d29",
+      "assessmentFingerprint": "0e26252202e459bff1ffd1c7f6aa9f455c7716fc232cea4aad2b5b6e056486c2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166383,7 +166383,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166392,7 +166392,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "a270da014a1de96bf337bfd5f8c27e9d168325c60f622bcef886f70b26c12923",
+      "assessmentFingerprint": "d125f000ab80fccdbc09ece2909625c60f4fc3747023b69e63bcb47f95e6ddb0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166421,7 +166421,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166430,7 +166430,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "eee5cb21d7744a8d88144297b2a5c38e5da5917161bdd4728733eaba58822123",
+      "assessmentFingerprint": "c4083a34e4532fccb5fb1ba10da2f379d80b6c7c87238c15d7f72bfd6d093f85",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166459,7 +166459,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166468,7 +166468,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "a837eaeb6993fbfe8acebd46816e4cfe2bbce0e2273864274eecc1be6e98f906",
+      "assessmentFingerprint": "192d04de572c19531e4900a62f5a91eb4f71500b1602d25410020ba292cb7878",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166497,7 +166497,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166506,7 +166506,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "8b437afee8273a81149f608472ddeed73262e659442270f595ec4a1ac3689fa4",
+      "assessmentFingerprint": "86d99dcd171db35afb3325ff08671df7a0a970b4dc0e208d6d6860f4c0dc106a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166535,7 +166535,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166544,7 +166544,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "59afcaaa132ac03ffcd48d658f3bac06cf1e03079eb6f14348ec54d9d0347b44",
+      "assessmentFingerprint": "a7e0859f91cc0627da3caed4b48a9a9138fe46cde750d337325bcbb5a220155d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166573,7 +166573,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166582,7 +166582,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "ecdf3960b5450cb13de77aaa34e4a9cc748d7f1336a1a4510a524d9bc48c01fd",
+      "assessmentFingerprint": "736e28b9b24effc709dfbb41e21325818c211ec826124d4eb7481dd90d160436",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166611,7 +166611,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166620,7 +166620,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "77dd9ef57b71d57b40177ce797b2d7234ff3600ffdeb1cc4497d144cf8e17728",
+      "assessmentFingerprint": "818dd98c6ca36e443e7a585c0cb752a544e5eb8d1beb0e333b3b94cd20c5da06",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166649,7 +166649,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166658,7 +166658,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "ff7fc23c92d8af01889aac6106790d6fe28dd87cc0bc619c0b939c7412ff4f2a",
+      "assessmentFingerprint": "0035f39866ffde82ab66aa8b79fe60f5747c40f7455a0942c5a8c1befe818726",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166687,7 +166687,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166696,7 +166696,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "27d6c65085cb8983a5d0eececba7e9eca93e51de04eb3ed7fc037984267ea547",
+      "assessmentFingerprint": "a33cd1a1b552c7491c70ca27d8733746ceb3bab71d020af1465b7b4335a4aa1d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166725,7 +166725,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166734,7 +166734,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "bc5e7e0acaaf55f8ebd4e21de927f34fa827add26690b311a9ac4baf32bee322",
+      "assessmentFingerprint": "d0eebb1456d1d788dd4645b16d46f3b06d83f8fcfa02db858c099a9540f21da9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166763,7 +166763,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166772,7 +166772,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "657d452f08727cbb86f06ad78653cae6430d62e8b382afe19c5e1c89683c7790",
+      "assessmentFingerprint": "45a24d98400cdaf299986f40ab49ff832f50ebcfecbcc78efede685ad4caf830",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166801,7 +166801,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166810,7 +166810,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "a2435689b81f1231093d7b7cdbd5bc9a6ba232ebd6e55734f5b693a97406648d",
+      "assessmentFingerprint": "15c3f2ca255a3ca9777eb1438819aaccd3cac1b85deaebabc89032eed2d71367",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166839,7 +166839,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166848,7 +166848,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "US",
-      "assessmentFingerprint": "9fdb22b3a08b4f9cac43a70d56fb167e6ed22c86241992916ad08ae9b46bcdae",
+      "assessmentFingerprint": "06dee1cdd6ab9f1bca7bb0186c71ee17bb08a2d761c4069b6f2d8ef762602d82",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166877,7 +166877,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "direct evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "direct evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166886,7 +166886,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "1856d0875caecec9784eb4ab5ab228e1dff45f91df174ba2ab4306fac4733cf8",
+      "assessmentFingerprint": "d57098189d95647a276a9b25ef906937473490f004e0232b8c61cc60bc3dc0fe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166915,7 +166915,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166924,7 +166924,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "45b64a3f355e2f99bd23ccfa29e61bc131d38008d3d0e9358ee1f2ced4aaaf0c",
+      "assessmentFingerprint": "01ed570c081e9e846211a0b0d848bebc121c5a931ad47c3582bbcc93a480b4ee",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166953,7 +166953,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -166962,7 +166962,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "1d170cf99cae09158080a632dbf311f218a8adcb1a452464ab42869e2221ec58",
+      "assessmentFingerprint": "ed1a325a6287669612e32b3758af3d821d70056106afd8a9997ca6a3feffc1b5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -166991,7 +166991,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -167000,7 +167000,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "896370b1af230e8481abc7b0e71e6c7199bd17edc09385d2a0d57d9e4fe3170c",
+      "assessmentFingerprint": "acb7413e4c48111bc8081ac35a2363bf0578946fb67e38402bda42ae93e58e57",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -167029,7 +167029,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -167038,7 +167038,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "14bc24b619216b579ec24b303f1595d04c5a666672210952376afc80e7c853ef",
+      "assessmentFingerprint": "bc354dafba80edd321279c2f304780cf842ea94eb1f6d6488dca36eef95dc708",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -167067,7 +167067,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -167076,7 +167076,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "e783bd2ca71782a48bd4e2b2fe035632fa26b800b415e0adf1bf3ef59fc63cf4",
+      "assessmentFingerprint": "144b165e1e7e9304101e6f42c4ec206d1bf2f1a2f2afa0004fcebd28403287e6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -167105,7 +167105,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -167114,7 +167114,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "447cc0ccab1325824ef97ab521a97df31ff2ceb42e9e30de7a043dea512f08e7",
+      "assessmentFingerprint": "c83de7dda4342f30712df88f9beca198773cf74d83c7b4232cc4695403f155cd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -167143,7 +167143,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -167152,7 +167152,7 @@
     {
       "program": "self-employment-tax",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "af51eb2b4f783cc20d142637c17d144fa47f8f6595f185229adc9899745ef174",
+      "assessmentFingerprint": "734ffb82be47faa1d5f9c38f7aaa4906de2252592bcb836be95217cc1413f96b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -167181,7 +167181,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: self-employment-tax/US",
-          "description": "inherited evidence for self-employment-tax/US: 30 active cited source(s)."
+          "description": "inherited evidence for self-employment-tax/US: 31 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -204165,7 +204165,7 @@
     {
       "program": "unemployment-insurance",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "57d1371afa3f5cfa293ee5603b19f26571bba04cefb743dea9e1288ed77b7b06",
+      "assessmentFingerprint": "bee8d07bd3286bf28f6065e471f53640da5cfd32854acdacc83bc5237080e2e1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
