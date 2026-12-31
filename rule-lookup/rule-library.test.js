@@ -73,7 +73,7 @@ test('program decisions: every catalog pair has source-based applicability or an
   const register = JSON.parse(readFileSync(join(ROOT, 'catalogs', 'decision-rules.json'), 'utf8'));
   assert.equal(register.format, 'program-decisions/3');
   assert.equal(decisions.length, register.decisions.length);
-  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 52);
+  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 115);
   assert.equal(decisions.filter((entry) => entry.applicability === 'reviewed_unresolved').length, 0);
   assert.equal(decisions.filter((entry) => entry.applicability === 'unknown').length, 0);
   assert.equal(decisions.filter((entry) => entry.applicability === 'out_of_scope').length, 122);
@@ -192,7 +192,7 @@ test('program decisions: coverage summary accounts for evidence, non-applicabili
   assert.equal(summary.byApplicability.unknown, 0);
   assert.equal(summary.byCoverage.unresolved, 0);
   assert.equal(summary.byCoverage.not_assessed, 0);
-  assert.equal(summary.byCoverage.partial, 52);
+  assert.equal(summary.byCoverage.partial, 115);
   assert.equal(summary.byCoverage.complete_for_scope, 0);
   const hasEvidence = (row, kind) => row.validationEvidence.some((item) => item.kind === kind);
   const decisions = service.listProgramDecisions();

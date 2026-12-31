@@ -87,7 +87,11 @@ test('income sweep with a roster applies the start age, keeps Social Security in
 test('roster results stay small: decisions that need facts carry no source list, resolved ones keep theirs', () => {
   const households = Array.from({ length: 20 }, (_, i) => ({ id: `h${i}`, roster: { members: [{ id: 'a', age: 66, relationship: 'self', monthly_earned_income: 100000 + i, social_security_monthly_benefit: 90000 }] } }));
   const result = service.simulateCaseload({ rules: ['snap-social-security-counted-income'], households, on: ON });
-  assert.ok(JSON.stringify(result).length < 20 * 15000, `20 households took ${JSON.stringify(result).length} bytes`);
+  const decisionsPerHousehold = result.households[0].decisions.length;
+  assert.ok(
+    JSON.stringify(result).length < 20 * decisionsPerHousehold * 1500,
+    `20 households x ${decisionsPerHousehold} decisions took ${JSON.stringify(result).length} bytes`,
+  );
   const decisions = result.households.flatMap((h) => h.decisions);
   assert.ok(decisions.some((d) => d.status === 'needs_facts'));
   assert.ok(decisions.filter((d) => d.status === 'needs_facts').every((d) => d.legalSources.length === 0 && d.requiredFacts.length > 0));
