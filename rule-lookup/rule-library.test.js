@@ -73,7 +73,7 @@ test('program decisions: every catalog pair has source-based applicability or an
   const register = JSON.parse(readFileSync(join(ROOT, 'catalogs', 'decision-rules.json'), 'utf8'));
   assert.equal(register.format, 'program-decisions/3');
   assert.equal(decisions.length, register.decisions.length);
-  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 247);
+  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 256);
   assert.equal(decisions.filter((entry) => entry.status === 'complete').length, 5);
   assert.equal(decisions.filter((entry) => entry.applicability === 'reviewed_unresolved').length, 0);
   assert.equal(decisions.filter((entry) => entry.applicability === 'unknown').length, 0);
@@ -193,7 +193,7 @@ test('program decisions: coverage summary accounts for evidence, non-applicabili
   assert.equal(summary.byApplicability.unknown, 0);
   assert.equal(summary.byCoverage.unresolved, 0);
   assert.equal(summary.byCoverage.not_assessed, 0);
-  assert.equal(summary.byCoverage.partial, 247);
+  assert.equal(summary.byCoverage.partial, 256);
   assert.equal(summary.byCoverage.complete_for_scope, 5);
   const hasEvidence = (row, kind) => row.validationEvidence.some((item) => item.kind === kind);
   const decisions = service.listProgramDecisions();
@@ -461,7 +461,7 @@ test('program decisions: partial and unmodelled results carry facts, sources and
 
 test('program decisions: every partial and complete_for_scope root has cited active versions and passing worked examples', () => {
   const registered = service.listProgramDecisions().filter((entry) => ['partial', 'complete_for_scope'].includes(entry.coverage));
-  assert.equal(registered.length, 252);
+  assert.equal(registered.length, 261);
   for (const decision of registered) {
     const { rule } = service.getRule({ id: decision.ruleId });
     const active = rule.versions.filter((version) => version.status === 'active');
