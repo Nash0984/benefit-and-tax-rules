@@ -118,7 +118,7 @@ test('HTTP API limits every compute route, and counts each visitor the Worker na
     assert.notEqual((await post(`${base}/v1/roster/evaluate`)).status, 429, 'the first request is answered');
     for (const path of [
       '/v1/decisions/snap/US/evaluate', '/v1/decisions/snap/US/verify', '/v1/roster/evaluate', `/v1/rules/${TEST}/evaluate`, `/v1/rules/${TEST}/trace`,
-      `/v1/rules/${TEST}/flip-point`, `/v1/rules/${TEST}/verify`, '/v1/verify-explanation', '/v1/microsimulation/caseload', '/v1/microsimulation/income-sweep', '/v1/projections/eligibility',
+      `/v1/rules/${TEST}/flip-point`, `/v1/rules/${TEST}/verify`, '/v1/verify-explanation', '/v1/microsimulation/caseload', '/v1/microsimulation/income-sweep', '/v1/projections/eligibility', '/v1/decisions/snap/US/determination',
     ]) assert.equal((await post(`${base}${path}`)).status, 429, `${path} shares the limit`);
     assert.equal((await post(`${base}/v1/roster/evaluate`, { 'x-rules-client-ip': '203.0.113.9' })).status, 429, 'a caller cannot name its own address to start a new count');
     assert.equal((await fetch(`${base}/v1/programs`)).status, 200, 'reads are not limited');
@@ -201,6 +201,21 @@ test('http api: program decisions include every pair and accept case-insensitive
     assert.equal(notInForce.body.result, null);
     const unknownJurisdiction = await json(await fetch(`${base}/v1/decisions/snap/Atlantis`));
     assert.equal(unknownJurisdiction.body.error.code, 'unknown_jurisdiction');
+
+    const determination = await json(await fetch(`${base}/v1/decisions/snap/CA/determination`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: '2026-12-15', facts: {} }),
+    }));
+    assert.equal(determination.status, 200);
+    assert.equal(determination.body.runtimeOutcome, 'needs_facts');
+    assert.equal(determination.body.notice.kind, 'agency_determination_draft');
+    assert.ok(determination.body.proceduralDeadlines.some((d) => d.ruleId === 'workbook.jurisdiction-contacts.appeal-deadline-days.ca' && d.value === 90));
+    assert.equal(determination.body.verificationSummary.readyForAgencyReview, false);
+
+    const badVerification = await json(await fetch(`${base}/v1/decisions/snap/CA/determination`, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ on: '2026-12-15', facts: {}, factVerification: { gross_monthly_income: { status: 'tier_0' } } }),
+    }));
+    assert.equal(badVerification.status, 400);
+    assert.equal(badVerification.body.error.code, 'bad_fact_verification');
   });
 });
 
@@ -768,7 +783,7 @@ test('http api: every error carries a docs_url that leads to a paragraph for its
 test('http api: error-codes.md has a heading for every error code the services can send', () => {
   const page = readFileSync(new URL('./error-codes.md', import.meta.url), 'utf8');
   const documented = new Set([...page.matchAll(/^## ([a-z_]+)$/gmu)].map((m) => m[1]));
-  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-lookup/decision-index.js', '../rule-lookup/decision-catalog.js', '../rule-lookup/decision-evaluation.js', '../rule-lookup/roster-decisions.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
+  const sources = ['../rule-lookup/rule-answers.js', '../rule-lookup/rule-library.js', '../rule-lookup/program-decisions.js', '../rule-lookup/decision-index.js', '../rule-lookup/decision-catalog.js', '../rule-lookup/decision-evaluation.js', '../rule-lookup/roster-decisions.js', '../rule-lookup/determination-package.js', '../rule-authoring/authoring-service.js', './server.js', '../http-api-worker/answer-requests.js', '../http-api-worker/worker.js']
     .map((file) => readFileSync(new URL(file, import.meta.url), 'utf8')).join('\n');
   const sent = new Set([...sources.matchAll(/(?:ServiceError\(\d+|fail\((?:res|request), \d+|errorAnswer\(\d+), '([a-z_]+)'/gu)].map((m) => m[1]));
   // Built from a template in the worker, chosen by a condition, or passed on from the engine's own refusal.

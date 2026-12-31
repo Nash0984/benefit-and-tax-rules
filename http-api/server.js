@@ -263,6 +263,19 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
         sensitivityLimit: body.sensitivityLimit ?? 10_000_000,
       });
     } },
+    { method: 'POST', path: '/v1/decisions/{program}/{jurisdiction}/determination', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.buildProgramDetermination({
+        program: m[1],
+        jurisdiction: decodedSegment(m[2], 'jurisdiction'),
+        facts: body.facts,
+        roster: body.roster ?? null,
+        unitId: body.unitId ?? null,
+        memberId: body.memberId ?? null,
+        on: body.on,
+        factVerification: body.factVerification ?? null,
+      });
+    } },
     { method: 'GET', path: '/v1/authoring/proposals', run: (m, q, req) => {
       requireAuthoringActor(req);
       return authoring.listProposals({

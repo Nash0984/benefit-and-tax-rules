@@ -11,6 +11,7 @@ import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { ROOT, readCatalogs, readJson, readRepository, readRuleFiles } from './rule-files.js';
 import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage, summarizeRosterDecision } from './program-decisions.js';
+import { buildProgramDetermination } from './determination-package.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
 export { ROOT, readCatalogs, readRepository, readRuleFiles };
@@ -429,6 +430,37 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
         throw error;
       }
     },
+    /** Read-only agency determination and verification package built from existing rules and procedural deadlines. */
+    buildProgramDetermination({
+      program,
+      jurisdiction,
+      facts = {},
+      roster = null,
+      unitId = null,
+      memberId = null,
+      on,
+      factVerification = null,
+    } = {}) {
+      return buildProgramDetermination({
+        program,
+        jurisdiction,
+        facts,
+        roster,
+        unitId,
+        memberId,
+        on,
+        factVerification,
+        catalogs: {
+          programs: catalogs.programs.programs,
+          jurisdictions: catalogs.jurisdictions.jurisdictions,
+          facts: catalogs.facts.facts,
+        },
+        decisionIndex,
+        book,
+        rules,
+        release: { version },
+      });
+    },
   };
   return operations;
 }
@@ -482,6 +514,7 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     simulateCaseload: (args) => current.simulateCaseload(args),
     simulateIncomeSweep: (args) => current.simulateIncomeSweep(args),
     projectEligibility: (args) => current.projectEligibility(args),
+    buildProgramDetermination: (args) => current.buildProgramDetermination(args),
     reload,
     close() {
       closed = true;

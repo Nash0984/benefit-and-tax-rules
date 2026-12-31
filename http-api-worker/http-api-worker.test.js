@@ -160,6 +160,21 @@ test('published Worker forwards authoring, microsimulation, and explanation veri
   assert.equal(seen[3].authorization, null);
   assert.equal(seen[3].cookie, null);
   assert.equal(seen[3].backendSecret, WORKER_TEST_SECRET);
+
+  const detRes = await worker.fetch(new Request('https://rules.appliedpolicysystems.com/v1/decisions/snap/CA/determination', {
+    method: 'POST',
+    headers: {
+      authorization: 'Bearer should-not-forward',
+      'content-type': 'application/json',
+      cookie: 'browser-session=ignored',
+    },
+    body: '{"facts":{},"on":"2026-12-15"}',
+  }), env, {});
+  assert.equal(detRes.status, 201);
+  assert.equal(seen[4].url, 'https://backend.example.com/v1/decisions/snap/CA/determination');
+  assert.equal(seen[4].authorization, null);
+  assert.equal(seen[4].cookie, null);
+  assert.equal(seen[4].backendSecret, WORKER_TEST_SECRET);
 });
 
 test('compute backend proxy rejects unsafe, private, non-HTTPS, and self-referencing origins without making outbound requests', async () => {
@@ -642,9 +657,11 @@ test('published Worker documents and lists the unified compute and authoring rou
   assert.ok(body.endpoints.includes('POST /v1/microsimulation/caseload'));
   assert.ok(body.endpoints.includes('POST /v1/microsimulation/income-sweep'));
   assert.ok(body.endpoints.includes('POST /v1/projections/eligibility'));
+  assert.ok(body.endpoints.includes('POST /v1/decisions/{program}/{jurisdiction}/determination'));
   assert.ok(body.endpoints.includes('POST /v1/verify-explanation'));
   assert.ok(document.paths['/v1/microsimulation/caseload'].post.responses['429']);
   assert.ok(document.paths['/v1/projections/eligibility'].post.responses['429']);
+  assert.ok(document.paths['/v1/decisions/{program}/{jurisdiction}/determination'].post.responses['429']);
   assert.ok(document.paths['/v1/verify-explanation'].post.responses['429']);
   assert.equal(document.paths['/v1/rules/{id}/evaluate'].post.responses['429'], undefined, 'public Worker calculations do not expose the backend rate limit as their own HTTP status');
   assert.deepEqual((await proxiedApi.answer(new Request('https://rules.example/v1/openapi.json')).then((response) => response.json())), document);
