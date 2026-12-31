@@ -243,6 +243,26 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
         socialSecurityStartAge: body.socialSecurityStartAge ?? null,
       });
     } },
+    { method: 'POST', path: '/v1/projections/eligibility', run: async (m, q, req, res) => {
+      const body = await readBody(req, res);
+      return service.projectEligibility({
+        id: body.id ?? null,
+        program: body.program ?? null,
+        jurisdiction: body.jurisdiction ?? null,
+        from: body.from,
+        to: body.to,
+        interval: body.interval ?? 'transitions',
+        facts: body.facts ?? {},
+        roster: body.roster ?? null,
+        unitId: body.unitId ?? null,
+        memberId: body.memberId ?? null,
+        factChanges: body.factChanges ?? [],
+        overrides: body.overrides ?? null,
+        sensitivityFact: body.sensitivityFact ?? null,
+        sensitivityStep: body.sensitivityStep ?? 100,
+        sensitivityLimit: body.sensitivityLimit ?? 10_000_000,
+      });
+    } },
     { method: 'GET', path: '/v1/authoring/proposals', run: (m, q, req) => {
       requireAuthoringActor(req);
       return authoring.listProposals({

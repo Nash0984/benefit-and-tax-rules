@@ -45,6 +45,9 @@ Status 503. One of the selected releases does not contain a valid saved jurisdic
 ## bad_program
 Status 400. `program` must be a non-empty program code.
 
+## bad_projection
+Status 400. The eligibility projection request has an invalid rule/program target, date window (`from`/`to`), `interval`, `factChanges`, `sensitivityFact`, or exceeds the checkpoint/horizon limits.
+
 ## bad_proposal
 Status 400. The policy authoring change request is missing required fields or has an invalid change type, decision table, or legal citation.
 

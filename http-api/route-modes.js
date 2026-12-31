@@ -12,6 +12,7 @@ const COMPUTE_ONLY_PATHS = new Set([
   '/v1/verify-explanation',
   '/v1/microsimulation/caseload',
   '/v1/microsimulation/income-sweep',
+  '/v1/projections/eligibility',
 ]);
 
 const RATE_LIMITED_PATHS = new Set([
@@ -25,12 +26,14 @@ const RATE_LIMITED_PATHS = new Set([
   '/v1/verify-explanation',
   '/v1/microsimulation/caseload',
   '/v1/microsimulation/income-sweep',
+  '/v1/projections/eligibility',
 ]);
 
 const RATE_LIMITED_WORKER_PROXY_PATHS = new Set([
   '/v1/verify-explanation',
   '/v1/microsimulation/caseload',
   '/v1/microsimulation/income-sweep',
+  '/v1/projections/eligibility',
 ]);
 
 export function isComputeOnlyRoute(path) {

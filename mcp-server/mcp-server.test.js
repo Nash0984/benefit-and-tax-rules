@@ -30,7 +30,7 @@ test('mcp server: initialize, ping and the tool list', () => {
     'list_programs', 'list_jurisdictions', 'list_facts', 'list_program_decisions', 'summarize_program_decision_coverage', 'get_program_decision', 'evaluate_program_decision', 'evaluate_roster',
     'search_rules', 'get_rule', 'explain_rule',
     'evaluate_rule', 'trace_rule', 'flip_point_rule', 'verify_rule_z3', 'verify_explanation',
-    'simulate_caseload', 'simulate_income_sweep',
+    'simulate_caseload', 'simulate_income_sweep', 'project_eligibility',
   ]);
   assert.ok(tools.every((t) => t.annotations.readOnlyHint === true && t.inputSchema.type === 'object'));
   const apiReasonCodes = buildOpenApiDocument({ version: service.release().version })
