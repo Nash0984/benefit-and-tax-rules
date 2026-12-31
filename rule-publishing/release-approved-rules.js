@@ -14,7 +14,7 @@ import { execFileSync } from 'node:child_process';
 import { appendFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { publishedRulesInPostgres } from '../http-api-worker/published-rules-in-postgres.js';
-import { ROOT } from '../rule-lookup/rule-library.js';
+import { ROOT } from '../rule-lookup/rule-files.js';
 import { promoteRelease } from './publish-release-to-neon.js';
 
 const PUBLISH_WORKFLOW = 'publish-rules-to-neon.yml';

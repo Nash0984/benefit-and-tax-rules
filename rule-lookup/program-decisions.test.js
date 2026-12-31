@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { loadRuleService } from './rule-library.js';
-import { describeProgramDecision, evaluateProgramDecision, indexProgramDecisions } from './program-decisions.js';
+import { CALIFORNIA_SNAP_DECISION_RULE_ID, CALIFORNIA_SNAP_MEMBER_CHECKS, CALIFORNIA_SNAP_MEMBER_RULE_IDS, describeProgramDecision, evaluateProgramDecision, indexProgramDecisions } from './program-decisions.js';
 
 const service = loadRuleService();
 const programs = service.listPrograms();
@@ -228,4 +229,17 @@ test('program results expose the active rule graph with jurisdiction and date pr
   assert.ok(state.ruleComposition.components.some((component) => component.sourceJurisdiction === 'US'
     && component.relationship === 'inherited'));
   assert.ok(state.ruleComposition.components.every((component) => component.status === 'not_evaluated'));
+});
+
+test('the California SNAP rule ids are data in catalogs/decision-member-checks.json', () => {
+  const { californiaSnap } = JSON.parse(readFileSync(new URL('../catalogs/decision-member-checks.json', import.meta.url), 'utf8'));
+  assert.equal(CALIFORNIA_SNAP_DECISION_RULE_ID, californiaSnap.decisionRuleId);
+  assert.deepEqual(CALIFORNIA_SNAP_MEMBER_CHECKS, californiaSnap.memberChecks);
+  assert.deepEqual(CALIFORNIA_SNAP_MEMBER_RULE_IDS, californiaSnap.memberChecks.map((check) => check.ruleId));
+  assert.equal(Object.isFrozen(CALIFORNIA_SNAP_MEMBER_CHECKS), true);
+
+  const source = readFileSync(new URL('./program-decisions.js', import.meta.url), 'utf8');
+  for (const id of [CALIFORNIA_SNAP_DECISION_RULE_ID, ...CALIFORNIA_SNAP_MEMBER_RULE_IDS]) {
+    assert.equal(source.includes(id), false, `${id} is written in program-decisions.js`);
+  }
 });

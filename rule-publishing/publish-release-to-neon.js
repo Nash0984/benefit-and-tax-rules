@@ -11,7 +11,7 @@
 import { execFileSync } from 'node:child_process';
 import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { ROOT } from '../rule-lookup/rule-library.js';
+import { ROOT } from '../rule-lookup/rule-files.js';
 import { buildRelease, sha256 } from './build-release.js';
 
 const CHUNK = 500;

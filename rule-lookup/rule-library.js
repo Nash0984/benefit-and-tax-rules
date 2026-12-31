@@ -1,67 +1,18 @@
 // The one read-only core behind the HTTP API (http-api/server.js) and the MCP server (mcp-server/server.js). Both call the
 // operations below, so they cannot disagree. It reads the rule files in this checkout once at start and answers
 // from memory. It never writes, and no request supplies a file path: a rule is found by id in a Map.
-import { readdirSync, readFileSync, watch } from 'node:fs';
+import { watch } from 'node:fs';
 import { join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
+import { ROOT, readCatalogs, readJson, readRepository, readRuleFiles } from './rule-files.js';
 import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage, summarizeRosterDecision } from './program-decisions.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };
-
-export const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const readJson = (path) => JSON.parse(readFileSync(path, 'utf8'));
-/** Every rule file under rules/, in jurisdiction, program and file name order: the order search answers use. */
-export function readRuleFiles(root = ROOT) {
-  const files = [];
-  const ids = new Set();
-  const rulesDir = join(root, 'rules');
-  for (const jurisdiction of readdirSync(rulesDir).sort()) {
-    for (const program of readdirSync(join(rulesDir, jurisdiction)).sort()) {
-      for (const file of readdirSync(join(rulesDir, jurisdiction, program)).filter((n) => n.endsWith('.json')).sort()) {
-        const path = `rules/${jurisdiction}/${program}/${file}`;
-        const rule = readJson(join(root, path));
-        if (ids.has(rule.id)) throw new Error(`id ${rule.id} is used by two rule files`);
-        ids.add(rule.id);
-        files.push({ path, rule });
-      }
-    }
-  }
-  return files;
-}
-
-/** The GitHub repository the rules live in, as owner/name, from package.json; null when it names none. */
-export const readRepository = (root = ROOT) => readJson(join(root, 'package.json')).repository?.replace(/^github:/, '') ?? null;
-
-/** The catalogs shipped with a release. Jurisdiction aliases are explicit data, not guessed from request text. */
-export function readCatalogs(root = ROOT) {
-  const programs = readJson(join(root, 'catalogs', 'programs.json'));
-  const jurisdictions = readJson(join(root, 'catalogs', 'jurisdictions.json'));
-  const aliases = readJson(join(root, 'catalogs', 'jurisdiction-aliases.json'));
-  const known = new Set(jurisdictions.jurisdictions.map(({ id }) => id));
-  for (const id of known) {
-    if (!Array.isArray(aliases[id]) || aliases[id].some((alias) => typeof alias !== 'string' || !alias.trim())) {
-      throw new Error(`jurisdiction ${id} needs an explicit alias list`);
-    }
-  }
-  for (const id of Object.keys(aliases)) {
-    if (!known.has(id)) throw new Error(`jurisdiction aliases name unknown jurisdiction ${id}`);
-  }
-  return {
-    programs,
-    jurisdictions: {
-      ...jurisdictions,
-      jurisdictions: jurisdictions.jurisdictions.map((entry) => ({ ...entry, aliases: aliases[entry.id] })),
-    },
-    jurisdictionHierarchy: readJson(join(root, 'catalogs', 'jurisdiction-hierarchy.json')).jurisdictions,
-    facts: readJson(join(root, 'catalogs', 'facts.json')),
-    decisionRules: readJson(join(root, 'catalogs', 'decision-rules.json')),
-  };
-}
+export { ROOT, readCatalogs, readRepository, readRuleFiles };
 
 /** Loads rules/, the three catalogs and the engine. `root` is the folder holding rules/ and the catalogs. */
 export function loadRuleService({ root = ROOT, version = readJson(join(root, 'package.json')).version } = {}) {

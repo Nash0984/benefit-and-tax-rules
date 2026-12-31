@@ -1,0 +1,11 @@
+{
+  "description": "The California SNAP decision rule, and the member-by-member checks a household roster answers for it. Each check gives one fact of the decision rule from a rule run on every member.",
+  "californiaSnap": {
+    "decisionRuleId": "fr-ca-snap-calfresh-financial-abawd-eligibility",
+    "memberChecks": [
+      { "fact": "all_members_abawd_eligible", "ruleId": "snap.elig.member.abawd-ok" },
+      { "fact": "all_members_general_work_eligible", "ruleId": "snap.elig.member.work-requirements-ok" },
+      { "fact": "all_members_student_eligible", "ruleId": "snap.elig.member.student-ok" }
+    ]
+  }
+}
