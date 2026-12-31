@@ -1,7 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import { isIsoDate } from './rule-book.js';
 import { findZ3Python, getDefaultZ3Pool } from './z3-worker-pool.js';
-import { identifier, sha256Hex, verifyVersionQuotes } from './smt-helpers.js';
+import { WORKER_SCRIPT, identifier, sha256Hex, verifyVersionQuotes } from './smt-helpers.js';
 import { SmtCompiler } from './smt-compiler.js';
 import { defaultEntityForProgram, isZ3RuntimeAvailable, resolveZ3RosterFacts } from './z3-rule-solver.js';
 
@@ -428,7 +428,7 @@ export function solveProgramWithZ3(book, options = {}) {
   const { scoped, compiled, request, timeoutMs } = prepared;
   let raw;
   try {
-    raw = execFileSync(findZ3Python(), [RUNTIME_SCRIPT], {
+    raw = execFileSync(findZ3Python(), [WORKER_SCRIPT], {
       input: JSON.stringify(request),
       encoding: 'utf8',
       timeout: timeoutMs + 5000,
