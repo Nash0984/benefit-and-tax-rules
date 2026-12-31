@@ -5,6 +5,7 @@ import { watch } from 'node:fs';
 import { join } from 'node:path';
 import { RosterError, RuleBook, RuleError, deriveAssistanceUnits, factsForEntity } from '../rule-engine/rule-book.js';
 import { SimulationError, simulateCaseload as runCaseload, simulateIncomeSweep as runIncomeSweep } from '../rule-engine/microsimulation.js';
+import { ProjectionError, projectRuleEligibility } from '../rule-engine/eligibility-projection.js';
 import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRuleWithZ3Async, verifyExplanationAgainstRule, verifyExplanationAgainstRuleAsync } from '../rule-engine/z3-neurosymbolic.js';
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
@@ -349,6 +350,85 @@ export function loadRuleService({ root = ROOT, version = readJson(join(root, 'pa
         throw error;
       }
     },
+    /** Deterministic forward-looking eligibility and benefit projection across [from, to]. */
+    projectEligibility({
+      id = null,
+      program = null,
+      jurisdiction = null,
+      from,
+      to,
+      interval = 'transitions',
+      facts = {},
+      roster = null,
+      unitId = null,
+      memberId = null,
+      factChanges = [],
+      overrides = null,
+      sensitivityFact = null,
+      sensitivityStep = 100,
+      sensitivityLimit = 10_000_000,
+    } = {}) {
+      const hasId = id !== null && id !== undefined && id !== '';
+      const hasProgram = (program !== null && program !== undefined && program !== '')
+        || (jurisdiction !== null && jurisdiction !== undefined && jurisdiction !== '');
+      if (hasId && hasProgram) {
+        throw new ServiceError(400, 'bad_projection', 'Specify either id or program and jurisdiction, not both.');
+      }
+      let resolvedId;
+      let decision = null;
+      if (hasId) {
+        find(id);
+        resolvedId = id;
+      } else if (hasProgram) {
+        const desc = describeProgramDecision({
+          program,
+          jurisdiction,
+          programs: catalogs.programs.programs,
+          jurisdictions: catalogs.jurisdictions.jurisdictions,
+          decisionIndex,
+          includeRuleIds: false,
+        });
+        if (!desc.ruleId) {
+          throw new ServiceError(422, 'rule_refused', `No registered decision rule exists for ${desc.program}/${desc.jurisdiction}.`);
+        }
+        resolvedId = desc.ruleId;
+        decision = {
+          program: desc.program,
+          jurisdiction: desc.jurisdiction,
+          applicability: desc.applicability,
+          coverage: desc.coverage,
+          ruleId: desc.ruleId,
+        };
+      } else {
+        throw new ServiceError(400, 'bad_projection', 'Provide either id or program and jurisdiction.');
+      }
+      try {
+        const result = projectRuleEligibility(book, {
+          id: resolvedId,
+          from,
+          to,
+          interval,
+          facts,
+          roster,
+          unitId,
+          memberId,
+          factChanges,
+          overrides,
+          sensitivityFact,
+          sensitivityStep,
+          sensitivityLimit,
+        });
+        return { ...(decision ? { decision } : {}), ...result, notice: FACTS_NOTICE };
+      } catch (error) {
+        if (error instanceof ProjectionError) throw new ServiceError(400, 'bad_projection', error.message);
+        if (error instanceof RosterError) throw new ServiceError(400, 'bad_roster', error.message);
+        if (error instanceof RuleError) {
+          if (error.code === 'unknown_rule') throw new ServiceError(404, 'unknown_rule', error.message);
+          throw new ServiceError(422, 'rule_refused', error.message);
+        }
+        throw error;
+      }
+    },
   };
   return operations;
 }
@@ -401,6 +481,7 @@ export function watchRuleService({ root = ROOT, version, debounceMs = 100, onRel
     verifyExplanationAsync: (args) => current.verifyExplanationAsync(args),
     simulateCaseload: (args) => current.simulateCaseload(args),
     simulateIncomeSweep: (args) => current.simulateIncomeSweep(args),
+    projectEligibility: (args) => current.projectEligibility(args),
     reload,
     close() {
       closed = true;

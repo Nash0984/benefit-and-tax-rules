@@ -215,6 +215,30 @@ export function buildOpenApiDocument({
             responses: { 200: json({ type: 'object' }, 'Income-sweep cliff and EMTR simulation result.'), ...errors(400, 404, 413, 415, 422, 502, 503) },
           },
         },
+        '/v1/projections/eligibility': {
+          post: {
+            tags: ['Engine'], summary: 'Project deterministic eligibility and benefit changes across a future date window', operationId: 'projectEligibility',
+            description: 'Evaluates active dated rule versions for a single rule id or registered program/jurisdiction decision across [from, to], combining statutory version transitions across the dependency closure, cumulative factChanges, roster birth_date transitions, and optional sensitivityFact flip-point margins. Deterministic only — does not forecast legislation, COLA adjustments, or unstated income changes.',
+            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object', required: ['from', 'to'], properties: {
+              id: { type: 'string', description: 'Rule id to project. Provide either id or program + jurisdiction, not both.' },
+              program: { type: 'string', description: 'Registered program code to resolve to its decision root.' },
+              jurisdiction: { type: 'string', description: 'Jurisdiction code or explicit alias used with program.' },
+              from: { type: 'string', format: 'date' },
+              to: { type: 'string', format: 'date' },
+              interval: { type: 'string', enum: ['transitions', 'month', 'quarter', 'year'], default: 'transitions' },
+              facts: { type: 'object' },
+              roster: { type: 'object', description: 'Optional person-level household roster. Members with birth_date trigger birthday transitions and recomputed age.' },
+              unitId: { type: 'string' },
+              memberId: { type: 'string' },
+              factChanges: { type: 'array', items: { type: 'object', required: ['on', 'facts'], properties: { on: { type: 'string', format: 'date' }, facts: { type: 'object' }, label: { type: 'string' } } } },
+              overrides: { type: 'object' },
+              sensitivityFact: { type: 'string', description: 'Optional numeric fact name for flip-point margin tracking at each resolved checkpoint.' },
+              sensitivityStep: { type: 'integer', minimum: 1, default: 100 },
+              sensitivityLimit: { type: 'integer', minimum: 1, default: 10000000 },
+            } } } } },
+            responses: { 200: json({ type: 'object' }, 'Deterministic forward-looking eligibility projection timeline, transitions, and analytics.'), ...errors(400, 404, 413, 415, 422, 502, 503) },
+          },
+        },
         '/v1/authoring/proposals': {
           get: {
             tags: ['Authoring'], summary: 'List policy change requests (create, amend, retire)', operationId: 'listAuthoringProposals',

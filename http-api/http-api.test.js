@@ -118,7 +118,7 @@ test('HTTP API limits every compute route, and counts each visitor the Worker na
     assert.notEqual((await post(`${base}/v1/roster/evaluate`)).status, 429, 'the first request is answered');
     for (const path of [
       '/v1/decisions/snap/US/evaluate', '/v1/decisions/snap/US/verify', '/v1/roster/evaluate', `/v1/rules/${TEST}/evaluate`, `/v1/rules/${TEST}/trace`,
-      `/v1/rules/${TEST}/flip-point`, `/v1/rules/${TEST}/verify`, '/v1/verify-explanation', '/v1/microsimulation/caseload', '/v1/microsimulation/income-sweep',
+      `/v1/rules/${TEST}/flip-point`, `/v1/rules/${TEST}/verify`, '/v1/verify-explanation', '/v1/microsimulation/caseload', '/v1/microsimulation/income-sweep', '/v1/projections/eligibility',
     ]) assert.equal((await post(`${base}${path}`)).status, 429, `${path} shares the limit`);
     assert.equal((await post(`${base}/v1/roster/evaluate`, { 'x-rules-client-ip': '203.0.113.9' })).status, 429, 'a caller cannot name its own address to start a new count');
     assert.equal((await fetch(`${base}/v1/programs`)).status, 200, 'reads are not limited');
