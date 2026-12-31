@@ -19,7 +19,7 @@ for (const script of ['build-release.js', 'publish-release-to-neon.js', 'release
       metafile: true,
       logLevel: 'silent',
     });
-    const solver = Object.keys(metafile.inputs).filter((path) => /z3-|proof-check|smt-|explanation-gate/.test(path));
+    const solver = Object.keys(metafile.inputs).filter((path) => /z3-|proof-check|smt-|explanation-/.test(path));
     assert.deepEqual(solver, []);
   });
 }

@@ -33,6 +33,9 @@ Status 400. The body of an evaluate request must be a JSON object, not `null`, a
 ## bad_channel
 Status 400. `channel` must be `staging` or `production` on a published API route.
 
+## bad_claims
+Status 400. `claims` on `POST /v1/verify-explanation` must be a non-empty object using only supported structured claim fields (`value`, `eligible`, `outcomeText`, `citations`, `denialFacts`, `counterfactuals`) with valid types.
+
 ## bad_verification
 Status 400. `verify` must be `true` or `false`.
 
