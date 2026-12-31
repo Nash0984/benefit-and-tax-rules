@@ -73,7 +73,7 @@ An agency's own changes are saved as its own versions in its deployment (see "Ed
 
 ## What is in it
 
-<!-- counts:detail -->In `1.2.0`: **7,746 rules** under `rules/` with **9,809 dated versions** (9,353 active, 49 draft, 407 retired), across **104 programs**, **61 jurisdictions**, **1,655 cataloged facts**, and **6,804 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
+<!-- counts:detail -->In `1.2.0`: **7,746 rules** under `rules/` with **9,820 dated versions** (9,364 active, 49 draft, 407 retired), across **104 programs**, **61 jurisdictions**, **1,655 cataloged facts**, and **6,804 `former_ids`**<!-- /counts:detail -->, all carrying `legal_basis` citations and verified by `npm run check-rules` (JSON Schema, worked examples in Python and Node, quote hash verification, and native Python Z3).
 
 Sources are listed in [Rule sources](docs/rule-sources.md).
 
