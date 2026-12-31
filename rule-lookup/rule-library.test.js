@@ -73,7 +73,8 @@ test('program decisions: every catalog pair has source-based applicability or an
   const register = JSON.parse(readFileSync(join(ROOT, 'catalogs', 'decision-rules.json'), 'utf8'));
   assert.equal(register.format, 'program-decisions/3');
   assert.equal(decisions.length, register.decisions.length);
-  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 115);
+  assert.equal(decisions.filter((entry) => entry.status === 'partial').length, 247);
+  assert.equal(decisions.filter((entry) => entry.status === 'complete').length, 5);
   assert.equal(decisions.filter((entry) => entry.applicability === 'reviewed_unresolved').length, 0);
   assert.equal(decisions.filter((entry) => entry.applicability === 'unknown').length, 0);
   assert.equal(decisions.filter((entry) => entry.applicability === 'out_of_scope').length, 122);
@@ -192,8 +193,8 @@ test('program decisions: coverage summary accounts for evidence, non-applicabili
   assert.equal(summary.byApplicability.unknown, 0);
   assert.equal(summary.byCoverage.unresolved, 0);
   assert.equal(summary.byCoverage.not_assessed, 0);
-  assert.equal(summary.byCoverage.partial, 115);
-  assert.equal(summary.byCoverage.complete_for_scope, 0);
+  assert.equal(summary.byCoverage.partial, 247);
+  assert.equal(summary.byCoverage.complete_for_scope, 5);
   const hasEvidence = (row, kind) => row.validationEvidence.some((item) => item.kind === kind);
   const decisions = service.listProgramDecisions();
   assert.deepEqual(summary.evidenceCoverage, {
@@ -442,7 +443,7 @@ test('program decisions: partial and unmodelled results carry facts, sources and
   assert.equal(resolved.trace[0].id, resolved.ruleId);
   assert.ok(resolved.legalSources.length > 0);
 
-  const unsupported = service.evaluateProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'CA', on: '2026-12-15' });
+  const unsupported = service.evaluateProgramDecision({ program: 'child-care-assistance-ccdf', jurisdiction: 'CO', on: '2026-12-15' });
   assert.equal(unsupported.status, 'unsupported');
   assert.equal(unsupported.runtimeOutcome, 'not_modelled');
   assert.equal(unsupported.applicability, 'applicable');
@@ -458,8 +459,10 @@ test('program decisions: partial and unmodelled results carry facts, sources and
   );
 });
 
-test('program decisions: every partial root has cited active versions and passing worked examples', () => {
-  for (const decision of service.listProgramDecisions().filter((entry) => entry.coverage === 'partial')) {
+test('program decisions: every partial and complete_for_scope root has cited active versions and passing worked examples', () => {
+  const registered = service.listProgramDecisions().filter((entry) => ['partial', 'complete_for_scope'].includes(entry.coverage));
+  assert.equal(registered.length, 252);
+  for (const decision of registered) {
     const { rule } = service.getRule({ id: decision.ruleId });
     const active = rule.versions.filter((version) => version.status === 'active');
     assert.ok(active.length, `${rule.id}: active version required`);
@@ -473,11 +476,28 @@ test('program decisions: every partial root has cited active versions and passin
       assert.equal(answer.status, 'resolved', `${rule.id}: ${example.name}`);
       assert.equal(answer.runtimeOutcome, 'resolved', `${rule.id}: ${example.name}`);
       assert.deepEqual(answer.result, { value: example.expect, unit: rule.unit, period: rule.period });
-      assert.equal(answer.coverage, 'partial');
+      assert.equal(answer.coverage, decision.coverage);
+      assert.equal(answer.decisionStatus, decision.status);
       assert.deepEqual(answer.limitations, decision.limitations);
       assert.equal(answer.trace.at(-1).id, rule.id);
       assert.ok(answer.legalSources.length, `${rule.id}: trace must include legal sources`);
     }
+  }
+  const complete = registered.filter((entry) => entry.coverage === 'complete_for_scope');
+  assert.deepEqual(complete.map((entry) => `${entry.program}/${entry.jurisdiction}`).sort(), [
+    'child-tax-credit-and-credit-for-other-dependents/US',
+    'earned-income-tax-credit/US',
+    'national-school-lunch-program/US',
+    'saver-s-credit/US',
+    'self-employment-tax/US',
+  ]);
+  for (const entry of complete) {
+    assert.equal(entry.status, 'complete');
+    assert.ok(entry.scope?.decision?.trim(), `${entry.program}/${entry.jurisdiction}: scope.decision required`);
+    assert.ok(entry.scope?.population?.trim(), `${entry.program}/${entry.jurisdiction}: scope.population required`);
+    assert.ok(entry.scope?.exclusions?.length > 0, `${entry.program}/${entry.jurisdiction}: scope.exclusions required`);
+    assert.ok(entry.validationEvidence.some((item) => item.kind === 'authority'));
+    assert.ok(entry.validationEvidence.some((item) => item.kind === 'test'));
   }
 });
 

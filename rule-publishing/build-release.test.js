@@ -47,7 +47,7 @@ test('build release: decision roots carry their active authority and worked-exam
   assert.equal(decisions.filter((decision) => (
     decision.validationEvidence.some((item) => item.kind === 'authority')
     && decision.validationEvidence.some((item) => item.kind === 'test')
-  )).length, 115);
+  )).length, 252);
 });
 
 test('build release: the running view keeps what the engine and a citation need and drops the quotes', () => {
