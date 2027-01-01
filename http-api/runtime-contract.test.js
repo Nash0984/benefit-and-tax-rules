@@ -368,11 +368,11 @@ test('runtime contract: Medicaid work requirements activate on their start dates
     }],
     ['VA', 'ontology.va-medicaid-work-req-4001', 'ontology.va-medicaid-work-req-adverse-action-4001', {
       age: 30, medicaid_va_work_req_exempt: false, ...noActivities,
-    }],
+    }, '2027-03-01'],
   ];
-  for (const [state, requirementId, adverseActionId, facts] of gracePeriodCases) {
+  for (const [state, requirementId, adverseActionId, facts, requirementStarts = '2027-01-01'] of gracePeriodCases) {
     for (const [on, mayEndCoverage] of [
-      ['2027-01-01', false],
+      [requirementStarts, false],
       ['2027-06-30', false],
       ['2027-07-01', true],
     ]) {
