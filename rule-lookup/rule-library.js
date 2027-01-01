@@ -10,7 +10,7 @@ import { solveProgramWithZ3, solveProgramWithZ3Async, solveRuleWithZ3, solveRule
 import { manifestSha256ForRules } from '../rule-publishing/manifest.js';
 import { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today, verificationOutcome } from './rule-answers.js';
 import { ROOT, readCatalogs, readJson, readRepository, readRuleFiles } from './rule-files.js';
-import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage, summarizeRosterDecision } from './program-decisions.js';
+import { describeProgramDecision, evaluateProgramDecision, evaluateRosterDecision, evaluateRosterRule, indexProgramDecisions, listProgramDecisions, summarizeProgramDecisionCoverage } from './program-decisions.js';
 import { buildProgramDetermination } from './determination-package.js';
 
 export { FACTS_NOTICE, ServiceError, day, page, searchText, summary, today };

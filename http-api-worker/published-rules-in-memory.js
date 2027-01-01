@@ -28,7 +28,7 @@ export function publishedRulesInMemory(releases, { channels = {} } = {}) {
       return release(newestFirst()[0]);
     },
     async channelRelease(channel) { return channelRelease(channel); },
-    async listChannels() { return Object.keys(channels).sort().map(channelRelease).filter(Boolean); },
+    async listChannels() { return Object.keys(channels).sort(byCodeUnit).map(channelRelease).filter(Boolean); },
     async release(commit) { return release(find(commit)); },
     async listReleases(limit) { return newestFirst().slice(0, limit).map(release); },
     async catalogs(commit, keys = null) {
