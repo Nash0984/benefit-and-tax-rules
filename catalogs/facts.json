@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1674,
+  "count": 1680,
   "facts": [
     {
       "id": "a_allot",
@@ -211,9 +211,10 @@
         "earned-income-tax-credit",
         "lifetime-learning-credit",
         "policy-parameters",
-        "saver-s-credit"
+        "saver-s-credit",
+        "volunteer-income-tax-assistance"
       ],
-      "ruleCount": 30
+      "ruleCount": 32
     },
     {
       "id": "adjusted_income",
@@ -396,9 +397,10 @@
         "cross-program-enrollment",
         "lifeline",
         "national-school-lunch-program",
-        "section-8-housing-choice-voucher"
+        "section-8-housing-choice-voucher",
+        "volunteer-income-tax-assistance"
       ],
-      "ruleCount": 5
+      "ruleCount": 7
     },
     {
       "id": "annual_household_income",
@@ -1168,6 +1170,14 @@
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "classified_cnc_hardship_prior_to_refund_request",
+      "unit": "bool",
+      "programs": [
+        "earned-income-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -2284,7 +2294,7 @@
         "child-tax-credit",
         "earned-income-tax-credit"
       ],
-      "ruleCount": 29
+      "ruleCount": 30
     },
     {
       "id": "federal_poverty_level",
@@ -3037,6 +3047,14 @@
       "unit": "bool",
       "programs": [
         "peco-matching-energy-assistance-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "has_section_6402_c_through_f_offset_debt",
+      "unit": "bool",
+      "programs": [
+        "earned-income-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -3940,6 +3958,14 @@
       "ruleCount": 1
     },
     {
+      "id": "installment_agreement_direct_debit_elected",
+      "unit": "bool",
+      "programs": [
+        "volunteer-income-tax-assistance"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "insured",
       "unit": "bool",
       "programs": [
@@ -4638,6 +4664,14 @@
       "unit": "bool",
       "programs": [
         "liheap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "likely_experiencing_economic_hardship",
+      "unit": "bool",
+      "programs": [
+        "volunteer-income-tax-assistance"
       ],
       "ruleCount": 1
     },
@@ -11080,6 +11114,14 @@
       "ruleCount": 1
     },
     {
+      "id": "tax_court_disputed_amount",
+      "unit": "cents",
+      "programs": [
+        "volunteer-income-tax-assistance"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "tax_exempt_interest",
       "unit": "cents",
       "programs": [
@@ -11395,6 +11437,14 @@
         "ssi"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "unpaid_tax_balance_due",
+      "unit": "cents",
+      "programs": [
+        "volunteer-income-tax-assistance"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "unsupported_pathway_criteria_present",
