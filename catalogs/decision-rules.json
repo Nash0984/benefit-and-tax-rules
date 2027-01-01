@@ -12841,7 +12841,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "9a89948eeaa5728d618c3120e71fa2f0a8cf442f9122e741e715ced03ad574f0",
+      "assessmentFingerprint": "00b315627a7518c4268855524b8c7d06ef602ad32cc26abc373d3ab69d5400e9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -12884,7 +12884,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "c6501c3721e9e1e8bd8d535eae533f8212fb173e16e84eeac3ac4a37b3ac1b87",
+      "assessmentFingerprint": "a97803da915080ca3b6c78327e8574e79491048f93f9f0a54c7127db8ec6ea27",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -12927,7 +12927,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "a9eb00357691094421a0d6fc29ac2044c8f664446f40f834bb6114ccab7c54b2",
+      "assessmentFingerprint": "8cb44e0f562baef48f78773e12421767f1b780a0b4a5d742438af0a9b8bc944e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -12970,7 +12970,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "5a666724755ca2adb395a0885a19a955bf18c1a9d25b6958857b65cf7cbb7eff",
+      "assessmentFingerprint": "ecdcc18da10921f4183303f02cd31658e975f0fd798b5b7f854a1c488b798103",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13013,7 +13013,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "06ad96a841666f65461a19fc36c5e4c5e21e9308cb5206aa601f5c95b26963cd",
+      "assessmentFingerprint": "61530539d806e6ff81dd78b57ef3925ae1ac104654d0470e5af447c26ea8cc6b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13056,7 +13056,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "e26637878daf912de81b5d583ad7bbae8604dd5a215cd3c076a0cff38ea0cd6f",
+      "assessmentFingerprint": "fde507c368c1b84c58d364cb459223f3341e8acf278b5fe7046f77abccb43da4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13099,7 +13099,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "4177920fad940ed5d42492f224bbfa7cda30a7194a37f55a664c9f4e4716bf20",
+      "assessmentFingerprint": "40cf79bef68a42db6d260f42dcf1ec7dc58dcd4142397be5e35a71488ba146b1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13142,7 +13142,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "eb9958ed3705d4dc82cc154aa93305e408e9ff15306fc8bc056e44a07f114823",
+      "assessmentFingerprint": "006327044af3a9ea14c19443686166f20e734ed5da66da956a52b8a873319d51",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13185,7 +13185,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "136ff6564a7462e293967c364ae12b330fa51932610ca93cc46f9b1a3f18adc4",
+      "assessmentFingerprint": "2212a240752de2dc82f51cea66a47d0c4d769874ce521558eba470c95e5351fe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13228,7 +13228,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "cbd006ecae462b99c8277124d06bd6c6d37b6ce8469c4ff2bd7275f0d946af51",
+      "assessmentFingerprint": "0b08bfeb2587ac95ddb52826b8aa6fcb0fd76145896967e4cf4ac79dd953d668",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13271,7 +13271,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "3331dfa48b90354df446ec7c596596adcd31851fa9fca6932b5385588bfe0f74",
+      "assessmentFingerprint": "0bcbd978f403d53bf86dece5c1579da237bc14c13bab83e6f5a485c0721f54fb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13314,7 +13314,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "2480fa8baacb5554572f37145a612b314492d977f1556132a719e42b01aacdc7",
+      "assessmentFingerprint": "0a7b03ecee0a94f868a4e613a1623ffc9617d7dc932407ac0e577cfd165a1fd1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13357,7 +13357,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "521b5e6fde678bdded79f40493da7b545b50a5a8a7c4f2572d210919bde87cde",
+      "assessmentFingerprint": "4aabea54d54c778dedb530bb76a627d309e11ab9eb7f2eba217584b7051e228b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13400,7 +13400,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "816ccec1cc63364ee91723f49fa3d6edea0b48c8e8ccd41bdf213720a46b39c7",
+      "assessmentFingerprint": "e02863430ba97c52564a3dcc04f039fc0efef7e8f3297788c50c66d0fdabbaea",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13443,7 +13443,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "3569160e6d6269f3b79aa235dbca620417264f952ca6e88ecb5208ed18806cf2",
+      "assessmentFingerprint": "9e75d530c66840002815e60f08d00112bcc423ca1768c98346428b390206d5ff",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13486,7 +13486,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "4a14500895765a312cdecc8af16d4cf277a4bd6b092e738e43f9e2e78babab60",
+      "assessmentFingerprint": "4756f4ed01f10eb434f417e689e788fc914ae02a0d1f7e227485dd0824ad981b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13529,7 +13529,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "c51638ee2c177b5f46194e2f05ef78807efb718891f4112b5f11d90c983cc2ca",
+      "assessmentFingerprint": "d48968bfe8d016109cf14965666f720d6c48a2ba68b9d287e8cee6024b93da89",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13572,7 +13572,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "c8da4d6f75617441908d6987859715eb18f2dda858eee860f26fbbfe732ced53",
+      "assessmentFingerprint": "2c2d88ab469097a6416a3b55635562e84af6730d9446121aafc98ee7e71713c5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13615,7 +13615,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "dd20b72532e7dcffbd1231667797be2fa7591285ea9e3acfcceef4644b19cf45",
+      "assessmentFingerprint": "413448624f72f976a7eed1a867ddfe3765212a418d505dfa37a02960a1c5bbc1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13658,7 +13658,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "2a563397851578d29417a854a1e605d99045584843ab58b0565268f16ef229a1",
+      "assessmentFingerprint": "d765b37dd57fc29c75aabce4e9b5b1a803b92753610487ace82bd5fbcf8ba792",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13701,7 +13701,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "50d58a697eba214e688d7fdce7353ee68abb0a8a63635fa4b654b10e8b9cd146",
+      "assessmentFingerprint": "0ed428ee3bdf3be19100fb259e49681eeefe350e32588218fdd053f0f6afac41",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13744,7 +13744,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "2d6696a55c4291237621bd2cfe10a3a3c22116aa89cd22fb243f9be85406520e",
+      "assessmentFingerprint": "7b23d23ee3d663985b7e19f62129b25c1fecf74e27fe0a0aaab9a26765e48269",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13787,7 +13787,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "1d233e299cf14bb1c502908a72c265734544cb02dac306e608072240b6722e42",
+      "assessmentFingerprint": "cc228703ec47d97170748cb9ed1ce1d95b2d1beaba0ad7a596e56479bd6215f7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13830,7 +13830,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "c3f904b22238c4948db8cbcdf2ff62ba158fb1ab59c274ea5b03559103427494",
+      "assessmentFingerprint": "67dba704f1174ae36e5fbed6fad8c2f6fd30ad360f098b7f2f6fbeb1eba078ae",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13873,7 +13873,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "791c266381ad189863a693ffc146d5030d96bf530c4984571c5a09b62c2fc68b",
+      "assessmentFingerprint": "317e1b2d64a1fbf2593eab509358cacbfd8a3b33a72795f8be93f730d5156544",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13916,7 +13916,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "598a5ff12c7048a8c3540fdc2dc27f139e4e12ada612efc5329bbf2cf21f188d",
+      "assessmentFingerprint": "fdc6038dd40a4cb2f84a197d32d49a30c80a94bf193c68b15daffba19f7819c9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -13959,7 +13959,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "6df7e8d07778bde8fc5d80e50cfd560d7ef50372a56b29fa37eca985bd1742f7",
+      "assessmentFingerprint": "88d330affe964e665d7bf24acaffffec63589214637f1168f04f4eaeea667cca",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14002,7 +14002,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "ece5062c35d70d7aa96f6647c8417cdc791e43dc1d86623313a1cd81a6fd0dc8",
+      "assessmentFingerprint": "31abbe804f75d42fbd063dd6acbc1649ad02d18abb32fdb35b8c3bdda0b7c6d7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14045,7 +14045,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "2091768bc16019b17da1b81f4b9970babe16cc2798e2aa33f9c01dd326175833",
+      "assessmentFingerprint": "0e3aa7c4d4bcc88e5993c98fcbe40372a22db3034474d8ce122e4316350762a4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14088,7 +14088,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "c171df8d1f38be4a561bddda83bfcafcc15f4ea0f994d436c8035e54d5e72a9c",
+      "assessmentFingerprint": "73af8765a43805f8ce7065723eea417d68ee2de9f2b48b315f971b031124c717",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14131,7 +14131,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "4a90b3837e293c4cab67b29cdd0994cefdd7de03773df2cab6645dba95ff5fd7",
+      "assessmentFingerprint": "2183c906728199168f7c79e61821647233705141cc73d0fd7c75e9c984501799",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14174,7 +14174,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "7c60f76154f6f8b1eae9888a0ccdb64c26135f51c8964bb321b0cc7d223cb7c3",
+      "assessmentFingerprint": "b1938cc91217a991680447c03380c86b88a56ff04602eb3f2819fa5f2c62496c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14217,7 +14217,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "7fbdcd57c6200bba76231c299ccaf31638c8d264b69e243bfacc48b4a420580c",
+      "assessmentFingerprint": "e6e17948d2308771f16aec3cbdf785bdbcda637d0c0cdc1eb03b688c5d06b670",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14260,7 +14260,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "22fd7c6c034e7bfb9599c5f712852c45a8f1841847c85bb972d06b495a4df074",
+      "assessmentFingerprint": "a21a23590ee9b36227e9c822f94381e3c676f2d051a7dcc4e2d69f01958be570",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14303,7 +14303,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "ffe52a31b7ca10d24a218b92a81afc24faf4f18e7ced7258e3de8cc1afddf855",
+      "assessmentFingerprint": "67e741182d8dfa9f2f30933e03625aa2d7ecec08feb48f2151bf01cfa98e8f05",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14346,7 +14346,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "be1ae68794b89fcdd757e53f9eafca7ce25d7379d44f3cc43b09a13da8792e5f",
+      "assessmentFingerprint": "99619c0dd40c75dcdaf9860063190e6f5dd991db58a8195aa4d1b248da19a797",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14389,7 +14389,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "c819ab750366dbb6a13da75d2d8dea5ae144eda467fe5244bc03a6ab08e00dfa",
+      "assessmentFingerprint": "0e98b2bf4b56a82edacd9585acb77c5d40a4e0ff5281d9364fab1af7a3ef7634",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14432,7 +14432,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "eaffdc0eb87c52c01af5f279e8179a1dbb57751063b33f7967c0a24a18ced42b",
+      "assessmentFingerprint": "1b308a0c2d55f0a72f06ea3902495c94dbba998fb6d339aec4d84eca18594f39",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14475,7 +14475,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "d069fa3fc984a0efd93de66d60753610059d12ec73325ffb9761923d18bf3731",
+      "assessmentFingerprint": "8d40db8c96c08e87ae91723d5f975b694f74b11f8a378c1b1b2f8bf9bd89e513",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14518,7 +14518,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "6b8bdacaca4457b783157fe290ec6275b3ff83f3a79ebc630a1f091e828af8d2",
+      "assessmentFingerprint": "b6b1f61dee75a77d740679c22607732931f14339fd948b27c659b2357d253d8d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14561,7 +14561,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "f31e61dd029a6377d04bed6d7c84e99c88e037459ee1f4f61c943a453d392def",
+      "assessmentFingerprint": "53315ad5b72b94c43c3990217dfca7c8b5d61ecae6afa36b86e7ddde7afa6e21",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14604,7 +14604,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "7f73bd304985b7fd608ffcdbf672834c35f8e1f22e39bafd21ef6889804e25f8",
+      "assessmentFingerprint": "bf1a0a9ce87316ae2c85d0f4caabc6779a741db3e356a7b5e26adb74607172c5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14647,7 +14647,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "20074024b6d2bbf12d17e640f7686ce6b49ccca23508a3168f6f95853972d684",
+      "assessmentFingerprint": "5223ff3747c22efcb15813ceacff63db34078ce6bfdacc366cb2d6ecd2e68911",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14690,7 +14690,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "5378c9b5e1e35947e0b34c687306311401e2e1956950d7d5e077039abd71c3f7",
+      "assessmentFingerprint": "db1a3358e449002ba86f093241c6a37d58ebbfe586eaf9520f1032e43123217a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14733,7 +14733,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "04362fbdb18b5886b95f09085b53341cbe20f377277fc0998e5dc651cfa1e9d9",
+      "assessmentFingerprint": "91a8c56e949b132966900e93956558f31c979a2e74a462fdd918b641def3e6b0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14776,7 +14776,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "7dc651b1ae523b9a799784eda03fa1f67f53d0832d161faadf94dcb9ade9d923",
+      "assessmentFingerprint": "8fa6ce1320be7564f3c4d73a0d72c6fa9681a195ca3b356958931102b9ec7f20",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14819,7 +14819,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "bcdd5dd15cca901cb7edad90b3de73019129b06346b33a3e82ea4a6ae4aedeca",
+      "assessmentFingerprint": "7dd06d8c167fa584b8160b2473b2475bd14c961f70c942d8445c0b4c2fbec11c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14862,7 +14862,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "10689a4a4f0c197c526442f8295760598c37394b716b7f1ede15b5cad104eb4e",
+      "assessmentFingerprint": "e02692aad7a3f2efca9140a97e76296d7627632663da90ede48e801c7f8cb80a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14905,7 +14905,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "ab3c70e24726da4a39f16de49c9502dbe9e5ea635373975ff972c7f2c4a64d60",
+      "assessmentFingerprint": "1e7f7b1778fbb7caea653d5bb9afc7865505280fbdfd12a21f079583e95e75e7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14948,7 +14948,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "7f032ea3b43b3fa81c80f0d048750448f256b23e8fd99a7334956dee9c55e5b9",
+      "assessmentFingerprint": "2e9360099d148a0d1b9d46b3701cfe6d9b609ae238d69ab2f640e85b94394957",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -14991,7 +14991,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "26d5615db32aa24a243dc0b1449996c419147da35b5391f95ad55b4c0f62850f",
+      "assessmentFingerprint": "30bed432782efd0354b4d0d8d61cadf5be94d036fb7278f015f3a8eda82a22d4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15034,7 +15034,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "a7103067e6b855d8215361cea9cb7fd2a09448abc68914cf687e1f0ec9a6db14",
+      "assessmentFingerprint": "6355d5cc0f1aeb02f4eed3ba942e3471177f662f383edbd349e46a92577818ec",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15085,7 +15085,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "352464f5d1267da59fd0c6dda3444253ee49029c0d8b676fe911a8c2e02bef47",
+      "assessmentFingerprint": "cb3d85bdbcc1ecbc8efe1cf43d134299c252fd39f89fb65a5faee50d368050cc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15128,7 +15128,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "d61bbca662949592fc1a0eedfb89ed27d64403aa121f965af0731c2818b3dcae",
+      "assessmentFingerprint": "eef41ad0261fe4cde4bc91806be3e4f68449c6866abcccc33b21b6ddcbe00ce9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15171,7 +15171,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "3a1d5ffd755ce7f42ecabd4f2c9366564f9f41c61323df167a314cfab9dcbeec",
+      "assessmentFingerprint": "c44771779315d8b1d3c68c12afe5594b2dae3179e878adb93c625e5ba282e364",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15214,7 +15214,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "f46f306cbdfbb508e84e1e57a8fb468284832cbb1b5fac5b9a30c6a02047b842",
+      "assessmentFingerprint": "b9452548b9b196af20c45a3bd583c0cc1fa9dd8fdc994a250a99df153a1a476f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15257,7 +15257,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "3499999b6e0064703a78a3e867c5338f24b974650858bc952ebe6165466b5f36",
+      "assessmentFingerprint": "42d9d71e1a07d99fbe1c355c5464049a3a0ca7b4dc70c8f1f69847e549eb5bc5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15300,7 +15300,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "0ded0308b3bb5a27f0f7c05b1164c956786aac66d1b946fa1cc52a99dc16dc8d",
+      "assessmentFingerprint": "7813d05bffae041c4696e2da2a2c2820fd5b2d758cd2cc395623718af9d0fc8c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15343,7 +15343,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "37dacfb51ef462937b99ed6afd1438d11a025a122b913dd455eb4667bcb28784",
+      "assessmentFingerprint": "0973ef33eed5131d22c683cd37dde25bb70a4789a47cfeda1e4bd6b35131921a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -15386,7 +15386,7 @@
     {
       "program": "american-opportunity-tax-credit",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "7beb40935a849989fdba86cfb1ea4a96cc126f1c20f7c13db8cfbc94b1f321df",
+      "assessmentFingerprint": "7e9e7094ce4df5c000fde5ebbba33f70a7cb9342a29fb8f0a310c7dd3503432c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31502,7 +31502,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "c68203dde7c10dad17395c28f69308cba6bb121365d5dc7e622337eda184824a",
+      "assessmentFingerprint": "35ef887633519c40076d4764cc2f1f3d95696b6c862a40c455c8353c5c32d682",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31525,7 +31525,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "0dfbe5e2684923673136d24e4afe441e20b642d98342ca0d3ea54fa75b55d544",
+      "assessmentFingerprint": "4808ee001849eead38edeb625ca9eeeee39ec37d37c8032251f3f9afbcdd5811",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31548,7 +31548,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "57e4b89f4fc2c82d30f63725076f6f2c0ed4021b47e357e61232c25ce7e3a1dd",
+      "assessmentFingerprint": "5b7094bb6b1971236cdeb4e5f4a2a8c03e50565429f26d7cab17348092eff8b0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31571,7 +31571,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "33259ef532a8386d46aed3097a6f89a2fc9a01a3f98cfdd1f227498c1a4ac326",
+      "assessmentFingerprint": "40bc2a3ee638afe377eeb8bae4261ad04b1ffd03d5b5c83e5d8e42282fa51fd9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31605,7 +31605,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 86 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -31630,7 +31630,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "90f5a7c085d21f26fa2bfebb0de41dc956dc336d509621793f18935c3ceb7fe2",
+      "assessmentFingerprint": "41412c850779521c64e5dc96d7504578ee061fdf24fd51ea7395ea514d32b74d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31681,7 +31681,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "41fc6ad7107df6712f0de3d8cfe0221cdc5f8307b6072294e8aea5bebfc98db5",
+      "assessmentFingerprint": "177322e9a0f1ad5beb74c648e5e9bef26950c9f48a8733ea38f6e8d93f0fa6df",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31724,7 +31724,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "ae516cd7d1b1232958c5d6b20392ea9f4b98aa1c60f36e21e16c283cc5de41ac",
+      "assessmentFingerprint": "ef071d9a723753dc6bdb73c622d1e11773041c2e560f05b992d4f8af91ade182",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31747,7 +31747,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "5b811b8c7c8f1f728fff91d11bf67e04511a8634ec5b36b08b3e6ad152164ff7",
+      "assessmentFingerprint": "9de4091b39f105f18ae4164eb9e1a1b5a9f17a46c10206d421b1b5e4f1f44b62",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31770,7 +31770,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "66358ecda7908b4f42bb0c5d23ed05792b1c2e035cbb15b1dc861218d3a88378",
+      "assessmentFingerprint": "313ec6167e06d0695dcabfa492118bf5f0a6503f2aa259b4e717b773247f45ba",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31793,7 +31793,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "6c173939cb35ce10f95c1090b913539615acfb676e196e12da94c7e959ed5399",
+      "assessmentFingerprint": "89882c5c1988c7e93f467c4adce63f22c34dd1405cca14d10d514a2fa63a967f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31824,7 +31824,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "6855f714d98307c9a6c488c6621bddfb827611487faff6b1e273c93e21c46695",
+      "assessmentFingerprint": "f72ef2f34f580b24bccd076a053c28089b1820f138524764d2634455fd92fc18",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31858,7 +31858,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 86 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -31867,7 +31867,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "96a0107fafe13e0fa55440d45d4a9bee337ecea040a987c4db9a2eaeef7effe9",
+      "assessmentFingerprint": "07208cb0ece0c1371d8f8e2b80a8fca8e0df3fcb2970705ab0325ffd8e125f9e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31890,7 +31890,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "6489189871975a0c56e7cb5d6ddd333f012507022acb3a711ba1c73151d30bdf",
+      "assessmentFingerprint": "91fa242ee08366fe2443a496e009c6d15c3c609ad98984a1c51f343a5d5ff769",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31929,7 +31929,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "c996900652efab97c701477515e23353af12f2cdfce358b61bfb388d21fb1146",
+      "assessmentFingerprint": "159196ad31053e2b885f17d373c191612ca4255b3a87a79f9c2bc22a7127c438",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31952,7 +31952,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "7b8886dd53473a80c5cd9799b7883824ab8dee102ef808358e655227f0bb5c31",
+      "assessmentFingerprint": "cbddba2a4a39b37243878f6859b6e80597b40b9650725f5fe9e3a4059a33ddc1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31975,7 +31975,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "273ef4411edd86079d7e8c5cdd0b712815c8c88e69841456e8a0be3006097d56",
+      "assessmentFingerprint": "0310e6d55507c5d7f4d6a57abd882a42d1cd12327f0e34623b4871a08866b1dd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -31998,7 +31998,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "28c9533ef3f0b19154a2ceca957e8480dc659a806063466b60d9721710a698ec",
+      "assessmentFingerprint": "14ea06eda16bf6e7394342f371595e0dd891659ad35de28198fe6b5577f03358",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32045,7 +32045,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "3c7728aca8f608795e74fafe423e957c94108030e68e95fa8e89c38ecb7e78e3",
+      "assessmentFingerprint": "2585bdb5777068c2b2a8b49572e24f135d35762ee54f0c451a9b48acc86d8f8e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32076,7 +32076,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "7eda993abffe469553add9627c25fd67fb529083c1e05a4e801d54b2282f6440",
+      "assessmentFingerprint": "6e18f7826a058b844f6acc9943780f49b9fda8917397200d10eb773d3b74f214",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32099,7 +32099,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "1029b15a384b8917ba9b5d94bca5dc00a2849341b230d522362a3fd7af4478b8",
+      "assessmentFingerprint": "280bc5f6ce45da9eefac03c9dd6ef6768984b81002d436b48bb82c783623efb1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32133,7 +32133,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 86 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -32142,7 +32142,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "f86ae0d7a49db6efecc18342e2d75439a2eb3ce461908dfec540b7d9987d8f90",
+      "assessmentFingerprint": "9552b8638adfbd03d7d8a9c9bc3e1c88af721401290ba5c67c2ff3e4c81c0ccf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32165,7 +32165,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "7aede1a3865110f009574d06754bd1c2a8278162e97af15bbf200dd8e893c95c",
+      "assessmentFingerprint": "b29c9bedb451a9390e1f049c6a7f1aa6ac8f122d947360bc0c4c8e582ff43294",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32188,7 +32188,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "d7abf846476483819d398cce1a608b1f2bc40045c8f9c9c04f9f3c5a17b699cd",
+      "assessmentFingerprint": "ff2ec2c52b08de77deb79da34409238bc15f1c919360adb8faf5b8d5a5806f40",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32211,7 +32211,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "8993ad6afc97e77bcba7ad717934bb2054d883d9dfaf413bc9205be83d24f09b",
+      "assessmentFingerprint": "095a673ad2eef90468e51600bf090a70a99777d445caaea6e7fc64eb801f7ac2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32234,7 +32234,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "64645fd27bcce8a06c77e86a67eb3f30c159d8998c93ffe52ffe50986eeb9b6c",
+      "assessmentFingerprint": "de6a17d664195e04fa7269276f2379142581b2d74d2e8a80b7e7d9a63d5ece03",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32257,7 +32257,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "e0e29d20a5a016adf9c1d78c275c0abd53566689ec0c4b7a411bdb98fce40552",
+      "assessmentFingerprint": "e47cb07206cd8a359b3980162ca50c097e04b05b067b7f6a17c108880811c3f4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32296,7 +32296,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "153784a6ec005f828f50b862cde0c8c901c007dd33804e7d615b3d3b7fad0e3d",
+      "assessmentFingerprint": "be2093d7a3138a334eb58e2ecf46f595c723bd4f9f6b6e71193af0b6a67b51b6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32327,7 +32327,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "a4ace9485be5f9f37762a91476a79890581225ea15b09a827ed4757e6cec1b8a",
+      "assessmentFingerprint": "cf0649c0226356e5a52c53386ed83db9f90fd8efd8f12588780afecfae4d3855",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32370,7 +32370,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "6d707911c907bfd396b16aeb5fb710a39bf65fdd24ee455b160480096b1ff0dc",
+      "assessmentFingerprint": "8ac9ff3adb1c0a2f4d3e31042012bb3204c83f0a0569c45b958714ebe933ca4f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32409,7 +32409,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "3572b6f9da89ca8d4207ab6be34b4543f159552549fde35c2fd16d29b8c0ffbe",
+      "assessmentFingerprint": "8840f4ea6c73ffcdc02c168093dcdf8cdffc80afd85190ac1b4d999306f664b9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32432,7 +32432,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "828e3012d09ab1d37c38e481ad3a6e8a6e3dbb3edcea0ca9fa8201c89c83cf7a",
+      "assessmentFingerprint": "4f3a7194f8ba8de35a0bca41cf279c04b049831e9b727a1c0e17fe2d3332e76d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32455,7 +32455,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "a3aaf85fedd67ef7d5b8b813fe971fac6bcfbafb3053bea24cab2e9a7a850568",
+      "assessmentFingerprint": "8d6a2b4a4a9293fa6e6a252a1d474625e0e19cb068100bcf8fe5cf0bf3d08794",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32489,7 +32489,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 86 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -32498,7 +32498,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "dcf48e3b6efc4dfc47698b7f198448df378605e05a9fdaff2df1c07fa1faf422",
+      "assessmentFingerprint": "2ec2df687df59f62784b3b1d6047975ddcb110c7ea03507fec6ca33f96e0d9d8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32521,7 +32521,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "4c8eb31cb079d548da55915c367bca099b561f8944267bc506d8ec33bb8fdc2e",
+      "assessmentFingerprint": "937571760ca7f498a31f7be86af856feb9afa28decb57a63e812d1c429ab3011",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32544,7 +32544,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "e45b86fe88d682dd4912506402822826ecf94d5d3ab503408ab454cafb179acb",
+      "assessmentFingerprint": "6e5d122e87d9515ff73c38b0c7b27cc3ae28d84b56f2efcd5afce03fbf4770dc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32567,7 +32567,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "ccb69fcef3aa794b4f556493bf812ae4b2e012e016f6e820fdfa4f83c4931395",
+      "assessmentFingerprint": "eb4370a201ea3e487ed888d9e35c6da025d9a306d2b4b6e35c76ce3bde887cc7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32590,7 +32590,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "cf405e8be369fedbde5ba105966d906b604edabb56725d42b7436c33986b2af8",
+      "assessmentFingerprint": "599bc72d35836e7f119e545cd411c471e94a0ce2d556ed4f41559fd3623d198d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32629,7 +32629,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "e294546525e0a0bc42ac5b1a05a858d1abf12e22f1d95324cf3dcdc1358dcd56",
+      "assessmentFingerprint": "02d9bc1e54fd26bfc8d5fd63e0b6faad68aa769cc90f76aaaec34d4e5a8d93f7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32652,7 +32652,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "f5ce843338fe3ca86532a13704f850e2e81c3ed85d51c390b0ac919291198249",
+      "assessmentFingerprint": "b504b4d0b4db6f957b4d31ff4a9bf5460bf4d6a48448c2ce4a8cee767194dd52",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32686,7 +32686,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit/US",
-          "description": "inherited evidence for child-tax-credit/US: 80 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit/US: 86 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -32703,7 +32703,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "12764c632db46d4922012f4a1fa42a6f87dbb20032103f6727bf74c5aa1e71fc",
+      "assessmentFingerprint": "5b3cd7777738a9c703807637b221e43b95cd84acfe81b9e3df65bf7fc91249a1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32726,7 +32726,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "cb56930c36d1142ca90b4fa207dbfd9660247745fe884b8f08056617696335ea",
+      "assessmentFingerprint": "8ae24a67dc7e0cba1dfc0ed095796941f0b8276a43a589b236569d90a867845c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32749,7 +32749,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "eccb52b527fc131e864e8600d7c580ce7d83f33fc714ba67bcc39d393d0a54a4",
+      "assessmentFingerprint": "e1ba74982429fb875ffa32f144fbe78c2b072c0e52478895fe73e35e63c8fe93",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32772,7 +32772,7 @@
     {
       "program": "child-tax-credit",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "16c2e7bed732c3a6828f30dbdae09d1cafcf04d07c6bfaaae04811955a883467",
+      "assessmentFingerprint": "6e2efdd011500463bd0b9729f5bc3f8a6f958a39f5e75ddb334796b02ffb1785",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32795,7 +32795,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "3973a1a3d01b8bbf84eb888fef2574458774935ae0e4ef6b81cca5fac1d30bde",
+      "assessmentFingerprint": "8ebb68a96b6666fb9080fd9874073542f927bcbcba65ae4c9abdc8169430e047",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32818,7 +32818,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "83a8731696bf243b4f876ca70915cc52b06ff10d62ebed25cc708002f908be23",
+      "assessmentFingerprint": "5559dac4450dcfc42b5b0308952eebb36f9903bdad0d201d107c0b5be9f26420",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32841,7 +32841,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "5db7bfda930e24fe56ffb58b0db932f8871a1541ff5a56c3b727a4542a47b6b8",
+      "assessmentFingerprint": "c21af2d371239c7c68617cb3d9482bfb7740b06ed3f574a970430aa547b6b54e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32864,7 +32864,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "7c5e1c4de32465af67cf181d326ee0085929c043910a0165c755bb41eb2f38c0",
+      "assessmentFingerprint": "b1197d98b438060c98b73425c78fc8e0fc2f6cbad3f9b55ce0c2a9016ab41930",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32887,7 +32887,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "b70868ccd4eb1c0a16939024130a41f104672980598f5389d7fd940ba6072fdf",
+      "assessmentFingerprint": "ca8eb7b67eeb338cbbd6b02e821cfb49a4fffe84096b933220beb81e0ce81945",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32910,7 +32910,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "f9b65690d88d596aca0720db61fc92eb21c883c2fdb4a1655a410100cf299255",
+      "assessmentFingerprint": "7e255df6bd271710f6575a824b05b3eabc7e781bcba98ffd328c3035bd042390",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32933,7 +32933,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "d795dbf86add2f0e95854bcb4810a92c4703bf95eb87358af9ad0eb6dd94024d",
+      "assessmentFingerprint": "544a8d6cdaf2a6c37b26e1e4fcfc5a50bafdd31cdd57ec201a0d6c56db55d251",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32956,7 +32956,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "fd99fd2d931cacfb883056c5b9509ef90bf2bd31922af65ecf465f2402319e56",
+      "assessmentFingerprint": "651b00d422b26565b4cb6a8c5652fd4782c35a0c9de0540ec7d407c464df2d49",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -32979,7 +32979,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "e4dadaa190b286b4467f36dbe55b37d83eaf089487bf7ac8bcadccce1986020d",
+      "assessmentFingerprint": "b0afd72c5ec1220e75d7fcf27309f3e30024fcea37aa3eded521c98ca8c4fa30",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33002,7 +33002,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "313c0973655766a0691e262e6cc321af8d45dab316c6670a2357451fd8c79dc5",
+      "assessmentFingerprint": "c3a3a9d769a5bdc607f05d86d16f6ecaa800d2ba982696279f850a2a97ee7cd1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33025,7 +33025,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "850c32ae4a00063e20e0b7e34bb191659a841511f2e159e3b3a19965a6064fa1",
+      "assessmentFingerprint": "5f80f48b563906434a7e81b230ea524f92005d369fa64f4857dc61f9015d4b62",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33048,7 +33048,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "19fcc944e4f5df359c574175dd531c72191774ff9e00523c86031392b02f100a",
+      "assessmentFingerprint": "fbf1609843a3ab4091ed183a7daf5c146570897e0d3b5799d6e89cf01e81584c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33071,7 +33071,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "f2ba822bd2bd83e8421a646acf5a423a414448d093537bcbb7af57b61ae168c5",
+      "assessmentFingerprint": "288707d9c782eb4c046e7a426596c99f027cbd30e37f6c00b1fe3173f8123e6e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33094,7 +33094,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "fb527dcf471263b79d3eb1e068465860825c2ae92962c89c574d9bba7c678643",
+      "assessmentFingerprint": "1e26c27a4d24a54714480549bde03d2cb1be768631c86ddc79a53dfbdc00be6d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33117,7 +33117,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "41b876942639d9cd7aac6585f4e9b12d2780e8fdc9eb5c86b51aa6dcead68be6",
+      "assessmentFingerprint": "cbb406ac5bd2679ec943eed1da110fa978419ca4c4ffb2f01d7ab5e1b45df672",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33140,7 +33140,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "d75c03a0c75d7a69409e37ed1d62532fd17a8a1102137107cb40716f8931b956",
+      "assessmentFingerprint": "8301b71957bcca9e7654bf6be71fd7fce9a4a2b1ea664ac320362fd34025d13a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33163,7 +33163,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "a32b960f684bf1a1583047775c92c60400b4da43a628fa2ea0ce195f2cfb6582",
+      "assessmentFingerprint": "70c645df9a8b9f8bf6643a04f0fe895f52b123809314b1c43b9e675a75041fb8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33186,7 +33186,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "ce13aec5a5b33b934cc7134fd79951aea770258b9521362e59480121c771d0a6",
+      "assessmentFingerprint": "af25a91a45e6ce8eb028f8b3a8ad284fb81b808e145fca8c41f38bca6c06fde6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33209,7 +33209,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "abc84cfb348750665f8fd1ae648760eab2a3e613067b96c478564613eb4928c3",
+      "assessmentFingerprint": "0ad10b88f54e2c729db3e0d486f06a3032b8fbdbc9c68ebec35eebaa09218c22",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33232,7 +33232,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "e90baa039d920fb24e02c142e2b53b7bb7690d2cbaa3039bfd221b53979658b9",
+      "assessmentFingerprint": "3e2a15bf63dddd0ec5ef45092079d6a73c5e8a794dbf2e93fd826a786158854a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33255,7 +33255,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "4e7c0990dd5ba012f67d0eee4f462b6944c783b5c9bd4f0cf23e55364f7a2e64",
+      "assessmentFingerprint": "88467bba6b7a51018501bedf9cec4a2603488eed14192d2d59ad53b5ef2d2215",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33278,7 +33278,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "b0513cdda6d15c93a6dbd62d54fc3727006b301b1d30091c78b9602c08fd7c7d",
+      "assessmentFingerprint": "409e1815217856259c91a073b7c06f3b01e506abec30a9cb7e5e946e08a0a884",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33301,7 +33301,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "e54217ce88f31bcd6baead80448ecc1b4e9a46669271db3b81d4e9697f22df55",
+      "assessmentFingerprint": "923acd1ac3a7cadec56a414bc6286f83121bf5fbdbbd4f64774f314cb2ede879",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33324,7 +33324,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "c6a0d56d38bfbb16b25b4550a01e1dc8a89e5e6f2ab550779dd149f6249bf234",
+      "assessmentFingerprint": "db61215aa017dc26d153c4dddaf88418d34e4365a24eeb13b54845efb1ff9839",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33347,7 +33347,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "07f015b9e4f7328f312616b1d82159ef769672415ac3f13d4b4cc7b58ff8b825",
+      "assessmentFingerprint": "43b3ad00c89470a054bf9466f47e6b100c634e6b503b747090f2ffe635e880e9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33370,7 +33370,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "6f5347eeb9c8953e7eebde84f409b5a69c055b4e8039a1ed597b4c00568fea3e",
+      "assessmentFingerprint": "48a9690be833cc22a29cb6a239a8b3217ba8e4ca07c3d58af568e7105b76778e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33393,7 +33393,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "34374a843151e9fa425f34ea80430be17f964be2c7b3e12f8a2f4aec4e691b18",
+      "assessmentFingerprint": "639c032227cadaff0c4eb780cfcc6b7a85de923ac8b6ffe01ee7e2d9ed8411cf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33416,7 +33416,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "03f823085ffedb5a9f2c5757c891843607d2f2adf830397346d056315f02a53c",
+      "assessmentFingerprint": "d71347597a4689d2bb9fbfc8c3c2ad2fd97cd96aa38653369416b6f394ab2dad",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33439,7 +33439,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "58b30555c7d542673853be364ecd6abd4a5211e882ffcd3283f33486f63cd96a",
+      "assessmentFingerprint": "904be17dcc1a3d505a4808bf5d25d0c6a690474150b6ed5c030753be1714cfc8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33462,7 +33462,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "e1e590e51018d6f37eb6680676207bd9c34c5d987ad4efbf48a158b34bf164f2",
+      "assessmentFingerprint": "fc5e959ac7f880c1a4c759e19f6b029b55fc7528a7336c1d67edfcd36fd965f6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33485,7 +33485,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "2a3b4e3bedff51efccc9b380d581664ec222fcf52bf62e6e69ace2fe6d148e87",
+      "assessmentFingerprint": "22ee389f3d1161ac4b67408dd39e9d4305a819e6d7d47b1610052b492038354a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33508,7 +33508,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "4e1db122fd6019a570805c6a5627880a0373c64639c4c8b506eb6de554533e24",
+      "assessmentFingerprint": "b13916b9b5fbc1c89dac093e62e8a476ec24cb2aeaab663a5439c3e29b803252",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33531,7 +33531,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "231bf74b2c80f9a153da5468cec33e6dda9a997fae21670c2ec77842800e9391",
+      "assessmentFingerprint": "432beab950e1c12da035b07af09826395399ea1a1124d76c00babc80da12566e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33554,7 +33554,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "933c9dbb9362a0405b86b5ecd90a10a595c3f8cbb322e958c2d7998a92616e06",
+      "assessmentFingerprint": "2ed31972bbe2f6730396928dfc4e4172193c072f236f20036ec364ba0128db93",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33577,7 +33577,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "4d5acffaa7425cf1c9175fc1619e0954beb3373628cb00808f621f068b8dda0c",
+      "assessmentFingerprint": "12d1c9657a22d097041fff85c34040f707962fce5a06102f004e8d02730b7ab8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33600,7 +33600,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "701dde00537b34aab29cd060221a2327fbe73fd2ff6eecb5a979fc3567d47b8d",
+      "assessmentFingerprint": "8092c87239d1cc4cae89bf04376c473b246767af975e756432a58ff4311d08a7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33623,7 +33623,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "832671c8f0dad91d36105d4d5327d941a9a5864488135b3ef47090bfaa0deda6",
+      "assessmentFingerprint": "f4ba027fcbb01880db0f79d7af5a4e4b825a88256709d67aeb7858dde6c14658",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33646,7 +33646,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "d5791bcbd2e0c6c4552a3b9eff4399b3f9fcd1c4605e7f24cbc4f3f00252a523",
+      "assessmentFingerprint": "2e83e01edc1125b71204b9a898436a2e1e584978d30438ade18f59167966c840",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33669,7 +33669,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "09263a7ad7817b8e08a476dc313a9d0c1b36c73a3ef334fdacde0d2abaad9548",
+      "assessmentFingerprint": "26cd5f90853ac0d4c25e96d865ac4a4957d42e59e9bee7e5bc544af37cc8a437",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33692,7 +33692,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "f8615298e6fb2a246bec989aa71a7992f41ee734a0e5c175b13ba1068b61d0a3",
+      "assessmentFingerprint": "1a7c584114916584f9cc353d5f466c50a7c2dc9bcbacca575bb77e27940f7d3b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33715,7 +33715,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "2c2c8bb680d18cdcdcbd0e866baa83ac6cb208acf5c65b58a74f8936b604134d",
+      "assessmentFingerprint": "a873868e9bab5c23162eeff9d24c9cd6e49c7e9788d5816e08a8eea8e7cffec6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33738,7 +33738,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "a2bce8d86444db22fa0030252f317b858d35a9a92386cabaa967620d5c337873",
+      "assessmentFingerprint": "0f2f9dd75138f6f932a38ef4068e0a88e98582ff3643f61cd1978049d58d448e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33761,7 +33761,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "bfb5dbe9bf85b0faf3de86842da0567a586f2a33c2bfc994fb4b34283e8783ba",
+      "assessmentFingerprint": "c88235e87bb83f6e64e638aa14f86eeb971242d43c97dad2e1673e7b2d63efc9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33784,7 +33784,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "0fb7d7f95605bb405d2cb93bfaf0e72052598a4b593469b7a9f8b0521a9db15e",
+      "assessmentFingerprint": "e274fe93cac86a700b73259a78458345291b7d07822d6dfffa52f9a3622b2ba9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33807,7 +33807,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "63f4f033f7a1ff8223e02c3fe6c7f12501e54d2b38eff93deb70c747a78df1c6",
+      "assessmentFingerprint": "be2689299b9d5c5200871bc879b4c9dc3051cb2347e9266a77f40467dfabfa25",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33830,7 +33830,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "768a48cec439ac539ee794c84a6c996183de2df6e31eb45d2f15cbb979cd551b",
+      "assessmentFingerprint": "45d4e233a08134adbd0535585f34a88ae16c9037f9dfe06adb2252190715b529",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33853,7 +33853,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "126adc1328ab96ca40c763cbb6feb99597ec2edaaea9c8c2ad5986b0807be3db",
+      "assessmentFingerprint": "299b7a4b335c5dd40ee8bdc53dafa4db996a6999200fcdf2bce99f0455bbe7d3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33876,7 +33876,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "c3b3802eea0ff3bf576e91bf333224461817cfabbb8ad3eaf630c04ea4a5e17e",
+      "assessmentFingerprint": "870cf5f19f8104fa334fb0a7eb852ab76cb0112fdebee9b242a1cd6b779dd76f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33899,7 +33899,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "8911107201ac55ee4eb49869e78e58691746844688756f6183ed270afb29a01e",
+      "assessmentFingerprint": "9214e84477262d75e2b9664c5fc19a19c9b811a83b7390c2283808ed53595de6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33922,7 +33922,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "ca5f466c3b5adc02cd8d8d0c68b5e46d53359900f64efd52a43683f584bf9084",
+      "assessmentFingerprint": "b6132239e0f082c36f3dbfbefb876631822ecb612d978866dea8ad12aaaac19b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33945,7 +33945,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "6f08b5acb42b84eff8d4ac9476a7490e1d9c38aaf6380689b4b0ed6fb463c17a",
+      "assessmentFingerprint": "32ff5c60bbb727118756a97d5bf660c82d7bc0f4dd055eea5a93a695a8135435",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -33968,7 +33968,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "22ad0802ad53e7205b59aa41143885dc76be6ec3fcbd80e10eece9f1f6f67728",
+      "assessmentFingerprint": "5a43a75767a573f43e0d0016054546723395801a57a857f9ccde0082efc364bf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34098,7 +34098,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "c2af5b8e6f17ab9adb16bd691ad68daa4534d8f5ac570e9675dc28171f19f3cb",
+      "assessmentFingerprint": "46f47bba6fee8c36c64316be1626ce931b1c8de8c35fa1eefcc8f1a1c81a2023",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34121,7 +34121,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "1690097e7f1aa10e002839728b989fe54f135747ef70945eb753ba18534cff4c",
+      "assessmentFingerprint": "b2e15a8b2de44c61b7e0aa585076ce8a89492f20c451fc9100557188835f5f8d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34144,7 +34144,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "83e212da6be3d2631a28b2d6436cb69757212ba391f1088819cbe585d81d9392",
+      "assessmentFingerprint": "09b1b5f31c703fd8f69e55a9fa233bcf1a562d782c6408a3cca7e70a39643d28",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34167,7 +34167,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "787a2fe319c8674a8433460d424a9b058b9c01652ce245e9bc874ef253c8a5b8",
+      "assessmentFingerprint": "7f289d84a9f5649b1de162dcdfbce068a864476cdd3fb421758b00fae23bc746",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34190,7 +34190,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "7a1afbe81161d26353cd0124315286b077f7724c6425151c3007a4c805c15ce8",
+      "assessmentFingerprint": "0677aba62ae5c3147c41bb35be1a086773c2231175cbee81b3f3a678a590a5a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34219,7 +34219,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: child-tax-credit-and-credit-for-other-dependents/US",
-          "description": "inherited evidence for child-tax-credit-and-credit-for-other-dependents/US: 21 active cited source(s)."
+          "description": "inherited evidence for child-tax-credit-and-credit-for-other-dependents/US: 42 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -34228,7 +34228,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "f10124091075ca2e0c94061160d520c28a392ecf185f6bd7ee7ca6af3e624c6a",
+      "assessmentFingerprint": "178944f246848c385a9940da9be6aa72dc0fea6dd335fec898c820f26ee74f57",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34251,7 +34251,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "787fb9aca0c69b0c4d811be78b22cd059fe2da82ba1b8d8ace44f37b60622105",
+      "assessmentFingerprint": "e32cd5c3744685f4babedf98c47f076c5a525f84ddf83e0fa6b95f95ad281808",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -34274,7 +34274,7 @@
     {
       "program": "child-tax-credit-and-credit-for-other-dependents",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "94560a0df3379acce5b3963e741383d30918ce91dce72f8b38e0e64f58861fa3",
+      "assessmentFingerprint": "aed8e3118a826c8fe00a66a1de3380473b44067badf680f0e40d0d212ac2eff6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56747,7 +56747,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "3c562a3a0e3adde13c85c14cf115304c0cef8bd73b6da98d901a7a4369569c88",
+      "assessmentFingerprint": "bbc7972f1343da09bd8b14b71097b0304efdd77b81555f0473bf7ac902477e1a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56770,7 +56770,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "6635aa60eb69d265811a57c4f92bd5ce61ae1f07094506602216ad2efd1947d8",
+      "assessmentFingerprint": "05ed73b019d848650bd54fa07ad953ab2496c21663cae0e81ca6c75b2e9aebe8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56793,7 +56793,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "3aa6913b077122ca1d978435187d117d774be0396e6d6e0759a2d15c1bf3845a",
+      "assessmentFingerprint": "c7b8de8a07af9d4a5fd795509a7e7f68273ed22df55ee2f03598bfe84241157c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56816,7 +56816,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "f1c16ef6a263299f09b3d937a7e27a889ae8e5711f1c7c50d9b1ce583cd06d22",
+      "assessmentFingerprint": "9ce0c25b8f63e9705a8b441aeb83b5ac651f606099f35cd0cce59151908e3197",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56839,7 +56839,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "ed639311faeccc76383888ae94a737dc8d7b50e710d3f8f6a30df88de6baa13f",
+      "assessmentFingerprint": "4a1bf9fda58428b0c3f2b1eaf69e4ad678bddf478ab18ac63e1b39dedca5a7b1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56862,7 +56862,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "b63c9098838b6f831c15de718ec3566bd4a2b825a3fa7b09d0b7eb0e1386a029",
+      "assessmentFingerprint": "e851168a077a975e0a04078949885fc66dd320d92165fffdb732afd9c559427d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56905,7 +56905,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "68a73cdb4ace1f7c862b20b0252bfd24e3ca80557eb6a9fe4a02c63bd22424af",
+      "assessmentFingerprint": "29af6b2f1daa5078b451794dc25215fe4a96377fac240abb023853a7b199b957",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -56956,7 +56956,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "dd9420cab1a1f18a1bfa1c56742367a62a3cdca16976fd9d7723822ca73a61ae",
+      "assessmentFingerprint": "75b369b5b074f3e2a3a5d5a905a68ee0ea1843ee6d38a12f19cdf42c12e5cbaf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57015,7 +57015,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "d25288db6935dc89593e66ea506f67dff90216c655e0ffd63f0ab6a71a74587a",
+      "assessmentFingerprint": "c012145e62349809e5b2b7f9d97f2849c97aec352b1f345e73b978595282b05d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57058,7 +57058,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "002f7878758648f5f6bbf252d865ae0826bf4ff422b93c66940dcc2b41a8741c",
+      "assessmentFingerprint": "d8d9caaa094a39b83521c7d587d29f80295bf7c4355ab447e42c669ff3f6955d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57081,7 +57081,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "f0ba78bb5672c9d3a39ad461d898e6200435c6d5992931c3bd9ed2b8dc6667d0",
+      "assessmentFingerprint": "c97d8962a5bf19ea7a854f901ab4c1739af1d64d831dd4bb48cbb9d8c066bee9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57104,7 +57104,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "8b483abfe170821a2a4d59fbebb2a167357b00eb97b003b00a2c221f8d38a47d",
+      "assessmentFingerprint": "531c7f3090637bd10ae75b7c762a200abdc54b5e1bb471e16efeeef04767e2b4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57143,7 +57143,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "df93debe34b0c5fe2c59ab4efb645e2cb540b268090f37d61617f40492fb61b5",
+      "assessmentFingerprint": "1de859569874cfe1050064093e6b6ac9b941c958161d6409c770cd74620b87a3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57190,7 +57190,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "296f770dd8e3f172d52baf6f6c006865827296e530071f7c7217a13c4b6e99a9",
+      "assessmentFingerprint": "1724b51de331510c33217a3599d055b9c083af5294e04b1f9db8cbf97724bfb0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57229,7 +57229,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "64e757d9eb034e2df506b9639187d07684b438881aade3c8a9ba5ef269a87dce",
+      "assessmentFingerprint": "071f64ac282ea98f0276c0957bc6ea8ea5e0f4d2c76cb4cff261f8ce7ec8814b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57288,7 +57288,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "756de9f9bf97c5c5774021b08d281068ef5808810727003dc8b8dd278bba1abd",
+      "assessmentFingerprint": "3ce87e74541eaab13913667cc42571e4dd66256003d230e2973251891016c6fe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57331,7 +57331,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "9237e4bb5dffcce51e1e81058272f43175cb23582495a9a1fbb88bb49d116ae6",
+      "assessmentFingerprint": "8128e9a31375fcd3e9568c7e14d3f4a9646c6ccc9c4c66adc8c5f9c7d41e18db",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57374,7 +57374,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "1c49fbd9d82d1db1fbecc9cc08ed16e5ed55d0dc46ab8e78c7281170f3aba96a",
+      "assessmentFingerprint": "e4dae1f86c21589ae2c36d34ce0e4c82fa9ee5142891d0524d3f71cf5f94685a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57397,7 +57397,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "b49ba636cb24a70f373192c961fceed33bd47d698351f886244b32e4ca762165",
+      "assessmentFingerprint": "9228eb5d2469af6c4c55f03af83c4e37fb8233b047ec166b0076ec594a76d04f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57428,7 +57428,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "346a0bec863c09b3bd96f16d775aa685144ac5a200922d30be856722d22f7b8c",
+      "assessmentFingerprint": "0492f99a8a69acc8ee017d1cd89759d69e55b2dc4826493e02b1c8ef65cff40e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57451,7 +57451,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "137ecb260c1e0eb366a410d334b6284126b4ff59c72af4605cbb6b4743b13cc6",
+      "assessmentFingerprint": "f1514257965959b4d5da1913564168f05d0537a4035433f76996b4c624053495",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57482,7 +57482,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "2b5a8fb0b83fa2386ba1e578d9539357656d61ef9e7aed0930bf377da37e0707",
+      "assessmentFingerprint": "cf34503c2bc656740c9105c2728bcc41b8462f6b6cdb95584bbf81680e197463",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57521,7 +57521,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "674087ac95b305e7b998135fcfaeef7ba08568e6cc97a2f5137915989ab46f99",
+      "assessmentFingerprint": "56742dcce45d1057934982b0491e7d9005c0238bba3c9259db7fb79db9426192",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57552,7 +57552,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "18957ddd5ebffadf693d39fb6e1c3ef702cc97b290dd97a741fd2cf035afb440",
+      "assessmentFingerprint": "aa579cb997d90a570d78634976f9fba65b93666d92b3e035e27cd5f30ac24044",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57588,7 +57588,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "13ab5d5b03474c5313d8585e4852ee335d1509323d40782a6d820fc058746122",
+      "assessmentFingerprint": "eef560177899bc77bb3a37e214b55555e54ffd50172fae29231940e94176cdff",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57647,7 +57647,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "ed9d9275775df0059ff7c04f7a858ad27dcb504d52c3f46bc9d7c39cd9b51907",
+      "assessmentFingerprint": "3410b793b1dba13bf3719e9fabcc3fd7e4c063d9fd677c64322a84436733e7aa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57714,7 +57714,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "1a37ebc5ca7dc287b58af39d1bc8acfd7edcf5ea0a339de35338f29926ff6ea2",
+      "assessmentFingerprint": "7b709a6a583a6adb945d05895058d8ae4d0559078150ed599e97485cdb6754e0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57737,7 +57737,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "65fa277474cef5e70378b657c1c0be8a9ce73fae7bc2b4e898d80c69917778aa",
+      "assessmentFingerprint": "0b8b83e083292f38b55bbf4881f7427b12662e63591ee8543e86c1d28be9da2c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57760,7 +57760,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "69eac84ef85d62ec668189ca4087fac2a710773e3c235784f650cb19104aac53",
+      "assessmentFingerprint": "22196f703463c7a5355aabe0bec56a95b2d898413b761d51312dba9c3f39ba7b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57926,7 +57926,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "c98653bb72be124a7a8551ce95b39c6ae599bd5184bf824a8988266dad7cc226",
+      "assessmentFingerprint": "6c350d787352e4afdd71344f346e9c0d634ca7b7ffefa3701078034b190e38bd",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -57957,7 +57957,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "c2eed17d56028009a7e8f5c3b6b192d86766400fd0ee1c5ecdb46784acf56117",
+      "assessmentFingerprint": "d45c53ea23cfc9b6a7db954cda504105357a930fb10f72d54af01c73e2f569b1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -58008,7 +58008,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "cf4f4b5becad59eafeaa8cc0edc9fc4ba00ac100f3828a08cb6facd45182c9f1",
+      "assessmentFingerprint": "5cf8a728b24e2d2846cdbfab54f01541c231b047bd1e4081f910fcf499ebeb94",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -58031,7 +58031,7 @@
     {
       "program": "earned-income-tax-credit",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "852189c2a6fd02324fbf846b0898792de5ccd19ba5a33872ac8c24f31f0d9835",
+      "assessmentFingerprint": "d7e9eb6a99d52eab5f92cd5a1fc6dd9d464a30e3beb595415198c4c7407c3237",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186819,7 +186819,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "b7888a5964aa9caa9d65e7c7a122411e3378cba7e3f0446bf52fba99c0c6a28e",
+      "assessmentFingerprint": "aff5ed72f78b5250ab93e09f3dd5c763874c61d7b3ed7b6e3efddb9a13e2c07c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186848,7 +186848,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -186857,7 +186857,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "7023e5c0aa82cc96074b9e14508974c564424dd65ba249e95efb2bd4cf8cf806",
+      "assessmentFingerprint": "87d9b24dee449cc71addff06244e1caaf99a81d8adc18afe2d235242642afe93",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186886,7 +186886,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -186895,7 +186895,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "0f241e0f2a4f1666f945ce430c4925d14cf26db2676334b21850f9bc135c73f4",
+      "assessmentFingerprint": "c4be3e6ed2ea2fcd8a82dc64cee336dc779e2f0b57e327e1a8510cfeb51d87c2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186924,7 +186924,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -186933,7 +186933,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "c0f62916efb6e4ddaab3f877c02fe9f825138bff3345b5132b34af9af22858b8",
+      "assessmentFingerprint": "c93118812ba188d3cf2f00ea0facbdd81b64693ded6acf13455e0be97f88778f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186962,7 +186962,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -186971,7 +186971,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "b7103f9e29e5142c18bb51c4f076ada731cb80006b971f296675ea70ce15f323",
+      "assessmentFingerprint": "a3acae263f6cc917f9f9ca3a6ebe47d23a250c5d433ff3d98c4b19e24da18bba",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187000,7 +187000,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187009,7 +187009,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "704e263272242a050a9495c07ce96f44012a433772de3758be992d449f593541",
+      "assessmentFingerprint": "99dc8cbbb0cbea9221f1ec7e8bfa0b946e5c84b4249ee80c49273c2599c23f40",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187038,7 +187038,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187047,7 +187047,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "e5d32678345b3730aca515df19e6a4be1f08791dbf4b9926c11c4f24569a33ba",
+      "assessmentFingerprint": "317be41c087317bed78cf7b71f3b3a49381562cb0a19ef9b61c356d4e0c87226",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187076,7 +187076,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187085,7 +187085,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "0e9c087ea701bcbb51e694bcd9d7c7ddeea052ea00e8aa20854e43e38249daf3",
+      "assessmentFingerprint": "0f9e5ff2f8f83fae341483adf0f24081b8ce8007ac0d972283df091ee779c3ca",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187114,7 +187114,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187123,7 +187123,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "37d95e328f76829b86e78ff52639d72aa63e6b0d936a7cb2de9cd4f776bb96f8",
+      "assessmentFingerprint": "5d0fce21aace6a045604790f1e39c0a44150515723d8a67d396bc8dca0086fef",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187152,7 +187152,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187161,7 +187161,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "62574c2c1593a73f899731ad9903b1f3390695d9aecd9f3f4e8a4059577ec00a",
+      "assessmentFingerprint": "a28e2f2dc2932650b5c03852e3ebe0fcb85945ed4c31d2253b3462bf50fbd309",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187190,7 +187190,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187199,7 +187199,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "746b06096f4e57952ddf651bbe27f9ea1828adb4b2997d65efe56d2ad025ab5b",
+      "assessmentFingerprint": "a9961cdddc2dc5a7f2ff343fea3165d4715e8b34953060f3989c2f8c3757802f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187228,7 +187228,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187237,7 +187237,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "d25b173a197a32077aef08e779c296a30ae3c5d190c71a0794bf9ac74a45a9db",
+      "assessmentFingerprint": "78acd00c921eb94b6b95fa5f3205abc9c6d75fb0763d3598065544cbf7dca871",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187266,7 +187266,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187275,7 +187275,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "f6008e56981ca6759947065922fdba90b6730545a13aa2560c0448a5225185b7",
+      "assessmentFingerprint": "4cadd129aba16e9cd1d3c90dbc118e3bd5a7deb68070e69cbe934adbd64d8d8e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187304,7 +187304,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187313,7 +187313,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "6d95d701066a832d4717e9175a42f48a967096fe815d5fae5b6736e6c952a5c4",
+      "assessmentFingerprint": "77a0faedf2ce0505efb3724695434ad1190a7fa03dd25be45ba1c73740698c37",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187342,7 +187342,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187351,7 +187351,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "8855080e0d7d2ba3aa664f1c8ab27908b1e829568d8dc024a500da37c28ed2f7",
+      "assessmentFingerprint": "4ecfabc8292e0909c037b180c9f8003ca888700c0af96638fb9ac525061baa02",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187380,7 +187380,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187389,7 +187389,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "04c9dc8dde1e067c9df77ac2de6ee0185c8f73fc8bbf45e9ae4d7f9259c322ce",
+      "assessmentFingerprint": "69fddc197b33d380955451d6667d135a1ee31467030a067b35c6522e5322a798",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187418,7 +187418,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187427,7 +187427,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "38e31ae44c69fda9ced7c9674eb29d74e500eb9cea832f699fa8136b4c40de4f",
+      "assessmentFingerprint": "c213976d14515b774f147efa8e712f842b5fb8d7200bc28b32df2869927b6828",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187456,7 +187456,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187465,7 +187465,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "ec7837c239e175eaf26131a5fb7d05cea9e7e19f9a12721684567a475e00aab5",
+      "assessmentFingerprint": "2fe286268eaeae14808d1cdf5965b1e0d764713c70b4c82a7bd55dbbb40bc297",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187494,7 +187494,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187503,7 +187503,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "ea0ab0d2b31e3df8b5a17e02d46c93bfc4607954be6507899404cb44b66bf6df",
+      "assessmentFingerprint": "b0db3e64e56ea4a79a80456651ab948845316a1a49a00182c97d57d07205f1e6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187532,7 +187532,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187541,7 +187541,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "98f5a34ca37234b32d6f48e36805a59b376b3b3886b1ca31713e3f3c10d8f581",
+      "assessmentFingerprint": "a6fbcce74364ff89766e7ffe65b76eda6c04282fcee47d99c8f3a2792eb22d7b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187570,7 +187570,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187579,7 +187579,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "6541579d6cbff8f3522fb350961be95c52a44411ff09dd8a1cd57ca0cd984571",
+      "assessmentFingerprint": "eab967584ef1977b672d8a0c59678775a9aec385b9369e3458aeab748546c374",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187608,7 +187608,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187617,7 +187617,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "58c3d0ac257c85d287308145b214e5643a4cd20538aedc62b89b778ad20e97b9",
+      "assessmentFingerprint": "8e371e38ab2bb15286f2be244de1d83c130581f170e2dfe5b248972a0d13d18f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187646,7 +187646,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187655,7 +187655,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "224581977efbbf5c304126bfef636f474075fa78316203c43e6bb11a434e72b9",
+      "assessmentFingerprint": "7a2de9873be5467b7fb226a822f5e683bb54b61b4023b5ec2c6d203e25fada21",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187684,7 +187684,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187693,7 +187693,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "0a19fc4bf2c52829d34394faa9edf303162b1e74560140af252bcb27dd594fda",
+      "assessmentFingerprint": "d283f9f749d74cac34d76a0210bd4e2de1a58772b2b194348b0f039386dd206c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187722,7 +187722,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187731,7 +187731,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "24b866ac5de375a218d2d99ed8574bb521816d73929cb1a0c3922504950b740e",
+      "assessmentFingerprint": "c4a2fa2ccb62cfc66ce784669cce19d0fe52e645b47aae3910a7c5baf5f40386",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187760,7 +187760,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187769,7 +187769,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "20faed631313c06b91604d331f2a487b51d59fab4228dc2fe5f1fc4561a951c7",
+      "assessmentFingerprint": "3e831ab8aae723b452d7a587f307b21f7dfd557cf2cccdc60742c7d7d9956d7a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187798,7 +187798,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187807,7 +187807,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "17b688bb3072e366e394b1fe3cabd2668e3bc4767d514d21ded0abb7c0fac97b",
+      "assessmentFingerprint": "8b4cf2bcaa77a3130197c1b696c81219dd7780ff576a6c8974e4d5524a2d4390",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187836,7 +187836,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187845,7 +187845,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "7651dea3ca190b9acede063152a385121d33e9b78ef573d151401bd5f0b96193",
+      "assessmentFingerprint": "fc917f7e181dd70f3e0853bfe3779e347dcf92063012798acff59d57ae951eca",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187874,7 +187874,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187883,7 +187883,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "9bda002665f75774cf11c6f169f6ff8056de696f8fec33d3f3d042156d485787",
+      "assessmentFingerprint": "df339879148cb880bac1013eff1c9d13f9f27327f84b3baf03a9743168c70e88",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187912,7 +187912,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187921,7 +187921,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "b1b40dab24c570c2c3c4c2be1b295be1a68cdfe258fc2fc1358c0a0206caf2d6",
+      "assessmentFingerprint": "17aea88b7aa6bb20257aef447ca4173dfd59e76aee74c1a61f27248da2642a73",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187950,7 +187950,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187959,7 +187959,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "84103686fad95c6a86fbaba7713ce14fbab57df69bfaafefa7d310ae33c82498",
+      "assessmentFingerprint": "7315266b9d3fde41bfe25b7ba593639d25bd6d808ccfdcd54b49efe47824f05f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -187988,7 +187988,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -187997,7 +187997,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "0704bdb886bb5abf306b1eca0b2a6acaf72947a75fb8cbb4ae93b47a87839ebf",
+      "assessmentFingerprint": "6e1d2024bb70cd1715e9bdd13d78d600fe62f3f2191665959c7bea93bdfa3a40",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188026,7 +188026,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188035,7 +188035,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "c8237b5d4d419fcfa553422a0922c333fbc12cf71f56e9c8198148bbc9ec01b6",
+      "assessmentFingerprint": "e7885e5ea5437063bfb065f0b874b008bea24bf26d5741046a0f942f90a70b3a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188064,7 +188064,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188073,7 +188073,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "1cdb36e2c5e5b4516793c428681515d262ce547ac529203b51ec57653878c866",
+      "assessmentFingerprint": "046ce9b978c50477560417d91ba69873f5cb4a23186e9925e41c155c68d25275",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188102,7 +188102,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188111,7 +188111,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "f1df956d4f3e9fe61f28abee9c5b175ff067bf4806b2768dd499d410b4e46645",
+      "assessmentFingerprint": "36efeee8ca521c18b48e624dbd1c8f260a641b4122e50f570e073a16d4e1f076",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188140,7 +188140,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188149,7 +188149,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "1d1a5b751e6cf72d92fbd4eebdc23e7a3d89373ac1d5768df6acd3914d1f5ee7",
+      "assessmentFingerprint": "ba68be4939f809f3331cfbb0ca3d3e3ae8457e62f62f08d8b130ee312cbb37af",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188178,7 +188178,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188187,7 +188187,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "b666d9f3f6fdb0506d01f26fd8fc290b617e1c246bbd765be7e20d4d4f554a07",
+      "assessmentFingerprint": "e0f1dc1667f684c8ff04461219629a522101b17698f169b944bc2570e4e3348e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188216,7 +188216,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188225,7 +188225,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "b834d03f5f31bf980f63f6871ea77fcc9fe1d7195f616a895700be4f9e5daedb",
+      "assessmentFingerprint": "1013f6e6865e15f85877077b25879c887f448b6e8e09ff002088eee30bc5ce15",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188254,7 +188254,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188263,7 +188263,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "04375efd868a69a4744dceb9c8567d43b0a2b7a891b5886f7699f5401fd687b0",
+      "assessmentFingerprint": "a6bb9de447fdc7b2efd8d844aebd9bdb70908de91cb8aa5f10f4f5422a74fd7c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188292,7 +188292,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188301,7 +188301,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "160315044b7f2c216f634ad0d4ed9f18bf6012ef4164a6d41890d4f53e3ff1ce",
+      "assessmentFingerprint": "0d9decc5e406ea1ee501c7047552860dd8a965a3840391d1ef0d9242f2a1bc15",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188330,7 +188330,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188339,7 +188339,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "f76a9fa9f0d55e3b78217fa46bc98ea09cfa8f8dd7f33105cbf4a3e61406ac78",
+      "assessmentFingerprint": "bde5ef55989b5d68331c1ef772460f7dd86e74f1b874a27c87c3074952a83315",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188368,7 +188368,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188377,7 +188377,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "e3d70b6da525a66a3eedddc199ec0a7979d128fea2c4c73ded64c75d63e89678",
+      "assessmentFingerprint": "c1edbb0534ea029d1aa1997f4dc7ab6cc10373dbcec3a63834f8305aba3583a2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188406,7 +188406,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188415,7 +188415,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "61b05faa87bbf15abe658b879daa236db16e18cfb399a49cdce9858de4ce23f7",
+      "assessmentFingerprint": "95046250fd1bb691ad61afe592396d869f837631ad9f5af87294f910738c526c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188444,7 +188444,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188453,7 +188453,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "f46f0356fe6af61d0737017fda0149747576bb788197275953ce5fe0e3c68036",
+      "assessmentFingerprint": "98d1195f4fa0a79ce00fd490dd8c9f5256e982f530ff5e6ab16c228432f424d5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188482,7 +188482,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188491,7 +188491,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "d1d27118129287689ac5aa9849db18d41ff06ea489c8633fddc982c87f2ea69c",
+      "assessmentFingerprint": "81a9f4f0302d7dbd170f8c4a5b9c91b863fcbe1a88fc008e2f912151afd3c290",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188514,7 +188514,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "f0e21e3cf7f3caff4372468729e361aeee1724dbe0ff99ba4e9b7ac00bc92081",
+      "assessmentFingerprint": "ff8b109797f918652f2ad935af48fb2e2d94cd8efd9baca2af29e47211ecd750",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188537,7 +188537,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "15c97e25305e8707f02141566778b73cbf4c903734db009a5d097be25404306d",
+      "assessmentFingerprint": "70fb37912297a8b8c7b162ee2b9b180717369b9930600094c9a9b6a2bddc5dba",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188566,7 +188566,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188575,7 +188575,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "cac0ca03525293c69a138c5f30bd7a9d775e4acc7774089d66a1003e659669a6",
+      "assessmentFingerprint": "3a5501ebdd4a4f4af172011913c7081f87533310da87039581385b7752b3e002",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188604,7 +188604,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188613,7 +188613,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "6168614cd968c3fecd3e81d5ef4f35366ef6e230d203a66157dcf6e9f458b597",
+      "assessmentFingerprint": "77bb2bdd6de85254674e2ed20ef135983a5da76a2883cc588a409243cc06d84e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188642,7 +188642,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188651,7 +188651,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "b017afe76959baba82d652b3aae56e2d73f5884e9cd7a615cb16487cb980756f",
+      "assessmentFingerprint": "7220b8c08cfa857d23ae16506185e1ad248a56083caaf2653a1a862265fea745",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188680,7 +188680,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188689,7 +188689,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "70cbd2cee2d216de50849e31baea3ffcacb3f1bc1f64fef5a1cd9eedfb133d62",
+      "assessmentFingerprint": "647708a399e1e0f9eac7ba20aa0e96681133cd0c9695b8da999be8d826494cc7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188718,7 +188718,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188727,7 +188727,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "a672f55315b7b8415392e548f99b48c6fcbd3846a649cdca74a0aa63a4ab1fa7",
+      "assessmentFingerprint": "e4835a489ecb181d7d880908c3c38749b9218a8774b8dcce2e2c8e1677c8ab1a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188756,7 +188756,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188765,7 +188765,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "US",
-      "assessmentFingerprint": "6d971956ac7e533d00b553379b6dcbfc3a54c027049a45816958194125ecced3",
+      "assessmentFingerprint": "e445968942b88c897cb1b4af2e84c02b56afddef4a11a40f7f627fc122fb517e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188794,7 +188794,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "direct evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "direct evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188803,7 +188803,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "aa3d661e72fc7f5d6fc2187cca4b661fb0be04b1ca6d5fe86d56c3e97971c379",
+      "assessmentFingerprint": "97c76fb9f4d493f71b6bc4408b81d24b321bdde294319ec82b19a3920f5245e8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188832,7 +188832,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188841,7 +188841,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "14558c8e8c8e427ac0d91e901d04164b539da9a78805c55256fd191cc1c9f315",
+      "assessmentFingerprint": "a124b6e9aa4698917e711ca85af521be09f77cbd78175d0905c90a71cd6e198d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188870,7 +188870,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188879,7 +188879,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "94a02bf4eb5febe212352aad81fea7d607bb16ece5957f985a8d78dc2ac49182",
+      "assessmentFingerprint": "55df8cf2abf5d98b2e9f22c6c9300d506b9632ec31face0e3931ec2ce19f9875",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188908,7 +188908,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188917,7 +188917,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "b350e7bf67fea330f077ffc950ac6bcd17733c51f3fa3484ce8a4e95c8d4b836",
+      "assessmentFingerprint": "11d3f77e60d8f3c205265f545c4762d6571cd9e3fe720bf6b4a5eed663d6913a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188946,7 +188946,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188955,7 +188955,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "9122dc4c1d1421773e995b65a5a8f558efea23dfb7dbedba5f5ef77e83ec1d78",
+      "assessmentFingerprint": "d4f1a1d6627052dc3af666be75e787aea0b9fe7e6485046265a27510cff4204b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -188984,7 +188984,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -188993,7 +188993,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "701b49a541cb470cf312df8495505b957c0b8c18e1bafa9ca520478a567824ff",
+      "assessmentFingerprint": "05946043163fb81e31d71e321d5b4e25656e74c35dad88b9e0e93bf1d0ebea4c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -189022,7 +189022,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -189031,7 +189031,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "1f4da1dab7ec44f45320129317561bdb3c684a7a2253d50210110ce68fda21a0",
+      "assessmentFingerprint": "470de5bc33e7f6c3ce56709ab1cb9804cc5304c6f2c1fe80214dc7e40fc840b6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -189060,7 +189060,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
@@ -189069,7 +189069,7 @@
     {
       "program": "tax-credits",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "0c3d11f91874e1a659517c6886ab2da4ae56edda0f0d88eba20fc5538fde24fa",
+      "assessmentFingerprint": "d122469f2ae16ed56869f34460f543eefd37d1dc4bcdb3670ce898a5369dbb68",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -189098,7 +189098,7 @@
         {
           "kind": "source_inventory",
           "reference": "Rules Jawn rule catalog: tax-credits/US",
-          "description": "inherited evidence for tax-credits/US: 57 active cited source(s)."
+          "description": "inherited evidence for tax-credits/US: 75 active cited source(s)."
         }
       ],
       "assessmentMethod": "workbook_source_evidence",
