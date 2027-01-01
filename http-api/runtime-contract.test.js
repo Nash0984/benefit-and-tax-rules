@@ -120,7 +120,7 @@ test('runtime contract: SNAP federal work exemptions behave the same over HTTP a
   }
 });
 
-test('runtime contract: Medicaid work requirements activate on January 1, 2027 across rules and the Worker', async () => {
+test('runtime contract: Medicaid work requirements activate on their start dates (January 1, 2027, or later where a jurisdiction was given more time) across rules and the Worker', async () => {
   const noActivities = {
     work_hours_monthly: 0,
     community_service_hours_monthly: 0,
@@ -160,23 +160,26 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     }],
     ['ontology.va-medicaid-work-req-4001', {
       age: 30, medicaid_va_work_req_exempt: false, ...noActivities,
-    }],
+    }, '2027-03-01'],
   ];
   const release = buildRelease({ commit: '3'.repeat(40) });
   const worker = createWorkerApi(publishedRulesInMemory([release]));
 
-  for (const [id, facts] of cases) {
+  for (const [id, facts, start = '2027-01-01'] of cases) {
+    if (start !== '2027-01-01') {
+      assert.equal(service.evaluateRule({ id, facts, on: '2027-01-01' }).value, true, `${id} has not started on January 1`);
+    }
     assert.throws(
       () => service.evaluateRule({ id, facts, on: '2026-12-31' }),
       (error) => error instanceof Error && /has no version in force on 2026-12-31/u.test(error.message),
       `${id} must not apply on December 31, 2026`,
     );
-    assert.equal(service.evaluateRule({ id, facts, on: '2027-01-01' }).value, false, `${id} starts January 1`);
+    assert.equal(service.evaluateRule({ id, facts, on: start }).value, false, `${id} starts ${start}`);
     assert.equal(service.evaluateRule({
-      id, facts: { ...facts, work_hours_monthly: 80 }, on: '2027-01-01',
-    }).value, true, `${id} accepts 80 hours on January 1`);
+      id, facts: { ...facts, work_hours_monthly: 80 }, on: start,
+    }).value, true, `${id} accepts 80 hours on its first day`);
     assert.equal(service.evaluateRule({
-      id, facts: { ...facts, education_enrolled_half_time: true }, on: '2027-01-01',
+      id, facts: { ...facts, education_enrolled_half_time: true }, on: start,
     }).value, true, `${id} accepts half-time educational enrollment with zero work hours`);
     assert.equal(service.evaluateRule({
       id,
@@ -187,10 +190,10 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
         work_program_hours_monthly: 20,
         education_activity_hours_monthly: 20,
       },
-      on: '2027-01-01',
+      on: start,
     }).value, true, `${id} accepts combined qualifying activities totaling 80 hours`);
     assert.equal(service.evaluateRule({
-      id, facts: { ...facts, magi_income: 58000 }, on: '2027-01-01',
+      id, facts: { ...facts, magi_income: 58000 }, on: start,
     }).value, true, `${id} accepts monthly income of 80 times FLSA minimum wage`);
     assert.equal(service.evaluateRule({
       id,
@@ -199,7 +202,7 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
         is_seasonal_worker: true,
         magi_income_monthly_history_cents: [58000, 58000, 58000, 58000, 58000, 58000],
       },
-      on: '2027-01-01',
+      on: start,
     }).value, true, `${id} accepts seasonal worker 6-month average monthly income`);
 
     const before = await worker.answer(new Request(`https://worker.test/v1/rules/${id}?on=2026-12-31`));
@@ -211,29 +214,29 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
       body: JSON.stringify({ facts, on: '2026-12-31' }),
     }));
     assert.equal(beforeEvaluation.status, 422, `${id}: Worker refuses evaluation before the effective date`);
-    const firstDay = await worker.answer(new Request(`https://worker.test/v1/rules/${id}?on=2027-01-01`));
+    const firstDay = await worker.answer(new Request(`https://worker.test/v1/rules/${id}?on=${start}`));
     assert.equal(firstDay.status, 200, `${id}: Worker serves the first effective day`);
     const firstDayBody = await firstDay.json();
-    assert.equal(firstDayBody.inForceVersion, 0);
-    assert.equal(firstDayBody.rule.versions[firstDayBody.inForceVersion].effective.from, '2027-01-01');
+    assert.equal(firstDayBody.inForceVersion, firstDayBody.rule.versions.findIndex((version) => version.effective.from === start));
+    assert.equal(firstDayBody.rule.versions[firstDayBody.inForceVersion].effective.from, start);
     const firstDayEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ facts, on: '2027-01-01' }),
+      body: JSON.stringify({ facts, on: start }),
     }));
     assert.equal(firstDayEvaluation.status, 200, `${id}: Worker evaluates on the first effective day`);
     assert.equal((await firstDayEvaluation.json()).value, false);
     const qualifyingEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ facts: { ...facts, work_hours_monthly: 80 }, on: '2027-01-01' }),
+      body: JSON.stringify({ facts: { ...facts, work_hours_monthly: 80 }, on: start }),
     }));
     assert.equal(qualifyingEvaluation.status, 200);
     assert.equal((await qualifyingEvaluation.json()).value, true);
     const studentEvaluation = await worker.answer(new Request(`https://worker.test/v1/rules/${id}/evaluate`, {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
-      body: JSON.stringify({ facts: { ...facts, education_enrolled_half_time: true }, on: '2027-01-01' }),
+      body: JSON.stringify({ facts: { ...facts, education_enrolled_half_time: true }, on: start }),
     }));
     assert.equal(studentEvaluation.status, 200);
     assert.equal((await studentEvaluation.json()).value, true, `${id}: Worker accepts half-time educational enrollment`);
@@ -365,11 +368,11 @@ test('runtime contract: Medicaid work requirements activate on January 1, 2027 a
     }],
     ['VA', 'ontology.va-medicaid-work-req-4001', 'ontology.va-medicaid-work-req-adverse-action-4001', {
       age: 30, medicaid_va_work_req_exempt: false, ...noActivities,
-    }],
+    }, '2027-03-01'],
   ];
-  for (const [state, requirementId, adverseActionId, facts] of gracePeriodCases) {
+  for (const [state, requirementId, adverseActionId, facts, requirementStarts = '2027-01-01'] of gracePeriodCases) {
     for (const [on, mayEndCoverage] of [
-      ['2027-01-01', false],
+      [requirementStarts, false],
       ['2027-06-30', false],
       ['2027-07-01', true],
     ]) {
