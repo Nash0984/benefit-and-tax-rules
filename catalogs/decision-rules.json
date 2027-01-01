@@ -168775,45 +168775,10 @@
     {
       "program": "snap",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "1bd175944a81073689ed03c6c9bd4dfa4c43c05b6a56fbc1db130c981057c6d2",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 770: Arizona broad based categorical eligibility; https://www.fns.usda.gov/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "A.A.C. R6-12-1901; 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 771: AZ SNAP Gross Monthly Income and BBCE Threshold; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "A.A.C. R6-12-101; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 773: Arizona SNAP bbceGrossLimitPct; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "A.A.C. R6-12-101; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 775: Arizona SNAP suaCents; https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/AZ",
-          "description": "direct evidence for snap/AZ: 26 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/AZ",
-          "description": "direct evidence for snap/AZ: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in AZ; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-az-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Arizona SNAP (October 1, 2026 through September 30, 2027). Composes Arizona's 200% FPL BBCE rule (fr-az-snap-bbce-185fpl), state resource treatment (fr-az-snap-resource-waived-bbce), the federal SNAP financial worksheet and deductions (snap.eligible), the published Arizona standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
@@ -168869,45 +168834,10 @@
     {
       "program": "snap",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "a51c838f053970af7d68e334358de56311598aa1943521f6fcf137d26b0e996f",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 835: Colorado broad based categorical eligibility; https://www.fns.usda.gov/sites/default/files/resource-files/snap-BBCEstatesChart-Nov2026.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "10 CCR 2506-1; 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 836: Colorado SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households.; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "9 CCR 2503-6; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 838: Colorado SNAP bbceGrossLimitPct; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "9 CCR 2503-6; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 840: Colorado SNAP suaCents; https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/CO",
-          "description": "direct evidence for snap/CO: 27 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/CO",
-          "description": "direct evidence for snap/CO: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in CO; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-co-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Colorado SNAP (October 1, 2026 through September 30, 2027). Composes Colorado's 200% FPL BBCE rule (fr-co-snap-bbce-200fpl), state resource treatment (fr-co-snap-resource-waived-bbce), the federal SNAP financial worksheet and deductions (snap.eligible), the published Colorado standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
@@ -169557,88 +169487,18 @@
     {
       "program": "snap",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "3ed64d0a0edfa33174287bb6cd8576070e203d50648d083d4d228474833d1e9e",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1152: Massachusetts broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "106 CMR 363.230; 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1153: Massachusetts SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households.; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "106 CMR 364; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1155: Massachusetts SNAP bbceGrossLimitPct; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "106 CMR 364; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1157: Massachusetts SNAP suaCents; https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/MA",
-          "description": "direct evidence for snap/MA: 28 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/MA",
-          "description": "direct evidence for snap/MA: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in MA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-ma-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Massachusetts SNAP (October 1, 2026 through September 30, 2027). Composes Massachusetts's 200% FPL BBCE rule (fr-ma-snap-bbce-200fpl), state resource treatment (fr-ma-snap-resource-waived-bbce), the federal SNAP financial worksheet and deductions (snap.eligible), the published Massachusetts standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "39809117ec8d3d91e773cd568195f268cdec5ea7f8eda12e5bcd948e31fe6018",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1180: Maryland broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "7 CFR Part 275; USDA FNS FY2024 SNAP Quality Control Payment Error Rates",
-          "description": "Master Rules Registry, row 1181: Maryland FY2024 Official SNAP Payment Error Rate (PER); https://www.fns.usda.gov/sites/default/files/resource-files/snap-fy24QC-PER.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "MD COMAR 07.03.17.02; 7 CFR 273.2(i)",
-          "description": "Master Rules Registry, row 1182: Maryland must process expedited SNAP applications within 7 calendar days of the application date for eligible households; https://www.ecfr.gov/current/title-7/section-273.2#p-273.2(i)"
-        },
-        {
-          "kind": "authority",
-          "reference": "MD COMAR 07.03.17.05; 7 CFR 273.9(d)(6)(iii)",
-          "description": "Master Rules Registry, row 1183: MD SNAP Standard Utility Allowance (SUA) Schedule; https://www.fns.usda.gov/sites/default/files/resource-files/2026-05-21-SUA-Table-FY26.xlsx"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/MD",
-          "description": "direct evidence for snap/MD: 42 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/MD",
-          "description": "direct evidence for snap/MD: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in MD; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-md-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Maryland SNAP (October 1, 2026 through September 30, 2027). Composes Maryland's 200% FPL BBCE rule (fr-md-snap-gross-income-200fpl-bbce), state resource treatment (fr-md-snap-resource-test-waived-bbce), the federal SNAP financial worksheet and deductions (snap.eligible), the published Maryland standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
@@ -169686,45 +169546,10 @@
     {
       "program": "snap",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "e790f54c0c093b544745d130a63de7fb373f734448112e00f985270cd23b1017",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "7 U.S.C. 2015(o)(3) as amended by P.L. 119-21 sec. 10102; USDA FNS memo, revised Nov. 19, 2026",
-          "description": "Master Rules Registry, row 1244: Ages covered by the SNAP time limit; https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1245: Michigan broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "Mich Admin Code R 400.3130; 7 CFR 273.24(f)",
-          "description": "Master Rules Registry, row 1246: Michigan has obtained statewide or county-level ABAWD waivers for qualifying areas with high unemployment; waived counties exempt ABAWDs from the 3-month time limit; https://www.fns.usda.gov/sites/default/files/resource-files/FY27-Quarter-1-ABAWD-Waiver-Status.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "Mich Admin Code R 400.3130(3); 7 CFR 273.24(b)(1)",
-          "description": "Master Rules Registry, row 1247: Michigan SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, complying with substance abuse treatment, or residing in a waived A; https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/MI",
-          "description": "direct evidence for snap/MI: 46 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/MI",
-          "description": "direct evidence for snap/MI: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in MI; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-mi-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Michigan SNAP (October 1, 2026 through September 30, 2027). Composes Michigan's 200% FPL BBCE rule (fr-mi-snap-gross-income-bbce-200fpl), state resource treatment (ontology.mi-snap-no-asset-test), the federal SNAP financial worksheet and deductions (snap.eligible), the published Michigan standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
@@ -170091,45 +169916,10 @@
     {
       "program": "snap",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "6943678dc6fa83174981900f9f03355ba7127b38ba7c348962fc661592b7d309",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1449: New Jersey broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.J.A.C. 10:87-5.3(b); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1450: New Jersey SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 185% FPL gross income limit, eliminating the asset test for qualifying households.; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.J.A.C. 10:87; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1452: New Jersey SNAP bbceGrossLimitPct; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "N.J.A.C. sec. 10:87-12.1(c) & 7 CFR sec. 273.9(d)(6)(iii) (annual Oct 1 indexing)",
-          "description": "Master Rules Registry, row 1454: New Jersey SNAP suaCents; https://www.law.cornell.edu/regulations/new-jersey/N-J-A-C-10-87-12-1"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/NJ",
-          "description": "direct evidence for snap/NJ: 25 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/NJ",
-          "description": "direct evidence for snap/NJ: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in NJ; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-nj-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for New Jersey SNAP (October 1, 2026 through September 30, 2027). Composes New Jersey's 185% FPL BBCE rule (fr-nj-snap-bbce-185fpl), state resource treatment (fr-nj-snap-resource-waived-bbce), the federal SNAP financial worksheet and deductions (snap.eligible), the published New Jersey standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
@@ -170435,50 +170225,15 @@
     {
       "program": "snap",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "12a7bd3185c85b602aef4c434942aea9863005999630c166ca6ed82c9c99466b",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "7 U.S.C. 2015(o)(3) as amended by P.L. 119-21 sec. 10102; USDA FNS memo, revised Nov. 19, 2026",
-          "description": "Master Rules Registry, row 1625: Ages covered by the SNAP time limit; https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1626: Pennsylvania broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "55 Pa. Code Sec. 501.3; 7 CFR 273.24(b)(1)",
-          "description": "Master Rules Registry, row 1627: Pennsylvania SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or already meeting; https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "PA Code Title 55 Sec. 501; 7 CFR 273.2(j)(2)",
-          "description": "Master Rules Registry, row 1629: Pennsylvania eliminates the asset test for SNAP households through BBCE; no resource limit applies to categorically eligible households; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/PA",
-          "description": "direct evidence for snap/PA: 46 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/PA",
-          "description": "direct evidence for snap/PA: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in PA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-pa-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Pennsylvania SNAP (October 1, 2026 through September 30, 2027). Composes Pennsylvania's 200% FPL BBCE rule (fr-pa-snap-gross-income-160fpl), state resource treatment (ontology.pa-snap-no-asset-test), the federal SNAP financial worksheet and deductions (snap.eligible), the published Pennsylvania standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "0f4167c04af3d9ee5215101920c8e4f000a590801ea9cfde03533e44365d45c4",
+      "assessmentFingerprint": "4aedbc177dbb585fd2e552848818d2d8e2765e9190361cfef38b2b54182318c3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170805,45 +170560,10 @@
     {
       "program": "snap",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "dfe3c5a5f29ac4080195db58cca1fd48eff1cbca809fab1b9d9f81e4b63386a8",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "7 U.S.C. 2015(o)(3) as amended by P.L. 119-21 sec. 10102; USDA FNS memo, revised Nov. 19, 2026",
-          "description": "Master Rules Registry, row 1831: Ages covered by the SNAP time limit; https://www.usda.gov/sites/default/files/guidance-documents/fna.snap-obbbABAWDexceptionsImplementation-revised.pdf"
-        },
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1832: Virginia broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "22 VAC 40-601-80(B); 7 CFR 273.24(b)(1)",
-          "description": "Master Rules Registry, row 1833: Virginia SNAP work requirement exemptions for persons under 18 or age 65+, individuals who are pregnant, caring for a child under 6, medically certified as unfit for employment, or participating in an; https://www.govinfo.gov/content/pkg/USCODE-2025-title7/html/USCODE-2025-title7-chap51-sec2015.htm"
-        },
-        {
-          "kind": "authority",
-          "reference": "12 VAC 35-105-1; 7 CFR 273.2(j)(2)",
-          "description": "Master Rules Registry, row 1835: Virginia eliminates the asset test for SNAP households through BBCE; no resource limit applies to categorically eligible households; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/VA",
-          "description": "direct evidence for snap/VA: 33 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Jurisdiction Programs register: snap/VA",
-          "description": "direct evidence for snap/VA: 1 listed administering agency record(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in VA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-va-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Virginia SNAP (October 1, 2026 through September 30, 2027). Composes Virginia's 200% FPL BBCE rule (fr-va-snap-gross-income-200fpl), state resource treatment (ontology.va-snap-no-asset-test), the federal SNAP financial worksheet and deductions (snap.eligible), the published Virginia standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",
@@ -170934,45 +170654,10 @@
     {
       "program": "snap",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "b43e025198ad5d44751d5eaa0aa4e03cff0ebcfafb6486041fde69a58026d0e3",
-      "limitations": [],
-      "applicability": "applicable",
-      "coverage": "not_modelled",
-      "lifecycle": "active",
-      "validationEvidence": [
-        {
-          "kind": "authority",
-          "reference": "USDA FNS SNAP Broad-Based Categorical Eligibility Chart (7 CFR sec. 273.2(j)(2))",
-          "description": "Master Rules Registry, row 1882: Washington broad based categorical eligibility; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "WAC 388-408-0060; 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1883: Washington SNAP uses Broad-Based Categorical Eligibility (BBCE) with a 200% FPL gross income limit, eliminating the asset test for qualifying households.; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "WAC 388-489-0010; 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1884: SNAP snap_bbce_gross_income_pct; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "authority",
-          "reference": "WAC 388-450-0185; 7 CFR 273.9(d)(6)(iii); 7 CFR 273.2(j)",
-          "description": "Master Rules Registry, row 1886: Washington SNAP bbceGrossLimitPct; https://www.fns.usda.gov/snap/broad-based-categorical-eligibility"
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Master Rules Registry: snap/WA",
-          "description": "direct evidence for snap/WA: 29 row(s), RECONCILED_FROM_SOURCE, VERIFIED_MATCH."
-        },
-        {
-          "kind": "source_inventory",
-          "reference": "Rules Jawn rule catalog: snap/WA",
-          "description": "direct evidence for snap/WA: 53 active cited source(s)."
-        }
-      ],
-      "assessmentMethod": "workbook_source_evidence",
-      "assessmentReason": "Source-backed records support that snap applies in WA; the catalog does not yet contain a complete member-level decision for this pair."
+      "ruleId": "fr-wa-snap-financial-work-eligibility",
+      "limitations": [
+        "Partial financial and member-work screen for Washington SNAP (October 1, 2026 through September 30, 2027). Composes Washington's 200% FPL BBCE rule (fr-wa-snap-bbce-200fpl), state resource treatment (fr-wa-snap-resource-waived-bbce), the federal SNAP financial worksheet and deductions (snap.eligible), the published Washington standard utility allowance, and federal resource limits for non-BBCE households. With a roster, evaluates active ABAWD, general-work, and student rules for each member; without a roster, callers supply the three all_members_* results. Does not determine citizenship/immigration, residency, county ABAWD waivers, application verification, or all individual exclusions; the agency decides eligibility."
+      ]
     },
     {
       "program": "snap",

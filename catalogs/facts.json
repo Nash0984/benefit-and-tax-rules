@@ -290,7 +290,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "alien_lawfully_present_for_entire_enrollment_period",
@@ -314,7 +314,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 10
     },
     {
       "id": "all_members_general_work_eligible",
@@ -322,7 +322,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 10
     },
     {
       "id": "all_members_ssi",
@@ -338,7 +338,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 10
     },
     {
       "id": "all_members_tanf",
@@ -591,7 +591,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 10
+      "ruleCount": 13
     },
     {
       "id": "birth_year",
@@ -744,7 +744,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "center_acts_as_authorized_representative",
@@ -800,7 +800,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "childSupportCooperationExempt",
@@ -1358,7 +1358,7 @@
         "snap",
         "ssi"
       ],
-      "ruleCount": 40
+      "ruleCount": 49
     },
     {
       "id": "counts_as_a_child_under_the_jurisdiction_medicaid_plan",
@@ -1616,7 +1616,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "dependent_care_costs",
@@ -1777,7 +1777,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "earned_income",
@@ -1823,7 +1823,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 7
+      "ruleCount": 16
     },
     {
       "id": "education_activity_hours_monthly",
@@ -2268,7 +2268,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 383
+      "ruleCount": 392
     },
     {
       "id": "federal_snap_benefit_is_at_or_under_the_federal_minimum",
@@ -2745,7 +2745,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 267
+      "ruleCount": 276
     },
     {
       "id": "group_has_highest_income_standard",
@@ -3052,7 +3052,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 4
+      "ruleCount": 13
     },
     {
       "id": "hh.all_adults_65_or_older_or_disabled",
@@ -3292,7 +3292,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "homeless_actual",
@@ -3300,7 +3300,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "homesteadExemptionCents",
@@ -4179,7 +4179,7 @@
         "summer-ebt",
         "tanf"
       ],
-      "ruleCount": 39
+      "ruleCount": 48
     },
     {
       "id": "jurisdiction_counts_18_year_old_students",
@@ -4646,7 +4646,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "lives_in_others_household",
@@ -6668,7 +6668,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 4
+      "ruleCount": 13
     },
     {
       "id": "medical_deduction",
@@ -8086,7 +8086,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "rental_mgmt_hours_per_week",
@@ -8806,7 +8806,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "snap_mi_bbce_eligible",
@@ -8990,7 +8990,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "snap_pa_bbce_eligible",
@@ -9198,7 +9198,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 3
+      "ruleCount": 12
     },
     {
       "id": "snap_va_abawd_eligible",
@@ -9214,7 +9214,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "snap_va_bbce_eligible",
@@ -11252,7 +11252,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "unearned_monthly_income",
@@ -11317,7 +11317,7 @@
       "programs": [
         "snap"
       ],
-      "ruleCount": 2
+      "ruleCount": 11
     },
     {
       "id": "utility_allowance",
