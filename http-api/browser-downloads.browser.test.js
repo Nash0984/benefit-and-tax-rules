@@ -1,7 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { buildCaseloadCsvData } from '../rule-browser/microsimulation-view.js';
 import { withApi, withBrowserPage } from './browser-test-helper.js';
 
 async function withMicrosimulationBrowser(base, run) {
@@ -131,7 +130,39 @@ test('browser downloads Caseload Impact summary, fiscal, per-rule, and decile ro
       await page.getByRole('heading', { name: 'Sample-group comparison' }).waitFor();
 
       const csv = parseCsv(await downloadFrom(page, 'csv', `caseload-impact-${result.day}.csv`));
-      const { columns, rows: expectedRows } = buildCaseloadCsvData(result);
+      const columns = [
+        'row_type', 'metric', 'value', 'rule_id', 'rule_role',
+        'baseline_monthly_cents', 'reform_monthly_cents', 'delta_monthly_cents',
+        'decile', 'min_income_cents', 'max_income_cents',
+        'weighted_households', 'gainers', 'losers', 'unchanged',
+        'avg_delta_monthly_cents', 'total_delta_monthly_cents',
+      ];
+      const expectedRows = [
+        ...Object.entries({ weightedHouseholds: result.weightedHouseholds, ...result.summary })
+          .map(([metric, value]) => ({ row_type: 'summary', metric, value })),
+        ...Object.entries(result.fiscalImpact)
+          .map(([metric, value]) => ({ row_type: 'fiscal_impact', metric, value })),
+        ...result.byRule.map((rule) => ({
+          row_type: 'rule_fiscal_impact',
+          rule_id: rule.id,
+          rule_role: rule.role,
+          baseline_monthly_cents: rule.baselineMonthlyCents,
+          reform_monthly_cents: rule.reformMonthlyCents,
+          delta_monthly_cents: rule.deltaMonthlyCents,
+        })),
+        ...result.deciles.map((decile) => ({
+          row_type: 'decile',
+          decile: decile.decile,
+          min_income_cents: decile.minIncomeCents,
+          max_income_cents: decile.maxIncomeCents,
+          weighted_households: decile.weightedHouseholds,
+          gainers: decile.gainers,
+          losers: decile.losers,
+          unchanged: decile.unchanged,
+          avg_delta_monthly_cents: decile.avgDeltaMonthlyCents,
+          total_delta_monthly_cents: decile.totalDeltaMonthlyCents,
+        })),
+      ];
       assert.ok(result.fiscalImpact && Object.keys(result.fiscalImpact).length > 0);
       assert.equal(result.deciles.length, 10);
       assert.deepEqual(csv, [
