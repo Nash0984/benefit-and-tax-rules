@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import * as ruleBookModule from './rule-book.js';
 import { RuleBook, RuleError, isIsoDate } from './rule-book.js';
 import {
   compileRuleClosure,
@@ -1694,4 +1695,37 @@ test('assistance units: ages, spouses, disability and separate returns follow th
     { id: 'b', age: 41, relationship: 'spouse', tax_filing_status: 'married_filing_separately' },
   ]).tax_unit;
   assert.deepEqual(separate.map((u) => [u.memberIds, u.facts.filing_status]), [[['a'], 'married_filing_separately'], [['b'], 'married_filing_separately']]);
+});
+
+test('rule-book.d.ts declares every runtime export and public RuleBook method', () => {
+  const dts = readFileSync(new URL('./rule-book.d.ts', import.meta.url), 'utf8');
+  for (const name of Object.keys(ruleBookModule)) {
+    const pattern = new RegExp(`^export\\s+(?:const|function|class)\\s+${name}\\b`, 'm');
+    assert.match(dts, pattern, `rule-book.d.ts is missing export ${name}`);
+  }
+  const classStart = dts.indexOf('export class RuleBook {');
+  assert.ok(classStart >= 0, 'rule-book.d.ts must declare export class RuleBook');
+  const classBlock = dts.slice(classStart);
+  const methods = Object.getOwnPropertyNames(ruleBookModule.RuleBook.prototype)
+    .filter((name) => name !== 'constructor' && !name.startsWith('_'));
+  for (const method of methods) {
+    const pattern = new RegExp(`^\\s+${method}\\s*\\(`, 'm');
+    assert.match(classBlock, pattern, `rule-book.d.ts RuleBook is missing method ${method}`);
+  }
+});
+
+test('factsForMember returns cloned person facts and rejects empty or unknown member IDs', () => {
+  const derived = ruleBookModule.deriveAssistanceUnits({
+    members: [
+      { id: 'p1', age: 34, monthly_earned_income: 180000 },
+      { id: 'c1', age: 7, relationship: 'child', parent_ids: ['p1'] },
+    ],
+  });
+  const result = ruleBookModule.factsForMember(derived, 'p1');
+  assert.equal(result.memberId, 'p1');
+  assert.equal(result.facts.age, 34);
+  result.facts.age = 99;
+  assert.equal(ruleBookModule.factsForMember(derived, 'p1').facts.age, 34);
+  assert.throws(() => ruleBookModule.factsForMember(derived, ''), ruleBookModule.RosterError);
+  assert.throws(() => ruleBookModule.factsForMember(derived, 'missing'), ruleBookModule.RosterError);
 });
