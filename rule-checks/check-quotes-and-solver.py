@@ -510,6 +510,24 @@ def read_jurisdiction_ancestors(path: Path) -> dict[str, set[str]]:
     return ancestors
 
 
+def _check_with_retries(claim: Any, seeds: tuple[int, ...] = (0, 1, 2, 3, 4)) -> tuple[Any, Any]:
+    """Solve a claim, trying again when Z3 gives up: its search can time out on one run and finish on another.
+
+    Each try has its own context and seed, so nothing learned from earlier rules steers it. If every try returns
+    unknown, the caller still reports the formula as unproven.
+    """
+    for seed in seeds:
+        context = z3.Context()
+        solver = z3.Solver(ctx=context)
+        solver.set("timeout", 2000)
+        solver.set("random_seed", seed)
+        solver.add(claim.translate(context))
+        outcome = solver.check()
+        if outcome != z3.unknown:
+            break
+    return solver, outcome
+
+
 def prove_logic(record: dict[str, Any], logic: dict[str, Any], builder: Z3RuleBuilder) -> tuple[list[str], bool]:
     """The problems Z3 finds in one version's logic on the builder's day, and whether Z3 could translate it."""
     problems: list[str] = []
@@ -566,10 +584,7 @@ def prove_logic(record: dict[str, Any], logic: dict[str, Any], builder: Z3RuleBu
         # A formula that gives a figure has no true or false to prove. Translating it shows that every part can be solved.
         if yes_or_no and builder.facts:
             for name, wanted, verdict in (("true", True, "true (contradictory)"), ("false", False, "false (tautology)")):
-                solver = z3.Solver()
-                solver.set("timeout", 2000)
-                solver.add(expr_z3 == wanted)
-                outcome = solver.check()
+                solver, outcome = _check_with_retries(expr_z3 == wanted)
                 if outcome == z3.unknown:
                     problems.append(f"Z3 returned unknown ({solver.reason_unknown()}) on the can-be-{name} check, so the formula is unproven")
                 if outcome == z3.unsat:
