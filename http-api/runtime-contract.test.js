@@ -167,7 +167,7 @@ test('runtime contract: Medicaid work requirements activate on their start dates
 
   for (const [id, facts, start = '2027-01-01'] of cases) {
     if (start !== '2027-01-01') {
-      assert.equal(service.evaluateRule({ id, facts, on: start }).value, true, `${id} has not started on January 1`);
+      assert.equal(service.evaluateRule({ id, facts, on: '2027-01-01' }).value, true, `${id} has not started on January 1`);
     }
     assert.throws(
       () => service.evaluateRule({ id, facts, on: '2026-12-31' }),
