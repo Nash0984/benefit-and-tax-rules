@@ -78,7 +78,7 @@
     {
       "id": "AZ",
       "geoLevel": "state",
-      "ruleCount": 106,
+      "ruleCount": 107,
       "programs": [
         "child-care-assistance-ccdf",
         "child-tax-credit",
