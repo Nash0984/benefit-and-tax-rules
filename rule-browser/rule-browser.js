@@ -9,24 +9,12 @@ import { buildAuthoringView } from './authoring-view.js';
 import { buildRosterView } from './roster-view.js';
 import { verifyRuleWithServer } from './z3-verify-client.js';
 import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
+import { RULE_KINDS, el, safeLink } from './dom.js';
 
 const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
-const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
 const PAGE_SIZE = 25;
 const MAX_RULES_READ = 200;
 const today = () => new Date().toISOString().slice(0, 10);
-
-function el(tag, attributes = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(attributes)) {
-    if (value === false || value === null || value === undefined) continue;
-    if (name === 'class') node.className = value;
-    else if (name.startsWith('on')) node.addEventListener(name.slice(2), value);
-    else node.setAttribute(name, value === true ? '' : value);
-  }
-  for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child instanceof Node ? child : String(child));
-  return node;
-}
 
 // Every request stays on this origin under /v1.
 const RULE_ID = /^[A-Za-z0-9._-]{1,200}$/;
@@ -44,8 +32,6 @@ async function getJson(path) {
   if (!response.ok) throw new Error(body.error?.message ?? `The service answered ${response.status}.`);
   return body;
 }
-
-const safeLink = (url, label) => (/^https?:\/\//i.test(url ?? '') ? el('a', { href: url, class: 'usa-link', rel: 'noopener noreferrer', target: '_blank' }, label ?? url) : String(label ?? url ?? ''));
 
 export function formatValue(value, unit) {
   if (typeof value === 'boolean') return value ? 'Yes' : 'No';
@@ -117,7 +103,7 @@ async function renderSearch(params, current) {
   el('div', {}, el('label', { class: 'usa-label', for: 'q' }, 'Words or phrase'), el('input', { class: 'usa-input', id: 'q', name: 'q', type: 'text', autocomplete: 'off', value: query.q })),
   select('program', 'Benefit or tax program', programs.map((p) => [p.id, catalogLabel(p, 'program')]), query.program),
   select('jurisdiction', 'State or jurisdiction', jurisdictions.map((j) => [j.id, catalogLabel(j, 'jurisdiction')]), query.jurisdiction),
-  select('kind', 'Rule type', KINDS.map((k) => [k, humanizeCatalogId(k)]), query.kind),
+  select('kind', 'Rule type', RULE_KINDS.map((k) => [k, humanizeCatalogId(k)]), query.kind),
   el('button', { class: 'usa-button', type: 'submit' }, 'Search rules'));
   show(
     el('h1', {}, 'Find a rule'),
