@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1655,
+  "count": 1674,
   "facts": [
     {
       "id": "a_allot",
@@ -213,7 +213,7 @@
         "policy-parameters",
         "saver-s-credit"
       ],
-      "ruleCount": 29
+      "ruleCount": 30
     },
     {
       "id": "adjusted_income",
@@ -868,9 +868,10 @@
       "id": "child_has_valid_ssn",
       "unit": "bool",
       "programs": [
-        "child-tax-credit"
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "child_immunized",
@@ -1064,6 +1065,24 @@
       "ruleCount": 1
     },
     {
+      "id": "children_under_17_with_valid_ssn",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 3
+    },
+    {
+      "id": "children_under_17_without_valid_ssn",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 3
+    },
+    {
       "id": "chipEnrolled",
       "unit": "bool",
       "programs": [
@@ -1158,6 +1177,14 @@
       "programs": [
         "chip",
         "medicaid"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "closer_connection_to_foreign_country",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 2
     },
@@ -1273,6 +1300,14 @@
         "medicaid"
       ],
       "ruleCount": 2
+    },
+    {
+      "id": "consecutive_tax_years_not_on_federal_return",
+      "unit": "count",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "continuation_offered",
@@ -1791,7 +1826,7 @@
         "tanf",
         "tax-credits"
       ],
-      "ruleCount": 40
+      "ruleCount": 42
     },
     {
       "id": "earned_income_credit_claimed",
@@ -1919,7 +1954,7 @@
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 7
+      "ruleCount": 8
     },
     {
       "id": "elderly_disabled",
@@ -2371,7 +2406,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 35
+      "ruleCount": 40
     },
     {
       "id": "fip_closure",
@@ -2386,6 +2421,14 @@
       "unit": "months",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "first_year_residency_election_made",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -3792,6 +3835,14 @@
       "ruleCount": 5
     },
     {
+      "id": "income_tax_before_credits",
+      "unit": "cents",
+      "programs": [
+        "child-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "income_verified",
       "unit": "bool",
       "programs": [
@@ -4157,6 +4208,22 @@
       "ruleCount": 7
     },
     {
+      "id": "itin_issued_year",
+      "unit": "count",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "itin_renewed_since_expiration",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "jet_participation",
       "unit": "bool",
       "programs": [
@@ -4317,6 +4384,14 @@
         "medicare"
       ],
       "ruleCount": 3
+    },
+    {
+      "id": "lawful_permanent_resident_any_time_in_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "lawful_permanent_resident_for_entire_enrollment_period",
@@ -5529,7 +5604,7 @@
         "philadelphia-property-tax-freeze",
         "philadelphia-wage-tax-refund"
       ],
-      "ruleCount": 5
+      "ruleCount": 6
     },
     {
       "id": "marriedFilingJointly",
@@ -6806,7 +6881,7 @@
         "child-tax-credit",
         "child-tax-credit-and-credit-for-other-dependents"
       ],
-      "ruleCount": 2
+      "ruleCount": 4
     },
     {
       "id": "modified_agi_cents",
@@ -7007,7 +7082,7 @@
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
     },
     {
       "id": "not_eligible_for_a_social_security_number",
@@ -7252,6 +7327,15 @@
         "peco-matching-energy-assistance-fund"
       ],
       "ruleCount": 1
+    },
+    {
+      "id": "other_nonchild_dependents",
+      "unit": "count",
+      "programs": [
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 3
     },
     {
       "id": "other_nonrefundable_credits",
@@ -8210,6 +8294,22 @@
       "ruleCount": 1
     },
     {
+      "id": "resident_alien_during_tax_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "resident_alien_entire_tax_year",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "resident_of_public_institution",
       "unit": "bool",
       "programs": [
@@ -8287,6 +8387,14 @@
       "unit": "months",
       "programs": [
         "tanf"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "section_6013_g_or_h_election_in_effect",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 2
     },
@@ -9354,7 +9462,16 @@
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
+    },
+    {
+      "id": "spouse_has_valid_ssn",
+      "unit": "bool",
+      "programs": [
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 4
     },
     {
       "id": "spouse_lived_in_home_in_last_6_months",
@@ -11003,7 +11120,16 @@
       "programs": [
         "earned-income-tax-credit"
       ],
-      "ruleCount": 1
+      "ruleCount": 2
+    },
+    {
+      "id": "taxpayer_has_valid_ssn",
+      "unit": "bool",
+      "programs": [
+        "child-tax-credit",
+        "child-tax-credit-and-credit-for-other-dependents"
+      ],
+      "ruleCount": 4
     },
     {
       "id": "tcaCountableMonths",
@@ -11147,6 +11273,14 @@
       "programs": [
         "earned-income-tax-credit"
       ],
+      "ruleCount": 2
+    },
+    {
+      "id": "treaty_tiebreaker_nonresident_claimed",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
+      ],
       "ruleCount": 1
     },
     {
@@ -11277,9 +11411,10 @@
         "medicaid",
         "snap",
         "ssi",
-        "tanf"
+        "tanf",
+        "tax-credits"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "us_citizen_or_national",
@@ -11294,6 +11429,30 @@
         "title-iv-hea-student-aid"
       ],
       "ruleCount": 8
+    },
+    {
+      "id": "us_nonexempt_days_current_year",
+      "unit": "days",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "us_nonexempt_days_prior_year",
+      "unit": "days",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
+    },
+    {
+      "id": "us_nonexempt_days_second_prior_year",
+      "unit": "days",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 2
     },
     {
       "id": "ut_fep_income_limit",

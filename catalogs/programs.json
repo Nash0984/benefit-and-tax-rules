@@ -192,7 +192,7 @@
     },
     {
       "id": "child-tax-credit",
-      "ruleCount": 52,
+      "ruleCount": 53,
       "jurisdictions": [
         "AZ",
         "CA",
@@ -216,7 +216,7 @@
     },
     {
       "id": "child-tax-credit-and-credit-for-other-dependents",
-      "ruleCount": 8,
+      "ruleCount": 11,
       "jurisdictions": [
         "US"
       ]
@@ -357,7 +357,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 490,
+      "ruleCount": 491,
       "jurisdictions": [
         "CA",
         "CO",
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "tax-credits",
-      "ruleCount": 13,
+      "ruleCount": 17,
       "jurisdictions": [
         "PA",
         "US"
