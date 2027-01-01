@@ -80,19 +80,6 @@
       "notes": "Section 169 ties the TANF extension to the end date in section 106(3) of the continuing resolution, which section 101(1) set at March 19, 2027. Recheck before March 19, 2027: a new extension or full-year law is needed."
     }
   ],
-  "origin": [
-    {
-      "repository": "Nash0984/graham-oneill-website",
-      "commit": "896bff6",
-      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
-      "locator": "record 840, id drive.fact_register.tanf_funding_authority_end_date_under_latest_extension.us"
-    },
-    {
-      "repository": "fact_register.xlsx, sheet facts",
-      "path": "fact_register_xlsx_sheet_facts",
-      "locator": "row 48"
-    }
-  ],
   "tests": [
     {
       "name": "Before P.L. 119-163",
@@ -105,6 +92,19 @@
       "on": "2027-01-01",
       "facts": {},
       "expect": "2027-03-19 (Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027, P.L. 119-163, enacted 2026-12-12)"
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/graham-oneill-website",
+      "commit": "896bff6",
+      "path": "artifacts/personal-portfolio/src/tools/rules-engine/loaded-rules/tanf.json",
+      "locator": "record 840, id drive.fact_register.tanf_funding_authority_end_date_under_latest_extension.us"
+    },
+    {
+      "repository": "fact_register.xlsx, sheet facts",
+      "path": "fact_register_xlsx_sheet_facts",
+      "locator": "row 48"
     }
   ]
 }
