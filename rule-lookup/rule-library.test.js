@@ -220,7 +220,9 @@ test('Medicaid state screens keep group, income, and exemption facts unresolved 
       /has no version in force on 2026-01-12/u,
       `${jurisdiction}: the screen does not predate its guideline data`,
     );
-    const unresolved = service.evaluateProgramDecision({ program: 'medicaid', jurisdiction, on: '2027-01-01' });
+    // Virginia starts its work requirement on March 1, 2027.
+    const on = jurisdiction === 'VA' ? '2027-03-01' : '2027-01-01';
+    const unresolved = service.evaluateProgramDecision({ program: 'medicaid', jurisdiction, on });
     assert.equal(unresolved.status, 'needs_facts');
     assert.equal(unresolved.result, null);
     for (const fact of [
