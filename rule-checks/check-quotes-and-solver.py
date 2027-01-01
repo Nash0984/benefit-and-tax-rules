@@ -567,7 +567,7 @@ def prove_logic(record: dict[str, Any], logic: dict[str, Any], builder: Z3RuleBu
         if yes_or_no and builder.facts:
             for name, wanted, verdict in (("true", True, "true (contradictory)"), ("false", False, "false (tautology)")):
                 solver = z3.Solver()
-                solver.set("timeout", 2000)
+                solver.set("timeout", 10000)
                 solver.add(expr_z3 == wanted)
                 outcome = solver.check()
                 if outcome == z3.unknown:
