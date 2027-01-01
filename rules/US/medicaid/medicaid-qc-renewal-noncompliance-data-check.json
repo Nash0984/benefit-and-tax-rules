@@ -89,6 +89,35 @@
       "notes": "Passes when no noncompliance notice was sent, or when the agency checked all reliable information for all relevant months first. Does not test whether the data check was complete, only that the agency recorded one. Applies to the 50 States and the District of Columbia, not the territories (42 CFR 435.550). The work requirement (community engagement) starts no later than January 1, 2027. Source copies read 2026-12-06 from eCFR (rule published June 3, 2026, 91 FR 33348, corrected 91 FR 39028). Source approval by the owner is pending."
     }
   ],
+  "tests": [
+    {
+      "name": "Consistent when antecedent holds (noncompliance_notice_sent) and all_reliable_data_checked is true",
+      "on": "2027-01-01",
+      "facts": {
+        "noncompliance_notice_sent": true,
+        "all_reliable_data_checked": true
+      },
+      "expect": true
+    },
+    {
+      "name": "Violates rule when antecedent holds (noncompliance_notice_sent) and all_reliable_data_checked is false",
+      "on": "2027-01-01",
+      "facts": {
+        "noncompliance_notice_sent": true,
+        "all_reliable_data_checked": false
+      },
+      "expect": false
+    },
+    {
+      "name": "Holds vacuously when antecedent does not hold (noncompliance_notice_sent)",
+      "on": "2027-01-01",
+      "facts": {
+        "noncompliance_notice_sent": false,
+        "all_reliable_data_checked": false
+      },
+      "expect": true
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/qc_platform",

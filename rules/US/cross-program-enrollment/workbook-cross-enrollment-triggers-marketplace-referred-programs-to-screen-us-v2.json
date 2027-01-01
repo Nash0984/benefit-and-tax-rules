@@ -22,7 +22,8 @@
       "legal_basis": [
         {
           "citation": "45 CFR Sec. 155.302(b) - Exchange referral pathway; APTCs available between 100-400% FPL",
-          "role": "explains"
+          "role": "explains",
+          "url": "https://www.ecfr.gov/current/title-45/section-155.302"
         }
       ],
       "evidence": {

@@ -76,6 +76,24 @@
       "notes": "Child Tax Credit: the filer must have at least one qualifying child under age 17 at the end of the tax year who is a U.S. citizen, national, or resident and is claimed as a dependent. Credit amount is $2,000 per qualifying child (TY2025), up to $1,700 refundable as Additional CTC. Variable: numberOfQualifyingChildren (lowercased from NumberOfQualifyingChildren predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). At least one qualifying child has been needed since the credit began with taxable year 1998."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (numberOfQualifyingChildren > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "numberOfQualifyingChildren": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (numberOfQualifyingChildren > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "numberOfQualifyingChildren": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",

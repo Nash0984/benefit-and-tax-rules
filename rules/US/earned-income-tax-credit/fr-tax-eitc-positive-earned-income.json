@@ -69,6 +69,24 @@
       "notes": "Earned Income Tax Credit: the filer must have at least $1 of earned income. Earned income includes wages, salaries, tips, and net self-employment income. Investment income alone does not qualify. Threshold is in integer cents (1 cent = minimum). Variable: earnedIncome (cents integer, lowercased from EarnedIncome predicate). Workbook source file: federal-baseline.rules.ts. Workbook evidence label: TIER-0 DIRECT (db.zip/db/seeds/axiomData/, read 2026-09-10). The credit has been a percent of earned income since taxable year 1975, so a filer with none gets no credit."
     }
   ],
+  "tests": [
+    {
+      "name": "Meets condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 1
+      },
+      "expect": true
+    },
+    {
+      "name": "Fails condition (earned_income > 0)",
+      "on": "2026-12-15",
+      "facts": {
+        "earned_income": 0
+      },
+      "expect": false
+    }
+  ],
   "origin": [
     {
       "repository": "Nash0984/graham-oneill-website",
