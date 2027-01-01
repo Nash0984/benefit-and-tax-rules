@@ -616,7 +616,7 @@
     {
       "id": "MS",
       "geoLevel": "state",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "programs": [
         "aca-marketplace",
         "child-care-assistance-ccdf",
@@ -1021,7 +1021,7 @@
     {
       "id": "SD",
       "geoLevel": "state",
-      "ruleCount": 51,
+      "ruleCount": 52,
       "programs": [
         "child-care-assistance-ccdf",
         "chip",

@@ -92,5 +92,19 @@
       "path": "fact_register_xlsx_sheet_facts",
       "locator": "row 48"
     }
+  ],
+  "tests": [
+    {
+      "name": "Before P.L. 119-163",
+      "on": "2026-11-01",
+      "facts": {},
+      "expect": "2026-12-31 (Consolidated Appropriations Act, 2026, P.L. 119-75, enacted 2026-02-03)"
+    },
+    {
+      "name": "After P.L. 119-163",
+      "on": "2027-01-01",
+      "facts": {},
+      "expect": "2027-03-19 (Further Continuing Appropriations, Legislative Branch, Military Construction and Veterans Affairs, and Extensions Act, 2027, P.L. 119-163, enacted 2026-12-12)"
+    }
   ]
 }
