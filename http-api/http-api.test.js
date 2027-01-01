@@ -628,7 +628,7 @@ test('http api: the rules jawn page reads only the API and the engine it is serv
   // tested on the running page in rule-browser/user-workflows.test.js.
   const server = createApi(service);
   const paths = server.pageRoutes.map((route) => route.split(' ')[1]).filter((path) => path.startsWith('/rule-browser/') && path.endsWith('.js'));
-  for (const name of ['rule-browser', 'roster-view', 'authoring-view', 'microsimulation-view', 'dashboard-view', 'verification-view', 'z3-verify-client', 'jawn-wordmark']) {
+  for (const name of ['dom', 'rule-browser', 'roster-view', 'authoring-view', 'microsimulation-view', 'dashboard-view', 'verification-view', 'z3-verify-client', 'jawn-wordmark']) {
     assert.ok(paths.includes(`/rule-browser/${name}.js`), `${name}.js is served`);
   }
   server.listen(0, '127.0.0.1');

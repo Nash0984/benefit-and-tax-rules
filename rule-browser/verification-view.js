@@ -1,3 +1,4 @@
+import { el } from './dom.js';
 import { summarizeZ3Result } from './z3-verify-client.js';
 
 const VERIFICATION_MESSAGES = new Map([
@@ -102,19 +103,6 @@ export function verificationAvailabilityMessage(capability) {
     return 'The check runs only after you select this option and calculate. It sends the entered values to this service and the service that runs the independent check. It checks the rule logic, not its legal sources.';
   }
   return verificationMessage(capability?.reasonCode, 'unavailable');
-}
-
-function el(tag, attributes = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(attributes)) {
-    if (value === false || value === null || value === undefined) continue;
-    if (name === 'class') node.className = value;
-    else node.setAttribute(name, value === true ? '' : String(value));
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child !== null && child !== undefined && child !== false) node.append(child instanceof Node ? child : String(child));
-  }
-  return node;
 }
 
 export function renderRuleVerification(result, unit, formatValue) {

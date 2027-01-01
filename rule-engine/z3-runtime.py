@@ -43,6 +43,50 @@ def extract_model_value(model: z3.ModelRef, symbol: str, sort: str) -> Any:
     return None
 
 
+def find_minimal_counterfactuals(
+    candidates: list[dict[str, Any]],
+    declarations: list[str],
+    rule_assertions: list[dict[str, Any]],
+    fact_assertions: list[dict[str, Any]],
+    goal_smt: str,
+    per_fact_timeout: int,
+) -> list[dict[str, Any]]:
+    results: list[dict[str, Any]] = []
+    for fa in candidates:
+        fname = fa["name"]
+        fsym = fa["symbol"]
+        fsort = fa["sort"]
+        fkind = fa.get("kind", fsort)
+        orig = fa["value"]
+        if fkind not in ("Int", "Bool"):
+            continue
+        relaxed_smt = build_base_smt(declarations, rule_assertions, fact_assertions, skip_fact=fname)
+        if fsort == "Bool":
+            cf_solver = z3.Solver()
+            cf_solver.set("timeout", per_fact_timeout)
+            flipped = "false" if orig else "true"
+            cf_solver.from_string(f"{relaxed_smt}\n(assert (= {fsym} {flipped}))\n{goal_smt}")
+            if cf_solver.check() == z3.sat:
+                results.append({"fact": fname, "from": bool(orig), "to": not bool(orig), "delta": None})
+        elif fsort == "Int" and isinstance(orig, int):
+            opt = z3.Optimize()
+            opt.set("timeout", per_fact_timeout)
+            orig_lit = smt_literal(orig, "Int")
+            opt.from_string(
+                f"{relaxed_smt}\n"
+                f"{goal_smt}\n"
+                f"(assert (>= {fsym} 0))\n"
+                f"(declare-const __cf_dist Int)\n"
+                f"(assert (= __cf_dist (ite (>= {fsym} {orig_lit}) (- {fsym} {orig_lit}) (- {orig_lit} {fsym}))))\n"
+                f"(minimize __cf_dist)\n"
+            )
+            if opt.check() == z3.sat:
+                new_val = extract_model_value(opt.model(), fsym, "Int")
+                if isinstance(new_val, int) and new_val != orig:
+                    results.append({"fact": fname, "from": orig, "to": new_val, "delta": new_val - orig})
+    return results
+
+
 def run_request(req: dict[str, Any]) -> dict[str, Any]:
     declarations = req["declarations"]
     rule_assertions = req["ruleAssertions"]
@@ -119,38 +163,14 @@ def run_request(req: dict[str, Any]) -> dict[str, Any]:
     # 4. Symbolic counterfactuals: relax one fact at a time and find minimal change flipping result to true
     if result_sort == "Bool" and value is False and find_counterfactuals:
         per_fact_timeout = max(250, min(1500, timeout_ms // max(1, len(fact_assertions))))
-        for fa in fact_assertions[:12]:
-            fname = fa["name"]
-            fsym = fa["symbol"]
-            fsort = fa["sort"]
-            fkind = fa.get("kind", fsort)
-            orig = fa["value"]
-            if fkind not in ("Int", "Bool"):
-                continue
-            relaxed_smt = build_base_smt(declarations, rule_assertions, fact_assertions, skip_fact=fname)
-            if fsort == "Bool":
-                cf_solver = z3.Solver()
-                cf_solver.set("timeout", per_fact_timeout)
-                flipped = "false" if orig else "true"
-                cf_solver.from_string(f"{relaxed_smt}\n(assert (= {fsym} {flipped}))\n(assert (= {result_symbol} true))")
-                if cf_solver.check() == z3.sat:
-                    counterfactuals.append({"fact": fname, "from": bool(orig), "to": not bool(orig), "delta": None})
-            elif fsort == "Int" and isinstance(orig, int):
-                opt = z3.Optimize()
-                opt.set("timeout", per_fact_timeout)
-                orig_lit = smt_literal(orig, "Int")
-                opt.from_string(
-                    f"{relaxed_smt}\n"
-                    f"(assert (= {result_symbol} true))\n"
-                    f"(assert (>= {fsym} 0))\n"
-                    f"(declare-const __cf_dist Int)\n"
-                    f"(assert (= __cf_dist (ite (>= {fsym} {orig_lit}) (- {fsym} {orig_lit}) (- {orig_lit} {fsym}))))\n"
-                    f"(minimize __cf_dist)\n"
-                )
-                if opt.check() == z3.sat:
-                    new_val = extract_model_value(opt.model(), fsym, "Int")
-                    if isinstance(new_val, int) and new_val != orig:
-                        counterfactuals.append({"fact": fname, "from": orig, "to": new_val, "delta": new_val - orig})
+        counterfactuals = find_minimal_counterfactuals(
+            fact_assertions[:12],
+            declarations,
+            rule_assertions,
+            fact_assertions,
+            f"(assert (= {result_symbol} true))",
+            per_fact_timeout,
+        )
 
     return {
         "status": status,
@@ -266,38 +286,14 @@ def run_program_request(req: dict) -> dict:
         all_axioms_true = "\n".join(f"(assert (= {ax['symbol']} true))" for ax in axiom_symbols)
         ordered_facts = sorted(fact_assertions, key=lambda fa: (0 if fa["name"] in core_facts else 1, fa["name"]))
         per_fact_timeout = max(250, min(1500, timeout_ms // max(1, min(12, len(ordered_facts)))))
-        for fa in ordered_facts[:12]:
-            fname = fa["name"]
-            fsym = fa["symbol"]
-            fsort = fa["sort"]
-            fkind = fa.get("kind", fsort)
-            orig = fa["value"]
-            if fkind not in ("Int", "Bool"):
-                continue
-            relaxed_smt = build_base_smt(declarations, rule_assertions, fact_assertions, skip_fact=fname)
-            if fsort == "Bool":
-                cf_solver = z3.Solver()
-                cf_solver.set("timeout", per_fact_timeout)
-                flipped = "false" if orig else "true"
-                cf_solver.from_string(f"{relaxed_smt}\n(assert (= {fsym} {flipped}))\n{all_axioms_true}")
-                if cf_solver.check() == z3.sat:
-                    counterfactuals.append({"fact": fname, "from": bool(orig), "to": not bool(orig), "delta": None})
-            elif fsort == "Int" and isinstance(orig, int):
-                opt = z3.Optimize()
-                opt.set("timeout", per_fact_timeout)
-                orig_lit = smt_literal(orig, "Int")
-                opt.from_string(
-                    f"{relaxed_smt}\n"
-                    f"{all_axioms_true}\n"
-                    f"(assert (>= {fsym} 0))\n"
-                    f"(declare-const __cf_dist Int)\n"
-                    f"(assert (= __cf_dist (ite (>= {fsym} {orig_lit}) (- {fsym} {orig_lit}) (- {orig_lit} {fsym}))))\n"
-                    f"(minimize __cf_dist)\n"
-                )
-                if opt.check() == z3.sat:
-                    new_val = extract_model_value(opt.model(), fsym, "Int")
-                    if isinstance(new_val, int) and new_val != orig:
-                        counterfactuals.append({"fact": fname, "from": orig, "to": new_val, "delta": new_val - orig})
+        counterfactuals = find_minimal_counterfactuals(
+            ordered_facts[:12],
+            declarations,
+            rule_assertions,
+            fact_assertions,
+            all_axioms_true,
+            per_fact_timeout,
+        )
 
     return {
         "status": "unsat",
