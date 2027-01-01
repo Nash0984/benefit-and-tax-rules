@@ -16,10 +16,11 @@ const where = new Map();
 const problems = [];
 // The engine finds a rule by its id alone, so an id used by two files (for example a State's copy of a SNAP option
 // under the same id as another State's) would give an app one copy for every jurisdiction. That fails the check.
+const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 const rulesDir = join(root, 'rules');
-for (const jurisdiction of readdirSync(rulesDir).sort()) {
-  for (const program of readdirSync(join(rulesDir, jurisdiction)).sort()) {
-    for (const file of readdirSync(join(rulesDir, jurisdiction, program)).filter((name) => name.endsWith('.json')).sort()) {
+for (const jurisdiction of readdirSync(rulesDir).sort(byCodeUnit)) {
+  for (const program of readdirSync(join(rulesDir, jurisdiction)).sort(byCodeUnit)) {
+    for (const file of readdirSync(join(rulesDir, jurisdiction, program)).filter((name) => name.endsWith('.json')).sort(byCodeUnit)) {
       const rule = JSON.parse(readFileSync(join(rulesDir, jurisdiction, program, file), 'utf8'));
       const here = `rules/${jurisdiction}/${program}/${file}`;
       if (records.has(rule.id)) problems.push(`${here}: id ${rule.id} is also used by ${where.get(rule.id)}`);

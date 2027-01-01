@@ -8,24 +8,22 @@ while (host.endsWith('/')) host = host.slice(0, -1);
 const organization = process.env.SONAR_ORGANIZATION || 'nash0984';
 const projectKey = process.env.SONAR_PROJECT_KEY || 'Nash0984_benefit-and-tax-rules';
 
-if (!token) {
-  console.error('SONAR_TOKEN is not set. Set the SONAR_TOKEN environment variable before running this script.');
-  process.exit(1);
-}
-
 if (!/^[A-Za-z0-9_.:-]+$/.test(projectKey) || !/^[A-Za-z0-9_.:-]+$/.test(organization)) {
   console.error('Invalid SONAR_PROJECT_KEY or SONAR_ORGANIZATION format.');
   process.exit(1);
 }
 
 const clean = (value) => String(value ?? '').replace(/[\r\n\t]+/g, ' ');
-const headers = { Authorization: `Bearer ${token}` };
+const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
 async function getJson(path) {
   const response = await fetch(`${host}${path}`, { headers });
   const body = await response.json().catch(() => ({}));
   if (!response.ok) {
-    throw new Error(`SonarQube API ${response.status} on ${path}: ${JSON.stringify(body.errors || body)}`);
+    const authHint = !token && (response.status === 401 || response.status === 403)
+      ? ' Set SONAR_TOKEN if this SonarQube project is private.'
+      : '';
+    throw new Error(`SonarQube API ${response.status} on ${path}: ${JSON.stringify(body.errors || body)}${authHint}`);
   }
   return body;
 }
@@ -54,13 +52,13 @@ console.log(
 console.log(`Open issues: ${Number(issues.total ?? 0)}`);
 for (const issue of issues.issues ?? []) {
   const file = clean((issue.component || '').replace(`${projectKey}:`, ''));
-  console.log(`  [${clean(issue.type)}/${clean(issue.severity)}] ${file}:${clean(issue.line ?? '?')} (${clean(issue.rule)}) — ${clean(issue.message)}`);
+  console.log(`  [${clean(issue.type)}/${clean(issue.severity)}] ${file}:${clean(issue.line ?? '?')} (${clean(issue.rule)}) - ${clean(issue.message)}`);
 }
 const hotspotList = Array.isArray(hotspots.hotspots) ? hotspots.hotspots : [];
 if (hotspotList.length > 0) {
   console.log(`Security hotspots to review: ${Number(hotspotList.length)}`);
   for (const hs of hotspotList) {
     const file = clean((hs.component || '').replace(`${projectKey}:`, ''));
-    console.log(`  [${clean(hs.vulnerabilityProbability)}] ${file}:${clean(hs.line ?? '?')} — ${clean(hs.message)}`);
+    console.log(`  [${clean(hs.vulnerabilityProbability)}] ${file}:${clean(hs.line ?? '?')} - ${clean(hs.message)}`);
   }
 }

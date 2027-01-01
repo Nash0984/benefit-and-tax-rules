@@ -357,7 +357,7 @@
     },
     {
       "id": "earned-income-tax-credit",
-      "ruleCount": 491,
+      "ruleCount": 494,
       "jurisdictions": [
         "CA",
         "CO",
@@ -1427,7 +1427,7 @@
     },
     {
       "id": "volunteer-income-tax-assistance",
-      "ruleCount": 8,
+      "ruleCount": 19,
       "jurisdictions": [
         "US"
       ]

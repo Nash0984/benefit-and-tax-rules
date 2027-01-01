@@ -4,7 +4,7 @@
 import { createHash, randomUUID, timingSafeEqual } from 'node:crypto';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve, sep } from 'node:path';
-import { RuleBook, RuleError } from '../rule-engine/rule-book.js';
+import { RuleBook } from '../rule-engine/rule-book.js';
 import { ROOT, ServiceError } from '../rule-lookup/rule-library.js';
 import { auditEntryDigest, createFileAuthoringStore, GENESIS_HASH } from './authoring-store.js';
 

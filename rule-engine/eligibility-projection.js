@@ -1,12 +1,13 @@
 // Deterministic forward-looking eligibility and benefit projection over RuleBook.
 // Zero node:* imports, zero network/AI SDKs, and zero wall-clock calls so the module
 // runs identically in Node, Cloudflare Workers, and browsers.
-import { RosterError, RuleError, deriveAssistanceUnits, factsForEntity, isIsoDate } from './rule-book.js';
+import { RuleError, deriveAssistanceUnits, factsForEntity, isIsoDate } from './rule-book.js';
 
 export const PROJECTION_DISCLOSURE = 'Deterministic rule projection only — evaluates active dated rule versions and caller-supplied fact/age transitions; does not forecast future legislation, COLA adjustments, or income changes beyond those explicitly provided. Not an official agency determination.';
 export const MAX_PROJECTION_CHECKPOINTS = 120;
 export const MAX_PROJECTION_YEARS = 10;
 
+const byCodeUnit = (a, b) => (a < b ? -1 : Number(a > b));
 const VALID_INTERVALS = new Set(['transitions', 'month', 'quarter', 'year']);
 const INTERVAL_MONTHS = Object.freeze({ month: 1, quarter: 3, year: 12 });
 const REF_KEYS = new Set(['ref', 'table', 'addl', 'schedule']);
@@ -98,7 +99,7 @@ export function collectRuleVersionTransitionDates(book, ruleId, { from, to } = {
   visit(ruleId);
 
   const reasonsByDate = new Map();
-  for (const depId of [...visited].sort()) {
+  for (const depId of [...visited].sort(byCodeUnit)) {
     const depRule = book.rule(depId);
     for (const version of depRule.versions ?? []) {
       if (version.status !== 'active') continue;
@@ -115,7 +116,7 @@ export function collectRuleVersionTransitionDates(book, ruleId, { from, to } = {
       }
     }
   }
-  return { dates: [...reasonsByDate.keys()].sort(), reasonsByDate };
+  return { dates: [...reasonsByDate.keys()].sort(byCodeUnit), reasonsByDate };
 }
 
 function normalizeFactChanges(factChanges) {
@@ -323,7 +324,7 @@ export function projectRuleEligibility(book, {
   }
   for (const change of normalizedChanges) {
     if (from < change.on && change.on <= to) {
-      pushReason(reasonsByDate, change.on, { kind: 'fact_change', label: change.label, changedFacts: Object.keys(change.facts).sort() });
+      pushReason(reasonsByDate, change.on, { kind: 'fact_change', label: change.label, changedFacts: Object.keys(change.facts).sort(byCodeUnit) });
     }
   }
   const fromYear = parseIso(from).year;
@@ -339,7 +340,7 @@ export function projectRuleEligibility(book, {
     }
   }
 
-  const dates = [...reasonsByDate.keys()].sort();
+  const dates = [...reasonsByDate.keys()].sort(byCodeUnit);
   if (dates.length > MAX_PROJECTION_CHECKPOINTS) {
     throw new ProjectionError(`projection requires ${dates.length} checkpoints, exceeding maximum ${MAX_PROJECTION_CHECKPOINTS}.`);
   }
