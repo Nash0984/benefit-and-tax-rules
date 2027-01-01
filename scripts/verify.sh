@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Unified local verification script for Nash0984/benefit-and-tax-rules (rules-jawn).
+# Unified local verification script for Nash0984/rules-jawn.
 # Usage: ./scripts/verify.sh [--all]
 
 ALL=0
@@ -20,4 +20,4 @@ if [[ "$ALL" -eq 1 ]]; then
 else
   npm run test:unit
 fi
-echo "==> benefit-and-tax-rules verification passed."
+echo "==> rules-jawn verification passed."
