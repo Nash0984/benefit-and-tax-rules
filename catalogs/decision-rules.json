@@ -168628,7 +168628,7 @@
     {
       "program": "snap",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "3c2d005d674e1b68606765e0c1e07ea636316d474b81a49ad8ac1ee1ec23656b",
+      "assessmentFingerprint": "6fc000906b5d06568488345b4a5cda2b06efec361a9252e35e290c47a73d144f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168671,7 +168671,7 @@
     {
       "program": "snap",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "d842ea5a4d835e406d375d91859b44d479740abc044e415af95648a96b2d1524",
+      "assessmentFingerprint": "38abc681450822d3e77be1544d7872ee896502c9537fbc81aac9c830b71c8e76",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168714,7 +168714,7 @@
     {
       "program": "snap",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "d25eddf1995a1304cd33dbcd8ef8392ef96e5e2cf6333d39fcc9ebfd96e170ca",
+      "assessmentFingerprint": "07ec676d061e7e575f9fe688f58893f14f65bf9530c55ca8fc9159876bd5e914",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168757,7 +168757,7 @@
     {
       "program": "snap",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "a4e04a074ad65c6144feb9ac44ec141b4228d90e4cb0601d8686ff78406fc2f7",
+      "assessmentFingerprint": "ef6b3342cc7a9605bd24186536edd59fccb5ba6799ef99847d41d4f0af1e170a",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -168791,7 +168791,7 @@
     {
       "program": "snap",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "02786dbf7e6fe43def9c4bb02ccbf43208bd494c5fbba1b2e78caffaa7b5d4f7",
+      "assessmentFingerprint": "52a788675be6fcf3261c6524e6413ba502d5dd251a53c9b006b74992ea5e46e3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168842,7 +168842,7 @@
     {
       "program": "snap",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "e026387e5b27884817d6d480c5bbbf8779ff77302312ab328d86e73bb4d2cab3",
+      "assessmentFingerprint": "bfee2fe7c1ea79953863618b9fb7d92c9d9962b07b2135412928a517ea56d078",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168885,7 +168885,7 @@
     {
       "program": "snap",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "63f13adb9e63bb21f10a72b1c1724b7e980aa6e79436dcbae5c6540762ed662d",
+      "assessmentFingerprint": "57ff810410c9462db7098cbbbd0bed5bf3d387040512425bbd04d31658a36ad8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168928,7 +168928,7 @@
     {
       "program": "snap",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "65f7487cb0d9d65e651cfbf90f2bbc0b2ceefbdc50cdb2d12dcf5f1eac94e86a",
+      "assessmentFingerprint": "682b779c8f58d19d3e95b3226c3d5187d0757bd8a0cd5596b009e13b1db0b3d9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -168971,7 +168971,7 @@
     {
       "program": "snap",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "d3dfe8820a5e19303c1a540aa1a4a32e0373388a6f0695d93209e7be570a1ca2",
+      "assessmentFingerprint": "101e4194e612a091ad6af5952e72132f3a0e9fe0f73dad12446b80430d8427d9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169014,7 +169014,7 @@
     {
       "program": "snap",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "fea29e347dfe0260c5fc3d641fae32819681ad429cc21855fa6b4b2dbe95b587",
+      "assessmentFingerprint": "322902093a920680378fd9bcd39cc6cdaca320bfe84e1eb4f3b0054e90dbd083",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169057,7 +169057,7 @@
     {
       "program": "snap",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "5745fc5d318b13e7146ef8a8a2c7fcc4e614e4e309fbf788724d679d02c5aadb",
+      "assessmentFingerprint": "a6aafaaf0ead3053e77e9c0928743a4af70657cb10bc2450b9ac7953bb292797",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169100,7 +169100,7 @@
     {
       "program": "snap",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "d883c9987b077232ed37ce508d88062c97ddcd4c1f2e77a2196178a7ccddbbf9",
+      "assessmentFingerprint": "47fe60c907ffb9240b6129abce7ec81ca5c048da4bdc6675aef0d6c38271b322",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169143,7 +169143,7 @@
     {
       "program": "snap",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "089e4706e8e69a18aa60e2386ce46c9661c4e4a00f1bb98d32e4e487eb3cbe0f",
+      "assessmentFingerprint": "adfc7691cc14299767465b1ba0e12d1f3b79ab43a86830e0d8767a05ce6b763a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169186,7 +169186,7 @@
     {
       "program": "snap",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "3f49aaca3655b0b1856ae8502e59ba665f617d277e0f023900310b763b2a5c04",
+      "assessmentFingerprint": "23b16d0c24c4e3189d17a0a2cc7efdb9546adeaa0e1310cbbad69d054d4c13ef",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169229,7 +169229,7 @@
     {
       "program": "snap",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "69831cfe9c878933b5e78f512879481c94e6ac4a4311bb33e2f07f33e8361333",
+      "assessmentFingerprint": "680d0e2fd602f94c2ae7b53aeb322afb27d874c10e8a7fac6ef23f907d4369d3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169272,7 +169272,7 @@
     {
       "program": "snap",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "d37c59f58ba8d58aef2b6c345564d51d791a6cb20a5c9caf18dc1ba94569ee98",
+      "assessmentFingerprint": "6a0594b299709dbb4ad592c70026ae71ad98f7155508a8105ef77095f3a750ba",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169315,7 +169315,7 @@
     {
       "program": "snap",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "28ff6f1fe7ff4ca6ca11c7b552ed32fcde8400b4222e671228deef2f407beb08",
+      "assessmentFingerprint": "f3e1e81aae732831840d8e34f0fde73f88aaa2faa2f526b6cdecbee1e412b209",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169358,7 +169358,7 @@
     {
       "program": "snap",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "fc03c821e147847e87f531449a2b6f89acdc9569ec86264b355844bc456453db",
+      "assessmentFingerprint": "1816da33708e64d37391a17e813e093b49064c5f4fcf84d2dd17fbc4d32ee5d9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169401,7 +169401,7 @@
     {
       "program": "snap",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "c3b61103380698016b69a886db43eec94a70d2d47074440af3f5efa055a6c6cc",
+      "assessmentFingerprint": "ff8a03ed0b1ee222fc274380ec9c0707d0a8f6b4e532e1e663e889b01c5ec9b0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169444,7 +169444,7 @@
     {
       "program": "snap",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "e4c8f4cfae51c9e999ed9560457db1c62ec461236112cc423e8f4b9959c840bd",
+      "assessmentFingerprint": "044a44a798dba97dc8a523a654df11d69bb329193b2299726cbe7b953c913cb3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169503,7 +169503,7 @@
     {
       "program": "snap",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "63f04e58a0984164b747dfb20f00c1a72f062df912f5d5983828487d0bf04379",
+      "assessmentFingerprint": "d867c4cf2c2ccf0385b8abc8a450e1a99f2c99aab8b6c6c187a65fe2eeff5177",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169554,7 +169554,7 @@
     {
       "program": "snap",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "dcdeab56c40a6230a99480e5f04478d5731347fef7e6b0c0d82c0d4f395b856d",
+      "assessmentFingerprint": "a4adff1c13b0655ee7b35dddda1dcc3e23af6c9d670f413b739a5cf8fe17cba0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169597,7 +169597,7 @@
     {
       "program": "snap",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "d6b90c1df254225a227b5efe3743ee7f5bfedd59f989656b21dec02800d2a727",
+      "assessmentFingerprint": "a16fa5e6925cee07b3a5919264458e303615c9f0d19d7cae14b6ea97a8eae32e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169640,7 +169640,7 @@
     {
       "program": "snap",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "4e8fc2f707a92ec76901fe08d8f57cf9f4b0cc41a7d0cd9d86796540f9206683",
+      "assessmentFingerprint": "75b54c8819672375e188a049fab5f27f74a1c6c65234f2fb16773c4bf6800bba",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -169658,7 +169658,7 @@
     {
       "program": "snap",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "217eea0a9293a4f6b5c474709cd0babc023d2e2fba678ce81c64b2be3b85df2a",
+      "assessmentFingerprint": "ce9afaf4aa957e4d395dded3b3895fd7795a5bf2e3f004273042488aea0f5748",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169701,7 +169701,7 @@
     {
       "program": "snap",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "1ce2af57f890ca51fb8a02dacb918b4fbb604f0e642b2f6ac9ba9fc834bede14",
+      "assessmentFingerprint": "89f7b48a38213865799aae7d76c368e8714be1ec0bb160819c1f658c0a60d5ec",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169744,7 +169744,7 @@
     {
       "program": "snap",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "a6a06bc0e89752db129f766234a21059ef69399f55101a6a424326c140343a94",
+      "assessmentFingerprint": "3a801e662fa467b2d6f37c1a40105b6bffb7b2f73a3b8c299da325d3d1c813b4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169787,7 +169787,7 @@
     {
       "program": "snap",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "f81da2a9a621b58305b79798b8b4b4d209d7c1acca7be1e5df605794915812f9",
+      "assessmentFingerprint": "157fec052fcb572663236decdeda36d16935e8bfea6cb961ae5c175927faf3a8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169830,7 +169830,7 @@
     {
       "program": "snap",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "b629729c95fc71c695ea0b078533cb3b16de6ac8e824bfab6c1d316563fc6843",
+      "assessmentFingerprint": "e6aa058f9468de90aa5b8f2ffd11e8886422ac02a4851e83dad0e4df4ff01251",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169873,7 +169873,7 @@
     {
       "program": "snap",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "26b84361056215d7442940c83b92da45971b17c898edb633d5ac098993ef6cc9",
+      "assessmentFingerprint": "1d6c4dffedc2c738b5500b76f96f9bc85cfa91c5547cd9f815eb779b318ebe36",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169924,7 +169924,7 @@
     {
       "program": "snap",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "cf7957db3e3e71c320f3c87ddaf44c45a4f466af5fabc0cebf42f94ea07bfd5a",
+      "assessmentFingerprint": "da13deeb5af3613426c2f623d05e9fec56a6b60490dd617011b4f332d0b380db",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169967,7 +169967,7 @@
     {
       "program": "snap",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "eaca3bbc67e6277575c8688b2eba7725ebe087b64f2bb402c6c7f6fb5894805f",
+      "assessmentFingerprint": "3c49a2e3c6e2285e90686f0fdc931be5521dac35f70b3d5ea337e17629d92975",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170010,7 +170010,7 @@
     {
       "program": "snap",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "ba978af9644827fd5e5d4dd4798b9f21bb6b1a2aab88c6d539b045bb467444af",
+      "assessmentFingerprint": "8f128376e77f1bf62c6dfb6413b6e83bfcabe91be801cdf049a01f2dd03a7ed2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170053,7 +170053,7 @@
     {
       "program": "snap",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "3cb30e99b0766223c5be6ac6647c7fcfe57637a793257781e32bf2bc99e202d5",
+      "assessmentFingerprint": "ad8f88fb60859000c18a818e1113cea8922b0fd11e77c128fe97b09c5bf268db",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170096,7 +170096,7 @@
     {
       "program": "snap",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "9af6582ed3d4de1c13a3f2adb53422403c0f411a7c5e1fad1f35a1a36afc8394",
+      "assessmentFingerprint": "f9bec477aa0e173df6ceccef90754fe0db89bce1ce7744d30817ea718ee2a9e6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170139,7 +170139,7 @@
     {
       "program": "snap",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "9d5814857ffeea65cf20ac4b3cfb154e5f1ff94a0ae21f74ff17e7c15fbe326b",
+      "assessmentFingerprint": "409df8e1b10b5dc102d647f53c984a6ad6404505b35bd9d666ff65c6254261c1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170182,7 +170182,7 @@
     {
       "program": "snap",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "b2f6806abf5de18ee693331628d7b289b5d5cf8e441dc33d846896bf4a6e4e27",
+      "assessmentFingerprint": "56f2223d712acec4b615a0a81d772a30b1e2e842183930dacaa120a9c50bff6f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170233,7 +170233,7 @@
     {
       "program": "snap",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "4aedbc177dbb585fd2e552848818d2d8e2765e9190361cfef38b2b54182318c3",
+      "assessmentFingerprint": "e70c71bd1cacefe32987e9dccd2728baf7f2a673ff22864870b13b7f70c3eee7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170276,7 +170276,7 @@
     {
       "program": "snap",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "dc8b8945a6dbb892566698d013d236a3c4072a8ce5a96f38b80423bf8a39b473",
+      "assessmentFingerprint": "af36644cd3b2de1e61148f131e2028e12a74776a5db8ff0603887e39be9ba4fb",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -170294,7 +170294,7 @@
     {
       "program": "snap",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "67758ec7c495359e29e1e720e49957a32b73e7abda3847b62a19edaf1071c2c4",
+      "assessmentFingerprint": "1cc56f9f2c47d9f3109085afd02f252219b3e57c1b5f02ca7fb6ec783d655b69",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170337,7 +170337,7 @@
     {
       "program": "snap",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "34f9f89d91e8622cf159ce25e5b2874a6a119e804455600c38968168bdbaf8ed",
+      "assessmentFingerprint": "371f785af9b330668fb9d391745f5503d8d889103fc95c93e961209b157de652",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170380,7 +170380,7 @@
     {
       "program": "snap",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "84cf1b57b51489f9f1583377a8bb5ba0429f58c37bf72e37073b7b105083b9cc",
+      "assessmentFingerprint": "8a8e2bc132847d35ba145a789bfebc0e8bf155382a8b96198d8d2707c549c524",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170423,7 +170423,7 @@
     {
       "program": "snap",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "6dedcb9859213e951fa76b5ca85fcb6624e7039a28f0d4048230f28e37723fb4",
+      "assessmentFingerprint": "501e4ab42dc5eeefaa736b71274cb7c4e3bb1a45bcef4e5874ccefc9cacf16c9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170466,7 +170466,7 @@
     {
       "program": "snap",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "b4455fe11a52490261c9a2f8fe5e7c6edd98adbf1eb1a2404f55dc19ba9c165c",
+      "assessmentFingerprint": "f8fffce8eb0c407618de8ef2cd6de1972f8bba5a62fdd6df92a2aef9ec7bb34b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170517,7 +170517,7 @@
     {
       "program": "snap",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "c6e29ed904104c87fd896ec6b354a6a83ae70519dc80be5d2b60e912568b912d",
+      "assessmentFingerprint": "fcfaa656abb1f89add7b5d30d974ed72b3bbbbf8f3890581e5be351e08508c0c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170568,7 +170568,7 @@
     {
       "program": "snap",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "511c2c696366f2c3c85fa8662ba5ff56045915c4b8ecf2a7fe4892dae4cba44f",
+      "assessmentFingerprint": "92000ad62655a44b4ef5c2bbce63b9a158410f24e7bf446739f75ebd5fe73db8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170611,7 +170611,7 @@
     {
       "program": "snap",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "7140afad5c96dd7f6b434232d934eef7bb79ac731a53904680f3ee767603cd95",
+      "assessmentFingerprint": "48a4d46c850d2bcbc8879369f4bf2900b18217eee7cde9156c40d23642e64644",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170662,7 +170662,7 @@
     {
       "program": "snap",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "8ee8c73f9338765c95460cc8e88e205c5660a9437a6f60d7665bc2053f9f5adc",
+      "assessmentFingerprint": "35c23d707687550c74aab30535948f8651dc7c6725b7a2548aa2bc08e336bf49",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170705,7 +170705,7 @@
     {
       "program": "snap",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "8a34b2d2ddd11539327f206f200dcdadc9a70947c1a4d4fc8cd3f26be382742f",
+      "assessmentFingerprint": "da3e476602587a7aaaf82f8a35770c18074c953656829c3620f1a170a78491a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170748,7 +170748,7 @@
     {
       "program": "snap",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "66f592724ffc1793d124d12c7e79ec06c09c4f2a7c56116e2ef427800d71aec6",
+      "assessmentFingerprint": "59f1c23a7891881dd04c8731826ef6e943a61bd2ba58d99590eade940737e023",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
