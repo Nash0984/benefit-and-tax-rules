@@ -42,7 +42,7 @@ Limited requests return `429` with a `Retry-After` header. The limit uses proces
 
 ## Published releases in Neon and the HTTP API worker
 
-When Cloudflare Workers Builds is connected, each commit of `main` that passes its checks will be published to the `staging` channel in the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`). The public API continues to serve the separately selected `production` release until an authorized promotion. The rule files in this repository stay the source of truth: release content is not edited by hand, and a published release never changes.
+Each commit of `main` that passes its checks is published to the `staging` channel in the Neon project `benefit-and-tax-rules` (AWS US East 1, project id `broad-bar-70648853`). The public API continues to serve the separately selected `production` release until an authorized promotion. The rule files in this repository stay the source of truth: release content is not edited by hand, and a published release never changes.
 
 A GitHub Actions workflow (`.github/workflows/publish-rules-to-neon.yml`) can also publish each `main` commit to Neon from the repository secret `RULES_PUBLISHING_DATABASE_URL`; see [`docs/github-actions-publishing.md`](github-actions-publishing.md).
 
