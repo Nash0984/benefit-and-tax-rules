@@ -3488,7 +3488,7 @@
         "tanf",
         "wic"
       ],
-      "ruleCount": 59
+      "ruleCount": 62
     },
     {
       "id": "household_ssi_link_excluded_by_8624_i",
@@ -3554,7 +3554,7 @@
         "unemployment-insurance",
         "wic"
       ],
-      "ruleCount": 101
+      "ruleCount": 103
     },
     {
       "id": "impairment_duration",

@@ -36188,7 +36188,7 @@
     {
       "program": "chip",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "907920a6e662a3d5d769a571f4b19fff18479f32ab50d33b91b10c724303dffc",
+      "assessmentFingerprint": "13dbe7c32d08e157077327dc9448d75cb2512e54ef0ae664f5a8b425a0339268",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93248,7 +93248,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "AK",
-      "assessmentFingerprint": "1a1865ddfeeb5d0d8ac298cc8df01610f263b0d1b90ec9bbde93b7ea2083ce2e",
+      "assessmentFingerprint": "d5564ed54114c82f89517170de26eba8affcf66f93c41063fdf98e190a9d4936",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93271,7 +93271,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "AL",
-      "assessmentFingerprint": "cd51685ef8286652cc5e52a2686f457cf681a8fd64bbba17c1ea0bf7d5a62c2b",
+      "assessmentFingerprint": "270f812ebf07e5bdeab7071137eddff6142c2cafb3bd75264275ef2aa434a9aa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93294,7 +93294,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "33890e428be8d851e03e28517e36a425d420a2d30ffaed238807df6f9e383efd",
+      "assessmentFingerprint": "ffe25b3b8678fd0539f1e96adc7ce04578ebd2a740206b73ba77784efbed1b08",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93317,7 +93317,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "4319a5c78e9ae2844e800f664680e17c1df0f013fe942337e3d0591d5be38576",
+      "assessmentFingerprint": "b24e4dbc3fdbcebd9ec0dba0329c984d86ac25803b9a735ab6db85db2bc8f4c5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93355,7 +93355,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "AZ",
-      "assessmentFingerprint": "67a6ac5e726e3085f34b65965d65027fbb36b5f10a67489aa3727a1959f14e0a",
+      "assessmentFingerprint": "14c5965b40956c09e5db72e047341404b90c4a4446f5e37d6586c1dad5b9125a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93378,7 +93378,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "CA",
-      "assessmentFingerprint": "cb441fb601262d180a88f4fb8cca4c120128766e00db1fb3ce35b5d90652ce0d",
+      "assessmentFingerprint": "a8faf1d94f0fd47a0ba33705a6aab4260c34d00b7261cb0c0967aec05e816121",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93401,7 +93401,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "f7465fdb5e772e9b29cf2aac9d1406ca45be20cb9b1e4849ef559a994e61a751",
+      "assessmentFingerprint": "166109afb3cc9a0cde31483f4c653563e614a71c26af30eba56b50ea91e842d6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93424,7 +93424,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "CO",
-      "assessmentFingerprint": "64fc20d7f10266a7fe6a72ce9e2ec775e43fb61690f7e3cba17408c4dd062495",
+      "assessmentFingerprint": "2117d547da608a72b8c5bf49774c5f4ee53d3d78484f68d82238e2d222b35853",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93447,7 +93447,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "0127d90051112a90113481dc4a503afa5a269ad500f53334ea681c8ba7dee463",
+      "assessmentFingerprint": "7fa9065d48c7523bac7f68886002450bd89c8db4f4e8032cb5500cc6631e5f01",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93470,7 +93470,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "ce9fbe45ca6ae30f30e937c06c3ca9f833def1c55af503cf6ab19112ef6f8bf8",
+      "assessmentFingerprint": "8711f5eca6f343b630535a4f1d340f3c34063ef7ff3d5a2d7e78338da2e9d310",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93493,7 +93493,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "DC",
-      "assessmentFingerprint": "bb5c892fb3032807c750dde24a8b5aabfe2d063db720b469c82e07496f0c03e2",
+      "assessmentFingerprint": "bcc428536dd92563626c092cd11ce556348a2b4d652844fed3d3afbd5b707197",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93516,7 +93516,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "DE",
-      "assessmentFingerprint": "1e3640ffbc1b8b9b2d3be6b7e624585b15bc15690e1024e3ef3bb23310794588",
+      "assessmentFingerprint": "064275b711e11847bb0555d61f9b8bc9985fb741abea86de96b7394f6c87b5f4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93539,7 +93539,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "FL",
-      "assessmentFingerprint": "bdff353bdf2b1b5ca9fe44198eedb2246398ed2bec619b900bd73270c61dc138",
+      "assessmentFingerprint": "47009fab55f9ddef438e5ec771158d6ab2ac2fde307fc4701f21a9be111218aa",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93562,7 +93562,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "c904a8c90c0136a33ae2b30ddb3de2439c6f10692f9026b08c4c02c8aad4289d",
+      "assessmentFingerprint": "4cb9ff217b783b7e429817f2a16de1d63371984fa1b4b85ad5842102614ded91",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93585,7 +93585,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "9a925274a22d1ae60146f19d14bd948626b6cbb4032a5e1994b5a95b278fe8f7",
+      "assessmentFingerprint": "42a81d1e455023d62c84ccfa8ffa1dd8d0ab5028a53dc5e7d1e4e5d4848f6265",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93608,7 +93608,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "HI",
-      "assessmentFingerprint": "c883ff3bfbaf40687169d3d64d197bb6a067446fd85ec24a9785141fdd3f3315",
+      "assessmentFingerprint": "d84478f8a7e8dfafb1bd7c674957817fea00dc13e85a0f5e5928158bc5c91143",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93631,7 +93631,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "a293bb67f3b37afd7a4419ce72cc227c81ade14258fedfaff9f2049a59b271c3",
+      "assessmentFingerprint": "5056d3acb424a7672d59a06ad9fdaf704bc233049bcb3d5273a7419cdca8bc69",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93654,7 +93654,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "ID",
-      "assessmentFingerprint": "594bad4a9aadc4b623b757d5a96d21a9a49ea5a7adf1546dd192c92e34076ff4",
+      "assessmentFingerprint": "4ab90096e45898e7d9ea0f875d3f274395ca313c2712d2df02470e58572c8394",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93677,7 +93677,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "594c5f68b59eb7d53ae1e96e3727a18e2225cc31c8e11b3cf2fda809f673fcc9",
+      "assessmentFingerprint": "452948ac9ef13ee14187f45cf67ebbe0dd40be256895a9e8023b1d8fde8a68d1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93700,7 +93700,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "IN",
-      "assessmentFingerprint": "972dc3cac139a76feb26bac30edf5b8bcaafc5c4260e927e09b62160add850eb",
+      "assessmentFingerprint": "c1e88b645347093a66d1f418d2d6410bf9eea2707f03439eb1fa78bbfa51e336",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93723,7 +93723,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "63efa0971b7ff9f42646a6ed93f17088b13735d37f77d97e614d97cd0e1b625c",
+      "assessmentFingerprint": "70d1ccb74ed086fc25e7c19e90e01418b48a2f595c5aff2f243b180f4dfdbb3a",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93746,7 +93746,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "d8f4c65cac34120a1e9039e2b43eaf496e75a0350f6d61880be8d8251ec645e4",
+      "assessmentFingerprint": "ff6290b040e9c38ec9c57d815214a0b8dfc6804eb707ec6b093091c2cffd76a2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93769,7 +93769,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "5d76b6d64aacefe1f15ef732914721a2e840e3bfda1e7154d9e433e820cf0d87",
+      "assessmentFingerprint": "a1468da11d842756e9a584950bab88d4a05700a22aafc825850fe7f133a0e6fb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93792,7 +93792,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MA",
-      "assessmentFingerprint": "797cef13821b48c32d9937a9b6987be1c76d57dbf4f10e81d1bbf599ca3e87e3",
+      "assessmentFingerprint": "7dacda5e75985a18802f4b05d83dc86d387a5932696e4279175374e1b60d2254",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93815,7 +93815,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MD",
-      "assessmentFingerprint": "c9b4e237f6f1453bebcf0aef138228dc8f2db4a1724a375d1d7f4e0b22711a7e",
+      "assessmentFingerprint": "1fafbe63ae4aed631e352ecc561d82c6e14886f76baf5962251a54f8f08c5682",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93838,7 +93838,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "ME",
-      "assessmentFingerprint": "70d02fcb40b26bd9fe148197a9c81263c652b98f1c408e8cfd1afd6aa08ce736",
+      "assessmentFingerprint": "18547098bec2dbbbcf6727b87c0d97eabbaa9ebe8f98bd2617f6f29f182fcb67",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93861,7 +93861,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MI",
-      "assessmentFingerprint": "26afb7050e95148362e1c58c13e3d3ce36ed48813b2718086f9b62323a73f8eb",
+      "assessmentFingerprint": "b3f5c23c1c80a4732c002d155bf49a4b964eaa693c5c37a719315bef5acfd3a9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93884,7 +93884,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "ebbb223f9d71cf1c9a368eb54fab9c799de256a07111e07d52152c291b0ab922",
+      "assessmentFingerprint": "45dbd90b3873d596008e7878ca57c0ea97660ff39810ffb5588d2358a35468e2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93907,7 +93907,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "fbaaa03b571578733c8e676ea0dd7401a10d1f04cd9a3b9d0165fac2c71becbd",
+      "assessmentFingerprint": "574e79cc45c8a549abe2721fe2a8b2dfb615c4ed49867ad7c27b493f616351d9",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93930,7 +93930,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "fb4d817b3fc3d2956d65a32a518231e9ce1844656f6e2ac040e9b6b09f1afa7d",
+      "assessmentFingerprint": "0329fe71a1bca0eadd9785c7dc8e39867f5ff91c36674af04b07a21e24102105",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93953,7 +93953,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MS",
-      "assessmentFingerprint": "8ce512e8e7c35f43de771eb15c4b70b9f79a92a0ef46215ef3f28d9f484ec387",
+      "assessmentFingerprint": "0161b7f7a17df420c73aa199c8d072a4f1213b80809bc562933c5c0b6784b26e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93976,7 +93976,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "MT",
-      "assessmentFingerprint": "d9a1a5f67496cb8deb15f8ba7e88aca34f918cebc6e29bc8fcc4c606ea7123e5",
+      "assessmentFingerprint": "fd98df77f3a29fa927ec6350d56dd6e2393b10adbc4629731ca6d98cfe9679b7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -93999,7 +93999,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NC",
-      "assessmentFingerprint": "4c116ee6c5b71a73099fa927186188ba1b3f8b86bd1cae5ce6bcbdc9b231df28",
+      "assessmentFingerprint": "1fdf76de3ca646f698116df228df8e1adce897c42808a40025080fedad5889bf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94022,7 +94022,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "ND",
-      "assessmentFingerprint": "37381f4d2065cf3fdbd538858cc2a5525fad3e5876611079bec7af5bc517242f",
+      "assessmentFingerprint": "8f4f13e86dbc9a72f638177c15ae56ad44ef2c51d21f564408f778d8cc1bb233",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94045,7 +94045,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "3c5eef2b3be759cc884cd9280cb6b8772c25dc7cf0f8d7faa0043356ae5ce13a",
+      "assessmentFingerprint": "90732451013f9cfdc63ec035a47fa166499d3590eaefddbf58251c2676483c2f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94068,7 +94068,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NH",
-      "assessmentFingerprint": "9b02cfa023d93f05dd75428f3b813bfd01113ab7357a5fdecc5cd84ca41f5366",
+      "assessmentFingerprint": "d05554c2caa0c2b7fcd9405c11c34d876d1fbd45699123fc770467e24bba9f0f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94091,7 +94091,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NJ",
-      "assessmentFingerprint": "0e30423a161a054a1fccfa48d94f886bafb68f4ca556f94019f4b601e50a4a8c",
+      "assessmentFingerprint": "0bb3406258cb8808d79727db72906ffc4674883de969243d6428cfdb6d0a0181",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94114,7 +94114,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "72c19a1d383a639ae5b0c397c9f446df3ee08852fccc8453cad57eca6195e532",
+      "assessmentFingerprint": "8ecf3edb55d2788143111d1e9b126d5068105dc88fdc3c5aa56dcbee23fee75d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94137,7 +94137,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "9b4e14170d659b0f417ffa0bb3f33c19d721d38c35796a00b2e7fcaccc6abefb",
+      "assessmentFingerprint": "0d2f62bfa9ca37704f465de6dc72450ddee801ce841dcb76c858bb287bf7a566",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94160,7 +94160,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "2d8a2451e18587b74bc3f0b0c5f67e8d7d04a721bb6ae0b9266af71bec97e29e",
+      "assessmentFingerprint": "c7c9f77869c67afaff0e850fc732936e6c832896529e7898e91a3bf4334d15d8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94183,7 +94183,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "6228b5b5706d25db8542bdaf22f11615a019c74012c39ab5cd2ce3e073f9dac9",
+      "assessmentFingerprint": "e11d9efbe455cbd072b882d62ee9cc8ad4704add2bf380f842c5dd9fc4419001",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94206,7 +94206,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "efc37c172984dac3e6ea50ed14c3106e3218d2978593cf47c8662782c349fa5d",
+      "assessmentFingerprint": "a2302c1dd6f404f689817e0ab3481498f63d705cf9d693afa48c13106f69b0de",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94229,7 +94229,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "c94334b506628ed9bae8f7a9a7efc587869234c6da88988df39bf9ec3e57cb15",
+      "assessmentFingerprint": "3413b20f976b2316a9554c747f66b6598b811f384b65865fa3e8552e56496dd1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94252,7 +94252,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "3497ecbe15ed097e5e5bde288f519bf805aa4de884416e2c7068f4d9da899c53",
+      "assessmentFingerprint": "8d3dfe539738a1fb39d536b743cb5b3935e3bac4ee8a91525afa51b94da19fc2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94275,7 +94275,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "PA",
-      "assessmentFingerprint": "cf3cc8b97e483710b4e51b5f5afd0686e5005b72399f3348773488cc7bfb3e77",
+      "assessmentFingerprint": "40c9eab5896ddd8bee0d155e2c0ab96f6dd403549cc3e576918ec8ba6ff26abe",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94298,7 +94298,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "083356251fe196ae9ef824a3eaa2bed97e8843cc6edcd455c06fe31f13f3689e",
+      "assessmentFingerprint": "a244e1bbea1c18cb9a90dc308db5bb0af767ed578733fa945aae0b377001ef59",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94321,7 +94321,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "9119bfc1cc88344b2b4c275ddad5de10745a9b152b7a5f7ff96db117895b18a2",
+      "assessmentFingerprint": "e0ecfd4209f4bfe14029289247352ca82bbe288de09cf64211852043f5cce131",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94344,7 +94344,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "9befefa2fd919c918d86a3fcebc757d1b41467d1b83a33ceb35a539162e04eef",
+      "assessmentFingerprint": "3e493cc2cd13c14241c1e9a5da97c8a04dd5085623beff0aa64ff5521e1fa482",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94367,7 +94367,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "2a3e0b2719e877cd57b8acc3056b93d9d92d12100dc24770f0525f03f0e8474b",
+      "assessmentFingerprint": "5ee78b4f8e72e4e93508fcaa2a9d0060f387b750b9a27369d6a5d24ae50b02bb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94390,7 +94390,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "SD",
-      "assessmentFingerprint": "34eda0fb88cf79ca6ebd71a0f89ba5f7185c135d495ac157453be39252d19bd0",
+      "assessmentFingerprint": "f4540a8daaa812cead7b5f32991f2375814cd25e6c2dcd63c3397488e67a40a6",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94413,7 +94413,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "TN",
-      "assessmentFingerprint": "acadc3f70f250ceabff434d0784966f00631625be77391d78bffc87edbe53190",
+      "assessmentFingerprint": "ff5c953cb63ec107a4cd0a6cdcc004123644cc6b0837c1cd9561ba5a5421856f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94436,7 +94436,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "TX",
-      "assessmentFingerprint": "8177783c1607d05add7e91b0bef26c9b30ed474eab98ccf50fcd0bdd8b395dbe",
+      "assessmentFingerprint": "c5462facb6e34ddd77c75e45d3815049cc42db123a0cabea1aeef7e34e7b4392",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94459,7 +94459,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "US",
-      "assessmentFingerprint": "5fd9b14d281f19fc4bf990905e43bb21f082b7a16b12c6d81db83010385a8d74",
+      "assessmentFingerprint": "48ff7e30f014a91518603253d1c71cc2395e8035918ff00899cc81d4ee9d7b7d",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94497,7 +94497,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "UT",
-      "assessmentFingerprint": "6de81a56cff52b988da16072bf7950a638114fdf39b951b3e423c03ae70823b4",
+      "assessmentFingerprint": "bec62387a613f3dfab8e1bf6181ad09507acf2a1039a94bf24a40c4bebbf63eb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94520,7 +94520,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "VA",
-      "assessmentFingerprint": "1503386ccf04761f57cb9801db5dfab14475ace326c3c3aff657e06c9fe6332d",
+      "assessmentFingerprint": "013059545716e2156591fc9f2cffcaf3b1ed0bf234459cead19200a3ce9b8e34",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94543,7 +94543,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "cf588067c2da43eb36c0d4f78cad258d7f63015053809d383001673337b23856",
+      "assessmentFingerprint": "ba98f90424eb922fe65f32d249b558cfe8d5db8c55c8c8c442741d5a835c2acc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94566,7 +94566,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "ba6b34138fdd3e5e4f94ae2493575943feadb479bf418979ce12db026751b916",
+      "assessmentFingerprint": "50369c496019ae2379373af9a6e690ded8ddae0ea7855136937364bdd94b0708",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94589,7 +94589,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "WA",
-      "assessmentFingerprint": "79f5bfb436eb9a56d764d9ee2b3df441a2ff9bf8547a502a67fb49aa17c80504",
+      "assessmentFingerprint": "53cda936f28c24ba82a6e4d98518cbfe892fc4499cef4f87d5d935966a48a0eb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94627,7 +94627,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "efa7f4a146608bd2874ef75167433b35bf13422f5227190d2ed25b85ea2dd433",
+      "assessmentFingerprint": "9af2221d82c7bd0b0a8b41a73fe7eced3944aa68712909bc191cb20d560741a7",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94650,7 +94650,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "5a3f99a135a45597cf0cb8a8b2281ec4074bd0107e33911fc53e95cda83be907",
+      "assessmentFingerprint": "359a3492e760eec645797274a7305678330656a060dae94d3f63c4a542451a66",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -94673,7 +94673,7 @@
     {
       "program": "hud-rental-assistance-all-programs-shared-income-rent-and-eligibility-rules",
       "jurisdiction": "WY",
-      "assessmentFingerprint": "380e0bc555d9d20a58582a210ad464159e578eb0f354927447edc39e568b8a28",
+      "assessmentFingerprint": "c08ac89415f8af5765338341444ba515fedfd36d0ab902dafe61d771d1f75940",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104582,7 +104582,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "AR",
-      "assessmentFingerprint": "26e60e4a886918f8925ef663a8b45caba1a097c5b5f26c1d60fcdae3e402fe70",
+      "assessmentFingerprint": "28a3c02dca535fa89827017658527e5efb6d211fa3bad4d7f28ab86c404e3b3b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104625,7 +104625,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "ee77048d57d7dbb7075a87d642e4195366e09dc8546d1de3050a001704c3236c",
+      "assessmentFingerprint": "5642e9dd599ca3740858682f8f33f8bb5ac6d02e6abd8e6b32a8ce36c2baf062",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104684,7 +104684,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "05788e1db3e65979b03eb49669d097e1d7b28059489f4f7fc810389140846673",
+      "assessmentFingerprint": "7f7d97d57fbb1e500e2581d094d460a3114c22d7ed4767521d7ae556ffb8d244",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104735,7 +104735,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "0d31524181b922a49375516b0b679a43d503f447b1651f1db42c7020557d196b",
+      "assessmentFingerprint": "5c4c942b9fd270bb71e149805c5dff5df5020821793c77474578fedb0a2debdb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104778,7 +104778,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "CT",
-      "assessmentFingerprint": "6bae7c29b936977ade4d9bf7b86fb451bf2a65d02a61a1310958292da42f8df8",
+      "assessmentFingerprint": "c5a6136ea3cebceeb5376817bd86de42a8a7eafc0ac949c9d786a6a875f6b771",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104853,7 +104853,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "fae0cb8ad85f467a7834675ce527d422e5749936d94a045d9d14484626a339ad",
+      "assessmentFingerprint": "13900e96e410f7aa0d56366f8064d0e890f0ee2f142fa306d30ab99a9175f119",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104904,7 +104904,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "IA",
-      "assessmentFingerprint": "04f6ebc2637cb5467af4b4b0e3d76b139ee2750d98a973d8983b833741e4f50f",
+      "assessmentFingerprint": "b56dfc4849af1da316ad5e708381b4623f0a0b55dc2f1f517fcbd934e02554e4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -104955,7 +104955,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "IL",
-      "assessmentFingerprint": "e233bac1ce760648da5b98e2c2aa99a64a5d9525618b807ad8f33616670bed30",
+      "assessmentFingerprint": "3433c87ed56854915c2605bfe91b870edbe690bfd8031e9fbfc54d1933f4fea3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105006,7 +105006,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "KS",
-      "assessmentFingerprint": "782e6757b4382a06f6f6adbe8e3903d6feb393b0935fa6a868622b06e6f69a7d",
+      "assessmentFingerprint": "c9898510178af74becdaef4e5bc55fa54d553b5458a8b3f5280f9548e468430f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105049,7 +105049,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "KY",
-      "assessmentFingerprint": "5f2961ed04339622f3f67b5da071dd8d91b7a7d0b24b134beeb2425cf230f869",
+      "assessmentFingerprint": "87f5658d367b010f9670789de3191cc5b1da5b7234af20133faaa20b1c7e8655",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105092,7 +105092,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "8ef009291d78a7c81ce6f612343297725c62b06d9a9a0857857862ea1912a9b7",
+      "assessmentFingerprint": "d793c2319930d68abf8a6d7c5a87f2d67ce6da4bbe6f7bbaa0858b23f91f04a8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105167,7 +105167,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MN",
-      "assessmentFingerprint": "0410eb0ca3aa5b5af7dd61d8fea98191237e9d29fa4902a9b8b27c21102794c5",
+      "assessmentFingerprint": "35ae4d01a43fc597cf9f06a7be59068d73bcfa280bc79573ed4cf2a22d3b5ba5",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105210,7 +105210,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MO",
-      "assessmentFingerprint": "0954b3fc81664df509a3ad0ba93a2b2b740fe6cb7775c088058aafb80576d2ef",
+      "assessmentFingerprint": "f37f2b14d00c05977067d9a8a0c5c726a607737abe95dd517d097cc05c6d145f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105253,7 +105253,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "d05a616032ce701e034f948e9a3e1869db1f0ac8f4e78505a848fa2873901c6a",
+      "assessmentFingerprint": "17effa8ccdb799abbe5ed6fd04bb80679bf8fe24fb1531268bab332edc28b464",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105328,7 +105328,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NE",
-      "assessmentFingerprint": "36efd3037657967e40f45863f900bec30b5051120a8552e6d92ae93eaaacc333",
+      "assessmentFingerprint": "5fd7f963b01fd5ecd9f2cd1b55bbf68c0c6b5ef6513baf37b14116bbffd72bcc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105395,7 +105395,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NV",
-      "assessmentFingerprint": "38e851cde7da897e736bcd8ae58b5004fe7a1e1be3bd44066f7511c245e705a0",
+      "assessmentFingerprint": "c092d87639848ba01cf983dcc439c517734a61ebd6e3c06f215987ac30c63ef8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105438,7 +105438,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NY",
-      "assessmentFingerprint": "376d3743799f318afb9fa7f71e78022700a6dbecb4e061bf68625c4200c724b4",
+      "assessmentFingerprint": "446743f00211939d03fa1d0a3977b32fcf3bf98aa874dc36f1ac5a2a54f8366e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105481,7 +105481,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "1281eeececfaf91750cf19fecf1b3add09e68cbe65bd82f4bdcd91a08702b88d",
+      "assessmentFingerprint": "6bcbbbd3cf9ac3982aaed7f1cdc59efbfa77089bba87d53222dbcec66520e05f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105524,7 +105524,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "OH",
-      "assessmentFingerprint": "b877291fc3c3a3d896d5319afcd71152c8d81f7c04b75375544815a61a66b943",
+      "assessmentFingerprint": "cc5fa28733b274edde47c300d5ce565262a5ce3f25dc4b7de2bcace4941b9fff",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105567,7 +105567,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "OK",
-      "assessmentFingerprint": "e32d5bdb27eb3763f336d1e4a399bfef3fe4814c45d8117f9515e1dcc971e90d",
+      "assessmentFingerprint": "db807361fb9cba476f43e974ffa8b1960f6c5c01021b8db7eaf4545dcf3a4af2",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105610,7 +105610,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "OR",
-      "assessmentFingerprint": "9f3eedd00d247491b47620cf145e512c67b8d962337c9adc93f58261c69469d7",
+      "assessmentFingerprint": "65cd2389394e371326cc35908b156788f011af71f7ed189150603870be6433b1",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105661,7 +105661,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "75135728cd307a5ca9c3371388a2202b78b19def481a516bca416471ffca3726",
+      "assessmentFingerprint": "b58642ad55e0ee7e71571c214fa1d2eb0905fbcdc9f4e37d5f6c991194ee2fd8",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105704,7 +105704,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "ac2d666413ff1e7547bc275356a81312c49a34ff10ece95ce9a8a93cfd66bee7",
+      "assessmentFingerprint": "a89c34ae01f2788e39f7533f409d49d9a177348467354a7a2d40033b162af9dc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105755,7 +105755,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "SC",
-      "assessmentFingerprint": "2052d1e2d34b065632c6320969fba7dc80da5cfb125ddd0212753e9851486b3a",
+      "assessmentFingerprint": "fde990d8491a3d4242f9b7413ec589fc06b6e4f7b71768379891721bc00fdbf0",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105846,7 +105846,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "9d04315d563951d5bba6520fc8a48b03b5cf4941e15834b074a73763e415ca5b",
+      "assessmentFingerprint": "db08d22e8a82aaff84e71a43d53868912ab247f1d7ba2b6238546bc7df3ea480",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105905,7 +105905,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "1f59f3424a5bd9c531cb187fbcd0ef26dfd8762d35827e2fb9bc7cb315c96817",
+      "assessmentFingerprint": "01488c09e85cec1405d08ce1695268e8db1a2aa134cda1d64f571c96ae9165f3",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -105948,7 +105948,7 @@
     {
       "program": "medicaid",
       "jurisdiction": "WV",
-      "assessmentFingerprint": "b064bce1f3f792647b172ab90b83e0ef24b11aebac29ab6ef2d8b2a679731d85",
+      "assessmentFingerprint": "2e5356eaea8f76eca135b2f9638daafbc24bab00b3dea3d4e6adf2017f7e16c4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169057,7 +169057,7 @@
     {
       "program": "snap",
       "jurisdiction": "GA",
-      "assessmentFingerprint": "a6aafaaf0ead3053e77e9c0928743a4af70657cb10bc2450b9ac7953bb292797",
+      "assessmentFingerprint": "f39c0721e613868f17de01fe270e21c94499a3798a5ee7a6b9a425e8c7404584",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -169444,7 +169444,7 @@
     {
       "program": "snap",
       "jurisdiction": "LA",
-      "assessmentFingerprint": "044a44a798dba97dc8a523a654df11d69bb329193b2299726cbe7b953c913cb3",
+      "assessmentFingerprint": "fc37fcad5aac630972253420fe7e3069e3a8a227500895e0ba5a4f622f03265c",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170294,7 +170294,7 @@
     {
       "program": "snap",
       "jurisdiction": "RI",
-      "assessmentFingerprint": "1cc56f9f2c47d9f3109085afd02f252219b3e57c1b5f02ca7fb6ec783d655b69",
+      "assessmentFingerprint": "b9bede44d5a5e8ff803bf3f3b1e7923e1b076ea25f0daf8158b2c5af31190964",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -170611,7 +170611,7 @@
     {
       "program": "snap",
       "jurisdiction": "VT",
-      "assessmentFingerprint": "48a4d46c850d2bcbc8879369f4bf2900b18217eee7cde9156c40d23642e64644",
+      "assessmentFingerprint": "148da555537014d4bb8d35fc0f328e7a3f0c736dcc9abb12a6e0b10c8f93743b",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186070,7 +186070,7 @@
     {
       "program": "tanf",
       "jurisdiction": "AS",
-      "assessmentFingerprint": "e6efd1b8070b834f785d0c9acda2c8f631e3d16472d342c104dc8e55e270c9af",
+      "assessmentFingerprint": "f4053f468f48c2284c2417e1d8eae8aac629f17b68336cd73d6da891b9bca6e4",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186109,7 +186109,7 @@
     {
       "program": "tanf",
       "jurisdiction": "CHI",
-      "assessmentFingerprint": "9ce78491a76cd637362a0cbbfb7428da11767db0427ee412e2c3f0ee17165e2c",
+      "assessmentFingerprint": "0350355eeafe1ab32441f750ea7322a3e8450050f8cc6d0d5b79fc623264affc",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186160,7 +186160,7 @@
     {
       "program": "tanf",
       "jurisdiction": "COOK",
-      "assessmentFingerprint": "aa0104660d9791fd5d453d6158de6fe1997951a6472ed117ecae1d4b4152dab5",
+      "assessmentFingerprint": "fc8c30134883a986bed43bfef9da5cc7a30ffc7cad33b0e1a210ed0d8890fbac",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186243,7 +186243,7 @@
     {
       "program": "tanf",
       "jurisdiction": "GU",
-      "assessmentFingerprint": "fcd571edf6f0be268d8581bcad05f3aa8d698a17f454ad3ca19d53ad01864568",
+      "assessmentFingerprint": "778912571fdd2f376097385eff82c65c53eadc688a1b9a1bef8ed10f6fd1a05f",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186398,7 +186398,7 @@
     {
       "program": "tanf",
       "jurisdiction": "MP",
-      "assessmentFingerprint": "61dab341aa33d4c6285321c8699c04a7e563891eb5dad1c88950abeb0c33d5b8",
+      "assessmentFingerprint": "98343e444cf6133a256b47f0e700578add68d0b4f9ed39f6bdf8bad801fa2b17",
       "limitations": [],
       "applicability": "not_applicable",
       "coverage": "not_applicable",
@@ -186496,7 +186496,7 @@
     {
       "program": "tanf",
       "jurisdiction": "NYC",
-      "assessmentFingerprint": "c0bba35745172294ad716c3569d88545f19c5a71f9df6da9dc8592022fa2494e",
+      "assessmentFingerprint": "f6379f6e8341658c05c6b9c15522a3cd8b84cab646479c53e26f4880bf396dcf",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186551,7 +186551,7 @@
     {
       "program": "tanf",
       "jurisdiction": "PHL",
-      "assessmentFingerprint": "e1972d9611a559cf41e5f7d9876e3aa24a527ab5ea254e38be6d93429a8bbe9f",
+      "assessmentFingerprint": "c9bd4b9c8bd1b05352fb0cd023f774e09b6d0689f22caa018c4e11b25ac86988",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186594,7 +186594,7 @@
     {
       "program": "tanf",
       "jurisdiction": "PR",
-      "assessmentFingerprint": "19f1fa24c7023392862a113f03349fed8c04eb456ab20b2d23bbd93a0fd0b7ef",
+      "assessmentFingerprint": "d67209879130b9feedbdfe6adedae743681865aa3be525d747dfa5c80261775e",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186701,7 +186701,7 @@
     {
       "program": "tanf",
       "jurisdiction": "VI",
-      "assessmentFingerprint": "ac740ee02f93e68dc21df4ecff80e7a2c2e9d5c79b694c32618e95e1b8eb36b2",
+      "assessmentFingerprint": "aa1c78b6dc8bfb08a0d207787ecc4f2dcc26616c0356ff9b9929b36841bd0afb",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -186760,7 +186760,7 @@
     {
       "program": "tanf",
       "jurisdiction": "WI",
-      "assessmentFingerprint": "164f9ff505132a26c49086a90e35ef7fc4a999f3d39a09bb4197d8645d3896f0",
+      "assessmentFingerprint": "31d3aa14ad3a87303af7dd3b02789578f61f19d020c04ce409a198dc37429a26",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
@@ -198787,7 +198787,7 @@
     {
       "program": "unemployment-insurance",
       "jurisdiction": "NM",
-      "assessmentFingerprint": "de756ff0f04e4bca5e036ecf499a45c6dfae78b484b98d53873a64e4f1f4ef7e",
+      "assessmentFingerprint": "ff273eefda0af82ce67f57c9b7b70ec85b4f382e955ff93953dce21d66c11176",
       "limitations": [],
       "applicability": "applicable",
       "coverage": "not_modelled",
