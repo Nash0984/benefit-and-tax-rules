@@ -118,7 +118,7 @@ export class RuleBook {
       item?: unknown;
       rule?: unknown;
     },
-  ): RuleValue;
+  ): RuleValue | null | undefined;
   evaluateRoster(
     id: string,
     roster: HouseholdRoster,

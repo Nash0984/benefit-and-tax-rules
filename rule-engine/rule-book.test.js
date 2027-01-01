@@ -1699,11 +1699,15 @@ test('assistance units: ages, spouses, disability and separate returns follow th
 
 test('rule-book.d.ts declares every runtime export and public RuleBook method', () => {
   const dts = readFileSync(new URL('./rule-book.d.ts', import.meta.url), 'utf8');
+  const exportPattern = (name) => new RegExp(`^export\\s+(?:declare\\s+)?(?:const|function|class)\\s+${name}\\b`, 'm');
+  const ruleBookClassPattern = /^export\s+(?:declare\s+)?class RuleBook\s*\{/m;
   for (const name of Object.keys(ruleBookModule)) {
-    const pattern = new RegExp(`^export\\s+(?:const|function|class)\\s+${name}\\b`, 'm');
-    assert.match(dts, pattern, `rule-book.d.ts is missing export ${name}`);
+    assert.match(dts, exportPattern(name), `rule-book.d.ts is missing export ${name}`);
   }
-  const classStart = dts.indexOf('export class RuleBook {');
+  assert.match('export declare function sample(): void;', exportPattern('sample'));
+  assert.ok('export declare class RuleBook {'.search(ruleBookClassPattern) >= 0);
+
+  const classStart = dts.search(ruleBookClassPattern);
   assert.ok(classStart >= 0, 'rule-book.d.ts must declare export class RuleBook');
   const classBlock = dts.slice(classStart);
   const methods = Object.getOwnPropertyNames(ruleBookModule.RuleBook.prototype)
@@ -1712,6 +1716,12 @@ test('rule-book.d.ts declares every runtime export and public RuleBook method', 
     const pattern = new RegExp(`^\\s+${method}\\s*\\(`, 'm');
     assert.match(classBlock, pattern, `rule-book.d.ts RuleBook is missing method ${method}`);
   }
+
+  assert.match(classBlock, /evaluate\([\s\S]*?\):\s*RuleValue\s*\|\s*null\s*\|\s*undefined;/m);
+  const emptyBook = new RuleBook([]);
+  const env = { facts: {}, day: '2026-01-01', stack: [] };
+  assert.equal(emptyBook.evaluate(null, env), null);
+  assert.equal(emptyBook.evaluate(undefined, env), undefined);
 });
 
 test('factsForMember returns cloned person facts and rejects empty or unknown member IDs', () => {
