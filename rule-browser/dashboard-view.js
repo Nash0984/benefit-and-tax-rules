@@ -1,16 +1,5 @@
 // Public catalog overview. API strings are inserted only as text nodes.
-function el(tag, attrs = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [key, value] of Object.entries(attrs)) {
-    if (value === false || value === null || value === undefined) continue;
-    if (key === 'class') node.className = value;
-    else node.setAttribute(key, value === true ? '' : String(value));
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child !== null && child !== undefined && child !== false) node.append(child instanceof Node ? child : String(child));
-  }
-  return node;
-}
+import { el } from './dom.js';
 
 const count = (value) => Number.isFinite(Number(value)) && Number(value) >= 0
   ? Math.floor(Number(value)).toLocaleString('en-US')

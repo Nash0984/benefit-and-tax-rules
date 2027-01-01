@@ -65,6 +65,18 @@ export function buildOpenApiDocument({
   computeRateLimitDurationSeconds = 60,
 }) {
   const includeComputeBackend = runtimeZ3 || computeBackend;
+  const authoringIdParam = [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }];
+  const authoringTransitionPost = (summary, operationId, okDescription) => ({
+    post: {
+      tags: ['Authoring'],
+      summary,
+      operationId,
+      security: [{ AuthoringBearer: [] }],
+      parameters: authoringIdParam,
+      requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
+      responses: { 200: json({ type: 'object' }, okDescription), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
+    },
+  });
   const document = {
     openapi: '3.1.0',
     info: {
@@ -281,7 +293,7 @@ export function buildOpenApiDocument({
           get: {
             tags: ['Authoring'], summary: 'Inspect a single policy change request, validation report, impact diff, and history', operationId: 'getAuthoringProposal',
             security: [{ AuthoringBearer: [] }],
-            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            parameters: authoringIdParam,
             responses: { 200: json({ type: 'object' }, 'The proposal detail, validation report, impact diff, and audit trail.'), ...errors(401, 404, 502, 503) },
           },
         },
@@ -289,37 +301,25 @@ export function buildOpenApiDocument({
           post: {
             tags: ['Authoring'], summary: 'Run pre-flight checks and Before/After impact analysis on a policy change request', operationId: 'validateAuthoringProposal',
             security: [{ AuthoringBearer: [] }],
-            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
+            parameters: authoringIdParam,
             responses: { 200: json({ type: 'object' }, 'Pre-flight validation and impact diff report.'), ...errors(401, 404, 502, 503) },
           },
         },
-        '/v1/authoring/proposals/{id}/submit': {
-          post: {
-            tags: ['Authoring'], summary: 'Submit a validated draft policy change request for independent review', operationId: 'submitAuthoringProposal',
-            security: [{ AuthoringBearer: [] }],
-            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
-          },
-        },
-        '/v1/authoring/proposals/{id}/review': {
-          post: {
-            tags: ['Authoring'], summary: 'Record Level 2 Policy & Legal Reviewer sign-off or change request', operationId: 'reviewAuthoringProposal',
-            security: [{ AuthoringBearer: [] }],
-            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'Updated proposal and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
-          },
-        },
-        '/v1/authoring/proposals/{id}/decide': {
-          post: {
-            tags: ['Authoring'], summary: 'Record Level 3+ Approving Authority final approval (activating the rule) or rejection', operationId: 'decideAuthoringProposal',
-            security: [{ AuthoringBearer: [] }],
-            parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string' } }],
-            requestBody: { required: true, content: { 'application/json': { schema: { type: 'object' } } } },
-            responses: { 200: json({ type: 'object' }, 'Updated proposal, written rule file path, and audit entry.'), ...errors(400, 401, 403, 404, 409, 413, 415, 422, 502, 503) },
-          },
-        },
+        '/v1/authoring/proposals/{id}/submit': authoringTransitionPost(
+          'Submit a validated draft policy change request for independent review',
+          'submitAuthoringProposal',
+          'Updated proposal and audit entry.',
+        ),
+        '/v1/authoring/proposals/{id}/review': authoringTransitionPost(
+          'Record Level 2 Policy & Legal Reviewer sign-off or change request',
+          'reviewAuthoringProposal',
+          'Updated proposal and audit entry.',
+        ),
+        '/v1/authoring/proposals/{id}/decide': authoringTransitionPost(
+          'Record Level 3+ Approving Authority final approval (activating the rule) or rejection',
+          'decideAuthoringProposal',
+          'Updated proposal, written rule file path, and audit entry.',
+        ),
         '/v1/authoring/audit': {
           get: {
             tags: ['Authoring'], summary: 'Read the tamper-evident SHA-256 hash-chained policy authoring audit log', operationId: 'getAuthoringAuditLog',

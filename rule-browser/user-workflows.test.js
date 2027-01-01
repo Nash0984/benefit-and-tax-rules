@@ -16,7 +16,7 @@ import { DAY_WITHOUT_FIGURES, withEndedRules } from '../http-api/roster-with-end
 import worker from '../http-api-worker/worker.js';
 import { buildDashboardView } from './dashboard-view.js';
 import { buildCaseloadCsvData, buildMicrosimulationView, serializeCsv } from './microsimulation-view.js';
-import { buildRosterPayload, buildRosterView, buildSnapFacts, MIXED_HOUSEHOLD_EXAMPLE, renderRosterResults, submitRosterEvaluation } from './roster-view.js';
+import { buildRosterPayload, buildSnapFacts, MIXED_HOUSEHOLD_EXAMPLE, renderRosterResults } from './roster-view.js';
 import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
 import { summarizeZ3Result, verifyRuleWithServer } from './z3-verify-client.js';
 

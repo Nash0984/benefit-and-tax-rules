@@ -2,26 +2,7 @@
 // and compare how federal rules derive distinct Tax, SNAP, Medicaid, TANF, and SPM units alongside program results.
 // All text from the service is inserted as text nodes, never as HTML, and only http/https links are clickable.
 import { catalogLabel, humanizeCatalogId } from './dashboard-view.js';
-
-function el(tag, attributes = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(attributes)) {
-    if (value === false || value === null || value === undefined) continue;
-    if (name === 'class') node.className = value;
-    else if (name.startsWith('on')) node.addEventListener(name.slice(2), value);
-    else node.setAttribute(name, value === true ? '' : String(value));
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child !== null && child !== undefined && child !== false) {
-      node.append(child instanceof Node ? child : String(child));
-    }
-  }
-  return node;
-}
-
-const safeLink = (url, label) => (/^https?:\/\//i.test(url ?? '')
-  ? el('a', { href: url, class: 'usa-link', rel: 'noopener noreferrer', target: '_blank' }, label ?? url)
-  : String(label ?? url ?? ''));
+import { el, safeLink } from './dom.js';
 
 const RELATIONSHIPS = [
   ['self', 'Self (primary person)'],

@@ -1,21 +1,6 @@
 // Governed Policy Authoring & Multi-Level Approval Workbench (USWDS Civic Refined).
 // Pure DOM helpers, zero inline styles, strict same-origin /v1/authoring/* calls.
-
-function el(tag, attributes = {}, ...children) {
-  const node = document.createElement(tag);
-  for (const [name, value] of Object.entries(attributes)) {
-    if (value === false || value === null || value === undefined) continue;
-    if (name === 'class') node.className = value;
-    else if (name.startsWith('on')) node.addEventListener(name.slice(2), value);
-    else node.setAttribute(name, value === true ? '' : value);
-  }
-  for (const child of children.flat(Infinity)) {
-    if (child !== null && child !== undefined && child !== false) {
-      node.append(child instanceof Node ? child : String(child));
-    }
-  }
-  return node;
-}
+import { RULE_KINDS, el } from './dom.js';
 
 const ROLE_OPTIONS = [
   ['policy_author', 'Level 1 — Rule author (drafts changes)'],
@@ -48,7 +33,6 @@ const OPS = [
   ['ge', 'is at least (>=)'],
 ];
 
-const KINDS = ['parameter', 'test', 'computation', 'deadline', 'gate', 'transition', 'permission', 'validation'];
 const UNITS = ['cents', 'percent', 'count', 'days', 'months', 'bool', 'code', 'text', 'date', 'json'];
 const PERIODS = ['none', 'month', 'year', 'day'];
 const BASIS_ROLES = ['sets', 'implements', 'changes', 'explains', 'excepts'];
@@ -189,7 +173,7 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
     programs.map((p) => el('option', { value: p.id }, p.id)));
   const jurisdictionSelect = el('select', { class: 'usa-select', id: 'auth-jurisdiction' },
     jurisdictions.map((j) => el('option', { value: j.id }, j.id)));
-  const kindSelect = el('select', { class: 'usa-select', id: 'auth-kind' }, KINDS.map((k) => el('option', { value: k }, k)));
+  const kindSelect = el('select', { class: 'usa-select', id: 'auth-kind' }, RULE_KINDS.map((k) => el('option', { value: k }, k)));
   const unitSelect = el('select', { class: 'usa-select', id: 'auth-unit' }, UNITS.map((u) => el('option', { value: u }, u)));
   const periodSelect = el('select', { class: 'usa-select', id: 'auth-period' }, PERIODS.map((p) => el('option', { value: p }, p)));
   const titleInput = el('input', { class: 'usa-input', id: 'auth-title', type: 'text', placeholder: 'Plain-language rule title' });
