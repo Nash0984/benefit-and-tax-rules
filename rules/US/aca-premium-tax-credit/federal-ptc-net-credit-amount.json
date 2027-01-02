@@ -1,0 +1,139 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.ptc.net-credit-amount",
+  "title": "Premium Tax Credit (Form 8962) net credit or excess APTC amount",
+  "description": "Computes the annual net Premium Tax Credit (or excess advance PTC) under 26 U.S.C. 36B(b)(2).",
+  "statement": "Allowed PTC equals the lesser of annual enrollment premiums or the excess of the benchmark SLCSP premium over the required household contribution, minus advance PTC paid.",
+  "program": "aca-premium-tax-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "enrollment_premiums",
+      "unit": "cents",
+      "description": "Annual Marketplace qualified health plan enrollment premiums."
+    },
+    {
+      "fact": "slcsp_premium",
+      "unit": "cents",
+      "description": "Annual second lowest cost silver plan benchmark premium."
+    },
+    {
+      "fact": "required_household_contribution",
+      "unit": "cents",
+      "description": "Annual required household contribution."
+    },
+    {
+      "fact": "advance_ptc_paid",
+      "unit": "cents",
+      "description": "Total advance premium tax credit paid during the year."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "sub",
+          "args": [
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "enrollment_premiums"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    0,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "fact": "slcsp_premium"
+                        },
+                        {
+                          "fact": "required_household_contribution"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "fact": "advance_ptc_paid"
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 36B(b)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s36B/",
+          "locator": "36B(b)(2)",
+          "quote": "(2) Premium assistance amount The premium assistance amount determined under this subsection with respect to any coverage month is the amount equal to the lesser of⁠— (A) the monthly premiums for such month for 1 or more qualified health plans offered in the individual market within a State which cover the taxpayer, the taxpayer’s spouse, or any dependent (as defined in section 152) of the taxpayer and which were enrolled in through an Exchange established by the State under 1311 1 of the Patient Protection and Affordable Care Act, or",
+          "quote_sha256": "81e1107a7fca7431a34ccd595528885d14dc575b04d17d7f541626345dc09a5b",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "IRS Form 8962 Instructions",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i8962.pdf",
+          "locator": "Instructions for Form 8962",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-02"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML fetched on 2027-01-02",
+        "verified_at": "2027-01-02"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-02",
+        "reason": "Added federal Form 2441, Form 8889, Form 8962, and Schedule A rules for VITA/Direct File parity."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "net PTC when SLCSP minus contribution is below enrollment premiums",
+      "on": "2026-12-31",
+      "facts": {
+        "enrollment_premiums": 800000,
+        "slcsp_premium": 750000,
+        "required_household_contribution": 250000,
+        "advance_ptc_paid": 400000
+      },
+      "expect": 100000
+    },
+    {
+      "name": "negative result indicates excess APTC when APTC exceeds allowed PTC",
+      "on": "2026-12-31",
+      "facts": {
+        "enrollment_premiums": 600000,
+        "slcsp_premium": 750000,
+        "required_household_contribution": 300000,
+        "advance_ptc_paid": 500000
+      },
+      "expect": -50000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/aca-premium-tax-credit/federal-ptc-net-credit-amount.json",
+      "locator": "authored 2027-01-02 from 26 U.S.C. 36B(b)(2) and IRS Form 8962 Instructions"
+    }
+  ]
+}

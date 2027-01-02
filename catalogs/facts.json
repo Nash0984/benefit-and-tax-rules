@@ -1,6 +1,6 @@
 {
   "format": "catalog/1",
-  "count": 1680,
+  "count": 1697,
   "facts": [
     {
       "id": "a_allot",
@@ -207,14 +207,16 @@
       "unit": "cents",
       "programs": [
         "american-opportunity-tax-credit",
+        "child-and-dependent-care-credit",
         "child-tax-credit",
         "earned-income-tax-credit",
         "lifetime-learning-credit",
         "policy-parameters",
         "saver-s-credit",
+        "tax-credits",
         "volunteer-income-tax-assistance"
       ],
-      "ruleCount": 32
+      "ruleCount": 34
     },
     {
       "id": "adjusted_income",
@@ -230,6 +232,14 @@
       "unit": "bool",
       "programs": [
         "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "advance_ptc_paid",
+      "unit": "cents",
+      "programs": [
+        "aca-premium-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -250,6 +260,14 @@
         "tax-credits"
       ],
       "ruleCount": 125
+    },
+    {
+      "id": "age_at_year_end",
+      "unit": "count",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "age_is_condition_of_eligibility",
@@ -793,6 +811,14 @@
       "unit": "months",
       "programs": [
         "snap"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "charitable_contributions",
+      "unit": "cents",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -1664,6 +1690,14 @@
       "ruleCount": 11
     },
     {
+      "id": "dependent_care_benefits_excluded",
+      "unit": "cents",
+      "programs": [
+        "child-and-dependent-care-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "dependent_care_costs",
       "unit": "cents",
       "programs": [
@@ -1837,6 +1871,14 @@
         "tax-credits"
       ],
       "ruleCount": 42
+    },
+    {
+      "id": "earned_income_cap",
+      "unit": "cents",
+      "programs": [
+        "child-and-dependent-care-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "earned_income_credit_claimed",
@@ -2016,6 +2058,14 @@
       "ruleCount": 2
     },
     {
+      "id": "eligible_months",
+      "unit": "months",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "embryos_or_fetuses_in_utero_in_family",
       "unit": "count",
       "programs": [
@@ -2048,10 +2098,26 @@
       "ruleCount": 1
     },
     {
+      "id": "employer_hsa_contributions",
+      "unit": "cents",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "employer_insurance_available",
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "employment_related_expenses",
+      "unit": "cents",
+      "programs": [
+        "child-and-dependent-care-credit"
       ],
       "ruleCount": 1
     },
@@ -2076,6 +2142,14 @@
       "unit": "bool",
       "programs": [
         "national-school-lunch-program"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "enrollment_premiums",
+      "unit": "cents",
+      "programs": [
+        "aca-premium-tax-credit"
       ],
       "ruleCount": 1
     },
@@ -2228,6 +2302,14 @@
       "unit": "bool",
       "programs": [
         "hud-public-housing"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "family_hdhp_coverage",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -2401,6 +2483,7 @@
       "unit": "code",
       "programs": [
         "american-opportunity-tax-credit",
+        "child-and-dependent-care-credit",
         "child-tax-credit",
         "child-tax-credit-and-credit-for-other-dependents",
         "earned-income-tax-credit",
@@ -2416,7 +2499,7 @@
         "ssi",
         "tax-credits"
       ],
-      "ruleCount": 40
+      "ruleCount": 42
     },
     {
       "id": "fip_closure",
@@ -4391,6 +4474,14 @@
       "unit": "bool",
       "programs": [
         "medicaid"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "last_month_rule_eligible",
+      "unit": "bool",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -6792,9 +6883,10 @@
       "unit": "cents",
       "programs": [
         "medicaid",
-        "snap"
+        "snap",
+        "tax-credits"
       ],
-      "ruleCount": 2
+      "ruleCount": 3
     },
     {
       "id": "medically_determinable_impairment",
@@ -6913,9 +7005,10 @@
       "unit": "cents",
       "programs": [
         "child-tax-credit",
-        "child-tax-credit-and-credit-for-other-dependents"
+        "child-tax-credit-and-credit-for-other-dependents",
+        "tax-credits"
       ],
-      "ruleCount": 4
+      "ruleCount": 5
     },
     {
       "id": "modified_agi_cents",
@@ -6987,6 +7080,14 @@
       "unit": "months",
       "programs": [
         "philadelphia-utility-emergency-services-fund"
+      ],
+      "ruleCount": 1
+    },
+    {
+      "id": "mortgage_interest_paid",
+      "unit": "cents",
+      "programs": [
+        "tax-credits"
       ],
       "ruleCount": 1
     },
@@ -7971,6 +8072,14 @@
       "ruleCount": 1
     },
     {
+      "id": "qualifying_individuals",
+      "unit": "count",
+      "programs": [
+        "child-and-dependent-care-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "qualifying_person_lived_in_home_over_half_year",
       "unit": "bool",
       "programs": [
@@ -8231,6 +8340,14 @@
       "ruleCount": 2
     },
     {
+      "id": "required_household_contribution",
+      "unit": "cents",
+      "programs": [
+        "aca-premium-tax-credit"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "required_tier_level",
       "unit": "count",
       "programs": [
@@ -8385,6 +8502,14 @@
       "ruleCount": 2
     },
     {
+      "id": "salt_taxes_paid",
+      "unit": "cents",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
+    },
+    {
       "id": "sanctioned_or_disqualified_member",
       "unit": "bool",
       "programs": [
@@ -8504,6 +8629,14 @@
         "tanf"
       ],
       "ruleCount": 12
+    },
+    {
+      "id": "slcsp_premium",
+      "unit": "cents",
+      "programs": [
+        "aca-premium-tax-credit"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "smi85PctCents",
@@ -11172,6 +11305,14 @@
         "child-tax-credit-and-credit-for-other-dependents"
       ],
       "ruleCount": 4
+    },
+    {
+      "id": "taxpayer_hsa_contributions",
+      "unit": "cents",
+      "programs": [
+        "tax-credits"
+      ],
+      "ruleCount": 1
     },
     {
       "id": "tcaCountableMonths",

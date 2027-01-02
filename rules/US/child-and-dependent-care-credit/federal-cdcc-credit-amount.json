@@ -1,0 +1,585 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.cdcc.credit-amount",
+  "title": "Child and Dependent Care Credit (Form 2441) credit amount",
+  "description": "Computes the federal Child and Dependent Care Credit under 26 U.S.C. 21(a)-(d) for tax years 2026 and 2027.",
+  "statement": "Allows 20% to 50% of employment-related care expenses up to $3,000 (1 qualifying individual) or $6,000 (2+), reduced by section 129 exclusions and capped at earned income.",
+  "program": "child-and-dependent-care-credit",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "qualifying_individuals",
+      "unit": "count",
+      "description": "Number of qualifying individuals under 26 U.S.C. 21(b)(1)."
+    },
+    {
+      "fact": "employment_related_expenses",
+      "unit": "cents",
+      "description": "Employment-related child and dependent care expenses paid."
+    },
+    {
+      "fact": "dependent_care_benefits_excluded",
+      "unit": "cents",
+      "description": "Dependent care benefits excluded from gross income under 26 U.S.C. 129."
+    },
+    {
+      "fact": "earned_income_cap",
+      "unit": "cents",
+      "description": "Earned income limitation under 26 U.S.C. 21(d)."
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "fact": "employment_related_expenses"
+                    },
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "ge",
+                                  "args": [
+                                    {
+                                      "fact": "qualifying_individuals"
+                                    },
+                                    2
+                                  ]
+                                },
+                                600000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "qualifying_individuals"
+                                        },
+                                        1
+                                      ]
+                                    },
+                                    300000,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "dependent_care_benefits_excluded"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "earned_income_cap"
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    20,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            50,
+                            {
+                              "op": "min",
+                              "args": [
+                                15,
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "op": "add",
+                                      "args": [
+                                        {
+                                          "op": "max",
+                                          "args": [
+                                            0,
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "adjusted_gross_income"
+                                                },
+                                                1500000
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        199999
+                                      ]
+                                    },
+                                    200000
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "adjusted_gross_income"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "filing_status"
+                                                },
+                                                "married_joint"
+                                              ]
+                                            },
+                                            15000000,
+                                            7500000
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "filing_status"
+                                            },
+                                            "married_joint"
+                                          ]
+                                        },
+                                        400000,
+                                        200000
+                                      ]
+                                    },
+                                    1
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "filing_status"
+                                    },
+                                    "married_joint"
+                                  ]
+                                },
+                                400000,
+                                200000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            100
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 21(a)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s21/",
+          "locator": "21(a)(2)",
+          "quote": "(2) Applicable percentage defined For purposes of paragraph (1), the term “applicable percentage” means 50 percent⁠— (A) reduced (but not below 35 percent) by 1 percentage point for each $2,000 or fraction thereof by which the taxpayer’s adjusted gross income for the taxable year exceeds $15,000, and (B) further reduced (but not below 20 percent) by 1 percentage point for each $2,000 ($4,000 in the case of a joint return) or fraction thereof by which the taxpayer’s adjusted gross income for the taxable year exceeds $75,000 ($150,000 in the case of a joint return).",
+          "quote_sha256": "f835c86abfcb0b61221da257feabdbff30e2d12e867592745ce8c1d7d791de9f",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "26 U.S.C. 21(c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s21/",
+          "locator": "21(c)",
+          "quote": "(c) Dollar limit on amount creditable The amount of the employment-related expenses incurred during any taxable year which may be taken into account under subsection (a) shall not exceed⁠— (1) $3,000 if there is 1 qualifying individual with respect to the taxpayer for such taxable year, or (2) $6,000 if there are 2 or more qualifying individuals with respect to the taxpayer for such taxable year.",
+          "quote_sha256": "fa05c94b6b8b83f7a3cde30addacc829434f59e43564698abb8f8746ab36c332",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "IRS Form 2441 Instructions",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i2441.pdf",
+          "locator": "Instructions for Form 2441",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-02"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML fetched on 2027-01-02",
+        "verified_at": "2027-01-02"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-02",
+        "reason": "Added federal Form 2441, Form 8889, Form 8962, and Schedule A rules for VITA/Direct File parity."
+      }
+    },
+    {
+      "effective": {
+        "from": "2027-01-01",
+        "to": "2027-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "div",
+          "args": [
+            {
+              "op": "mul",
+              "args": [
+                {
+                  "op": "min",
+                  "args": [
+                    {
+                      "fact": "employment_related_expenses"
+                    },
+                    {
+                      "op": "max",
+                      "args": [
+                        0,
+                        {
+                          "op": "sub",
+                          "args": [
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "ge",
+                                  "args": [
+                                    {
+                                      "fact": "qualifying_individuals"
+                                    },
+                                    2
+                                  ]
+                                },
+                                600000,
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "eq",
+                                      "args": [
+                                        {
+                                          "fact": "qualifying_individuals"
+                                        },
+                                        1
+                                      ]
+                                    },
+                                    300000,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "fact": "dependent_care_benefits_excluded"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "fact": "earned_income_cap"
+                    }
+                  ]
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    20,
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "sub",
+                          "args": [
+                            50,
+                            {
+                              "op": "min",
+                              "args": [
+                                15,
+                                {
+                                  "op": "div",
+                                  "args": [
+                                    {
+                                      "op": "add",
+                                      "args": [
+                                        {
+                                          "op": "max",
+                                          "args": [
+                                            0,
+                                            {
+                                              "op": "sub",
+                                              "args": [
+                                                {
+                                                  "fact": "adjusted_gross_income"
+                                                },
+                                                1500000
+                                              ]
+                                            }
+                                          ]
+                                        },
+                                        199999
+                                      ]
+                                    },
+                                    200000
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "adjusted_gross_income"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "filing_status"
+                                                },
+                                                "married_joint"
+                                              ]
+                                            },
+                                            15000000,
+                                            7500000
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                {
+                                  "op": "sub",
+                                  "args": [
+                                    {
+                                      "op": "if",
+                                      "args": [
+                                        {
+                                          "op": "eq",
+                                          "args": [
+                                            {
+                                              "fact": "filing_status"
+                                            },
+                                            "married_joint"
+                                          ]
+                                        },
+                                        400000,
+                                        200000
+                                      ]
+                                    },
+                                    1
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "op": "eq",
+                                  "args": [
+                                    {
+                                      "fact": "filing_status"
+                                    },
+                                    "married_joint"
+                                  ]
+                                },
+                                400000,
+                                200000
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            100
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 21(a)(2)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s21/",
+          "locator": "21(a)(2)",
+          "quote": "(2) Applicable percentage defined For purposes of paragraph (1), the term “applicable percentage” means 50 percent⁠— (A) reduced (but not below 35 percent) by 1 percentage point for each $2,000 or fraction thereof by which the taxpayer’s adjusted gross income for the taxable year exceeds $15,000, and (B) further reduced (but not below 20 percent) by 1 percentage point for each $2,000 ($4,000 in the case of a joint return) or fraction thereof by which the taxpayer’s adjusted gross income for the taxable year exceeds $75,000 ($150,000 in the case of a joint return).",
+          "quote_sha256": "f835c86abfcb0b61221da257feabdbff30e2d12e867592745ce8c1d7d791de9f",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "26 U.S.C. 21(c)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s21/",
+          "locator": "21(c)",
+          "quote": "(c) Dollar limit on amount creditable The amount of the employment-related expenses incurred during any taxable year which may be taken into account under subsection (a) shall not exceed⁠— (1) $3,000 if there is 1 qualifying individual with respect to the taxpayer for such taxable year, or (2) $6,000 if there are 2 or more qualifying individuals with respect to the taxpayer for such taxable year.",
+          "quote_sha256": "fa05c94b6b8b83f7a3cde30addacc829434f59e43564698abb8f8746ab36c332",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML fetched on 2027-01-02",
+        "verified_at": "2027-01-02"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-02",
+        "reason": "Added federal Form 2441, Form 8889, Form 8962, and Schedule A rules for VITA/Direct File parity."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "1 child, $3,000 expenses, AGI $15,000 gets 50% ($1,500)",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_individuals": 1,
+        "employment_related_expenses": 300000,
+        "dependent_care_benefits_excluded": 0,
+        "earned_income_cap": 1500000,
+        "adjusted_gross_income": 1500000,
+        "filing_status": "single"
+      },
+      "expect": 150000
+    },
+    {
+      "name": "2 children, $6,000 expenses, MFJ AGI $150,000 gets 35% ($2,100)",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_individuals": 2,
+        "employment_related_expenses": 600000,
+        "dependent_care_benefits_excluded": 0,
+        "earned_income_cap": 15000000,
+        "adjusted_gross_income": 15000000,
+        "filing_status": "married_joint"
+      },
+      "expect": 210000
+    },
+    {
+      "name": "earned income cap below expenses limits credit",
+      "on": "2026-12-31",
+      "facts": {
+        "qualifying_individuals": 1,
+        "employment_related_expenses": 300000,
+        "dependent_care_benefits_excluded": 0,
+        "earned_income_cap": 200000,
+        "adjusted_gross_income": 1500000,
+        "filing_status": "single"
+      },
+      "expect": 100000
+    },
+    {
+      "name": "2027 1 child, $3,000 expenses, AGI $15,000 gets 50% ($1,500)",
+      "on": "2027-12-31",
+      "facts": {
+        "qualifying_individuals": 1,
+        "employment_related_expenses": 300000,
+        "dependent_care_benefits_excluded": 0,
+        "earned_income_cap": 1500000,
+        "adjusted_gross_income": 1500000,
+        "filing_status": "single"
+      },
+      "expect": 150000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/child-and-dependent-care-credit/federal-cdcc-credit-amount.json",
+      "locator": "authored 2027-01-02 from 26 U.S.C. 21 and IRS Form 2441 Instructions"
+    }
+  ]
+}
