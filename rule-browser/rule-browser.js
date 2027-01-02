@@ -9,7 +9,7 @@ import { buildAuthoringView } from './authoring-view.js';
 import { buildRosterView } from './roster-view.js';
 import { verifyRuleWithServer } from './z3-verify-client.js';
 import { renderRuleVerification, renderVerificationRequestError, verificationAvailabilityMessage } from './verification-view.js';
-import { RULE_KINDS, el, safeLink } from './dom.js';
+import { RULE_KINDS, el, formatFactLabel, safeLink } from './dom.js';
 
 const app = typeof document !== 'undefined' ? document.getElementById('app') : null;
 const PAGE_SIZE = 25;
@@ -156,7 +156,7 @@ async function renderRelease(current) {
     ['Rule inputs', rel.facts.toLocaleString('en-US')],
   ];
   const integrationRows = [
-    ['Local HTTP API', 'POST /v1/rules/{id}/evaluate (verify: true enables Z3)', 'RuleBook calculation with an optional independent check; facts are sent only when the route is called'],
+    ['Local HTTP API', 'POST /v1/rules/{id}/evaluate (verify: true adds an independent Z3 mathematical solver check)', 'RuleBook calculation with an optional independent check; facts are sent only when the route is called'],
     ['MCP server (stdio)', 'npm run mcp-server', 'Same RuleBook and automated rule-checking engine exposed to AI assistants'],
     ['Published Cloudflare Worker', 'POST /v1/rules/{id}/evaluate; GET /v1/releases/{commit}/pack, /manifest, /engine.js', 'The same calculation route offers an independent check when its configured solver service is available'],
     ['Pinned consumer releases', 'Rules + bundled browser engine + SHA-256 manifest', 'Used by JAWN platforms for deterministic on-premise and Postgres evaluation'],
@@ -169,7 +169,7 @@ async function renderRelease(current) {
     el('div', { class: 'sim-cards' }, cards.map(([label, value]) => el('div', { class: 'sim-card' },
       el('div', { class: 'sim-card__label' }, label),
       el('div', { class: 'sim-card__value' }, value)))),
-    el('p', {}, el('a', { class: 'usa-link', href: '/v1/openapi.json' }, 'OpenAPI 3.1 contract'), ' · ', el('a', { class: 'usa-link', href: '/v1/engine.js' }, 'Shared JavaScript engine'), ' · ', el('a', { class: 'usa-link', href: '/healthz' }, 'Health check')),
+    el('p', {}, el('a', { class: 'usa-link', href: '/v1/openapi.json' }, 'OpenAPI 3.1 contract'), ' · ', el('a', { class: 'usa-link', href: '/v1/engine.js' }, 'Shared JavaScript engine'), ' · ', el('a', { class: 'usa-link', href: '/healthz' }, 'Health check'), ' · ', el('a', { class: 'usa-link', href: '#/authoring' }, 'Staff rule-change proposals')),
     el('h2', {}, 'For developers and system integrations'),
     el('div', { class: 'rule-table-wrap' }, el('table', { class: 'usa-table usa-table--borderless width-full' },
       el('caption', { class: 'usa-sr-only' }, 'Runtime integration paths'),
@@ -254,10 +254,11 @@ function tryThisRule(rule, day, closure, factCatalog, verificationCapability) {
       .map((input) => [input.fact, input.description]),
   );
   const inputs = closure.facts.map((fact) => {
-    const unit = factCatalog.get(fact)?.unit;
-    const description = inputDescriptions.get(fact);
+    const catalogFact = factCatalog.get(fact);
+    const unit = catalogFact?.unit;
+    const description = inputDescriptions.get(fact) ?? (typeof catalogFact?.description === 'string' && catalogFact.description.trim() ? catalogFact.description : undefined);
     const helpId = `fact-help-${fact}`;
-    return el('div', {}, el('label', { class: 'usa-label', for: `fact-${fact}` }, fact, unit && unit !== 'unspecified' ? ` (${unit})` : ''),
+    return el('div', {}, el('label', { class: 'usa-label', for: `fact-${fact}` }, formatFactLabel(fact, unit), ' ', el('span', { class: 'rule-id font-body-2xs' }, `(${fact})`)),
       el('input', { class: 'usa-input', id: `fact-${fact}`, name: fact, type: 'text', autocomplete: 'off', ...(description ? { 'aria-describedby': helpId } : {}) }),
       description ? el('p', { class: 'usa-hint', id: helpId }, description) : '');
   });
@@ -416,12 +417,12 @@ async function route() {
     else if (path === '/microsimulation') {
       setActiveNav('microsimulation');
       const rel = await loadRelease();
-      if (current()) show(buildMicrosimulationView(rel.today ?? today()));
+      if (current()) show(buildMicrosimulationView(rel.today ?? today(), { capabilities: rel.capabilities }));
     }
     else if (path === '/authoring') {
       setActiveNav('authoring');
       const [{ programs, jurisdictions }, rel] = await Promise.all([loadCatalogs(), loadRelease()]);
-      if (current()) show(buildAuthoringView({ programs, jurisdictions, today: rel.today ?? today() }));
+      if (current()) show(buildAuthoringView({ programs, jurisdictions, today: rel.today ?? today(), capabilities: rel.capabilities }));
     }
     else if (path === '/roster') {
       setActiveNav('roster');

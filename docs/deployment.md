@@ -83,7 +83,7 @@ Setup that needs the owner:
 
 1. Configure the protected GitHub environment and apply migrations using the plan/apply steps in [`docs/database-migrations.md`](database-migrations.md).
 2. Confirm the production `rules_publishing_workflow` and `rules_api_worker` logins have credentials in the Neon project.
-3. Connect the Worker to this private GitHub repository through Cloudflare Workers Builds and authorize the Cloudflare Workers & Pages GitHub App for the repository. Configure the build and deploy settings in [`docs/cloudflare-workers-builds.md`](cloudflare-workers-builds.md).
+3. Connect the Worker to this GitHub repository through Cloudflare Workers Builds and authorize the Cloudflare Workers & Pages GitHub App for the repository. Configure the build and deploy settings in [`docs/cloudflare-workers-builds.md`](cloudflare-workers-builds.md).
 4. After the first deploy, add the Worker secret `RULES_READING_DATABASE_URL` (the `rules_api_worker` pooled connection string) under Workers & Pages, `benefit-and-tax-rules-api`, Settings, Variables and Secrets.
 5. To offer independent checks on the published Worker, add `Z3_SOLVER_API_URL` as a Worker secret containing the HTTPS origin of the matching local HTTP API. The Worker leaves the option unavailable when this secret is absent, the service is unavailable, or its release fingerprint differs.
 

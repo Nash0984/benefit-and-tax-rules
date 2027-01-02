@@ -5,7 +5,7 @@ Workers Builds builds each pull request and deploys the Worker code from `main`.
 ## Worker and Git settings
 
 - Connect the existing `benefit-and-tax-rules-api` Worker to `Nash0984/rules-jawn`. The Worker keeps its name `benefit-and-tax-rules-api`: a Worker cannot be renamed in place, and its name carries the `workers.dev` address, the custom domain and the secrets.
-- Install and authorize the Cloudflare Workers & Pages GitHub App for this private repository.
+- Install and authorize the Cloudflare Workers & Pages GitHub App for this repository.
 - Set the production branch to `main`.
 - Enable preview builds so Cloudflare reports test results for pull requests.
 - Do not deploy previews. The preview command only confirms that checks passed; it does not publish a release or deploy a Worker.
@@ -38,7 +38,7 @@ Workers Builds supplies `WORKERS_CI`, `WORKERS_CI_BRANCH`, and `WORKERS_CI_COMMI
 
 ## GitHub merge behavior
 
-Cloudflare reports preview-build results on pull requests. This private repository's current GitHub plan does not allow required branch-protection checks, so GitHub cannot block a merge when a preview build fails. The GitHub Actions workflow `.github/workflows/checks.yml` runs the rule checks, the unit and database tests and the browser tests on every pull request, so a failing rule shows as a red check on the pull request. Graham decides whether to merge when it is red. The `main` build runs the rule checks and unit tests again before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
+Cloudflare reports preview-build results on pull requests alongside `.github/workflows/checks.yml`, which runs the rule checks, the unit and database tests, and the browser tests on every pull request so a failing rule shows as a red check before merge. The `main` build runs the rule checks and unit tests again before it publishes to Neon or deploys the Worker; a failing build stops those release steps.
 
 ## Release record
 

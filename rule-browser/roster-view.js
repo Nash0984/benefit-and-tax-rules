@@ -880,12 +880,12 @@ export function buildRosterView({ jurisdictions = [], today = new Date().toISOSt
   renderMembers();
 
   return el('div', { class: 'roster-view' },
-    el('h1', {}, 'Household roster screening'),
-    el('p', { class: 'usa-intro' }, 'Enter one household roster to see how federal rules group the same people into different assistance units for taxes, SNAP, Medicaid, TANF, and the Supplemental Poverty Measure — and screen across programs in a single step.'),
+    el('h1', {}, 'Test multi-program household rules'),
+    el('p', { class: 'usa-intro' }, 'Developer and policy-analyst test bench for deriveAssistanceUnits and POST /v1/roster/evaluate. Enter one household roster to see how catalog rules split the same people into Tax, SNAP, Medicaid, TANF, and Supplemental Poverty Measure units in a single step.'),
     el('div', { class: 'usa-alert usa-alert--info usa-alert--slim margin-bottom-3' },
       el('div', { class: 'usa-alert__body' },
         el('p', { class: 'usa-alert__text' },
-          'Informational screening only, not an official agency eligibility decision. Do not enter names or personally identifying details. Submitting sends this anonymous roster to POST /v1/roster/evaluate on this service.'))),
+          'This is a rule and API test harness — not a public benefits intake screener or an official agency eligibility decision. Do not enter names or personally identifying details. Submitting sends this anonymous roster to POST /v1/roster/evaluate on this service.'))),
     form,
     statusArea,
     resultsArea);

@@ -225,7 +225,15 @@ export function createWorkerApi(store, { allowedOrigins = DEFAULT_ALLOWED_ORIGIN
         : { available: false, reasonCode: 'Z3_NOT_CONFIGURED' };
       return json({
         ...releaseIndex(r),
-        capabilities: { ruleCalculation: { optionalZ3Verification: verification } },
+        capabilities: {
+          ruleCalculation: { optionalZ3Verification: verification },
+          microsimulation: computeBackend
+            ? { available: true }
+            : { available: false, reasonCode: 'COMPUTE_BACKEND_NOT_CONFIGURED' },
+          authoring: computeBackend
+            ? { available: true, requiresBearerToken: true }
+            : { available: false, requiresBearerToken: true, reasonCode: 'AUTHORING_NOT_CONFIGURED' },
+        },
         endpoints: publicRoutes,
       }, { release: r, cache: 'no-store' });
     } },

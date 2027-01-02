@@ -758,10 +758,13 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
   assert.equal(built.roster.members[1].claimed_as_dependent_by, 'p1');
 
   await withLiveServer(async (base, requests) => {
-    // HTML navigation includes Household roster link and /roster-view.js is served
+    // HTML navigation includes Household test bench link (not Change rules in primary nav) and /roster-view.js is served
     const html = await (await fetch(`${base}/`)).text();
-    assert.match(html, /Household roster/u);
+    assert.match(html, /Household test bench/u);
     assert.match(html, /href="#\/roster"/u);
+    const primaryNav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/u)?.[0] ?? '';
+    assert.doesNotMatch(primaryNav, /data-nav="authoring"/u);
+    assert.match(html, /href="#\/authoring"/u);
     const assetRes = await fetch(`${base}/roster-view.js`);
     assert.equal(assetRes.status, 200);
 
@@ -773,7 +776,7 @@ test('Workflow 6 (Multi-program household roster screening): add members, submit
       hash: '#/roster',
     });
     try {
-      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading');
+      await waitForApp(app, () => app.textContent.includes('Test multi-program household rules'), 'roster heading');
 
       // Initially renders 1 member; clicking "Add household member" adds a second member card
       assert.equal(app.findAll((n) => n.getAttribute('data-member-id') !== null).length, 1);
@@ -905,7 +908,7 @@ test('Workflow 7 (Optional SNAP housing and deduction facts): expand section, fo
       hash: '#/roster',
     });
     try {
-      await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'roster heading');
+      await waitForApp(app, () => app.textContent.includes('Test multi-program household rules'), 'roster heading');
 
       // Expandable optional SNAP housing and deduction section is present
       const snapDetails = app.findAll((n) => n.getAttribute('id') === 'roster-snap-facts-details')[0];
@@ -1146,7 +1149,7 @@ test('roster page: names the program without figures for the day and still shows
       const { app, cleanup } = await loadRuleBrowserInDom({ origin: base, hash: '#/roster', fetcher: (input, init) => nativeFetch(input, init) });
       const card = (program) => app.findAll((node) => node.getAttribute('data-program') === program)[0]?.textContent ?? '';
       try {
-        await waitForApp(app, () => app.textContent.includes('Household roster screening'), 'the roster page');
+        await waitForApp(app, () => app.textContent.includes('Test multi-program household rules'), 'the roster page');
         nodeById(app, 'load-roster-example').dispatchEvent('click');
         chooseRosterDay(app, DAY_WITHOUT_FIGURES);
         nodeById(app, 'roster-snap-rent').value = '900';
