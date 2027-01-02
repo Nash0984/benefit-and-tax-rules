@@ -1,4 +1,4 @@
-# Rule format, version 1 (draft for Graham's review, 2026-12-06)
+# Rule format, version 1
 
 Every benefit and tax rule is one JSON file that holds the rule's whole dated history, the legal citations (and optional excerpts) behind each version, its logic as a formula a solver can check, and worked examples that prove it. The symbolic rules are the only thing that decides an outcome. AI may draft a rule or read a document, but nothing it drafts takes effect until the Z3 solver checks it, its legal citations and worked examples pass, and a named person approves it.
 
@@ -73,7 +73,7 @@ Every formula compiles to SMT-LIB, the standard input language for solvers such 
 4. The active versions of one rule never overlap and leave no undeclared gap. A gap is allowed only when the rule lists it in `declared_gaps` (`from`, `to`, `reason`) exactly as it is: no version applies on those days and the engine refuses to answer. A declaration that matches no gap fails too. Declared gaps print as `NOTE` lines.
 5. Runtime program verification walks the pinned jurisdiction graph and reports each selected rule. Matching fact names do not establish precedence: when automatic selection finds rules with the same inputs but different logic, the solver returns `RULE_COMPOSITION_UNDECLARED` instead of choosing one. A caller-selected `ruleIds` list checks only that set and does not establish complete program coverage. The program-decision evaluator follows its registered root and explicit rule references, while its declared coverage still limits what the result claims. A `.v2` identifier has no precedence meaning.
 
-5. A figure with a limit (`bounded_by`) stays within it on every day both apply, also when the limit starts or changes after the figure does.
+6. A figure with a limit (`bounded_by`) stays within it on every day both apply, also when the limit starts or changes after the figure does.
 
 These proofs are made for the day a version starts, and again for each later day in its period on which a rule it reads starts a new version.
 
@@ -109,7 +109,7 @@ Staging and production promotion are separate from rule-record versioning. Estab
 
 | Source | What changes |
 |---|---|
-| qc_platform rule files and the website's loaded rules | Same logic. Records with one id become one file, and each old record becomes a version. `source` becomes `legal_basis` and `evidence` |
+| qc_platform rule files and the website's loaded rules | Same logic. Records with one id become one file, and each old record becomes a version. `source` becomes `legal_basis` |
 | OpenFisca-style dated values (jawnarch `lib/policy-parameters`) | Each dated value becomes a version |
 | Z3 axioms in TypeScript (jawnarch, JAWNmono1, jawn_the_younger, the policy app's corpus) | The assertion becomes a logic tree. Where it cannot be translated exactly, it stays `draft` with its original text kept for review |
 | SQL seeds, constants and tables (policy app, jawnarch, apsllccode, partner change reporting) | Each value becomes a parameter rule, with its quote where the source has one |

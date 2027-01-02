@@ -124,7 +124,7 @@ function readBody(req, res) {
 }
 
 // The routes the server answers, each with the path template the OpenAPI document lists. {id} is a rule id.
-function routeTable(service, authoring, requireAuthoringActor, engine, openApi, pages, z3Available, engineTypes) {
+function routeTable(service, authoring, requireAuthoringActor, engine, openApi, pages, z3Available, engineTypes, authoringConfigured = false) {
   return [
     { method: 'GET', path: '/healthz', run: () => {
       const rel = service.release();
@@ -135,7 +135,13 @@ function routeTable(service, authoring, requireAuthoringActor, engine, openApi, 
     } },
     { method: 'GET', path: '/v1', run: (m, q, req, res, routes) => ({
       ...service.release(),
-      capabilities: { ruleCalculation: { optionalZ3Verification: { available: z3Available, ...(!z3Available ? { reasonCode: 'Z3_NOT_CONFIGURED' } : {}) } } },
+      capabilities: {
+        ruleCalculation: { optionalZ3Verification: { available: z3Available, ...(!z3Available ? { reasonCode: 'Z3_NOT_CONFIGURED' } : {}) } },
+        microsimulation: { available: true },
+        authoring: authoringConfigured
+          ? { available: true, requiresBearerToken: true }
+          : { available: false, requiresBearerToken: true, reasonCode: 'AUTHORING_NOT_CONFIGURED' },
+      },
       endpoints: routes.filter((r) => !r.hidden).map((r) => `${r.method} ${r.path}`),
     }) },
     { method: 'GET', path: '/v1/openapi.json', run: () => openApi },
@@ -401,6 +407,7 @@ export function createApi(service, {
     pages,
     z3Available,
     engineTypes,
+    Boolean(authenticateAuthoring),
   );
   const routes = apiMode === 'compute-only' ? allRoutes.filter((route) => isComputeOnlyRoute(route.path)) : allRoutes;
   const emitLog = typeof log === 'function' ? log : null;

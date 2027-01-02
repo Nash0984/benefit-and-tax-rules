@@ -119,3 +119,75 @@ test('rule-browser summarizeZ3Result matches live service.verifyRule payloads fo
   assert.equal(unresolved.resolved, false);
   assert.equal(unresolved.reasonCode, 'REQUIRED_FACTS_MISSING_OR_INVALID');
 });
+
+test('formatFactLabel humanizes camelCase, dotted prefixes, acronyms, and skips placeholder units', async () => {
+  const { formatFactLabel } = await import('./dom.js');
+  assert.equal(formatFactLabel('receivesDisabilityBenefits', 'bool'), 'Receives disability benefits (true or false)');
+  assert.equal(formatFactLabel('hh.monthly_gross_income', 'cents'), 'Household monthly gross income (in cents)');
+  assert.equal(formatFactLabel('snap_fpl_limit', 'see facts.json'), 'SNAP FPL limit');
+  assert.equal(formatFactLabel('member.is_pregnant', 'unspecified'), 'Person is pregnant');
+});
+
+test('primary nav excludes authoring while footer and #/release retain secondary access', () => {
+  const html = readFileSync(new URL('./index.html', import.meta.url), 'utf8');
+  const primaryNav = html.match(/<nav\b[^>]*>[\s\S]*?<\/nav>/u)?.[0] ?? '';
+  assert.doesNotMatch(primaryNav, /data-nav="authoring"/u);
+  assert.match(primaryNav, /Household test bench/u);
+  const footer = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/u)?.[0] ?? '';
+  assert.match(footer, /href="#\/authoring"/u);
+});
+
+test('authoring and microsimulation views render info alerts and disable submit buttons when capabilities are unavailable', async () => {
+  const { buildAuthoringView } = await import('./authoring-view.js');
+  const { buildMicrosimulationView } = await import('./microsimulation-view.js');
+  class FakeNode {
+    constructor(tag) {
+      this.tagName = tag.toLowerCase();
+      this.attrs = new Map();
+      this.children = [];
+      this.disabled = false;
+      this.hidden = false;
+    }
+    setAttribute(name, value) {
+      this.attrs.set(name, String(value));
+      if (name === 'disabled') this.disabled = true;
+      if (name === 'hidden') this.hidden = true;
+    }
+    addEventListener() {}
+    append(...items) { this.children.push(...items); }
+    replaceChildren(...items) { this.children = [...items]; }
+    get textContent() { return this.children.map((c) => (c instanceof FakeNode ? c.textContent : String(c ?? ''))).join(''); }
+    findAll(pred, acc = []) {
+      if (pred(this)) acc.push(this);
+      for (const c of this.children) if (c instanceof FakeNode) c.findAll(pred, acc);
+      return acc;
+    }
+  }
+  const prevDoc = globalThis.document;
+  const prevNode = globalThis.Node;
+  globalThis.Node = FakeNode;
+  globalThis.document = { createElement: (tag) => new FakeNode(tag) };
+  try {
+    const authView = buildAuthoringView({
+      programs: [{ id: 'snap' }],
+      jurisdictions: [{ id: 'US' }],
+      today: '2027-01-01',
+      capabilities: { authoring: { available: false, reasonCode: 'AUTHORING_NOT_CONFIGURED' } },
+    });
+    assert.match(authView.textContent, /Staff rule-change proposals are not enabled on this public read-only catalog/u);
+    const submitBtns = authView.findAll((n) => n.tagName === 'button' && n.textContent.includes('Save'));
+    assert.ok(submitBtns.length >= 2);
+    assert.ok(submitBtns.every((b) => b.disabled === true));
+
+    const microView = buildMicrosimulationView('2027-01-01', {
+      capabilities: { microsimulation: { available: false, reasonCode: 'COMPUTE_BACKEND_NOT_CONFIGURED' } },
+    });
+    assert.match(microView.textContent, /Server-side caseload and income-sweep calculations are not enabled on this public catalog instance/u);
+    const sweepBtn = microView.findAll((n) => n.tagName === 'button' && n.attrs.get('type') === 'submit');
+    assert.equal(sweepBtn.length, 1);
+    assert.equal(sweepBtn[0].disabled, true);
+  } finally {
+    globalThis.document = prevDoc;
+    globalThis.Node = prevNode;
+  }
+});

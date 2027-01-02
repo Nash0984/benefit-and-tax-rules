@@ -131,7 +131,8 @@ function renderValidationPanel(validation) {
   return el('section', { class: 'auth-panel' }, ...nodes);
 }
 
-export function buildAuthoringView({ programs = [], jurisdictions = [], today = new Date().toISOString().slice(0, 10) } = {}) {
+export function buildAuthoringView({ programs = [], jurisdictions = [], today = new Date().toISOString().slice(0, 10), capabilities = undefined } = {}) {
+  const authoringAvailable = capabilities?.authoring?.available !== false;
   let staffToken = '';
   const authedJson = (path, options = {}) => apiJson(path, { ...options, token: staffToken });
 
@@ -145,6 +146,7 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
     id: 'auth-staff-token',
     type: 'password',
     autocomplete: 'off',
+    disabled: !authoringAvailable,
     placeholder: 'Paste your server-issued staff access token',
     oninput: (e) => { staffToken = e.target.value.trim(); },
   });
@@ -431,8 +433,8 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
         }, 'Add worked example'),
       ),
       el('div', { class: 'auth-inline-actions' },
-        el('button', { type: 'submit', class: 'usa-button usa-button--outline' }, 'Save draft & run checks'),
-        el('button', { type: 'button', class: 'usa-button', onclick: () => { void saveDraft(true); } }, 'Save & submit for review'),
+        el('button', { type: 'submit', class: 'usa-button usa-button--outline', disabled: !authoringAvailable }, 'Save draft & run checks'),
+        el('button', { type: 'button', class: 'usa-button', disabled: !authoringAvailable, onclick: () => { void saveDraft(true); } }, 'Save & submit for review'),
       ),
     ),
     feedbackBox,
@@ -617,12 +619,22 @@ export function buildAuthoringView({ programs = [], jurisdictions = [], today = 
     }),
   );
 
-  void refreshQueue();
-  void refreshAudit();
+  if (authoringAvailable) {
+    void refreshQueue();
+    void refreshAudit();
+  }
+
+  const unavailableBanner = !authoringAvailable
+    ? el('div', { class: 'usa-alert usa-alert--info usa-alert--slim margin-bottom-3', role: 'status' },
+      el('div', { class: 'usa-alert__body' },
+        el('p', { class: 'usa-alert__text' },
+          'Staff rule-change proposals are not enabled on this public read-only catalog. Browse rules and release details remain available without sign-in.')))
+    : null;
 
   return el('section', { class: 'auth-view' },
     el('h1', {}, 'Change rules'),
     el('p', { class: 'usa-intro' }, 'Add a new rule, update an existing rule with new effective dates, or retire a rule in plain language. Every change is checked against the rules engine and worked examples before independent review and final approval.'),
+    unavailableBanner,
     staffBar,
     tabList,
     draftPanel,

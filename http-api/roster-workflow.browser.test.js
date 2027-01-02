@@ -5,8 +5,8 @@ import { withApi, withBrowserPage } from './browser-test-helper.js';
 async function withRosterBrowser(base, run) {
   await withBrowserPage(base, {
     path: '/rule-browser/#/roster',
-    heading: 'Household roster screening',
-    contextLabel: 'household roster screening',
+    heading: 'Test multi-program household rules',
+    contextLabel: 'household roster test bench',
   }, run);
 }
 

@@ -198,7 +198,8 @@ const DEFAULT_CASELOAD = JSON.stringify([
   { id: 'hh-5', weight: 8, facts: { gross_monthly_income: 300000, federal_poverty_level: 150000 } },
 ], null, 2);
 
-export function buildMicrosimulationView(today) {
+export function buildMicrosimulationView(today, { capabilities = undefined } = {}) {
+  const microsimAvailable = capabilities?.microsimulation?.available !== false;
   let activeTab = 'sweep';
   const body = el('div', { class: 'margin-top-3', id: 'sim-tabpanel', role: 'tabpanel', 'aria-labelledby': 'sim-tab-sweep' });
 
@@ -311,7 +312,7 @@ export function buildMicrosimulationView(today) {
       el('label', { class: 'usa-label', for: 'sw-periods' }, 'Period for each income field (structured data)'),
       el('p', { class: 'usa-hint', id: 'sw-periods-hint' }, 'List every fact changed by the sweep, including the primary fact. Use month or year. Annual inputs receive 12 times the monthly cents; this does not convert between gross income, modified adjusted gross income, or taxable-income definitions.'),
       el('textarea', { class: 'usa-textarea sim-mono', id: 'sw-periods', name: 'incomeFactPeriods', rows: '3', 'aria-describedby': 'sw-periods-hint' }, DEFAULT_INCOME_FACT_PERIODS)),
-    el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Compare income levels'));
+    el('button', { class: 'usa-button margin-top-2', type: 'submit', disabled: !microsimAvailable }, 'Compare income levels'));
 
     body.replaceChildren(form, out);
   }
@@ -375,7 +376,7 @@ export function buildMicrosimulationView(today) {
           logic: { expr: { op: 'le', args: [{ fact: 'gross_monthly_income' }, { op: 'pct', of: { fact: 'federal_poverty_level' }, rate: 165, mode: 'floor' }] } },
         },
       }, null, 2)))),
-    el('button', { class: 'usa-button margin-top-2', type: 'submit' }, 'Compare sample group'));
+    el('button', { class: 'usa-button margin-top-2', type: 'submit', disabled: !microsimAvailable }, 'Compare sample group'));
 
     body.replaceChildren(form, out);
   }
@@ -409,9 +410,17 @@ export function buildMicrosimulationView(today) {
 
   renderSweepPane();
 
+  const unavailableBanner = !microsimAvailable
+    ? el('div', { class: 'usa-alert usa-alert--info usa-alert--slim margin-bottom-3', role: 'status' },
+      el('div', { class: 'usa-alert__body' },
+        el('p', { class: 'usa-alert__text' },
+          'Server-side caseload and income-sweep calculations are not enabled on this public catalog instance. Single-rule calculations remain available in your browser on each rule page.')))
+    : null;
+
   return el('section', {},
     el('h1', {}, 'Specialist policy analysis'),
     el('p', { class: 'usa-intro' }, 'Explore how selected rules may change benefits, taxes, or household resources across income levels, or compare a sample group under different rule settings. These are model-based estimates, not official decisions.'),
+    unavailableBanner,
     disclosureBox('Specialist policy-analysis workspace. This tool compares rule results at different income levels and lets specialists try temporary rule changes with sample households. It is not an official agency decision or an individual eligibility checker. Do not enter information that identifies a person.'),
     el('div', { class: 'sim-tabs', role: 'tablist', 'aria-label': 'Analysis method' }, sweepBtn, caseloadBtn),
     body);
