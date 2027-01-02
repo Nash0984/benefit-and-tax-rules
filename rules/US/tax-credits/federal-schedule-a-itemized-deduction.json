@@ -1,0 +1,484 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.schedule-a.itemized-deduction",
+  "title": "Schedule A total itemized deductions (2025 and 2026)",
+  "description": "Computes total Schedule A itemized deductions under 26 U.S.C. 164(b)(7) and 213(a) for tax years 2025 and 2026.",
+  "statement": "Sums medical expenses exceeding 7.5% of AGI, state and local taxes capped at $40,000 (2025) or $40,400 (2026) with high-income phasedown, deductible mortgage interest, and charitable contributions.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "tax_unit",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "filing_status",
+      "unit": "code"
+    },
+    {
+      "fact": "adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "modified_adjusted_gross_income",
+      "unit": "cents"
+    },
+    {
+      "fact": "medical_expenses",
+      "unit": "cents"
+    },
+    {
+      "fact": "salt_taxes_paid",
+      "unit": "cents",
+      "description": "State and local income/sales and property taxes paid."
+    },
+    {
+      "fact": "mortgage_interest_paid",
+      "unit": "cents",
+      "description": "Deductible home mortgage interest and points."
+    },
+    {
+      "fact": "charitable_contributions",
+      "unit": "cents",
+      "description": "Allowable charitable contributions."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2025-01-01",
+        "to": "2025-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "medical_expenses"
+                    },
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "adjusted_gross_income"
+                            },
+                            75
+                          ]
+                        },
+                        1000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "salt_taxes_paid"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "filing_status"
+                            },
+                            "married_separate"
+                          ]
+                        },
+                        500000,
+                        1000000
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "filing_status"
+                                },
+                                "married_separate"
+                              ]
+                            },
+                            2000000,
+                            4000000
+                          ]
+                        },
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "modified_adjusted_gross_income"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "filing_status"
+                                                },
+                                                "married_separate"
+                                              ]
+                                            },
+                                            25000000,
+                                            50000000
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                30
+                              ]
+                            },
+                            100
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "fact": "mortgage_interest_paid"
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "fact": "charitable_contributions"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 164(b)(7)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s164/",
+          "locator": "164(b)(7)",
+          "quote": "(7) Applicable limitation amount (A) In general For purposes of paragraph (6), the term “applicable limitation amount” means⁠— (i) in the case of any taxable year beginning in calendar year 2025, $40,000, (ii) in the case of any taxable year beginning in calendar year 2026, $40,400,",
+          "quote_sha256": "1acbeec7c93d02995f5b0f83a14098e9b4d22fa057ba5e2b5fcc99ed8496e0c6",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "26 U.S.C. 213(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s213/",
+          "locator": "213(a)",
+          "quote": "(a) Allowance of deduction There shall be allowed as a deduction the expenses paid during the taxable year, not compensated for by insurance or otherwise, for medical care of the taxpayer, his spouse, or a dependent (as defined in section 152, determined without regard to subsections (b)(1), (b)(2), and (d)(1)(B) thereof), to the extent that such expenses exceed 7.5 percent of adjusted gross income.",
+          "quote_sha256": "68de3dba722608807c15f38259e0261777d33c9d283529f238fdc03a37352620",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "IRS Schedule A Instructions",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i1040sca.pdf",
+          "locator": "Instructions for Schedule A",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-02"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML fetched on 2027-01-02",
+        "verified_at": "2027-01-02"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-02",
+        "reason": "Added federal Form 2441, Form 8889, Form 8962, and Schedule A rules for VITA/Direct File parity."
+      }
+    },
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "add",
+          "args": [
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "fact": "medical_expenses"
+                    },
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "fact": "adjusted_gross_income"
+                            },
+                            75
+                          ]
+                        },
+                        1000
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "min",
+              "args": [
+                {
+                  "fact": "salt_taxes_paid"
+                },
+                {
+                  "op": "max",
+                  "args": [
+                    {
+                      "op": "if",
+                      "args": [
+                        {
+                          "op": "eq",
+                          "args": [
+                            {
+                              "fact": "filing_status"
+                            },
+                            "married_separate"
+                          ]
+                        },
+                        500000,
+                        1000000
+                      ]
+                    },
+                    {
+                      "op": "sub",
+                      "args": [
+                        {
+                          "op": "if",
+                          "args": [
+                            {
+                              "op": "eq",
+                              "args": [
+                                {
+                                  "fact": "filing_status"
+                                },
+                                "married_separate"
+                              ]
+                            },
+                            2020000,
+                            4040000
+                          ]
+                        },
+                        {
+                          "op": "div",
+                          "args": [
+                            {
+                              "op": "mul",
+                              "args": [
+                                {
+                                  "op": "max",
+                                  "args": [
+                                    0,
+                                    {
+                                      "op": "sub",
+                                      "args": [
+                                        {
+                                          "fact": "modified_adjusted_gross_income"
+                                        },
+                                        {
+                                          "op": "if",
+                                          "args": [
+                                            {
+                                              "op": "eq",
+                                              "args": [
+                                                {
+                                                  "fact": "filing_status"
+                                                },
+                                                "married_separate"
+                                              ]
+                                            },
+                                            25250000,
+                                            50500000
+                                          ]
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                },
+                                30
+                              ]
+                            },
+                            100
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "fact": "mortgage_interest_paid"
+                }
+              ]
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "fact": "charitable_contributions"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 164(b)(7)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s164/",
+          "locator": "164(b)(7)",
+          "quote": "(7) Applicable limitation amount (A) In general For purposes of paragraph (6), the term “applicable limitation amount” means⁠— (i) in the case of any taxable year beginning in calendar year 2025, $40,000, (ii) in the case of any taxable year beginning in calendar year 2026, $40,400,",
+          "quote_sha256": "1acbeec7c93d02995f5b0f83a14098e9b4d22fa057ba5e2b5fcc99ed8496e0c6",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "26 U.S.C. 213(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s213/",
+          "locator": "213(a)",
+          "quote": "(a) Allowance of deduction There shall be allowed as a deduction the expenses paid during the taxable year, not compensated for by insurance or otherwise, for medical care of the taxpayer, his spouse, or a dependent (as defined in section 152, determined without regard to subsections (b)(1), (b)(2), and (d)(1)(B) thereof), to the extent that such expenses exceed 7.5 percent of adjusted gross income.",
+          "quote_sha256": "68de3dba722608807c15f38259e0261777d33c9d283529f238fdc03a37352620",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "IRS Schedule A Instructions",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i1040sca.pdf",
+          "locator": "Instructions for Schedule A",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-02"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML fetched on 2027-01-02",
+        "verified_at": "2027-01-02"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-02",
+        "reason": "Added federal Form 2441, Form 8889, Form 8962, and Schedule A rules for VITA/Direct File parity."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026 itemized deduction applies 7.5% medical floor and $40,400 SALT cap",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "married_joint",
+        "adjusted_gross_income": 10000000,
+        "modified_adjusted_gross_income": 10000000,
+        "medical_expenses": 1000000,
+        "salt_taxes_paid": 4500000,
+        "mortgage_interest_paid": 1200000,
+        "charitable_contributions": 200000
+      },
+      "expect": 5690000
+    },
+    {
+      "name": "2026 MFS halves SALT cap to $20,200",
+      "on": "2026-12-31",
+      "facts": {
+        "filing_status": "married_separate",
+        "adjusted_gross_income": 8000000,
+        "modified_adjusted_gross_income": 8000000,
+        "medical_expenses": 0,
+        "salt_taxes_paid": 2500000,
+        "mortgage_interest_paid": 0,
+        "charitable_contributions": 0
+      },
+      "expect": 2020000
+    },
+    {
+      "name": "2025 itemized deduction applies 7.5% medical floor and $40,000 SALT cap",
+      "on": "2025-12-31",
+      "facts": {
+        "filing_status": "married_joint",
+        "adjusted_gross_income": 10000000,
+        "modified_adjusted_gross_income": 10000000,
+        "medical_expenses": 1000000,
+        "salt_taxes_paid": 4500000,
+        "mortgage_interest_paid": 1200000,
+        "charitable_contributions": 200000
+      },
+      "expect": 5650000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/tax-credits/federal-schedule-a-itemized-deduction.json",
+      "locator": "authored 2027-01-02 from 26 U.S.C. 164(b)(7), 213(a), and IRS Schedule A Instructions"
+    }
+  ]
+}

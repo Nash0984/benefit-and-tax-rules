@@ -20,7 +20,7 @@
     },
     {
       "id": "aca-premium-tax-credit",
-      "ruleCount": 23,
+      "ruleCount": 24,
       "jurisdictions": [
         "US"
       ]
@@ -113,7 +113,7 @@
     },
     {
       "id": "child-and-dependent-care-credit",
-      "ruleCount": 5,
+      "ruleCount": 6,
       "jurisdictions": [
         "US"
       ]
@@ -1330,7 +1330,7 @@
     },
     {
       "id": "tax-credits",
-      "ruleCount": 17,
+      "ruleCount": 19,
       "jurisdictions": [
         "PA",
         "US"
