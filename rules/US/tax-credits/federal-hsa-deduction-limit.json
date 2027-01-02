@@ -1,0 +1,240 @@
+{
+  "format": "rule-record/1",
+  "id": "federal.hsa.deduction-limit",
+  "title": "Health Savings Account (Form 8889) deduction limit for 2026",
+  "description": "Computes the 2026 Form 8889 HSA deduction limit under 26 U.S.C. 223(a)-(b) and IRS Rev. Proc. 2025-19.",
+  "statement": "Allows an HSA deduction up to the prorated 2026 annual limit ($4,400 self-only or $8,750 family, plus $1,000 if age 55+) minus employer contributions.",
+  "program": "tax-credits",
+  "agency": "Internal Revenue Service",
+  "jurisdiction": "US",
+  "kind": "computation",
+  "entity": "person",
+  "unit": "cents",
+  "period": "year",
+  "inputs": [
+    {
+      "fact": "family_hdhp_coverage",
+      "unit": "bool",
+      "description": "True if covered under a family HDHP; false for self-only HDHP coverage."
+    },
+    {
+      "fact": "eligible_months",
+      "unit": "months",
+      "description": "Number of months during the taxable year the individual was an eligible individual (0-12)."
+    },
+    {
+      "fact": "last_month_rule_eligible",
+      "unit": "bool",
+      "description": "True if eligible under the 26 U.S.C. 223(b)(8) last-month rule."
+    },
+    {
+      "fact": "age_at_year_end",
+      "unit": "count",
+      "description": "Individual age at the end of the taxable year."
+    },
+    {
+      "fact": "employer_hsa_contributions",
+      "unit": "cents",
+      "description": "Employer HSA contributions excluded from income."
+    },
+    {
+      "fact": "taxpayer_hsa_contributions",
+      "unit": "cents",
+      "description": "Cash contributions made by or on behalf of the taxpayer to their HSA."
+    }
+  ],
+  "versions": [
+    {
+      "effective": {
+        "from": "2026-01-01",
+        "to": "2026-12-31"
+      },
+      "status": "active",
+      "logic": {
+        "expr": {
+          "op": "min",
+          "args": [
+            {
+              "fact": "taxpayer_hsa_contributions"
+            },
+            {
+              "op": "max",
+              "args": [
+                0,
+                {
+                  "op": "sub",
+                  "args": [
+                    {
+                      "op": "div",
+                      "args": [
+                        {
+                          "op": "mul",
+                          "args": [
+                            {
+                              "op": "add",
+                              "args": [
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "fact": "family_hdhp_coverage"
+                                    },
+                                    875000,
+                                    440000
+                                  ]
+                                },
+                                {
+                                  "op": "if",
+                                  "args": [
+                                    {
+                                      "op": "ge",
+                                      "args": [
+                                        {
+                                          "fact": "age_at_year_end"
+                                        },
+                                        55
+                                      ]
+                                    },
+                                    100000,
+                                    0
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "op": "if",
+                              "args": [
+                                {
+                                  "fact": "last_month_rule_eligible"
+                                },
+                                12,
+                                {
+                                  "op": "min",
+                                  "args": [
+                                    12,
+                                    {
+                                      "op": "max",
+                                      "args": [
+                                        0,
+                                        {
+                                          "fact": "eligible_months"
+                                        }
+                                      ]
+                                    }
+                                  ]
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        12
+                      ]
+                    },
+                    {
+                      "fact": "employer_hsa_contributions"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "legal_basis": [
+        {
+          "citation": "26 U.S.C. 223(a)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s223/",
+          "locator": "223(a)",
+          "quote": "(a) Deduction allowed In the case of an individual who is an eligible individual for any month during the taxable year, there shall be allowed as a deduction for the taxable year an amount equal to the aggregate amount paid in cash during such taxable year by or on behalf of such individual to a health savings account of such individual.",
+          "quote_sha256": "f1eda8c7c1ab2f72216ad411fa8b83e8da8a87beca945daae84f088d6db98ffb",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "26 U.S.C. 223(b)(3)(A)",
+          "role": "sets",
+          "url": "https://uscode.house.gov/us/usc/t26/s223/",
+          "locator": "223(b)(3)(A)",
+          "quote": "(3) Additional contributions for individuals 55 or older (A) In general In the case of an individual who has attained age 55 before the close of the taxable year, the applicable limitation under subparagraphs (A) and (B) of paragraph (2) shall be increased by the additional contribution amount.",
+          "quote_sha256": "7c12fc93bdfecd5bc18880fa01f9181faf1621a2577cddc1305e67f32b7a57ca",
+          "document_type": "statute",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "IRS Rev. Proc. 2025-19",
+          "role": "sets",
+          "url": "https://www.irs.gov/pub/irs-drop/rp-25-19.pdf",
+          "locator": "Section 2.01(1)",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-02"
+        },
+        {
+          "citation": "IRS Form 8889 Instructions",
+          "role": "explains",
+          "url": "https://www.irs.gov/pub/irs-pdf/i8889.pdf",
+          "locator": "Instructions for Form 8889",
+          "document_type": "guidance",
+          "retrieved_at": "2027-01-02"
+        }
+      ],
+      "evidence": {
+        "verified_by": "Antigravity (for Graham O'Neill): quotes extracted verbatim from official OLRC HTML fetched on 2027-01-02",
+        "verified_at": "2027-01-02"
+      },
+      "change": {
+        "by": "Antigravity (for Graham O'Neill)",
+        "at": "2027-01-02",
+        "reason": "Added federal Form 2441, Form 8889, Form 8962, and Schedule A rules for VITA/Direct File parity."
+      }
+    }
+  ],
+  "tests": [
+    {
+      "name": "2026 self-only full year under 55 caps at $4,400",
+      "on": "2026-12-31",
+      "facts": {
+        "family_hdhp_coverage": false,
+        "eligible_months": 12,
+        "last_month_rule_eligible": false,
+        "age_at_year_end": 40,
+        "employer_hsa_contributions": 0,
+        "taxpayer_hsa_contributions": 500000
+      },
+      "expect": 440000
+    },
+    {
+      "name": "2026 family age 55+ with $1,000 employer contribution caps taxpayer deduction at $8,750",
+      "on": "2026-12-31",
+      "facts": {
+        "family_hdhp_coverage": true,
+        "eligible_months": 12,
+        "last_month_rule_eligible": false,
+        "age_at_year_end": 55,
+        "employer_hsa_contributions": 100000,
+        "taxpayer_hsa_contributions": 900000
+      },
+      "expect": 875000
+    },
+    {
+      "name": "6 eligible months halves annual limit",
+      "on": "2026-12-31",
+      "facts": {
+        "family_hdhp_coverage": false,
+        "eligible_months": 6,
+        "last_month_rule_eligible": false,
+        "age_at_year_end": 35,
+        "employer_hsa_contributions": 0,
+        "taxpayer_hsa_contributions": 300000
+      },
+      "expect": 220000
+    }
+  ],
+  "origin": [
+    {
+      "repository": "Nash0984/rules-jawn",
+      "path": "rules/US/tax-credits/federal-hsa-deduction-limit.json",
+      "locator": "authored 2027-01-02 from 26 U.S.C. 223 and IRS Rev. Proc. 2025-19"
+    }
+  ]
+}
